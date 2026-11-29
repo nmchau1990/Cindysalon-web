@@ -135,6 +135,7 @@ h3{font-size:22px}
 .form .opt{font-weight:400;color:var(--soft)}
 .form .small{grid-column:1/-1;font-size:13px;color:var(--soft);margin:0}
 .form button{grid-column:1/-1;cursor:pointer;border:0}
+.form button.ghost{border:2px solid var(--ink);background:transparent;color:var(--ink)}
 .hp{position:absolute;left:-9999px}
 @media(max-width:820px){.book{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:520px){.form{grid-template-columns:minmax(0,1fr)}}
@@ -291,12 +292,7 @@ if(el&&p[0]!=="img/hero.jpg"){el.src=p[0];el.alt=p[1];}
 <p>Wir melden uns so schnell wie möglich telefonisch oder per Nachricht und bestätigen Ihren Termin. Erst mit unserer Bestätigung ist der Termin fix.</p>
 <span class="tag">Lieber sofort? Rufen Sie an: +420 732 578 888</span>
 </div>
-<form class="form" name="termin" method="POST" action="https://formsubmit.co/nmchau1990@gmail.com">
-<input type="hidden" name="_subject" value="Neue Terminanfrage – cindysalon.at">
-<input type="hidden" name="_next" value="https://cindysalon.at/danke.html">
-<input type="hidden" name="_template" value="table">
-<input type="hidden" name="_captcha" value="false">
-<p class="hp"><label>Nicht ausfüllen <input name="_honey" tabindex="-1" autocomplete="off"></label></p>
+<form class="form" name="termin" id="terminForm" novalidate>
 <label>Name<input name="name" required autocomplete="name"></label>
 <label>Telefon<input name="telefon" type="tel" required autocomplete="tel" placeholder="+43 …"></label>
 <label class="full"><span>E-Mail <span class="opt">(optional)</span></span><input name="email" type="email" autocomplete="email"></label>
@@ -307,10 +303,11 @@ if(el&&p[0]!=="img/hero.jpg"){el.src=p[0];el.alt=p[1];}
 <label>Wunschdatum<input name="datum" type="date" required id="fDate"></label>
 <label>Uhrzeit<select name="uhrzeit" required><option value="">Bitte wählen</option><option>8:00</option><option>8:30</option><option>9:00</option><option>9:30</option><option>10:00</option><option>10:30</option><option>11:00</option><option>11:30</option><option>12:00</option><option>12:30</option><option>13:00</option><option>13:30</option><option>14:00</option><option>14:30</option><option>15:00</option><option>15:30</option><option>16:00</option><option>16:30</option><option>17:00</option><option>17:30</option><option>18:00</option><option>18:30</option><option>19:00</option></select></label>
 <label>Personen<select name="personen"><option>1</option><option>2</option><option>3</option><option>4</option><option>5+</option></select></label>
-<label>Rückmeldung per<select name="kontakt"><option>Anruf</option><option>SMS / WhatsApp</option><option>E-Mail</option></select></label>
+<label>Rückmeldung per<select name="kontakt"><option>WhatsApp</option><option>SMS</option><option>Anruf</option><option>E-Mail</option></select></label>
 <label class="full"><span>Nachricht <span class="opt">(optional)</span></span><textarea name="nachricht" placeholder="z. B. Wunschdesign, Länge der Haare, Volumen 3D …"></textarea></label>
-<p class="small">An Feiertagen sowie am 24.12. und 31.12. nehmen wir keine Terminanfragen an – da ist besonders viel los. Kommen Sie an diesen Tagen einfach ohne Termin vorbei. Ihre Angaben verwenden wir nur, um Ihren Termin zu bestätigen.</p>
-<button class="btn gold" type="submit">Wunschtermin senden</button>
+<p class="small">Ihre Anfrage wird als fertige Nachricht in WhatsApp oder SMS geöffnet – Sie müssen sie nur noch absenden. Wir antworten so schnell wie möglich. An Feiertagen sowie am 24.12. und 31.12. nehmen wir keine Terminanfragen an – kommen Sie an diesen Tagen einfach ohne Termin vorbei.</p>
+<button class="btn gold" type="submit" data-via="wa">Per WhatsApp senden</button>
+<button class="btn ghost" type="submit" data-via="sms" style="grid-column:1/-1">Per SMS senden</button>
 </form>
 </div></section>
 
@@ -401,6 +398,21 @@ return [y+"-01-01",y+"-01-06",add(1),y+"-05-01",add(39),add(50),add(60),y+"-08-1
 function check(){var v=d.value;d.setCustomValidity("");if(!v)return;
 if(holidays(+v.slice(0,4)).indexOf(v)>-1)d.setCustomValidity("An Feiertagen nehmen wir keine Termine an – kommen Sie einfach ohne Termin vorbei. Bitte wählen Sie einen anderen Tag.");}
 d.addEventListener("change",check);d.addEventListener("input",check);
+})();
+// Terminanfrage → fertige Nachricht in WhatsApp / SMS an das Salon-Handy (+420 774 181 963)
+(function(){
+var f=document.getElementById("terminForm");if(!f)return;var via="wa";
+f.querySelectorAll("button[data-via]").forEach(function(b){b.addEventListener("click",function(){via=b.dataset.via;});});
+f.addEventListener("submit",function(e){e.preventDefault();
+var d=document.getElementById("fDate");if(d)d.dispatchEvent(new Event("change"));
+if(!f.reportValidity())return;
+var v=n=>(f.elements[n]&&f.elements[n].value||"").trim(),dt=v("datum").split("-").reverse().join(".");
+var m="Hallo CindySalon, ich möchte gerne einen Termin anfragen:\n"+
+"Name: "+v("name")+"\nTelefon: "+v("telefon")+(v("email")?"\nE-Mail: "+v("email"):"")+
+"\nLeistung: "+v("leistung")+"\nDatum: "+dt+"\nUhrzeit: "+v("uhrzeit")+"\nPersonen: "+v("personen")+
+"\nRückmeldung per: "+v("kontakt")+(v("nachricht")?"\nNachricht: "+v("nachricht"):"")+"\nDanke!";
+var t=encodeURIComponent(m);
+location.href=via==="sms"?"sms:+420774181963?&body="+t:"https://wa.me/420774181963?text="+t;});
 })();
 const days=["Sonntag","Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag"];
 const open=d=>d===0||d===6?[8,0,20,0]:[8,30,20,0];
