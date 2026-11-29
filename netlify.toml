@@ -1,2 +1,5 @@
+# Netlify: automatische Deploys deaktiviert (Website läuft auf GitHub Pages).
+# "exit 0" = Build überspringen -> Deploy wird abgebrochen, kostet keine Credits.
 [build]
   publish = "."
+  ignore = "exit 0"
