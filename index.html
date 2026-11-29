@@ -306,7 +306,7 @@ if(el&&p[0]!=="img/hero.jpg"){el.src=p[0];el.alt=p[1];}
 <label>Personen<select name="personen"><option>1</option><option>2</option><option>3</option><option>4</option><option>5+</option></select></label>
 <label>Rückmeldung per<select name="kontakt"><option>Anruf</option><option>SMS / WhatsApp</option><option>E-Mail</option></select></label>
 <label class="full"><span>Nachricht <span class="opt">(optional)</span></span><textarea name="nachricht" placeholder="z. B. Wunschdesign, Länge der Haare, Volumen 3D …"></textarea></label>
-<p class="small">Ihre Angaben verwenden wir nur, um Ihren Termin zu bestätigen. Am 24.12. und 31.12. bis 16:00, am 25.12. und 1.1. von 11:00 bis 18:00 geöffnet.</p>
+<p class="small">An Feiertagen sowie am 24.12. und 31.12. nehmen wir keine Terminanfragen an – da ist besonders viel los. Kommen Sie an diesen Tagen einfach ohne Termin vorbei. Ihre Angaben verwenden wir nur, um Ihren Termin zu bestätigen.</p>
 <button class="btn gold" type="submit">Wunschtermin senden</button>
 </form>
 </div></section>
@@ -387,7 +387,18 @@ const reviews=[
 ["Wirklich unglaublich liebe Mitarbeiterin, die mir geholfen hat. Ordentlich an 3 Nägeln eine Verlängerung gemacht und das Design, das ich wollte. Ich hatte meine Nägel noch nie so schön. Und das für 27 Euro.","Marloes W.","Nägel · aus dem Niederländischen übersetzt"]
 ];
 document.getElementById("quotes").innerHTML=reviews.map(([t,n,x])=>`<blockquote><span class="stars" aria-hidden="true">★★★★★</span><span class="sr">5 von 5 Sternen</span><br>„${esc(t)}“<cite>– ${esc(n)}, Google${x?` · ${esc(x)}`:""}</cite></blockquote>`).join("");
-(function(){var d=document.getElementById("fDate");if(d){var t=new Date(),p=n=>String(n).padStart(2,"0");d.min=t.getFullYear()+"-"+p(t.getMonth()+1)+"-"+p(t.getDate());}})();
+// Terminanfrage: an österreichischen Feiertagen (+24.12./31.12.) keine Reservierung – zu viel los.
+(function(){
+var d=document.getElementById("fDate");if(!d)return;
+var p=n=>String(n).padStart(2,"0"),iso=x=>x.getFullYear()+"-"+p(x.getMonth()+1)+"-"+p(x.getDate());
+var t=new Date();d.min=iso(t);
+function easter(y){var a=y%19,b=Math.floor(y/100),c=y%100,e=Math.floor(b/4),f=b%4,g=Math.floor((b+8)/25),h=Math.floor((b-g+1)/3),i=(19*a+b-e-h+15)%30,k=Math.floor(c/4),l=c%4,m=(32+2*f+2*k-i-l)%7,n=Math.floor((a+11*i+22*m)/451),mo=Math.floor((i+m-7*n+114)/31),da=((i+m-7*n+114)%31)+1;return new Date(y,mo-1,da);}
+function holidays(y){var E=easter(y),add=k=>{var x=new Date(E);x.setDate(x.getDate()+k);return iso(x);};
+return [y+"-01-01",y+"-01-06",add(1),y+"-05-01",add(39),add(50),add(60),y+"-08-15",y+"-10-26",y+"-11-01",y+"-12-08",y+"-12-24",y+"-12-25",y+"-12-26",y+"-12-31"];}
+function check(){var v=d.value;d.setCustomValidity("");if(!v)return;
+if(holidays(+v.slice(0,4)).indexOf(v)>-1)d.setCustomValidity("An Feiertagen nehmen wir keine Termine an – kommen Sie einfach ohne Termin vorbei. Bitte wählen Sie einen anderen Tag.");}
+d.addEventListener("change",check);d.addEventListener("input",check);
+})();
 const days=["Sonntag","Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag"];
 const open=d=>d===0||d===6?[8,0,20,0]:[8,30,20,0];
 const special={"12-24":[8,30,16,0],"12-31":[8,30,16,0],"12-25":[11,0,18,0],"01-01":[11,0,18,0]};
