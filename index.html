@@ -139,6 +139,13 @@ h3{font-size:22px}
 .hp{position:absolute;left:-9999px}
 @media(max-width:820px){.book{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:520px){.form{grid-template-columns:minmax(0,1fr)}}
+.gift{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,56px);align-items:center}
+.gift img{width:100%;height:auto;border-radius:12px;box-shadow:0 24px 40px -24px rgba(29,44,68,.55);transform:rotate(-2deg)}
+.gift p{color:var(--soft);margin:12px 0 0}
+.gift ul{list-style:none;padding:0;margin:18px 0 22px;display:grid;gap:8px}
+.gift li{display:flex;gap:10px}
+.gift li::before{content:"🎁";flex:none}
+@media(max-width:820px){.gift{grid-template-columns:minmax(0,1fr)}}
 .note{margin-top:18px;color:var(--soft);font-size:15px}
 .visit{background:var(--berry);color:#f4f6fa}
 .visit .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);margin-top:28px}
@@ -167,6 +174,7 @@ h3{font-size:22px}
 <a class="l" href="#leistungen">Leistungen</a>
 <a class="l" href="#galerie">Galerie</a>
 <a class="l" href="#preise">Preise</a>
+<a class="l" href="#gutschein">Gutschein</a>
 <a class="l" href="#termin">Termin</a>
 <a class="l" href="#bewertungen">Bewertungen</a>
 <a class="l" href="#besuch">Anfahrt & Zeiten</a></div>
@@ -282,6 +290,21 @@ if(el&&p[0]!=="img/hero.jpg"){el.src=p[0];el.alt=p[1];}
 <div class="head"><h2>Preisliste</h2><p>Alle Preise in Euro. „ab“-Preise richten sich nach Länge und Aufwand.</p></div>
 <div class="menu" id="menu"></div>
 <p class="note">Zahlung bar oder mit Karte. Gutscheine erhältlich – ein schönes Geschenk.</p>
+</div></section>
+
+<section class="band" id="gutschein"><div class="wrap gift">
+<div>
+<span class="eyebrow" style="font:600 13px 'Jost',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--sage)">Geschenkidee</span>
+<h2>Gutschein verschenken</h2>
+<p>Ein Gutschein von CindySalon ist das perfekte Geschenk – zu Weihnachten, zum Geburtstag oder einfach so. Die Beschenkte sucht sich selbst aus, worauf sie Lust hat.</p>
+<ul>
+<li>Betrag frei wählbar</li>
+<li>Einlösbar für alle Leistungen: Nägel, Pediküre, Wimpern, Friseur, Massage, HeadSpa, Kosmetik</li>
+<li>Erhältlich direkt im Salon – bar oder mit Karte</li>
+</ul>
+<div class="cta"><a class="btn gold" href="#besuch">So finden Sie uns</a><a class="btn ghost" href="tel:+420732578888">Anrufen</a></div>
+</div>
+<img src="img/gutschein.jpg" alt="Gutschein von CindySalon BeautyCare" loading="lazy" width="1100" height="519">
 </div></section>
 
 <section class="band" id="termin"><div class="wrap book">
