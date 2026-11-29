@@ -305,7 +305,7 @@ if(el&&p[0]!=="img/hero.jpg"){el.src=p[0];el.alt=p[1];}
 <label>Personen<select name="personen"><option>1</option><option>2</option><option>3</option><option>4</option><option>5+</option></select></label>
 <label>Rückmeldung per<select name="kontakt"><option>WhatsApp</option><option>SMS</option><option>Anruf</option><option>E-Mail</option></select></label>
 <label class="full"><span>Nachricht <span class="opt">(optional)</span></span><textarea name="nachricht" placeholder="z. B. Wunschdesign, Länge der Haare, Volumen 3D …"></textarea></label>
-<p class="small">Ihre Anfrage wird als fertige Nachricht in WhatsApp oder SMS geöffnet – Sie müssen sie nur noch absenden. Wir antworten so schnell wie möglich. An Feiertagen sowie am 24.12. und 31.12. nehmen wir keine Terminanfragen an – kommen Sie an diesen Tagen einfach ohne Termin vorbei.</p>
+<p class="small">Termine Mo–Fr ab 8:30, Sa–So ab 8:00 Uhr. Ihre Anfrage wird als fertige Nachricht in WhatsApp oder SMS geöffnet – Sie müssen sie nur noch absenden. Wir antworten so schnell wie möglich. An Feiertagen sowie am 24.12. und 31.12. nehmen wir keine Terminanfragen an – kommen Sie an diesen Tagen einfach ohne Termin vorbei.</p>
 <button class="btn gold" type="submit" data-via="wa">Per WhatsApp senden</button>
 <button class="btn ghost" type="submit" data-via="sms" style="grid-column:1/-1">Per SMS senden</button>
 </form>
@@ -397,7 +397,10 @@ function holidays(y){var E=easter(y),add=k=>{var x=new Date(E);x.setDate(x.getDa
 return [y+"-01-01",y+"-01-06",add(1),y+"-05-01",add(39),add(50),add(60),y+"-08-15",y+"-10-26",y+"-11-01",y+"-12-08",y+"-12-24",y+"-12-25",y+"-12-26",y+"-12-31"];}
 function check(){var v=d.value;d.setCustomValidity("");if(!v)return;
 if(holidays(+v.slice(0,4)).indexOf(v)>-1)d.setCustomValidity("An Feiertagen nehmen wir keine Termine an – kommen Sie einfach ohne Termin vorbei. Bitte wählen Sie einen anderen Tag.");}
-d.addEventListener("change",check);d.addEventListener("input",check);
+function hours(){var u=document.querySelector('#terminForm select[name="uhrzeit"]');if(!u||!d.value)return;
+var wd=new Date(d.value+"T12:00:00").getDay(),weekend=(wd===0||wd===6);
+for(var i=0;i<u.options.length;i++){var o=u.options[i];if(o.value==="8:00"||o.text==="8:00"){o.disabled=!weekend;o.hidden=!weekend;if(!weekend&&u.value==="8:00")u.value="";}}}
+d.addEventListener("change",function(){check();hours();});d.addEventListener("input",function(){check();hours();});
 })();
 // Terminanfrage → fertige Nachricht in WhatsApp / SMS an das Salon-Handy (+420 774 181 963)
 (function(){
