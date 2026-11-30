@@ -146,6 +146,8 @@ h3{font-size:22px}
 .gift li{display:flex;gap:10px}
 .gift li::before{content:"🎁";flex:none}
 @media(max-width:820px){.gift{grid-template-columns:minmax(0,1fr)}}
+.pquote{margin:0 0 26px;max-width:720px;background:var(--paper);border-left:4px solid var(--berry2);border-radius:0 14px 14px 0;padding:16px 20px;font:400 clamp(18px,2vw,22px)/1.45 "Marcellus",serif;color:var(--ink)}
+.pquote cite{display:block;margin-top:6px;font:400 14px "Jost",sans-serif;font-style:normal;color:var(--soft)}
 .note{margin-top:18px;color:var(--soft);font-size:15px}
 .visit{background:var(--berry);color:#f4f6fa}
 .visit .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);margin-top:28px}
@@ -287,7 +289,8 @@ if(el&&p[0]!=="img/hero.jpg"){el.src=p[0];el.alt=p[1];}
 </div></section>
 
 <section class="band" id="preise" style="background:var(--blush)"><div class="wrap">
-<div class="head"><h2>Preisliste</h2><p>Alle Preise in Euro. „ab“-Preise richten sich nach Länge und Aufwand.</p></div>
+<div class="head"><h2>Preisliste</h2><p>Faire Preise – oft deutlich günstiger als in Österreich. Alle Preise in Euro, „ab“-Preise richten sich nach Länge und Aufwand.</p></div>
+<blockquote class="pquote">„Dauert halb so lang wie in Österreich und kostet ca. ein Drittel.“<cite>– Marion P., Google-Bewertung ★★★★★</cite></blockquote>
 <div class="menu" id="menu"></div>
 <p class="note">Zahlung bar oder mit Karte. Gutscheine erhältlich – ein schönes Geschenk.</p>
 </div></section>
