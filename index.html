@@ -327,7 +327,6 @@ if(el&&p[0]!=="img/hero.jpg"){el.src=p[0];el.alt=p[1];}
 <form class="form" name="termin" id="terminForm" novalidate>
 <label>Name<input name="name" required autocomplete="name"></label>
 <label>Telefon<input name="telefon" type="tel" required autocomplete="tel" placeholder="+43 …"></label>
-<label class="full"><span>E-Mail <span class="opt">(optional)</span></span><input name="email" type="email" autocomplete="email"></label>
 <label class="full">Leistung<select name="leistung" required>
 <option value="">Bitte wählen</option>
 <option>Nägel (Maniküre, Gel, Design)</option><option>Pediküre / Fußpflege</option><option>Wimpernverlängerung</option><option>Friseur Damen</option><option>Friseur Herren</option><option>Haarfarbe / Strähnen</option><option>Massage</option><option>HeadSpa</option><option>Gesichtsbehandlung</option><option>Permanent Make-up</option><option>Laser-Haarentfernung</option><option>Mehrere Leistungen</option>
@@ -335,7 +334,7 @@ if(el&&p[0]!=="img/hero.jpg"){el.src=p[0];el.alt=p[1];}
 <label>Wunschdatum<input name="datum" type="date" required id="fDate"></label>
 <label>Uhrzeit<select name="uhrzeit" required><option value="">Bitte wählen</option><option>8:00</option><option>8:30</option><option>9:00</option><option>9:30</option><option>10:00</option><option>10:30</option><option>11:00</option><option>11:30</option><option>12:00</option><option>12:30</option><option>13:00</option><option>13:30</option><option>14:00</option><option>14:30</option><option>15:00</option><option>15:30</option><option>16:00</option><option>16:30</option><option>17:00</option><option>17:30</option><option>18:00</option><option>18:30</option><option>19:00</option></select></label>
 <label>Personen<select name="personen"><option>1</option><option>2</option><option>3</option><option>4</option><option>5+</option></select></label>
-<label>Rückmeldung per<select name="kontakt"><option>WhatsApp</option><option>SMS</option><option>Anruf</option><option>E-Mail</option></select></label>
+<label>Rückmeldung per<select name="kontakt"><option>WhatsApp</option><option>SMS</option></select></label>
 <label class="full"><span>Nachricht <span class="opt">(optional)</span></span><textarea name="nachricht" placeholder="z. B. Wunschdesign, Länge der Haare, Volumen 3D …"></textarea></label>
 <p class="small">Termine Mo–Fr ab 8:30, Sa–So ab 8:00 Uhr. Ihre Anfrage wird als fertige Nachricht in WhatsApp oder SMS geöffnet – Sie müssen sie nur noch absenden. Wir antworten so schnell wie möglich. An Feiertagen sowie am 24.12. und 31.12. nehmen wir keine Terminanfragen an – kommen Sie an diesen Tagen einfach ohne Termin vorbei.</p>
 <button class="btn gold" type="submit" data-via="wa">Per WhatsApp senden</button>
@@ -451,7 +450,7 @@ var d=document.getElementById("fDate");if(d)d.dispatchEvent(new Event("change"))
 if(!f.reportValidity())return;
 var v=n=>(f.elements[n]&&f.elements[n].value||"").trim(),dt=v("datum").split("-").reverse().join(".");
 var m="Hallo CindySalon, ich möchte gerne einen Termin anfragen:\n"+
-"Name: "+v("name")+"\nTelefon: "+v("telefon")+(v("email")?"\nE-Mail: "+v("email"):"")+
+"Name: "+v("name")+"\nTelefon: "+v("telefon")+
 "\nLeistung: "+v("leistung")+"\nDatum: "+dt+"\nUhrzeit: "+v("uhrzeit")+"\nPersonen: "+v("personen")+
 "\nRückmeldung per: "+v("kontakt")+(v("nachricht")?"\nNachricht: "+v("nachricht"):"")+"\nDanke!";
 var t=encodeURIComponent(m);
