@@ -1,15 +1,16 @@
 """Add German voice-over (Piper TTS) + self-made background music to a 30s reel.
 Usage: python3 sound.py reel.mp4 voice.txt <seed> out.mp4
-Needs: pip install piper-tts ; voice model next to this file: voice/de_DE-kerstin-low.onnx (+ .json)"""
+Needs: pip install piper-tts ; voice model next to this file: voice/de_DE-mls-medium.onnx (+ .json), speaker 12 (chosen by owner)"""
 import sys, os, subprocess, json
 HERE = os.path.dirname(os.path.abspath(__file__))
-MODEL = os.path.join(HERE, "voice", "de_DE-kerstin-low.onnx")
+MODEL = os.path.join(HERE, "voice", "de_DE-mls-medium.onnx")
+SPEAKER = "12"
 def dur(p):
     return float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", p],
                                 capture_output=True, text=True).stdout.strip())
 def tts(text, out, scale):
     cfg = MODEL + ".json"
-    subprocess.run([sys.executable, "-m", "piper", "-m", MODEL, "-c", cfg, "--length-scale", str(scale), "-f", out],
+    subprocess.run([sys.executable, "-m", "piper", "-m", MODEL, "-c", cfg, "-s", SPEAKER, "--length-scale", str(scale), "-f", out],
                    input=text.encode(), check=True, capture_output=True)
 def main(video, txt, seed, out):
     text = open(txt, encoding="utf-8").read().strip()
