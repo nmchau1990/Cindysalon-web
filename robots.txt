@@ -1,6 +1,5 @@
 User-agent: *
 Allow: /
-Disallow: /reels/
 Disallow: /tools/
 
 Sitemap: https://cindysalon.at/sitemap.xml
