@@ -109,7 +109,10 @@ header h1{display:flex;align-items:center;gap:10px}.hlogo{height:52px;width:auto
  .toast{bottom:110px}}
 .chipgrp .grp{margin-bottom:12px}
 .chipgrp h3{display:inline-block;font-size:14px;font-weight:700;color:#241622;background:var(--gc,#eee);border-radius:8px;padding:3px 10px;margin:0 0 6px}
-.chipgrp .chip{background:var(--gc,var(--card));color:#241622;border:2px solid transparent;min-height:52px;font-size:16px;font-weight:600;padding:8px 16px;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.chipgrp .chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
+.chipgrp .chip{background:var(--gc,var(--card));color:#241622;border:2px solid transparent;min-height:64px;font-size:16px;font-weight:600;padding:8px 12px;box-shadow:0 1px 3px rgba(0,0,0,.12);border-radius:14px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;text-align:left;line-height:1.2;width:100%}
+.chipgrp .chip i{margin:3px 0 0;font-size:12px;font-weight:500}
+.chipgrp .drop{grid-column:1/-1}
 .chipgrp .chip i{color:#4a3a45;opacity:.85}
 .chipgrp .chip.co{background:#fff;border-color:var(--acc)}
 .chipgrp .chip.on{background:#2a1027;color:#fff;border-color:#ff8fb8;box-shadow:0 0 0 3px #ff8fb8}
