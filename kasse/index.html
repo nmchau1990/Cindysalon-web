@@ -105,6 +105,7 @@ header h1{display:flex;align-items:center;gap:10px}.hlogo{height:52px;width:auto
  .mtxt small{font-size:13px;font-weight:400;opacity:.8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
  body.posv main{padding-bottom:96px}
  .toast{bottom:96px}}
+.chipgrp .grp{margin-bottom:10px}.chipgrp h3{font-size:13px;font-weight:600;color:var(--acc);margin:0 0 4px;text-transform:none}.chipgrp .chips{margin-bottom:0}
 .sync{color:#f3d6e5;font-size:13px}
 .loginbox{max-width:420px;margin:6vh auto;display:flex;flex-direction:column;gap:12px}
 .loginbox label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--mut)}
@@ -159,7 +160,7 @@ details summary{cursor:pointer;min-height:32px}
       </div>
       <div>
         <h2>1. Chọn thợ / IČO</h2>
-        <div class="chips" id="chips"></div>
+        <div class="chipgrp" id="chips"></div>
         <div class="padw">
           <div>
             <h2>2. Nhập số tiền</h2>
@@ -201,7 +202,7 @@ details summary{cursor:pointer;min-height:32px}
   <section class="view" id="set">
     <div class="card scroll" style="margin-bottom:14px">
       <h2>Thợ và IČO</h2>
-      <table class="stack"><thead><tr><th>Tên</th><th>IČO</th><th>Email</th><th>Loại</th><th>Máy thẻ tự gửi EET (SumUp/KB)</th><th>EET OFF</th><th></th></tr></thead><tbody id="sW"></tbody></table>
+      <table class="stack"><thead><tr><th>Tên</th><th>Nhóm</th><th>IČO</th><th>Email</th><th>Loại</th><th>Máy thẻ tự gửi EET (SumUp/KB)</th><th>EET OFF</th><th></th></tr></thead><tbody id="sW"></tbody></table>
       <div class="bar" style="margin-top:10px"><button class="btn" id="addW">+ Thêm thợ</button></div>
       <p class="note">Ô IČO đỏ / dấu ⚠ là IČO không hợp lệ. Ngày 1 hàng tháng mỗi thợ có email sẽ nhận file tổng kết tháng trước. "Nghỉ" ẩn thợ khỏi màn thu ngân nhưng giữ lại lịch sử.</p>
     </div>
@@ -345,7 +346,14 @@ window.addEventListener('online',flush);setInterval(flush,60000);
 let cur={w:null,lines:[]},inp='',ccy='Kč';
 const actW=()=>W.filter(w=>w.active);
 const Wid=id=>W.find(w=>w.id===id);
-function renderChips(){$('#chips').innerHTML=actW().map(w=>`<button class="chip${w.type==='co'?' co':''}${cur.w===w.id?' on':''}" data-w="${esc(w.id)}">${esc(w.name)}<i>${w.ico?esc(w.ico)+(icoOk(w.ico)?'':' ⚠'):'chưa có IČO'}${SA[w.id]?' · Solo':''}${LIMIT>0&&(CT[w.id]||0)>=LIMIT?' · đủ thẻ':''}</i></button>`).join('')}
+const grpList=()=>{const g=SV.filter(x=>x.active).map(x=>x.name);if(!g.includes('Khác'))g.push('Khác');return g};
+function chip(w){return `<button class="chip${w.type==='co'?' co':''}${cur.w===w.id?' on':''}" data-w="${esc(w.id)}">${esc(w.name)}<i>${w.ico?esc(w.ico)+(icoOk(w.ico)?'':' ⚠'):'chưa có IČO'}${SA[w.id]?' · Solo':''}${LIMIT>0&&(CT[w.id]||0)>=LIMIT?' · đủ thẻ':''}</i></button>`}
+function renderChips(){const A=actW(),G=grpList(),out=[];
+  const co=A.filter(w=>w.type==='co');if(co.length)out.push(`<div class="grp"><h3>Công ty</h3><div class="chips">${co.map(chip).join('')}</div></div>`);
+  const rest=A.filter(w=>w.type!=='co');
+  G.forEach(g=>{const ws=rest.filter(w=>w.grp===g);if(ws.length)out.push(`<div class="grp"><h3>${esc(g)}</h3><div class="chips">${ws.map(chip).join('')}</div></div>`)});
+  const un=rest.filter(w=>!G.includes(w.grp));if(un.length)out.push(`<div class="grp"><h3>Chưa xếp nhóm</h3><div class="chips">${un.map(chip).join('')}</div></div>`);
+  $('#chips').innerHTML=out.join('')}
 function renderSvc(){$('#svc').innerHTML=SV.filter(s=>s.active).map(s=>`<button style="background:${/^#[0-9a-f]{6}$/i.test(s.color)?s.color:'#eee'}" data-s="${esc(s.id)}">${esc(s.name)}${+s.price>0?`<small>${fmt(s.price)}</small>`:''}</button>`).join('')}
 $('#pad').innerHTML=['7','8','9','4','5','6','1','2','3',',','0','⌫'].map(k=>`<button data-k="${k}">${k}</button>`).join('');
 function renderSlip(){const w=Wid(cur.w);
@@ -443,7 +451,7 @@ $('#rFrom').addEventListener('change',renderRep);$('#rTo').addEventListener('cha
 
 /* ---------- settings (owner) ---------- */
 function renderSet(){
-  $('#sW').innerHTML=W.map(w=>`<tr data-id="${esc(w.id)}" class="${w.active?'':'st'}"><td><input class="f" data-f="name" value="${esc(w.name)}"></td><td><input class="f" data-f="ico" inputmode="numeric" maxlength="8" placeholder="8 số" value="${esc(w.ico)}"${w.ico&&!icoOk(w.ico)?' style="border-color:#c62828;color:#c62828"':''}></td><td><input class="f" data-f="email" type="email" autocomplete="off" placeholder="email@..." value="${esc(w.email)}"></td><td><select class="f" data-f="type"><option value="osvc"${w.type==='osvc'?' selected':''}>Thợ živnost</option><option value="co"${w.type==='co'?' selected':''}>Công ty</option></select></td><td><input type="checkbox" data-f="sumup"${w.sumup?' checked':''} class="cb"></td><td><input type="checkbox" data-f="eet_off"${w.eet_off?' checked':''} class="cb"></td><td>${w.id==='co'?'':`<button class="btn g" data-act="${esc(w.id)}">${w.active?'Nghỉ':'Đi làm lại'}</button>`}</td></tr>`).join('');
+  const G=grpList();$('#sW').innerHTML=W.map(w=>`<tr data-id="${esc(w.id)}" class="${w.active?'':'st'}"><td><input class="f" data-f="name" value="${esc(w.name)}"></td><td>${w.type==='co'?'':`<select class="f" data-f="grp"><option value="">– chọn –</option>${G.map(g=>`<option${w.grp===g?' selected':''}>${esc(g)}</option>`).join('')}</select>`}</td><td><input class="f" data-f="ico" inputmode="numeric" maxlength="8" placeholder="8 số" value="${esc(w.ico)}"${w.ico&&!icoOk(w.ico)?' style="border-color:#c62828;color:#c62828"':''}></td><td><input class="f" data-f="email" type="email" autocomplete="off" placeholder="email@..." value="${esc(w.email)}"></td><td><select class="f" data-f="type"><option value="osvc"${w.type==='osvc'?' selected':''}>Thợ živnost</option><option value="co"${w.type==='co'?' selected':''}>Công ty</option></select></td><td><input type="checkbox" data-f="sumup"${w.sumup?' checked':''} class="cb"></td><td><input type="checkbox" data-f="eet_off"${w.eet_off?' checked':''} class="cb"></td><td>${w.id==='co'?'':`<button class="btn g" data-act="${esc(w.id)}">${w.active?'Nghỉ':'Đi làm lại'}</button>`}</td></tr>`).join('');
   $('#sS').innerHTML=SV.filter(s=>s.active).map(s=>`<tr data-id="${esc(s.id)}"><td><input class="f" data-f="name" value="${esc(s.name)}"></td><td><input type="color" data-f="color" value="${/^#[0-9a-f]{6}$/i.test(s.color)?s.color:'#eeeeee'}" class="col"></td><td class="n"><input class="f" type="number" min="0" data-f="price" value="${+s.price||0}" style="max-width:140px;text-align:right"></td><td><button class="btn g" data-rm="${esc(s.id)}">Xóa</button></td></tr>`).join('');
   renderSu();
   $('#rate').value=RATE;$('#climit').value=LIMIT;const lb=ls.get('kasse-lastbk',0);$('#lastBk').textContent=lb?'Lần tải file sao lưu gần nhất trên máy này: '+new Date(lb).toLocaleString('cs-CZ'):'Chưa tải file sao lưu lần nào trên máy này.'}
@@ -466,7 +474,7 @@ $('#sW').addEventListener('change',async e=>{const tr=e.target.closest('tr'),f=e
   if(await save('workers',w,{[f]:v,updated_at:new Date().toISOString()}))toast('Đã lưu')});
 $('#sW').addEventListener('click',async e=>{const b=e.target.closest('[data-act]');if(!b)return;const w=Wid(b.dataset.act);await save('workers',w,{active:!w.active});renderSet()});
 $('#addW').addEventListener('click',async()=>{const name=await ask('Tên thợ mới:',true);if(!name)return;
-  const row={id:'t'+uid(),name:name.trim(),ico:'',email:'',type:'osvc',sumup:true,eet_off:false,active:true,sort:W.length+1};
+  const row={id:'t'+uid(),name:name.trim(),grp:'',ico:'',email:'',type:'osvc',sumup:true,eet_off:false,active:true,sort:W.length+1};
   const {error}=await sb.from('workers').insert(row);if(error){toast(error.message);return}W.push(row);renderSet();renderChips();fillWSel()});
 $('#sS').addEventListener('change',async e=>{const tr=e.target.closest('tr'),f=e.target.dataset.f;if(!f)return;const s=SV.find(x=>x.id===tr.dataset.id);
   const v=f==='price'?Math.max(0,+e.target.value||0):e.target.value.trim();if(await save('services',s,{[f]:v}))toast('Đã lưu')});
