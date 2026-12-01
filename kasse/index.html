@@ -247,7 +247,7 @@ details summary{cursor:pointer;min-height:32px}
       <h2>Thợ và IČO</h2>
       <table class="stack"><thead><tr><th>Tên</th><th>Nhóm</th><th>IČO</th><th>Email</th><th>Doanh thu năm nay trước khi dùng app (Kč)</th><th>Loại</th><th>Máy thẻ tự gửi EET (SumUp/KB)</th><th>EET OFF</th><th></th></tr></thead><tbody id="sW"></tbody></table>
       <div class="bar" style="margin-top:10px"><button class="btn" id="addW">+ Thêm thợ</button></div>
-      <p class="note">Ô IČO đỏ / dấu ⚠ là IČO không hợp lệ. Ngày 1 hàng tháng mỗi thợ có email sẽ nhận file tổng kết tháng trước. "Nghỉ" ẩn thợ khỏi màn thu ngân nhưng giữ lại lịch sử.</p>
+      <p class="note"><b>Gõ xong bấm Enter (hoặc chạm ra ngoài) là tự lưu</b>, ô viền xanh = đã lưu. Ô IČO đỏ / dấu ⚠ là IČO không hợp lệ. Ngày 1 hàng tháng mỗi thợ có email sẽ nhận file tổng kết tháng trước. "Nghỉ" ẩn thợ khỏi màn thu ngân nhưng giữ lại lịch sử.</p>
     </div>
     <div class="card scroll" style="margin-bottom:14px">
       <h2>Dịch vụ</h2>
@@ -587,10 +587,11 @@ $('#eetBody').addEventListener('click',async e=>{const tr=e.target.closest('tr')
   else if(e.target.closest('[data-er]')){if(!(await ask('Gỡ EET của thợ này? Chứng chỉ sẽ bị xóa khỏi server.')))return;await fnEet({action:'remove',worker_id:id});renderEet()}}catch(err){toast(err.message)}});
 async function save(table,row,patch){Object.assign(row,patch);const {error}=await sb.from(table).update(patch).eq('id',row.id);if(error){toast('Không lưu được: '+error.message);return false}ls.set('kasse-cfg',{W,SV,RATE});renderChips();renderSvc();fillWSel();return true}
 $('#sW').addEventListener('change',async e=>{const tr=e.target.closest('tr'),f=e.target.dataset.f;if(!f)return;const w=Wid(tr.dataset.id);
-  let v=e.target.type==='checkbox'?e.target.checked:e.target.value.trim();if(f==='opening_turnover'){v=Math.max(0,+v||0);w.opening_year=new Date().getFullYear()}
+  let v=e.target.type==='checkbox'?e.target.checked:e.target.value.trim();if(f==='email'){v=v.toLowerCase();e.target.value=v}if(f==='opening_turnover'){v=Math.max(0,+v||0);w.opening_year=new Date().getFullYear()}
   if(f==='ico'&&v&&!icoOk(v))toast('IČO này không hợp lệ, sếp kiểm tra lại');
   if(f==='email'&&v&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){toast('Email chưa đúng định dạng');return}
-  if(await save('workers',w,{[f]:v,...(f==='opening_turnover'?{opening_year:w.opening_year}:{}),updated_at:new Date().toISOString()})){toast('Đã lưu');if(f==='opening_turnover'){await loadCT();renderSlip()}}});
+  if(await save('workers',w,{[f]:v,...(f==='opening_turnover'?{opening_year:w.opening_year}:{}),updated_at:new Date().toISOString()})){toast('Đã lưu ✓');e.target.style.borderColor='#2e7d32';setTimeout(()=>e.target.style.borderColor='',1500);if(f==='opening_turnover'){await loadCT();renderSlip()}}});
+$('#sW').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input.f')){e.preventDefault();e.target.blur()}});
 $('#sW').addEventListener('click',async e=>{const b=e.target.closest('[data-act]');if(!b)return;const w=Wid(b.dataset.act);await save('workers',w,{active:!w.active});renderSet()});
 $('#addW').addEventListener('click',async()=>{const name=await ask('Tên thợ mới:',true);if(!name)return;
   const row={id:'t'+uid(),name:name.trim(),grp:'',ico:'',email:'',type:'osvc',sumup:true,eet_off:false,active:true,sort:W.length+1};
