@@ -124,6 +124,7 @@ header h1{display:flex;align-items:center;gap:10px}.hlogo{height:52px;width:auto
 @media(min-width:601px){table:has(#sW){min-width:1180px}
  #sW [data-f=name]{min-width:220px}#sW [data-f=grp]{min-width:120px}#sW [data-f=ico]{min-width:110px}#sW [data-f=email]{min-width:210px}#sW [data-f=opening_turnover]{min-width:120px}#sW [data-f=type]{min-width:130px}}
 .certwarn{background:#b71c1c;color:#fff;padding:10px max(3vw,12px);font-weight:600;font-size:15px}.certwarn[hidden]{display:none}
+.toast.big{top:50%;bottom:auto;transform:translate(-50%,-50%);font-size:clamp(24px,4vw,34px);font-weight:700;padding:28px 36px;border-radius:20px;background:#2e7d32;text-align:center;white-space:pre-line;line-height:1.35;box-shadow:0 12px 40px rgba(0,0,0,.35);min-width:min(520px,90vw)}
 .sync{color:#f3d6e5;font-size:13px}
 .loginbox{max-width:420px;margin:6vh auto;display:flex;flex-direction:column;gap:12px}
 .loginbox label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--mut)}
@@ -307,7 +308,7 @@ const dayKey=d=>{const x=new Date(d);return x.getFullYear()+'-'+String(x.getMont
 const icoOk=s=>{if(!/^\d{8}$/.test(s))return false;let w=0;for(let i=0;i<7;i++)w+=+s[i]*(8-i);return (11-w%11)%10===+s[7]};
 const ls={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const buzz=(el)=>{try{navigator.vibrate&&navigator.vibrate(25)}catch(e){}if(el){el.classList.remove('hit');void el.offsetWidth;el.classList.add('hit')}};
-const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2600)};
+const toast=(m,big)=>{const t=$('#toast');t.textContent=m;t.classList.toggle('big',!!big);t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),big?3500:2600)};
 function ask(text,withInput){return new Promise(res=>{$('#mText').textContent=text;const i=$('#mInput');i.hidden=!withInput;i.value='';$('#modal').hidden=false;if(withInput)i.focus();
   const done=v=>{$('#modal').hidden=true;$('#mYes').onclick=$('#mNo').onclick=null;res(v)};$('#mYes').onclick=()=>done(withInput?i.value:true);$('#mNo').onclick=()=>done(null)})}
 
@@ -433,7 +434,7 @@ async function pay(method){const w=Wid(cur.w);
   if(method==='card'&&SA[w.id]){cardFlow(t,w);return}
   if(method==='card')afterCard(w,t.total);afterPay(w,t.total,method);
   delete t._override;QUEUE.push(t);saveQ();LOCAL.push(t);saveL();flush();
-  toast(`Đã lưu ${fmt(t.total)} cho ${w.name}`);cur={w:null,lines:[]};renderChips();renderSlip()}
+  toast(`✓ Đã thanh toán ${method==='cash'?'TIỀN MẶT':'THẺ'}\n${fmt(t.total)} · ${w.name}`,true);cur={w:null,lines:[]};renderChips();renderSlip()}
 async function afterPay(w,amt,method){const m=MT[w.id]||(MT[w.id]={cash:0,card:0,year:0});const before=m.year;m[method]+=amt;m.year+=amt;
   if(w.type!=='co'&&DPH>0){for(const th of [1,0.9,0.8]){if(before<DPH*th&&m.year>=DPH*th){renderSlip();await ask(th>=1?`⚠ ${w.name} đã vượt ${fmt(DPH)} doanh thu năm nay (${fmt(m.year)}). Theo luật phải đăng ký DPH, sếp báo kế toán ngay.`:`⚠ ${w.name} đã đạt ${Math.round(th*100)}% giới hạn DPH năm nay: ${fmt(m.year)} / ${fmt(DPH)}. Còn ${fmt(DPH-m.year)}.`);break}}}
   renderSlip()}
@@ -473,7 +474,7 @@ async function cardFlow(t,w){
   $('#cwTitle').textContent='Mời khách chạm thẻ';
   const id=t.id;let n=0;cw={id,stop:false};
   const done=(st,msg)=>{cw.stop=true;
-    if(st==='successful'){$('#cardWait').hidden=true;LOCAL.push(t);saveL();toast(`Đã thanh toán thẻ ${fmt(t.total)} cho ${w.name}`);cur={w:null,lines:[]};renderChips();renderSlip();renderHisIfOpen();afterCard(w,t.total);afterPay(w,t.total,'card')}
+    if(st==='successful'){$('#cardWait').hidden=true;LOCAL.push(t);saveL();toast(`✓ Đã thanh toán THẺ\n${fmt(t.total)} · ${w.name}`,true);cur={w:null,lines:[]};renderChips();renderSlip();renderHisIfOpen();afterCard(w,t.total);afterPay(w,t.total,'card')}
     else{$('#cwTitle').textContent=st==='cancelled'?'Đã hủy thanh toán':'Thanh toán không thành công';$('#cwMsg').textContent=(msg||'')+' Bill vẫn giữ nguyên, sếp có thể thử lại.';$('#cwCancel').hidden=true;$('#cwClose').hidden=false;
       t.id=uid()+DEV.slice(-4)}};
   const tick=async()=>{if(cw.stop||cw.id!==id)return;n++;
