@@ -138,7 +138,7 @@ details summary{cursor:pointer;min-height:32px}
         <div class="tot"><span>Tổng cộng</span><b id="tot">0 Kč</b></div>
         <div class="pay">
           <button class="cash" id="pCash">Tiền mặt</button>
-          <button class="cardp" id="pCard">Thẻ (SumUp)</button>
+          <button class="cardp" id="pCard">Thẻ</button>
           <button class="clr" id="pClr">Xóa bill</button>
         </div>
       </div>
@@ -186,7 +186,7 @@ details summary{cursor:pointer;min-height:32px}
   <section class="view" id="set">
     <div class="card scroll" style="margin-bottom:14px">
       <h2>Thợ và IČO</h2>
-      <table class="stack"><thead><tr><th>Tên</th><th>IČO</th><th>Email</th><th>Loại</th><th>Thẻ đã gửi EET qua SumUp</th><th>EET OFF</th><th></th></tr></thead><tbody id="sW"></tbody></table>
+      <table class="stack"><thead><tr><th>Tên</th><th>IČO</th><th>Email</th><th>Loại</th><th>Máy thẻ tự gửi EET (SumUp/KB)</th><th>EET OFF</th><th></th></tr></thead><tbody id="sW"></tbody></table>
       <div class="bar" style="margin-top:10px"><button class="btn" id="addW">+ Thêm thợ</button></div>
       <p class="note">Ô IČO đỏ / dấu ⚠ là IČO không hợp lệ. Ngày 1 hàng tháng mỗi thợ có email sẽ nhận file tổng kết tháng trước. "Nghỉ" ẩn thợ khỏi màn thu ngân nhưng giữ lại lịch sử.</p>
     </div>
@@ -341,7 +341,7 @@ function pay(method){const w=Wid(cur.w);
 $('#pCash').addEventListener('click',()=>pay('cash'));$('#pCard').addEventListener('click',()=>pay('card'));
 
 /* ---------- history ---------- */
-const eetTag=t=>t.storno?'<span class="tag t-st">Đã hủy</span>':t._q?'<span class="tag t-cho">Chưa lên server</span>':({cho:'<span class="tag t-cho">Chờ gửi EET</span>',sumup:'<span class="tag t-sumup">Qua SumUp</span>',off:'<span class="tag t-off">EET OFF</span>',sent:'<span class="tag t-sumup">Đã gửi EET</span>',error:'<span class="tag t-st">Lỗi EET</span>'}[t.eet]||'');
+const eetTag=t=>t.storno?'<span class="tag t-st">Đã hủy</span>':t._q?'<span class="tag t-cho">Chưa lên server</span>':({cho:'<span class="tag t-cho">Chờ gửi EET</span>',sumup:'<span class="tag t-sumup">Qua máy thẻ</span>',off:'<span class="tag t-off">EET OFF</span>',sent:'<span class="tag t-sumup">Đã gửi EET</span>',error:'<span class="tag t-st">Lỗi EET</span>'}[t.eet]||'');
 function fillWSel(){const v=$('#hW').value;$('#hW').innerHTML='<option value="">Tất cả</option>'+W.map(w=>`<option value="${esc(w.id)}">${esc(w.name)}</option>`).join('');$('#hW').value=v}
 $('#hDate').value=dayKey(Date.now());
 const renderHisIfOpen=()=>{if($('#his').classList.contains('on'))renderHis()};
