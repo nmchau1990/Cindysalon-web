@@ -186,7 +186,7 @@ details summary{cursor:pointer;min-height:32px}
           <div>
             <h2>3. Bấm dịch vụ</h2>
             <div class="svc" id="svc"></div>
-            <p class="hint">Gõ số tiền rồi bấm dịch vụ để thêm vào bill. Dịch vụ có giá mặc định thì bấm thẳng.</p>
+            <p class="hint">Gõ số tiền rồi bấm Tiền mặt / Thẻ là xong. Muốn ghi rõ dịch vụ thì gõ số tiền rồi bấm nút dịch vụ.</p>
           </div>
         </div>
       </div>
@@ -411,6 +411,7 @@ $('#svc').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!
 $('#lines').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;cur.lines.splice(+b.dataset.del,1);renderSlip()});
 $('#pClr').addEventListener('click',()=>{cur.lines=[];inp='';showInp();renderSlip()});
 async function pay(method){const w=Wid(cur.w);
+  {const amt=parseFloat((inp||'').replace(',','.'));if(amt>0){const c=ccy;cur.lines.push({name:'Dịch vụ',orig:amt,ccy:c,czk:Math.round((c==='€'?amt*RATE:amt)*100)/100});inp='';showInp();renderSlip()}}
   if(!w){toast('Chưa chọn thợ / IČO');return} if(!cur.lines.length){toast('Bill chưa có dịch vụ');return}
   const now=new Date();
   const t={id:uid()+DEV.slice(-4),ts:now.toISOString(),day:dayKey(now),worker_id:w.id,worker_name:w.name,ico:w.ico,lines:cur.lines,
