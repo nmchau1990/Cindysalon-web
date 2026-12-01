@@ -2,5 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /tools/
 Disallow: /kasse/
+Disallow: /kassa/
 
 Sitemap: https://cindysalon.at/sitemap.xml
