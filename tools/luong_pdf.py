@@ -1,5 +1,5 @@
 """Bảng lương thực nhận tháng cho 1 thợ (số từ sổ NAM <năm>.xlsx).
-Usage: python3 luong_pdf.py data.json out.pdf img/logo.png
+Usage: python3 luong_pdf.py data.json out.pdf   (không logo, không tên tiệm)
 data.json: {"name","group","month":"YYYY-MM",
             "days":{"1":163,"2":0.5,...},          # € theo ngày; 0/trống = nghỉ, 0.5 = nghỉ nửa ngày
             "revenue":4065,
@@ -18,7 +18,7 @@ from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib import colors
 from reportlab.lib.units import mm
 
-d = json.load(open(sys.argv[1])); out = sys.argv[2]; logo_path = sys.argv[3]
+d = json.load(open(sys.argv[1])); out = sys.argv[2]
 F = '/usr/share/fonts/truetype/dejavu/'
 pdfmetrics.registerFont(TTFont('D', F + 'DejaVuSans.ttf')); pdfmetrics.registerFont(TTFont('DB', F + 'DejaVuSans-Bold.ttf'))
 def P(f='D', sz=10, c=colors.black): return ParagraphStyle('x', fontName=f, fontSize=sz, leading=sz * 1.35, textColor=c)
@@ -48,12 +48,9 @@ else:
     note = f"{r*100:g}% × {eur(rev)} = {eur(salary)}"
 
 doc = SimpleDocTemplate(out, pagesize=A4, leftMargin=18*mm, rightMargin=18*mm, topMargin=15*mm, bottomMargin=15*mm,
-                        title=f"Lương {m:02d}/{y} – {d['name']}", author='Cindy Salon')
+                        title=f"Lương {m:02d}/{y} – {d['name']}", author='')
 e = []
-hd = Table([[Image(logo_path, width=28*mm, height=25*mm),
-             [Paragraph(f'Bảng lương tháng {m:02d}/{y}', P('DB', 15, pink)), Paragraph('Doanh thu thực tế & lương thực nhận', P())]]],
-           colWidths=[32*mm, 142*mm])
-hd.setStyle(TableStyle([('VALIGN', (0, 0), (-1, -1), 'MIDDLE')])); e += [hd, Spacer(1, 7*mm)]
+e += [Paragraph(f'Bảng lương tháng {m:02d}/{y}', P('DB', 16, pink)), Spacer(1, 7*mm)]
 info = Table([['Thợ', d['name']], ['Nhóm', d.get('group') or ''], ['Kỳ', f"01.{m:02d}.{y} – {last:02d}.{m:02d}.{y}"]], colWidths=[30*mm, 144*mm])
 info.setStyle(TableStyle([('FONT', (0, 0), (-1, -1), 'D', 10), ('FONT', (1, 0), (1, 0), 'DB', 10), ('TEXTCOLOR', (0, 0), (0, -1), colors.grey), ('BOTTOMPADDING', (0, 0), (-1, -1), 3)]))
 e += [info, Spacer(1, 6*mm)]
@@ -88,5 +85,5 @@ s.setStyle(TableStyle([('FONT', (0, 0), (-1, -1), 'D', 11), ('FONT', (0, -1), (-
 e += [s]
 e += [Spacer(1, 2*mm), Paragraph('Cách tính: ' + note, P(sz=9, c=colors.grey))]
 for n in d.get('notes') or []: e += [Spacer(1, 2*mm), Paragraph('• ' + n, P(sz=9.5))]
-e += [Spacer(1, 10*mm), Paragraph('Số liệu theo sổ doanh thu của Cindy Salon. Đây là doanh thu thực tế để tính lương, khác với bản tổng kết khai thuế (EET). Có sai sót xin báo lại chủ tiệm.', P(sz=8.5, c=colors.grey))]
+e += [Spacer(1, 10*mm), Paragraph('Có sai sót xin báo lại.', P(sz=8.5, c=colors.grey))]
 doc.build(e); print(json.dumps({'file': out, 'work': work, 'off': off, 'revenue': rev, 'salary': salary}, ensure_ascii=False))
