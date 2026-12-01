@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Kasse">
+<meta name="theme-color" content="#2a1027">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" href="/favicon.png">
+<title>Cindy Salon Kasse</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f1f4,#170f16);--card:light-dark(#fff,#231821);--ink:light-dark(#241622,#f3e9f0);--mut:light-dark(#7a6574,#b59fb0);--line:light-dark(#e8dce4,#3a2a36);--acc:#c2185b;--acc2:light-dark(#fde4ee,#4a1d33);--ok:#2e7d32;--warn:#b26a00}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+header{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding:12px max(3vw,12px);background:#2a1027;color:#fff}
+header h1{font-size:20px;margin:0;font-weight:700;margin-inline-end:auto}
+header h1 span{color:#ff8fb8;font-weight:500}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav button{background:transparent;color:#f3d6e5;border:0;padding:10px 14px;border-radius:10px;font:inherit;font-weight:500;cursor:pointer;min-height:44px}
+nav button.on{background:#c2185b;color:#fff}
+main{padding:16px max(3vw,12px);max-width:1400px;margin:0 auto}
+.view{display:none}.view.on{display:block}
+button,input,select{font:inherit;font-size:16px}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #ff8fb8;outline-offset:2px}
+.pos{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.slip{display:flex;flex-direction:column;min-height:520px}
+.who{display:flex;justify-content:space-between;gap:8px;align-items:baseline;border-bottom:1px dashed var(--line);padding-bottom:10px}
+.who b{font-size:20px}.who small{color:var(--mut)}
+.lines{flex:1;overflow:auto;margin:8px 0}
+.ln{display:grid;grid-template-columns:minmax(0,1fr) auto 40px;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.ln .p{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ln button{border:0;background:var(--acc2);color:var(--acc);border-radius:8px;height:36px;font-weight:700}
+.empty{color:var(--mut);padding:24px 0;text-align:center}
+.tot{display:flex;justify-content:space-between;align-items:baseline;font-size:15px;color:var(--mut)}
+.tot b{font-size:clamp(28px,4vw,40px);color:var(--acc);white-space:nowrap;font-variant-numeric:tabular-nums}
+.pay{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.pay button{min-height:64px;border:0;border-radius:12px;color:#fff;font-weight:700;font-size:18px}
+.cash{background:#2e7d32}.cardp{background:#1565c0}
+.clr{grid-column:1/-1;min-height:44px!important;background:var(--line)!important;color:var(--ink)!important;font-size:15px!important;font-weight:500!important}
+h2{font-size:14px;font-weight:600;color:var(--mut);margin:0 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;min-height:44px;font-weight:500}
+.chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.chip.co{border-color:var(--acc)}
+.chip i{font-style:normal;font-size:12px;opacity:.75;margin-inline-start:4px}
+.svc{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;margin-bottom:14px}
+.svc button{min-height:64px;border:0;border-radius:12px;font-weight:600;color:#241622;padding:6px;line-height:1.2}
+.svc small{display:block;font-weight:400;font-size:13px;opacity:.8}
+.padw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.disp{display:flex;gap:8px;margin-bottom:8px}
+.disp output{flex:1;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:28px;font-weight:600;text-align:right;font-variant-numeric:tabular-nums;min-height:56px}
+.cur{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.cur button{border:0;background:var(--card);color:var(--ink);width:56px;font-weight:700}
+.cur button.on{background:var(--acc);color:#fff}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.pad button{min-height:56px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;font-size:22px;font-weight:600}
+.hint{font-size:14px;color:var(--mut);margin:6px 0 0}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:end;margin-bottom:12px}
+.bar label{display:flex;flex-direction:column;font-size:13px;color:var(--mut);gap:2px}
+.bar input,.bar select,.f{min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);padding:6px 10px}
+.btn{min-height:44px;border:0;border-radius:10px;background:var(--acc);color:#fff;padding:0 16px;font-weight:600}
+.btn.g{background:var(--line);color:var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-size:13px;color:var(--mut);font-weight:600;border-bottom:1px solid var(--line);padding:8px 6px}
+td{border-bottom:1px solid var(--line);padding:8px 6px;vertical-align:middle}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.st td{text-decoration:line-through;color:var(--mut)}
+.tag{display:inline-block;border-radius:6px;padding:2px 8px;font-size:13px;font-weight:600;white-space:nowrap}
+.t-cho{background:#fff3cd;color:#7a4d00}.t-sumup{background:#dbeafe;color:#1e3a8a}.t-off{background:#e5e7eb;color:#374151}.t-st{background:#fde2e2;color:#991b1b}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:14px}
+.kpi div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.kpi small{color:var(--mut);font-size:13px}.kpi b{display:block;font-size:clamp(20px,3vw,28px);white-space:nowrap}
+.mb{height:8px;border-radius:4px;background:var(--acc);min-width:2px}
+.scroll{overflow-x:auto}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#2a1027;color:#fff;padding:12px 18px;border-radius:12px;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw;z-index:9}
+.toast.on{opacity:1}
+.note{font-size:14px;color:var(--mut);margin:8px 0 0}
+textarea{width:100%;min-height:120px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);padding:8px;font:13px/1.4 ui-monospace,monospace}
+.f{width:100%}
+@media(max-width:900px){.pos{grid-template-columns:minmax(0,1fr)}.slip{order:2;min-height:0}}
+@media(max-width:600px){.padw{grid-template-columns:minmax(0,1fr)}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+
+nav[hidden]{display:none}
+.sync{color:#f3d6e5;font-size:13px}
+.loginbox{max-width:420px;margin:6vh auto;display:flex;flex-direction:column;gap:12px}
+.loginbox label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--mut)}
+.own{display:none}body.owner .own{display:inline-block}
+#logout{opacity:.8}
+.cb{width:24px;height:24px}.col{width:56px;height:44px;border:0;background:none}
+.modal{position:fixed;inset:0;background:rgba(20,8,18,.55);display:grid;place-items:center;padding:16px;z-index:20}
+.modal[hidden]{display:none}.modal .card{max-width:420px;width:100%}
+details summary{cursor:pointer;min-height:32px}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header>
+  <h1>Cindy Salon <span>Kasse</span></h1>
+  <small id="sync" class="sync"></small>
+  <nav id="nav" hidden>
+    <button data-v="pos" class="on">Thu ngân</button>
+    <button data-v="his">Lịch sử</button>
+    <button data-v="rep" class="own">Báo cáo</button>
+    <button data-v="set" class="own">Cài đặt</button>
+    <button data-v="acc" class="own">Tài khoản</button>
+    <button id="logout">Thoát</button>
+  </nav>
+</header>
+<main>
+  <section class="view on" id="login">
+    <form class="card loginbox" id="fLogin">
+      <h2 style="font-size:20px;color:var(--ink)">Đăng nhập</h2>
+      <label>Tên đăng nhập hoặc email<input class="f" id="lUser" autocomplete="username" autocapitalize="none" required></label>
+      <label>Mật khẩu<input class="f" id="lPass" type="password" autocomplete="current-password" required></label>
+      <button class="btn" type="submit">Đăng nhập</button>
+      <p class="note" id="lMsg"></p>
+      <details class="note"><summary>Lần đầu: chủ tiệm tạo tài khoản</summary>
+        <p>Chỉ email của chủ tiệm mới được quyền quản lý. Sau khi tạo, mở email xác nhận rồi quay lại đăng nhập.</p>
+        <button class="btn g" type="button" id="signup">Tạo tài khoản chủ với email & mật khẩu ở trên</button>
+      </details>
+    </form>
+  </section>
+
+  <section class="view" id="pos">
+    <div class="pos">
+      <div class="card slip">
+        <div class="who"><div><small>Thu cho</small><br><b id="wName">Chưa chọn thợ</b></div><small id="wIco"></small></div>
+        <div class="lines" id="lines"></div>
+        <div class="tot"><span>Tổng cộng</span><b id="tot">0 Kč</b></div>
+        <div class="pay">
+          <button class="cash" id="pCash">Tiền mặt</button>
+          <button class="cardp" id="pCard">Thẻ (SumUp)</button>
+          <button class="clr" id="pClr">Xóa bill</button>
+        </div>
+      </div>
+      <div>
+        <h2>1. Chọn thợ / IČO</h2>
+        <div class="chips" id="chips"></div>
+        <div class="padw">
+          <div>
+            <h2>2. Nhập số tiền</h2>
+            <div class="disp"><output id="disp">0</output><div class="cur"><button data-c="Kč" class="on">Kč</button><button data-c="€">€</button></div></div>
+            <div class="pad" id="pad"></div>
+          </div>
+          <div>
+            <h2>3. Bấm dịch vụ</h2>
+            <div class="svc" id="svc"></div>
+            <p class="hint">Gõ số tiền rồi bấm dịch vụ để thêm vào bill. Dịch vụ có giá mặc định thì bấm thẳng.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="his">
+    <div class="bar">
+      <label>Ngày<input type="date" id="hDate"></label>
+      <label>Thợ<select id="hW"></select></label>
+    </div>
+    <div class="card scroll"><table class="stack"><thead><tr><th>Giờ</th><th>Thợ</th><th>IČO</th><th>Dịch vụ</th><th class="n">Số tiền</th><th>Thanh toán</th><th>EET</th><th></th></tr></thead><tbody id="hBody"></tbody></table></div>
+    <p class="note" id="hNote"></p>
+  </section>
+
+  <section class="view" id="rep">
+    <div class="bar">
+      <label>Từ ngày<input type="date" id="rFrom"></label>
+      <label>Đến ngày<input type="date" id="rTo"></label>
+      <button class="btn g" data-q="today">Hôm nay</button>
+      <button class="btn g" data-q="month">Tháng này</button>
+      <button class="btn g" data-q="last">Tháng trước</button>
+    </div>
+    <div class="kpi" id="kpi"></div>
+    <div class="card scroll"><table class="stack"><thead><tr><th>Thợ</th><th>IČO</th><th class="n">Số bill</th><th class="n">Tiền mặt</th><th class="n">Thẻ</th><th class="n">Tổng</th><th>Tỷ trọng</th></tr></thead><tbody id="rBody"></tbody></table></div>
+    <p class="note">Tiền nhập bằng € được đổi sang Kč theo tỷ giá trong Cài đặt. Bill đã hủy không được tính.</p>
+  </section>
+
+  <section class="view" id="set">
+    <div class="card scroll" style="margin-bottom:14px">
+      <h2>Thợ và IČO</h2>
+      <table class="stack"><thead><tr><th>Tên</th><th>IČO</th><th>Email</th><th>Loại</th><th>Thẻ đã gửi EET qua SumUp</th><th>EET OFF</th><th></th></tr></thead><tbody id="sW"></tbody></table>
+      <div class="bar" style="margin-top:10px"><button class="btn" id="addW">+ Thêm thợ</button></div>
+      <p class="note">Ô IČO đỏ / dấu ⚠ là IČO không hợp lệ. Ngày 1 hàng tháng mỗi thợ có email sẽ nhận file tổng kết tháng trước. "Nghỉ" ẩn thợ khỏi màn thu ngân nhưng giữ lại lịch sử.</p>
+    </div>
+    <div class="card scroll" style="margin-bottom:14px">
+      <h2>Dịch vụ</h2>
+      <table class="stack"><thead><tr><th>Tên dịch vụ</th><th>Màu nút</th><th class="n">Giá mặc định (Kč, 0 = tự nhập)</th><th></th></tr></thead><tbody id="sS"></tbody></table>
+      <div class="bar" style="margin-top:10px"><button class="btn" id="addS">+ Thêm dịch vụ</button></div>
+    </div>
+    <div class="card" style="margin-bottom:14px">
+      <h2>Tỷ giá</h2>
+      <div class="bar"><label>1 € = ? Kč<input type="number" step="0.01" id="rate"></label></div>
+    </div>
+    <div class="card">
+      <h2>Sao lưu</h2>
+      <p class="note" style="margin-top:0">Dữ liệu nằm trên server riêng của tiệm (Supabase, Frankfurt). Mỗi máy thu ngân còn giữ bản sao các bill mình nhập 90 ngày gần nhất. Nên tải file sao lưu về điện thoại mỗi tuần.</p>
+      <p class="note" id="lastBk"></p>
+      <div class="bar"><button class="btn" id="dlJ">Tải file sao lưu (toàn bộ)</button><button class="btn g" id="dlC">Tải file Excel (CSV)</button></div>
+    </div>
+  </section>
+
+  <section class="view" id="acc">
+    <div class="card scroll" style="margin-bottom:14px">
+      <h2>Tài khoản đăng nhập</h2>
+      <table class="stack"><thead><tr><th>Tên</th><th>Đăng nhập</th><th>Quyền</th><th></th></tr></thead><tbody id="uBody"></tbody></table>
+    </div>
+    <form class="card" id="fNewU" style="margin-bottom:14px">
+      <h2>Thêm tài khoản thu ngân</h2>
+      <div class="bar">
+        <label>Tên hiển thị<input class="f" id="nuName" placeholder="Quầy 1"></label>
+        <label>Tên đăng nhập<input class="f" id="nuLogin" placeholder="quay1" autocapitalize="none" required></label>
+        <label>Mật khẩu (ít nhất 8 ký tự)<input class="f" id="nuPass" type="text" autocomplete="new-password" required minlength="8"></label>
+        <button class="btn" type="submit">Tạo</button>
+      </div>
+      <p class="note">Thu ngân chỉ nhập bill và xem bill hôm nay, hôm qua. Không xem được báo cáo, cài đặt, tài khoản.</p>
+    </form>
+    <form class="card" id="fMyPw">
+      <h2>Đổi mật khẩu của sếp</h2>
+      <div class="bar"><label>Mật khẩu mới<input class="f" id="myPw" type="password" autocomplete="new-password" minlength="8" required></label><button class="btn" type="submit">Đổi</button></div>
+    </form>
+  </section>
+</main>
+<div class="toast" id="toast"></div>
+<div class="modal" id="modal" hidden><div class="card"><p id="mText"></p><input class="f" id="mInput" hidden><div class="bar" style="margin-top:12px;justify-content:flex-end"><button class="btn g" id="mNo">Thôi</button><button class="btn" id="mYes">Đồng ý</button></div></div></div>
+
+<script src="supabase.js?v=2.45.4"></script>
+<script>
+{
+const SB_URL='https://oormotgmpuzmmgggsyxk.supabase.co';
+const SB_KEY='sb_publishable_Uv11r318m9CG8JLqkH0B1A_ttldqwAe';
+const DOMAIN='kasse.cindysalon.at';
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const fmt=n=>Math.round(+n||0).toLocaleString('cs-CZ')+' Kč';
+const dayKey=d=>{const x=new Date(d);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
+const icoOk=s=>{if(!/^\d{8}$/.test(s))return false;let w=0;for(let i=0;i<7;i++)w+=+s[i]*(8-i);return (11-w%11)%10===+s[7]};
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2600)};
+function ask(text,withInput){return new Promise(res=>{$('#mText').textContent=text;const i=$('#mInput');i.hidden=!withInput;i.value='';$('#modal').hidden=false;if(withInput)i.focus();
+  const done=v=>{$('#modal').hidden=true;$('#mYes').onclick=$('#mNo').onclick=null;res(v)};$('#mYes').onclick=()=>done(withInput?i.value:true);$('#mNo').onclick=()=>done(null)})}
+
+const sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true}});
+let ROLE=null,ME=null,W=[],SV=[],RATE=25;
+let DEV=ls.get('kasse-dev',null);if(!DEV){DEV='d'+uid();ls.set('kasse-dev',DEV)}
+let QUEUE=ls.get('kasse-queue',[]);           // bills not yet on server
+let LOCAL=ls.get('kasse-local',[]);           // this device's copy (90 days)
+const saveQ=()=>ls.set('kasse-queue',QUEUE);
+const saveL=()=>{const cut=dayKey(Date.now()-90*864e5);LOCAL=LOCAL.filter(t=>t.day>=cut);ls.set('kasse-local',LOCAL)};
+
+/* ---------- auth ---------- */
+const toEmail=u=>u.includes('@')?u.trim():u.trim().toLowerCase()+'@'+DOMAIN;
+$('#fLogin').addEventListener('submit',async e=>{e.preventDefault();$('#lMsg').textContent='Đang đăng nhập…';
+  const {error}=await sb.auth.signInWithPassword({email:toEmail($('#lUser').value),password:$('#lPass').value});
+  $('#lMsg').textContent=error?(/fetch|network/i.test(error.message)||!error.status?'Không kết nối được server, kiểm tra mạng.':/confirm/i.test(error.message)?'Email chưa xác nhận, sếp mở email và bấm link xác nhận trước.':'Sai tên đăng nhập hoặc mật khẩu.'):''; if(!error)start()});
+$('#signup').addEventListener('click',async()=>{const email=$('#lUser').value.trim(),pw=$('#lPass').value;
+  if(!email.includes('@')||pw.length<8){$('#lMsg').textContent='Nhập email của sếp và mật khẩu ít nhất 8 ký tự ở trên.';return}
+  const {data,error}=await sb.auth.signUp({email,password:pw,options:{emailRedirectTo:location.origin+location.pathname}});
+  $('#lMsg').textContent=error?error.message:(data.session?'Đã tạo tài khoản.':'Đã gửi email xác nhận. Sếp mở email, bấm link, rồi quay lại đây đăng nhập.');if(data&&data.session)start()});
+$('#logout').addEventListener('click',async()=>{if(QUEUE.length&&!(await ask(`Còn ${QUEUE.length} bill chưa lên server. Thoát thì các bill này vẫn nằm trên máy và sẽ tự gửi khi đăng nhập lại. Vẫn thoát?`)))return;await sb.auth.signOut();location.reload()});
+
+function show(v){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id===v));document.querySelectorAll('#nav button[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+  if(v==='his')renderHis();if(v==='rep')renderRep();if(v==='set')renderSet();if(v==='acc')renderAcc()}
+document.querySelectorAll('#nav button[data-v]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.v)));
+
+async function start(){
+  const {data:{session}}=await sb.auth.getSession();
+  if(!session){show('login');$('#nav').hidden=true;setSync('');return}
+  ME=session.user;
+  const {data:p}=await sb.from('profiles').select('role,name').eq('user_id',ME.id).maybeSingle();
+  ROLE=p&&p.role;
+  if(!ROLE){$('#lMsg').textContent='Tài khoản này chưa được cấp quyền.';await sb.auth.signOut();show('login');return}
+  document.body.classList.toggle('owner',ROLE==='owner');$('#nav').hidden=false;
+  await loadCfg();show('pos');flush();
+}
+sb.auth.onAuthStateChange((ev)=>{if(ev==='SIGNED_OUT'){ROLE=null}});
+
+/* ---------- config ---------- */
+async function loadCfg(){
+  const cache=ls.get('kasse-cfg',null);
+  try{
+    const [w,s,st]=await Promise.all([sb.from('workers').select('*').order('sort'),sb.from('services').select('*').order('sort'),sb.from('settings').select('eur_rate').eq('id',1).maybeSingle()]);
+    if(w.error||s.error)throw w.error||s.error;
+    W=w.data;SV=s.data;RATE=+(st.data&&st.data.eur_rate)||25;ls.set('kasse-cfg',{W,SV,RATE});
+  }catch(e){if(cache){({W,SV,RATE}=cache);toast('Mất mạng: dùng danh sách thợ lưu trên máy')}}
+  renderChips();renderSvc();renderSlip();fillWSel();
+}
+window.addEventListener('focus',()=>{if(ROLE&&Date.now()-(loadCfg.t||0)>120000){loadCfg.t=Date.now();loadCfg()}});
+
+/* ---------- sync ---------- */
+const setSync=t=>{$('#sync').textContent=t};
+const syncLabel=()=>setSync(QUEUE.length?`⏳ ${QUEUE.length} bill chờ gửi lên server`:navigator.onLine?'✓ Đã lưu trên server':'Mất mạng');
+let flushing=false;
+async function flush(){ if(!ROLE||flushing){syncLabel();return} if(!QUEUE.length){syncLabel();return}
+  flushing=true;setSync('Đang gửi lên server…');
+  try{const batch=QUEUE.slice(0,50).map(t=>({...t,created_by:ME.id}));
+    const {error}=await sb.from('transactions').upsert(batch,{onConflict:'id',ignoreDuplicates:true});
+    if(error)throw error;const ids=new Set(batch.map(t=>t.id));QUEUE=QUEUE.filter(t=>!ids.has(t.id));saveQ();
+  }catch(e){}finally{flushing=false;syncLabel();if(QUEUE.length&&navigator.onLine)setTimeout(flush,15000)}
+  if(QUEUE.length===0){renderHisIfOpen()}
+}
+window.addEventListener('online',flush);setInterval(flush,60000);
+
+/* ---------- POS ---------- */
+let cur={w:null,lines:[]},inp='',ccy='Kč';
+const actW=()=>W.filter(w=>w.active);
+const Wid=id=>W.find(w=>w.id===id);
+function renderChips(){$('#chips').innerHTML=actW().map(w=>`<button class="chip${w.type==='co'?' co':''}${cur.w===w.id?' on':''}" data-w="${esc(w.id)}">${esc(w.name)}<i>${w.ico?esc(w.ico)+(icoOk(w.ico)?'':' ⚠'):'chưa có IČO'}</i></button>`).join('')}
+function renderSvc(){$('#svc').innerHTML=SV.filter(s=>s.active).map(s=>`<button style="background:${/^#[0-9a-f]{6}$/i.test(s.color)?s.color:'#eee'}" data-s="${esc(s.id)}">${esc(s.name)}${+s.price>0?`<small>${fmt(s.price)}</small>`:''}</button>`).join('')}
+$('#pad').innerHTML=['7','8','9','4','5','6','1','2','3',',','0','⌫'].map(k=>`<button data-k="${k}">${k}</button>`).join('');
+function renderSlip(){const w=Wid(cur.w);
+  $('#wName').textContent=w?w.name:'Chưa chọn thợ';$('#wIco').textContent=w?(w.ico?'IČO '+w.ico:'Chưa có IČO'):'';
+  $('#lines').innerHTML=cur.lines.length?cur.lines.map((l,i)=>`<div class="ln"><span>${esc(l.name)}${l.ccy==='€'?` <small>(${esc(l.orig)} €)</small>`:''}</span><span class="p">${fmt(l.czk)}</span><button data-del="${i}" aria-label="Xóa dòng">✕</button></div>`).join(''):'<div class="empty">Chưa có dịch vụ nào</div>';
+  $('#tot').textContent=fmt(cur.lines.reduce((a,l)=>a+l.czk,0))}
+const showInp=()=>{$('#disp').textContent=(inp||'0')+(ccy==='€'?' €':'')};showInp();
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(!b)return;cur.w=b.dataset.w;renderChips();renderSlip()});
+$('#pad').addEventListener('click',e=>{const k=e.target.closest('[data-k]')?.dataset.k;if(!k)return;
+  if(k==='⌫')inp=inp.slice(0,-1);else if(k===','){if(!inp.includes(','))inp=(inp||'0')+','}else if(inp.length<9)inp=(inp==='0'?'':inp)+k;showInp()});
+document.querySelectorAll('.cur button').forEach(b=>b.addEventListener('click',()=>{ccy=b.dataset.c;document.querySelectorAll('.cur button').forEach(x=>x.classList.toggle('on',x===b));showInp()}));
+$('#svc').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;const s=SV.find(x=>x.id===b.dataset.s);if(!s)return;
+  let amt=parseFloat((inp||'').replace(',','.')),c=ccy;
+  if(!(amt>0)){if(+s.price>0){amt=+s.price;c='Kč'}else{toast('Nhập số tiền trước rồi bấm dịch vụ');return}}
+  cur.lines.push({name:s.name,orig:amt,ccy:c,czk:Math.round((c==='€'?amt*RATE:amt)*100)/100});inp='';showInp();renderSlip()});
+$('#lines').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;cur.lines.splice(+b.dataset.del,1);renderSlip()});
+$('#pClr').addEventListener('click',()=>{cur.lines=[];inp='';showInp();renderSlip()});
+function pay(method){const w=Wid(cur.w);
+  if(!w){toast('Chưa chọn thợ / IČO');return} if(!cur.lines.length){toast('Bill chưa có dịch vụ');return}
+  const now=new Date();
+  const t={id:uid()+DEV.slice(-4),ts:now.toISOString(),day:dayKey(now),worker_id:w.id,worker_name:w.name,ico:w.ico,lines:cur.lines,
+    total:Math.round(cur.lines.reduce((a,l)=>a+l.czk,0)*100)/100,pay:method,eet:w.eet_off?'off':(method==='card'&&w.sumup)?'sumup':'cho',storno:false,device:DEV};
+  QUEUE.push(t);saveQ();LOCAL.push(t);saveL();flush();
+  toast(`Đã lưu ${fmt(t.total)} cho ${w.name}`);cur={w:null,lines:[]};renderChips();renderSlip()}
+$('#pCash').addEventListener('click',()=>pay('cash'));$('#pCard').addEventListener('click',()=>pay('card'));
+
+/* ---------- history ---------- */
+const eetTag=t=>t.storno?'<span class="tag t-st">Đã hủy</span>':t._q?'<span class="tag t-cho">Chưa lên server</span>':({cho:'<span class="tag t-cho">Chờ gửi EET</span>',sumup:'<span class="tag t-sumup">Qua SumUp</span>',off:'<span class="tag t-off">EET OFF</span>',sent:'<span class="tag t-sumup">Đã gửi EET</span>',error:'<span class="tag t-st">Lỗi EET</span>'}[t.eet]||'');
+function fillWSel(){const v=$('#hW').value;$('#hW').innerHTML='<option value="">Tất cả</option>'+W.map(w=>`<option value="${esc(w.id)}">${esc(w.name)}</option>`).join('');$('#hW').value=v}
+$('#hDate').value=dayKey(Date.now());
+const renderHisIfOpen=()=>{if($('#his').classList.contains('on'))renderHis()};
+async function renderHis(){
+  const d=$('#hDate').value,wf=$('#hW').value;$('#hNote').textContent=ROLE==='cashier'?'Thu ngân xem được bill hôm nay và hôm qua; chỉ hủy được bill hôm nay.':'';
+  let rows=[];const {data,error}=await sb.from('transactions').select('*').eq('day',d).order('ts',{ascending:false});
+  if(error){rows=LOCAL.filter(t=>t.day===d).slice().reverse();$('#hNote').textContent='Không kết nối được server, đang xem bản lưu trên máy này.'}else rows=data;
+  const qd=QUEUE.filter(t=>t.day===d&&!rows.some(r=>r.id===t.id)).map(t=>({...t,_q:1}));rows=[...qd,...rows];
+  if(wf)rows=rows.filter(t=>t.worker_id===wf);
+  const today=dayKey(Date.now());
+  $('#hBody').innerHTML=rows.length?rows.map(t=>`<tr class="${t.storno?'st':''}"><td>${new Date(t.ts).toLocaleTimeString('cs-CZ',{hour:'2-digit',minute:'2-digit'})}</td><td>${esc(t.worker_name)}</td><td>${esc(t.ico)}</td><td>${esc((t.lines||[]).map(l=>l.name).join(', '))}</td><td class="n">${fmt(t.total)}</td><td>${t.pay==='cash'?'Tiền mặt':'Thẻ'}</td><td>${eetTag(t)}</td><td>${t.storno||t._q||(ROLE!=='owner'&&t.day!==today)?'':`<button class="btn g" data-x="${esc(t.id)}">Hủy bill</button>`}</td></tr>`).join(''):'<tr><td colspan="8" class="empty">Không có giao dịch trong ngày này</td></tr>';
+}
+$('#hDate').addEventListener('change',renderHis);$('#hW').addEventListener('change',renderHis);
+$('#hBody').addEventListener('click',async e=>{const b=e.target.closest('[data-x]');if(!b)return;
+  if(!(await ask('Hủy bill này? Bill đã hủy vẫn hiện trong lịch sử, gạch ngang.')))return;
+  const {error}=await sb.rpc('storno_tx',{p_id:b.dataset.x});toast(error?'Không hủy được (cần mạng, và thu ngân chỉ hủy được bill hôm nay)':'Đã hủy bill');renderHis()});
+
+/* ---------- report (owner) ---------- */
+async function fetchRange(f,to){let all=[],from=0;for(;;){const {data,error}=await sb.from('transactions').select('*').gte('day',f).lte('day',to).order('ts').range(from,from+999);if(error)throw error;all=all.concat(data);if(data.length<1000)break;from+=1000}return all}
+async function renderRep(){const f=$('#rFrom').value,to=$('#rTo').value;let tx;
+  try{tx=(await fetchRange(f,to)).filter(t=>!t.storno)}catch(e){$('#kpi').innerHTML='<div><small>Lỗi</small><b>Không tải được</b></div>';return}
+  const by={};tx.forEach(t=>{const r=by[t.worker_id]||(by[t.worker_id]={n:t.worker_name,ico:t.ico,c:0,cash:0,card:0});r.c++;r[t.pay]+=+t.total});
+  const all=tx.reduce((a,t)=>a+ +t.total,0),cash=tx.filter(t=>t.pay==='cash').reduce((a,t)=>a+ +t.total,0),pn=tx.filter(t=>t.eet==='cho').length;
+  $('#kpi').innerHTML=`<div><small>Tổng doanh thu</small><b>${fmt(all)}</b></div><div><small>Tiền mặt</small><b>${fmt(cash)}</b></div><div><small>Thẻ</small><b>${fmt(all-cash)}</b></div><div><small>Số bill</small><b>${tx.length}</b></div><div><small>Bill chờ gửi EET</small><b>${pn}</b></div>`;
+  const rows=Object.values(by).sort((a,b)=>(b.cash+b.card)-(a.cash+a.card));
+  $('#rBody').innerHTML=rows.length?rows.map(r=>{const t=r.cash+r.card;return`<tr><td>${esc(r.n)}</td><td>${esc(r.ico)}</td><td class="n">${r.c}</td><td class="n">${fmt(r.cash)}</td><td class="n">${fmt(r.card)}</td><td class="n"><b>${fmt(t)}</b></td><td><div class="mb" style="width:${all?Math.max(2,t/all*100):0}%"></div></td></tr>`}).join(''):'<tr><td colspan="7" class="empty">Chưa có doanh thu trong khoảng này</td></tr>'}
+function quick(q){const n=new Date();let a,b;if(q==='today'){a=b=n}else if(q==='month'){a=new Date(n.getFullYear(),n.getMonth(),1);b=n}else{a=new Date(n.getFullYear(),n.getMonth()-1,1);b=new Date(n.getFullYear(),n.getMonth(),0)}
+  $('#rFrom').value=dayKey(a);$('#rTo').value=dayKey(b);renderRep()}
+document.querySelectorAll('[data-q]').forEach(b=>b.addEventListener('click',()=>quick(b.dataset.q)));
+$('#rFrom').value=$('#rTo').value=dayKey(Date.now());
+$('#rFrom').addEventListener('change',renderRep);$('#rTo').addEventListener('change',renderRep);
+
+/* ---------- settings (owner) ---------- */
+function renderSet(){
+  $('#sW').innerHTML=W.map(w=>`<tr data-id="${esc(w.id)}" class="${w.active?'':'st'}"><td><input class="f" data-f="name" value="${esc(w.name)}"></td><td><input class="f" data-f="ico" inputmode="numeric" maxlength="8" placeholder="8 số" value="${esc(w.ico)}"${w.ico&&!icoOk(w.ico)?' style="border-color:#c62828;color:#c62828"':''}></td><td><input class="f" data-f="email" type="email" autocomplete="off" placeholder="email@..." value="${esc(w.email)}"></td><td><select class="f" data-f="type"><option value="osvc"${w.type==='osvc'?' selected':''}>Thợ živnost</option><option value="co"${w.type==='co'?' selected':''}>Công ty</option></select></td><td><input type="checkbox" data-f="sumup"${w.sumup?' checked':''} class="cb"></td><td><input type="checkbox" data-f="eet_off"${w.eet_off?' checked':''} class="cb"></td><td>${w.id==='co'?'':`<button class="btn g" data-act="${esc(w.id)}">${w.active?'Nghỉ':'Đi làm lại'}</button>`}</td></tr>`).join('');
+  $('#sS').innerHTML=SV.filter(s=>s.active).map(s=>`<tr data-id="${esc(s.id)}"><td><input class="f" data-f="name" value="${esc(s.name)}"></td><td><input type="color" data-f="color" value="${/^#[0-9a-f]{6}$/i.test(s.color)?s.color:'#eeeeee'}" class="col"></td><td class="n"><input class="f" type="number" min="0" data-f="price" value="${+s.price||0}" style="max-width:140px;text-align:right"></td><td><button class="btn g" data-rm="${esc(s.id)}">Xóa</button></td></tr>`).join('');
+  $('#rate').value=RATE;const lb=ls.get('kasse-lastbk',0);$('#lastBk').textContent=lb?'Lần tải file sao lưu gần nhất trên máy này: '+new Date(lb).toLocaleString('cs-CZ'):'Chưa tải file sao lưu lần nào trên máy này.'}
+async function save(table,row,patch){Object.assign(row,patch);const {error}=await sb.from(table).update(patch).eq('id',row.id);if(error){toast('Không lưu được: '+error.message);return false}ls.set('kasse-cfg',{W,SV,RATE});renderChips();renderSvc();fillWSel();return true}
+$('#sW').addEventListener('change',async e=>{const tr=e.target.closest('tr'),f=e.target.dataset.f;if(!f)return;const w=Wid(tr.dataset.id);
+  let v=e.target.type==='checkbox'?e.target.checked:e.target.value.trim();
+  if(f==='ico'&&v&&!icoOk(v))toast('IČO này không hợp lệ, sếp kiểm tra lại');
+  if(f==='email'&&v&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){toast('Email chưa đúng định dạng');return}
+  if(await save('workers',w,{[f]:v,updated_at:new Date().toISOString()}))toast('Đã lưu')});
+$('#sW').addEventListener('click',async e=>{const b=e.target.closest('[data-act]');if(!b)return;const w=Wid(b.dataset.act);await save('workers',w,{active:!w.active});renderSet()});
+$('#addW').addEventListener('click',async()=>{const name=await ask('Tên thợ mới:',true);if(!name)return;
+  const row={id:'t'+uid(),name:name.trim(),ico:'',email:'',type:'osvc',sumup:true,eet_off:false,active:true,sort:W.length+1};
+  const {error}=await sb.from('workers').insert(row);if(error){toast(error.message);return}W.push(row);renderSet();renderChips();fillWSel()});
+$('#sS').addEventListener('change',async e=>{const tr=e.target.closest('tr'),f=e.target.dataset.f;if(!f)return;const s=SV.find(x=>x.id===tr.dataset.id);
+  const v=f==='price'?Math.max(0,+e.target.value||0):e.target.value.trim();if(await save('services',s,{[f]:v}))toast('Đã lưu')});
+$('#sS').addEventListener('click',async e=>{const b=e.target.closest('[data-rm]');if(!b)return;const s=SV.find(x=>x.id===b.dataset.rm);if(!(await ask(`Xóa dịch vụ "${s.name}" khỏi màn thu ngân?`)))return;await save('services',s,{active:false});renderSet()});
+$('#addS').addEventListener('click',async()=>{const name=await ask('Tên dịch vụ mới:',true);if(!name)return;
+  const row={id:'s'+uid(),name:name.trim(),color:'#f8bbd0',price:0,active:true,sort:SV.length+1};
+  const {error}=await sb.from('services').insert(row);if(error){toast(error.message);return}SV.push(row);renderSet();renderSvc()});
+$('#rate').addEventListener('change',async e=>{const v=Math.max(1,+e.target.value||25);const {error}=await sb.from('settings').update({eur_rate:v}).eq('id',1);if(!error){RATE=v;ls.set('kasse-cfg',{W,SV,RATE});toast('Đã lưu tỷ giá')}});
+function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}
+$('#dlJ').addEventListener('click',async()=>{try{const tx=await fetchRange('2000-01-01','2999-12-31');
+  download('cindy-kasse-saoluu-'+dayKey(Date.now())+'.json',JSON.stringify({app:'cindy-kasse',v:3,at:new Date().toISOString(),workers:W,services:SV,eur_rate:RATE,transactions:tx}),'application/json');
+  ls.set('kasse-lastbk',Date.now());renderSet()}catch(e){toast('Không tải được, kiểm tra mạng')}});
+$('#dlC').addEventListener('click',async()=>{try{const tx=await fetchRange('2000-01-01','2999-12-31');const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+  download('cindy-kasse-'+dayKey(Date.now())+'.csv','﻿Ngay;Gio;Tho;ICO;Dich vu;So tien Kc;Thanh toan;EET;Huy\n'+tx.map(t=>[t.day,new Date(t.ts).toLocaleTimeString('cs-CZ'),q(t.worker_name),q(t.ico),q((t.lines||[]).map(l=>l.name).join(', ')),String(t.total).replace('.',','),t.pay==='cash'?'Tien mat':'The',t.eet,t.storno?'Da huy':''].join(';')).join('\n'),'text/csv')}catch(e){toast('Không tải được, kiểm tra mạng')}});
+
+/* ---------- accounts (owner) ---------- */
+async function admin(body){const {data,error}=await sb.functions.invoke('admin-users',{body});if(error){let m=error.message;try{m=(await error.context.json()).error||m}catch(_){}throw new Error(m)}return data}
+async function renderAcc(){try{const {users}=await admin({action:'list'});
+  $('#uBody').innerHTML=users.map(u=>`<tr data-id="${esc(u.id)}"><td>${esc(u.name)}</td><td>${esc(u.login)}</td><td>${u.role==='owner'?'Chủ tiệm':'Thu ngân'}</td><td>${u.role==='owner'?'':`<button class="btn g" data-pw>Đổi mật khẩu</button> <button class="btn g" data-del>Xóa</button>`}</td></tr>`).join('')}catch(e){$('#uBody').innerHTML=`<tr><td colspan="4">${esc(e.message)}</td></tr>`}}
+$('#uBody').addEventListener('click',async e=>{const tr=e.target.closest('tr');if(!tr)return;const id=tr.dataset.id;
+  try{if(e.target.closest('[data-pw]')){const pw=await ask('Mật khẩu mới (ít nhất 8 ký tự):',true);if(!pw)return;await admin({action:'password',id,password:pw});toast('Đã đổi mật khẩu')}
+  else if(e.target.closest('[data-del]')){if(!(await ask('Xóa tài khoản thu ngân này?')))return;await admin({action:'delete',id});toast('Đã xóa');renderAcc()}}catch(err){toast(err.message)}});
+$('#fNewU').addEventListener('submit',async e=>{e.preventDefault();try{await admin({action:'create',name:$('#nuName').value,login:$('#nuLogin').value,password:$('#nuPass').value});toast('Đã tạo tài khoản');e.target.reset();renderAcc()}catch(err){toast(err.message)}});
+$('#fMyPw').addEventListener('submit',async e=>{e.preventDefault();const {error}=await sb.auth.updateUser({password:$('#myPw').value});toast(error?error.message:'Đã đổi mật khẩu');if(!error)e.target.reset()});
+
+start();
+}
+</script>
+</body>
+</html>
