@@ -105,7 +105,17 @@ header h1{display:flex;align-items:center;gap:10px}.hlogo{height:52px;width:auto
  .mtxt small{font-size:13px;font-weight:400;opacity:.8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
  body.posv main{padding-bottom:96px}
  .toast{bottom:96px}}
-.chipgrp .grp{margin-bottom:10px}.chipgrp h3{font-size:13px;font-weight:600;color:var(--acc);margin:0 0 4px;text-transform:none}.chipgrp .chips{margin-bottom:0}
+.chipgrp .grp{margin-bottom:12px}
+.chipgrp h3{display:inline-block;font-size:14px;font-weight:700;color:#241622;background:var(--gc,#eee);border-radius:8px;padding:3px 10px;margin:0 0 6px}
+.chipgrp .chip{background:var(--gc,var(--card));color:#241622;border:2px solid transparent;min-height:52px;font-size:16px;font-weight:600;padding:8px 16px;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.chipgrp .chip i{color:#4a3a45;opacity:.85}
+.chipgrp .chip.co{background:#fff;border-color:var(--acc)}
+.chipgrp .chip.on{background:#2a1027;color:#fff;border-color:#ff8fb8;box-shadow:0 0 0 3px #ff8fb8}
+.chipgrp .chip.on i{color:#f3d6e5}.chipgrp .chips{margin-bottom:0}
+.h2row{display:flex;align-items:center;justify-content:space-between;gap:8px}.h2row .btn{min-height:36px;font-size:14px;padding:0 12px}
+.chipgrp.arr .grp{border:2px dashed var(--line);border-radius:12px;padding:8px}.chipgrp.arr .grp.over{border-color:var(--acc);background:var(--acc2)}
+.chipgrp.arr .chip{touch-action:none;cursor:grab;user-select:none}.chip.dragging{opacity:.3}.ghost{position:fixed;z-index:50;pointer-events:none;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.drop{color:var(--mut);font-size:14px;padding:8px}
 .sync{color:#f3d6e5;font-size:13px}
 .loginbox{max-width:420px;margin:6vh auto;display:flex;flex-direction:column;gap:12px}
 .loginbox label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--mut)}
@@ -159,7 +169,7 @@ details summary{cursor:pointer;min-height:32px}
         </div>
       </div>
       <div>
-        <h2>1. Chọn thợ / IČO</h2>
+        <h2 class="h2row">1. Chọn thợ / IČO <button class="btn g own" id="arrBtn" type="button">Sắp xếp nhóm</button></h2><p class="note" id="arrHint" hidden>Giữ và kéo tên thợ thả vào nhóm. Thả lên trên tên thợ khác để đổi vị trí. Xong bấm "Xong".</p>
         <div class="chipgrp" id="chips"></div>
         <div class="padw">
           <div>
@@ -347,12 +357,15 @@ let cur={w:null,lines:[]},inp='',ccy='Kč';
 const actW=()=>W.filter(w=>w.active);
 const Wid=id=>W.find(w=>w.id===id);
 const grpList=()=>{const g=SV.filter(x=>x.active).map(x=>x.name);if(!g.includes('Khác'))g.push('Khác');return g};
-function chip(w){return `<button class="chip${w.type==='co'?' co':''}${cur.w===w.id?' on':''}" data-w="${esc(w.id)}">${esc(w.name)}<i>${w.ico?esc(w.ico)+(icoOk(w.ico)?'':' ⚠'):'chưa có IČO'}${SA[w.id]?' · Solo':''}${LIMIT>0&&(CT[w.id]||0)>=LIMIT?' · đủ thẻ':''}</i></button>`}
-function renderChips(){const A=actW(),G=grpList(),out=[];
+const gColor=g=>{const sv=SV.find(x=>x.active&&x.name===g);return sv&&/^#[0-9a-f]{6}$/i.test(sv.color)?sv.color:''};
+function chip(w){const c=w.type==='co'?'':gColor(w.grp);return `<button style="${c?`--gc:${c}`:''}" class="chip${w.type==='co'?' co':''}${cur.w===w.id?' on':''}" data-w="${esc(w.id)}">${esc(w.name)}<i>${w.ico?esc(w.ico)+(icoOk(w.ico)?'':' ⚠'):'chưa có IČO'}${SA[w.id]?' · Solo':''}${LIMIT>0&&(CT[w.id]||0)>=LIMIT?' · đủ thẻ':''}</i></button>`}
+let ARR=false;
+function renderChips(){const A=actW().slice().sort((a,b)=>(a.sort||0)-(b.sort||0)),G=grpList(),out=[];
   const co=A.filter(w=>w.type==='co');if(co.length)out.push(`<div class="grp"><h3>Công ty</h3><div class="chips">${co.map(chip).join('')}</div></div>`);
   const rest=A.filter(w=>w.type!=='co');
-  G.forEach(g=>{const ws=rest.filter(w=>w.grp===g);if(ws.length)out.push(`<div class="grp"><h3>${esc(g)}</h3><div class="chips">${ws.map(chip).join('')}</div></div>`)});
-  const un=rest.filter(w=>!G.includes(w.grp));if(un.length)out.push(`<div class="grp"><h3>Chưa xếp nhóm</h3><div class="chips">${un.map(chip).join('')}</div></div>`);
+  G.forEach(g=>{const ws=rest.filter(w=>w.grp===g);if(ws.length||ARR)out.push(`<div class="grp" data-g="${esc(g)}" style="--gc:${gColor(g)||'#e0e0e0'}"><h3>${esc(g)}</h3><div class="chips">${ws.map(chip).join('')||'<span class="drop">Thả thợ vào đây</span>'}</div></div>`)});
+  const un=rest.filter(w=>!G.includes(w.grp));if(un.length||ARR)out.push(`<div class="grp" data-g=""><h3>Chưa xếp nhóm</h3><div class="chips">${un.map(chip).join('')||'<span class="drop">Thả thợ vào đây</span>'}</div></div>`);
+  $('#chips').classList.toggle('arr',ARR);
   $('#chips').innerHTML=out.join('')}
 function renderSvc(){$('#svc').innerHTML=SV.filter(s=>s.active).map(s=>`<button style="background:${/^#[0-9a-f]{6}$/i.test(s.color)?s.color:'#eee'}" data-s="${esc(s.id)}">${esc(s.name)}${+s.price>0?`<small>${fmt(s.price)}</small>`:''}</button>`).join('')}
 $('#pad').innerHTML=['7','8','9','4','5','6','1','2','3',',','0','⌫'].map(k=>`<button data-k="${k}">${k}</button>`).join('');
@@ -363,7 +376,7 @@ function renderSlip(){const w=Wid(cur.w);
   {const tot=cur.lines.reduce((a,l)=>a+l.czk,0),last=cur.lines.at(-1);$('#mWho').textContent=w?w.name:'Chưa chọn thợ';$('#mTot').textContent=fmt(tot);$('#mLast').textContent=last?`${cur.lines.length} dv · mới nhất: ${last.name} ${fmt(last.czk)}`:'Chưa có dịch vụ';const m=$('#mini');m.classList.remove('hit');void m.offsetWidth;if(cur.lines.length)m.classList.add('hit')}
   const L=$('#lim');if(w&&LIMIT>0){const u=CT[w.id]||0,pc=Math.min(100,u/LIMIT*100);L.className='lim'+(u>=LIMIT?' over':pc>=90?' near':'');L.innerHTML=`<span>Thẻ tháng này: <b>${fmt(u)}</b> / ${fmt(LIMIT)}</span><i style="width:${pc}%"></i>`}else L.innerHTML=''}
 const showInp=()=>{$('#disp').textContent=(inp||'0')+(ccy==='€'?' €':'')};showInp();
-$('#chips').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(!b)return;buzz();cur.w=b.dataset.w;renderChips();renderSlip()});
+$('#chips').addEventListener('click',e=>{if(ARR)return;const b=e.target.closest('[data-w]');if(!b)return;buzz();cur.w=b.dataset.w;renderChips();renderSlip()});
 $('#pad').addEventListener('click',e=>{const k=e.target.closest('[data-k]')?.dataset.k;if(!k)return;buzz(e.target.closest('[data-k]'));
   if(k==='⌫')inp=inp.slice(0,-1);else if(k===','){if(!inp.includes(','))inp=(inp||'0')+','}else if(inp.length<9)inp=(inp==='0'?'':inp)+k;showInp()});
 document.querySelectorAll('.cur button').forEach(b=>b.addEventListener('click',()=>{ccy=b.dataset.c;document.querySelectorAll('.cur button').forEach(x=>x.classList.toggle('on',x===b));showInp()}));
@@ -390,6 +403,30 @@ async function pay(method){const w=Wid(cur.w);
   toast(`Đã lưu ${fmt(t.total)} cho ${w.name}`);cur={w:null,lines:[]};renderChips();renderSlip()}
 async function afterCard(w,amt){CT[w.id]=(CT[w.id]||0)+amt;renderChips();renderSlip();const u=CT[w.id];
   if(LIMIT>0&&u>=LIMIT*0.9)await ask(u>=LIMIT?`⚠ ${w.name} đã đủ hạn mức thẻ tháng này: ${fmt(u)} / ${fmt(LIMIT)}. Từ giờ chỉ thu TIỀN MẶT cho ${w.name}.`:`⚠ ${w.name} sắp đủ hạn mức thẻ: ${fmt(u)} / ${fmt(LIMIT)}. Chỉ còn ${fmt(LIMIT-u)}.`)}
+$('#arrBtn').addEventListener('click',()=>{ARR=!ARR;$('#arrBtn').textContent=ARR?'Xong':'Sắp xếp nhóm';$('#arrHint').hidden=!ARR;renderChips()});
+{let drag=null;
+ const box=$('#chips');
+ box.addEventListener('pointerdown',e=>{if(!ARR)return;const c=e.target.closest('[data-w]');if(!c)return;const w=Wid(c.dataset.w);if(!w||w.type==='co')return;
+   e.preventDefault();const r=c.getBoundingClientRect();const g=c.cloneNode(true);g.className='chip on ghost';g.style.width=r.width+'px';document.body.appendChild(g);
+   drag={id:w.id,el:c,g,dx:e.clientX-r.left,dy:e.clientY-r.top};c.classList.add('dragging');move(e);buzz()});
+ const move=e=>{if(!drag)return;drag.g.style.left=(e.clientX-drag.dx)+'px';drag.g.style.top=(e.clientY-drag.dy)+'px';
+   document.querySelectorAll('.grp.over').forEach(x=>x.classList.remove('over'));drag.g.style.display='none';const t=document.elementFromPoint(e.clientX,e.clientY);drag.g.style.display='';
+   const gr=t&&t.closest('.grp[data-g]');if(gr)gr.classList.add('over');
+   if(e.clientY<60)scrollBy(0,-12);else if(e.clientY>innerHeight-120)scrollBy(0,12)};
+ window.addEventListener('pointermove',e=>{if(drag){e.preventDefault();move(e)}},{passive:false});
+ window.addEventListener('pointerup',async e=>{if(!drag)return;const d=drag;drag=null;d.g.style.display='none';const t=document.elementFromPoint(e.clientX,e.clientY);d.g.remove();d.el.classList.remove('dragging');
+   document.querySelectorAll('.grp.over').forEach(x=>x.classList.remove('over'));
+   const gr=t&&t.closest('.grp[data-g]');if(!gr)return;const g=gr.dataset.g;const w=Wid(d.id);
+   const ids=[...gr.querySelectorAll('[data-w]')].map(x=>x.dataset.w).filter(x=>x!==d.id);
+   const onChip=t.closest('[data-w]');let pos=ids.length;if(onChip&&onChip.dataset.w!==d.id)pos=ids.indexOf(onChip.dataset.w);
+   ids.splice(pos,0,d.id);
+   w.grp=g;const gi=grpList().indexOf(g)+1;
+   const ups=ids.map((id,i)=>{const x=Wid(id);x.sort=gi*100+i+1;return {id,sort:x.sort,grp:x.grp}});
+   renderChips();buzz();
+   const res=await Promise.all(ups.map(u=>sb.from('workers').update({sort:u.sort,grp:u.grp}).eq('id',u.id)));
+   if(res.some(r=>r.error))toast('Không lưu được, kiểm tra mạng');else{ls.set('kasse-cfg',{W,SV,RATE});toast(`Đã xếp ${w.name} vào ${g||'Chưa xếp nhóm'}`)}});
+ window.addEventListener('pointercancel',()=>{if(drag){drag.g.remove();drag.el.classList.remove('dragging');drag=null}});
+}
 async function fnSumup(body){const {data,error}=await sb.functions.invoke('sumup',{body});if(error){let m=error.message;try{m=(await error.context.json()).error||m}catch(_){}throw new Error(m)}return data}
 let cw=null;
 async function cardFlow(t,w){
