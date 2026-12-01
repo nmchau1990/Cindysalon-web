@@ -475,5 +475,6 @@ document.getElementById("road").innerHTML=road.map(([c,m])=>`<div><span>${esc(c)
 document.getElementById("yr").textContent=now.getFullYear();
 }
 </script>
+<script>(()=>{const U='https://oormotgmpuzmmgggsyxk.supabase.co/functions/v1/track';const s=e=>{try{const d=JSON.stringify({e,p:location.pathname,r:document.referrer,l:navigator.language});if(navigator.sendBeacon)navigator.sendBeacon(U,new Blob([d],{type:'text/plain'}));else fetch(U,{method:'POST',body:d,keepalive:true,mode:'cors'})}catch(x){}};s('view');document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a');if(!a)return;const h=a.getAttribute('href')||'';if(h.startsWith('tel:'))s('call');else if(/maps\.google|google\.[a-z.]+\/maps/.test(h))s('map')},true);const f=document.getElementById('terminForm');if(f)f.addEventListener('submit',()=>s('book'),true)})()</script>
 </body>
 </html>
