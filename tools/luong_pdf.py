@@ -2,8 +2,12 @@
 Usage: python3 luong_pdf.py data.json out.pdf img/logo.png
 data.json: {"name","group","month":"YYYY-MM",
             "days":{"1":163,"2":0.5,...},          # € theo ngày; 0/trống = nghỉ, 0.5 = nghỉ nửa ngày
-            "revenue":4065, "rate":0.6|null, "salary":2439,
-            "salary_note":"60% doanh thu" , "notes":["..."]}
+            "revenue":4065,
+            "pay_type":"percent"|"fixed"|"daily",
+            "rate":0.6,            # percent: lương = doanh thu x tỷ lệ
+            "monthly_eur":4000,    # fixed: nghỉ 1 ngày không trừ, từ ngày nghỉ thứ 2 trừ lương/30 mỗi ngày (0.5 = nửa ngày)
+            "daily_czk":2100,      # daily: lương = số ngày làm x lương ngày / eur_rate
+            "eur_rate":25, "notes":["..."]}
 """
 import json, sys, calendar, datetime
 from reportlab.lib.pagesizes import A4
@@ -26,9 +30,22 @@ TH = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN']
 days = {int(k): float(v or 0) for k, v in d['days'].items()}
 work = sum(1 for k in range(1, last + 1) if days.get(k, 0) > 1) + 0.5 * sum(1 for k in range(1, last + 1) if days.get(k, 0) == 0.5)
 off = last - work
-rev = float(d['revenue'])
+# doanh thu thật = các ô > 1 (ô 0.5 là nghỉ nửa ngày, không phải tiền); kiểm tra khớp cột "cộng" của sổ (sổ cộng cả ô 0.5)
 calc = round(sum(v for v in days.values() if v > 1), 2)
-assert abs(calc - rev) < 1, f"tổng ngày {calc} khác doanh thu {rev}"
+book = float(d['revenue'])
+assert abs(round(sum(days.values()), 2) - book) < 1 or abs(calc - book) < 1, f"tổng ngày {calc} khác cột cộng {book}"
+rev = calc
+pt = d.get('pay_type', 'percent'); fx = float(d.get('eur_rate') or 25)
+if pt == 'fixed':
+    mon = float(d['monthly_eur']); ded_days = max(0.0, off - 1)
+    salary = round(mon - mon / 30 * ded_days, 2)
+    note = f"lương cố định {eur(mon)}; nghỉ {off:g} ngày, được nghỉ 1 ngày không trừ" + (f", trừ {ded_days:g} × {eur(round(mon/30,2))} = {eur(round(mon/30*ded_days,2))}" if ded_days else "")
+elif pt == 'daily':
+    dc = float(d['daily_czk']); salary = round(work * dc / fx, 2)
+    note = f"{work:g} ngày × {dc:,.0f} Kč = {work*dc:,.0f} Kč ÷ {fx:g} = {eur(salary)}".replace(',', ' ')
+else:
+    r = float(d['rate']); salary = round(rev * r, 2)
+    note = f"{r*100:g}% × {eur(rev)} = {eur(salary)}"
 
 doc = SimpleDocTemplate(out, pagesize=A4, leftMargin=18*mm, rightMargin=18*mm, topMargin=15*mm, bottomMargin=15*mm,
                         title=f"Lương {m:02d}/{y} – {d['name']}", author='Cindy Salon')
@@ -63,13 +80,13 @@ for r in range(1, half + 1):
 t.setStyle(TableStyle(st)); e += [t, Spacer(1, 7*mm)]
 
 summ = [['Số ngày làm', f"{work:g} ngày"], ['Số ngày nghỉ', f"{off:g} ngày"], ['Tổng doanh thu', eur(rev)]]
-if d.get('rate'): summ.append(['Tỷ lệ ăn chia', f"{d['rate']*100:g}%"])
-summ.append(['LƯƠNG THỰC NHẬN', eur(float(d['salary']))])
+if pt == 'percent': summ.append(['Tỷ lệ ăn chia', f"{float(d['rate'])*100:g}%"])
+summ.append(['LƯƠNG THỰC NHẬN', eur(salary)])
 s = Table(summ, colWidths=[60*mm, 45*mm], hAlign='RIGHT')
 s.setStyle(TableStyle([('FONT', (0, 0), (-1, -1), 'D', 11), ('FONT', (0, -1), (-1, -1), 'DB', 12.5), ('TEXTCOLOR', (1, -1), (1, -1), pink),
                        ('LINEABOVE', (0, -1), (-1, -1), 1, pink), ('ALIGN', (1, 0), (1, -1), 'RIGHT'), ('BOTTOMPADDING', (0, 0), (-1, -1), 5)]))
 e += [s]
-if d.get('salary_note'): e += [Spacer(1, 2*mm), Paragraph('Cách tính: ' + d['salary_note'], P(sz=9, c=colors.grey))]
+e += [Spacer(1, 2*mm), Paragraph('Cách tính: ' + note, P(sz=9, c=colors.grey))]
 for n in d.get('notes') or []: e += [Spacer(1, 2*mm), Paragraph('• ' + n, P(sz=9.5))]
 e += [Spacer(1, 10*mm), Paragraph('Số liệu theo sổ doanh thu của Cindy Salon. Đây là doanh thu thực tế để tính lương, khác với bản tổng kết khai thuế (EET). Có sai sót xin báo lại chủ tiệm.', P(sz=8.5, c=colors.grey))]
-doc.build(e); print(out, work, rev, d['salary'])
+doc.build(e); print(json.dumps({'file': out, 'work': work, 'off': off, 'revenue': rev, 'salary': salary}, ensure_ascii=False))
