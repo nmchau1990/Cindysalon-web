@@ -624,8 +624,8 @@ $('#fNewU').addEventListener('submit',async e=>{e.preventDefault();try{await adm
 $('#fMyPw').addEventListener('submit',async e=>{e.preventDefault();const {error}=await sb.auth.updateUser({password:$('#myPw').value});toast(error?error.message:'Đã đổi mật khẩu');if(!error)e.target.reset()});
 
 start();
-}
 $('#home').addEventListener('click',()=>{if($('#menuBtn').hidden)return;$('#nav').classList.remove('open');show('pos');scrollTo(0,0)});
+}
 </script>
 </body>
 </html>
