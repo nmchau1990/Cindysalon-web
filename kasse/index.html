@@ -92,6 +92,7 @@ textarea{width:100%;min-height:120px;border:1px solid var(--line);border-radius:
 nav[hidden]{display:none}
 header h1{display:flex;align-items:center;gap:10px}.hlogo{height:52px;width:auto;background:#fff;border-radius:10px;padding:3px 8px}
 .llogo{width:170px;height:auto;align-self:center;margin-bottom:4px}
+.lim{position:relative;margin:8px 0 0;padding:6px 10px;border-radius:10px;background:var(--bg);font-size:14px;overflow:hidden}.lim:empty{display:none}.lim span{position:relative;z-index:1}.lim i{position:absolute;left:0;top:0;bottom:0;background:#c8e6c9;opacity:.6}.lim.near i{background:#ffe0b2}.lim.over i{background:#ffcdd2}.lim.over{color:#b71c1c;font-weight:600}
 .sync{color:#f3d6e5;font-size:13px}
 .loginbox{max-width:420px;margin:6vh auto;display:flex;flex-direction:column;gap:12px}
 .loginbox label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--mut)}
@@ -136,7 +137,7 @@ details summary{cursor:pointer;min-height:32px}
     <div class="pos">
       <div class="card slip">
         <div class="who"><div><small>Thu cho</small><br><b id="wName">Chưa chọn thợ</b></div><small id="wIco"></small></div>
-        <div class="lines" id="lines"></div>
+        <div id="lim" class="lim"></div><div class="lines" id="lines"></div>
         <div class="tot"><span>Tổng cộng</span><b id="tot">0 Kč</b></div>
         <div class="pay">
           <button class="cash" id="pCash">Tiền mặt</button>
@@ -211,7 +212,7 @@ details summary{cursor:pointer;min-height:32px}
     </div>
     <div class="card" style="margin-bottom:14px">
       <h2>Tỷ giá</h2>
-      <div class="bar"><label>1 € = ? Kč<input type="number" step="0.01" id="rate"></label></div>
+      <div class="bar"><label>1 € = ? Kč<input type="number" step="0.01" id="rate"></label><label>Hạn mức thẻ mỗi thợ / tháng (Kč, 0 = không giới hạn)<input type="number" step="1000" min="0" id="climit"></label></div>
     </div>
     <div class="card">
       <h2>Sao lưu</h2>
@@ -264,7 +265,7 @@ function ask(text,withInput){return new Promise(res=>{$('#mText').textContent=te
   const done=v=>{$('#modal').hidden=true;$('#mYes').onclick=$('#mNo').onclick=null;res(v)};$('#mYes').onclick=()=>done(withInput?i.value:true);$('#mNo').onclick=()=>done(null)})}
 
 const sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true}});
-let ROLE=null,ME=null,W=[],SV=[],RATE=25,SA={};
+let ROLE=null,ME=null,W=[],SV=[],RATE=25,SA={},LIMIT=40000,CT={};
 let DEV=ls.get('kasse-dev',null);if(!DEV){DEV='d'+uid();ls.set('kasse-dev',DEV)}
 let QUEUE=ls.get('kasse-queue',[]);           // bills not yet on server
 let LOCAL=ls.get('kasse-local',[]);           // this device's copy (90 days)
@@ -299,12 +300,13 @@ async function start(){
 sb.auth.onAuthStateChange((ev)=>{if(ev==='SIGNED_OUT'){ROLE=null}});
 
 /* ---------- config ---------- */
+async function loadCT(){try{const {data,error}=await sb.rpc('card_month_totals');if(error)return;CT={};(data||[]).forEach(r=>CT[r.worker_id]=+r.total)}catch(e){}}
 async function loadCfg(){
   const cache=ls.get('kasse-cfg',null);
   try{
-    const [w,s,st]=await Promise.all([sb.from('workers').select('*').order('sort'),sb.from('services').select('*').order('sort'),sb.from('settings').select('eur_rate').eq('id',1).maybeSingle()]);
+    const [w,s,st]=await Promise.all([sb.from('workers').select('*').order('sort'),sb.from('services').select('*').order('sort'),sb.from('settings').select('eur_rate,card_limit').eq('id',1).maybeSingle()]);
     if(w.error||s.error)throw w.error||s.error;
-    W=w.data;SV=s.data;RATE=+(st.data&&st.data.eur_rate)||25;ls.set('kasse-cfg',{W,SV,RATE});
+    W=w.data;SV=s.data;RATE=+(st.data&&st.data.eur_rate)||25;LIMIT=st.data&&st.data.card_limit!=null?+st.data.card_limit:40000;await loadCT();ls.set('kasse-cfg',{W,SV,RATE});
     const sa=await sb.from('sumup_accounts').select('worker_id,merchant_code,reader_name');SA={};(sa.data||[]).forEach(a=>SA[a.worker_id]=a);
   }catch(e){if(cache){({W,SV,RATE}=cache);toast('Mất mạng: dùng danh sách thợ lưu trên máy')}}
   renderChips();renderSvc();renderSlip();fillWSel();
@@ -329,13 +331,14 @@ window.addEventListener('online',flush);setInterval(flush,60000);
 let cur={w:null,lines:[]},inp='',ccy='Kč';
 const actW=()=>W.filter(w=>w.active);
 const Wid=id=>W.find(w=>w.id===id);
-function renderChips(){$('#chips').innerHTML=actW().map(w=>`<button class="chip${w.type==='co'?' co':''}${cur.w===w.id?' on':''}" data-w="${esc(w.id)}">${esc(w.name)}<i>${w.ico?esc(w.ico)+(icoOk(w.ico)?'':' ⚠'):'chưa có IČO'}${SA[w.id]?' · Solo':''}</i></button>`).join('')}
+function renderChips(){$('#chips').innerHTML=actW().map(w=>`<button class="chip${w.type==='co'?' co':''}${cur.w===w.id?' on':''}" data-w="${esc(w.id)}">${esc(w.name)}<i>${w.ico?esc(w.ico)+(icoOk(w.ico)?'':' ⚠'):'chưa có IČO'}${SA[w.id]?' · Solo':''}${LIMIT>0&&(CT[w.id]||0)>=LIMIT?' · đủ thẻ':''}</i></button>`).join('')}
 function renderSvc(){$('#svc').innerHTML=SV.filter(s=>s.active).map(s=>`<button style="background:${/^#[0-9a-f]{6}$/i.test(s.color)?s.color:'#eee'}" data-s="${esc(s.id)}">${esc(s.name)}${+s.price>0?`<small>${fmt(s.price)}</small>`:''}</button>`).join('')}
 $('#pad').innerHTML=['7','8','9','4','5','6','1','2','3',',','0','⌫'].map(k=>`<button data-k="${k}">${k}</button>`).join('');
 function renderSlip(){const w=Wid(cur.w);
   $('#wName').textContent=w?w.name:'Chưa chọn thợ';$('#wIco').textContent=w?(w.ico?'IČO '+w.ico:'Chưa có IČO'):'';
   $('#lines').innerHTML=cur.lines.length?cur.lines.map((l,i)=>`<div class="ln"><span>${esc(l.name)}${l.ccy==='€'?` <small>(${esc(l.orig)} €)</small>`:''}</span><span class="p">${fmt(l.czk)}</span><button data-del="${i}" aria-label="Xóa dòng">✕</button></div>`).join(''):'<div class="empty">Chưa có dịch vụ nào</div>';
-  $('#tot').textContent=fmt(cur.lines.reduce((a,l)=>a+l.czk,0))}
+  $('#tot').textContent=fmt(cur.lines.reduce((a,l)=>a+l.czk,0));
+  const L=$('#lim');if(w&&LIMIT>0){const u=CT[w.id]||0,pc=Math.min(100,u/LIMIT*100);L.className='lim'+(u>=LIMIT?' over':pc>=90?' near':'');L.innerHTML=`<span>Thẻ tháng này: <b>${fmt(u)}</b> / ${fmt(LIMIT)}</span><i style="width:${pc}%"></i>`}else L.innerHTML=''}
 const showInp=()=>{$('#disp').textContent=(inp||'0')+(ccy==='€'?' €':'')};showInp();
 $('#chips').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(!b)return;cur.w=b.dataset.w;renderChips();renderSlip()});
 $('#pad').addEventListener('click',e=>{const k=e.target.closest('[data-k]')?.dataset.k;if(!k)return;
@@ -347,25 +350,33 @@ $('#svc').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!
   cur.lines.push({name:s.name,orig:amt,ccy:c,czk:Math.round((c==='€'?amt*RATE:amt)*100)/100});inp='';showInp();renderSlip()});
 $('#lines').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;cur.lines.splice(+b.dataset.del,1);renderSlip()});
 $('#pClr').addEventListener('click',()=>{cur.lines=[];inp='';showInp();renderSlip()});
-function pay(method){const w=Wid(cur.w);
+async function pay(method){const w=Wid(cur.w);
   if(!w){toast('Chưa chọn thợ / IČO');return} if(!cur.lines.length){toast('Bill chưa có dịch vụ');return}
   const now=new Date();
   const t={id:uid()+DEV.slice(-4),ts:now.toISOString(),day:dayKey(now),worker_id:w.id,worker_name:w.name,ico:w.ico,lines:cur.lines,
     total:Math.round(cur.lines.reduce((a,l)=>a+l.czk,0)*100)/100,pay:method,eet:w.eet_off?'off':(method==='card'&&w.sumup)?'sumup':'cho',storno:false,device:DEV};
+  if(method==='card'&&LIMIT>0&&(CT[w.id]||0)+t.total>LIMIT){
+    const used=CT[w.id]||0;
+    if(ROLE!=='owner'){await ask(`${w.name} đã bấm thẻ ${fmt(used)} / ${fmt(LIMIT)} tháng này. Bill này vượt hạn mức, hãy thu TIỀN MẶT.`);return}
+    if(!(await ask(`Cảnh báo: ${w.name} đã bấm thẻ ${fmt(used)} / ${fmt(LIMIT)} tháng này. Bill ${fmt(t.total)} sẽ vượt hạn mức. Sếp vẫn muốn bấm thẻ?`)))return;
+    t._override=true}
   if(method==='card'&&SA[w.id]){cardFlow(t,w);return}
-  QUEUE.push(t);saveQ();LOCAL.push(t);saveL();flush();
+  if(method==='card')afterCard(w,t.total);
+  delete t._override;QUEUE.push(t);saveQ();LOCAL.push(t);saveL();flush();
   toast(`Đã lưu ${fmt(t.total)} cho ${w.name}`);cur={w:null,lines:[]};renderChips();renderSlip()}
+async function afterCard(w,amt){CT[w.id]=(CT[w.id]||0)+amt;renderChips();renderSlip();const u=CT[w.id];
+  if(LIMIT>0&&u>=LIMIT*0.9)await ask(u>=LIMIT?`⚠ ${w.name} đã đủ hạn mức thẻ tháng này: ${fmt(u)} / ${fmt(LIMIT)}. Từ giờ chỉ thu TIỀN MẶT cho ${w.name}.`:`⚠ ${w.name} sắp đủ hạn mức thẻ: ${fmt(u)} / ${fmt(LIMIT)}. Chỉ còn ${fmt(LIMIT-u)}.`)}
 async function fnSumup(body){const {data,error}=await sb.functions.invoke('sumup',{body});if(error){let m=error.message;try{m=(await error.context.json()).error||m}catch(_){}throw new Error(m)}return data}
 let cw=null;
 async function cardFlow(t,w){
   if(!navigator.onLine){toast('Thanh toán thẻ qua máy Solo cần có mạng');return}
   $('#cwTitle').textContent='Đang gửi sang máy SumUp…';$('#cwText').textContent='Máy của '+w.name;$('#cwAmt').textContent=fmt(t.total);$('#cwMsg').textContent='';
   $('#cwCancel').hidden=false;$('#cwClose').hidden=true;$('#cardWait').hidden=false;
-  try{await fnSumup({action:'checkout',bill:t})}catch(e){$('#cwTitle').textContent='Không gửi được';$('#cwMsg').textContent=e.message;$('#cwCancel').hidden=true;$('#cwClose').hidden=false;return}
+  try{const b={...t};const ov=!!b._override;delete b._override;await fnSumup({action:'checkout',bill:b,override:ov})}catch(e){$('#cwTitle').textContent='Không gửi được';$('#cwMsg').textContent=e.message;$('#cwCancel').hidden=true;$('#cwClose').hidden=false;return}
   $('#cwTitle').textContent='Mời khách chạm thẻ';
   const id=t.id;let n=0;cw={id,stop:false};
   const done=(st,msg)=>{cw.stop=true;
-    if(st==='successful'){$('#cardWait').hidden=true;LOCAL.push(t);saveL();toast(`Đã thanh toán thẻ ${fmt(t.total)} cho ${w.name}`);cur={w:null,lines:[]};renderChips();renderSlip();renderHisIfOpen()}
+    if(st==='successful'){$('#cardWait').hidden=true;LOCAL.push(t);saveL();toast(`Đã thanh toán thẻ ${fmt(t.total)} cho ${w.name}`);cur={w:null,lines:[]};renderChips();renderSlip();renderHisIfOpen();afterCard(w,t.total)}
     else{$('#cwTitle').textContent=st==='cancelled'?'Đã hủy thanh toán':'Thanh toán không thành công';$('#cwMsg').textContent=(msg||'')+' Bill vẫn giữ nguyên, sếp có thể thử lại.';$('#cwCancel').hidden=true;$('#cwClose').hidden=false;
       t.id=uid()+DEV.slice(-4)}};
   const tick=async()=>{if(cw.stop||cw.id!==id)return;n++;
@@ -419,7 +430,7 @@ function renderSet(){
   $('#sW').innerHTML=W.map(w=>`<tr data-id="${esc(w.id)}" class="${w.active?'':'st'}"><td><input class="f" data-f="name" value="${esc(w.name)}"></td><td><input class="f" data-f="ico" inputmode="numeric" maxlength="8" placeholder="8 số" value="${esc(w.ico)}"${w.ico&&!icoOk(w.ico)?' style="border-color:#c62828;color:#c62828"':''}></td><td><input class="f" data-f="email" type="email" autocomplete="off" placeholder="email@..." value="${esc(w.email)}"></td><td><select class="f" data-f="type"><option value="osvc"${w.type==='osvc'?' selected':''}>Thợ živnost</option><option value="co"${w.type==='co'?' selected':''}>Công ty</option></select></td><td><input type="checkbox" data-f="sumup"${w.sumup?' checked':''} class="cb"></td><td><input type="checkbox" data-f="eet_off"${w.eet_off?' checked':''} class="cb"></td><td>${w.id==='co'?'':`<button class="btn g" data-act="${esc(w.id)}">${w.active?'Nghỉ':'Đi làm lại'}</button>`}</td></tr>`).join('');
   $('#sS').innerHTML=SV.filter(s=>s.active).map(s=>`<tr data-id="${esc(s.id)}"><td><input class="f" data-f="name" value="${esc(s.name)}"></td><td><input type="color" data-f="color" value="${/^#[0-9a-f]{6}$/i.test(s.color)?s.color:'#eeeeee'}" class="col"></td><td class="n"><input class="f" type="number" min="0" data-f="price" value="${+s.price||0}" style="max-width:140px;text-align:right"></td><td><button class="btn g" data-rm="${esc(s.id)}">Xóa</button></td></tr>`).join('');
   renderSu();
-  $('#rate').value=RATE;const lb=ls.get('kasse-lastbk',0);$('#lastBk').textContent=lb?'Lần tải file sao lưu gần nhất trên máy này: '+new Date(lb).toLocaleString('cs-CZ'):'Chưa tải file sao lưu lần nào trên máy này.'}
+  $('#rate').value=RATE;$('#climit').value=LIMIT;const lb=ls.get('kasse-lastbk',0);$('#lastBk').textContent=lb?'Lần tải file sao lưu gần nhất trên máy này: '+new Date(lb).toLocaleString('cs-CZ'):'Chưa tải file sao lưu lần nào trên máy này.'}
 function renderSu(){
   $('#suW').innerHTML=W.filter(w=>w.active).map(w=>`<option value="${esc(w.id)}">${esc(w.name)}</option>`).join('');
   const ids=Object.keys(SA);
@@ -447,6 +458,7 @@ $('#sS').addEventListener('click',async e=>{const b=e.target.closest('[data-rm]'
 $('#addS').addEventListener('click',async()=>{const name=await ask('Tên dịch vụ mới:',true);if(!name)return;
   const row={id:'s'+uid(),name:name.trim(),color:'#f8bbd0',price:0,active:true,sort:SV.length+1};
   const {error}=await sb.from('services').insert(row);if(error){toast(error.message);return}SV.push(row);renderSet();renderSvc()});
+$('#climit').addEventListener('change',async e=>{const v=Math.max(0,+e.target.value||0);const {error}=await sb.from('settings').update({card_limit:v}).eq('id',1);if(!error){LIMIT=v;renderSlip();renderChips();toast('Đã lưu hạn mức thẻ')}else toast(error.message)});
 $('#rate').addEventListener('change',async e=>{const v=Math.max(1,+e.target.value||25);const {error}=await sb.from('settings').update({eur_rate:v}).eq('id',1);if(!error){RATE=v;ls.set('kasse-cfg',{W,SV,RATE});toast('Đã lưu tỷ giá')}});
 function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}
 $('#dlJ').addEventListener('click',async()=>{try{const tx=await fetchRange('2000-01-01','2999-12-31');
