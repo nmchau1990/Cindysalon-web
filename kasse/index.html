@@ -120,6 +120,7 @@ header h1{display:flex;align-items:center;gap:10px}.hlogo{height:52px;width:auto
 .drop{color:var(--mut);font-size:14px;padding:8px}
 @media(min-width:601px){table:has(#sW){min-width:1180px}
  #sW [data-f=name]{min-width:220px}#sW [data-f=grp]{min-width:120px}#sW [data-f=ico]{min-width:110px}#sW [data-f=email]{min-width:210px}#sW [data-f=opening_turnover]{min-width:120px}#sW [data-f=type]{min-width:130px}}
+.certwarn{background:#b71c1c;color:#fff;padding:10px max(3vw,12px);font-weight:600;font-size:15px}.certwarn[hidden]{display:none}
 .sync{color:#f3d6e5;font-size:13px}
 .loginbox{max-width:420px;margin:6vh auto;display:flex;flex-direction:column;gap:12px}
 .loginbox label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--mut)}
@@ -145,6 +146,7 @@ details summary{cursor:pointer;min-height:32px}
     <button id="logout">Thoát</button>
   </nav>
 </header>
+<div id="certWarn" class="certwarn" hidden></div>
 <main>
   <section class="view on" id="login">
     <form class="card loginbox" id="fLogin">
@@ -337,7 +339,7 @@ async function start(){
   ROLE=p&&p.role;
   if(!ROLE){$('#lMsg').textContent='Tài khoản này chưa được cấp quyền.';await sb.auth.signOut();show('login');return}
   document.body.classList.toggle('owner',ROLE==='owner');$('#nav').hidden=false;
-  await loadCfg();show('pos');flush();
+  await loadCfg();show('pos');flush();if(ROLE==='owner')checkCerts();
 }
 sb.auth.onAuthStateChange((ev)=>{if(ev==='SIGNED_OUT'){ROLE=null}});
 
@@ -527,6 +529,9 @@ $('#fSu').addEventListener('submit',async e=>{e.preventDefault();const btn=e.tar
 $('#suBody').addEventListener('click',async e=>{const tr=e.target.closest('tr');if(!tr)return;const id=tr.dataset.id;
   try{if(e.target.closest('[data-chk]')){const r=await fnSumup({action:'reader_status',worker_id:id});tr.querySelector('[data-st]').textContent=`${r.pairing==='paired'?'Đã ghép':r.pairing}${r.state?' · '+r.state:''}${r.battery!=null?' · pin '+Math.round(r.battery)+'%':''}`}
   else if(e.target.closest('[data-dis]')){if(!(await ask('Ngắt máy Solo của thợ này khỏi app?')))return;await fnSumup({action:'disconnect',worker_id:id});await reloadSA();toast('Đã ngắt')}}catch(err){toast(err.message)}});
+async function checkCerts(){try{const {data}=await sb.from('eet_config').select('worker_id,cert_valid_to');const now=Date.now();
+  const soon=(data||[]).filter(c=>c.cert_valid_to&&new Date(c.cert_valid_to)-now<30*864e5).map(c=>{const w=Wid(c.worker_id),d=Math.ceil((new Date(c.cert_valid_to)-now)/864e5);return `${w?w.name:c.worker_id}: ${d<0?'ĐÃ HẾT HẠN':'còn '+d+' ngày'} (hết hạn ${new Date(c.cert_valid_to).toLocaleDateString('cs-CZ')})`});
+  const b=$('#certWarn');b.hidden=!soon.length;b.textContent=soon.length?'🔐 Chứng chỉ EET sắp hết hạn — '+soon.join(' · ')+'. Tạo chứng chỉ mới trong DIS+ rồi nạp lại ở Cài đặt → EET 2.0.':''}catch(e){}}
 async function fnEet(body){const {data,error}=await sb.functions.invoke('eet',{body});if(error){let m=error.message;try{m=(await error.context.json()).error||m}catch(_){}throw new Error(m)}return data}
 const eetMsg=t=>{try{const o=JSON.parse(t);return o.ok?(o.status==='verification_ok'?'✓ Kiểm tra OK':'✓ OK'):('✗ '+(o.code!=null?'mã '+o.code+': ':'')+(o.message||o.status||''))}catch(e){return t||''}};
 async function renderEet(){$('#eW').innerHTML=W.filter(w=>w.active).map(w=>`<option value="${esc(w.id)}">${esc(w.name)}</option>`).join('');
