@@ -69,7 +69,7 @@ h2{font-size:14px;font-weight:600;color:var(--mut);margin:0 0 8px}
 .cur{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .cur button{border:0;background:var(--card);color:var(--ink);width:56px;font-weight:700}
 .cur button.on{background:var(--acc);color:#fff}
-.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.pad{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.pad button.op{background:var(--acc2,#3a2440);color:#ff8fb8}.pad button.eq{background:#c2185b;color:#fff}.pad button.cl{color:#ff8a80}.padw{grid-template-columns:minmax(0,1fr)!important}
 .pad button{min-height:56px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;font-size:22px;font-weight:600}
 .hint{font-size:14px;color:var(--mut);margin:6px 0 0}
 .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:end;margin-bottom:12px}
@@ -199,12 +199,9 @@ details summary{cursor:pointer;min-height:32px}
             <h2>2. Nhập số tiền</h2>
             <div class="disp"><output id="disp">0</output><div class="cur"><button data-c="€" class="on">€</button><button data-c="Kč">Kč</button></div></div>
             <div class="pad" id="pad"></div>
+            <p class="hint">Gõ số tiền, nhiều món thì bấm + / − để cộng trừ, rồi bấm Tiền mặt hoặc Thẻ. C = xóa số đang nhập.</p>
           </div>
-          <div>
-            <h2>3. Bấm dịch vụ</h2>
-            <div class="svc" id="svc"></div>
-            <p class="hint">Gõ số tiền rồi bấm Tiền mặt / Thẻ là xong. Muốn ghi rõ dịch vụ thì gõ số tiền rồi bấm nút dịch vụ.</p>
-          </div>
+          <div hidden><div class="svc" id="svc"></div></div>
         </div>
       <div class="card slip">
         <div class="who"><div><small>Thu cho</small><br><b id="wName">Chưa chọn thợ</b></div><small id="wIco"></small></div>
@@ -416,7 +413,9 @@ function renderChips(){const A=actW().slice().sort((a,b)=>(a.sort||0)-(b.sort||0
   $('#chips').classList.toggle('arr',ARR);
   $('#chips').innerHTML=out.join('')}
 function renderSvc(){$('#svc').innerHTML=SV.filter(s=>s.active).map(s=>`<button style="background:${/^#[0-9a-f]{6}$/i.test(s.color)?s.color:'#eee'}" data-s="${esc(s.id)}">${esc(s.name)}${+s.price>0?`<small>${fmt(s.price)}</small>`:''}</button>`).join('')}
-$('#pad').innerHTML=['7','8','9','4','5','6','1','2','3',',','0','⌫'].map(k=>`<button data-k="${k}">${k}</button>`).join('');
+$('#pad').innerHTML=['7','8','9','+','4','5','6','−','1','2','3','=',',','0','⌫','C'].map(k=>`<button data-k="${k}"${'+−'.includes(k)?' class="op"':k==='='?' class="eq"':k==='C'?' class="cl"':''}>${k}</button>`).join('');
+const val=()=>{const t=(inp||'').match(/[+-]?[^+-]+/g)||[];return Math.round(t.reduce((a,x)=>a+(parseFloat(x.replace(',','.'))||0),0)*100)/100};
+const hasOp=()=>/.[+-]/.test(inp||'');
 function renderSlip(){const w=Wid(cur.w);
   $('#wName').textContent=w?w.name:'Chưa chọn thợ';$('#wIco').textContent=w?(w.ico?'IČO '+w.ico:'Chưa có IČO'):'';
   $('#lines').innerHTML=cur.lines.length?cur.lines.map((l,i)=>`<div class="ln"><span>${esc(l.name)}${l.ccy==='€'?` <small>(${esc(l.orig)} €)</small>`:''}</span><span class="p">${fmt(l.czk)}</span><button data-del="${i}" aria-label="Xóa dòng">✕</button></div>`).join(''):'<div class="empty">Chưa có dịch vụ nào</div>';
@@ -428,28 +427,35 @@ function renderSlip(){const w=Wid(cur.w);
      (LIMIT>0?`<div class="lim${u>=LIMIT?' over':pc>=90?' near':''}"><span>Thẻ tháng: <b>${fmt(u)}</b> / ${fmt(LIMIT)}</span><i style="width:${pc}%"></i></div>`:'')+
      (MLIM>0?(()=>{const t=m.cash+m.card,mp=Math.min(100,t/MLIM*100);return `<div class="lim${t>=MLIM?' over':mp>=90?' near':''}"><span>Tổng tháng (mặt + thẻ): <b>${fmt(t)}</b> / ${fmt(MLIM)}</span><i style="width:${mp}%"></i></div>`})():'')+
      (showY?`<div class="lim${yp>=100?' over':yp>=80?' near':''}"><span>Năm ${new Date().getFullYear()} (giới hạn DPH): <b>${fmt(m.year)}</b> / ${fmt(DPH)}</span><i style="width:${yp}%"></i></div>`:'')}else L.innerHTML=''}
-function pendCzk(){const a=parseFloat((inp||'').replace(',','.'));return a>0?Math.round((ccy==='€'?a*RATE:a)*100)/100:0}
+function pendCzk(){const a=val();return a>0?Math.round((ccy==='€'?a*RATE:a)*100)/100:0}
 function miniUpd(flash){const w=Wid(cur.w),p=pendCzk(),tot=cur.lines.reduce((a,l)=>a+l.czk,0)+p,last=cur.lines.at(-1);
   $('#mWho').textContent=w?w.name:'Chưa chọn thợ';$('#mTot').textContent=fmt(tot);
   {const L=$('#mLim');if(w){const m=MT[w.id]||{cash:0,card:CT[w.id]||0};const c=CT[w.id]||0,t=m.cash+m.card;L.textContent=`Thẻ ${Math.round(c).toLocaleString('cs-CZ')}/${Math.round(LIMIT/1000)}k · Tháng ${Math.round(t).toLocaleString('cs-CZ')}/${Math.round(MLIM/1000)}k`;L.className=(LIMIT>0&&c>=LIMIT*.9)||(MLIM>0&&t>=MLIM*.9)?'warn':''}else L.textContent=''}
-  $('#mLast').textContent=p?`Đang nhập: ${inp}${ccy==='€'?' €':' Kč'}${ccy==='€'?' = '+fmt(p):''}${cur.lines.length?` · +${cur.lines.length} dịch vụ`:''}`:last?`${cur.lines.length} dịch vụ · ${last.name} ${fmt(last.czk)}`:'Chưa có dịch vụ';
+  $('#mLast').textContent=p?`Đang nhập: ${(inp||'').replace(/-/g,'−')}${ccy==='€'?' €':' Kč'}${ccy==='€'?' = '+fmt(p):''}${cur.lines.length?` · +${cur.lines.length} dịch vụ`:''}`:last?`${cur.lines.length} dịch vụ · ${last.name} ${fmt(last.czk)}`:'Chưa có dịch vụ';
   $('#tot').textContent=fmt(tot);
   if(flash){const m=$('#mini');m.classList.remove('hit');void m.offsetWidth;if(cur.lines.length)m.classList.add('hit')}}
-const showInp=()=>{$('#disp').textContent=(inp||'0')+(ccy==='€'?' €':' Kč');try{miniUpd(false)}catch(e){}};showInp();
+const showInp=()=>{$('#disp').textContent=((inp||'0').replace(/-/g,'−'))+(ccy==='€'?' €':' Kč')+(hasOp()?' = '+String(val()).replace('.',',')+(ccy==='€'?' €':' Kč'):'');try{miniUpd(false)}catch(e){}};showInp();
 $('#chips').addEventListener('click',e=>{if(ARR)return;const b=e.target.closest('[data-w]');if(!b)return;buzz();cur.w=b.dataset.w;renderChips();renderSlip()});
 $('#pad').addEventListener('click',e=>{const k=e.target.closest('[data-k]')?.dataset.k;if(!k)return;buzz(e.target.closest('[data-k]'));
-  if(k==='⌫')inp=inp.slice(0,-1);else if(k===','){if(!inp.includes(','))inp=(inp||'0')+','}else if(inp.length<9)inp=(inp==='0'?'':inp)+k;showInp()});
+  const last=(inp||'').split(/[+-]/).pop();
+  if(k==='⌫')inp=inp.slice(0,-1);
+  else if(k==='C')inp='';
+  else if(k==='+'||k==='−'){const op=k==='+'?'+':'-';if(!inp)return;inp=/[+-]$/.test(inp)?inp.slice(0,-1)+op:inp+op}
+  else if(k==='='){const v=val();inp=v>0?String(v).replace('.',','):'';if(v<=0&&hasOp())toast('Tổng phải lớn hơn 0')}
+  else if(k===','){if(!last.includes(','))inp=inp+(last===''?'0':'')+','}
+  else if(last.length<9)inp=(inp==='0'?'':inp)+k;
+  showInp()});
 document.querySelectorAll('.cur button').forEach(b=>b.addEventListener('click',()=>{ccy=b.dataset.c;document.querySelectorAll('.cur button').forEach(x=>x.classList.toggle('on',x===b));showInp()}));
 let lastSvc={id:'',t:0};
 $('#svc').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;buzz(b);if(lastSvc.id===b.dataset.s&&Date.now()-lastSvc.t<900&&!inp){return}lastSvc={id:b.dataset.s,t:Date.now()};const s=SV.find(x=>x.id===b.dataset.s);if(!s)return;
-  let amt=parseFloat((inp||'').replace(',','.')),c=ccy;
+  let amt=val(),c=ccy;
   if(!(amt>0)){if(+s.price>0){amt=+s.price;c='Kč'}else{toast('Nhập số tiền trước rồi bấm dịch vụ');return}}
   cur.lines.push({name:s.name,orig:amt,ccy:c,czk:Math.round((c==='€'?amt*RATE:amt)*100)/100});inp='';showInp();renderSlip();toast(`✓ Đã thêm ${s.name} ${fmt(cur.lines.at(-1).czk)} · bill ${cur.lines.length} dịch vụ`)});
 $('#lines').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;cur.lines.splice(+b.dataset.del,1);renderSlip()});
 $('#pClr').addEventListener('click',()=>{cur.lines=[];inp='';showInp();renderSlip()});
 async function pay(method){const w=Wid(cur.w);
-  {const amt=parseFloat((inp||'').replace(',','.'));if(amt>0){const c=ccy;cur.lines.push({name:'Dịch vụ',orig:amt,ccy:c,czk:Math.round((c==='€'?amt*RATE:amt)*100)/100});inp='';showInp();renderSlip()}}
-  if(!w){toast('Chưa chọn thợ / IČO');return} if(!cur.lines.length){toast('Bill chưa có dịch vụ');return}
+  {const amt=val();if(amt>0){const c=ccy;cur.lines.push({name:'Dịch vụ',orig:amt,ccy:c,czk:Math.round((c==='€'?amt*RATE:amt)*100)/100});inp='';showInp();renderSlip()}}
+  if(!w){toast('Chưa chọn thợ / IČO');return} if(!cur.lines.length){toast('Chưa nhập số tiền');return}
   const now=new Date();
   const t={id:uid()+DEV.slice(-4),ts:now.toISOString(),day:dayKey(now),worker_id:w.id,worker_name:w.name,ico:w.ico,lines:cur.lines,
     total:Math.round(cur.lines.reduce((a,l)=>a+l.czk,0)*100)/100,pay:method,eet:w.eet_off?'off':(method==='card'&&w.sumup)?'sumup':'cho',storno:false,device:DEV};
