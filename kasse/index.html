@@ -93,6 +93,18 @@ nav[hidden]{display:none}
 header h1{display:flex;align-items:center;gap:10px}.hlogo{height:52px;width:auto;background:#fff;border-radius:10px;padding:3px 8px}
 .llogo{width:170px;height:auto;align-self:center;margin-bottom:4px}
 .lim{position:relative;margin:8px 0 0;padding:6px 10px;border-radius:10px;background:var(--bg);font-size:14px;overflow:hidden}.lim:empty{display:none}.lim span{position:relative;z-index:1}.lim i{position:absolute;left:0;top:0;bottom:0;background:#c8e6c9;opacity:.6}.lim.near i{background:#ffe0b2}.lim.over i{background:#ffcdd2}.lim.over{color:#b71c1c;font-weight:600}
+@keyframes hit{0%{transform:scale(.92);filter:brightness(.85)}100%{transform:none;filter:none}}
+.hit{animation:hit .25s ease-out}
+.minibar{display:none}
+@media(max-width:900px){.minibar{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:15;padding:8px max(3vw,10px) calc(8px + env(safe-area-inset-bottom));background:#2a1027;color:#fff;box-shadow:0 -4px 16px rgba(0,0,0,.25)}
+ .minibar[hidden]{display:none}
+ .minibar button{border:0;border-radius:12px;font-weight:700;font-size:17px;min-height:56px;padding:0 16px;color:#fff}
+ .mtxt{background:transparent!important;text-align:left;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:8px;padding:0 4px!important}
+ .mtxt span{font-size:14px;font-weight:500;opacity:.85;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .mtxt b{font-size:22px;color:#ff8fb8;grid-row:span 2}
+ .mtxt small{font-size:13px;font-weight:400;opacity:.8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ body.posv main{padding-bottom:96px}
+ .toast{bottom:96px}}
 .sync{color:#f3d6e5;font-size:13px}
 .loginbox{max-width:420px;margin:6vh auto;display:flex;flex-direction:column;gap:12px}
 .loginbox label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--mut)}
@@ -243,6 +255,7 @@ details summary{cursor:pointer;min-height:32px}
     </form>
   </section>
 </main>
+<div class="minibar" id="mini" hidden><button class="mtxt" id="mTxt" type="button"><span id="mWho">Chưa chọn thợ</span><b id="mTot">0 Kč</b><small id="mLast">Chưa có dịch vụ</small></button><button class="cash" id="mCash" type="button">Tiền mặt</button><button class="cardp" id="mCard" type="button">Thẻ</button></div>
 <div class="toast" id="toast"></div>
 <div class="modal" id="cardWait" hidden><div class="card" style="text-align:center"><h2 style="font-size:18px;color:var(--ink)" id="cwTitle">Chờ khách chạm thẻ</h2><p id="cwText"></p><p class="tot" style="justify-content:center"><b id="cwAmt"></b></p><p class="note" id="cwMsg"></p><div class="bar" style="justify-content:center;margin-top:10px"><button class="btn g" id="cwCancel">Hủy thanh toán</button><button class="btn" id="cwClose" hidden>Đóng</button></div></div></div>
 <div class="modal" id="modal" hidden><div class="card"><p id="mText"></p><input class="f" id="mInput" hidden><div class="bar" style="margin-top:12px;justify-content:flex-end"><button class="btn g" id="mNo">Thôi</button><button class="btn" id="mYes">Đồng ý</button></div></div></div>
@@ -260,6 +273,7 @@ const fmt=n=>Math.round(+n||0).toLocaleString('cs-CZ')+' Kč';
 const dayKey=d=>{const x=new Date(d);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
 const icoOk=s=>{if(!/^\d{8}$/.test(s))return false;let w=0;for(let i=0;i<7;i++)w+=+s[i]*(8-i);return (11-w%11)%10===+s[7]};
 const ls={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const buzz=(el)=>{try{navigator.vibrate&&navigator.vibrate(25)}catch(e){}if(el){el.classList.remove('hit');void el.offsetWidth;el.classList.add('hit')}};
 const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2600)};
 function ask(text,withInput){return new Promise(res=>{$('#mText').textContent=text;const i=$('#mInput');i.hidden=!withInput;i.value='';$('#modal').hidden=false;if(withInput)i.focus();
   const done=v=>{$('#modal').hidden=true;$('#mYes').onclick=$('#mNo').onclick=null;res(v)};$('#mYes').onclick=()=>done(withInput?i.value:true);$('#mNo').onclick=()=>done(null)})}
@@ -283,7 +297,7 @@ $('#signup').addEventListener('click',async()=>{const email=$('#lUser').value.tr
   $('#lMsg').textContent=error?error.message:(data.session?'Đã tạo tài khoản.':'Đã gửi email xác nhận. Sếp mở email, bấm link, rồi quay lại đây đăng nhập.');if(data&&data.session)start()});
 $('#logout').addEventListener('click',async()=>{if(QUEUE.length&&!(await ask(`Còn ${QUEUE.length} bill chưa lên server. Thoát thì các bill này vẫn nằm trên máy và sẽ tự gửi khi đăng nhập lại. Vẫn thoát?`)))return;await sb.auth.signOut();location.reload()});
 
-function show(v){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id===v));document.querySelectorAll('#nav button[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+function show(v){document.body.classList.toggle('posv',v==='pos');$('#mini').hidden=v!=='pos';document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id===v));document.querySelectorAll('#nav button[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
   if(v==='his')renderHis();if(v==='rep')renderRep();if(v==='set')renderSet();if(v==='acc')renderAcc()}
 document.querySelectorAll('#nav button[data-v]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.v)));
 
@@ -338,16 +352,18 @@ function renderSlip(){const w=Wid(cur.w);
   $('#wName').textContent=w?w.name:'Chưa chọn thợ';$('#wIco').textContent=w?(w.ico?'IČO '+w.ico:'Chưa có IČO'):'';
   $('#lines').innerHTML=cur.lines.length?cur.lines.map((l,i)=>`<div class="ln"><span>${esc(l.name)}${l.ccy==='€'?` <small>(${esc(l.orig)} €)</small>`:''}</span><span class="p">${fmt(l.czk)}</span><button data-del="${i}" aria-label="Xóa dòng">✕</button></div>`).join(''):'<div class="empty">Chưa có dịch vụ nào</div>';
   $('#tot').textContent=fmt(cur.lines.reduce((a,l)=>a+l.czk,0));
+  {const tot=cur.lines.reduce((a,l)=>a+l.czk,0),last=cur.lines.at(-1);$('#mWho').textContent=w?w.name:'Chưa chọn thợ';$('#mTot').textContent=fmt(tot);$('#mLast').textContent=last?`${cur.lines.length} dv · mới nhất: ${last.name} ${fmt(last.czk)}`:'Chưa có dịch vụ';const m=$('#mini');m.classList.remove('hit');void m.offsetWidth;if(cur.lines.length)m.classList.add('hit')}
   const L=$('#lim');if(w&&LIMIT>0){const u=CT[w.id]||0,pc=Math.min(100,u/LIMIT*100);L.className='lim'+(u>=LIMIT?' over':pc>=90?' near':'');L.innerHTML=`<span>Thẻ tháng này: <b>${fmt(u)}</b> / ${fmt(LIMIT)}</span><i style="width:${pc}%"></i>`}else L.innerHTML=''}
 const showInp=()=>{$('#disp').textContent=(inp||'0')+(ccy==='€'?' €':'')};showInp();
-$('#chips').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(!b)return;cur.w=b.dataset.w;renderChips();renderSlip()});
-$('#pad').addEventListener('click',e=>{const k=e.target.closest('[data-k]')?.dataset.k;if(!k)return;
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(!b)return;buzz();cur.w=b.dataset.w;renderChips();renderSlip()});
+$('#pad').addEventListener('click',e=>{const k=e.target.closest('[data-k]')?.dataset.k;if(!k)return;buzz(e.target.closest('[data-k]'));
   if(k==='⌫')inp=inp.slice(0,-1);else if(k===','){if(!inp.includes(','))inp=(inp||'0')+','}else if(inp.length<9)inp=(inp==='0'?'':inp)+k;showInp()});
 document.querySelectorAll('.cur button').forEach(b=>b.addEventListener('click',()=>{ccy=b.dataset.c;document.querySelectorAll('.cur button').forEach(x=>x.classList.toggle('on',x===b));showInp()}));
-$('#svc').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;const s=SV.find(x=>x.id===b.dataset.s);if(!s)return;
+let lastSvc={id:'',t:0};
+$('#svc').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;buzz(b);if(lastSvc.id===b.dataset.s&&Date.now()-lastSvc.t<900&&!inp){return}lastSvc={id:b.dataset.s,t:Date.now()};const s=SV.find(x=>x.id===b.dataset.s);if(!s)return;
   let amt=parseFloat((inp||'').replace(',','.')),c=ccy;
   if(!(amt>0)){if(+s.price>0){amt=+s.price;c='Kč'}else{toast('Nhập số tiền trước rồi bấm dịch vụ');return}}
-  cur.lines.push({name:s.name,orig:amt,ccy:c,czk:Math.round((c==='€'?amt*RATE:amt)*100)/100});inp='';showInp();renderSlip()});
+  cur.lines.push({name:s.name,orig:amt,ccy:c,czk:Math.round((c==='€'?amt*RATE:amt)*100)/100});inp='';showInp();renderSlip();toast(`✓ Đã thêm ${s.name} ${fmt(cur.lines.at(-1).czk)} · bill ${cur.lines.length} dịch vụ`)});
 $('#lines').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;cur.lines.splice(+b.dataset.del,1);renderSlip()});
 $('#pClr').addEventListener('click',()=>{cur.lines=[];inp='';showInp();renderSlip()});
 async function pay(method){const w=Wid(cur.w);
@@ -389,7 +405,7 @@ async function cardFlow(t,w){
   $('#cwCancel').onclick=async()=>{$('#cwMsg').textContent='Đang hủy…';try{const r=await fnSumup({action:'cancel',id});if(r.status!=='pending')done(r.status);else $('#cwMsg').textContent='Máy chưa hủy được, nếu khách đã chạm thẻ thì chờ kết quả.'}catch(e){$('#cwMsg').textContent=e.message}};
 }
 $('#cwClose').addEventListener('click',()=>{$('#cardWait').hidden=true});
-$('#pCash').addEventListener('click',()=>pay('cash'));$('#pCard').addEventListener('click',()=>pay('card'));
+$('#pCash').addEventListener('click',()=>pay('cash'));$('#mCash').addEventListener('click',e=>{buzz(e.currentTarget);pay('cash')});$('#mCard').addEventListener('click',e=>{buzz(e.currentTarget);pay('card')});$('#mTxt').addEventListener('click',()=>document.querySelector('.slip').scrollIntoView({behavior:'smooth'}));$('#pCard').addEventListener('click',()=>pay('card'));
 
 /* ---------- history ---------- */
 const eetTag=t=>t.storno?'<span class="tag t-st">Đã hủy</span>':t._q?'<span class="tag t-cho">Chưa lên server</span>':({cho:'<span class="tag t-cho">Chờ gửi EET</span>',sumup:'<span class="tag t-sumup">Qua máy thẻ</span>',off:'<span class="tag t-off">EET OFF</span>',sent:'<span class="tag t-sumup">Đã gửi EET</span>',error:'<span class="tag t-st">Lỗi EET</span>'}[t.eet]||'');
