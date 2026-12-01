@@ -109,7 +109,7 @@ textarea{width:100%;min-height:120px;border:1px solid var(--line);border-radius:
 @media(prefers-reduced-motion:reduce){.toast{transition:none}}
 
 nav[hidden]{display:none}
-header h1{display:flex;align-items:center;gap:10px}.hlogo{height:38px;width:auto;background:#fff;border-radius:10px;padding:3px 8px}
+header h1{cursor:pointer;-webkit-tap-highlight-color:transparent;display:flex;align-items:center;gap:10px}.hlogo{height:38px;width:auto;background:#fff;border-radius:10px;padding:3px 8px}
 .llogo{width:170px;height:auto;align-self:center;margin-bottom:4px}
 .limw{margin-top:8px;display:grid;gap:6px}.limw:empty{display:none}.lrow{font-size:14px;padding:2px 2px}
 .lim{position:relative;margin:0;padding:6px 10px;border-radius:10px;background:var(--bg);font-size:14px;overflow:hidden}.lim:empty{display:none}.lim span{position:relative;z-index:1}.lim i{position:absolute;left:0;top:0;bottom:0;background:#c8e6c9;opacity:.6}.lim.near i{background:#ffe0b2}.lim.over i{background:#ffcdd2}.lim.over{color:#b71c1c;font-weight:600}
@@ -159,7 +159,7 @@ details summary{cursor:pointer;min-height:32px}
 </head>
 <body>
 <header>
-  <h1><img class="hlogo" src="/img/logo.png" alt="CindySalon BeautyCare" width="347" height="311"><span>Kasse</span></h1>
+  <h1 id="home" title="Về trang tính tiền"><img class="hlogo" src="/img/logo.png" alt="CindySalon BeautyCare" width="347" height="311"><span>Kasse</span></h1>
   <small id="sync" class="sync"></small>
   <button id="menuBtn" class="menubtn" type="button" aria-label="Menu" hidden>☰ <span id="vName">Thu ngân</span></button>
   <nav id="nav" hidden>
@@ -625,6 +625,7 @@ $('#fMyPw').addEventListener('submit',async e=>{e.preventDefault();const {error}
 
 start();
 }
+$('#home').addEventListener('click',()=>{if($('#menuBtn').hidden)return;$('#nav').classList.remove('open');show('pos');scrollTo(0,0)});
 </script>
 </body>
 </html>
