@@ -29,7 +29,10 @@ main{padding:16px max(3vw,12px);max-width:1400px;margin:0 auto}
 button,input,select{font:inherit;font-size:16px}
 button{cursor:pointer}
 :focus-visible{outline:3px solid #ff8fb8;outline-offset:2px}
-.pos{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px}
+.pos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:16px;align-items:start}
+.wcol{position:sticky;top:8px;max-height:calc(100vh - 150px);overflow-y:auto;padding-right:4px}
+.rcol{display:grid;gap:12px}.rcol .slip{min-height:0}
+.wcol .chipgrp .chips{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
 .slip{display:flex;flex-direction:column;min-height:520px}
 .who{display:flex;justify-content:space-between;gap:8px;align-items:baseline;border-bottom:1px dashed var(--line);padding-bottom:10px}
@@ -85,7 +88,8 @@ tr.st td{text-decoration:line-through;color:var(--mut)}
 .note{font-size:14px;color:var(--mut);margin:8px 0 0}
 textarea{width:100%;min-height:120px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);padding:8px;font:13px/1.4 ui-monospace,monospace}
 .f{width:100%}
-@media(max-width:900px){.pos{grid-template-columns:minmax(0,1fr)}.slip{order:2;min-height:0}}
+@media(max-width:700px){.pos{grid-template-columns:minmax(0,1fr)}.wcol{position:static;max-height:none;overflow:visible}}
+@media(min-width:701px) and (max-width:1100px){.padw{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.pad button{min-height:50px;font-size:20px}.svc button{min-height:54px}.disp output{font-size:24px}}
 @media(max-width:600px){.padw{grid-template-columns:minmax(0,1fr)}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
 @media(prefers-reduced-motion:reduce){.toast{transition:none}}
 
@@ -168,19 +172,11 @@ details summary{cursor:pointer;min-height:32px}
 
   <section class="view" id="pos">
     <div class="pos">
-      <div class="card slip">
-        <div class="who"><div><small>Thu cho</small><br><b id="wName">Chưa chọn thợ</b></div><small id="wIco"></small></div>
-        <div id="lim" class="lim"></div><div class="lines" id="lines"></div>
-        <div class="tot"><span>Tổng cộng</span><b id="tot">0 Kč</b></div>
-        <div class="pay">
-          <button class="cash" id="pCash">Tiền mặt</button>
-          <button class="cardp" id="pCard">Thẻ</button>
-          <button class="clr" id="pClr">Xóa bill</button>
-        </div>
-      </div>
-      <div>
+      <div class="wcol">
         <h2 class="h2row">1. Chọn thợ / IČO <button class="btn g own" id="arrBtn" type="button">Sắp xếp nhóm</button></h2><p class="note" id="arrHint" hidden>Giữ và kéo tên thợ thả vào nhóm. Thả lên trên tên thợ khác để đổi vị trí. Xong bấm "Xong".</p>
         <div class="chipgrp" id="chips"></div>
+      </div>
+      <div class="rcol">
         <div class="padw">
           <div>
             <h2>2. Nhập số tiền</h2>
@@ -193,6 +189,16 @@ details summary{cursor:pointer;min-height:32px}
             <p class="hint">Gõ số tiền rồi bấm Tiền mặt / Thẻ là xong. Muốn ghi rõ dịch vụ thì gõ số tiền rồi bấm nút dịch vụ.</p>
           </div>
         </div>
+      <div class="card slip">
+        <div class="who"><div><small>Thu cho</small><br><b id="wName">Chưa chọn thợ</b></div><small id="wIco"></small></div>
+        <div id="lim" class="lim"></div><div class="lines" id="lines"></div>
+        <div class="tot"><span>Tổng cộng</span><b id="tot">0 Kč</b></div>
+        <div class="pay">
+          <button class="cash" id="pCash">Tiền mặt</button>
+          <button class="cardp" id="pCard">Thẻ</button>
+          <button class="clr" id="pClr">Xóa bill</button>
+        </div>
+      </div>
       </div>
     </div>
   </section>
