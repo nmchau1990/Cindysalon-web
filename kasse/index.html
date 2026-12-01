@@ -89,7 +89,18 @@ tr.st td{text-decoration:line-through;color:var(--mut)}
 textarea{width:100%;min-height:120px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);padding:8px;font:13px/1.4 ui-monospace,monospace}
 .f{width:100%}
 @media(max-width:700px){.pos{grid-template-columns:minmax(0,1fr)}.wcol{position:static;max-height:none;overflow:visible}}
-@media(min-width:701px) and (max-width:1100px){.padw{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.pad button{min-height:50px;font-size:20px}.svc button{min-height:54px}.disp output{font-size:24px}}
+@media(min-width:701px) and (max-width:1100px){
+ .pos{grid-template-columns:minmax(0,.72fr) minmax(0,1.5fr);gap:12px}
+ .padw{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:10px}
+ .pad{gap:8px}.pad button{min-height:62px;font-size:24px}
+ .svc{grid-template-columns:minmax(0,1fr);gap:6px}.svc button{min-height:52px}
+ .disp output{font-size:26px;white-space:nowrap;min-width:0}.cur button{width:48px}
+ .wcol .chipgrp .chips{grid-template-columns:minmax(0,1fr);gap:6px}
+ .wcol .chipgrp .chip{min-height:50px;font-size:14px;padding:6px 10px;border-radius:12px}
+ .wcol .chipgrp .chip i{font-size:11px;margin-top:1px}
+ .wcol .chipgrp h3{font-size:12px;padding:2px 8px;margin-bottom:4px}
+ .wcol .chipgrp .grp{margin-bottom:8px}}
+.disp output{white-space:nowrap;overflow:hidden}
 @media(max-width:600px){.padw{grid-template-columns:minmax(0,1fr)}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
 @media(prefers-reduced-motion:reduce){.toast{transition:none}}
 
