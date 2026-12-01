@@ -18,10 +18,13 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
-header{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding:12px max(3vw,12px);background:#2a1027;color:#fff}
-header h1{font-size:20px;margin:0;font-weight:700;margin-inline-end:auto}
+header{display:flex;flex-wrap:nowrap;gap:8px 12px;align-items:center;padding:6px max(3vw,12px);background:#2a1027;color:#fff;position:relative}
+header h1{font-size:18px;margin:0;font-weight:700;margin-inline-end:auto}
 header h1 span{color:#ff8fb8;font-weight:500}
-nav{display:flex;gap:4px;flex-wrap:wrap}
+nav{display:none;position:absolute;right:max(3vw,12px);top:calc(100% + 4px);flex-direction:column;gap:4px;background:#2a1027;border:1px solid #4a2a45;border-radius:14px;padding:8px;z-index:40;box-shadow:0 12px 32px rgba(0,0,0,.4);min-width:200px}
+nav.open{display:flex}
+nav button{text-align:left;font-size:17px}
+.menubtn{border:0;background:#c2185b;color:#fff;border-radius:10px;min-height:44px;padding:0 14px;font:inherit;font-weight:600;font-size:16px;cursor:pointer;white-space:nowrap}.menubtn[hidden]{display:none}
 nav button{background:transparent;color:#f3d6e5;border:0;padding:10px 14px;border-radius:10px;font:inherit;font-weight:500;cursor:pointer;min-height:44px}
 nav button.on{background:#c2185b;color:#fff}
 main{padding:16px max(3vw,12px);max-width:1400px;margin:0 auto}
@@ -31,7 +34,10 @@ button{cursor:pointer}
 :focus-visible{outline:3px solid #ff8fb8;outline-offset:2px}
 .pos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:16px;align-items:start}
 .wcol{position:sticky;top:8px;max-height:calc(100vh - 150px);overflow-y:auto;padding-right:4px}
-.rcol{display:grid;gap:12px}.rcol .slip{min-height:0}
+.rcol{display:grid;gap:12px}
+.rcol .padw{grid-template-columns:minmax(0,1fr)!important;gap:12px}
+.rcol .svc{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:0}.rcol .svc button{min-height:56px}
+.rcol .hint{display:none}.rcol .slip{min-height:0}
 .wcol .chipgrp .chips{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
 .slip{display:flex;flex-direction:column;min-height:520px}
@@ -91,10 +97,8 @@ textarea{width:100%;min-height:120px;border:1px solid var(--line);border-radius:
 @media(max-width:700px){.pos{grid-template-columns:minmax(0,1fr)}.wcol{position:static;max-height:none;overflow:visible}}
 @media(min-width:701px) and (max-width:1100px){
  .pos{grid-template-columns:minmax(0,.72fr) minmax(0,1.5fr);gap:12px}
- .padw{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:10px}
- .pad{gap:8px}.pad button{min-height:62px;font-size:24px}
- .svc{grid-template-columns:minmax(0,1fr);gap:6px}.svc button{min-height:52px}
- .disp output{font-size:26px;white-space:nowrap;min-width:0}.cur button{width:48px}
+  .pad{gap:8px}.pad button{min-height:62px;font-size:24px}
+  .disp output{font-size:26px;white-space:nowrap;min-width:0}.cur button{width:48px}
  .wcol .chipgrp .chips{grid-template-columns:minmax(0,1fr);gap:6px}
  .wcol .chipgrp .chip{min-height:50px;font-size:14px;padding:6px 10px;border-radius:12px}
  .wcol .chipgrp .chip i{font-size:11px;margin-top:1px}
@@ -105,7 +109,7 @@ textarea{width:100%;min-height:120px;border:1px solid var(--line);border-radius:
 @media(prefers-reduced-motion:reduce){.toast{transition:none}}
 
 nav[hidden]{display:none}
-header h1{display:flex;align-items:center;gap:10px}.hlogo{height:52px;width:auto;background:#fff;border-radius:10px;padding:3px 8px}
+header h1{display:flex;align-items:center;gap:10px}.hlogo{height:38px;width:auto;background:#fff;border-radius:10px;padding:3px 8px}
 .llogo{width:170px;height:auto;align-self:center;margin-bottom:4px}
 .limw{margin-top:8px;display:grid;gap:6px}.limw:empty{display:none}.lrow{font-size:14px;padding:2px 2px}
 .lim{position:relative;margin:0;padding:6px 10px;border-radius:10px;background:var(--bg);font-size:14px;overflow:hidden}.lim:empty{display:none}.lim span{position:relative;z-index:1}.lim i{position:absolute;left:0;top:0;bottom:0;background:#c8e6c9;opacity:.6}.lim.near i{background:#ffe0b2}.lim.over i{background:#ffcdd2}.lim.over{color:#b71c1c;font-weight:600}
@@ -144,7 +148,7 @@ header h1{display:flex;align-items:center;gap:10px}.hlogo{height:52px;width:auto
 .sync{color:#f3d6e5;font-size:13px}
 .loginbox{max-width:420px;margin:6vh auto;display:flex;flex-direction:column;gap:12px}
 .loginbox label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--mut)}
-.own{display:none}body.owner .own{display:inline-block}
+.own{display:none}body.owner .own{display:inline-block}body.owner nav .own{display:block}
 #logout{opacity:.8}
 .cb{width:24px;height:24px}.col{width:56px;height:44px;border:0;background:none}
 .modal{position:fixed;inset:0;background:rgba(20,8,18,.55);display:grid;place-items:center;padding:16px;z-index:20}
@@ -157,6 +161,7 @@ details summary{cursor:pointer;min-height:32px}
 <header>
   <h1><img class="hlogo" src="/img/logo.png" alt="CindySalon BeautyCare" width="347" height="311"><span>Kasse</span></h1>
   <small id="sync" class="sync"></small>
+  <button id="menuBtn" class="menubtn" type="button" aria-label="Menu" hidden>☰ <span id="vName">Thu ngân</span></button>
   <nav id="nav" hidden>
     <button data-v="pos" class="on">Thu ngân</button>
     <button data-v="his">Lịch sử</button>
@@ -349,18 +354,20 @@ $('#signup').addEventListener('click',async()=>{const email=$('#lUser').value.tr
   $('#lMsg').textContent=error?error.message:(data.session?'Đã tạo tài khoản.':'Đã gửi email xác nhận. Sếp mở email, bấm link, rồi quay lại đây đăng nhập.');if(data&&data.session)start()});
 $('#logout').addEventListener('click',async()=>{if(QUEUE.length&&!(await ask(`Còn ${QUEUE.length} bill chưa lên server. Thoát thì các bill này vẫn nằm trên máy và sẽ tự gửi khi đăng nhập lại. Vẫn thoát?`)))return;await sb.auth.signOut();location.reload()});
 
-function show(v){document.body.classList.toggle('posv',v==='pos');$('#mini').hidden=v!=='pos';document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id===v));document.querySelectorAll('#nav button[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+function show(v){{const b=document.querySelector(`#nav button[data-v="${v}"]`);if(b)$('#vName').textContent=b.textContent}document.body.classList.toggle('posv',v==='pos');$('#mini').hidden=v!=='pos';document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id===v));document.querySelectorAll('#nav button[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
   if(v==='his')renderHis();if(v==='rep')renderRep();if(v==='set')renderSet();if(v==='acc')renderAcc()}
-document.querySelectorAll('#nav button[data-v]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.v)));
+document.querySelectorAll('#nav button[data-v]').forEach(b=>b.addEventListener('click',()=>{show(b.dataset.v);$('#nav').classList.remove('open')}));
+$('#menuBtn').addEventListener('click',e=>{e.stopPropagation();$('#nav').classList.toggle('open')});
+document.addEventListener('click',e=>{if(!e.target.closest('#nav')&&!e.target.closest('#menuBtn'))$('#nav').classList.remove('open')});
 
 async function start(){
   const {data:{session}}=await sb.auth.getSession();
-  if(!session){show('login');$('#nav').hidden=true;setSync('');return}
+  if(!session){show('login');$('#nav').hidden=true;$('#menuBtn').hidden=true;setSync('');return}
   ME=session.user;
   const {data:p}=await sb.from('profiles').select('role,name').eq('user_id',ME.id).maybeSingle();
   ROLE=p&&p.role;
   if(!ROLE){$('#lMsg').textContent='Tài khoản này chưa được cấp quyền.';await sb.auth.signOut();show('login');return}
-  document.body.classList.toggle('owner',ROLE==='owner');$('#nav').hidden=false;
+  document.body.classList.toggle('owner',ROLE==='owner');$('#nav').hidden=false;$('#menuBtn').hidden=false;
   await loadCfg();show('pos');flush();if(ROLE==='owner')checkCerts();
 }
 sb.auth.onAuthStateChange((ev)=>{if(ev==='SIGNED_OUT'){ROLE=null}});
