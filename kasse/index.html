@@ -198,6 +198,18 @@ details summary{cursor:pointer;min-height:32px}
       <div class="bar" style="margin-top:10px"><button class="btn" id="addS">+ Thêm dịch vụ</button></div>
     </div>
     <div class="card" style="margin-bottom:14px">
+      <h2>Máy SumUp Solo (bấm Thẻ là số tiền tự hiện trên máy của thợ)</h2>
+      <div class="scroll"><table class="stack"><thead><tr><th>Thợ</th><th>Merchant</th><th>Máy</th><th></th></tr></thead><tbody id="suBody"></tbody></table></div>
+      <form id="fSu" class="bar" style="margin-top:10px">
+        <label>Thợ<select class="f" id="suW"></select></label>
+        <label>API key của thợ<input class="f" id="suKey" autocomplete="off" required placeholder="sup_sk_..."></label>
+        <label>Merchant code (để trống nếu không biết)<input class="f" id="suMc" autocomplete="off" autocapitalize="characters"></label>
+        <label>Mã ghép trên máy Solo<input class="f" id="suPair" autocomplete="off" autocapitalize="characters" required></label>
+        <button class="btn" type="submit">Kết nối</button>
+      </form>
+      <p class="note">Trên máy Solo: đăng xuất → Connections → API → Connect, máy hiện mã ghép (hết hạn sau 5 phút). API key thợ tạo trong tài khoản SumUp của mình. Key chỉ lưu trên server, thu ngân không xem được.</p>
+    </div>
+    <div class="card" style="margin-bottom:14px">
       <h2>Tỷ giá</h2>
       <div class="bar"><label>1 € = ? Kč<input type="number" step="0.01" id="rate"></label></div>
     </div>
@@ -231,6 +243,7 @@ details summary{cursor:pointer;min-height:32px}
   </section>
 </main>
 <div class="toast" id="toast"></div>
+<div class="modal" id="cardWait" hidden><div class="card" style="text-align:center"><h2 style="font-size:18px;color:var(--ink)" id="cwTitle">Chờ khách chạm thẻ</h2><p id="cwText"></p><p class="tot" style="justify-content:center"><b id="cwAmt"></b></p><p class="note" id="cwMsg"></p><div class="bar" style="justify-content:center;margin-top:10px"><button class="btn g" id="cwCancel">Hủy thanh toán</button><button class="btn" id="cwClose" hidden>Đóng</button></div></div></div>
 <div class="modal" id="modal" hidden><div class="card"><p id="mText"></p><input class="f" id="mInput" hidden><div class="bar" style="margin-top:12px;justify-content:flex-end"><button class="btn g" id="mNo">Thôi</button><button class="btn" id="mYes">Đồng ý</button></div></div></div>
 
 <script src="supabase.js?v=2.45.4"></script>
@@ -251,7 +264,7 @@ function ask(text,withInput){return new Promise(res=>{$('#mText').textContent=te
   const done=v=>{$('#modal').hidden=true;$('#mYes').onclick=$('#mNo').onclick=null;res(v)};$('#mYes').onclick=()=>done(withInput?i.value:true);$('#mNo').onclick=()=>done(null)})}
 
 const sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true}});
-let ROLE=null,ME=null,W=[],SV=[],RATE=25;
+let ROLE=null,ME=null,W=[],SV=[],RATE=25,SA={};
 let DEV=ls.get('kasse-dev',null);if(!DEV){DEV='d'+uid();ls.set('kasse-dev',DEV)}
 let QUEUE=ls.get('kasse-queue',[]);           // bills not yet on server
 let LOCAL=ls.get('kasse-local',[]);           // this device's copy (90 days)
@@ -292,6 +305,7 @@ async function loadCfg(){
     const [w,s,st]=await Promise.all([sb.from('workers').select('*').order('sort'),sb.from('services').select('*').order('sort'),sb.from('settings').select('eur_rate').eq('id',1).maybeSingle()]);
     if(w.error||s.error)throw w.error||s.error;
     W=w.data;SV=s.data;RATE=+(st.data&&st.data.eur_rate)||25;ls.set('kasse-cfg',{W,SV,RATE});
+    const sa=await sb.from('sumup_accounts').select('worker_id,merchant_code,reader_name');SA={};(sa.data||[]).forEach(a=>SA[a.worker_id]=a);
   }catch(e){if(cache){({W,SV,RATE}=cache);toast('Mất mạng: dùng danh sách thợ lưu trên máy')}}
   renderChips();renderSvc();renderSlip();fillWSel();
 }
@@ -315,7 +329,7 @@ window.addEventListener('online',flush);setInterval(flush,60000);
 let cur={w:null,lines:[]},inp='',ccy='Kč';
 const actW=()=>W.filter(w=>w.active);
 const Wid=id=>W.find(w=>w.id===id);
-function renderChips(){$('#chips').innerHTML=actW().map(w=>`<button class="chip${w.type==='co'?' co':''}${cur.w===w.id?' on':''}" data-w="${esc(w.id)}">${esc(w.name)}<i>${w.ico?esc(w.ico)+(icoOk(w.ico)?'':' ⚠'):'chưa có IČO'}</i></button>`).join('')}
+function renderChips(){$('#chips').innerHTML=actW().map(w=>`<button class="chip${w.type==='co'?' co':''}${cur.w===w.id?' on':''}" data-w="${esc(w.id)}">${esc(w.name)}<i>${w.ico?esc(w.ico)+(icoOk(w.ico)?'':' ⚠'):'chưa có IČO'}${SA[w.id]?' · Solo':''}</i></button>`).join('')}
 function renderSvc(){$('#svc').innerHTML=SV.filter(s=>s.active).map(s=>`<button style="background:${/^#[0-9a-f]{6}$/i.test(s.color)?s.color:'#eee'}" data-s="${esc(s.id)}">${esc(s.name)}${+s.price>0?`<small>${fmt(s.price)}</small>`:''}</button>`).join('')}
 $('#pad').innerHTML=['7','8','9','4','5','6','1','2','3',',','0','⌫'].map(k=>`<button data-k="${k}">${k}</button>`).join('');
 function renderSlip(){const w=Wid(cur.w);
@@ -338,8 +352,32 @@ function pay(method){const w=Wid(cur.w);
   const now=new Date();
   const t={id:uid()+DEV.slice(-4),ts:now.toISOString(),day:dayKey(now),worker_id:w.id,worker_name:w.name,ico:w.ico,lines:cur.lines,
     total:Math.round(cur.lines.reduce((a,l)=>a+l.czk,0)*100)/100,pay:method,eet:w.eet_off?'off':(method==='card'&&w.sumup)?'sumup':'cho',storno:false,device:DEV};
+  if(method==='card'&&SA[w.id]){cardFlow(t,w);return}
   QUEUE.push(t);saveQ();LOCAL.push(t);saveL();flush();
   toast(`Đã lưu ${fmt(t.total)} cho ${w.name}`);cur={w:null,lines:[]};renderChips();renderSlip()}
+async function fnSumup(body){const {data,error}=await sb.functions.invoke('sumup',{body});if(error){let m=error.message;try{m=(await error.context.json()).error||m}catch(_){}throw new Error(m)}return data}
+let cw=null;
+async function cardFlow(t,w){
+  if(!navigator.onLine){toast('Thanh toán thẻ qua máy Solo cần có mạng');return}
+  $('#cwTitle').textContent='Đang gửi sang máy SumUp…';$('#cwText').textContent='Máy của '+w.name;$('#cwAmt').textContent=fmt(t.total);$('#cwMsg').textContent='';
+  $('#cwCancel').hidden=false;$('#cwClose').hidden=true;$('#cardWait').hidden=false;
+  try{await fnSumup({action:'checkout',bill:t})}catch(e){$('#cwTitle').textContent='Không gửi được';$('#cwMsg').textContent=e.message;$('#cwCancel').hidden=true;$('#cwClose').hidden=false;return}
+  $('#cwTitle').textContent='Mời khách chạm thẻ';
+  const id=t.id;let n=0;cw={id,stop:false};
+  const done=(st,msg)=>{cw.stop=true;
+    if(st==='successful'){$('#cardWait').hidden=true;LOCAL.push(t);saveL();toast(`Đã thanh toán thẻ ${fmt(t.total)} cho ${w.name}`);cur={w:null,lines:[]};renderChips();renderSlip();renderHisIfOpen()}
+    else{$('#cwTitle').textContent=st==='cancelled'?'Đã hủy thanh toán':'Thanh toán không thành công';$('#cwMsg').textContent=(msg||'')+' Bill vẫn giữ nguyên, sếp có thể thử lại.';$('#cwCancel').hidden=true;$('#cwClose').hidden=false;
+      t.id=uid()+DEV.slice(-4)}};
+  const tick=async()=>{if(cw.stop||cw.id!==id)return;n++;
+    try{let st,msg;
+      if(n%4===0){const r=await fnSumup({action:'check',id});st=r.status;msg=r.message}
+      else{const {data}=await sb.from('card_payments').select('status,message').eq('id',id).maybeSingle();st=data&&data.status;msg=data&&data.message}
+      if(st&&st!=='pending'){done(st,msg);return}}catch(e){}
+    setTimeout(tick,2500)};
+  setTimeout(tick,2500);
+  $('#cwCancel').onclick=async()=>{$('#cwMsg').textContent='Đang hủy…';try{const r=await fnSumup({action:'cancel',id});if(r.status!=='pending')done(r.status);else $('#cwMsg').textContent='Máy chưa hủy được, nếu khách đã chạm thẻ thì chờ kết quả.'}catch(e){$('#cwMsg').textContent=e.message}};
+}
+$('#cwClose').addEventListener('click',()=>{$('#cardWait').hidden=true});
 $('#pCash').addEventListener('click',()=>pay('cash'));$('#pCard').addEventListener('click',()=>pay('card'));
 
 /* ---------- history ---------- */
@@ -380,7 +418,19 @@ $('#rFrom').addEventListener('change',renderRep);$('#rTo').addEventListener('cha
 function renderSet(){
   $('#sW').innerHTML=W.map(w=>`<tr data-id="${esc(w.id)}" class="${w.active?'':'st'}"><td><input class="f" data-f="name" value="${esc(w.name)}"></td><td><input class="f" data-f="ico" inputmode="numeric" maxlength="8" placeholder="8 số" value="${esc(w.ico)}"${w.ico&&!icoOk(w.ico)?' style="border-color:#c62828;color:#c62828"':''}></td><td><input class="f" data-f="email" type="email" autocomplete="off" placeholder="email@..." value="${esc(w.email)}"></td><td><select class="f" data-f="type"><option value="osvc"${w.type==='osvc'?' selected':''}>Thợ živnost</option><option value="co"${w.type==='co'?' selected':''}>Công ty</option></select></td><td><input type="checkbox" data-f="sumup"${w.sumup?' checked':''} class="cb"></td><td><input type="checkbox" data-f="eet_off"${w.eet_off?' checked':''} class="cb"></td><td>${w.id==='co'?'':`<button class="btn g" data-act="${esc(w.id)}">${w.active?'Nghỉ':'Đi làm lại'}</button>`}</td></tr>`).join('');
   $('#sS').innerHTML=SV.filter(s=>s.active).map(s=>`<tr data-id="${esc(s.id)}"><td><input class="f" data-f="name" value="${esc(s.name)}"></td><td><input type="color" data-f="color" value="${/^#[0-9a-f]{6}$/i.test(s.color)?s.color:'#eeeeee'}" class="col"></td><td class="n"><input class="f" type="number" min="0" data-f="price" value="${+s.price||0}" style="max-width:140px;text-align:right"></td><td><button class="btn g" data-rm="${esc(s.id)}">Xóa</button></td></tr>`).join('');
+  renderSu();
   $('#rate').value=RATE;const lb=ls.get('kasse-lastbk',0);$('#lastBk').textContent=lb?'Lần tải file sao lưu gần nhất trên máy này: '+new Date(lb).toLocaleString('cs-CZ'):'Chưa tải file sao lưu lần nào trên máy này.'}
+function renderSu(){
+  $('#suW').innerHTML=W.filter(w=>w.active).map(w=>`<option value="${esc(w.id)}">${esc(w.name)}</option>`).join('');
+  const ids=Object.keys(SA);
+  $('#suBody').innerHTML=ids.length?ids.map(id=>{const w=Wid(id);return`<tr data-id="${esc(id)}"><td>${esc(w?w.name:id)}</td><td>${esc(SA[id].merchant_code)}</td><td data-st>${esc(SA[id].reader_name||'Solo')}</td><td><button class="btn g" data-chk>Kiểm tra</button> <button class="btn g" data-dis>Ngắt</button></td></tr>`}).join(''):'<tr><td colspan="4" class="empty">Chưa thợ nào kết nối máy Solo</td></tr>'}
+async function reloadSA(){const sa=await sb.from('sumup_accounts').select('worker_id,merchant_code,reader_name');SA={};(sa.data||[]).forEach(a=>SA[a.worker_id]=a);renderSu();renderChips()}
+$('#fSu').addEventListener('submit',async e=>{e.preventDefault();const btn=e.target.querySelector('button');btn.disabled=true;
+  try{const r=await fnSumup({action:'connect',worker_id:$('#suW').value,api_key:$('#suKey').value,merchant_code:$('#suMc').value,pairing_code:$('#suPair').value});
+    toast('Đã kết nối máy Solo ('+(r.status||'')+')');e.target.reset();await reloadSA()}catch(err){toast(err.message)}finally{btn.disabled=false}});
+$('#suBody').addEventListener('click',async e=>{const tr=e.target.closest('tr');if(!tr)return;const id=tr.dataset.id;
+  try{if(e.target.closest('[data-chk]')){const r=await fnSumup({action:'reader_status',worker_id:id});tr.querySelector('[data-st]').textContent=`${r.pairing==='paired'?'Đã ghép':r.pairing}${r.state?' · '+r.state:''}${r.battery!=null?' · pin '+Math.round(r.battery)+'%':''}`}
+  else if(e.target.closest('[data-dis]')){if(!(await ask('Ngắt máy Solo của thợ này khỏi app?')))return;await fnSumup({action:'disconnect',worker_id:id});await reloadSA();toast('Đã ngắt')}}catch(err){toast(err.message)}});
 async function save(table,row,patch){Object.assign(row,patch);const {error}=await sb.from(table).update(patch).eq('id',row.id);if(error){toast('Không lưu được: '+error.message);return false}ls.set('kasse-cfg',{W,SV,RATE});renderChips();renderSvc();fillWSel();return true}
 $('#sW').addEventListener('change',async e=>{const tr=e.target.closest('tr'),f=e.target.dataset.f;if(!f)return;const w=Wid(tr.dataset.id);
   let v=e.target.type==='checkbox'?e.target.checked:e.target.value.trim();
