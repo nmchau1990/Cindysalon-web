@@ -58,6 +58,7 @@ h2{font-size:14px;font-weight:600;color:var(--mut);margin:0 0 8px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
 .chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;min-height:44px;font-weight:500}
 .chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.chip .rs{display:block;font-size:12px;font-weight:700;margin-top:2px;font-style:normal}.rs.ok{color:#15803d}.rs.busy{color:#b45309}.rs.off{color:#c62828}.rs.unk{color:#6b7280}.chip.on .rs{color:#fff}
 .chip.co{border-color:var(--acc)}
 .chip i{font-style:normal;font-size:12px;opacity:.75;margin-inline-start:4px}
 .svc{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;margin-bottom:14px}
@@ -333,7 +334,7 @@ function ask(text,withInput){return new Promise(res=>{$('#mText').textContent=te
   const done=v=>{$('#modal').hidden=true;$('#mYes').onclick=$('#mNo').onclick=null;res(v)};$('#mYes').onclick=()=>done(withInput?i.value:true);$('#mNo').onclick=()=>done(null)})}
 
 const sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true}});
-let ROLE=null,ME=null,W=[],SV=[],RATE=25,SA={},LIMIT=40000,CT={},MT={},DPH=2000000,MLIM=100000;
+let ROLE=null,ME=null,W=[],SV=[],RATE=25,SA={},RS={},LIMIT=40000,CT={},MT={},DPH=2000000,MLIM=100000;
 let DEV=ls.get('kasse-dev',null);if(!DEV){DEV='d'+uid();ls.set('kasse-dev',DEV)}
 let QUEUE=ls.get('kasse-queue',[]);           // bills not yet on server
 let LOCAL=ls.get('kasse-local',[]);           // this device's copy (90 days)
@@ -379,7 +380,7 @@ async function loadCfg(){
     W=w.data;SV=s.data;RATE=+(st.data&&st.data.eur_rate)||25;LIMIT=st.data&&st.data.card_limit!=null?+st.data.card_limit:40000;DPH=st.data&&st.data.dph_limit!=null?+st.data.dph_limit:2000000;MLIM=st.data&&st.data.month_limit!=null?+st.data.month_limit:100000;await loadCT();ls.set('kasse-cfg',{W,SV,RATE});
     const sa=await sb.from('sumup_accounts').select('worker_id,merchant_code,reader_name');SA={};(sa.data||[]).forEach(a=>SA[a.worker_id]=a);
   }catch(e){if(cache){({W,SV,RATE}=cache);toast('Mất mạng: dùng danh sách thợ lưu trên máy')}}
-  renderChips();renderSvc();renderSlip();fillWSel();
+  renderChips();renderSvc();renderSlip();fillWSel();loadRS();
 }
 window.addEventListener('focus',()=>{if(ROLE&&Date.now()-(loadCfg.t||0)>120000){loadCfg.t=Date.now();loadCfg()}});
 
@@ -403,7 +404,13 @@ const actW=()=>W.filter(w=>w.active);
 const Wid=id=>W.find(w=>w.id===id);
 const grpList=()=>{const g=SV.filter(x=>x.active).map(x=>x.name);if(!g.includes('Khác'))g.push('Khác');return g};
 const gColor=g=>{const sv=SV.find(x=>x.active&&x.name===g);return sv&&/^#[0-9a-f]{6}$/i.test(sv.color)?sv.color:''};
-function chip(w){const c=w.type==='co'?'':gColor(w.grp);return `<button style="${c?`--gc:${c}`:''}" class="chip${w.type==='co'?' co':''}${cur.w===w.id?' on':''}" data-w="${esc(w.id)}">${esc(w.name)}<i>${w.ico?esc(w.ico)+(icoOk(w.ico)?'':' ⚠'):'chưa có IČO'}${SA[w.id]?' · Solo':''}${LIMIT>0&&(CT[w.id]||0)>=LIMIT?' · đủ thẻ':''}${MLIM>0&&MT[w.id]&&MT[w.id].cash+MT[w.id].card>=MLIM?' · đủ tháng':''}</i></button>`}
+function chip(w){const c=w.type==='co'?'':gColor(w.grp);return `<button style="${c?`--gc:${c}`:''}" class="chip${w.type==='co'?' co':''}${cur.w===w.id?' on':''}" data-w="${esc(w.id)}">${esc(w.name)}<i>${w.ico?esc(w.ico)+(icoOk(w.ico)?'':' ⚠'):'chưa có IČO'}${LIMIT>0&&(CT[w.id]||0)>=LIMIT?' · đủ thẻ':''}${MLIM>0&&MT[w.id]&&MT[w.id].cash+MT[w.id].card>=MLIM?' · đủ tháng':''}</i>${rsTag(w)}</button>`}
+function rsTag(w){if(!SA[w.id])return '';const r=RS[w.id];let c='unk',t='● Máy thẻ: đang kiểm tra…';
+  if(r){if(r.status==='ONLINE'&&(!r.state||r.state==='IDLE')){c='ok';t='● Máy thẻ ONLINE'}else if(r.status==='ONLINE'){c='busy';t='● Máy thẻ đang bận'}else if(r.status==='OFFLINE'){c='off';t='● Máy thẻ OFFLINE'}else{c='unk';t='● Máy thẻ: không rõ'}
+    if(r.battery!=null&&r.battery<20)t+=' · pin '+Math.round(r.battery)+'%'}
+  return `<span class="rs ${c}">${t}</span>`}
+async function loadRS(){if(!ROLE||!navigator.onLine||!Object.keys(SA).length||document.hidden)return;try{const r=await fnSumup({action:'readers_overview'});RS=r.readers||{};if(!ARR)renderChips()}catch(e){}}
+setInterval(loadRS,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)loadRS()});
 let ARR=false;
 function renderChips(){const A=actW().slice().sort((a,b)=>(a.sort||0)-(b.sort||0)),G=grpList(),out=[];
   const co=A.filter(w=>w.type==='co');if(co.length)out.push(`<div class="grp"><h3>Công ty</h3><div class="chips">${co.map(chip).join('')}</div></div>`);
@@ -508,7 +515,7 @@ async function cardFlow(t,w){
   try{const b={...t};const ov=!!b._override;delete b._override;await fnSumup({action:'checkout',bill:b,override:ov})}catch(e){$('#cwTitle').textContent='Không gửi được';$('#cwMsg').textContent=e.message;$('#cwCancel').hidden=true;$('#cwClose').hidden=false;return}
   $('#cwTitle').textContent='Mời khách chạm thẻ';
   const id=t.id;let n=0;cw={id,stop:false};
-  const done=(st,msg)=>{cw.stop=true;
+  const done=(st,msg)=>{cw.stop=true;setTimeout(loadRS,1500);
     if(st==='successful'){$('#cardWait').hidden=true;LOCAL.push(t);saveL();toast(`✓ Đã thanh toán THẺ\n${fmt(t.total)} · ${w.name}`,true);cur={w:null,lines:[]};renderChips();renderSlip();renderHisIfOpen();afterCard(w,t.total);afterPay(w,t.total,'card')}
     else{$('#cwTitle').textContent=st==='cancelled'?'Đã hủy thanh toán':'Thanh toán không thành công';$('#cwMsg').textContent=(msg||'')+' Bill vẫn giữ nguyên, sếp có thể thử lại.';$('#cwCancel').hidden=true;$('#cwClose').hidden=false;
       t.id=uid()+DEV.slice(-4)}};
@@ -519,7 +526,7 @@ async function cardFlow(t,w){
       if(st&&st!=='pending'){done(st,msg);return}}catch(e){}
     setTimeout(tick,2500)};
   setTimeout(tick,2500);
-  $('#cwCancel').onclick=async()=>{$('#cwMsg').textContent='Đang hủy…';try{const r=await fnSumup({action:'cancel',id});if(r.status!=='pending')done(r.status);else $('#cwMsg').textContent='Máy chưa hủy được, nếu khách đã chạm thẻ thì chờ kết quả.'}catch(e){$('#cwMsg').textContent=e.message}};
+  $('#cwCancel').onclick=async()=>{$('#cwMsg').textContent='Đang hủy…';try{const r=await fnSumup({action:'cancel',id});if(r.status!=='pending')done(r.status,r.warn||'');else $('#cwMsg').textContent=r.warn||'Máy SumUp CHƯA hủy – bấm nút X đỏ trên máy, chờ máy về màn hình chờ.';loadRS()}catch(e){$('#cwMsg').textContent=e.message}};
 }
 $('#cwClose').addEventListener('click',()=>{$('#cardWait').hidden=true});
 $('#pCash').addEventListener('click',()=>pay('cash'));$('#mCash').addEventListener('click',e=>{buzz(e.currentTarget);pay('cash')});$('#mCard').addEventListener('click',e=>{buzz(e.currentTarget);pay('card')});$('#mTxt').addEventListener('click',()=>document.querySelector('.slip').scrollIntoView({behavior:'smooth'}));$('#pCard').addEventListener('click',()=>pay('card'));
@@ -568,7 +575,7 @@ function renderSu(){
   $('#suW').innerHTML=W.filter(w=>w.active).map(w=>`<option value="${esc(w.id)}">${esc(w.name)}</option>`).join('');
   const ids=Object.keys(SA);
   $('#suBody').innerHTML=ids.length?ids.map(id=>{const w=Wid(id);return`<tr data-id="${esc(id)}"><td>${esc(w?w.name:id)}</td><td>${esc(SA[id].merchant_code)}</td><td data-st>${esc(SA[id].reader_name||'Solo')}</td><td><button class="btn g" data-chk>Kiểm tra</button> <button class="btn g" data-dis>Ngắt</button></td></tr>`}).join(''):'<tr><td colspan="4" class="empty">Chưa thợ nào kết nối máy Solo</td></tr>'}
-async function reloadSA(){const sa=await sb.from('sumup_accounts').select('worker_id,merchant_code,reader_name');SA={};(sa.data||[]).forEach(a=>SA[a.worker_id]=a);renderSu();renderChips()}
+async function reloadSA(){const sa=await sb.from('sumup_accounts').select('worker_id,merchant_code,reader_name');SA={};(sa.data||[]).forEach(a=>SA[a.worker_id]=a);renderSu();renderChips();loadRS()}
 $('#fSu').addEventListener('submit',async e=>{e.preventDefault();const btn=e.target.querySelector('button');btn.disabled=true;
   try{const r=await fnSumup({action:'connect',worker_id:$('#suW').value,api_key:$('#suKey').value,merchant_code:$('#suMc').value,pairing_code:$('#suPair').value});
     toast('Đã kết nối máy Solo ('+(r.status||'')+')');e.target.reset();await reloadSA()}catch(err){toast(err.message)}finally{btn.disabled=false}});
