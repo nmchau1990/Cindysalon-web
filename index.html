@@ -168,10 +168,16 @@ h3{font-size:22px}
 .foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
 .foot a{color:#f2a7bf}
 @media(max-width:900px){.menu{grid-template-columns:repeat(2,minmax(0,1fr))}.why .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.visit .grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.visit .grid>div:last-child{grid-column:1/-1}}
-@media(max-width:720px){.hero{grid-template-columns:minmax(0,1fr);min-height:0}.photo{height:62svh;min-height:380px;order:2;border-radius:32px 32px 0 0}.txt{order:1}.svc{grid-template-columns:repeat(2,minmax(0,1fr))}.nav .wrap{padding-bottom:6px}.nav .links{order:3;flex:1 0 100%;display:flex;gap:18px;overflow-x:auto;scrollbar-width:none;white-space:nowrap;margin:0 calc(-1*max(5vw,16px));padding:0 max(5vw,16px)}.nav .links::-webkit-scrollbar{display:none}.nav a.l{font-size:14px;padding:6px 0;flex:none}}
+@media(max-width:720px){.hero{grid-template-columns:minmax(0,1fr);min-height:0}.photo{height:44svh;min-height:300px;order:1;border-radius:0 0 32px 32px}.txt{order:2;padding-top:22px;gap:16px}.hero .mark{display:none}.hero h1{font-size:40px}.sign{transform:scale(.82);transform-origin:100% 0;animation:none}.svc{grid-template-columns:repeat(2,minmax(0,1fr))}.nav .wrap{padding-bottom:6px}.nav .links{order:3;flex:1 0 100%;display:flex;gap:18px;overflow-x:auto;scrollbar-width:none;white-space:nowrap;margin:0 calc(-1*max(5vw,16px));padding:0 max(5vw,16px)}.nav .links::-webkit-scrollbar{display:none}.nav a.l{font-size:14px;padding:6px 0;flex:none}}
 @media(max-width:600px){.menu,.visit .grid{grid-template-columns:minmax(0,1fr)}.visit .grid>div:last-child{grid-column:auto}.svc span{font-size:19px;padding:30px 12px 10px}
 .svc a.wide{aspect-ratio:8/3}}
 .aussen{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}.aussen img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;display:block}@media(max-width:760px){.aussen{grid-template-columns:1fr 1fr}.aussen img:first-child{grid-column:1/-1}}
+.mbar{display:none}
+@media(max-width:720px){.mbar{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:50;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line);box-shadow:0 -6px 20px -12px rgba(29,44,68,.35)}
+.mbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;border-radius:14px;text-decoration:none;font:600 13px "Jost",sans-serif;color:var(--ink);background:var(--blush)}
+.mbar a svg{width:22px;height:22px}.mbar a.wa{background:#25d366;color:#fff}.mbar a.tm{background:var(--berry2);color:#fff}
+body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+.grp.cl ul{display:none}.grp h3{cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px}.grp h3::after{content:"+";font:600 24px "Jost",sans-serif;color:var(--soft)}.grp:not(.cl) h3::after{content:"–"}}
 </style>
 </head>
 <body>
@@ -194,31 +200,32 @@ h3{font-size:22px}
 <h1>Schön werden, ohne Termin.</h1>
 <p>Nägel, Wimpern, Friseur, Massage und HeadSpa in Vyšší Brod – nur wenige Minuten von der österreichischen Grenze. Seit 2008 für Sie da – täglich geöffnet, auch sonntags und an Feiertagen.</p>
 <div class="cta">
-<a class="btn gold" href="tel:+420732578888">+420 732 578 888</a>
+<a class="btn gold" href="#termin">Termin anfragen</a>
+<a class="btn ghost" href="tel:+420732578888">+420 732 578 888</a>
 <a class="btn ghost" href="https://maps.google.com/maps?cid=13545039482746925497">Route planen</a>
 </div>
 <div class="rating"><span class="stars" aria-hidden="true">★★★★☆</span><span>4,3 von 5 aus 722 Google-Bewertungen</span></div>
 </div>
 <div class="photo">
-<img id="heroImg" src="img/hero.jpg" alt="Blau-weiße Gel-Nägel aus unserem Salon" fetchpriority="high">
+<img id="heroImg" src="img/hero.webp" alt="Blau-weiße Gel-Nägel aus unserem Salon" fetchpriority="high">
 <script>
 // Titelbild wechselt automatisch jede Woche (Montag), reihum durch echte Salon-Fotos.
 (function(){
 var pics=[
-["img/hero.jpg","Blau-weiße Gel-Nägel aus unserem Salon"],
-["img/g6.jpg","Blaue Weihnachtsnägel mit Schriftzug"],
-["img/g3.jpg","Rosen-Design in Rot und Schwarz"],
-["img/hair.jpg","Blonde Haarfarbe in unserem Salon"],
-["img/g7.jpg","Rote Weihnachtsnägel"],
-["img/g1.jpg","Orange Gel-Nägel"],
-["img/g4.jpg","Mohnblumen-Nageldesign"],
-["img/g2.jpg","Pusteblumen-Design"],
-["img/hair2.jpg","Locken nach dem Styling"],
-["img/g8.jpg","Flammen-Design"]];
+["img/hero.webp","Blau-weiße Gel-Nägel aus unserem Salon"],
+["img/g6.webp","Blaue Weihnachtsnägel mit Schriftzug"],
+["img/g3.webp","Rosen-Design in Rot und Schwarz"],
+["img/hair.webp","Blonde Haarfarbe in unserem Salon"],
+["img/g7.webp","Rote Weihnachtsnägel"],
+["img/g1.webp","Orange Gel-Nägel"],
+["img/g4.webp","Mohnblumen-Nageldesign"],
+["img/g2.webp","Pusteblumen-Design"],
+["img/hair2.webp","Locken nach dem Styling"],
+["img/g8.webp","Flammen-Design"]];
 var d=new Date(),day=(d.getDay()+6)%7,mon=new Date(d.getFullYear(),d.getMonth(),d.getDate()-day);
 var week=Math.floor((mon.getTime()-Date.UTC(2026,0,5))/6048e5+0.5)-46;
 var p=pics[((week%pics.length)+pics.length)%pics.length],el=document.getElementById("heroImg");
-if(el&&p[0]!=="img/hero.jpg"){el.src=p[0];el.alt=p[1];}
+if(el&&p[0]!=="img/hero.webp"){el.src=p[0];el.alt=p[1];}
 })();
 </script>
 <div class="sign" aria-live="polite">
@@ -250,7 +257,7 @@ if(el&&p[0]!=="img/hero.jpg"){el.src=p[0];el.alt=p[1];}
 <li>Wir sprechen Deutsch und Englisch</li>
 </ul>
 </div>
-<figure><img src="img/hair.jpg" alt="Blick in unseren Salon in Vyšší Brod" loading="lazy" width="1000" height="1333"></figure>
+<figure><img src="img/hair.webp" alt="Blick in unseren Salon in Vyšší Brod" loading="lazy" width="1000" height="1333"></figure>
 </div></section>
 
 <section class="band why"><div class="wrap">
@@ -266,30 +273,30 @@ if(el&&p[0]!=="img/hero.jpg"){el.src=p[0];el.alt=p[1];}
 <section class="band" id="leistungen"><div class="wrap">
 <div class="head"><h2>Unsere Leistungen</h2><p>Von der schnellen Maniküre bis zur entspannenden Hot-Stone-Massage.</p></div>
 <div class="svc">
-<a href="#p-0"><img src="img/nails.jpg" alt="Rote Mohnblumen-Nageldesign" loading="lazy"><span>Nägel & Design<small>ab 8 €</small></span></a>
-<a href="#p-1"><img src="img/pedi.jpg" alt="Pediküre" loading="lazy"><span>Pediküre & Fußpflege<small>ab 15 €</small></span></a>
-<a href="#p-2"><img src="img/lash.jpg" alt="Wimpernverlängerung in unserem Salon" loading="lazy"><span>Wimpernverlängerung<small>ab 30 €</small></span></a>
-<a href="#p-3"><img src="img/hair.jpg" alt="Blonde Haarfarbe im Salon" loading="lazy"><span>Friseur Damen & Herren<small>ab 8 €</small></span></a>
-<a href="#p-5"><img src="img/massage.jpg" alt="Massage" loading="lazy"><span>Massage<small>ab 17 €</small></span></a>
-<a href="#p-5"><img src="img/headspa.jpg" alt="Asiatischer HeadSpa" loading="lazy"><span>Asiatischer HeadSpa<small>ab 30 €</small></span></a>
-<a href="#p-8" class="wide"><img src="img/laser.jpg" alt="Laser-Haarentfernung am Bein" loading="lazy" style="object-position:50% 60%"><span>Laser-Haarentfernung<small>ab 30 €</small></span></a>
+<a href="#p-0"><img src="img/nails.webp" alt="Rote Mohnblumen-Nageldesign" loading="lazy"><span>Nägel & Design<small>ab 8 €</small></span></a>
+<a href="#p-1"><img src="img/pedi.webp" alt="Pediküre" loading="lazy"><span>Pediküre & Fußpflege<small>ab 15 €</small></span></a>
+<a href="#p-2"><img src="img/lash.webp" alt="Wimpernverlängerung in unserem Salon" loading="lazy"><span>Wimpernverlängerung<small>ab 30 €</small></span></a>
+<a href="#p-3"><img src="img/hair.webp" alt="Blonde Haarfarbe im Salon" loading="lazy"><span>Friseur Damen & Herren<small>ab 8 €</small></span></a>
+<a href="#p-5"><img src="img/massage.webp" alt="Massage" loading="lazy"><span>Massage<small>ab 17 €</small></span></a>
+<a href="#p-5"><img src="img/headspa.webp" alt="Asiatischer HeadSpa" loading="lazy"><span>Asiatischer HeadSpa<small>ab 30 €</small></span></a>
+<a href="#p-8" class="wide"><img src="img/laser.webp" alt="Laser-Haarentfernung am Bein" loading="lazy" style="object-position:50% 60%"><span>Laser-Haarentfernung<small>ab 30 €</small></span></a>
 </div>
 </div></section>
 
 <section class="band" id="galerie"><div class="wrap">
 <div class="head"><h2>Aus unserem Salon</h2><p class="slogan">Life's too short, treat yourself.</p></div>
 <div class="gal" tabindex="0" aria-label="Fotos unserer Arbeiten – seitlich wischen">
-<figure><img src="img/g6.jpg" alt="Weihnachtsnägel blau mit Schriftzug" loading="lazy"></figure>
-<figure><img src="img/g7.jpg" alt="Rote Weihnachtsnägel" loading="lazy"></figure>
-<figure><img src="img/g3.jpg" alt="Rosen-Design rot-schwarz" loading="lazy"></figure>
-<figure><img src="img/g1.jpg" alt="Orange Gel-Nägel" loading="lazy"></figure>
-<figure><img src="img/lash2.jpg" alt="Wimpern vorher und nachher" loading="lazy"></figure>
-<figure><img src="img/g5.jpg" alt="Lila Marmor-Nägel" loading="lazy"></figure>
-<figure><img src="img/g2.jpg" alt="Pusteblumen-Design" loading="lazy"></figure>
-<figure><img src="img/hair2.jpg" alt="Locken nach dem Styling" loading="lazy"></figure>
-<figure><img src="img/g8.jpg" alt="Flammen-Design" loading="lazy"></figure>
-<figure><img src="img/g4.jpg" alt="Mohnblumen-Nägel" loading="lazy"></figure>
-<figure><img src="img/g9.jpg" alt="Musterbrett mit Nagelfarben" loading="lazy"></figure>
+<figure><img src="img/g6.webp" alt="Weihnachtsnägel blau mit Schriftzug" loading="lazy"></figure>
+<figure><img src="img/g7.webp" alt="Rote Weihnachtsnägel" loading="lazy"></figure>
+<figure><img src="img/g3.webp" alt="Rosen-Design rot-schwarz" loading="lazy"></figure>
+<figure><img src="img/g1.webp" alt="Orange Gel-Nägel" loading="lazy"></figure>
+<figure><img src="img/lash2.webp" alt="Wimpern vorher und nachher" loading="lazy"></figure>
+<figure><img src="img/g5.webp" alt="Lila Marmor-Nägel" loading="lazy"></figure>
+<figure><img src="img/g2.webp" alt="Pusteblumen-Design" loading="lazy"></figure>
+<figure><img src="img/hair2.webp" alt="Locken nach dem Styling" loading="lazy"></figure>
+<figure><img src="img/g8.webp" alt="Flammen-Design" loading="lazy"></figure>
+<figure><img src="img/g4.webp" alt="Mohnblumen-Nägel" loading="lazy"></figure>
+<figure><img src="img/g9.webp" alt="Musterbrett mit Nagelfarben" loading="lazy"></figure>
 </div>
 <p class="note">Alle Fotos zeigen echte Arbeiten unseres Teams. Mehr auf Facebook und Instagram: CindySalon Vyssi Brod.</p>
 </div></section>
@@ -313,7 +320,7 @@ if(el&&p[0]!=="img/hero.jpg"){el.src=p[0];el.alt=p[1];}
 </ul>
 <div class="cta"><a class="btn gold" href="#besuch">So finden Sie uns</a><a class="btn ghost" href="tel:+420732578888">Anrufen</a></div>
 </div>
-<img src="img/gutschein.jpg" alt="Geschenkgutschein von CindySalon BeautyCare" loading="lazy" width="1072" height="804">
+<img src="img/gutschein.webp" alt="Geschenkgutschein von CindySalon BeautyCare" loading="lazy" width="1072" height="804">
 </div></section>
 
 <section class="band" id="termin"><div class="wrap book">
@@ -391,9 +398,9 @@ if(el&&p[0]!=="img/hero.jpg"){el.src=p[0];el.alt=p[1];}
 </div>
 <h3 style="margin-top:34px">So finden Sie uns</h3>
 <div class="aussen">
-<img src="img/aussen2.jpg" alt="Cindy Salon Beauty Care – Außenansicht, Studánecká 438, Vyšší Brod" loading="lazy">
-<img src="img/aussen1.jpg" alt="Cindy Salon – Friseur & Nails, Eingang mit Parkplatz" loading="lazy">
-<img src="img/aussen3.jpg" alt="Cindy Salon Beauty Care und Cindy Massage & Spa" loading="lazy">
+<img src="img/aussen2.webp" alt="Cindy Salon Beauty Care – Außenansicht, Studánecká 438, Vyšší Brod" loading="lazy">
+<img src="img/aussen1.webp" alt="Cindy Salon – Friseur & Nails, Eingang mit Parkplatz" loading="lazy">
+<img src="img/aussen3.webp" alt="Cindy Salon Beauty Care und Cindy Massage & Spa" loading="lazy">
 </div>
 <p style="font-size:14px;margin-top:8px">Die großen grünen Schilder „Cindy Salon“ – Parkplätze direkt vor dem Eingang.</p>
 </div></section>
@@ -475,6 +482,12 @@ document.getElementById("road").innerHTML=road.map(([c,m])=>`<div><span>${esc(c)
 document.getElementById("yr").textContent=now.getFullYear();
 }
 </script>
-<script>(()=>{const U='https://oormotgmpuzmmgggsyxk.supabase.co/functions/v1/track';const s=e=>{try{const d=JSON.stringify({e,p:location.pathname,r:document.referrer,l:navigator.language});if(navigator.sendBeacon)navigator.sendBeacon(U,new Blob([d],{type:'text/plain'}));else fetch(U,{method:'POST',body:d,keepalive:true,mode:'cors'})}catch(x){}};s('view');document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a');if(!a)return;const h=a.getAttribute('href')||'';if(h.startsWith('tel:'))s('call');else if(/maps\.google|google\.[a-z.]+\/maps/.test(h))s('map')},true);const f=document.getElementById('terminForm');if(f)f.addEventListener('submit',()=>s('book'),true)})()</script>
+<script>(()=>{const U='https://oormotgmpuzmmgggsyxk.supabase.co/functions/v1/track';const s=e=>{try{const d=JSON.stringify({e,p:location.pathname,r:document.referrer,l:navigator.language});if(navigator.sendBeacon)navigator.sendBeacon(U,new Blob([d],{type:'text/plain'}));else fetch(U,{method:'POST',body:d,keepalive:true,mode:'cors'})}catch(x){}};s('view');document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a');if(!a)return;const h=a.getAttribute('href')||'';if(h.startsWith('tel:'))s('call');else if(h.includes('wa.me/'))s('wa');else if(h==='#termin')s('termin');else if(/maps\.google|google\.[a-z.]+\/maps/.test(h))s('map')},true);const f=document.getElementById('terminForm');if(f)f.addEventListener('submit',()=>s('book'),true)})()</script>
+<div class="mbar" role="navigation" aria-label="Schnellkontakt">
+<a href="tel:+420732578888"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Anrufen</a>
+<a class="wa" href="https://wa.me/420774181963?text=Hallo%20CindySalon%2C%20ich%20m%C3%B6chte%20gerne%20einen%20Termin%20anfragen."><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3z"/></svg>WhatsApp</a>
+<a class="tm" href="#termin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Termin</a>
+</div>
+<script>(()=>{if(!matchMedia('(max-width:720px)').matches)return;const g=[...document.querySelectorAll('#menu .grp')];g.forEach((x,i)=>{if(i>0)x.classList.add('cl');const h=x.querySelector('h3');if(h){h.setAttribute('role','button');h.tabIndex=0;h.addEventListener('click',()=>x.classList.toggle('cl'));h.addEventListener('keydown',e=>{if(e.key==='Enter')x.classList.toggle('cl')})}});const open=()=>{const t=location.hash&&document.querySelector(location.hash);if(t&&t.classList.contains('grp'))t.classList.remove('cl')};addEventListener('hashchange',open);document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="#p-"]');if(a){const t=document.querySelector(a.getAttribute('href'));if(t)t.classList.remove('cl')}});open()})()</script>
 </body>
 </html>
