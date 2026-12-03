@@ -149,7 +149,7 @@ header h1{cursor:pointer;-webkit-tap-highlight-color:transparent;display:flex;al
 .sync{color:#f3d6e5;font-size:13px}
 .loginbox{max-width:420px;margin:6vh auto;display:flex;flex-direction:column;gap:12px}
 .loginbox label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--mut)}
-.own{display:none}body.owner .own{display:inline-block}body.owner nav .own{display:block}body.worker nav .wk{display:block}body.worker .noW{display:none!important}#mText{white-space:pre-line}
+.own{display:none}body.owner .own{display:inline-block}body.owner nav .own{display:block}body.worker nav .wk{display:block}body.worker .noW{display:none!important}#mText{white-space:pre-line}.pwbox{position:relative;display:block}.pwbox input{width:100%;padding-right:52px}.pwbox .eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:none;font-size:20px;padding:6px;cursor:pointer}
 #logout{opacity:.8}
 .cb{width:24px;height:24px}.col{width:56px;height:44px;border:0;background:none}
 .modal{position:fixed;inset:0;background:rgba(20,8,18,.55);display:grid;place-items:center;padding:16px;z-index:20}
@@ -191,8 +191,8 @@ details summary{cursor:pointer;min-height:32px}
   <section class="view" id="first">
     <form class="card loginbox" id="fFirst">
       <h2 style="font-size:20px;color:var(--ink)">Lần đầu đăng nhập</h2>
-      <p class="note" style="margin-top:0">Chào <b id="fName"></b>. Hãy đặt mật khẩu mới và nhập email của bạn. Ngày 1 hàng tháng bạn sẽ nhận file tổng kết doanh thu qua email này.</p>
-      <label>Mật khẩu mới (ít nhất 8 ký tự)<input class="f" id="fPw" type="password" autocomplete="new-password" minlength="8" required></label>
+      <p class="note" style="margin-top:0">Chào <b id="fName"></b>. Hãy đặt mật khẩu mới và nhập email của bạn.<br><b>Mật khẩu mới phải có ít nhất 8 ký tự</b> (ví dụ: chữ và số). Ngày 1 hàng tháng bạn sẽ nhận file tổng kết doanh thu qua email này.</p>
+      <label>Mật khẩu mới (ít nhất 8 ký tự)<input class="f" id="fPw" placeholder="ít nhất 8 ký tự" type="password" autocomplete="new-password" minlength="8" required></label>
       <label>Nhập lại mật khẩu mới<input class="f" id="fPw2" type="password" autocomplete="new-password" minlength="8" required></label>
       <label>Email của bạn<input class="f" id="fEmail" type="email" autocomplete="email" autocapitalize="none" required></label>
       <button class="btn" type="submit">Lưu và bắt đầu</button>
@@ -385,6 +385,7 @@ async function start(){
   $('#nav').hidden=false;$('#menuBtn').hidden=false;
   await loadCfg();show('pos');flush();if(ROLE==='owner')checkCerts();
 }
+document.querySelectorAll('input[type=password]').forEach(i=>{if(i.id==='mInput')return;const w=document.createElement('span');w.className='pwbox';i.parentNode.insertBefore(w,i);w.appendChild(i);const b=document.createElement('button');b.type='button';b.className='eye';b.textContent='👁';b.setAttribute('aria-label','Hiện mật khẩu');b.onclick=()=>{const sh=i.type==='password';i.type=sh?'text':'password';b.textContent=sh?'🙈':'👁';b.setAttribute('aria-label',sh?'Ẩn mật khẩu':'Hiện mật khẩu')};w.appendChild(b)});
 $('#fFirst').addEventListener('submit',async e=>{e.preventDefault();const pw=$('#fPw').value,em=$('#fEmail').value.trim().toLowerCase();
   if(pw.length<8){$('#fMsg').textContent='Mật khẩu ít nhất 8 ký tự.';return}
   if(pw!==$('#fPw2').value){$('#fMsg').textContent='Hai mật khẩu không giống nhau.';return}
