@@ -456,7 +456,9 @@ function showRSBtn(){const b=$('#rsBtn');if(b)b.style.display=ROLE&&ROLE!=='work
 async function loadRS(){showRSBtn();if(!ROLE||!navigator.onLine||!Object.keys(SA).length||RSB)return;RSB=true;$('#rsBtn').textContent='Đang kiểm tra…';if(!ARR)renderChips();try{const r=await fnSumup({action:'readers_overview'});RS=r.readers||{}}catch(e){}RSB=false;$('#rsBtn').textContent='🔄 Kiểm tra máy thẻ SumUp ('+new Date().toLocaleTimeString('vi',{hour:'2-digit',minute:'2-digit'})+')';if(!ARR)renderChips();renderSlip()}
 $('#rsBtn').onclick=()=>{buzz();loadRS()};
 let ARR=false;
-function renderChips(){const A=actW().slice().sort((a,b)=>(a.sort||0)-(b.sort||0)),G=grpList(),out=[];
+function renderChips(){const A0=actW().slice().sort((a,b)=>(a.sort||0)-(b.sort||0)),G=grpList(),out=[];
+  const su=ARR?[]:A0.filter(w=>SA[w.id]);if(su.length)out.push(`<div class="grp" style="--gc:#2b7fff"><h3>💳 Có máy thẻ SumUp</h3><div class="chips">${su.map(chip).join('')}</div></div>`);
+  const A=A0.filter(w=>!su.includes(w));
   const co=A.filter(w=>w.type==='co');if(co.length)out.push(`<div class="grp"><h3>Công ty</h3><div class="chips">${co.map(chip).join('')}</div></div>`);
   const rest=A.filter(w=>w.type!=='co');
   G.forEach(g=>{const ws=rest.filter(w=>w.grp===g);if(ws.length||ARR)out.push(`<div class="grp" data-g="${esc(g)}" style="--gc:${gColor(g)||'#e0e0e0'}"><h3>${esc(g)}</h3><div class="chips">${ws.map(chip).join('')||'<span class="drop">Thả thợ vào đây</span>'}</div></div>`)});
