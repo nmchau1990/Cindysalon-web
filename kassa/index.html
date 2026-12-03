@@ -572,10 +572,11 @@ async function renderHis(){
   const qd=QUEUE.filter(t=>t.day===d&&!rows.some(r=>r.id===t.id)).map(t=>({...t,_q:1}));rows=[...qd,...rows];
   if(wf)rows=rows.filter(t=>t.worker_id===wf);
   const today=dayKey(Date.now());
-  $('#hBody').innerHTML=rows.length?rows.map(t=>`<tr class="${t.storno?'st':''}"><td>${new Date(t.ts).toLocaleTimeString('cs-CZ',{hour:'2-digit',minute:'2-digit'})}</td><td>${esc(t.worker_name)}</td><td>${esc(t.ico)}</td><td>${esc((t.lines||[]).map(l=>l.name).join(', '))}</td><td class="n">${fmt(t.total)}</td><td>${t.pay==='cash'?'Tiền mặt':'Thẻ'}</td><td>${eetTag(t)}</td><td>${t.storno||t._q||t.eet==='sent'||(ROLE!=='owner'&&t.day!==today)?'':`<button class="btn g" data-x="${esc(t.id)}">Hủy bill</button>`}</td></tr>`).join(''):'<tr><td colspan="8" class="empty">Không có giao dịch trong ngày này</td></tr>';
+  $('#hBody').innerHTML=rows.length?rows.map(t=>`<tr class="${t.storno?'st':''}"><td>${new Date(t.ts).toLocaleTimeString('cs-CZ',{hour:'2-digit',minute:'2-digit'})}</td><td>${esc(t.worker_name)}</td><td>${esc(t.ico)}</td><td>${esc((t.lines||[]).map(l=>l.name).join(', '))}</td><td class="n">${fmt(t.total)}</td><td>${t.pay==='cash'?'Tiền mặt':'Thẻ'}</td><td>${eetTag(t)}${t.reversed_by?' <span class="tag t-st">Đã hủy bằng bill âm</span>':''}${t.reverses?' <span class="tag t-off">Bill âm</span>':''}</td><td>${t.storno||t._q?'':t.eet==='sent'?(ROLE==='owner'&&!t.reversed_by&&!t.reverses&&+t.total>0?`<button class="btn g" data-rv="${esc(t.id)}">Hủy bằng bill âm</button>`:''):(ROLE!=='owner'&&t.day!==today)?'':`<button class="btn g" data-x="${esc(t.id)}">Hủy bill</button>`}</td></tr>`).join(''):'<tr><td colspan="8" class="empty">Không có giao dịch trong ngày này</td></tr>';
 }
 $('#hDate').addEventListener('change',renderHis);$('#hW').addEventListener('change',renderHis);
-$('#hBody').addEventListener('click',async e=>{const b=e.target.closest('[data-x]');if(!b)return;
+$('#hBody').addEventListener('click',async e=>{const rv=e.target.closest('[data-rv]');if(rv){if(!(await ask('Bill này đã gửi lên EET. Tạo bill âm cùng số tiền để hủy? Bill âm sẽ tự gửi lên EET, doanh thu tự trừ.')))return;const {error}=await sb.rpc('reverse_tx',{p_id:rv.dataset.rv});toast(error?'Không tạo được: '+error.message:'Đã tạo bill âm ✓');renderHis();return}
+  const b=e.target.closest('[data-x]');if(!b)return;
   if(!(await ask('Hủy bill này? Bill đã hủy vẫn hiện trong lịch sử, gạch ngang.')))return;
   const {error}=await sb.rpc('storno_tx',{p_id:b.dataset.x});toast(error?(/EET/.test(error.message)?'Bill đã gửi lên EET, không hủy được':'Không hủy được (cần mạng, chỉ hủy được bill hôm nay và chưa gửi EET)'):'Đã hủy bill');renderHis()});
 
