@@ -58,7 +58,7 @@ h2{font-size:14px;font-weight:600;color:var(--mut);margin:0 0 8px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
 .chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;min-height:44px;font-weight:500}
 .chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
-.chip .rs{display:block;font-size:12px;font-weight:700;margin-top:2px;font-style:normal}.rs.ok{color:#15803d}.rs.busy{color:#b45309}.rs.off{color:#c62828}.rs.unk{color:#6b7280}.chip.on .rs{color:#fff}.rsbtn{display:none;width:100%;margin:0 0 10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-weight:700;font-size:14px;text-align:center;line-height:1.3}
+.chip .rs{display:block;font-size:12px;font-weight:700;margin-top:2px;font-style:normal}.rs.ok{color:#15803d}.rs.busy{color:#b45309}.rs.off{color:#c62828}.rs.unk{color:#6b7280}.chip.on .rs{color:#fff}.rsrow{margin-top:10px}.rscur{margin-top:6px;font-size:14px;text-align:center}.rscur:empty{display:none}.rscur .rs{font-size:14px}.rsbtn{display:none;width:100%;margin:0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-weight:700;font-size:14px;text-align:center;line-height:1.3}
 .chip.co{border-color:var(--acc)}
 .chip i{font-style:normal;font-size:12px;opacity:.75;margin-inline-start:4px}
 .svc{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;margin-bottom:14px}
@@ -204,7 +204,6 @@ details summary{cursor:pointer;min-height:32px}
     <div class="pos">
       <div class="wcol">
         <h2 class="h2row">1. Chọn thợ / IČO <button class="btn g own" id="arrBtn" type="button">Sắp xếp nhóm</button></h2><p class="note" id="arrHint" hidden>Giữ và kéo tên thợ thả vào nhóm. Thả lên trên tên thợ khác để đổi vị trí. Xong bấm "Xong".</p>
-        <button type="button" id="rsBtn" class="rsbtn noW">🔄 Kiểm tra máy thẻ SumUp</button>
         <div class="chipgrp" id="chips"></div>
         <div class="card wkonly" id="wkLim" style="margin-top:10px"></div>
       </div>
@@ -227,6 +226,7 @@ details summary{cursor:pointer;min-height:32px}
           <button class="cardp noW" id="pCard">Thẻ</button>
           <button class="clr" id="pClr">Xóa bill</button>
         </div>
+        <div class="rsrow noW"><button type="button" id="rsBtn" class="rsbtn">🔄 Kiểm tra máy thẻ SumUp</button><div id="rsCur" class="rscur"></div></div>
       </div>
       </div>
     </div>
@@ -453,7 +453,7 @@ function rsTag(w){if(!SA[w.id])return '';const r=RS[w.id];let c='unk',t=RSB?'●
 // Chỉ kiểm tra máy khi bấm nút (không hỏi định kỳ, để máy đỡ tốn pin)
 var RSB=false;
 function showRSBtn(){const b=$('#rsBtn');if(b)b.style.display=ROLE&&ROLE!=='worker'&&Object.keys(SA).length?'inline-block':'none';const mc=$('#mCard');if(mc)mc.style.display=ROLE==='worker'?'none':''}
-async function loadRS(){showRSBtn();if(!ROLE||!navigator.onLine||!Object.keys(SA).length||RSB)return;RSB=true;$('#rsBtn').textContent='Đang kiểm tra…';if(!ARR)renderChips();try{const r=await fnSumup({action:'readers_overview'});RS=r.readers||{}}catch(e){}RSB=false;$('#rsBtn').textContent='🔄 Kiểm tra máy thẻ SumUp ('+new Date().toLocaleTimeString('vi',{hour:'2-digit',minute:'2-digit'})+')';if(!ARR)renderChips()}
+async function loadRS(){showRSBtn();if(!ROLE||!navigator.onLine||!Object.keys(SA).length||RSB)return;RSB=true;$('#rsBtn').textContent='Đang kiểm tra…';if(!ARR)renderChips();try{const r=await fnSumup({action:'readers_overview'});RS=r.readers||{}}catch(e){}RSB=false;$('#rsBtn').textContent='🔄 Kiểm tra máy thẻ SumUp ('+new Date().toLocaleTimeString('vi',{hour:'2-digit',minute:'2-digit'})+')';if(!ARR)renderChips();renderSlip()}
 $('#rsBtn').onclick=()=>{buzz();loadRS()};
 let ARR=false;
 function renderChips(){const A=actW().slice().sort((a,b)=>(a.sort||0)-(b.sort||0)),G=grpList(),out=[];
@@ -467,7 +467,7 @@ function renderSvc(){$('#svc').innerHTML=SV.filter(s=>s.active).map(s=>`<button 
 $('#pad').innerHTML=['7','8','9','+','4','5','6','−','1','2','3','=',',','0','⌫','C'].map(k=>`<button data-k="${k}"${'+−'.includes(k)?' class="op"':k==='='?' class="eq"':k==='C'?' class="cl"':''}>${k}</button>`).join('');
 const val=()=>{const t=(inp||'').match(/[+-]?[^+-]+/g)||[];return Math.round(t.reduce((a,x)=>a+(parseFloat(x.replace(',','.'))||0),0)*100)/100};
 const hasOp=()=>/.[+-]/.test(inp||'');
-function renderSlip(){const w=Wid(cur.w);
+function renderSlip(){const w=Wid(cur.w);{const rc=$('#rsCur');if(rc)rc.innerHTML=w&&SA[w.id]&&RS[w.id]?rsTag(w):''}
   $('#wName').textContent=w?w.name:'Chưa chọn thợ';$('#wIco').textContent=w?(w.ico?'IČO '+w.ico:'Chưa có IČO'):'';
   $('#lines').innerHTML=cur.lines.length?cur.lines.map((l,i)=>`<div class="ln"><span>${esc(l.name)}${l.ccy==='€'?` <small>(${esc(l.orig)} €)</small>`:''}</span><span class="p">${fmt(l.czk)}</span><button data-del="${i}" aria-label="Xóa dòng">✕</button></div>`).join(''):'<div class="empty">Chưa có dịch vụ nào</div>';
   $('#tot').textContent=fmt(cur.lines.reduce((a,l)=>a+l.czk,0));
