@@ -255,6 +255,15 @@ details summary{cursor:pointer;min-height:32px}
   </section>
 
   <section class="view" id="set">
+    <form class="card wkonly" id="fWkPw" style="margin-bottom:14px">
+      <h2>Đổi mật khẩu</h2>
+      <div class="bar">
+        <label>Mật khẩu mới (ít nhất 8 ký tự)<input class="f" id="wkPw" type="password" autocomplete="new-password" minlength="8" required placeholder="ít nhất 8 ký tự"></label>
+        <label>Nhập lại mật khẩu mới<input class="f" id="wkPw2" type="password" autocomplete="new-password" minlength="8" required></label>
+        <button class="btn" type="submit">Lưu mật khẩu</button>
+      </div>
+      <p class="note" id="wkPwMsg"></p>
+    </form>
     <div class="card noW scroll" style="margin-bottom:14px">
       <h2>Thợ và IČO</h2>
       <table class="stack"><thead><tr><th>Tên</th><th>Nhóm</th><th>IČO</th><th>Email</th><th>Doanh thu năm nay trước khi dùng app (Kč)</th><th>Loại</th><th>Máy thẻ tự gửi EET (SumUp/KB)</th><th>EET OFF</th><th></th></tr></thead><tbody id="sW"></tbody></table>
@@ -387,6 +396,10 @@ async function start(){
   await loadCfg();show('pos');flush();if(ROLE==='owner')checkCerts();
 }
 document.querySelectorAll('input[type=password]').forEach(i=>{if(i.id==='mInput')return;const w=document.createElement('span');w.className='pwbox';i.parentNode.insertBefore(w,i);w.appendChild(i);const b=document.createElement('button');b.type='button';b.className='eye';b.textContent='👁';b.setAttribute('aria-label','Hiện mật khẩu');b.onclick=()=>{const sh=i.type==='password';i.type=sh?'text':'password';b.textContent=sh?'🙈':'👁';b.setAttribute('aria-label',sh?'Ẩn mật khẩu':'Hiện mật khẩu')};w.appendChild(b)});
+$('#fWkPw').addEventListener('submit',async e=>{e.preventDefault();const a=$('#wkPw').value,b=$('#wkPw2').value,m=$('#wkPwMsg');
+  if(a.length<8){m.textContent='Mật khẩu ít nhất 8 ký tự.';return}if(a!==b){m.textContent='Hai mật khẩu không giống nhau.';return}
+  m.textContent='Đang lưu…';const {error}=await sb.auth.updateUser({password:a});
+  m.textContent=error?(/different|same/i.test(error.message)?'Mật khẩu mới phải khác mật khẩu cũ.':'Lỗi: '+error.message):'';if(!error){e.target.reset();toast('Đã đổi mật khẩu ✓')}});
 $('#fFirst').addEventListener('submit',async e=>{e.preventDefault();const pw=$('#fPw').value,em=$('#fEmail').value.trim().toLowerCase();
   if(pw.length<8){$('#fMsg').textContent='Mật khẩu ít nhất 8 ký tự.';return}
   if(pw!==$('#fPw2').value){$('#fMsg').textContent='Hai mật khẩu không giống nhau.';return}
