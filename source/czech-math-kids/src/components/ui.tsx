@@ -4,15 +4,15 @@ import type { Bi, Visual } from '../types'
 import { useStore } from '../store/progress'
 
 // Đọc to bằng giọng tiếng Séc. Nếu máy thiếu giọng Séc → hiện hướng dẫn cài.
-export const say = (text: string, quiet = false) => {
-  const r = speakCs(text)
+export const say = (text: string, quiet = false, lang: 'cs' | 'en' = 'cs') => {
+  const r = speakCs(text, lang)
   if (r !== 'ok' && !quiet) dispatchEvent(new CustomEvent('cmk-voice', { detail: r }))
   return r
 }
 
-export function SpeakBtn({ text, className = '' }: { text: string; className?: string }) {
+export function SpeakBtn({ text, className = '', lang = 'cs' }: { text: string; className?: string; lang?: 'cs' | 'en' }) {
   return (
-    <button onClick={() => say(text)} className={`grid size-11 shrink-0 place-items-center rounded-full bg-[var(--cl)] text-xl ${className}`} aria-label="Přečíst nahlas">🔊</button>
+    <button onClick={() => say(text, false, lang)} className={`grid size-11 shrink-0 place-items-center rounded-full bg-[var(--cl)] text-xl ${className}`} aria-label="Přečíst nahlas">🔊</button>
   )
 }
 

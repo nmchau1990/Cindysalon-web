@@ -165,7 +165,7 @@ function TestRun({ qs, min, scope, lesson, student, onNew }: { qs: Q[]; min: num
               <span className="font-black text-[var(--cd)]">{k + 1}.</span>
               <T bi={ex.prompt} className="flex-1 text-lg font-bold" />
               {done && <span className="text-2xl">{r ? '✅' : '❌'}</span>}
-              <SpeakBtn text={ex.prompt.cs} className="size-9! text-base" />
+              <SpeakBtn text={ex.speak?.text ?? ex.prompt.cs} lang={ex.speak?.lang} className="size-9! text-base" />
             </div>
             {ex.visual && <div className="mt-3"><VisualView v={ex.visual} /></div>}
             <div className={`mt-3 ${ex.kind === 'choice' ? CHOICE_CLS[choiceLen(ex.choices!)].wrap : 'flex flex-wrap items-end gap-3'}`}>

@@ -47,7 +47,7 @@ export function Practice({ student, lesson, mode, startLevel, onExit }: {
   useEffect(() => {
     setVals((ex.fields ?? [{ answer: '' }]).map(() => ''))
     setField(0); setPicked(null); setPhase('ask'); setSel(null); setMatched([]); setMiss(0); setHint(false); setTries(0); setBadPicks([])
-    if (store.speak && student.grade === 1) say(ex.prompt.cs, true)
+    if (store.speak && student.grade === 1) say(ex.speak?.text ?? ex.prompt.cs, true, ex.speak?.lang)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ex])
 
@@ -188,7 +188,7 @@ export function Practice({ student, lesson, mode, startLevel, onExit }: {
       <Card className="pop" key={i}>
         <div className="flex items-start gap-3">
           <T big bi={ex.prompt} className="flex-1" />
-          <SpeakBtn text={ex.prompt.cs} />
+          <SpeakBtn text={ex.speak?.text ?? ex.prompt.cs} lang={ex.speak?.lang} />
         </div>
         {ex.visual && <div className="mt-5"><VisualView v={ex.visual} /></div>}
 

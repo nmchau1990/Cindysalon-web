@@ -62,6 +62,21 @@ function Learn({ lesson, onPractice }: { lesson: Lesson; onPractice: () => void 
         <div className="mt-3 grid gap-4">{lesson.theory.map((b, k) => <Line key={k} bi={b} className="text-lg font-semibold" />)}</div>
       </Card>
 
+      {lesson.vocab && (
+        <Card>
+          <T bi={{ cs: 'Slovíčka', vi: 'Từ vựng – bấm 🔊 để nghe giọng Anh' }} className="text-sm font-black uppercase tracking-wide text-[var(--cd)]" />
+          <ul className="mt-2 grid gap-1 sm:grid-cols-2">
+            {lesson.vocab.map((w) => (
+              <li key={w.en} className="flex items-center gap-3 rounded-2xl bg-[var(--cl)] p-2">
+                {w.e && <span className="text-3xl">{w.e}</span>}
+                <span className="flex-1"><span className="block text-xl font-black" lang="en">{w.en}</span><span className="block text-[16px]">{w.cs}<span className="text-vi"> · {w.vi}</span></span></span>
+                <SpeakBtn text={w.en} lang="en" className="size-10! bg-white! text-lg" />
+              </li>
+            ))}
+          </ul>
+        </Card>
+      )}
+
       <div className="rounded-3xl border-4 border-amber-300 bg-amber-50 p-5">
         <div className="flex items-start gap-3">
           <div className="flex-1">
@@ -194,7 +209,7 @@ function Section({ lesson, student, sec }: { lesson: Lesson; student: Student; s
               <div className="flex items-start gap-2">
                 <span className="font-black text-[var(--cd)]">{LETTERS[k]})</span>
                 <T bi={ex.prompt} className="flex-1 text-lg font-bold" />
-                <SpeakBtn text={ex.prompt.cs} className="size-9! text-base" />
+                <SpeakBtn text={ex.speak?.text ?? ex.prompt.cs} lang={ex.speak?.lang} className="size-9! text-base" />
               </div>
               {ex.visual && <div className="mt-3 origin-top scale-90"><VisualView v={ex.visual} /></div>}
               <div className={`mt-3 ${ex.kind === 'choice' ? CHOICE_CLS[choiceLen(ex.choices!)].wrap : 'flex flex-wrap items-end gap-3'}`}>

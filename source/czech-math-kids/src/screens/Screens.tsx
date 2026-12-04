@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react'
 import type { Grade, Subject } from '../types'
-import { LESSONS, OUTLINE, SUBJECTS, lessonById, skillName } from '../content/curriculum'
+import { LESSONS, OUTLINE, SUBJECTS, lessonById, skillName, subjectsFor } from '../content/curriculum'
 import {
   BADGES, DAILY_GOAL, dayKey, type State, lessonStats, mine, resetAll, setState, stars, streak, todayCorrect, useStore, type Student,
 } from '../store/progress'
@@ -93,7 +93,8 @@ export function PickStudent({ onPick, onParent }: { onPick: (id: string) => void
 export function Home({ student, onLesson }: { student: Student; onLesson: (id: string) => void }) {
   const s = useStore()
   const today = todayCorrect(s, student.id)
-  const [subject, setSubject] = useState<Subject>('math')
+  const [picked, setSubject] = useState<Subject>('math')
+  const subject: Subject = OUTLINE[picked][student.grade].length ? picked : 'math'
   const outline = OUTLINE[subject][student.grade]
   const subj = SUBJECTS.find((x) => x.id === subject)!
   return (
@@ -116,10 +117,10 @@ export function Home({ student, onLesson }: { student: Student; onLesson: (id: s
       </div>
 
       <div className="mt-6 flex gap-2 overflow-x-auto pb-2" role="tablist">
-        {SUBJECTS.map((sub) => (
-          <button key={sub.id} role="tab" aria-selected={subject === sub.id} disabled={!sub.ready} onClick={() => setSubject(sub.id as Subject)}
-            className={`flex min-h-12 shrink-0 items-center gap-2 rounded-full px-4 py-2 font-extrabold ${subject === sub.id ? 'bg-[var(--c)] text-white' : sub.ready ? 'bg-white' : 'bg-white/60 text-ink/40'}`}>
-            {sub.icon} {sub.cs}{!sub.ready && ' · brzy'}
+        {subjectsFor(student.grade).map((sub) => (
+          <button key={sub.id} role="tab" aria-selected={subject === sub.id} onClick={() => setSubject(sub.id)}
+            className={`flex min-h-12 shrink-0 items-center gap-2 rounded-full px-4 py-2 font-extrabold ${subject === sub.id ? 'bg-[var(--c)] text-white' : 'bg-white'}`}>
+            {sub.icon} {sub.cs}
           </button>
         ))}
       </div>

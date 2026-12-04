@@ -2,7 +2,7 @@
 export type Bi = { cs: string; vi: string }
 
 export type Grade = 1 | 2 | 3 | 4 | 5
-export type Subject = 'math' | 'czech'
+export type Subject = 'math' | 'czech' | 'prvouka' | 'priroda' | 'vlast' | 'english'
 export type Level = 'easy' | 'medium' | 'hard'
 
 export type Visual =
@@ -30,6 +30,7 @@ export type Exercise = {
   hint: Bi
   explain: Bi
   skill: string // mã kỹ năng, dùng để thống kê lỗi hay gặp
+  speak?: { text: string; lang: 'cs' | 'en' } // nút 🔊 đọc câu khác (vd. từ tiếng Anh bằng giọng Anh)
 }
 
 export type Lesson = {
@@ -48,6 +49,7 @@ export type Lesson = {
   remember?: Bi
   phrases?: Bi[]
   mistakes?: string[]
+  vocab?: { en: string; cs: string; vi: string; e?: string }[] // bảng từ (môn tiếng Anh)
 }
 
 export type Topic = { title: Bi; lessonId?: string; note?: string }

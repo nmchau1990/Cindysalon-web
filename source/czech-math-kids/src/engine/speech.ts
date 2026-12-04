@@ -103,14 +103,20 @@ export const czechVoice = () => {
   const cs = listCzechVoices()
   return cs.find((v) => v.voiceURI === preferredURI) ?? cs.find((v) => /zuzana/i.test(v.name)) ?? cs.find((v) => v.localService) ?? cs[0] ?? null
 }
+// Giọng tiếng Anh: ưu tiên Anh – Anh (trường Séc dạy tiếng Anh kiểu Anh), rồi Anh – Mỹ
+export const englishVoice = () => {
+  if (!voices.length) loadVoices()
+  const en = voices.filter((v) => v.lang.toLowerCase().replace('_', '-').startsWith('en'))
+  return en.find((v) => /en-gb/i.test(v.lang.replace('_', '-')) && v.localService) ?? en.find((v) => /en-gb/i.test(v.lang.replace('_', '-'))) ?? en.find((v) => v.localService) ?? en[0] ?? null
+}
 
 export type SpeakResult = 'ok' | 'novoice' | 'unsupported'
 
-export const speakCs = (text: string): SpeakResult => {
+export const speakCs = (text: string, lang: 'cs' | 'en' = 'cs'): SpeakResult => {
   if (typeof speechSynthesis === 'undefined') return 'unsupported'
-  const voice = czechVoice()
+  const voice = lang === 'en' ? englishVoice() : czechVoice()
   if (!voice) return 'novoice'
-  const u = new SpeechSynthesisUtterance(toSpoken(text))
+  const u = new SpeechSynthesisUtterance(lang === 'en' ? text.replace(/\u00a0/g, ' ') : toSpoken(text))
   u.voice = voice
   u.lang = voice.lang
   u.rate = 0.85

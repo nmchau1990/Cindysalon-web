@@ -5,6 +5,9 @@ import { grade3 } from './grade3'
 import { grade4 } from './grade4'
 import { czech } from './czech'
 import { czech2 } from './czech2'
+import { prvouka } from './prvouka'
+import { priroda, vlast } from './science'
+import { english } from './english'
 import { grade1b } from './grade1b'
 import { grade2b } from './grade2b'
 import { grade3b } from './grade3b'
@@ -12,15 +15,17 @@ import { grade4b } from './grade4b'
 import { grade5b } from './grade5b'
 import { grade5 } from './grade5'
 
-export const LESSONS: Lesson[] = [...grade1, ...grade1b, ...grade2, ...grade2b, ...grade3, ...grade3b, ...grade4, ...grade4b, ...grade5, ...grade5b, ...czech, ...czech2]
+export const LESSONS: Lesson[] = [...grade1, ...grade1b, ...grade2, ...grade2b, ...grade3, ...grade3b, ...grade4, ...grade4b, ...grade5, ...grade5b, ...czech, ...czech2, ...prvouka, ...priroda, ...vlast, ...english]
 export const lessonById = (id: string) => LESSONS.find((l) => l.id === id)
 
 // Môn học: hiện có Toán, các môn khác thêm sau (chỉ cần thêm nội dung, không sửa giao diện)
-export const SUBJECTS = [
-  { id: 'math' as Subject, icon: '🧮', cs: 'Matematika', vi: 'Toán', ready: true },
-  { id: 'czech' as Subject, icon: '📖', cs: 'Český jazyk', vi: 'Tiếng Séc', ready: true },
-  { id: 'prvouka' as string, icon: '🌳', cs: 'Prvouka / Přírodověda', vi: 'Tự nhiên – Xã hội', ready: false },
-  { id: 'english' as string, icon: '🇬🇧', cs: 'Angličtina', vi: 'Tiếng Anh', ready: false },
+export const SUBJECTS: { id: Subject; icon: string; cs: string; vi: string }[] = [
+  { id: 'math', icon: '🧮', cs: 'Matematika', vi: 'Toán' },
+  { id: 'czech', icon: '📖', cs: 'Český jazyk', vi: 'Tiếng Séc' },
+  { id: 'prvouka', icon: '🌳', cs: 'Prvouka', vi: 'Tự nhiên – Xã hội' },
+  { id: 'priroda', icon: '🔬', cs: 'Přírodověda', vi: 'Khoa học' },
+  { id: 'vlast', icon: '🏰', cs: 'Vlastivěda', vi: 'Lịch sử – Địa lý' },
+  { id: 'english', icon: '🇬🇧', cs: 'Angličtina', vi: 'Tiếng Anh' },
 ]
 
 // Thứ tự bài theo lớp (khung RVP ZV; RVP chỉ quy định đầu ra cuối lớp 3 và cuối lớp 5,
@@ -40,12 +45,28 @@ const ORDER: Record<Subject, Record<Grade, string[]>> = {
     4: ['cz4-druhy', 'cz4-stavba', 'cz4-slovesa', 'cz4-rod'],
     5: ['cz5-pady', 'cz5-vzory', 'cz5-shoda', 'cz5-rec'],
   },
+  prvouka: {
+    1: ['p1-family', 'p1-school', 'p1-seasons', 'p1-safety'],
+    2: ['p2-body', 'p2-animals', 'p2-plants', 'p2-months'],
+    3: ['p3-czechia', 'p3-map', 'p3-nature', 'p3-health'],
+    4: [], 5: [],
+  },
+  priroda: { 1: [], 2: [], 3: [], 4: ['pr4-eco', 'pr4-plants', 'pr4-matter', 'pr4-weather'], 5: ['pr5-body', 'pr5-space', 'pr5-energy', 'pr5-ecology'] },
+  vlast: { 1: [], 2: [], 3: [], 4: ['v4-kraje', 'v4-geo', 'v4-neighbors', 'v4-state'], 5: ['v5-hist1', 'v5-hist2', 'v5-europe', 'v5-map'] },
+  english: {
+    1: [], 2: [],
+    3: ['en3-colours', 'en3-numbers', 'en3-animals', 'en3-family'],
+    4: ['en4-food', 'en4-school', 'en4-body', 'en4-verbs'],
+    5: ['en5-days', 'en5-time', 'en5-grammar', 'en5-town'],
+  },
 }
 const toTopics = (ids: string[]): Topic[] => ids.map((id) => ({ title: lessonById(id)!.title, lessonId: id }))
-export const OUTLINE: Record<Subject, Record<Grade, Topic[]>> = {
-  math: { 1: toTopics(ORDER.math[1]), 2: toTopics(ORDER.math[2]), 3: toTopics(ORDER.math[3]), 4: toTopics(ORDER.math[4]), 5: toTopics(ORDER.math[5]) },
-  czech: { 1: toTopics(ORDER.czech[1]), 2: toTopics(ORDER.czech[2]), 3: toTopics(ORDER.czech[3]), 4: toTopics(ORDER.czech[4]), 5: toTopics(ORDER.czech[5]) },
-}
+const grades = [1, 2, 3, 4, 5] as Grade[]
+export const OUTLINE = Object.fromEntries(
+  (Object.keys(ORDER) as Subject[]).map((sub) => [sub, Object.fromEntries(grades.map((g) => [g, toTopics(ORDER[sub][g])]))]),
+) as Record<Subject, Record<Grade, Topic[]>>
+// Môn có bài cho lớp này (trang chủ chỉ hiện những môn này)
+export const subjectsFor = (g: Grade) => SUBJECTS.filter((s) => OUTLINE[s.id][g].length > 0)
 
 // Tên kỹ năng tiếng Việt cho báo cáo: tên riêng nếu có, nếu không lấy tên bài học
 import { SKILL_VI } from '../store/progress'
