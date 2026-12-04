@@ -1,7 +1,9 @@
 // Bài kiểm tra có giờ: làm hết → bấm Odeslat → chấm thang điểm 5 của Séc, giải thích câu sai.
 import { useEffect, useRef, useState } from 'react'
 import type { Exercise, Lesson, Level } from '../types'
-import { recordAttempt, type Student } from '../store/progress'
+import { entitlements, recordAttempt, useStore, type State, type Student } from '../store/progress'
+import { findLesson } from '../content/exam'
+import { LESSONS } from '../content/curriculum'
 import { fieldOk, shuffle } from '../engine/util'
 import { exKey, loadRecent, rememberQuestions } from '../engine/recent'
 import { clearActiveTest, saveActiveTest } from '../engine/activeTest'
@@ -12,12 +14,13 @@ import { isCs, tx } from '../i18n'
 
 type Q = { ex: Exercise; lesson: Lesson; points?: number }
 
-type Diff = Level | 'mix'
+type Diff = Level | 'mix' | 'expert'
 const DIFFS: { id: Diff; icon: string; cs: string; vi: string }[] = [
   { id: 'easy', icon: '🌱', cs: 'Lehký', vi: 'Dễ' },
   { id: 'medium', icon: '⭐', cs: 'Střední', vi: 'Trung bình' },
   { id: 'hard', icon: '🚀', cs: 'Těžký', vi: 'Khó' },
   { id: 'mix', icon: '🎲', cs: 'Mix', vi: 'Trộn cả 3' },
+  { id: 'expert', icon: '🏆', cs: 'Pro nejlepší', vi: 'Học sinh giỏi' },
 ]
 
 // Đề ngẫu nhiên, không trùng câu trong đề; tránh cả câu đã ra ở các bài gần đây (nếu kho câu đủ lớn)
@@ -25,7 +28,7 @@ const LEVELS: Level[] = ['easy', 'medium', 'hard']
 // Ưu tiên: đúng độ khó + câu chưa làm gần đây → độ khó khác + chưa làm → (bất đắc dĩ) câu đã làm
 const buildTest = (pool: Lesson[], n: number, diff: Diff, avoid: Set<string> = new Set()): Q[] => {
   const plan: Level[] = Array.from({ length: n }, (_, i) =>
-    diff !== 'mix' ? diff : i < n * 0.3 ? 'easy' : i < n * 0.7 ? 'medium' : 'hard')
+    diff === 'expert' ? 'hard' : diff !== 'mix' ? diff : i < n * 0.3 ? 'easy' : i < n * 0.7 ? 'medium' : 'hard')
   const out: Q[] = []
   const seen = new Set<string>()
   const order = shuffle(Math.random, pool)
@@ -53,6 +56,28 @@ const buildTest = (pool: Lesson[], n: number, diff: Diff, avoid: Set<string> = n
   return out
 }
 
+// Học sinh giỏi: toàn câu Khó, thêm 40 % câu thử thách – bài kiểu đề thi gymnázium (Toán lớp 4–9)
+// hoặc câu Khó của lớp trên cùng môn
+const challengePool = (lesson: Lesson, grade: number, s: State): Lesson[] => {
+  const subj = lesson.subject ?? 'math'
+  if (subj === 'math' && grade >= 4 && entitlements(s).exam) {
+    const l = findLesson(grade <= 5 ? 'ex8-math' : grade <= 7 ? 'ex6-math' : 'ex4-math')
+    if (l) return [l]
+  }
+  const ng = grade + 1
+  if (ng > 9 || (ng > 5 && !entitlements(s).upper)) return []
+  return LESSONS.filter((l) => l.grade === ng && (l.subject ?? 'math') === subj)
+}
+const buildExpert = (pool: Lesson[], extra: Lesson[], n: number, avoid: Set<string>): Q[] => {
+  const k = extra.length ? Math.round(n * 0.4) : 0
+  const base = buildTest(pool, n - k, 'hard', avoid)
+  const ch = k ? buildTest(extra, k, 'hard', avoid) : []
+  const out: Q[] = []
+  // xen kẽ: cứ vài câu khó lại một câu thử thách, câu thử thách dồn về cuối
+  base.forEach((q, i) => { out.push(q); if (ch.length && (i + 1) % Math.ceil(base.length / k) === 0) out.push(ch.shift()!) })
+  return [...out, ...ch]
+}
+
 const isRight = (ex: Exercise, v: string[]) =>
   ex.kind === 'choice' ? v[0] === ex.answer : ex.fields!.every((f, j) => fieldOk(f, v[j] ?? ''))
 const answerText = (ex: Exercise) =>
@@ -63,6 +88,7 @@ export function TestTab({ lesson, gradeLessons, student }: { lesson: Lesson; gra
   const [minutes, setMinutes] = useState(15)
   const [scope, setScope] = useState<'lesson' | 'grade'>('lesson')
   const [diff, setDiff] = useState<Diff>('medium')
+  const store = useStore()
   const [run, setRun] = useState<null | { qs: Q[]; min: number; scope: 'lesson' | 'grade'; diff: Diff }>(null)
 
   if (run)
@@ -73,16 +99,17 @@ export function TestTab({ lesson, gradeLessons, student }: { lesson: Lesson; gra
     <div className="grid gap-4">
       <div>
         <T bi={{ cs: 'Obtížnost', vi: 'Độ khó – bố mẹ chọn cho con' }} className="mb-2 font-black" />
-        <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">
           {DIFFS.map((d) => (
             <button key={d.id} onClick={() => setDiff(d.id)} aria-pressed={diff === d.id}
-              className={`rounded-2xl p-3 text-center ${diff === d.id ? 'bg-[var(--c)] text-white' : 'bg-white'}`}>
+              className={`rounded-2xl p-3 text-center ${d.id === 'expert' ? 'col-span-2 sm:col-span-1' : ''} ${diff === d.id ? 'bg-[var(--c)] text-white' : 'bg-white'}`}>
               <span className="block text-2xl">{d.icon}</span>
               <span className="block font-black">{d.cs}</span>
               <span className="vi-only block text-sm font-bold opacity-80">{d.vi}</span>
             </button>
           ))}
         </div>
+        {diff === 'expert' && <T bi={{ cs: 'Jen těžké úlohy a k tomu asi 40 % úloh navíc: úlohy jako u přijímaček na gymnázium nebo těžké úlohy z vyššího ročníku.', vi: 'Chỉ câu Khó, thêm khoảng 40 % câu thử thách: bài kiểu đề thi gymnázium (Toán lớp 4–9) hoặc câu Khó của lớp trên. Dành cho bé học giỏi.' }} className="mt-2 rounded-2xl bg-amber-50 p-3 text-sm" />}
       </div>
 
       <Card>
@@ -117,7 +144,8 @@ export function TestTab({ lesson, gradeLessons, student }: { lesson: Lesson; gra
       </div>
 
       <Btn className="w-full" onClick={() => {
-        const qs = buildTest(scope === 'lesson' ? [lesson] : gradeLessons, n, diff, loadRecent(student.id))
+        const pool = scope === 'lesson' ? [lesson] : gradeLessons
+        const qs = diff === 'expert' ? buildExpert(pool, challengePool(lesson, student.grade, store), n, loadRecent(student.id)) : buildTest(pool, n, diff, loadRecent(student.id))
         rememberQuestions(student.id, qs.map((q) => q.ex))
         setRun({ qs, min: minutes, scope, diff })
       }}>

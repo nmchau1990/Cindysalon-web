@@ -5,7 +5,7 @@ import type { Attempt } from '../store/progress'
 import { znamka } from '../engine/grade'
 import { isCs, pick, tx, uiLang } from '../i18n'
 
-const LV_VI: Record<string, string> = { easy: tx('dễ'), medium: tx('trung bình'), hard: 'khó', mix: tx('trộn') }
+const LV_VI: Record<string, string> = { easy: tx('dễ'), medium: tx('trung bình'), hard: 'khó', mix: tx('trộn'), expert: tx('học sinh giỏi') }
 const pct = (t: Attempt) => (t.total ? Math.round((t.correct / t.total) * 100) : 0)
 const date = (at: number) => new Date(at).toLocaleDateString(uiLang() === 'cs' ? 'cs-CZ' : 'vi-VN', { day: 'numeric', month: 'numeric' })
 const dateY = (at: number) => new Date(at).toLocaleDateString(uiLang() === 'cs' ? 'cs-CZ' : 'vi-VN', { day: 'numeric', month: 'numeric', year: '2-digit' })

@@ -2,7 +2,7 @@ import { useState, type ReactNode } from 'react'
 import { GRADES, type Grade, type Subject } from '../types'
 import { LESSONS, OUTLINE, SUBJECTS, lessonById, skillName, skillNameCs, subjectsFor } from '../content/curriculum'
 import {
-  BADGES, DAILY_GOAL, dayKey, type State, lessonStats, mine, resetAll, setState, stars, streak, todayCorrect, useStore, type Student,
+  BADGES, dayKey, type State, lessonStats, mine, resetAll, setState, stars, streak, useStore, type Student,
 } from '../store/progress'
 import { Bar, Btn, Card, Keypad, LangSwitch, T, say } from '../components/ui'
 import { AVATARS, StudentForm } from './Account'
@@ -13,6 +13,7 @@ import { LockCard } from './Lock'
 import { SubjectReview, TestHistory } from './History'
 import { useEffect } from 'react'
 import { isCs, pick, tx, uiLang } from '../i18n'
+import { PASS, PRACTICE_GOAL, dailyPlan, dayProgress, lessonToday } from '../engine/daily'
 
 
 const GRADE_CS = (g: Grade) => `${g}. třída`
@@ -83,7 +84,7 @@ export function PickStudent({ onPick, onParent }: { onPick: (id: string) => void
       </div>
       <div className="grid gap-4 sm:grid-cols-3">
         {s.students.map((st) => {
-          const today = todayCorrect(s, st.id)
+          const today = Math.round(dayProgress(s, st) * 100)
           const locked = studentLocked(s, st.id)
           return (
             <button key={st.id} onClick={() => !locked && onPick(st.id)} aria-disabled={locked} className={`tone-${st.grade} group relative text-left ${locked ? 'opacity-50 grayscale' : ''}`}>
@@ -99,9 +100,9 @@ export function PickStudent({ onPick, onParent }: { onPick: (id: string) => void
                 <div className="mt-4 flex items-center justify-between text-sm font-bold">
                   <span>⭐ {stars(s, st.id)}</span>
                   <span>🔥 {streak(s, st.id)}</span>
-                  <span>{Math.min(today, DAILY_GOAL)}/{DAILY_GOAL}</span>
+                  <span>{today >= 100 ? '✅ ' : ''}{today} %</span>
                 </div>
-                <div className="mt-2 h-2 overflow-hidden rounded-full bg-white/30"><div className="h-full bg-white" style={{ width: `${Math.min(100, (today / DAILY_GOAL) * 100)}%` }} /></div>
+                <div className="mt-2 h-2 overflow-hidden rounded-full bg-white/30"><div className="h-full bg-white" style={{ width: `${today}%` }} /></div>
               </div>
             </button>
           )
@@ -124,10 +125,44 @@ export function PickStudent({ onPick, onParent }: { onPick: (id: string) => void
   )
 }
 
+// ---------- Kế hoạch hôm nay ----------
+function DailyPlan({ student, onLesson }: { student: Student; onLesson: (id: string) => void }) {
+  const s = useStore()
+  const plan = dailyPlan(s, student)
+  const pct = Math.round(dayProgress(s, student) * 100)
+  const [info, setInfo] = useState(false)
+  if (!plan.length) return null
+  return (
+    <div className="mt-4">
+      <div className="flex items-center justify-between font-bold">
+        <span className="min-w-0">🎯 Dnešní plán{s.showVi && tx(" · Hôm nay học")}</span>
+        <span className="whitespace-nowrap text-xl font-black tabular-nums">{pct >= 100 ? '✅ ' : ''}{pct} %</span>
+      </div>
+      <div className="mt-2 h-4 overflow-hidden rounded-full bg-white/30"><div className="h-full rounded-full bg-amber-300 transition-all" style={{ width: `${pct}%` }} /></div>
+      <div className="mt-3 grid gap-2">
+        {plan.map((l) => {
+          const t = lessonToday(s, student.id, l.id)
+          return (
+            <button key={l.id} onClick={() => onLesson(l.id)} className="flex items-center gap-3 rounded-2xl bg-white/15 p-2 text-left active:scale-[.98]">
+              <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-white/25 text-2xl">{t.done ? '✅' : l.icon}</span>
+              <span className="min-w-0 flex-1 leading-tight">
+                <span className="block truncate font-extrabold">{pick(l.title)}</span>
+                <span className="block text-sm font-bold opacity-90">✏️ {Math.min(t.practice, PRACTICE_GOAL)}/{PRACTICE_GOAL} · 📝 {t.test >= PASS ? `✓ ${Math.round(t.test * 100)} %` : t.test > 0 ? `${Math.round(t.test * 100)} % → ${PASS * 100} %` : tx('test chưa làm')}</span>
+              </span>
+              <span className="text-xl">›</span>
+            </button>
+          )
+        })}
+      </div>
+      <button onClick={() => setInfo(!info)} className="mt-2 text-sm font-bold underline underline-offset-4 opacity-90">{tx('Cách tính %?')}</button>
+      {info && <p className="mt-1 text-sm opacity-95">{tx('Mỗi ngày học bài tiếp theo chưa vững của Toán và Tiếng Séc. Mỗi bài 50 %: luyện tập đúng {0} câu + 50 %: bài kiểm tra "Bài này" mức Trung bình trở lên đạt ≥ {1} % (điểm 2- trở lên). 100 % = hôm nay con đã học và kiểm tra đạt cả hai bài. Đạt rồi thì hôm sau tự chuyển sang bài mới.', PRACTICE_GOAL, PASS * 100)}</p>}
+    </div>
+  )
+}
+
 // ---------- Trang chủ của bé ----------
 export function Home({ student, onLesson, onExam }: { student: Student; onLesson: (id: string) => void; onExam?: () => void }) {
   const s = useStore()
-  const today = todayCorrect(s, student.id)
   const [picked, setSubject] = useState<Subject>('math')
   const subject: Subject = OUTLINE[picked][student.grade].length ? picked : 'math'
   const outline = OUTLINE[subject][student.grade]
@@ -147,9 +182,7 @@ export function Home({ student, onLesson, onExam }: { student: Student; onLesson
         <Card className="bg-[var(--c)]! text-white">
           <div className="text-3xl font-black">Ahoj, {student.name}! 👋</div>
           {s.showVi && <div className="opacity-90">{tx("Chào con!")}</div>}
-          <div className="mt-4 font-bold">🎯 Dnešní úkol: {DAILY_GOAL} správných odpovědí{s.showVi && tx(' · Nhiệm vụ hôm nay: trả lời đúng 15 câu')}</div>
-          <div className="mt-2 h-4 overflow-hidden rounded-full bg-white/30"><div className="h-full rounded-full bg-amber-300 transition-all" style={{ width: `${Math.min(100, (today / DAILY_GOAL) * 100)}%` }} /></div>
-          <div className="mt-1 text-sm font-bold">{today >= DAILY_GOAL ? tx('✅ Splněno! · Hoàn thành!') : `${today} / ${DAILY_GOAL}`}</div>
+          <DailyPlan student={student} onLesson={onLesson} />
         </Card>
         <Card>
           <T bi={{ cs: 'Moje odznaky', vi: 'Huy hiệu của con' }} className="font-black" />
