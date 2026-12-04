@@ -13,10 +13,10 @@ const SUBJECTS: ExamSubject[] = ['math', 'czech']
 
 export function ExamPage({ student, onLesson }: { student: Student; onLesson: (lid: string) => void }) {
   const s = useStore()
-  const [id, setId] = useState<ExamId>(examFor(student.grade)?.id ?? '8')
+  const [id, setId] = useState<ExamId | null>(null)
   const [run, setRun] = useState<null | { qs: ExamQ[]; min: number; lid: string }>(null)
   const [topics, setTopics] = useState<ExamSubject | null>(null)
-  const e = examById(id)
+  const e = examById(id ?? '8')
   const open = entitlements(s).exam
 
   if (run)
@@ -28,11 +28,46 @@ export function ExamPage({ student, onLesson }: { student: Student; onLesson: (l
     )
 
   const start = (subject: ExamSubject, quick: boolean) => {
+    if (!id) return
     const qs = buildExam(id, subject, quick, Math.random, loadRecent(student.id))
     rememberQuestions(student.id, qs.map((q) => q.ex))
     setRun({ qs, min: quick ? 20 : EXAM_FORMAT[subject].min, lid: examLessonId(id, subject, quick) })
     scrollTo(0, 0)
   }
+  if (!id) {
+    const fit = examFor(student.grade)?.id
+    return (
+      <div className="mx-auto grid max-w-3xl gap-4 px-4 pb-14">
+        <div className="flex items-center gap-4 pt-2">
+          <span className="grid size-16 shrink-0 place-items-center rounded-2xl bg-[var(--c)] text-4xl">🎯</span>
+          <T big bi={{ cs: 'Přijímačky nanečisto', vi: 'Ôn thi vào gymnázium / cấp 3' }} />
+        </div>
+        <T className="font-bold" bi={{ cs: 'Vyber typ školy:', vi: 'Chọn hệ trường muốn thi:' }} />
+        {EXAMS.map((x) => {
+          const d = daysUntil(x.dates[0])
+          const tries = mine(s, student.id).filter((a) => a.lessonId.startsWith(`exam:${x.id}:`))
+          return (
+            <button key={x.id} onClick={() => { setId(x.id); scrollTo(0, 0) }}
+              className={`flex w-full items-center gap-4 rounded-3xl bg-white p-4 text-left shadow ${fit === x.id ? 'border-4 border-[var(--c)]' : 'border-4 border-transparent'}`}>
+              <span className="grid size-16 shrink-0 place-items-center rounded-2xl bg-[var(--cl)] text-4xl">{x.icon}</span>
+              <span className="min-w-0 flex-1">
+                <span className="block text-xl font-black leading-tight">{x.title.cs}</span>
+                <span className="block font-bold text-vi">{x.title.vi}</span>
+                <span className="mt-1 block text-sm font-bold">📅 {x.from.vi} · thi {fmtDate(x.dates[0])} · còn {Math.max(0, d)} ngày</span>
+                <span className="mt-1 flex flex-wrap gap-1 text-xs font-bold">
+                  {fit === x.id && <span className="rounded-full bg-[var(--c)] px-2 py-0.5 text-white">Hợp với lớp {student.grade} của bé</span>}
+                  {tries.length > 0 && <span className="rounded-full bg-ink/5 px-2 py-0.5">Đã thi thử {tries.length} lần</span>}
+                </span>
+              </span>
+              <span className="text-2xl">›</span>
+            </button>
+          )
+        })}
+        {!open && <LockCard kind="exam" />}
+      </div>
+    )
+  }
+
   const days = daysUntil(e.dates[0])
   const history = mine(s, student.id).filter((a) => a.lessonId.startsWith(`exam:${id}:`)).slice(-8).reverse()
 
@@ -43,16 +78,7 @@ export function ExamPage({ student, onLesson }: { student: Student; onLesson: (l
         <T big bi={{ cs: 'Přijímačky nanečisto', vi: 'Ôn thi vào gymnázium / cấp 3' }} />
       </div>
 
-      <div className="grid grid-cols-3 gap-2">
-        {EXAMS.map((x) => (
-          <button key={x.id} onClick={() => setId(x.id)} aria-pressed={id === x.id}
-            className={`rounded-2xl p-2 text-center ${id === x.id ? 'bg-[var(--c)] text-white' : 'bg-white'}`}>
-            <span className="block text-2xl">{x.icon}</span>
-            <span className="block text-sm font-black leading-tight">{x.short}</span>
-            <span className="block text-xs font-bold opacity-80">{x.from.vi}</span>
-          </button>
-        ))}
-      </div>
+      <button onClick={() => setId(null)} className="justify-self-start rounded-full bg-white px-4 py-2 font-bold shadow-sm">← Chọn hệ khác · Jiný typ</button>
 
       <Card>
         <T bi={{ cs: `${e.title.cs} – ${e.from.cs}`, vi: `${e.title.vi} – ${e.from.vi}` }} className="text-lg font-black" />
