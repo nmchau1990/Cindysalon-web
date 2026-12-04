@@ -14,6 +14,9 @@ import { Overlays } from './screens/Overlays'
 import { ApprovedPopup } from './screens/Lock'
 import { AdminView } from './screens/Admin'
 import { ExamPage } from './screens/Exam'
+import { loadActiveTest } from './engine/activeTest'
+import { findLesson } from './content/exam'
+import { TestRun } from './screens/Test'
 
 type View =
   | { v: 'pick' }
@@ -26,11 +29,17 @@ type View =
   | { v: 'parent' }
   | { v: 'settings' }
   | { v: 'admin' }
+  | { v: 'resume'; sid: string }
 
 export default function App() {
   const s = useStore()
   setPreferredVoice(s.voiceURI)
-  const [view, go] = useState<View>({ v: 'pick' })
+  // đang làm dở bài kiểm tra mà tải lại trang → mở lại đúng bài đó
+  const [saved] = useState(loadActiveTest)
+  const [view, go] = useState<View>(() => (saved && s.students.some((x) => x.id === saved.sid) ? { v: 'resume', sid: saved.sid } : { v: 'pick' }))
+  useEffect(() => {
+    if (saved && view.v === 'pick' && s.students.some((x) => x.id === saved.sid) && loadActiveTest()) go({ v: 'resume', sid: saved.sid })
+  }, [s.students.length]) // eslint-disable-line react-hooks/exhaustive-deps
   // mở app ở chế độ tài khoản → tải dữ liệu mới nhất từ máy chủ (dùng bản lưu trên máy nếu mất mạng)
   useEffect(() => { if (s.mode === 'cloud') loadAll().catch(() => {}) }, [s.mode])
   // bấm liên kết đặt lại mật khẩu trong email → mở hộp đặt mật khẩu mới
@@ -80,6 +89,14 @@ export default function App() {
   else if (student && studentLocked(s, student.id)) body = <PickStudent onPick={pick} onParent={() => go({ v: 'gate' })} />
   else if ((view.v === 'lesson' || view.v === 'run') && student && lessonById(view.lid)!.grade > 5 && !entitlements(s).upper)
     body = <>{top(() => go({ v: 'home', sid: student.id }))}<div className="mx-auto max-w-3xl px-4 pt-4"><LockCard kind="upper" /></div></>
+  else if (view.v === 'resume' && student && saved) {
+    const qs = saved.qs.map((q) => ({ ex: q.ex, lesson: findLesson(q.lid)!, points: q.points })).filter((q) => q.lesson)
+    const main = findLesson(saved.lessonId) ?? qs[0]?.lesson
+    const back = () => go(saved.exam ? { v: 'exam', sid: student.id } : main && lessonById(main.id) ? { v: 'lesson', sid: student.id, lid: main.id } : { v: 'home', sid: student.id })
+    body = !main || qs.length !== saved.qs.length ? <PickStudent onPick={pick} onParent={() => go({ v: 'gate' })} /> : <>{top(back)}<div className="mx-auto max-w-3xl px-4 pb-14 pt-4">
+      <TestRun qs={qs} min={saved.min} scope={saved.scope} diff={saved.diff as never} lesson={main} student={student} exam={saved.exam} resume={{ started: saved.started, vals: saved.vals }} onNew={back} />
+    </div></>
+  }
   else if (view.v === 'pick') body = <PickStudent onPick={pick} onParent={() => go({ v: 'gate' })} />
   else if (view.v === 'home' && student)
     body = <>{top(() => go({ v: 'pick' }))}<Home student={student} onLesson={(lid) => go({ v: 'lesson', sid: student.id, lid })} onExam={() => go({ v: 'exam', sid: student.id })} /></>

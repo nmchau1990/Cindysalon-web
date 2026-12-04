@@ -243,3 +243,7 @@ export const examLessons = (id: ExamId, subject: ExamSubject) => {
   return LESSONS.filter((l) => subject === 'math' ? (l.subject ?? 'math') === 'math' && e.mathGrades.includes(l.grade) : l.subject === 'czech' && e.czechGrades.includes(l.grade))
 }
 export const daysUntil = (iso: string, now = Date.now()) => Math.ceil((new Date(iso + 'T08:30:00').getTime() - now) / 86400000)
+
+// Tìm bài theo mã, kể cả bài kiểu đề thi và đoạn văn đọc hiểu (không nằm trong LESSONS)
+export const findLesson = (id: string): Lesson | undefined =>
+  LESSONS.find((l) => l.id === id) ?? Object.values(POOLS).flatMap((p) => [p.mBank, ...p.read.map((r) => r.lesson)]).find((l) => l.id === id)

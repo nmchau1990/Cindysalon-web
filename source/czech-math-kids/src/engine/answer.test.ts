@@ -48,3 +48,14 @@ describe('đề kiểm tra không lặp', () => {
     expect(new Set(b.map((q) => exKey(q.ex))).size).toBe(b.length)
   })
 })
+
+describe('làm tiếp bài thi sau khi tải lại trang', () => {
+  it('mọi câu trong đề thi thử đều tìm lại được bài gốc', async () => {
+    const { buildExam, findLesson } = await import('../content/exam')
+    for (const id of ['8', '6', '4'] as const)
+      for (const sub of ['math', 'czech'] as const) {
+        const qs = buildExam(id, sub, false, seeded(3))
+        expect(qs.every((q) => findLesson(q.lesson.id) === q.lesson)).toBe(true)
+      }
+  })
+})

@@ -4,6 +4,7 @@ import type { Exercise, Lesson, Level } from '../types'
 import { recordAttempt, type Student } from '../store/progress'
 import { fieldOk, shuffle } from '../engine/util'
 import { exKey, loadRecent, rememberQuestions } from '../engine/recent'
+import { clearActiveTest, saveActiveTest } from '../engine/activeTest'
 import { TEST_LENGTHS, ZNAMKY, znamka } from '../engine/grade'
 import { ReportBtn } from './Report'
 import { Btn, CHOICE_CLS, Card, SpeakBtn, T, VisualView, choiceLen } from '../components/ui'
@@ -137,12 +138,15 @@ const timeColor = (left: number, total: number) => {
   return lowTime(left, total) ? '#be123c' : r <= 0.25 ? '#ea580c' : r <= 0.5 ? '#ca8a04' : '#15803d'
 }
 
-export function TestRun({ qs, min, scope, diff, lesson, student, onNew, exam }: { qs: Q[]; min: number; scope: 'lesson' | 'grade'; diff: Diff; lesson: Lesson; student: Student; onNew: () => void; exam?: { lessonId: string } }) {
-  const [vals, setVals] = useState<string[][]>(() => qs.map((q) => (q.ex.fields ?? [{}]).map(() => '')))
+export function TestRun({ qs, min, scope, diff, lesson, student, onNew, exam, resume }: { qs: Q[]; min: number; scope: 'lesson' | 'grade'; diff: Diff; lesson: Lesson; student: Student; onNew: () => void; exam?: { lessonId: string }; resume?: { started: number; vals: string[][] } }) {
+  const [vals, setVals] = useState<string[][]>(() => resume?.vals ?? qs.map((q) => (q.ex.fields ?? [{}]).map(() => '')))
   const [left, setLeft] = useState(min * 60)
   const [done, setDone] = useState(false)
   const [confirm, setConfirm] = useState(false)
-  const started = useRef(Date.now())
+  const started = useRef(resume?.started ?? Date.now())
+  const doneRef = useRef(false)
+  // rời bài bằng nút quay lại trong app = bỏ bài (tải lại trang thì không chạy đoạn này nên bài vẫn được giữ)
+  useEffect(() => () => { if (!doneRef.current) clearActiveTest() }, [])
   const top = useRef<HTMLDivElement>(null)
 
   const answered = vals.filter((v) => v.every((x) => x)).length
@@ -156,6 +160,8 @@ export function TestRun({ qs, min, scope, diff, lesson, student, onNew, exam }: 
   const submit = () => {
     if (done) return
     setDone(true); setConfirm(false)
+    doneRef.current = true
+    clearActiveTest()
     const seconds = Math.round((Date.now() - started.current) / 1000)
     recordAttempt(exam ? {
         sid: student.id, lessonId: exam.lessonId, mode: 'test', level: 'mix', correct: pts, total: maxPts, seconds, at: Date.now(), minutes: min,
@@ -167,6 +173,12 @@ export function TestRun({ qs, min, scope, diff, lesson, student, onNew, exam }: 
       })
     setTimeout(() => top.current?.scrollIntoView({ behavior: 'smooth' }), 50)
   }
+
+  // lưu bài đang làm sau mỗi lần điền – tải lại trang vẫn làm tiếp
+  useEffect(() => {
+    if (done) return
+    saveActiveTest({ sid: student.id, lessonId: lesson.id, qs: qs.map((q) => ({ ex: q.ex, lid: q.lesson.id, points: q.points })), min, scope, diff, exam, started: started.current, vals })
+  }, [vals, done]) // eslint-disable-line react-hooks/exhaustive-deps
 
   // đồng hồ đếm ngược; hết giờ thì tự nộp
   useEffect(() => {
