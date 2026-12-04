@@ -53,6 +53,10 @@ Cập nhật: 04/12/2026 · Project ID: EDU-001 (thuộc MASTER AI)
 - Cài lên màn hình chính đúng chuẩn PWA cần tên miền riêng (Vercel, giai đoạn 5).
 - Nội dung chương trình: RVP ZV chỉ quy định đầu ra cuối lớp 3 và cuối lớp 5; thứ tự bài cần đối chiếu bộ sách của trường.
 
+## Nơi lưu
+- App chạy: thư mục `/math` trong repo GitHub nmchau1990/Cindysalon-web (GitHub Pages → cindysalon.at/math).
+- Mã nguồn: `source/czech-math-kids/` trong cùng repo. Mỗi lần sửa app, cập nhật cả hai.
+
 ## Kiến trúc
 - Frontend: React + TypeScript + Tailwind, build bằng Vite (nhẹ, chạy ở mọi nơi).
 - Backend (giai đoạn 2–3): Supabase – Auth, PostgreSQL có RLS, Edge Functions giữ Claude API key phía server.
