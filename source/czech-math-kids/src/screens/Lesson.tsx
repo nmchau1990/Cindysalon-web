@@ -5,6 +5,7 @@ import { recordAttempt, useStore, type Student } from '../store/progress'
 import { same } from '../engine/util'
 import { Btn, CHOICE_CLS, Card, SpeakBtn, T, VisualView, choiceLen } from '../components/ui'
 import { TestTab } from './Test'
+import { ReportBtn } from './Report'
 import { LESSONS } from '../content/curriculum'
 
 type Tab = 'learn' | 'practice' | 'test' | 'teach'
@@ -211,6 +212,7 @@ function Section({ lesson, student, sec }: { lesson: Lesson; student: Student; s
                 <T bi={ex.prompt} className="flex-1 text-lg font-bold" />
                 <SpeakBtn text={ex.speak?.text ?? ex.prompt.cs} lang={ex.speak?.lang} className="size-9! text-base" />
               </div>
+              <div className="text-right"><ReportBtn lessonId={lesson.id} ex={ex} /></div>
               {ex.visual && <div className="mt-3 origin-top scale-90"><VisualView v={ex.visual} /></div>}
               <div className={`mt-3 ${ex.kind === 'choice' ? CHOICE_CLS[choiceLen(ex.choices!)].wrap : 'flex flex-wrap items-end gap-3'}`}>
                 {ex.kind === 'choice' ? ex.choices!.map((c) => (

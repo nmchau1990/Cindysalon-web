@@ -2,7 +2,8 @@
 import { useState, type FormEvent, type ReactNode } from 'react'
 import { GRADES, type Grade } from '../types'
 import { entitlements, setState, useStore, type Student } from '../store/progress'
-import { addStudent, checkPin, createFamily, importLocal, joinFamily, localHasData, signIn, signUp, viError } from '../store/cloud'
+import { addStudent, checkPin, createFamily, importLocal, joinFamily, localHasData, requestPasswordReset, signIn, signUp, viError } from '../store/cloud'
+import { CONTACT } from '../config'
 import { Btn, Card, Keypad } from '../components/ui'
 
 export const AVATARS = ['🦊', '🐼', '🐰', '🐯', '🦁', '🐸', '🐨', '🦄', '🐙', '🐳']
@@ -29,7 +30,7 @@ export function Welcome() {
       <div className="text-center">
         <img src="./icon.svg" alt="" className="mx-auto size-24 rounded-3xl shadow-lg" />
         <h1 className="mt-4 text-3xl font-black">Czech Kids</h1>
-        <p className="mt-1 text-ink/70">Toán và tiếng Séc lớp 1–5, song ngữ Séc – Việt cho con và bố mẹ.</p>
+        <p className="mt-1 text-ink/70">Các môn học lớp 1–9 theo chương trình Séc, song ngữ Séc – Việt cho con và bố mẹ.</p>
       </div>
       <div className="mt-8 grid gap-3">
         <Btn onClick={() => setView('login')}>Đăng nhập</Btn>
@@ -45,6 +46,7 @@ export function Welcome() {
           <li>Mỗi tài khoản gia đình dùng cho 1 bé, lớp 1–5. Thêm bé, mở lớp 6–9 và phần ôn thi gymnázium cần chủ app duyệt (gửi yêu cầu ngay trong app).</li>
           <li>Người quản lý app có thể xem số liệu học tập (tên gọi, lớp, điểm) để hỗ trợ và cải thiện bài học – không sửa, không chia sẻ cho ai.</li>
         </ul>
+        <button onClick={() => setState((x) => ({ ...x, overlay: 'privacy' }))} className="mt-3 font-bold text-[var(--cd)] underline">🔐 Chính sách quyền riêng tư · Ochrana osobních údajů</button>
       </Card>
     </Shell>
   )
@@ -57,6 +59,7 @@ function AuthForm({ kind, onBack, onSwitch }: { kind: 'login' | 'signup'; onBack
   const [err, setErr] = useState('')
   const [busy, setBusy] = useState(false)
   const [sent, setSent] = useState(false)
+  const [forgot, setForgot] = useState<'' | 'form' | 'sent'>('')
   const submit = async (e: FormEvent) => {
     e.preventDefault()
     setErr('')
@@ -72,6 +75,26 @@ function AuthForm({ kind, onBack, onSwitch }: { kind: 'login' | 'signup'; onBack
       }
     } catch (x) { setErr(viError(x)) } finally { setBusy(false) }
   }
+  if (forgot)
+    return (
+      <Shell>
+        <button onClick={() => setForgot('')} className="mb-4 font-bold text-ink/60">‹ Quay lại</button>
+        <h1 className="text-3xl font-black">Quên mật khẩu</h1>
+        {forgot === 'sent' ? (
+          <p className="mt-4">📧 Nếu email <b>{email}</b> có tài khoản, hệ thống đã gửi liên kết đặt lại mật khẩu. Mở email (xem cả mục Spam), bấm liên kết rồi đặt mật khẩu mới.</p>
+        ) : (
+          <form className="mt-6 grid gap-4" onSubmit={async (e) => {
+            e.preventDefault(); setErr(''); setBusy(true)
+            try { await requestPasswordReset(email); setForgot('sent') } catch (x) { setErr(viError(x)) } finally { setBusy(false) }
+          }}>
+            <Field label="Email đã đăng ký" type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} />
+            <Err m={err} />
+            <Btn disabled={busy}>{busy ? 'Đang gửi…' : 'Gửi liên kết đặt lại mật khẩu'}</Btn>
+          </form>
+        )}
+        <p className="mt-6 text-sm text-ink/70">Không nhận được email? Liên hệ chủ app để được đặt mật khẩu tạm: <a className="font-bold underline" href={`tel:${CONTACT.phone.replace(/\s/g, '')}`}>{CONTACT.phone}</a> · <a className="font-bold underline" href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></p>
+      </Shell>
+    )
   if (sent)
     return (
       <Shell>
@@ -91,8 +114,10 @@ function AuthForm({ kind, onBack, onSwitch }: { kind: 'login' | 'signup'; onBack
         <Field label="Mật khẩu" type="password" autoComplete={kind === 'login' ? 'current-password' : 'new-password'} required value={pw} onChange={(e) => setPw(e.target.value)} />
         {kind === 'signup' && <Field label="Nhập lại mật khẩu" type="password" autoComplete="new-password" required value={pw2} onChange={(e) => setPw2(e.target.value)} />}
         <Err m={err} />
+        {kind === 'signup' && <p className="text-sm text-ink/70">Bấm „Tạo tài khoản“ là bạn đồng ý với <button type="button" onClick={() => setState((x) => ({ ...x, overlay: 'privacy' }))} className="font-bold underline">chính sách quyền riêng tư</button> và cho phép lưu dữ liệu học tập của con.</p>}
         <Btn disabled={busy}>{busy ? 'Đang xử lý…' : kind === 'login' ? 'Đăng nhập' : 'Tạo tài khoản'}</Btn>
       </form>
+      {kind === 'login' && <button type="button" onClick={() => { setErr(''); setForgot('form') }} className="mt-4 w-full text-center font-bold text-ink/70 underline underline-offset-4">Quên mật khẩu?</button>}
       <button onClick={onSwitch} className="mt-5 w-full text-center font-bold text-[var(--cd)] underline underline-offset-4">
         {kind === 'login' ? 'Chưa có tài khoản? Tạo tài khoản' : 'Đã có tài khoản? Đăng nhập'}
       </button>

@@ -23,6 +23,11 @@ export const viError = (e: unknown): string => {
   if (/locked_exam/.test(m)) return 'Phần ôn thi đang khóa. Liên hệ chủ app để được mở.'
   if (/one_family_only/.test(m)) return 'Mỗi tài khoản chỉ tạo được 1 gia đình.'
   if (/duplicate key.*cmk_requests/.test(m)) return 'Yêu cầu đã được gửi, đang chờ duyệt.'
+  if (/not authorized|Email address .* not authorized/i.test(m)) return 'Hệ thống chưa gửi được email cho địa chỉ này. Hãy liên hệ chủ app để được đặt mật khẩu tạm.'
+  if (/user_not_found/.test(m)) return 'Không tìm thấy tài khoản với email này.'
+  if (/weak_password/.test(m)) return 'Mật khẩu phải có ít nhất 8 ký tự.'
+  if (/admin_cannot_delete/.test(m)) return 'Tài khoản gốc không xóa được.'
+  if (/New password should be different/i.test(m)) return 'Mật khẩu mới phải khác mật khẩu cũ.'
   if (/fetch|network|Failed to fetch/i.test(m)) return 'Không có mạng. Kiểm tra kết nối rồi thử lại.'
   return 'Có lỗi: ' + m
 }
@@ -227,4 +232,49 @@ export const adminFamily = async (familyId: string) => {
     attempts = (at.data as AttemptRow[]).map(toAttempt)
   }
   return { students, attempts }
+}
+
+// ---- quên mật khẩu ----
+export const requestPasswordReset = async (email: string) => {
+  const { error } = await sb.auth.resetPasswordForEmail(email.trim(), { redirectTo: 'https://cindysalon.at/hoc/' })
+  if (error) throw error
+}
+export const updatePassword = async (password: string) => {
+  const { error } = await sb.auth.updateUser({ password })
+  if (error) throw error
+}
+// liên kết trong email đặt lại mật khẩu → mở hộp „Đặt mật khẩu mới“
+export const onPasswordRecovery = (cb: () => void) => sb.auth.onAuthStateChange((ev) => { if (ev === 'PASSWORD_RECOVERY') cb() }).data.subscription
+
+// ---- báo câu hỏi sai ----
+export type ReportInput = { lesson_id: string; skill?: string; question: string; answer?: string; note?: string; app_version?: string }
+export const sendReport = async (r: ReportInput) => {
+  const fam = getState().family
+  const { error } = await sb.from('cmk_reports').insert({ ...r, family_id: fam?.id ?? null, question: r.question.slice(0, 600), note: r.note?.slice(0, 500) || null })
+  if (error) throw error
+}
+
+// ---- GDPR: tự xóa tài khoản ----
+export const deleteMyAccount = async () => {
+  const { error } = await sb.rpc('cmk_delete_my_account')
+  if (error) throw error
+  await sb.auth.signOut()
+  clearCloudCache()
+  setState((s) => ({ ...readLocal(), showVi: s.showVi, speak: s.speak, voiceURI: s.voiceURI, mode: null }))
+}
+
+// ---- quản trị: báo lỗi, đặt mật khẩu tạm ----
+export type Report = { id: string; lesson_id: string; skill: string | null; question: string; answer: string | null; note: string | null; app_version: string | null; created_at: string; status: string }
+export const adminReports = async () => {
+  const { data, error } = await sb.from('cmk_reports').select('id,lesson_id,skill,question,answer,note,app_version,created_at,status').order('created_at', { ascending: false }).limit(300)
+  if (error) throw error
+  return data as Report[]
+}
+export const adminReportStatus = async (id: string, status: 'open' | 'fixed' | 'ok') => {
+  const { error } = await sb.rpc('cmk_admin_report_status', { p_id: id, p_status: status })
+  if (error) throw error
+}
+export const adminResetPassword = async (email: string, password: string) => {
+  const { error } = await sb.rpc('cmk_admin_reset_password', { p_email: email, p_password: password })
+  if (error) throw error
 }

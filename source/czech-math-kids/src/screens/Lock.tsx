@@ -1,6 +1,7 @@
 // Thẻ "đang khóa": giải thích, thông tin liên hệ chủ app và nút gửi yêu cầu mở khóa
-import { useState } from 'react'
-import { CONTACT } from '../config'
+import { useEffect, useState } from 'react'
+import QRCode from 'qrcode'
+import { CONTACT, PAYMENT, familyVS, spd } from '../config'
 import { setState, useStore } from '../store/progress'
 import { requestUnlock, viError } from '../store/cloud'
 import { Btn, Card } from '../components/ui'
@@ -29,6 +30,7 @@ export function LockCard({ kind, compact }: { kind: Kind; compact?: boolean }) {
           {!compact && <p className="mt-1 text-[17px]">{t.body}</p>}
         </div>
       </div>
+      {s.mode === 'cloud' && s.family && PAYMENT.iban && PAYMENT.prices[kind] > 0 && <PayBox kind={kind} familyId={s.family.id} />}
       {s.mode === 'cloud' ? (
         <>
           {sent ? (
@@ -81,6 +83,27 @@ export function ApprovedPopup() {
           <Btn className="mt-4 w-full" onClick={close}>OK – bắt đầu học</Btn>
         )}
       </div>
+    </div>
+  )
+}
+
+// Hộp thanh toán QR Platba: phụ huynh quét bằng app ngân hàng, rồi bấm „Gửi yêu cầu“
+const PAY_LABEL: Record<Kind, string> = { student: 'Thêm 1 bé', exam: 'Mở ôn thi gymnázium / cấp 3', upper: 'Mở nội dung lớp 6–9' }
+function PayBox({ kind, familyId }: { kind: Kind; familyId: string }) {
+  const [img, setImg] = useState('')
+  const vs = familyVS(familyId)
+  const amount = PAYMENT.prices[kind]
+  useEffect(() => { QRCode.toDataURL(spd(amount, vs, `Czech Kids ${PAY_LABEL[kind]}`), { margin: 1, width: 240 }).then(setImg).catch(() => setImg('')) }, [amount, vs, kind])
+  return (
+    <div className="mt-3 rounded-2xl bg-white p-3 text-center">
+      <div className="font-black">💳 {PAY_LABEL[kind]}: {amount} Kč ({PAYMENT.period})</div>
+      {img && <img src={img} alt="QR Platba" className="mx-auto mt-2 size-48" />}
+      <div className="mt-2 grid gap-0.5 text-sm">
+        <div>Quét mã bằng app ngân hàng Séc (QR Platba)</div>
+        {PAYMENT.accountLabel && <div>Số tài khoản: <b>{PAYMENT.accountLabel}</b>{PAYMENT.accountName && ` · ${PAYMENT.accountName}`}</div>}
+        <div>Variabilní symbol: <b className="tracking-wider">{vs}</b></div>
+      </div>
+      <p className="mt-2 text-sm text-ink/70">Chuyển khoản xong, bấm „Gửi yêu cầu mở khóa“ bên dưới. Chủ app kiểm tra tiền về rồi duyệt.</p>
     </div>
   )
 }

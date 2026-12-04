@@ -4,6 +4,7 @@ import type { Exercise, Lesson, Level } from '../types'
 import { recordAttempt, type Student } from '../store/progress'
 import { same, shuffle } from '../engine/util'
 import { TEST_LENGTHS, ZNAMKY, znamka } from '../engine/grade'
+import { ReportBtn } from './Report'
 import { Btn, CHOICE_CLS, Card, SpeakBtn, T, VisualView, choiceLen } from '../components/ui'
 
 type Q = { ex: Exercise; lesson: Lesson; points?: number }
@@ -207,6 +208,7 @@ export function TestRun({ qs, min, scope, diff, lesson, student, onNew, exam }: 
               {done && <span className="text-2xl">{r ? '✅' : '❌'}</span>}
               <SpeakBtn text={ex.speak?.text ?? ex.prompt.cs} lang={ex.speak?.lang} className="size-9! text-base" />
             </div>
+            {done && <div className="text-right"><ReportBtn lessonId={q.lesson.id} ex={ex} /></div>}
             {ex.visual && !(ex.visual.type === 'text' && k > 0 && qs[k - 1].ex.visual?.type === 'text' && (qs[k - 1].ex.visual as { title: string }).title === ex.visual.title) && <div className="mt-3"><VisualView v={ex.visual} /></div>}
             <div className={`mt-3 ${ex.kind === 'choice' ? CHOICE_CLS[choiceLen(ex.choices!)].wrap : 'flex flex-wrap items-end gap-3'}`}>
               {ex.kind === 'choice' ? ex.choices!.map((c) => (

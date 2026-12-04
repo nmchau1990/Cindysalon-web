@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import type { Level } from './types'
 import { lessonById } from './content/curriculum'
-import { entitlements, studentLocked, useStore } from './store/progress'
+import { entitlements, setState, studentLocked, useStore } from './store/progress'
 import { LockCard } from './screens/Lock'
 import { Home, ParentDashboard, ParentGate, PickStudent, Settings, TopBar } from './screens/Screens'
 import { Practice } from './screens/Practice'
@@ -9,7 +9,8 @@ import { LessonPage } from './screens/Lesson'
 import { VoiceNotice } from './components/ui'
 import { setPreferredVoice } from './engine/speech'
 import { FamilySetup, KidPin, KidsSetup, Welcome } from './screens/Account'
-import { checkApproval, loadAll } from './store/cloud'
+import { checkApproval, loadAll, onPasswordRecovery } from './store/cloud'
+import { Overlays } from './screens/Overlays'
 import { ApprovedPopup } from './screens/Lock'
 import { AdminView } from './screens/Admin'
 import { ExamPage } from './screens/Exam'
@@ -32,6 +33,9 @@ export default function App() {
   const [view, go] = useState<View>({ v: 'pick' })
   // mở app ở chế độ tài khoản → tải dữ liệu mới nhất từ máy chủ (dùng bản lưu trên máy nếu mất mạng)
   useEffect(() => { if (s.mode === 'cloud') loadAll().catch(() => {}) }, [s.mode])
+  // bấm liên kết đặt lại mật khẩu trong email → mở hộp đặt mật khẩu mới
+  useEffect(() => { const sub = onPasswordRecovery(() => setState((x) => ({ ...x, overlay: 'password' }))); return () => sub.unsubscribe() }, [])
+
   // giữ màn hình sáng khi đang dùng app (Screen Wake Lock; trình duyệt tự nhả khi chuyển app nên xin lại khi quay về)
   const awake = s.keepAwake !== false
   useEffect(() => {
@@ -97,5 +101,5 @@ export default function App() {
   else if (view.v === 'settings') body = <><TopBar onHome={() => go({ v: 'parent' })} /><Settings /></>
   else body = <PickStudent onPick={pick} onParent={() => go({ v: 'gate' })} />
 
-  return <div className={`${tone} min-h-dvh pb-[env(safe-area-inset-bottom)]`}>{body}<VoiceNotice /><ApprovedPopup /></div>
+  return <div className={`${tone} min-h-dvh pb-[env(safe-area-inset-bottom)]`}>{body}<VoiceNotice /><ApprovedPopup /><Overlays /></div>
 }

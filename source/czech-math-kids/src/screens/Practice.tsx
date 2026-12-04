@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import type { Exercise, Lesson, Level } from '../types'
 import { BADGES, recordAttempt, useStore, type Student } from '../store/progress'
 import { same, shuffle } from '../engine/util'
+import { ReportBtn } from './Report'
 import { Bar, Btn, Card, Keypad, SpeakBtn, T, VisualView, choiceLen, say } from '../components/ui'
 
 const ORDER: Level[] = ['easy', 'medium', 'hard']
@@ -192,6 +193,7 @@ export function Practice({ student, lesson, mode, startLevel, onExit }: {
           <T big bi={ex.prompt} className="flex-1" />
           <SpeakBtn text={ex.speak?.text ?? ex.prompt.cs} lang={ex.speak?.lang} />
         </div>
+        <div className="text-right"><ReportBtn lessonId={lesson.id} ex={ex} /></div>
         {ex.visual && <div className="mt-5"><VisualView v={ex.visual} /></div>}
 
         {ex.kind === 'input' && (

@@ -6,7 +6,7 @@ import {
 } from '../store/progress'
 import { Bar, Btn, Card, Keypad, T, say } from '../components/ui'
 import { AVATARS, StudentForm } from './Account'
-import { deleteStudent, resetCloudProgress, setPin, signOut, updateStudent, viError } from '../store/cloud'
+import { deleteMyAccount, deleteStudent, resetCloudProgress, setPin, signOut, updateStudent, viError } from '../store/cloud'
 import { listCzechVoices, setPreferredVoice } from '../engine/speech'
 import { APP_VERSION, entitlements, studentLocked } from '../store/progress'
 import { LockCard } from './Lock'
@@ -336,6 +336,7 @@ export function Settings() {
           </Card>
         )}
         {s.students.map((st) => <StudentCard key={st.id} st={st} />)}
+        <button onClick={() => setState((x) => ({ ...x, overlay: 'privacy' }))} className="text-left font-bold text-[var(--cd)] underline">🔐 Chính sách quyền riêng tư (GDPR)</button>
         {s.mode === 'cloud' && s.students.length < entitlements(s).maxStudents && (
           <Card>
             <div className="mb-3 text-lg font-black">➕ Thêm bé</div>
@@ -411,6 +412,28 @@ function VoiceSettings() {
   )
 }
 
+function DeleteAccount() {
+  const s = useStore()
+  const [step, setStep] = useState(0)
+  const [txt, setTxt] = useState('')
+  const [err, setErr] = useState('')
+  if (s.isAdmin) return null
+  if (step === 0) return <button onClick={() => setStep(1)} className="mt-4 text-sm font-bold text-rose-700 underline">🗑️ Xóa tài khoản và toàn bộ dữ liệu</button>
+  return (
+    <div className="mt-4 rounded-2xl border-2 border-rose-300 bg-rose-50 p-3">
+      <div className="font-black text-rose-800">Xóa vĩnh viễn tài khoản?</div>
+      <p className="mt-1 text-sm">Nếu bạn là người duy nhất trong gia đình, gia đình, hồ sơ các bé và toàn bộ điểm sẽ bị xóa ngay, không khôi phục được. Nếu còn bố/mẹ kia, chỉ tài khoản của bạn bị xóa.</p>
+      <label className="mt-2 block text-sm font-bold">Gõ chữ XOA để xác nhận
+        <input value={txt} onChange={(e) => setTxt(e.target.value)} className="mt-1 h-11 w-full rounded-xl border-2 border-rose-300 px-3" /></label>
+      {err && <p className="mt-2 font-bold text-rose-700">{err}</p>}
+      <div className="mt-3 grid grid-cols-2 gap-2">
+        <Btn tone="soft" onClick={() => { setStep(0); setTxt('') }}>Hủy</Btn>
+        <Btn className="bg-rose-600! shadow-none!" disabled={txt.trim().toUpperCase() !== 'XOA'} onClick={async () => { setErr(''); try { await deleteMyAccount() } catch (e) { setErr(viError(e)) } }}>Xóa vĩnh viễn</Btn>
+      </div>
+    </div>
+  )
+}
+
 function AccountCard() {
   const s = useStore()
   const [copied, setCopied] = useState(false)
@@ -428,7 +451,11 @@ function AccountCard() {
         <p className="mt-1 text-xs text-ink/60">Người kia tạo tài khoản riêng, chọn „Tham gia gia đình đã có“ và nhập mã này. Chỉ đưa mã cho người trong nhà.</p>
       </div>
       {s.pending.length > 0 && <p className="mt-2 text-sm text-amber-700">⏳ {s.pending.length} kết quả chờ gửi (đang mất mạng) – sẽ tự gửi khi có mạng.</p>}
-      <Btn tone="soft" className="mt-3 w-full" onClick={() => void signOut()}>Đăng xuất</Btn>
+      <div className="mt-3 grid gap-2 sm:grid-cols-2">
+        <Btn tone="soft" onClick={() => setState((x) => ({ ...x, overlay: 'password' }))}>🔑 Đổi mật khẩu</Btn>
+        <Btn tone="soft" onClick={() => void signOut()}>Đăng xuất</Btn>
+      </div>
+      <DeleteAccount />
     </Card>
   )
 }
