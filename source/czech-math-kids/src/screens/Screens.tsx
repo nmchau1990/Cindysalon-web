@@ -43,6 +43,15 @@ export function TopBar({ student, onHome, right }: { student?: Student; onHome?:
 }
 
 // ---------- Chọn học sinh ----------
+// Nút đăng xuất góc trên màn hình chọn bé (bấm 2 lần)
+function SignOutTop() {
+  const [ask, setAsk] = useState(false)
+  useEffect(() => { if (!ask) return; const t = setTimeout(() => setAsk(false), 5000); return () => clearTimeout(t) }, [ask])
+  return ask
+    ? <button onClick={() => void signOut()} className="rounded-full bg-rose-600 px-4 py-2 text-sm font-black text-white shadow">Bấm lần nữa để đăng xuất</button>
+    : <button onClick={() => setAsk(true)} className="rounded-full bg-white px-4 py-2 text-sm font-black shadow">🚪 Đăng xuất</button>
+}
+
 // Đăng xuất ngay ở màn hình chọn bé (bấm 2 lần để các bé không lỡ tay)
 function SignOutRow() {
   const s = useStore()
@@ -65,7 +74,10 @@ export function PickStudent({ onPick, onParent }: { onPick: (id: string) => void
   return (
     <div className="mx-auto max-w-4xl px-4 pb-12 pt-[max(env(safe-area-inset-top),24px)]">
       <div className="py-6">
-        <div className="text-sm font-black uppercase tracking-wide text-ink/50">Czech Kids</div>
+        <div className="flex items-center justify-between gap-2">
+          <div className="text-sm font-black uppercase tracking-wide text-ink/50">Czech Kids</div>
+          {s.mode === 'cloud' && <SignOutTop />}
+        </div>
         <T big bi={{ cs: 'Kdo se bude dnes učit?', vi: 'Hôm nay ai học nào?' }} className="mt-1" />
       </div>
       <div className="grid gap-4 sm:grid-cols-3">
