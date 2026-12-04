@@ -47,7 +47,7 @@ export function T({ bi, big, className = '' }: { bi: Bi; big?: boolean; classNam
   return (
     <span className={`block ${className}`}>
       <span className={`block whitespace-pre-line ${big ? 'text-2xl sm:text-3xl font-extrabold leading-tight' : ''}`}>{bi.cs}</span>
-      {showVi && bi.vi !== bi.cs && <span lang="vi" className={`block whitespace-pre-line text-vi ${big ? 'text-base mt-1' : 'text-[15px]'}`}>{bi.vi}</span>}
+      {showVi && bi.vi !== bi.cs && <span lang="vi" className={`block whitespace-pre-line text-vi ${big ? 'text-base mt-1' : 'text-[18px]'}`}>{bi.vi}</span>}
     </span>
   )
 }
@@ -98,7 +98,7 @@ export function VisualView({ v }: { v: Visual }) {
       <div className="flex flex-wrap justify-center gap-2">
         {v.values.map((c, i) => (
           <div key={i} className={`grid place-items-center rounded-full border-4 font-black ${coinStyle(c)} ${c >= 10 ? 'size-20 text-xl' : 'size-16 text-lg'}`}>
-            <span className="leading-none text-center">{c}<span className="block text-[11px]">Kč</span></span>
+            <span className="leading-none text-center">{c}<span className="block text-[13px]">Kč</span></span>
           </div>
         ))}
       </div>

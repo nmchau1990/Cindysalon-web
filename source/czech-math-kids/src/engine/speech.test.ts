@@ -29,6 +29,10 @@ describe('đọc ký hiệu toán bằng tiếng Séc', () => {
     expect(toSpoken('2 h = ? min')).toBe('2 hodiny je kolik minut')
     expect(toSpoken('5 dm² = ? cm²')).toBe('5 decimetrů čtverečních je kolik centimetrů čtverečních')
   })
+  it('khoảng trắng không ngắt dòng', () => {
+    expect(toSpoken('Ráno bylo −5\u00a0°C.')).toBe('Ráno bylo mínus 5 stupňů.')
+    expect(toSpoken('Stojí 15\u00a0Kč.')).toBe('Stojí 15 korun.')
+  })
   it('đơn vị', () => {
     expect(toSpoken('Lízátko stojí 6 Kč.')).toBe('Lízátko stojí 6 korun.')
     expect(toSpoken('S = 24 cm²')).toBe('S je 24 centimetrů čtverečních')

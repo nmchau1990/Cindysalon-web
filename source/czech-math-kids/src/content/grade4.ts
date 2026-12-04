@@ -18,7 +18,7 @@ const round: Lesson = {
     { cs: '≐ (přibližně se rovná)', vi: 'xấp xỉ bằng' },
     { cs: 'odhad', vi: 'ước lượng' },
   ],
-  parentTip: 'Dùng ví dụ tiền: giá 287 Kč thì „khoảng 300 Kč“. Nhấn mạnh số 5 luôn làm tròn LÊN.',
+  parentTip: 'Dùng ví dụ tiền: giá 287 Kč thì „khoảng 300 Kč“. Nhấn mạnh số 5 luôn làm tròn LÊN.',
   gen(level, rnd): Exercise {
     const [place, cs, vi, lo, hi] = level === 'easy' ? [10, 'desítky', 'hàng chục', 101, 989]
       : level === 'medium' ? [100, 'stovky', 'hàng trăm', 1001, 9899] : pick(rnd, [[1000, 'tisíce', 'hàng nghìn', 10001, 98999], [100, 'stovky', 'hàng trăm', 10001, 98999]] as const)

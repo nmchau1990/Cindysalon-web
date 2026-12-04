@@ -74,16 +74,16 @@ const units3: Lesson = {
   title: { cs: 'Jednotky délky, hmotnosti a času', vi: 'Đơn vị độ dài, khối lượng, thời gian' },
   rvp: 'RVP ZV – Závislosti, vztahy a práce s daty (převody jednotek), đầu ra cuối lớp 3/5; tùy bộ sách',
   theory: [
-    { cs: '1 km = 1000 m, 1 m = 10 dm = 100 cm, 1 dm = 10 cm, 1 cm = 10 mm', vi: '1 km = 1000 m, 1 m = 10 dm = 100 cm, 1 dm = 10 cm, 1 cm = 10 mm' },
-    { cs: '1 kg = 1000 g', vi: '1 kg = 1000 g' },
-    { cs: '1 den = 24 h, 1 h = 60 min, 1 min = 60 s', vi: '1 ngày = 24 giờ, 1 giờ = 60 phút, 1 phút = 60 giây' },
+    { cs: '1 km = 1000 m, 1 m = 10 dm = 100 cm, 1 dm = 10 cm, 1 cm = 10 mm', vi: '1 km = 1000 m, 1 m = 10 dm = 100 cm, 1 dm = 10 cm, 1 cm = 10 mm' },
+    { cs: '1 kg = 1000 g', vi: '1 kg = 1000 g' },
+    { cs: '1 den = 24 h, 1 h = 60 min, 1 min = 60 s', vi: '1 ngày = 24 giờ, 1 giờ = 60 phút, 1 phút = 60 giây' },
   ],
-  examples: [{ cs: '3 m = 300 cm, 2 h = 120 min', vi: '3 m = 300 cm, 2 giờ = 120 phút' }],
+  examples: [{ cs: '3 m = 300 cm, 2 h = 120 min', vi: '3 m = 300 cm, 2 giờ = 120 phút' }],
   terms: [{ cs: 'milimetr, centimetr, decimetr, metr, kilometr', vi: 'mm, cm, dm, m, km' }, { cs: 'gram, kilogram', vi: 'gam, ki-lô-gam' }, { cs: 'sekunda, minuta, hodina, den', vi: 'giây, phút, giờ, ngày' }, { cs: 'převeď', vi: 'đổi đơn vị' }],
   remember: { cs: 'Z větší jednotky na menší → násobíme.\nZ menší na větší → dělíme.', vi: 'Đổi từ đơn vị lớn sang nhỏ → nhân.\nTừ nhỏ sang lớn → chia.' },
   phrases: [{ cs: 'Převeď na centimetry.', vi: 'Đổi sang xăng-ti-mét.' }, { cs: 'Kolik minut má hodina?', vi: 'Một giờ có bao nhiêu phút?' }],
   mistakes: ['Thời gian không theo hệ 10: 1 giờ = 60 phút chứ không phải 100.', 'Nhân khi phải chia (đổi từ nhỏ sang lớn).'],
-  parentTip: 'Dán bảng đổi đơn vị ở bàn học. Cho con đổi đơn vị của đồ thật: cân 1 kg đường = 1000 g.',
+  parentTip: 'Dán bảng đổi đơn vị ở bàn học. Cho con đổi đơn vị của đồ thật: cân 1 kg đường = 1000 g.',
   gen(level, rnd) {
     const [big, small, k, vi] = pick(rnd, level === 'easy' ? CONV.slice(0, 4) : CONV)
     const bigCs = big === 'den' ? 'den' : big
@@ -107,7 +107,7 @@ const perimeter3: Lesson = {
     { cs: 'Trojúhelník: o = a + b + c.', vi: 'Tam giác: chu vi = a + b + c.' },
     { cs: 'Čtverec: o = 4 · a. Obdélník: o = 2 · (a + b).', vi: 'Hình vuông: chu vi = 4 · a. Hình chữ nhật: chu vi = 2 · (a + b).' },
   ],
-  examples: [{ cs: 'Trojúhelník 3 cm, 4 cm, 5 cm: o = 3 + 4 + 5 = 12 cm', vi: 'Tam giác 3 cm, 4 cm, 5 cm: chu vi = 3 + 4 + 5 = 12 cm' }],
+  examples: [{ cs: 'Trojúhelník 3 cm, 4 cm, 5 cm: o = 3 + 4 + 5 = 12 cm', vi: 'Tam giác 3 cm, 4 cm, 5 cm: chu vi = 3 + 4 + 5 = 12 cm' }],
   terms: [{ cs: 'obvod', vi: 'chu vi' }, { cs: 'strana', vi: 'cạnh' }, { cs: 'trojúhelník', vi: 'tam giác' }, { cs: 'čtverec, obdélník', vi: 'hình vuông, hình chữ nhật' }],
   remember: { cs: 'Obvod = všechny strany dohromady.', vi: 'Chu vi = cộng tất cả các cạnh.' },
   phrases: [{ cs: 'Sečti všechny strany.', vi: 'Cộng tất cả các cạnh.' }, { cs: 'Jaký je obvod?', vi: 'Chu vi là bao nhiêu?' }],
@@ -116,17 +116,17 @@ const perimeter3: Lesson = {
   gen(level, rnd) {
     if (level === 'easy') {
       const a = int(rnd, 2, 12), b = int(rnd, 2, 12), c = int(rnd, Math.abs(a - b) + 1, a + b - 1)
-      return inp([a + b + c], 'g3-per-triangle', { cs: `Trojúhelník má strany ${a} cm, ${b} cm a ${c} cm. Jaký je jeho obvod?`, vi: `Tam giác có các cạnh ${a} cm, ${b} cm và ${c} cm. Chu vi là bao nhiêu?` },
-        { cs: 'Sečti všechny tři strany.', vi: 'Cộng cả ba cạnh.' }, { cs: `o = ${a} + ${b} + ${c} = ${a + b + c} cm`, vi: `Chu vi = ${a} + ${b} + ${c} = ${a + b + c} cm` }, {}, undefined, 'cm')
+      return inp([a + b + c], 'g3-per-triangle', { cs: `Trojúhelník má strany ${a} cm, ${b} cm a ${c} cm. Jaký je jeho obvod?`, vi: `Tam giác có các cạnh ${a} cm, ${b} cm và ${c} cm. Chu vi là bao nhiêu?` },
+        { cs: 'Sečti všechny tři strany.', vi: 'Cộng cả ba cạnh.' }, { cs: `o = ${a} + ${b} + ${c} = ${a + b + c} cm`, vi: `Chu vi = ${a} + ${b} + ${c} = ${a + b + c} cm` }, {}, undefined, 'cm')
     }
     if (level === 'medium') {
       const sq = rnd() < 0.4, a = int(rnd, 2, 12), b = sq ? a : int(rnd, 2, 12)
       return inp([2 * (a + b)], sq ? 'g3-per-square' : 'g3-per-rect', { cs: `Vypočítej obvod ${sq ? 'čtverce' : 'obdélníku'}.`, vi: `Tính chu vi ${sq ? 'hình vuông' : 'hình chữ nhật'}.` },
-        { cs: 'Sečti všechny 4 strany.', vi: 'Cộng cả 4 cạnh.' }, { cs: `o = ${a} + ${b} + ${a} + ${b} = ${2 * (a + b)} cm`, vi: `Chu vi = ${a} + ${b} + ${a} + ${b} = ${2 * (a + b)} cm` }, { visual: { type: 'rect', a, b, unit: 'cm' } }, undefined, 'cm')
+        { cs: 'Sečti všechny 4 strany.', vi: 'Cộng cả 4 cạnh.' }, { cs: `o = ${a} + ${b} + ${a} + ${b} = ${2 * (a + b)} cm`, vi: `Chu vi = ${a} + ${b} + ${a} + ${b} = ${2 * (a + b)} cm` }, { visual: { type: 'rect', a, b, unit: 'cm' } }, undefined, 'cm')
     }
     const a = int(rnd, 2, 15)
-    return inp([a], 'g3-per-square-back', { cs: `Čtverec má obvod ${4 * a} cm. Jak dlouhá je jeho strana?`, vi: `Hình vuông có chu vi ${4 * a} cm. Cạnh dài bao nhiêu?` },
-      { cs: 'Čtverec má 4 stejné strany → děl 4.', vi: 'Hình vuông có 4 cạnh bằng nhau → chia 4.' }, { cs: `${4 * a} : 4 = ${a} cm`, vi: `${4 * a} : 4 = ${a} cm` }, {}, undefined, 'cm')
+    return inp([a], 'g3-per-square-back', { cs: `Čtverec má obvod ${4 * a} cm. Jak dlouhá je jeho strana?`, vi: `Hình vuông có chu vi ${4 * a} cm. Cạnh dài bao nhiêu?` },
+      { cs: 'Čtverec má 4 stejné strany → děl 4.', vi: 'Hình vuông có 4 cạnh bằng nhau → chia 4.' }, { cs: `${4 * a} : 4 = ${a} cm`, vi: `${4 * a} : 4 = ${a} cm` }, {}, undefined, 'cm')
   },
 }
 
@@ -139,7 +139,7 @@ const word3: Lesson = {
     { cs: 'Nakupování: cena za kus · počet kusů = cena celkem.', vi: 'Mua hàng: giá một cái · số cái = tổng tiền.' },
     { cs: 'Zbytek peněz: kolik mám − kolik zaplatím.', vi: 'Tiền thừa: tiền có − tiền phải trả.' },
   ],
-  examples: [{ cs: '3 knihy po 85 Kč: 3 · 85 = 255 Kč. Ze 300 Kč zbyde 300 − 255 = 45 Kč.', vi: '3 quyển sách giá 85 Kč: 3 · 85 = 255 Kč. Có 300 Kč thì còn 300 − 255 = 45 Kč.' }],
+  examples: [{ cs: '3 knihy po 85 Kč: 3 · 85 = 255 Kč. Ze 300 Kč zbyde 300 − 255 = 45 Kč.', vi: '3 quyển sách giá 85 Kč: 3 · 85 = 255 Kč. Có 300 Kč thì còn 300 − 255 = 45 Kč.' }],
   terms: [{ cs: 'po … Kč', vi: 'mỗi cái … Kč' }, { cs: 'zaplatit', vi: 'trả tiền' }, { cs: 'zbyde', vi: 'còn lại' }, { cs: 'celkem', vi: 'tổng cộng' }],
   remember: { cs: 'Co víme? Na co se ptáme? Výpočet. Odpověď.', vi: 'Biết gì? Hỏi gì? Phép tính. Trả lời.' },
   phrases: [{ cs: 'Kolik to bude stát celkem?', vi: 'Tổng cộng hết bao nhiêu tiền?' }, { cs: 'Kolik ti zbyde?', vi: 'Con còn lại bao nhiêu?' }],
@@ -148,18 +148,18 @@ const word3: Lesson = {
   gen(level, rnd) {
     if (level === 'easy') {
       const p = int(rnd, 12, 99), n = int(rnd, 2, 9)
-      return inp([p * n], 'g3-word-buy', { cs: `Jeden lístek do kina stojí ${p} Kč. Kolik zaplatí rodina za ${n} ${pl(n, ['lístek', 'lístky', 'lístků'])}?`, vi: `Một vé xem phim giá ${p} Kč. Gia đình mua ${n} vé hết bao nhiêu tiền?` },
-        { cs: 'Cena za kus · počet.', vi: 'Giá một vé · số vé.' }, { cs: `${n} · ${p} = ${n * p} Kč`, vi: `${n} · ${p} = ${n * p} Kč` }, {}, undefined, 'Kč')
+      return inp([p * n], 'g3-word-buy', { cs: `Jeden lístek do kina stojí ${p} Kč. Kolik zaplatí rodina za ${n} ${pl(n, ['lístek', 'lístky', 'lístků'])}?`, vi: `Một vé xem phim giá ${p} Kč. Gia đình mua ${n} vé hết bao nhiêu tiền?` },
+        { cs: 'Cena za kus · počet.', vi: 'Giá một vé · số vé.' }, { cs: `${n} · ${p} = ${n * p} Kč`, vi: `${n} · ${p} = ${n * p} Kč` }, {}, undefined, 'Kč')
     }
     if (level === 'medium') {
       const n = int(rnd, 2, 9), q = int(rnd, 5, 40), total = n * q
-      return inp([q], 'g3-word-share', { cs: n <= 4 ? `${n} kamarádi zaplatili za pizzu dohromady ${total} Kč a rozdělili se rovným dílem. Kolik zaplatil každý?` : `${n} kamarádů zaplatilo za pizzu dohromady ${total} Kč a rozdělilo se rovným dílem. Kolik zaplatil každý?`, vi: `${n} bạn trả chung ${total} Kč tiền pizza, chia đều. Mỗi bạn trả bao nhiêu?` },
-        { cs: 'Rovným dílem → děl.', vi: 'Chia đều → làm phép chia.' }, { cs: `${total} : ${n} = ${q} Kč`, vi: `${total} : ${n} = ${q} Kč` }, {}, undefined, 'Kč')
+      return inp([q], 'g3-word-share', { cs: n <= 4 ? `${n} kamarádi zaplatili za pizzu dohromady ${total} Kč a rozdělili se rovným dílem. Kolik zaplatil každý?` : `${n} kamarádů zaplatilo za pizzu dohromady ${total} Kč a rozdělilo se rovným dílem. Kolik zaplatil každý?`, vi: `${n} bạn trả chung ${total} Kč tiền pizza, chia đều. Mỗi bạn trả bao nhiêu?` },
+        { cs: 'Rovným dílem → děl.', vi: 'Chia đều → làm phép chia.' }, { cs: `${total} : ${n} = ${q} Kč`, vi: `${total} : ${n} = ${q} Kč` }, {}, undefined, 'Kč')
     }
     const n = int(rnd, 2, 4), p = int(rnd, 30, 99)
     const cost = n * p, have = Math.ceil((cost + 1) / 100) * 100 + pick(rnd, [0, 100, 200])
-    return inp([have - cost], 'g3-word-change', { cs: `Máš ${have} Kč. Koupíš ${n} knihy po ${p} Kč. Kolik ti zbyde?`, vi: `Con có ${have} Kč. Con mua ${n} quyển sách, mỗi quyển ${p} Kč. Con còn lại bao nhiêu?` },
-      { cs: 'Nejdřív spočítej cenu knih, potom odečti.', vi: 'Tính tiền sách trước, rồi lấy tiền có trừ đi.' }, { cs: `${n} · ${p} = ${cost}, ${have} − ${cost} = ${have - cost} Kč`, vi: `${n} · ${p} = ${cost}, ${have} − ${cost} = ${have - cost} Kč` }, {}, undefined, 'Kč')
+    return inp([have - cost], 'g3-word-change', { cs: `Máš ${have} Kč. Koupíš ${n} knihy po ${p} Kč. Kolik ti zbyde?`, vi: `Con có ${have} Kč. Con mua ${n} quyển sách, mỗi quyển ${p} Kč. Con còn lại bao nhiêu?` },
+      { cs: 'Nejdřív spočítej cenu knih, potom odečti.', vi: 'Tính tiền sách trước, rồi lấy tiền có trừ đi.' }, { cs: `${n} · ${p} = ${cost}, ${have} − ${cost} = ${have - cost} Kč`, vi: `${n} · ${p} = ${cost}, ${have} − ${cost} = ${have - cost} Kč` }, {}, undefined, 'Kč')
   },
 }
 

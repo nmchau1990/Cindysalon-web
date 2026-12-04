@@ -91,7 +91,7 @@ const decimals: Lesson = {
   remember: { cs: '0,1 = jedna desetina\n0,01 = jedna setina', vi: '0,1 = một phần mười\n0,01 = một phần trăm' },
   phrases: [{ cs: 'Dvě celé pět desetin.', vi: 'Hai phẩy năm (2,5).' }, { cs: 'Kde je desetinná čárka?', vi: 'Dấu phẩy ở đâu?' }],
   mistakes: ['Nghĩ 0,45 > 0,5 vì 45 > 5. Viết thêm số 0: 0,50 và 0,45 rồi so sánh.', 'Cộng không thẳng dấu phẩy.'],
-  parentTip: 'Giá tiền (12,50 Kč cũ), cân nặng 1,5 kg, chiều dài 1,2 m – số thập phân có khắp nơi.',
+  parentTip: 'Giá tiền (12,50 Kč cũ), cân nặng 1,5 kg, chiều dài 1,2 m – số thập phân có khắp nơi.',
   gen(level, rnd) {
     if (level === 'easy') {
       const hundred = rnd() < 0.4, n = hundred ? int(rnd, 1, 99) : int(rnd, 1, 9)
@@ -123,7 +123,7 @@ const negative: Lesson = {
   rvp: 'RVP ZV – porozumí významu znaku „−“ pro zápis celého záporného čísla (teploměr, číselná osa), đầu ra cuối lớp 5',
   theory: [
     { cs: 'Čísla menší než nula jsou záporná: −1, −2, −3…', vi: 'Các số nhỏ hơn 0 là số âm: −1, −2, −3…' },
-    { cs: 'Na teploměru: −5 °C je chladněji než 2 °C.', vi: 'Trên nhiệt kế: −5 °C lạnh hơn 2 °C.' },
+    { cs: 'Na teploměru: −5 °C je chladněji než 2 °C.', vi: 'Trên nhiệt kế: −5 °C lạnh hơn 2 °C.' },
     { cs: 'Na číselné ose jsou záporná čísla vlevo od nuly. Čím víc vlevo, tím menší.', vi: 'Trên trục số, số âm nằm bên trái số 0. Càng về bên trái càng nhỏ.' },
   ],
   examples: [{ cs: '−4 < −1 < 0 < 3', vi: '−4 < −1 < 0 < 3' }],
@@ -152,8 +152,8 @@ const negative: Lesson = {
         prompt: { cs: `Které číslo je o ${change} ${up ? 'větší' : 'menší'} než ${minus(start)}?`, vi: `Số nào ${up ? 'lớn' : 'nhỏ'} hơn ${minus(start)} là ${change}?` },
         hint: { cs: `Posuň se na ose o ${change} ${up ? 'doprava' : 'doleva'}.`, vi: `Dịch ${change} bước sang ${up ? 'phải' : 'trái'} trên trục số.` }, explain: { cs: `${minus(start)} ${up ? '+' : '−'} ${change} = ${minus(end)}`, vi: `${minus(start)} ${up ? '+' : '−'} ${change} = ${minus(end)}` } }
     return { kind: 'choice', skill: 'g5-neg-thermo', choices: shuffle(rnd, choices), answer: minus(end),
-      prompt: { cs: `Ráno bylo ${minus(start)} °C. Přes den se ${up ? 'oteplilo' : 'ochladilo'} o ${change} °C. Kolik stupňů je teď?`, vi: `Buổi sáng ${minus(start)} °C. Trong ngày trời ${up ? 'ấm lên' : 'lạnh đi'} ${change} °C. Bây giờ bao nhiêu độ?` },
-      hint: { cs: up ? 'Oteplilo se → nahoru.' : 'Ochladilo se → dolů.', vi: up ? 'Ấm lên → cộng (đi lên).' : 'Lạnh đi → trừ (đi xuống).' }, explain: { cs: `${minus(start)} ${up ? '+' : '−'} ${change} = ${minus(end)} °C`, vi: `${minus(start)} ${up ? '+' : '−'} ${change} = ${minus(end)} °C` } }
+      prompt: { cs: `Ráno bylo ${minus(start)} °C. Přes den se ${up ? 'oteplilo' : 'ochladilo'} o ${change} °C. Kolik stupňů je teď?`, vi: `Buổi sáng ${minus(start)} °C. Trong ngày trời ${up ? 'ấm lên' : 'lạnh đi'} ${change} °C. Bây giờ bao nhiêu độ?` },
+      hint: { cs: up ? 'Oteplilo se → nahoru.' : 'Ochladilo se → dolů.', vi: up ? 'Ấm lên → cộng (đi lên).' : 'Lạnh đi → trừ (đi xuống).' }, explain: { cs: `${minus(start)} ${up ? '+' : '−'} ${change} = ${minus(end)} °C`, vi: `${minus(start)} ${up ? '+' : '−'} ${change} = ${minus(end)} °C` } }
   },
 }
 
@@ -163,16 +163,16 @@ const units5: Lesson = {
   title: { cs: 'Jednotky obsahu a hmotnosti', vi: 'Đơn vị diện tích và khối lượng' },
   rvp: 'RVP ZV – Geometrie v rovině (užívá základní jednotky obsahu), đầu ra cuối lớp 5',
   theory: [
-    { cs: '1 cm² = 100 mm², 1 dm² = 100 cm², 1 m² = 100 dm² = 10 000 cm²', vi: '1 cm² = 100 mm², 1 dm² = 100 cm², 1 m² = 100 dm² = 10 000 cm²' },
+    { cs: '1 cm² = 100 mm², 1 dm² = 100 cm², 1 m² = 100 dm² = 10 000 cm²', vi: '1 cm² = 100 mm², 1 dm² = 100 cm², 1 m² = 100 dm² = 10 000 cm²' },
     { cs: 'U obsahu je převodní číslo 100 (ne 10!), protože 10 · 10 = 100.', vi: 'Đơn vị diện tích đổi theo 100 (không phải 10!), vì 10 · 10 = 100.' },
-    { cs: '1 t = 1000 kg, 1 kg = 1000 g', vi: '1 tấn = 1000 kg, 1 kg = 1000 g' },
+    { cs: '1 t = 1000 kg, 1 kg = 1000 g', vi: '1 tấn = 1000 kg, 1 kg = 1000 g' },
   ],
-  examples: [{ cs: '3 dm² = 300 cm²', vi: '3 dm² = 300 cm²' }],
+  examples: [{ cs: '3 dm² = 300 cm²', vi: '3 dm² = 300 cm²' }],
   terms: [{ cs: 'čtvereční metr (m²)', vi: 'mét vuông' }, { cs: 'čtvereční decimetr (dm²)', vi: 'đề-xi-mét vuông' }, { cs: 'tuna', vi: 'tấn' }],
   remember: { cs: 'Délka: · 10\nObsah: · 100', vi: 'Độ dài: đổi theo 10\nDiện tích: đổi theo 100' },
   phrases: [{ cs: 'Převeď na čtvereční centimetry.', vi: 'Đổi sang xăng-ti-mét vuông.' }],
   mistakes: ['Đổi đơn vị diện tích theo 10 (giống độ dài) – sai, phải theo 100.'],
-  parentTip: 'Vẽ hình vuông 1 dm × 1 dm trên giấy kẻ ô 1 cm: con đếm được 100 ô = 100 cm².',
+  parentTip: 'Vẽ hình vuông 1 dm × 1 dm trên giấy kẻ ô 1 cm: con đếm được 100 ô = 100 cm².',
   gen(level, rnd) {
     const [b, s, k] = level === 'easy' ? pick(rnd, AREA.slice(0, 3)) : pick(rnd, AREA)
     const x = int(rnd, 2, 9)

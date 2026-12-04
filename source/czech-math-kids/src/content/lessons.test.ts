@@ -86,7 +86,7 @@ describe('bài tập sinh ra có đáp án đúng', () => {
             expect(v.groups[0] + v.groups[1]).toBe(Number(ans[0]))
 
           // bài toán có lời văn: kiểm qua phần giải thích (vế cuối = đáp án)
-          const last = ex.explain.cs.match(/= (\d+)(?: [a-zA-Zčě]+)?\.?$/)
+          const last = ex.explain.cs.match(/= (\d+)(?:[ \u00a0][a-zA-Zčě²]+)?\.?$/)
           if (last && ex.fields!.length === 1 && !v && !pure && !calc && !miss) expect(last[1]).toBe(ans[0])
           // giới hạn phạm vi theo lớp
           if (lesson.grade === 1) expect(Number(ans[0])).toBeLessThanOrEqual(20)

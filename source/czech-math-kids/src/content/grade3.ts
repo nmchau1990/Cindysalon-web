@@ -213,12 +213,12 @@ const column: Lesson = {
     return {
       kind: 'input', skill: 'g3-word-add',
       prompt: {
-        cs: `Tatínek ujel ráno ${km1} km a odpoledne ${km2} km. Kolik kilometrů ujel celkem?`,
-        vi: `Bố lái xe buổi sáng ${km1} km, buổi chiều ${km2} km. Cả ngày bố đi được bao nhiêu km?`,
+        cs: `Tatínek ujel ráno ${km1} km a odpoledne ${km2} km. Kolik kilometrů ujel celkem?`,
+        vi: `Bố lái xe buổi sáng ${km1} km, buổi chiều ${km2} km. Cả ngày bố đi được bao nhiêu km?`,
       },
       fields: [{ answer: String(km1 + km2), suffix: 'km' }],
       hint: { cs: '„Celkem“ = sečti.', vi: '„Celkem“ = cộng lại.' },
-      explain: { cs: `${km1} + ${km2} = ${km1 + km2} km`, vi: `${km1} + ${km2} = ${km1 + km2} km` },
+      explain: { cs: `${km1} + ${km2} = ${km1 + km2} km`, vi: `${km1} + ${km2} = ${km1 + km2} km` },
     }
   },
 }

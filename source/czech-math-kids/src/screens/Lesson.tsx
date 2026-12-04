@@ -28,8 +28,8 @@ export function LessonPage({ lesson, student, onStart }: { lesson: Lesson; stude
           <button key={t.id} role="tab" aria-selected={tab === t.id} onClick={() => setTab(t.id)}
             className={`min-h-16 rounded-xl px-1 py-2 text-center leading-tight ${tab === t.id ? 'bg-[var(--c)] text-white' : 'text-ink/70'}`}>
             <span className="block text-xl">{t.icon}</span>
-            <span className="block text-[13px] font-black">{t.cs}</span>
-            <span className="block text-[12px] font-bold opacity-80">{t.vi}</span>
+            <span className="block text-[16px] font-black">{t.cs}</span>
+            <span className="block text-[15px] font-bold opacity-80">{t.vi}</span>
           </button>
         ))}
       </div>
@@ -134,7 +134,7 @@ const genSheet = (lesson: Lesson, level: Level, n: number) => {
 function Worksheet({ lesson, student }: { lesson: Lesson; student: Student }) {
   return (
     <div className="grid gap-6">
-      <div className="rounded-2xl bg-white/70 p-4 text-[15px]">
+      <div className="rounded-2xl bg-white/70 p-4 text-[18px]">
         <T bi={{ cs: 'Vypočítej příklady. Pak klepni na „Zkontrolovat“.', vi: 'Con làm hết các câu, rồi bấm „Zkontrolovat“ (Kiểm tra) để chấm cả bài.' }} />
       </div>
       {SECTIONS.map((s) => <Section key={s.level} lesson={lesson} student={student} sec={s} />)}
@@ -217,11 +217,11 @@ function Section({ lesson, student, sec }: { lesson: Lesson; student: Student; s
                   <T bi={ex.kind === 'choice'
                     ? { cs: '✗ To není správně. Vyber znovu!', vi: 'Chưa đúng rồi, con chọn lại nhé!' }
                     : { cs: '✗ To není správně. Oprav to!', vi: 'Chưa đúng rồi, con sửa lại nhé!' }} className="font-black text-rose-700" />
-                  <T bi={{ cs: `💡 ${ex.hint.cs}`, vi: ex.hint.vi }} className="mt-1 text-[15px]" />
+                  <T bi={{ cs: `💡 ${ex.hint.cs}`, vi: ex.hint.vi }} className="mt-1 text-[18px]" />
                   {!shown[k] ? (
                     <button onClick={() => setShown((x) => x.map((v, i) => (i === k ? true : v)))} className="mt-2 text-sm font-bold underline underline-offset-4">👀 Ukázat řešení · Xem đáp án</button>
                   ) : (
-                    <div className="mt-2 rounded-xl bg-white p-2 text-[15px]">
+                    <div className="mt-2 rounded-xl bg-white p-2 text-[18px]">
                       <div className="font-black">Správně · Đáp án: {ex.kind === 'choice' ? ex.answer : ex.fields!.map((f) => `${f.answer}${f.suffix ? ' ' + f.suffix : ''}`).join(' / ')}</div>
                       <T bi={ex.explain} />
                     </div>
@@ -257,7 +257,7 @@ function PhraseRow({ p }: { p: { cs: string; vi: string } }) {
     <li className="flex items-center gap-3 border-t border-ink/10 py-3 first:border-0">
       <span className="flex-1">
         <span className="block font-bold">{p.vi}</span>
-        <span className="block text-[15px] text-[var(--cd)]" lang="cs">🇨🇿 {p.cs}</span>
+        <span className="block text-[18px] text-[var(--cd)]" lang="cs">🇨🇿 {p.cs}</span>
       </span>
       <SpeakBtn text={p.cs} />
     </li>

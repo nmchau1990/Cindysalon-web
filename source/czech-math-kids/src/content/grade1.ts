@@ -132,12 +132,12 @@ const money: Lesson = {
   rvp: 'RVP ZV – Číslo a početní operace, đầu ra cuối lớp 3',
   theory: [
     { cs: 'V Česku platíme korunami. Píšeme Kč.', vi: 'Ở Séc trả tiền bằng korun, viết tắt là Kč.' },
-    { cs: 'Mince: 1 Kč, 2 Kč, 5 Kč, 10 Kč, 20 Kč a 50 Kč.', vi: 'Các đồng xu: 1 Kč, 2 Kč, 5 Kč, 10 Kč, 20 Kč và 50 Kč.' },
+    { cs: 'Mince: 1 Kč, 2 Kč, 5 Kč, 10 Kč, 20 Kč a 50 Kč.', vi: 'Các đồng xu: 1 Kč, 2 Kč, 5 Kč, 10 Kč, 20 Kč và 50 Kč.' },
     { cs: 'Když chceme zjistit, kolik peněz máme, hodnoty mincí sečteme.', vi: 'Muốn biết có bao nhiêu tiền, ta cộng giá trị các đồng xu lại.' },
   ],
   examples: [
-    { cs: '5 Kč + 2 Kč + 1 Kč = 8 Kč', vi: '5 Kč + 2 Kč + 1 Kč = 8 Kč' },
-    { cs: 'Mám 10 Kč, koupím lízátko za 6 Kč. Zbydou mi 4 Kč.', vi: 'Con có 10 Kč, mua kẹo mút giá 6 Kč. Con còn lại 4 Kč.' },
+    { cs: '5 Kč + 2 Kč + 1 Kč = 8 Kč', vi: '5 Kč + 2 Kč + 1 Kč = 8 Kč' },
+    { cs: 'Mám 10 Kč, koupím lízátko za 6 Kč. Zbydou mi 4 Kč.', vi: 'Con có 10 Kč, mua kẹo mút giá 6 Kč. Con còn lại 4 Kč.' },
   ],
   terms: [
     { cs: 'koruna (Kč)', vi: 'đồng korun' },
@@ -168,7 +168,7 @@ const money: Lesson = {
         visual: { type: 'coins', values },
         fields: [{ answer: String(sum), suffix: 'Kč' }],
         hint: { cs: 'Začni od největší mince a přičítej.', vi: 'Bắt đầu từ đồng xu lớn nhất rồi cộng dần.' },
-        explain: { cs: `${values.join(' + ')} = ${sum} Kč`, vi: `${values.join(' + ')} = ${sum} Kč` },
+        explain: { cs: `${values.join(' + ')} = ${sum} Kč`, vi: `${values.join(' + ')} = ${sum} Kč` },
       }
     }
     if (rnd() < 0.5) {
@@ -176,24 +176,24 @@ const money: Lesson = {
       return {
         kind: 'input', skill: 'g1-money-change',
         prompt: {
-          cs: `Máš ${have} Kč. Lízátko stojí ${price} Kč. Kolik ti zbyde?`,
-          vi: `Con có ${have} Kč. Cây kẹo mút giá ${price} Kč. Con còn lại bao nhiêu tiền?`,
+          cs: `Máš ${have} Kč. Lízátko stojí ${price} Kč. Kolik ti zbyde?`,
+          vi: `Con có ${have} Kč. Cây kẹo mút giá ${price} Kč. Con còn lại bao nhiêu tiền?`,
         },
         fields: [{ answer: String(have - price), suffix: 'Kč' }],
         hint: { cs: 'Peníze ubývají – budeš odčítat.', vi: 'Tiền bị bớt đi – con làm phép trừ.' },
-        explain: { cs: `${have} − ${price} = ${have - price} Kč`, vi: `${have} − ${price} = ${have - price} Kč` },
+        explain: { cs: `${have} − ${price} = ${have - price} Kč`, vi: `${have} − ${price} = ${have - price} Kč` },
       }
     }
     const a = int(rnd, 2, 9), b = int(rnd, 2, 20 - a)
     return {
       kind: 'input', skill: 'g1-money-total',
       prompt: {
-        cs: `Rohlík stojí ${a} Kč a jogurt ${b} Kč. Kolik zaplatíš celkem?`,
-        vi: `Bánh mì rohlík giá ${a} Kč, sữa chua giá ${b} Kč. Con phải trả tổng cộng bao nhiêu?`,
+        cs: `Rohlík stojí ${a} Kč a jogurt ${b} Kč. Kolik zaplatíš celkem?`,
+        vi: `Bánh mì rohlík giá ${a} Kč, sữa chua giá ${b} Kč. Con phải trả tổng cộng bao nhiêu?`,
       },
       fields: [{ answer: String(a + b), suffix: 'Kč' }],
       hint: { cs: '„Celkem“ znamená sečíst.', vi: '„Celkem“ (tổng cộng) nghĩa là cộng lại.' },
-      explain: { cs: `${a} + ${b} = ${a + b} Kč`, vi: `${a} + ${b} = ${a + b} Kč` },
+      explain: { cs: `${a} + ${b} = ${a + b} Kč`, vi: `${a} + ${b} = ${a + b} Kč` },
     }
   },
 }

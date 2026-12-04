@@ -36,6 +36,7 @@ const UNIT_GEN: Record<string, string> = {
 
 export const toSpoken = (text: string) =>
   text
+    .replace(/\u00a0/g, ' ')
     .replace(/(\d+)\s*\/\s*(\d+)/g, (_, n, d) => fractionCs(+n, +d))
     .replace(/(\d+) dm²/g, (_, n) => `${n} ${unit(+n, ['decimetr čtvereční', 'decimetry čtvereční', 'decimetrů čtverečních'])}`)
     .replace(/(\d+) mm²/g, (_, n) => `${n} ${unit(+n, ['milimetr čtvereční', 'milimetry čtvereční', 'milimetrů čtverečních'])}`)

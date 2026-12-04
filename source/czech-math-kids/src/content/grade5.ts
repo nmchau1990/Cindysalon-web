@@ -138,7 +138,7 @@ const area: Lesson = {
     { cs: 'Obvod měříme v cm, m. Obsah měříme ve čtverečních jednotkách: cm², m².', vi: 'Chu vi đo bằng cm, m. Diện tích đo bằng đơn vị vuông: cm², m².' },
   ],
   examples: [
-    { cs: 'Obdélník 6 cm × 4 cm: o = 2 · (6 + 4) = 20 cm, S = 6 · 4 = 24 cm²', vi: 'Hình chữ nhật 6 cm × 4 cm: chu vi = 2 · (6 + 4) = 20 cm, diện tích = 6 · 4 = 24 cm²' },
+    { cs: 'Obdélník 6 cm × 4 cm: o = 2 · (6 + 4) = 20 cm, S = 6 · 4 = 24 cm²', vi: 'Hình chữ nhật 6 cm × 4 cm: chu vi = 2 · (6 + 4) = 20 cm, diện tích = 6 · 4 = 24 cm²' },
   ],
   terms: [
     { cs: 'obvod (o)', vi: 'chu vi' },
@@ -161,7 +161,7 @@ const area: Lesson = {
         prompt: { cs: `Vypočítej obvod ${shape.cs}.`, vi: `Tính chu vi ${shape.vi}.` },
         fields: [{ answer: String(o), suffix: 'cm' }],
         hint: { cs: 'Sečti délky všech čtyř stran.', vi: 'Cộng độ dài cả bốn cạnh.' },
-        explain: { cs: `o = 2 · (${a} + ${b}) = ${o} cm`, vi: `Chu vi = 2 · (${a} + ${b}) = ${o} cm` },
+        explain: { cs: `o = 2 · (${a} + ${b}) = ${o} cm`, vi: `Chu vi = 2 · (${a} + ${b}) = ${o} cm` },
       }
     }
     if (level === 'medium') {
@@ -170,7 +170,7 @@ const area: Lesson = {
         prompt: { cs: `Vypočítej obsah ${shape.cs}.`, vi: `Tính diện tích ${shape.vi}.` },
         fields: [{ answer: String(a * b), suffix: 'cm²' }],
         hint: { cs: 'Obsah = délka · šířka.', vi: 'Diện tích = chiều dài · chiều rộng.' },
-        explain: { cs: `S = ${a} · ${b} = ${a * b} cm²`, vi: `Diện tích = ${a} · ${b} = ${a * b} cm²` },
+        explain: { cs: `S = ${a} · ${b} = ${a * b} cm²`, vi: `Diện tích = ${a} · ${b} = ${a * b} cm²` },
       }
     }
     if (rnd() < 0.5) {
@@ -190,12 +190,12 @@ const area: Lesson = {
     return {
       kind: 'input', skill: 'g5-perimeter-reverse',
       prompt: {
-        cs: `Obdélník má obvod ${o} cm. Strana a měří ${x} cm. Jak dlouhá je strana b?`,
-        vi: `Hình chữ nhật có chu vi ${o} cm. Cạnh a dài ${x} cm. Cạnh b dài bao nhiêu?`,
+        cs: `Obdélník má obvod ${o} cm. Strana a měří ${x} cm. Jak dlouhá je strana b?`,
+        vi: `Hình chữ nhật có chu vi ${o} cm. Cạnh a dài ${x} cm. Cạnh b dài bao nhiêu?`,
       },
       fields: [{ answer: String(y), suffix: 'cm' }],
-      hint: { cs: `Polovina obvodu je a + b = ${o / 2} cm.`, vi: `Nửa chu vi là a + b = ${o / 2} cm.` },
-      explain: { cs: `${o} : 2 = ${o / 2}, ${o / 2} − ${x} = ${y} cm`, vi: `${o} : 2 = ${o / 2}, ${o / 2} − ${x} = ${y} cm` },
+      hint: { cs: `Polovina obvodu je a + b = ${o / 2} cm.`, vi: `Nửa chu vi là a + b = ${o / 2} cm.` },
+      explain: { cs: `${o} : 2 = ${o / 2}, ${o / 2} − ${x} = ${y} cm`, vi: `${o} : 2 = ${o / 2}, ${o / 2} − ${x} = ${y} cm` },
     }
   },
 }

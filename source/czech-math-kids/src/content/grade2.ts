@@ -19,7 +19,7 @@ const add100: Lesson = {
     { cs: 'přes desítku', vi: 'qua chục (có nhớ)' },
     { cs: 'sčítání, odčítání', vi: 'phép cộng, phép trừ' },
   ],
-  parentTip: 'Dạy con tách số để „làm tròn chục“: 47 + 8 thì tách 8 = 3 + 5. Que tính hoặc tiền xu 10 Kč và 1 Kč giúp con thấy chục và đơn vị.',
+  parentTip: 'Dạy con tách số để „làm tròn chục“: 47 + 8 thì tách 8 = 3 + 5. Que tính hoặc tiền xu 10 Kč và 1 Kč giúp con thấy chục và đơn vị.',
   gen(level, rnd): Exercise {
     const plus = rnd() < 0.5
     const mk = (a: number, b: number, skill: string): Exercise => {

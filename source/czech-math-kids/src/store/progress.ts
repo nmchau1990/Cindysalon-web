@@ -91,7 +91,7 @@ export const recordAttempt = (a: Attempt) => {
 export const resetAll = () => setState((s) => ({ ...initial, mode: s.mode, pin: s.pin, family: s.family, email: s.email, students: s.mode === 'cloud' ? s.students : initial.students }))
 
 // ---- Số liệu thống kê ----
-export const APP_VERSION = '1.7 · 04.12.2026'
+export const APP_VERSION = '1.8 · 04.12.2026'
 export const DAILY_GOAL = 15
 export const dayKey = (t: number) => {
   const d = new Date(t)

@@ -9,7 +9,9 @@
 
 :root { color-scheme: light; }
 html, body { background: var(--color-paper); color: var(--color-ink); }
-body { margin: 0; font-size: 17px; -webkit-tap-highlight-color: transparent; overflow-x: clip; }
+/* Chữ to cho trẻ em: 1rem = 19px (mặc định 16px) → mọi cỡ chữ trong app to hơn ~19% */
+html { font-size: 19px; }
+body { margin: 0; font-size: 1rem; -webkit-tap-highlight-color: transparent; overflow-x: clip; }
 @layer base { * { min-width: 0; } }
 
 /* Màu riêng cho từng lớp: --c chính, --cd đậm, --cl nhạt */

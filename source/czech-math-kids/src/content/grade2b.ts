@@ -20,7 +20,7 @@ const num100: Lesson = {
   remember: { cs: '47 = 40 + 7\n4 desítky, 7 jednotek', vi: '47 = 40 + 7\n4 chục, 7 đơn vị' },
   phrases: [{ cs: 'Kolik má desítek?', vi: 'Có mấy chục?' }, { cs: 'Kolik má jednotek?', vi: 'Có mấy đơn vị?' }, { cs: 'Které číslo je větší?', vi: 'Số nào lớn hơn?' }],
   mistakes: ['Đọc ngược số (47 thành 74).', 'So sánh hàng đơn vị trước hàng chục.'],
-  parentTip: 'Tiền xu 10 Kč và 1 Kč là đồ dùng tuyệt vời: 47 Kč = 4 đồng 10 Kč và 7 đồng 1 Kč.',
+  parentTip: 'Tiền xu 10 Kč và 1 Kč là đồ dùng tuyệt vời: 47 Kč = 4 đồng 10 Kč và 7 đồng 1 Kč.',
   gen(level, rnd) {
     const n = int(rnd, 11, 99)
     if (level === 'easy')
@@ -47,32 +47,32 @@ const units2: Lesson = {
   title: { cs: 'Jednotky: cm, m, kg, l', vi: 'Đơn vị đo: cm, m, kg, l' },
   rvp: 'RVP ZV – Závislosti, vztahy a práce s daty (jednotky), đầu ra cuối lớp 3; tùy bộ sách',
   theory: [
-    { cs: 'Délku měříme v centimetrech (cm) a metrech (m). 1 m = 100 cm.', vi: 'Độ dài đo bằng xăng-ti-mét (cm) và mét (m). 1 m = 100 cm.' },
+    { cs: 'Délku měříme v centimetrech (cm) a metrech (m). 1 m = 100 cm.', vi: 'Độ dài đo bằng xăng-ti-mét (cm) và mét (m). 1 m = 100 cm.' },
     { cs: 'Hmotnost měříme v kilogramech (kg).', vi: 'Khối lượng (cân nặng) đo bằng ki-lô-gam (kg).' },
     { cs: 'Objem tekutin měříme v litrech (l).', vi: 'Lượng chất lỏng đo bằng lít (l).' },
   ],
-  examples: [{ cs: '2 m = 200 cm, 1 m 30 cm = 130 cm', vi: '2 m = 200 cm, 1 m 30 cm = 130 cm' }],
+  examples: [{ cs: '2 m = 200 cm, 1 m 30 cm = 130 cm', vi: '2 m = 200 cm, 1 m 30 cm = 130 cm' }],
   terms: [{ cs: 'centimetr, metr', vi: 'xăng-ti-mét, mét' }, { cs: 'kilogram', vi: 'ki-lô-gam' }, { cs: 'litr', vi: 'lít' }, { cs: 'měříme', vi: 'đo' }, { cs: 'váží', vi: 'nặng' }],
-  remember: { cs: '1 m = 100 cm', vi: '1 m = 100 cm' },
+  remember: { cs: '1 m = 100 cm', vi: '1 m = 100 cm' },
   phrases: [{ cs: 'Kolik to měří?', vi: 'Cái này dài bao nhiêu?' }, { cs: 'Kolik to váží?', vi: 'Cái này nặng bao nhiêu?' }, { cs: 'Jeden metr je sto centimetrů.', vi: 'Một mét bằng một trăm xăng-ti-mét.' }],
-  mistakes: ['Nghĩ 1 m = 10 cm.', 'Dùng sai đơn vị: chai nước đo bằng l chứ không phải kg.'],
-  parentTip: 'Đo đồ thật bằng thước dây: chiều cao của con (cm), cân túi đường 1 kg, chai nước 1 l.',
+  mistakes: ['Nghĩ 1 m = 10 cm.', 'Dùng sai đơn vị: chai nước đo bằng l chứ không phải kg.'],
+  parentTip: 'Đo đồ thật bằng thước dây: chiều cao của con (cm), cân túi đường 1 kg, chai nước 1 l.',
   gen(level, rnd) {
     if (level === 'easy') {
       const m = int(rnd, 1, 9)
-      return inp([m * 100], 'g2-m-cm', { cs: `${m} m = ? cm`, vi: `${m} m = ? cm` }, { cs: '1 m = 100 cm', vi: '1 m = 100 cm' }, { cs: `${m} · 100 = ${m * 100}, tedy ${m} m = ${m * 100} cm`, vi: `${m} m = ${m * 100} cm` }, {}, undefined, 'cm')
+      return inp([m * 100], 'g2-m-cm', { cs: `${m} m = ? cm`, vi: `${m} m = ? cm` }, { cs: '1 m = 100 cm', vi: '1 m = 100 cm' }, { cs: `${m} · 100 = ${m * 100}, tedy ${m} m = ${m * 100} cm`, vi: `${m} m = ${m * 100} cm` }, {}, undefined, 'cm')
     }
     if (level === 'medium') {
       const m = int(rnd, 1, 5), c = int(rnd, 1, 9) * 10
-      return inp([m * 100 + c], 'g2-m-cm-mix', { cs: `${m} m ${c} cm = ? cm`, vi: `${m} m ${c} cm = ? cm` }, { cs: 'Metry převeď na centimetry a přičti.', vi: 'Đổi mét sang cm rồi cộng.' }, { cs: `${m * 100} + ${c} = ${m * 100 + c}`, vi: `${m * 100} + ${c} = ${m * 100 + c} cm` }, {}, undefined, 'cm')
+      return inp([m * 100 + c], 'g2-m-cm-mix', { cs: `${m} m ${c} cm = ? cm`, vi: `${m} m ${c} cm = ? cm` }, { cs: 'Metry převeď na centimetry a přičti.', vi: 'Đổi mét sang cm rồi cộng.' }, { cs: `${m * 100} + ${c} = ${m * 100 + c}`, vi: `${m * 100} + ${c} = ${m * 100 + c} cm` }, {}, undefined, 'cm')
     }
     const q = pick(rnd, [
-      { cs: 'Kolik váží pytel brambor?', vi: 'Bao khoai tây nặng bao nhiêu?', a: '5 kg', o: ['5 l', '5 cm'] },
-      { cs: 'Kolik vody je v kbelíku?', vi: 'Xô có bao nhiêu nước?', a: '10 l', o: ['10 kg', '10 m'] },
-      { cs: 'Jak dlouhá je tužka?', vi: 'Bút chì dài bao nhiêu?', a: '15 cm', o: ['15 m', '15 kg'] },
-      { cs: 'Jak vysoký je strom?', vi: 'Cái cây cao bao nhiêu?', a: '8 m', o: ['8 cm', '8 l'] },
-      { cs: 'Kolik mléka je v krabici?', vi: 'Hộp sữa có bao nhiêu sữa?', a: '1 l', o: ['1 m', '1 cm'] },
-      { cs: 'Kolik váží meloun?', vi: 'Quả dưa hấu nặng bao nhiêu?', a: '3 kg', o: ['3 cm', '3 l'] },
+      { cs: 'Kolik váží pytel brambor?', vi: 'Bao khoai tây nặng bao nhiêu?', a: '5 kg', o: ['5 l', '5 cm'] },
+      { cs: 'Kolik vody je v kbelíku?', vi: 'Xô có bao nhiêu nước?', a: '10 l', o: ['10 kg', '10 m'] },
+      { cs: 'Jak dlouhá je tužka?', vi: 'Bút chì dài bao nhiêu?', a: '15 cm', o: ['15 m', '15 kg'] },
+      { cs: 'Jak vysoký je strom?', vi: 'Cái cây cao bao nhiêu?', a: '8 m', o: ['8 cm', '8 l'] },
+      { cs: 'Kolik mléka je v krabici?', vi: 'Hộp sữa có bao nhiêu sữa?', a: '1 l', o: ['1 m', '1 cm'] },
+      { cs: 'Kolik váží meloun?', vi: 'Quả dưa hấu nặng bao nhiêu?', a: '3 kg', o: ['3 cm', '3 l'] },
     ])
     return { kind: 'choice', skill: 'g2-unit-choose', choices: [q.a, ...q.o].sort(), answer: q.a,
       prompt: { cs: q.cs, vi: q.vi }, hint: { cs: 'Délka → cm, m. Hmotnost → kg. Tekutina → l.', vi: 'Dài → cm, m. Nặng → kg. Chất lỏng → l.' },
@@ -89,7 +89,7 @@ const segment: Lesson = {
     { cs: 'Délku měříme pravítkem v centimetrech.', vi: 'Đo độ dài bằng thước kẻ, đơn vị cm.' },
     { cs: 'Pravítko přiložíme nulou k bodu A.', vi: 'Đặt vạch số 0 của thước trùng điểm A.' },
   ],
-  examples: [{ cs: 'Bod A je na 0, bod B na 7 → |AB| = 7 cm', vi: 'A ở vạch 0, B ở vạch 7 → AB dài 7 cm' }],
+  examples: [{ cs: 'Bod A je na 0, bod B na 7 → |AB| = 7 cm', vi: 'A ở vạch 0, B ở vạch 7 → AB dài 7 cm' }],
   terms: [{ cs: 'úsečka', vi: 'đoạn thẳng' }, { cs: 'bod', vi: 'điểm' }, { cs: 'pravítko', vi: 'thước kẻ' }, { cs: 'délka', vi: 'độ dài' }],
   remember: { cs: 'Měříme od nuly!', vi: 'Đo bắt đầu từ vạch số 0!' },
   phrases: [{ cs: 'Změř úsečku.', vi: 'Đo đoạn thẳng.' }, { cs: 'Přilož pravítko k bodu A.', vi: 'Đặt thước vào điểm A.' }, { cs: 'Jak dlouhá je úsečka?', vi: 'Đoạn thẳng dài bao nhiêu?' }],
@@ -98,17 +98,17 @@ const segment: Lesson = {
   gen(level, rnd) {
     if (level === 'easy') {
       const t = int(rnd, 2, 12)
-      return inp([t], 'g2-measure', { cs: 'Jak dlouhá je úsečka AB?', vi: 'Đoạn thẳng AB dài bao nhiêu?' }, { cs: 'Podívej se, u kterého čísla končí bod B.', vi: 'Xem điểm B ở vạch số mấy.' }, { cs: `|AB| = ${t} cm`, vi: `AB dài ${t} cm` }, { visual: { type: 'ruler', from: 0, to: t } }, undefined, 'cm')
+      return inp([t], 'g2-measure', { cs: 'Jak dlouhá je úsečka AB?', vi: 'Đoạn thẳng AB dài bao nhiêu?' }, { cs: 'Podívej se, u kterého čísla končí bod B.', vi: 'Xem điểm B ở vạch số mấy.' }, { cs: `|AB| = ${t} cm`, vi: `AB dài ${t} cm` }, { visual: { type: 'ruler', from: 0, to: t } }, undefined, 'cm')
     }
     if (level === 'medium') {
       const f = int(rnd, 1, 6), t = int(rnd, f + 2, 12)
-      return inp([t - f], 'g2-measure-offset', { cs: 'Jak dlouhá je úsečka AB? (Nezačíná na nule!)', vi: 'Đoạn AB dài bao nhiêu? (Không bắt đầu từ 0!)' }, { cs: 'Odečti: kde končí − kde začíná.', vi: 'Lấy vạch cuối trừ vạch đầu.' }, { cs: `${t} − ${f} = ${t - f}`, vi: `${t} − ${f} = ${t - f} cm` }, { visual: { type: 'ruler', from: f, to: t } }, undefined, 'cm')
+      return inp([t - f], 'g2-measure-offset', { cs: 'Jak dlouhá je úsečka AB? (Nezačíná na nule!)', vi: 'Đoạn AB dài bao nhiêu? (Không bắt đầu từ 0!)' }, { cs: 'Odečti: kde končí − kde začíná.', vi: 'Lấy vạch cuối trừ vạch đầu.' }, { cs: `${t} − ${f} = ${t - f}`, vi: `${t} − ${f} = ${t - f} cm` }, { visual: { type: 'ruler', from: f, to: t } }, undefined, 'cm')
     }
     const a = int(rnd, 3, 12), d = int(rnd, 1, 8), longer = rnd() < 0.5
     const r = longer ? a + d : Math.max(1, a - d)
     const dd = longer ? d : a - r
-    return inp([r], 'g2-segment-word', { cs: `Úsečka AB měří ${a} cm. Úsečka CD je o ${dd} cm ${longer ? 'delší' : 'kratší'}. Kolik měří CD?`, vi: `Đoạn AB dài ${a} cm. Đoạn CD ${longer ? 'dài hơn' : 'ngắn hơn'} ${dd} cm. CD dài bao nhiêu?` },
-      { cs: longer ? 'Delší → přičti.' : 'Kratší → odečti.', vi: longer ? 'Dài hơn → cộng.' : 'Ngắn hơn → trừ.' }, { cs: `${a} ${longer ? '+' : '−'} ${dd} = ${r}`, vi: `${a} ${longer ? '+' : '−'} ${dd} = ${r} cm` }, {}, undefined, 'cm')
+    return inp([r], 'g2-segment-word', { cs: `Úsečka AB měří ${a} cm. Úsečka CD je o ${dd} cm ${longer ? 'delší' : 'kratší'}. Kolik měří CD?`, vi: `Đoạn AB dài ${a} cm. Đoạn CD ${longer ? 'dài hơn' : 'ngắn hơn'} ${dd} cm. CD dài bao nhiêu?` },
+      { cs: longer ? 'Delší → přičti.' : 'Kratší → odečti.', vi: longer ? 'Dài hơn → cộng.' : 'Ngắn hơn → trừ.' }, { cs: `${a} ${longer ? '+' : '−'} ${dd} = ${r}`, vi: `${a} ${longer ? '+' : '−'} ${dd} = ${r} cm` }, {}, undefined, 'cm')
   },
 }
 
@@ -132,8 +132,8 @@ const word2: Lesson = {
     if (t === 0) {
       const a = int(rnd, 12, 60), more = rnd() < 0.5, d = more ? int(rnd, 3, 30) : int(rnd, 3, a - 2)
       const r = more ? a + d : a - d
-      return inp([r], 'g2-word-more', { cs: `Jana má ${a} Kč. Pavel má o ${d} Kč ${more ? 'více' : 'méně'}. Kolik korun má Pavel?`, vi: `Jana có ${a} Kč. Pavel có ${more ? 'nhiều' : 'ít'} hơn ${d} Kč. Pavel có bao nhiêu tiền?` },
-        { cs: more ? '„O … více“ → přičti.' : '„O … méně“ → odečti.', vi: more ? 'Nhiều hơn → cộng.' : 'Ít hơn → trừ.' }, { cs: `${a} ${more ? '+' : '−'} ${d} = ${r}`, vi: `${a} ${more ? '+' : '−'} ${d} = ${r} Kč` }, {}, undefined, 'Kč')
+      return inp([r], 'g2-word-more', { cs: `Jana má ${a} Kč. Pavel má o ${d} Kč ${more ? 'více' : 'méně'}. Kolik korun má Pavel?`, vi: `Jana có ${a} Kč. Pavel có ${more ? 'nhiều' : 'ít'} hơn ${d} Kč. Pavel có bao nhiêu tiền?` },
+        { cs: more ? '„O … více“ → přičti.' : '„O … méně“ → odečti.', vi: more ? 'Nhiều hơn → cộng.' : 'Ít hơn → trừ.' }, { cs: `${a} ${more ? '+' : '−'} ${d} = ${r}`, vi: `${a} ${more ? '+' : '−'} ${d} = ${r} Kč` }, {}, undefined, 'Kč')
     }
     const x = int(rnd, 2, 5), y = int(rnd, 2, 10)
     const KOLAC: [string, string, string] = ['koláč', 'koláče', 'koláčů']

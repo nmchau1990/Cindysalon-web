@@ -84,15 +84,15 @@ const units4: Lesson = {
   title: { cs: 'Jednotky a převody', vi: 'Đơn vị đo và đổi đơn vị' },
   rvp: 'RVP ZV – Závislosti, vztahy a práce s daty (převody jednotek), đầu ra cuối lớp 5',
   theory: [
-    { cs: '1 km = 1000 m, 1 t = 1000 kg, 1 kg = 1000 g, 1 l = 1000 ml', vi: '1 km = 1000 m, 1 tấn = 1000 kg, 1 kg = 1000 g, 1 l = 1000 ml' },
-    { cs: '1 h = 60 min', vi: '1 giờ = 60 phút' },
-    { cs: 'Smíšené jednotky: 2 km 350 m = 2350 m.', vi: 'Đơn vị kép: 2 km 350 m = 2350 m.' },
+    { cs: '1 km = 1000 m, 1 t = 1000 kg, 1 kg = 1000 g, 1 l = 1000 ml', vi: '1 km = 1000 m, 1 tấn = 1000 kg, 1 kg = 1000 g, 1 l = 1000 ml' },
+    { cs: '1 h = 60 min', vi: '1 giờ = 60 phút' },
+    { cs: 'Smíšené jednotky: 2 km 350 m = 2350 m.', vi: 'Đơn vị kép: 2 km 350 m = 2350 m.' },
   ],
-  examples: [{ cs: '3 t = 3000 kg, 1 h 15 min = 75 min', vi: '3 tấn = 3000 kg, 1 giờ 15 phút = 75 phút' }],
+  examples: [{ cs: '3 t = 3000 kg, 1 h 15 min = 75 min', vi: '3 tấn = 3000 kg, 1 giờ 15 phút = 75 phút' }],
   terms: [{ cs: 'tuna (t)', vi: 'tấn' }, { cs: 'mililitr (ml)', vi: 'mi-li-lít' }, { cs: 'převod jednotek', vi: 'đổi đơn vị' }],
   remember: { cs: 'kilo = 1000\nmili = tisícina', vi: '„kilo“ = 1000\n„mili“ = một phần nghìn' },
   phrases: [{ cs: 'Převeď na metry.', vi: 'Đổi sang mét.' }, { cs: 'Kolik gramů má kilogram?', vi: 'Một ki-lô-gam có bao nhiêu gam?' }],
-  mistakes: ['2 km 50 m viết thành 250 m (đúng là 2050 m).', 'Giờ – phút theo hệ 60.'],
+  mistakes: ['2 km 50 m viết thành 250 m (đúng là 2050 m).', 'Giờ – phút theo hệ 60.'],
   parentTip: 'Đọc nhãn chai nước (ml, l), gói đường (g, kg) trong bếp cùng con.',
   gen(level, rnd) {
     const [big, small, k, vi] = pick(rnd, CONV4)
@@ -141,7 +141,7 @@ const geometry4: Lesson = {
     const a = int(rnd, 2, 8), b = int(rnd, 2, 6)
     if (level === 'easy')
       return inp([a * b], 'g4-grid-area', { cs: 'Kolik čtverečků zabírá obdélník?', vi: 'Hình chữ nhật chiếm bao nhiêu ô vuông?' }, { cs: 'Spočítej řádky a sloupce a vynásob.', vi: 'Đếm số hàng và số cột rồi nhân.' }, { cs: `${a} · ${b} = ${a * b}`, vi: `${a} · ${b} = ${a * b} ô` }, { visual: { type: 'grid', a, b } })
-    return inp([2 * (a + b)], 'g4-grid-perimeter', { cs: 'Jaký obvod má obdélník? (Strana čtverečku je 1 cm.)', vi: 'Chu vi hình chữ nhật là bao nhiêu? (Mỗi ô vuông cạnh 1 cm.)' }, { cs: 'Spočítej strany čtverečků po obvodu.', vi: 'Đếm các cạnh ô vuông quanh mép hình.' }, { cs: `2 · (${a} + ${b}) = ${2 * (a + b)} cm`, vi: `2 · (${a} + ${b}) = ${2 * (a + b)} cm` }, { visual: { type: 'grid', a, b } }, 'cm')
+    return inp([2 * (a + b)], 'g4-grid-perimeter', { cs: 'Jaký obvod má obdélník? (Strana čtverečku je 1 cm.)', vi: 'Chu vi hình chữ nhật là bao nhiêu? (Mỗi ô vuông cạnh 1 cm.)' }, { cs: 'Spočítej strany čtverečků po obvodu.', vi: 'Đếm các cạnh ô vuông quanh mép hình.' }, { cs: `2 · (${a} + ${b}) = ${2 * (a + b)} cm`, vi: `2 · (${a} + ${b}) = ${2 * (a + b)} cm` }, { visual: { type: 'grid', a, b } }, 'cm')
   },
 }
 
@@ -159,17 +159,17 @@ const word4: Lesson = {
   remember: { cs: 'Zápis → výpočet → zkouška → odpověď', vi: 'Tóm tắt → tính → thử lại → trả lời' },
   phrases: [{ cs: 'Co víme?', vi: 'Biết gì?' }, { cs: 'Dává výsledek smysl?', vi: 'Kết quả có hợp lý không?' }],
   mistakes: ['Bài „cần mấy xe“ có dư thì phải thêm 1 xe.'],
-  parentTip: 'Hỏi con: „Kết quả này có hợp lý không?“ – ví dụ 1 quyển vở giá 5 000 Kč là vô lý.',
+  parentTip: 'Hỏi con: „Kết quả này có hợp lý không?“ – ví dụ 1 quyển vở giá 5 000 Kč là vô lý.',
   gen(level, rnd) {
     if (level === 'easy') {
       const p = int(rnd, 120, 450), n = int(rnd, 3, 9)
-      return inp([p * n], 'g4-word-mul', { cs: `Vstupenka do ZOO stojí ${p} Kč. Kolik zaplatí třída za ${n} vstupenek?`.replace(`${n} vstupenek`, n <= 4 ? `${n} vstupenky` : `${n} vstupenek`), vi: `Vé vào sở thú giá ${p} Kč. Cả lớp mua ${n} vé hết bao nhiêu tiền?` },
-        { cs: 'Cena · počet', vi: 'Giá · số vé' }, { cs: `${n} · ${p} = ${p * n} Kč`, vi: `${n} · ${p} = ${p * n} Kč` }, {}, 'Kč')
+      return inp([p * n], 'g4-word-mul', { cs: `Vstupenka do ZOO stojí ${p} Kč. Kolik zaplatí třída za ${n} vstupenek?`.replace(`${n} vstupenek`, n <= 4 ? `${n} vstupenky` : `${n} vstupenek`), vi: `Vé vào sở thú giá ${p} Kč. Cả lớp mua ${n} vé hết bao nhiêu tiền?` },
+        { cs: 'Cena · počet', vi: 'Giá · số vé' }, { cs: `${n} · ${p} = ${p * n} Kč`, vi: `${n} · ${p} = ${p * n} Kč` }, {}, 'Kč')
     }
     if (level === 'medium') {
       const d = int(rnd, 3, 8), q = int(rnd, 25, 120), total = d * q
-      return inp([q], 'g4-word-div', { cs: `Cyklista ujel za ${d} dny ${total} km. Každý den ujel stejně. Kolik kilometrů ujel za den?`.replace(`${d} dny`, d <= 4 ? `${d} dny` : `${d} dní`), vi: `Người đi xe đạp đi ${total} km trong ${d} ngày, mỗi ngày đi như nhau. Mỗi ngày đi bao nhiêu km?` },
-        { cs: 'Stejně každý den → děl.', vi: 'Mỗi ngày như nhau → chia.' }, { cs: `${total} : ${d} = ${q} km`, vi: `${total} : ${d} = ${q} km` }, {}, 'km')
+      return inp([q], 'g4-word-div', { cs: `Cyklista ujel za ${d} dny ${total} km. Každý den ujel stejně. Kolik kilometrů ujel za den?`.replace(`${d} dny`, d <= 4 ? `${d} dny` : `${d} dní`), vi: `Người đi xe đạp đi ${total} km trong ${d} ngày, mỗi ngày đi như nhau. Mỗi ngày đi bao nhiêu km?` },
+        { cs: 'Stejně každý den → děl.', vi: 'Mỗi ngày như nhau → chia.' }, { cs: `${total} : ${d} = ${q} km`, vi: `${total} : ${d} = ${q} km` }, {}, 'km')
     }
     const seats = pick(rnd, [30, 40, 45, 50]), kids = int(rnd, seats + 5, seats * 5 - 1)
     const full = Math.floor(kids / seats), need = kids % seats ? full + 1 : full

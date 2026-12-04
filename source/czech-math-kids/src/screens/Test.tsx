@@ -80,7 +80,7 @@ export function TestTab({ lesson, gradeLessons, student }: { lesson: Lesson; gra
 
       <Card>
         <div className="font-black">Thang điểm (známky)</div>
-        <table className="mt-2 w-full text-left text-[15px]">
+        <table className="mt-2 w-full text-left text-[18px]">
           <tbody>
             {ZNAMKY.map((z, k) => (
               <tr key={z.z} className="border-t border-ink/10">
@@ -183,7 +183,7 @@ function TestRun({ qs, min, scope, lesson, student, onNew }: { qs: Q[]; min: num
               ))}
             </div>
             {done && !r && (
-              <div className="mt-3 rounded-2xl bg-rose-50 p-3 text-[15px]">
+              <div className="mt-3 rounded-2xl bg-rose-50 p-3 text-[18px]">
                 <div className="font-black">Správně · Đáp án đúng: {answerText(ex)}</div>
                 {!vals[k].every((x) => x) && <div className="text-rose-700">Nevyplněno · Con bỏ trống câu này</div>}
                 <T bi={ex.explain} className="mt-1" />
