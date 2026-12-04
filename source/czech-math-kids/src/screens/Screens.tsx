@@ -43,6 +43,23 @@ export function TopBar({ student, onHome, right }: { student?: Student; onHome?:
 }
 
 // ---------- Chọn học sinh ----------
+// Đăng xuất ngay ở màn hình chọn bé (bấm 2 lần để các bé không lỡ tay)
+function SignOutRow() {
+  const s = useStore()
+  const [ask, setAsk] = useState(false)
+  return (
+    <div className="mt-4 flex flex-wrap items-center justify-center gap-2 text-sm text-ink/60">
+      <span>☁️ {s.family?.name} · {s.email}</span>
+      {ask ? (<>
+        <button onClick={() => void signOut()} className="rounded-full bg-rose-600 px-3 py-1.5 font-bold text-white">Đăng xuất thật?</button>
+        <button onClick={() => setAsk(false)} className="rounded-full bg-white px-3 py-1.5 font-bold shadow-sm">Không</button>
+      </>) : (
+        <button onClick={() => setAsk(true)} className="rounded-full bg-white px-3 py-1.5 font-bold text-ink shadow-sm">🚪 Đăng xuất</button>
+      )}
+    </div>
+  )
+}
+
 export function PickStudent({ onPick, onParent }: { onPick: (id: string) => void; onParent: () => void }) {
   const s = useStore()
   return (
@@ -88,7 +105,7 @@ export function PickStudent({ onPick, onParent }: { onPick: (id: string) => void
       {s.mode === 'local' && (
         <button onClick={() => setState((x) => ({ ...x, mode: null }))} className="mt-4 w-full text-center font-bold text-[var(--cd)] underline underline-offset-4">☁️ Đăng nhập / tạo tài khoản gia đình</button>
       )}
-      {s.mode === 'cloud' && <p className="mt-4 text-center text-sm text-ink/60">☁️ {s.family?.name} · {s.email}</p>}
+      {s.mode === 'cloud' && <SignOutRow />}
       <p className="mt-6 text-center text-sm text-ink/50">Phiên bản {APP_VERSION}</p>
     </div>
   )

@@ -14,6 +14,7 @@ export const viError = (e: unknown): string => {
   if (/Invalid login credentials/i.test(m)) return 'Sai email hoặc mật khẩu.'
   if (/already registered|already been registered/i.test(m)) return 'Email này đã có tài khoản – hãy chọn Đăng nhập.'
   if (/Email not confirmed/i.test(m)) return 'Email chưa được xác nhận. Kiểm tra hộp thư (cả mục Spam).'
+  if (/New password should be different|same_password/i.test(m)) return 'Mật khẩu mới phải khác mật khẩu cũ. Muốn giữ mật khẩu cũ thì bấm „Để sau“ – mật khẩu cũ vẫn dùng được.'
   if (/Password should be|weak/i.test(m)) return 'Mật khẩu quá yếu – dùng ít nhất 8 ký tự.'
   if (/rate limit|too many/i.test(m)) return 'Thử quá nhiều lần, đợi vài phút rồi thử lại.'
   if (/invalid_code/.test(m)) return 'Mã mời không đúng.'
@@ -27,7 +28,6 @@ export const viError = (e: unknown): string => {
   if (/user_not_found/.test(m)) return 'Không tìm thấy tài khoản với email này.'
   if (/weak_password/.test(m)) return 'Mật khẩu phải có ít nhất 8 ký tự.'
   if (/admin_cannot_delete/.test(m)) return 'Tài khoản gốc không xóa được.'
-  if (/New password should be different/i.test(m)) return 'Mật khẩu mới phải khác mật khẩu cũ.'
   if (/fetch|network|Failed to fetch/i.test(m)) return 'Không có mạng. Kiểm tra kết nối rồi thử lại.'
   return 'Có lỗi: ' + m
 }

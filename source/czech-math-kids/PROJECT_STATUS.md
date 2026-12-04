@@ -7,7 +7,7 @@ Cập nhật: 04/12/2026 · Project ID: EDU-001 (thuộc MASTER AI)
 Địa chỉ: https://cindysalon.at/hoc/ (thư mục /hoc trong repo nmchau1990/Cindysalon-web, GitHub Pages; Google được phép tìm thấy theo ý sếp)
 
 ### Bản 2.5 (04/12/2026) – chuẩn bị thu phí
-- Quên mật khẩu: nút „Quên mật khẩu?“ gửi email đặt lại (cần dịch vụ gửi email SMTP riêng – CHƯA cấu hình, hiện Supabase chỉ gửi cho thành viên tổ chức); sếp đặt mật khẩu tạm trong Quản trị → 🔑 Mật khẩu; phụ huynh tự đổi mật khẩu trong Cài đặt.
+- Quên mật khẩu: nút „Quên mật khẩu?“ gửi email đặt lại – ĐÃ CHẠY từ 04/12/2026 (SMTP Gmail cindysalonbeauty@gmail.com, mật khẩu ứng dụng Google; smtp.gmail.com:465; Supabase giới hạn 30 thư/giờ; mẫu thư song ngữ); sếp đặt mật khẩu tạm trong Quản trị → 🔑 Mật khẩu; phụ huynh tự đổi mật khẩu trong Cài đặt.
 - Nút ⚑ Báo sai ở Bài tập, Trò chơi và sau khi nộp bài kiểm tra → Quản trị → Báo lỗi (đánh dấu Đã sửa / Câu đúng). Dùng thử không tài khoản: mở email gửi chủ app.
 - GDPR: trang Chính sách quyền riêng tư (Séc + Việt), đồng ý khi tạo tài khoản, tự xóa tài khoản (xóa gia đình, bé, điểm; báo lỗi giữ ẩn danh). Tên pháp nhân vận hành chưa ghi – chờ sếp quyết định.
 - Thu phí QR Platba: cấu hình trong src/config.ts (PAYMENT: IBAN, giá) – đang tắt vì chưa có số tài khoản và giá. Mỗi gia đình có variabilní symbol (hiện trong Quản trị) để đối chiếu tiền.
@@ -21,6 +21,7 @@ Cập nhật: 04/12/2026 · Project ID: EDU-001 (thuộc MASTER AI)
 - 2.5.5: Mã PIN bố mẹ dùng chung cả gia đình trên mọi máy (bảng cmk_family_pins, chỉ lưu bcrypt, không đọc trực tiếp được; hàm cmk_family_pin_set / cmk_set_family_pin / cmk_check_family_pin, đã thử: gia đình khác bị chặn). Máy đã có PIN cũ thì lần đầu nhập sẽ tự đưa lên làm PIN chung. Mất mạng thì dùng PIN đã nhớ trên máy. Chế độ dùng thử vẫn PIN riêng từng máy.
 - 2.5.6: Bài kiểm tra / thi thử đang làm được lưu trên máy sau mỗi câu (khóa cmk-active-test). Tải lại trang hoặc mở lại app → vào thẳng bài đó, giữ đáp án, đồng hồ tính theo giờ thật; hết giờ trong lúc tắt app thì tự nộp; quá giờ hơn 10 phút thì bỏ. Thoát bằng nút quay lại trong app = bỏ bài như cũ.
 - 2.5.7 (kiểm tra tổng 04/12): 702 test tự động; e2e Playwright toàn bộ 223 bài × mọi tab trên iPhone + 9 lớp trên iPad (luyện tập, kiểm tra + tải lại + nộp, ôn thi 3 hệ × 2 môn, báo cáo, cài đặt, GDPR, báo sai, chế độ dùng thử bị khóa đúng, quản trị); 23 kiểm tra quyền trên máy chủ (rollback). Sửa: hộp Chính sách tự mở lại sau khi tải trang; tạo PIN bố mẹ khi mất mạng; Quản trị hiện „Đang tải…“ mãi khi lỗi mạng; thu hồi quyền gọi trực tiếp 2 hàm trigger. Script: /home/claude/scripts/e2e_all.py, e2e_local.py, e2e_admin.py.
+- 2.5.8: Nút „🚪 Đăng xuất“ ngay màn hình chọn bé (bấm 2 lần để xác nhận). Sửa thông báo khi đặt lại mật khẩu trùng mật khẩu cũ: trước báo nhầm „quá yếu“, giờ báo „phải khác mật khẩu cũ“ (Supabase không cho dùng lại mật khẩu cũ).
 
 ### Bản 2.4 (04/12/2026) – báo đã duyệt, giữ màn hình sáng
 - Sếp bấm Lưu quyền → app của gia đình đó hiện popup „🎉 Đã được duyệt“ + nút Tải lại trang. App chỉ kiểm tra (30 giây/lần, khi đang mở trên màn hình) lúc gia đình có yêu cầu chờ duyệt; mở app lần sau cũng hiện thông báo nếu đã được duyệt. Chi phí: gói Supabase miễn phí, không giới hạn số lần gọi; mỗi lần ~1 KB.
