@@ -8,6 +8,7 @@ import { clearActiveTest, saveActiveTest } from '../engine/activeTest'
 import { GRADE_TABLE, TEST_LENGTHS, znamka } from '../engine/grade'
 import { ReportBtn } from './Report'
 import { Btn, CHOICE_CLS, Card, SpeakBtn, T, VisualView, choiceLen } from '../components/ui'
+import { isCs, tx } from '../i18n'
 
 type Q = { ex: Exercise; lesson: Lesson; points?: number }
 
@@ -20,22 +21,34 @@ const DIFFS: { id: Diff; icon: string; cs: string; vi: string }[] = [
 ]
 
 // Đề ngẫu nhiên, không trùng câu trong đề; tránh cả câu đã ra ở các bài gần đây (nếu kho câu đủ lớn)
+const LEVELS: Level[] = ['easy', 'medium', 'hard']
+// Ưu tiên: đúng độ khó + câu chưa làm gần đây → độ khó khác + chưa làm → (bất đắc dĩ) câu đã làm
 const buildTest = (pool: Lesson[], n: number, diff: Diff, avoid: Set<string> = new Set()): Q[] => {
   const plan: Level[] = Array.from({ length: n }, (_, i) =>
     diff !== 'mix' ? diff : i < n * 0.3 ? 'easy' : i < n * 0.7 ? 'medium' : 'hard')
   const out: Q[] = []
   const seen = new Set<string>()
-  let guard = 0
-  // xoay vòng các bài để đề phủ đều chủ đề
   const order = shuffle(Math.random, pool)
-  while (out.length < n && guard++ < n * 40) {
-    const lesson = order[out.length % order.length]
-    const ex = lesson.gen(plan[out.length], Math.random)
+  const tryAdd = (lesson: Lesson, lv: Level, allowRecent: boolean) => {
+    const ex = lesson.gen(lv, Math.random)
     const key = ex.prompt.cs + JSON.stringify(ex.visual ?? '')
-    if (ex.kind === 'match' || seen.has(key)) continue
-    if (avoid.has(exKey(ex)) && guard < n * 30) continue
-    seen.add(key)
-    out.push({ ex, lesson })
+    if (ex.kind === 'match' || seen.has(key)) return false
+    if (!allowRecent && avoid.has(exKey(ex))) return false
+    seen.add(key); out.push({ ex, lesson }); return true
+  }
+  const phases: { levels: (i: number) => Level[]; recent: boolean }[] = [
+    { levels: (i) => [plan[i]], recent: false },
+    { levels: (i) => [plan[i], ...LEVELS.filter((l) => l !== plan[i])], recent: false },
+    { levels: (i) => [plan[i], ...LEVELS.filter((l) => l !== plan[i])], recent: true },
+  ]
+  for (const ph of phases) {
+    let misses = 0
+    while (out.length < n && misses < n * 30 + 60) {
+      const i = out.length
+      const lesson = order[(i + misses) % order.length]
+      const lvs = ph.levels(i)
+      if (!tryAdd(lesson, lvs[misses % lvs.length], ph.recent)) misses++
+    }
   }
   return out
 }
@@ -66,7 +79,7 @@ export function TestTab({ lesson, gradeLessons, student }: { lesson: Lesson; gra
               className={`rounded-2xl p-3 text-center ${diff === d.id ? 'bg-[var(--c)] text-white' : 'bg-white'}`}>
               <span className="block text-2xl">{d.icon}</span>
               <span className="block font-black">{d.cs}</span>
-              <span className="block text-sm font-bold opacity-80">{d.vi}</span>
+              <span className="vi-only block text-sm font-bold opacity-80">{d.vi}</span>
             </button>
           ))}
         </div>
@@ -84,7 +97,7 @@ export function TestTab({ lesson, gradeLessons, student }: { lesson: Lesson; gra
             <button key={t.min} onClick={() => setMinutes(t.min)} aria-pressed={minutes === t.min}
               className={`rounded-2xl p-3 text-center ${minutes === t.min ? 'bg-[var(--c)] text-white' : 'bg-white'}`}>
               <span className="block text-2xl font-black">{t.min === 60 ? '1 h' : `${t.min} min`}</span>
-              <span className="block text-sm font-bold opacity-80">{t.n} úloh · {t.n} câu</span>
+              <span className="block text-sm font-bold opacity-80">{t.n} úloh{isCs() ? '' : ` · ${t.n} câu`}</span>
             </button>
           ))}
         </div>
@@ -93,11 +106,11 @@ export function TestTab({ lesson, gradeLessons, student }: { lesson: Lesson; gra
       <div>
         <T bi={{ cs: 'Z čeho?', vi: 'Phạm vi' }} className="mb-2 font-black" />
         <div className="grid grid-cols-2 gap-2">
-          {([['lesson', 'Tato lekce', 'Chỉ bài này'], ['grade', 'Všechny lekce', `Tất cả các bài của lớp (${gradeLessons.length} bài)`]] as const).map(([id, cs, vi]) => (
+          {([['lesson', 'Tato lekce', tx('Chỉ bài này')], ['grade', 'Všechny lekce', tx('Tất cả các bài của lớp ({0} bài)', gradeLessons.length)]] as const).map(([id, cs, vi]) => (
             <button key={id} onClick={() => setScope(id)} aria-pressed={scope === id}
               className={`rounded-2xl p-3 text-left ${scope === id ? 'bg-[var(--c)] text-white' : 'bg-white'}`}>
               <span className="block font-black">{cs}</span>
-              <span className="block text-sm font-bold opacity-80">{vi}</span>
+              <span className="vi-only block text-sm font-bold opacity-80">{vi}</span>
             </button>
           ))}
         </div>
@@ -112,7 +125,7 @@ export function TestTab({ lesson, gradeLessons, student }: { lesson: Lesson; gra
       </Btn>
 
       <Card>
-        <div className="font-black">Thang điểm (známky)</div>
+        <div className="font-black">{tx("Thang điểm (známky)")}</div>
         <table className="mt-2 w-full text-left text-[18px]">
           <tbody>
             {GRADE_TABLE.map((z) => (
@@ -124,7 +137,7 @@ export function TestTab({ lesson, gradeLessons, student }: { lesson: Lesson; gra
             ))}
           </tbody>
         </table>
-        <p className="mt-2 text-sm text-ink/60">Ngưỡng phổ biến ở trường tiểu học Séc; trường của con có thể chấm hơi khác.</p>
+        <p className="mt-2 text-sm text-ink/60">{tx("Ngưỡng phổ biến ở trường tiểu học Séc; trường của con có thể chấm hơi khác.")}</p>
       </Card>
     </div>
   )
@@ -198,7 +211,7 @@ export function TestRun({ qs, min, scope, diff, lesson, student, onNew, exam, re
         <div className="fixed inset-x-3 bottom-[calc(env(safe-area-inset-bottom)+10px)] z-40 mx-auto flex max-w-3xl items-center gap-3 overflow-hidden rounded-2xl p-3 text-white shadow-2xl transition-colors duration-1000"
           style={{ background: timeColor(left, min * 60) }} role="timer" aria-live="off">
           <span className="absolute inset-x-0 bottom-0 h-1.5 bg-white/25"><span className="block h-full bg-white/80 transition-[width] duration-1000" style={{ width: `${(left / (min * 60)) * 100}%` }} /></span>
-          <span className={`shrink-0 whitespace-nowrap text-2xl font-black tabular-nums ${lowTime(left, min * 60) ? 'animate-pulse' : ''}`}>⏱ {mmss(left)}</span>{lowTime(left, min * 60) && <span className="hidden text-xs font-bold sm:block">Zbývá málo času!<br />Sắp hết giờ!</span>}
+          <span className={`shrink-0 whitespace-nowrap text-2xl font-black tabular-nums ${lowTime(left, min * 60) ? 'animate-pulse' : ''}`}>⏱ {mmss(left)}</span>{lowTime(left, min * 60) && <span className="hidden text-xs font-bold sm:block">Zbývá málo času!<br />{tx("Sắp hết giờ!")}</span>}
           <span className="min-w-0 flex-1 whitespace-nowrap text-sm font-bold">✍️ {answered}/{qs.length}</span>
           <button onClick={() => setConfirm(true)} className="h-11 shrink-0 rounded-xl bg-white px-3 font-black text-ink">📨 Odeslat</button>
         </div>
@@ -208,8 +221,8 @@ export function TestRun({ qs, min, scope, diff, lesson, student, onNew, exam, re
           <div className="mx-auto mt-2 grid size-32 place-items-center rounded-full bg-[var(--c)] text-white"><span className="text-5xl font-black">{pts}<span className="block text-lg">/ {maxPts} b.</span></span></div>
           <div className="mt-3 text-2xl font-black">{Math.round((pts / maxPts) * 100)} %</div>
           <div className="mt-1 font-bold">✅ {correct} / {qs.length} úloh · ⏱ {mmss(Math.round((Date.now() - started.current) / 1000))}</div>
-          {left === 0 && <p className="mt-1 text-sm text-rose-600">Hết giờ – bài đã tự nộp · Čas vypršel</p>}
-          <p className="mt-2 text-sm text-ink/70">Mỗi trường có ngưỡng điểm riêng, phụ thuộc số thí sinh từng năm. Xem kết quả tuyển sinh năm trước trên web của trường.</p>
+          {left === 0 && <p className="mt-1 text-sm text-rose-600">{tx("Hết giờ – bài đã tự nộp · Čas vypršel")}</p>}
+          <p className="mt-2 text-sm text-ink/70">{tx("Mỗi trường có ngưỡng điểm riêng, phụ thuộc số thí sinh từng năm. Xem kết quả tuyển sinh năm trước trên web của trường.")}</p>
           <Btn className="mt-4 w-full" onClick={onNew}><T bi={{ cs: '🎯 Další zkouška nanečisto', vi: 'Làm đề thi thử khác' }} /></Btn>
         </Card>
       ) : (
@@ -217,9 +230,9 @@ export function TestRun({ qs, min, scope, diff, lesson, student, onNew, exam, re
           <T bi={{ cs: 'Známka', vi: 'Điểm' }} className="font-black" />
           <div className={`mx-auto mt-2 grid size-28 place-items-center rounded-full text-7xl font-black text-white ${zn.z <= 2 ? 'bg-emerald-500' : zn.z === 3 ? 'bg-amber-500' : 'bg-rose-500'}`}>{zn.label}</div>
           <div className="mt-3 text-2xl font-black">{zn.cs}{zn.minus ? ' (s mínusem)' : ''}</div>
-          <div className="text-vi font-bold">{zn.vi}{zn.minus ? ' – gần lên điểm trên, cố thêm chút nữa!' : ''}</div>
+          <div className="text-vi font-bold">{zn.vi}{zn.minus ? tx(' – gần lên điểm trên, cố thêm chút nữa!') : ''}</div>
           <div className="mt-2 font-bold">{correct} / {qs.length} · {zn.pct} % · ⏱ {mmss(Math.round((Date.now() - started.current) / 1000))}</div>
-          {left === 0 && <p className="mt-1 text-sm text-rose-600">Hết giờ – bài đã tự nộp · Čas vypršel</p>}
+          {left === 0 && <p className="mt-1 text-sm text-rose-600">{tx("Hết giờ – bài đã tự nộp · Čas vypršel")}</p>}
           <Btn className="mt-4 w-full" onClick={onNew}><T bi={{ cs: '📝 Nový test', vi: 'Làm bài kiểm tra mới' }} /></Btn>
         </Card>
       )}
@@ -253,8 +266,8 @@ export function TestRun({ qs, min, scope, diff, lesson, student, onNew, exam, re
             </div>
             {done && !r && (
               <div className="mt-3 rounded-2xl bg-rose-50 p-3 text-[18px]">
-                <div className="font-black">Správně · Đáp án đúng: {answerText(ex)}</div>
-                {!vals[k].every((x) => x) && <div className="text-rose-700">Nevyplněno · Con bỏ trống câu này</div>}
+                <div className="font-black">{isCs() ? 'Správně:' : 'Správně · Đáp án đúng:'} {answerText(ex)}</div>
+                {!vals[k].every((x) => x) && <div className="text-rose-700">{tx("Nevyplněno · Con bỏ trống câu này")}</div>}
                 <T bi={ex.explain} className="mt-1" />
               </div>
             )}
@@ -274,8 +287,8 @@ export function TestRun({ qs, min, scope, diff, lesson, student, onNew, exam, re
             {answered < qs.length && <T bi={{ cs: `Nevyplněno: ${qs.length - answered} úloh.`, vi: `Còn ${qs.length - answered} câu chưa làm.` }} className="mt-2 text-rose-700" />}
             <T bi={{ cs: 'Po odeslání už nejde nic změnit.', vi: 'Nộp rồi sẽ không sửa được nữa.' }} className="mt-2 text-sm" />
             <div className="mt-4 grid grid-cols-2 gap-2">
-              <Btn tone="soft" onClick={() => setConfirm(false)}>Zpět · Quay lại</Btn>
-              <Btn onClick={submit}>Odeslat · Nộp</Btn>
+              <Btn tone="soft" onClick={() => setConfirm(false)}>{tx("Zpět · Quay lại")}</Btn>
+              <Btn onClick={submit}>{tx("Odeslat · Nộp")}</Btn>
             </div>
           </div>
         </div>

@@ -7,6 +7,7 @@ import { Btn, CHOICE_CLS, Card, SpeakBtn, T, VisualView, choiceLen } from '../co
 import { TestTab } from './Test'
 import { ReportBtn } from './Report'
 import { LESSONS } from '../content/curriculum'
+import { isCs, tx } from '../i18n'
 
 type Tab = 'learn' | 'practice' | 'test' | 'teach'
 const TABS: { id: Tab; icon: string; cs: string; vi: string }[] = [
@@ -25,12 +26,12 @@ export function LessonPage({ lesson, student, onStart }: { lesson: Lesson; stude
         <T big bi={lesson.title} />
       </div>
       <div className="mt-4 grid grid-cols-4 gap-1 rounded-2xl bg-white p-1 shadow" role="tablist">
-        {TABS.map((t) => (
+        {TABS.filter((t) => !(isCs() && t.id === 'teach')).map((t) => (
           <button key={t.id} role="tab" aria-selected={tab === t.id} onClick={() => setTab(t.id)}
             className={`min-h-16 rounded-xl px-1 py-2 text-center leading-tight ${tab === t.id ? 'bg-[var(--c)] text-white' : 'text-ink/70'}`}>
             <span className="block text-xl">{t.icon}</span>
             <span className="block text-[16px] font-black">{t.cs}</span>
-            <span className="block text-[15px] font-bold opacity-80">{t.vi}</span>
+            <span className="vi-only block text-[15px] font-bold opacity-80">{t.vi}</span>
           </button>
         ))}
       </div>
@@ -65,7 +66,7 @@ function Learn({ lesson, onPractice }: { lesson: Lesson; onPractice: () => void 
 
       {lesson.vocab && (
         <Card>
-          <T bi={{ cs: 'Slovíčka', vi: `Từ vựng – bấm 🔊 để nghe giọng ${lesson.vocabLang === 'de' ? 'Đức' : 'Anh'}` }} className="text-sm font-black uppercase tracking-wide text-[var(--cd)]" />
+          <T bi={{ cs: 'Slovíčka', vi: `Từ vựng – bấm 🔊 để nghe giọng ${lesson.vocabLang === 'de' ? tx('Đức') : 'Anh'}` }} className="text-sm font-black uppercase tracking-wide text-[var(--cd)]" />
           <ul className="mt-2 grid gap-1 sm:grid-cols-2">
             {lesson.vocab.map((w) => (
               <li key={w.en} className="flex items-center gap-3 rounded-2xl bg-[var(--cl)] p-2">
@@ -81,7 +82,7 @@ function Learn({ lesson, onPractice }: { lesson: Lesson; onPractice: () => void 
       <div className="rounded-3xl border-4 border-amber-300 bg-amber-50 p-5">
         <div className="flex items-start gap-3">
           <div className="flex-1">
-            <div className="font-black text-amber-700">⭐ Zapamatuj si! <span className="font-bold">· Ghi nhớ</span></div>
+            <div className="font-black text-amber-700">⭐ Zapamatuj si! <span className="font-bold">{tx("· Ghi nhớ")}</span></div>
             <T bi={tb.remember} className="mt-2 text-xl font-extrabold" />
           </div>
           <SpeakBtn text={tb.remember.cs} />
@@ -119,7 +120,7 @@ function WorkedCard({ w, n }: { w: Worked; n: number }) {
       {!all && (
         <div className="mt-4 grid grid-cols-[1fr_auto] gap-2">
           <Btn tone="soft" onClick={() => setShown(shown + 1)}><T bi={{ cs: 'Další krok ▶', vi: 'Bước tiếp theo' }} /></Btn>
-          <Btn tone="ghost" onClick={() => setShown(w.steps.length)}>Vše · Hết</Btn>
+          <Btn tone="ghost" onClick={() => setShown(w.steps.length)}>{tx("Vše · Hết")}</Btn>
         </div>
       )}
     </Card>
@@ -236,10 +237,10 @@ function Section({ lesson, student, sec }: { lesson: Lesson; student: Student; s
                     : { cs: '✗ To není správně. Oprav to!', vi: 'Chưa đúng rồi, con sửa lại nhé!' }} className="font-black text-rose-700" />
                   <T bi={{ cs: `💡 ${ex.hint.cs}`, vi: ex.hint.vi }} className="mt-1 text-[18px]" />
                   {!shown[k] ? (
-                    <button onClick={() => setShown((x) => x.map((v, i) => (i === k ? true : v)))} className="mt-2 text-sm font-bold underline underline-offset-4">👀 Ukázat řešení · Xem đáp án</button>
+                    <button onClick={() => setShown((x) => x.map((v, i) => (i === k ? true : v)))} className="mt-2 text-sm font-bold underline underline-offset-4">{tx("👀 Ukázat řešení · Xem đáp án")}</button>
                   ) : (
                     <div className="mt-2 rounded-xl bg-white p-2 text-[18px]">
-                      <div className="font-black">Správně · Đáp án: {ex.kind === 'choice' ? ex.answer : ex.fields!.map((f) => `${f.answer}${f.suffix ? ' ' + f.suffix : ''}`).join(' / ')}</div>
+                      <div className="font-black">{isCs() ? 'Správně:' : 'Správně · Đáp án:'} {ex.kind === 'choice' ? ex.answer : ex.fields!.map((f) => `${f.answer}${f.suffix ? ' ' + f.suffix : ''}`).join(' / ')}</div>
                       <T bi={ex.explain} />
                     </div>
                   )}
@@ -252,7 +253,7 @@ function Section({ lesson, student, sec }: { lesson: Lesson; student: Student; s
       <div className="mt-3 grid gap-2 sm:grid-cols-2">
         {allOk ? (
           <>
-            <div className="grid place-items-center rounded-2xl bg-emerald-100 p-3 text-xl font-black text-emerald-800">🏆 Výborně! · Giỏi lắm! {items.length}/{items.length}</div>
+            <div className="grid place-items-center rounded-2xl bg-emerald-100 p-3 text-xl font-black text-emerald-800">🏆 Výborně!{isCs() ? '' : ' · Giỏi lắm!'} {items.length}/{items.length}</div>
             <Btn onClick={fresh}><T bi={{ cs: '🔄 Nové příklady', vi: 'Làm bài mới' }} /></Btn>
           </>
         ) : (
@@ -286,12 +287,12 @@ function TeachGuide({ lesson }: { lesson: Lesson }) {
   return (
     <div className="grid gap-4" lang="vi">
       <Card className="bg-[var(--cl)]!">
-        <div className="text-xl font-black">Bố mẹ không cần giỏi tiếng Séc</div>
-        <p className="mt-1">App đọc tiếng Séc giúp bố mẹ: bấm 🔊 để nghe và bật cho con nghe. Bố mẹ chỉ cần làm theo kế hoạch dưới đây, nói tiếng Việt để giải thích, dùng các câu tiếng Séc có sẵn khi hỏi con.</p>
+        <div className="text-xl font-black">{tx("Bố mẹ không cần giỏi tiếng Séc")}</div>
+        <p className="mt-1">{tx("App đọc tiếng Séc giúp bố mẹ: bấm 🔊 để nghe và bật cho con nghe. Bố mẹ chỉ cần làm theo kế hoạch dưới đây, nói tiếng Việt để giải thích, dùng các câu tiếng Séc có sẵn khi hỏi con.")}</p>
       </Card>
 
       <Card>
-        <div className="text-lg font-black">📋 Kế hoạch một buổi học (~25 phút)</div>
+        <div className="text-lg font-black">{tx("📋 Kế hoạch một buổi học (~25 phút)")}</div>
         <ol className="mt-3 grid gap-3">
           {tb.plan.map((p, k) => (
             <li key={k} className="grid grid-cols-[4.5rem_1fr] gap-3">
@@ -303,31 +304,31 @@ function TeachGuide({ lesson }: { lesson: Lesson }) {
       </Card>
 
       <Card>
-        <div className="text-lg font-black">💡 Mẹo dạy</div>
+        <div className="text-lg font-black">{tx("💡 Mẹo dạy")}</div>
         <p className="mt-2">{lesson.parentTip}</p>
       </Card>
 
       {tb.phrases.length > 0 && (
         <Card>
-          <div className="text-lg font-black">🗣️ Câu tiếng Séc nói với con trong bài này</div>
+          <div className="text-lg font-black">{tx("🗣️ Câu tiếng Séc nói với con trong bài này")}</div>
           <ul className="mt-2">{tb.phrases.map((p, k) => <PhraseRow key={k} p={p} />)}</ul>
         </Card>
       )}
 
       {tb.mistakes.length > 0 && (
         <Card>
-          <div className="text-lg font-black">⚠️ Lỗi con hay mắc</div>
+          <div className="text-lg font-black">{tx("⚠️ Lỗi con hay mắc")}</div>
           <ul className="mt-2 grid list-disc gap-2 pl-5">{tb.mistakes.map((m, k) => <li key={k}>{m}</li>)}</ul>
         </Card>
       )}
 
       <Card>
-        <div className="text-lg font-black">📚 Từ vựng toán Séc – Việt</div>
+        <div className="text-lg font-black">{tx("📚 Từ vựng toán Séc – Việt")}</div>
         <ul className="mt-2">{lesson.terms.map((t, k) => <PhraseRow key={k} p={t} />)}</ul>
       </Card>
 
       <Card>
-        <div className="text-lg font-black">💬 Câu dùng cho mọi bài</div>
+        <div className="text-lg font-black">{tx("💬 Câu dùng cho mọi bài")}</div>
         <ul className="mt-2">{COMMON_PHRASES.map((p, k) => <PhraseRow key={k} p={p} />)}</ul>
       </Card>
 
@@ -349,7 +350,7 @@ function Play({ onStart }: { onStart: (mode: 'practice' | 'test', level: Level) 
           <T bi={[{ cs: '🟢 Lehké', vi: 'Dễ' }, { cs: '🟡 Střední', vi: 'Trung bình' }, { cs: '🔴 Těžké', vi: 'Nâng cao' }][k]} />
         </Btn>
       ))}
-      {!s.showVi && <p className="text-center text-sm text-ink/60">Bấm CZ ở góc trên để hiện tiếng Việt.</p>}
+      {!s.showVi && <p className="text-center text-sm text-ink/60">{tx("Bấm CZ ở góc trên để hiện tiếng Việt.")}</p>}
     </div>
   )
 }

@@ -4,6 +4,7 @@ import { BADGES, recordAttempt, useStore, type Student } from '../store/progress
 import { fieldOk, shuffle } from '../engine/util'
 import { ReportBtn } from './Report'
 import { Bar, Btn, Card, Keypad, SpeakBtn, T, VisualView, choiceLen, say } from '../components/ui'
+import { tx } from '../i18n'
 
 const ORDER: Level[] = ['easy', 'medium', 'hard']
 const LEVEL_NAME = { easy: { cs: 'Lehké', vi: 'Dễ' }, medium: { cs: 'Střední', vi: 'Trung bình' }, hard: { cs: 'Těžké', vi: 'Nâng cao' } }
@@ -183,7 +184,7 @@ export function Practice({ student, lesson, mode, startLevel, onExit }: {
         <span className="font-black tabular-nums">{i + 1}/{N}</span>
       </div>
       <div className="mb-2 flex flex-wrap gap-2 text-sm font-bold">
-        <span className="rounded-full bg-[var(--cl)] px-3 py-1 text-[var(--cd)]">{mode === 'test' ? 'Test' : LEVEL_NAME[level].cs}{store.showVi && ` · ${mode === 'test' ? 'Kiểm tra' : LEVEL_NAME[level].vi}`}</span>
+        <span className="rounded-full bg-[var(--cl)] px-3 py-1 text-[var(--cd)]">{mode === 'test' ? 'Test' : LEVEL_NAME[level].cs}{store.showVi && ` · ${mode === 'test' ? tx('Kiểm tra') : LEVEL_NAME[level].vi}`}</span>
         <span className="rounded-full bg-white px-3 py-1">⭐ {score}</span>
       </div>
       {toast && <div className="pop mb-3 rounded-2xl bg-amber-100 px-4 py-2 font-bold text-amber-900"><T bi={toast} /></div>}
@@ -256,7 +257,7 @@ export function Practice({ student, lesson, mode, startLevel, onExit }: {
       )}
       {phase === 'reveal' && (
         <div className="pop mt-4 rounded-3xl bg-sky-100 p-4 text-sky-950">
-          <T bi={{ cs: ex.kind === 'match' ? 'Hotovo! Příště to půjde bez chybičky.' : `Nevadí, učíme se. Správně je: ${answerText}`, vi: ex.kind === 'match' ? 'Xong rồi! Lần sau sẽ không sai câu nào.' : `Không sao, mình đang học mà. Đáp án đúng: ${answerText}` }} className="font-extrabold" />
+          <T bi={{ cs: ex.kind === 'match' ? 'Hotovo! Příště to půjde bez chybičky.' : `Nevadí, učíme se. Správně je: ${answerText}`, vi: ex.kind === 'match' ? tx('Xong rồi! Lần sau sẽ không sai câu nào.') : `Không sao, mình đang học mà. Đáp án đúng: ${answerText}` }} className="font-extrabold" />
           <T bi={ex.explain} className="mt-1" />
         </div>
       )}
@@ -264,7 +265,7 @@ export function Practice({ student, lesson, mode, startLevel, onExit }: {
       <div className="mt-4 grid gap-3">
         {ex.kind === 'input' && phase !== 'ok' && phase !== 'reveal' && <Keypad onKey={key} slash={slash} comma={comma} minus={minus} />}
         {phase === 'ok' || phase === 'reveal' ? (
-          <Btn onClick={next} className="w-full"><T bi={{ cs: i + 1 >= N ? 'Hotovo' : 'Další', vi: i + 1 >= N ? 'Xem kết quả' : 'Câu tiếp' }} /></Btn>
+          <Btn onClick={next} className="w-full"><T bi={{ cs: i + 1 >= N ? 'Hotovo' : 'Další', vi: i + 1 >= N ? tx('Xem kết quả') : tx('Câu tiếp') }} /></Btn>
         ) : ex.kind !== 'match' && (
           <div className="grid grid-cols-[auto_1fr] gap-3">
             {mode === 'practice' && phase === 'ask'

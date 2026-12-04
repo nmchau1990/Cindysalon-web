@@ -31,3 +31,8 @@ body { margin: 0; font-size: 1rem; -webkit-tap-highlight-color: transparent; ove
 .pop { animation: pop .25s ease-out; }
 .shake { animation: shake .3s; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* Giao diện tiếng Séc: ẩn mọi phần chỉ có tiếng Việt */
+html[lang='cs'] .text-vi,
+html[lang='cs'] [lang='vi'],
+html[lang='cs'] .vi-only { display: none !important; }

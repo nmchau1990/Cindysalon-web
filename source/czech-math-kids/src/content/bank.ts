@@ -1,6 +1,7 @@
 // Mẫu bài cho các môn kiến thức (Prvouka, Přírodověda, Vlastivěda) và môn tiếng Anh.
 import type { Bi, Exercise, Lesson, Level } from '../types'
 import { pick, shuffle } from '../engine/util'
+import { EXTRA } from './bank-extra'
 
 // Một câu hỏi: [câu hỏi Séc, câu hỏi Việt, đáp án đúng, các đáp án sai, giải thích tiếng Việt]
 // Câu được xếp từ dễ đến khó: 1/3 đầu = Dễ, 1/3 giữa = Trung bình, 1/3 cuối = Nâng cao.
@@ -17,7 +18,9 @@ export const bankLesson = (meta: Meta, items: Item[]): Lesson => ({
   examples: [],
   ...meta,
   gen(level, rnd): Exercise {
-    const [q, qv, a, wrong, ev] = pick(rnd, slice(items, level))
+    const ex = EXTRA[meta.id]
+    const lvPool = ex ? [...slice(items, level), ...ex[level === 'easy' ? 0 : level === 'medium' ? 1 : 2]] : slice(items, level)
+    const [q, qv, a, wrong, ev] = pick(rnd, lvPool)
     return {
       kind: 'choice', skill: `${meta.id}-${level}`, choices: shuffle(rnd, [a, ...wrong]), answer: a,
       prompt: { cs: q, vi: qv },

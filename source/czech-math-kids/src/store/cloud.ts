@@ -1,5 +1,6 @@
 // Kết nối tài khoản (Supabase). Khoá „publishable“ dưới đây được thiết kế để nằm trong app;
 // dữ liệu được bảo vệ bằng luật RLS trên máy chủ: mỗi gia đình chỉ đọc/ghi được dữ liệu của mình.
+import { tx } from '../i18n'
 import { createClient } from '@supabase/supabase-js'
 import type { Grade } from '../types'
 import { getState, onAttempt, readLocal, setState, clearCloudCache, type Attempt, type Family, type Student } from './progress'
@@ -11,26 +12,26 @@ export const sb = createClient(URL, KEY, { auth: { persistSession: true, autoRef
 // ---- lỗi → câu tiếng Việt dễ hiểu ----
 export const viError = (e: unknown): string => {
   const m = String((e as { message?: string })?.message ?? e)
-  if (/Invalid login credentials/i.test(m)) return 'Sai email hoặc mật khẩu.'
-  if (/already registered|already been registered/i.test(m)) return 'Email này đã có tài khoản – hãy chọn Đăng nhập.'
-  if (/Email not confirmed/i.test(m)) return 'Email chưa được xác nhận. Kiểm tra hộp thư (cả mục Spam).'
-  if (/New password should be different|same_password/i.test(m)) return 'Mật khẩu mới phải khác mật khẩu cũ. Muốn giữ mật khẩu cũ thì bấm „Để sau“ – mật khẩu cũ vẫn dùng được.'
-  if (/Password should be|weak/i.test(m)) return 'Mật khẩu quá yếu – dùng ít nhất 8 ký tự.'
-  if (/rate limit|too many/i.test(m)) return 'Thử quá nhiều lần, đợi vài phút rồi thử lại.'
-  if (/invalid_code/.test(m)) return 'Mã mời không đúng.'
-  if (/invalid_pin/.test(m)) return 'Mã PIN phải gồm 4 chữ số.'
-  if (/limit_students/.test(m)) return 'Tài khoản đã đủ số bé được phép. Muốn thêm bé, hãy liên hệ chủ app để được duyệt.'
-  if (/locked_upper/.test(m)) return 'Lớp 6–9 đang khóa. Liên hệ chủ app để được mở.'
-  if (/locked_exam/.test(m)) return 'Phần ôn thi đang khóa. Liên hệ chủ app để được mở.'
-  if (/one_family_only/.test(m)) return 'Mỗi tài khoản chỉ tạo được 1 gia đình.'
-  if (/duplicate key.*cmk_requests/.test(m)) return 'Yêu cầu đã được gửi, đang chờ duyệt.'
-  if (/not authorized|Email address .* not authorized/i.test(m)) return 'Hệ thống chưa gửi được email cho địa chỉ này. Hãy liên hệ chủ app để được đặt mật khẩu tạm.'
-  if (/user_not_found/.test(m)) return 'Không tìm thấy tài khoản với email này.'
-  if (/weak_password/.test(m)) return 'Mật khẩu phải có ít nhất 8 ký tự.'
-  if (/admin_cannot_delete/.test(m)) return 'Tài khoản gốc không xóa được.'
-  if (/permission denied for|JWT expired|invalid JWT|session_not_found|refresh_token/i.test(m)) return 'Phiên đăng nhập đã hết. Bấm 🚪 Đăng xuất ở màn hình chọn bé rồi đăng nhập lại.'
-  if (/fetch|network|Failed to fetch/i.test(m)) return 'Không có mạng. Kiểm tra kết nối rồi thử lại.'
-  return 'Có lỗi: ' + m
+  if (/Invalid login credentials/i.test(m)) return tx('Sai email hoặc mật khẩu.')
+  if (/already registered|already been registered/i.test(m)) return tx('Email này đã có tài khoản – hãy chọn Đăng nhập.')
+  if (/Email not confirmed/i.test(m)) return tx('Email chưa được xác nhận. Kiểm tra hộp thư (cả mục Spam).')
+  if (/New password should be different|same_password/i.test(m)) return tx('Mật khẩu mới phải khác mật khẩu cũ. Muốn giữ mật khẩu cũ thì bấm „Để sau“ – mật khẩu cũ vẫn dùng được.')
+  if (/Password should be|weak/i.test(m)) return tx('Mật khẩu quá yếu – dùng ít nhất 8 ký tự.')
+  if (/rate limit|too many/i.test(m)) return tx('Thử quá nhiều lần, đợi vài phút rồi thử lại.')
+  if (/invalid_code/.test(m)) return tx('Mã mời không đúng.')
+  if (/invalid_pin/.test(m)) return tx('Mã PIN phải gồm 4 chữ số.')
+  if (/limit_students/.test(m)) return tx('Tài khoản đã đủ số bé được phép. Muốn thêm bé, hãy liên hệ chủ app để được duyệt.')
+  if (/locked_upper/.test(m)) return tx('Lớp 6–9 đang khóa. Liên hệ chủ app để được mở.')
+  if (/locked_exam/.test(m)) return tx('Phần ôn thi đang khóa. Liên hệ chủ app để được mở.')
+  if (/one_family_only/.test(m)) return tx('Mỗi tài khoản chỉ tạo được 1 gia đình.')
+  if (/duplicate key.*cmk_requests/.test(m)) return tx('Yêu cầu đã được gửi, đang chờ duyệt.')
+  if (/not authorized|Email address .* not authorized/i.test(m)) return tx('Hệ thống chưa gửi được email cho địa chỉ này. Hãy liên hệ chủ app để được đặt mật khẩu tạm.')
+  if (/user_not_found/.test(m)) return tx('Không tìm thấy tài khoản với email này.')
+  if (/weak_password/.test(m)) return tx('Mật khẩu phải có ít nhất 8 ký tự.')
+  if (/admin_cannot_delete/.test(m)) return tx('Tài khoản gốc không xóa được.')
+  if (/permission denied for|JWT expired|invalid JWT|session_not_found|refresh_token/i.test(m)) return tx('Phiên đăng nhập đã hết. Bấm 🚪 Đăng xuất ở màn hình chọn bé rồi đăng nhập lại.')
+  if (/fetch|network|Failed to fetch/i.test(m)) return tx('Không có mạng. Kiểm tra kết nối rồi thử lại.')
+  return tx('Có lỗi: {0}', m)
 }
 
 // ---- đăng ký / đăng nhập ----
@@ -50,7 +51,7 @@ export const signOut = async (notice?: string) => {
   clearCloudCache()
   setState((s) => ({ ...readLocal(), showVi: s.showVi, speak: s.speak, voiceURI: s.voiceURI, mode: null, authNotice: notice }))
 }
-const EXPIRED = 'Phiên đăng nhập trên máy này đã hết. Bố mẹ đăng nhập lại nhé – dữ liệu vẫn còn nguyên.'
+const EXPIRED = () => tx('Phiên đăng nhập trên máy này đã hết. Bố mẹ đăng nhập lại nhé – dữ liệu vẫn còn nguyên.')
 
 // ---- tải toàn bộ dữ liệu gia đình ----
 type StudentRow = { id: string; name: string; grade: number; avatar: string; pin_hash: string | null }
@@ -90,10 +91,10 @@ export const checkApproval = async () => {
 export const loadAll = async () => {
   // không còn phiên đăng nhập (hết hạn / bị thu hồi) → về màn hình đăng nhập thay vì hiện dữ liệu cũ rồi báo lỗi quyền
   const { data: sess } = await sb.auth.getSession()
-  if (!sess.session) { if (getState().mode === 'cloud') await signOut(EXPIRED); return false }
+  if (!sess.session) { if (getState().mode === 'cloud') await signOut(EXPIRED()); return false }
   const { data: u, error: ue } = await sb.auth.getUser()
   if (!u.user) {
-    if (ue && !/fetch|network|Failed/i.test(ue.message) && getState().mode === 'cloud') await signOut(EXPIRED) // mất mạng thì giữ dữ liệu cũ
+    if (ue && !/fetch|network|Failed/i.test(ue.message) && getState().mode === 'cloud') await signOut(EXPIRED()) // mất mạng thì giữ dữ liệu cũ
     return false
   }
   // gia đình của chính mình (qua bảng thành viên – quản trị viên xem được mọi gia đình nên không lấy thẳng)

@@ -1,10 +1,10 @@
 import { useState, type ReactNode } from 'react'
 import { GRADES, type Grade, type Subject } from '../types'
-import { LESSONS, OUTLINE, SUBJECTS, lessonById, skillName, subjectsFor } from '../content/curriculum'
+import { LESSONS, OUTLINE, SUBJECTS, lessonById, skillName, skillNameCs, subjectsFor } from '../content/curriculum'
 import {
   BADGES, DAILY_GOAL, dayKey, type State, lessonStats, mine, resetAll, setState, stars, streak, todayCorrect, useStore, type Student,
 } from '../store/progress'
-import { Bar, Btn, Card, Keypad, T, say } from '../components/ui'
+import { Bar, Btn, Card, Keypad, LangSwitch, T, say } from '../components/ui'
 import { AVATARS, StudentForm } from './Account'
 import { checkFamilyPin, deleteMyAccount, deleteStudent, familyPinExists, resetCloudProgress, setFamilyPin, setPin, signOut, updateStudent, viError } from '../store/cloud'
 import { listCzechVoices, setPreferredVoice } from '../engine/speech'
@@ -12,6 +12,7 @@ import { APP_VERSION, entitlements, studentLocked } from '../store/progress'
 import { LockCard } from './Lock'
 import { SubjectReview, TestHistory } from './History'
 import { useEffect } from 'react'
+import { isCs, pick, tx, uiLang } from '../i18n'
 
 
 const GRADE_CS = (g: Grade) => `${g}. třída`
@@ -30,12 +31,12 @@ export function TopBar({ student, onHome, right }: { student?: Student; onHome?:
         ) : <span className="text-xl font-black">Czech Kids</span>}
         <span className="flex-1" />
         {student && <span className="rounded-full bg-white px-3 py-2 font-black shadow">⭐ {stars(s, student.id)}</span>}
-        <button
+        {!isCs() && <button
           onClick={() => setState((x) => ({ ...x, showVi: !x.showVi }))}
           className={`rounded-full px-3 py-2 text-sm font-black shadow ${s.showVi ? 'bg-[var(--c)] text-white' : 'bg-white'}`}
           aria-pressed={s.showVi}
-          title="Hiện / ẩn tiếng Việt"
-        >CZ{s.showVi ? '+VI' : ''}</button>
+          title={tx("Hiện / ẩn tiếng Việt")}
+        >CZ{s.showVi ? '+VI' : ''}</button>}
         {right}
       </div>
     </header>
@@ -48,8 +49,8 @@ function SignOutTop() {
   const [ask, setAsk] = useState(false)
   useEffect(() => { if (!ask) return; const t = setTimeout(() => setAsk(false), 5000); return () => clearTimeout(t) }, [ask])
   return ask
-    ? <button onClick={() => void signOut()} className="rounded-full bg-rose-600 px-4 py-2 text-sm font-black text-white shadow">Bấm lần nữa để đăng xuất</button>
-    : <button onClick={() => setAsk(true)} className="rounded-full bg-white px-4 py-2 text-sm font-black shadow">🚪 Đăng xuất</button>
+    ? <button onClick={() => void signOut()} className="rounded-full bg-rose-600 px-4 py-2 text-sm font-black text-white shadow">{tx("Bấm lần nữa để đăng xuất")}</button>
+    : <button onClick={() => setAsk(true)} className="rounded-full bg-white px-4 py-2 text-sm font-black shadow">{tx("🚪 Đăng xuất")}</button>
 }
 
 // Đăng xuất ngay ở màn hình chọn bé (bấm 2 lần để các bé không lỡ tay)
@@ -60,10 +61,10 @@ function SignOutRow() {
     <div className="mt-4 flex flex-wrap items-center justify-center gap-2 text-sm text-ink/60">
       <span>☁️ {s.family?.name} · {s.email}</span>
       {ask ? (<>
-        <button onClick={() => void signOut()} className="rounded-full bg-rose-600 px-3 py-1.5 font-bold text-white">Đăng xuất thật?</button>
-        <button onClick={() => setAsk(false)} className="rounded-full bg-white px-3 py-1.5 font-bold shadow-sm">Không</button>
+        <button onClick={() => void signOut()} className="rounded-full bg-rose-600 px-3 py-1.5 font-bold text-white">{tx("Đăng xuất thật?")}</button>
+        <button onClick={() => setAsk(false)} className="rounded-full bg-white px-3 py-1.5 font-bold shadow-sm">{tx("Không")}</button>
       </>) : (
-        <button onClick={() => setAsk(true)} className="rounded-full bg-white px-3 py-1.5 font-bold text-ink shadow-sm">🚪 Đăng xuất</button>
+        <button onClick={() => setAsk(true)} className="rounded-full bg-white px-3 py-1.5 font-bold text-ink shadow-sm">{tx("🚪 Đăng xuất")}</button>
       )}
     </div>
   )
@@ -76,7 +77,7 @@ export function PickStudent({ onPick, onParent }: { onPick: (id: string) => void
       <div className="py-6">
         <div className="flex items-center justify-between gap-2">
           <div className="text-sm font-black uppercase tracking-wide text-ink/50">Czech Kids</div>
-          {s.mode === 'cloud' && <SignOutTop />}
+          <div className="flex items-center gap-2"><LangSwitch compact />{s.mode === 'cloud' && <SignOutTop />}</div>
         </div>
         <T big bi={{ cs: 'Kdo se bude dnes učit?', vi: 'Hôm nay ai học nào?' }} className="mt-1" />
       </div>
@@ -86,7 +87,7 @@ export function PickStudent({ onPick, onParent }: { onPick: (id: string) => void
           const locked = studentLocked(s, st.id)
           return (
             <button key={st.id} onClick={() => !locked && onPick(st.id)} aria-disabled={locked} className={`tone-${st.grade} group relative text-left ${locked ? 'opacity-50 grayscale' : ''}`}>
-              {locked && <span className="absolute right-3 top-3 z-10 rounded-full bg-white px-3 py-1 text-sm font-black text-ink">🔒 Cần duyệt</span>}
+              {locked && <span className="absolute right-3 top-3 z-10 rounded-full bg-white px-3 py-1 text-sm font-black text-ink">{tx("🔒 Cần duyệt")}</span>}
               <div className="rounded-[2rem] bg-[var(--c)] p-5 text-white shadow-[0_6px_0_var(--cd)] transition group-active:translate-y-1 group-active:shadow-[0_2px_0_var(--cd)]">
                 <div className="flex items-center gap-4 sm:block">
                   <div className="grid size-20 place-items-center rounded-full bg-white/25 text-5xl sm:size-24 sm:text-6xl">{st.avatar}</div>
@@ -109,16 +110,16 @@ export function PickStudent({ onPick, onParent }: { onPick: (id: string) => void
       <button onClick={onParent} className="tone-p mt-8 flex w-full items-center gap-4 rounded-3xl bg-white p-5 text-left shadow">
         <span className="grid size-14 place-items-center rounded-2xl bg-[var(--cl)] text-3xl">👨‍👩‍👧</span>
         <span className="flex-1">
-          <span className="block text-lg font-black">Dành cho bố mẹ</span>
-          <span className="block text-ink/70">Báo cáo tiến độ, điểm yếu, cài đặt</span>
+          <span className="block text-lg font-black">{tx("Dành cho bố mẹ")}</span>
+          <span className="block text-ink/70">{tx("Báo cáo tiến độ, điểm yếu, cài đặt")}</span>
         </span>
         <span className="text-2xl">›</span>
       </button>
       {s.mode === 'local' && (
-        <button onClick={() => setState((x) => ({ ...x, mode: null }))} className="mt-4 w-full text-center font-bold text-[var(--cd)] underline underline-offset-4">☁️ Đăng nhập / tạo tài khoản gia đình</button>
+        <button onClick={() => setState((x) => ({ ...x, mode: null }))} className="mt-4 w-full text-center font-bold text-[var(--cd)] underline underline-offset-4">{tx("☁️ Đăng nhập / tạo tài khoản gia đình")}</button>
       )}
       {s.mode === 'cloud' && <SignOutRow />}
-      <p className="mt-6 text-center text-sm text-ink/50">Phiên bản {APP_VERSION}</p>
+      <p className="mt-6 text-center text-sm text-ink/50">{tx("Phiên bản {0}", APP_VERSION)}</p>
     </div>
   )
 }
@@ -138,24 +139,24 @@ export function Home({ student, onLesson, onExam }: { student: Student; onLesson
         <button onClick={onExam} className="mb-3 flex w-full items-center gap-3 rounded-2xl border-2 border-[var(--c)] bg-white px-4 py-2.5 text-left shadow-sm">
           <span className="text-2xl">{entitlements(s).exam ? '🎯' : '🔒'}</span>
           <span className="min-w-0 flex-1 leading-tight"><span className="block font-black">Přijímačky nanečisto</span>
-            <span className="block truncate text-sm font-bold text-vi">Ôn thi gymnázium / cấp 3{student.grade < 4 ? ' · lớp 4–9' : ' · thi thử /50'}</span></span>
+            <span className="block truncate text-sm font-bold text-vi">Ôn thi gymnázium / cấp 3{student.grade < 4 ? tx(' · lớp 4–9') : tx(' · thi thử /50')}</span></span>
           <span className="text-xl">›</span>
         </button>
       )}
       <div className="grid gap-4 pt-2 md:grid-cols-[1.3fr_1fr]">
         <Card className="bg-[var(--c)]! text-white">
           <div className="text-3xl font-black">Ahoj, {student.name}! 👋</div>
-          {s.showVi && <div className="opacity-90">Chào con!</div>}
-          <div className="mt-4 font-bold">🎯 Dnešní úkol: {DAILY_GOAL} správných odpovědí{s.showVi && ' · Nhiệm vụ hôm nay: trả lời đúng 15 câu'}</div>
+          {s.showVi && <div className="opacity-90">{tx("Chào con!")}</div>}
+          <div className="mt-4 font-bold">🎯 Dnešní úkol: {DAILY_GOAL} správných odpovědí{s.showVi && tx(' · Nhiệm vụ hôm nay: trả lời đúng 15 câu')}</div>
           <div className="mt-2 h-4 overflow-hidden rounded-full bg-white/30"><div className="h-full rounded-full bg-amber-300 transition-all" style={{ width: `${Math.min(100, (today / DAILY_GOAL) * 100)}%` }} /></div>
-          <div className="mt-1 text-sm font-bold">{today >= DAILY_GOAL ? '✅ Splněno! · Hoàn thành!' : `${today} / ${DAILY_GOAL}`}</div>
+          <div className="mt-1 text-sm font-bold">{today >= DAILY_GOAL ? tx('✅ Splněno! · Hoàn thành!') : `${today} / ${DAILY_GOAL}`}</div>
         </Card>
         <Card>
           <T bi={{ cs: 'Moje odznaky', vi: 'Huy hiệu của con' }} className="font-black" />
           <div className="mt-3 grid grid-cols-6 gap-1 text-3xl">
             {BADGES.map((b) => <span key={b.id} title={`${b.cs} · ${b.vi}`} className={b.test(s, student.id) ? '' : 'opacity-20 grayscale'}>{b.icon}</span>)}
           </div>
-          <div className="mt-3 font-bold">🔥 {streak(s, student.id)} {s.showVi ? 'ngày liền' : 'dní v řadě'}</div>
+          <div className="mt-3 font-bold">🔥 {streak(s, student.id)} {s.showVi ? tx('ngày liền') : 'dní v řadě'}</div>
         </Card>
       </div>
 
@@ -189,7 +190,7 @@ export function Home({ student, onLesson, onExam }: { student: Student; onLesson
               <span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-ink/5 text-2xl">🔒</span>
               <span className="flex-1 text-ink/60">
                 <T bi={t.title} className="font-bold" />
-                <span className="text-sm">Připravujeme{s.showVi && ' · Đang soạn'}</span>
+                <span className="text-sm">Připravujeme{s.showVi && tx(' · Đang soạn')}</span>
               </span>
             </div>
           )
@@ -227,19 +228,19 @@ export function ParentGate({ onOk }: { onOk: () => void }) {
       if (!creating) {
         if (remote === 'set') {
           setBusy(true)
-          try { return (await checkFamilyPin(p)) ? ok(p) : setErr('Sai mã PIN, thử lại nhé.') }
-          catch { return p === s.pin ? ok(p) : setErr('Không kết nối được. Thử lại sau nhé.') }
+          try { return (await checkFamilyPin(p)) ? ok(p) : setErr(tx('Sai mã PIN, thử lại nhé.')) }
+          catch { return p === s.pin ? ok(p) : setErr(tx('Không kết nối được. Thử lại sau nhé.')) }
           finally { setBusy(false) }
         }
-        if (p !== s.pin) return setErr('Sai mã PIN, thử lại nhé.')
+        if (p !== s.pin) return setErr(tx('Sai mã PIN, thử lại nhé.'))
         if (remote === 'none') void setFamilyPin(p).catch(() => {}) // đưa PIN cũ của máy này lên cho cả gia đình
         return ok(p)
       }
       if (!first) { setFirst(p); setErr(''); return }
-      if (first !== p) { setFirst(''); return setErr('Hai lần nhập không khớp, làm lại từ đầu nhé.') }
+      if (first !== p) { setFirst(''); return setErr(tx('Hai lần nhập không khớp, làm lại từ đầu nhé.')) }
       if (cloud && remote !== 'offline') {
         setBusy(true)
-        try { await setFamilyPin(p) } catch { setBusy(false); setFirst(''); return setErr('Không lưu được mã PIN (mất mạng?). Thử lại nhé.') }
+        try { await setFamilyPin(p) } catch { setBusy(false); setFirst(''); return setErr(tx('Không lưu được mã PIN (mất mạng?). Thử lại nhé.')) }
         setBusy(false)
       }
       ok(p)
@@ -248,8 +249,8 @@ export function ParentGate({ onOk }: { onOk: () => void }) {
   return (
     <div className="tone-p mx-auto max-w-sm px-4 py-10 text-center">
       <div className="text-5xl">🔐</div>
-      <h1 className="mt-3 text-2xl font-black">{creating ? (first ? 'Nhập lại mã PIN' : 'Tạo mã PIN cho bố mẹ') : 'Nhập mã PIN bố mẹ'}</h1>
-      <p className="mt-1 text-ink/70">{remote === 'loading' ? 'Đang kiểm tra…' : creating ? `4 chữ số – để các con không vào được phần cài đặt.${cloud ? ' Dùng chung cho mọi máy của gia đình.' : ''}` : `Khu vực dành riêng cho bố mẹ.${cloud ? ' Mã PIN chung của gia đình.' : ''}`}</p>
+      <h1 className="mt-3 text-2xl font-black">{creating ? (first ? tx('Nhập lại mã PIN') : tx('Tạo mã PIN cho bố mẹ')) : tx('Nhập mã PIN bố mẹ')}</h1>
+      <p className="mt-1 text-ink/70">{remote === 'loading' ? tx('Đang kiểm tra…') : creating ? `${tx('4 chữ số – để các con không vào được phần cài đặt.')}${cloud ? tx(' Dùng chung cho mọi máy của gia đình.') : ''}` : `${tx('Khu vực dành riêng cho bố mẹ.')}${cloud ? tx(' Mã PIN chung của gia đình.') : ''}`}</p>
       <div className="my-6 flex justify-center gap-3">
         {[0, 1, 2, 3].map((k) => <span key={k} className={`size-5 rounded-full ${k < pin.length ? 'bg-ink' : 'bg-ink/15'}`} />)}
       </div>
@@ -265,15 +266,15 @@ export function ParentDashboard({ onSettings, onAdmin }: { onSettings: () => voi
   return (
     <div className="tone-p mx-auto max-w-5xl px-4 pb-12">
       <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
-        <h1 className="min-w-full text-3xl font-black sm:min-w-0">Báo cáo học tập</h1>
+        <h1 className="min-w-full text-3xl font-black sm:min-w-0">{tx("Báo cáo học tập")}</h1>
         <div className="flex gap-2">
-          {s.isAdmin && <Btn tone="soft" onClick={onAdmin}>🛡️ Quản trị</Btn>}
-          <Btn tone="soft" onClick={onSettings}>⚙️ Cài đặt</Btn>
+          {s.isAdmin && <Btn tone="soft" onClick={onAdmin}>{tx("🛡️ Quản trị")}</Btn>}
+          <Btn tone="soft" onClick={onSettings}>{tx("⚙️ Cài đặt")}</Btn>
         </div>
       </div>
       <p className="mt-2 text-ink/70">{s.mode === 'cloud'
-        ? `☁️ Số liệu của gia đình „${s.family?.name ?? ''}“, đồng bộ trên mọi máy đăng nhập cùng tài khoản.`
-        : 'Đang dùng thử: số liệu chỉ lưu trên máy này. Tạo tài khoản gia đình (trong Cài đặt) để dùng chung trên nhiều máy.'}</p>
+        ? tx('☁️ Số liệu của gia đình „{0}“, đồng bộ trên mọi máy đăng nhập cùng tài khoản.', s.family?.name ?? '')
+        : tx('Đang dùng thử: số liệu chỉ lưu trên máy này. Tạo tài khoản gia đình (trong Cài đặt) để dùng chung trên nhiều máy.')}</p>
       <div className="mt-5 grid gap-5 lg:grid-cols-3">
         {s.students.map((st) => <StudentReport key={st.id} st={st} />)}
       </div>
@@ -296,11 +297,11 @@ export function StudentReport({ st, src }: { st: Student; src?: State }) {
   const now = new Date(); now.setHours(0, 0, 0, 0)
   const days = Array.from({ length: 7 }, (_, k) => {
     const d = now.getTime() - (6 - k) * DAY
-    return { label: new Date(d).toLocaleDateString('vi-VN', { weekday: 'short' }), v: a.filter((x) => dayKey(x.at) === dayKey(d)).reduce((n, x) => n + x.correct, 0) }
+    return { label: new Date(d).toLocaleDateString(uiLang() === 'cs' ? 'cs-CZ' : 'vi-VN', { weekday: 'short' }), v: a.filter((x) => dayKey(x.at) === dayKey(d)).reduce((n, x) => n + x.correct, 0) }
   })
   const weeks = Array.from({ length: 4 }, (_, k) => {
     const end = now.getTime() + DAY - (3 - k) * 7 * DAY, start = end - 7 * DAY
-    return { label: k === 3 ? 'Tuần này' : `${3 - k} tuần trước`, v: a.filter((x) => x.at >= start && x.at < end).reduce((n, x) => n + x.correct, 0) }
+    return { label: k === 3 ? tx('Tuần này') : tx('{0} tuần trước', 3 - k), v: a.filter((x) => x.at >= start && x.at < end).reduce((n, x) => n + x.correct, 0) }
   })
   const Bars = ({ rows }: { rows: { label: string; v: number }[] }) => {
     const max = Math.max(1, ...rows.map((r) => r.v))
@@ -321,30 +322,30 @@ export function StudentReport({ st, src }: { st: Student; src?: State }) {
       <Card>
         <div className="flex items-center gap-3">
           <span className="grid size-14 place-items-center rounded-full bg-[var(--cl)] text-3xl">{st.avatar}</span>
-          <div><div className="text-xl font-black">{st.name}</div><div className="text-ink/60">Lớp {st.grade}</div></div>
+          <div><div className="text-xl font-black">{st.name}</div><div className="text-ink/60">{tx("Lớp {0}", st.grade)}</div></div>
         </div>
         <div className="mt-4 grid grid-cols-3 gap-2 text-center">
-          {[['⭐', stars(s, st.id), 'sao'], ['✅', a.length, 'lượt học'], ['⏱️', minutes, 'phút']].map(([i, v, l]) => (
+          {[['⭐', stars(s, st.id), tx('sao')], ['✅', a.length, tx('lượt học')], ['⏱️', minutes, tx('phút')]].map(([i, v, l]) => (
             <div key={l as string} className="rounded-2xl bg-[var(--cl)] p-2"><div className="text-xl font-black">{i} {v}</div><div className="text-xs font-bold text-ink/60">{l}</div></div>
           ))}
         </div>
-        <div className="mt-3 text-sm">Tỉ lệ đúng: <b>{total ? Math.round((correct / total) * 100) : 0}%</b> · Chuỗi ngày học: <b>{streak(s, st.id)}</b></div>
+        <div className="mt-3 text-sm">{tx("Tỉ lệ đúng:")} <b>{total ? Math.round((correct / total) * 100) : 0}%</b> {tx("· Chuỗi ngày học:")} <b>{streak(s, st.id)}</b></div>
 
-        <div className="mt-4 font-black">Đã nắm vững</div>
-        <div className="text-sm">{mastered.length ? mastered.map((x) => x.l.title.vi).join(' · ') : <span className="text-ink/50">Chưa có (cần làm bài kiểm tra đạt từ 8/10)</span>}</div>
-        <div className="mt-3 font-black">Còn yếu</div>
-        <div className="text-sm">{weak.length ? weak.map((x) => `${x.l.title.vi} (${Math.round(x.st.acc * 100)}%)`).join(' · ') : <span className="text-ink/50">Chưa thấy chủ đề yếu</span>}</div>
-        <div className="mt-3 font-black">Lỗi hay gặp</div>
+        <div className="mt-4 font-black">{tx("Đã nắm vững")}</div>
+        <div className="text-sm">{mastered.length ? mastered.map((x) => pick(x.l.title)).join(' · ') : <span className="text-ink/50">{tx("Chưa có (cần làm bài kiểm tra đạt từ 8/10)")}</span>}</div>
+        <div className="mt-3 font-black">{tx("Còn yếu")}</div>
+        <div className="text-sm">{weak.length ? weak.map((x) => `${pick(x.l.title)} (${Math.round(x.st.acc * 100)}%)`).join(' · ') : <span className="text-ink/50">{tx("Chưa thấy chủ đề yếu")}</span>}</div>
+        <div className="mt-3 font-black">{tx("Lỗi hay gặp")}</div>
         {errs.length ? (
-          <ul className="text-sm">{errs.map(([k, n]) => <li key={k}>• {skillName(k)}: sai {n} lần</li>)}</ul>
-        ) : <div className="text-sm text-ink/50">Chưa có dữ liệu</div>}
+          <ul className="text-sm">{errs.map(([k, n]) => <li key={k}>• {isCs() ? skillNameCs(k) : skillName(k)}: {tx('sai {0} lần', n)}</li>)}</ul>
+        ) : <div className="text-sm text-ink/50">{tx("Chưa có dữ liệu")}</div>}
 
         <SubjectReview attempts={a} grade={st.grade} />
         <TestHistory attempts={a} />
 
-        <div className="mt-4 font-black">Câu đúng 7 ngày qua</div>
+        <div className="mt-4 font-black">{tx("Câu đúng 7 ngày qua")}</div>
         <div className="mt-2"><Bars rows={days} /></div>
-        <div className="mt-4 font-black">Câu đúng 4 tuần qua</div>
+        <div className="mt-4 font-black">{tx("Câu đúng 4 tuần qua")}</div>
         <div className="mt-2"><Bars rows={weeks} /></div>
       </Card>
     </div>
@@ -356,21 +357,22 @@ export function Settings() {
   const [confirm, setConfirm] = useState(false)
   return (
     <div className="tone-p mx-auto max-w-3xl px-4 pb-12">
-      <h1 className="pt-2 text-3xl font-black">Cài đặt</h1>
+      <h1 className="pt-2 text-3xl font-black">{tx("Cài đặt")}</h1>
+      <Card className="mt-4"><div className="mb-2 text-lg font-black">🌐 Jazyk aplikace · Ngôn ngữ</div><LangSwitch /><p className="mt-2 text-sm text-ink/60">{tx('Tiếng Séc: toàn bộ app bằng tiếng Séc, ẩn tiếng Việt (cho gia đình người Séc).')}</p></Card>
       <div className="mt-4 grid gap-4">
         <VoiceSettings />
         {s.mode === 'cloud' ? <AccountCard /> : (
           <Card className="tone-3 border-2 border-[var(--cl)]">
-            <div className="text-lg font-black">☁️ Dùng trên nhiều máy, cho bạn bè dùng</div>
-            <p className="mt-1 text-sm text-ink/70">Đang dùng thử: dữ liệu chỉ nằm trên máy này. Tạo tài khoản gia đình để đồng bộ điểm giữa các máy – dữ liệu hiện có sẽ được chuyển lên.</p>
-            <Btn className="mt-3 w-full" onClick={() => setState((x) => ({ ...x, mode: null }))}>Tạo tài khoản / Đăng nhập</Btn>
+            <div className="text-lg font-black">{tx("☁️ Dùng trên nhiều máy, cho bạn bè dùng")}</div>
+            <p className="mt-1 text-sm text-ink/70">{tx("Đang dùng thử: dữ liệu chỉ nằm trên máy này. Tạo tài khoản gia đình để đồng bộ điểm giữa các máy – dữ liệu hiện có sẽ được chuyển lên.")}</p>
+            <Btn className="mt-3 w-full" onClick={() => setState((x) => ({ ...x, mode: null }))}>{tx("Tạo tài khoản / Đăng nhập")}</Btn>
           </Card>
         )}
         {s.students.map((st) => <StudentCard key={st.id} st={st} />)}
-        <button onClick={() => setState((x) => ({ ...x, overlay: 'privacy' }))} className="text-left font-bold text-[var(--cd)] underline">🔐 Chính sách quyền riêng tư (GDPR)</button>
+        <button onClick={() => setState((x) => ({ ...x, overlay: 'privacy' }))} className="text-left font-bold text-[var(--cd)] underline">{tx("🔐 Chính sách quyền riêng tư (GDPR)")}</button>
         {s.mode === 'cloud' && s.students.length < entitlements(s).maxStudents && (
           <Card>
-            <div className="mb-3 text-lg font-black">➕ Thêm bé</div>
+            <div className="mb-3 text-lg font-black">{tx("➕ Thêm bé")}</div>
             <StudentForm />
           </Card>
         )}
@@ -379,9 +381,9 @@ export function Settings() {
         {s.mode === 'cloud' && !entitlements(s).exam && <LockCard kind="exam" compact />}
         <Card>
           {[
-            ['showVi', 'Hiện tiếng Việt', 'Bé chủ yếu học tiếng Séc; bật khi bố mẹ cùng học.'],
-            ['speak', 'Tự đọc đề cho lớp 1', 'Đọc đề bằng giọng tiếng Séc (cần máy có giọng đọc Séc).'],
-            ['keepAwake', 'Giữ màn hình luôn sáng', 'Màn hình không tự tối khi bé đang học (chỉ khi app đang mở).'],
+            ...(isCs() ? [] : [['showVi', tx('Hiện tiếng Việt'), tx('Bé chủ yếu học tiếng Séc; bật khi bố mẹ cùng học.')]]),
+            ['speak', tx('Tự đọc đề cho lớp 1'), tx('Đọc đề bằng giọng tiếng Séc (cần máy có giọng đọc Séc).')],
+            ['keepAwake', tx('Giữ màn hình luôn sáng'), tx('Màn hình không tự tối khi bé đang học (chỉ khi app đang mở).')],
           ].map(([k, t, d]) => (
             <label key={k} className="flex items-center gap-4 border-b border-ink/10 py-3 last:border-0">
               <span className="flex-1"><span className="block font-bold">{t}</span><span className="block text-sm text-ink/60">{d}</span></span>
@@ -389,10 +391,10 @@ export function Settings() {
             </label>
           ))}
           <div className="flex flex-wrap gap-3 pt-3">
-            <Btn tone="soft" onClick={async () => { if (s.mode === 'cloud') { try { await setFamilyPin('') } catch { return alert('Không kết nối được, thử lại sau.') } } setState((x) => ({ ...x, pin: '' })) }}>Đổi mã PIN bố mẹ</Btn>
+            <Btn tone="soft" onClick={async () => { if (s.mode === 'cloud') { try { await setFamilyPin('') } catch { return alert(tx('Không kết nối được, thử lại sau.')) } } setState((x) => ({ ...x, pin: '' })) }}>{tx("Đổi mã PIN bố mẹ")}</Btn>
             {confirm
-              ? <Btn onClick={() => { if (s.mode === 'cloud') void resetCloudProgress(); else resetAll(); setConfirm(false) }} className="bg-rose-600! shadow-none!">Chắc chắn xoá toàn bộ điểm?</Btn>
-              : <Btn tone="soft" onClick={() => setConfirm(true)}>Xoá toàn bộ tiến độ</Btn>}
+              ? <Btn onClick={() => { if (s.mode === 'cloud') void resetCloudProgress(); else resetAll(); setConfirm(false) }} className="bg-rose-600! shadow-none!">{tx("Chắc chắn xoá toàn bộ điểm?")}</Btn>
+              : <Btn tone="soft" onClick={() => setConfirm(true)}>{tx("Xoá toàn bộ tiến độ")}</Btn>}
           </div>
         </Card>
       </div>
@@ -412,10 +414,10 @@ function VoiceSettings() {
   const current = list.find((v) => v.voiceURI === s.voiceURI) ?? list.find((v) => /zuzana/i.test(v.name)) ?? list[0]
   return (
     <Card>
-      <div className="text-lg font-black">🔊 Giọng đọc tiếng Séc</div>
+      <div className="text-lg font-black">{tx("🔊 Giọng đọc tiếng Séc")}</div>
       {list.length ? (
         <>
-          <p className="mt-1 text-sm text-ink/70">App chỉ đọc bằng giọng tiếng Séc, không dùng giọng tiếng Việt của máy.</p>
+          <p className="mt-1 text-sm text-ink/70">{tx("App chỉ đọc bằng giọng tiếng Séc, không dùng giọng tiếng Việt của máy.")}</p>
           <div className="mt-3 grid gap-2">
             {list.map((v) => (
               <button key={v.voiceURI} onClick={() => { setState((x) => ({ ...x, voiceURI: v.voiceURI })); setPreferredVoice(v.voiceURI) }}
@@ -425,20 +427,20 @@ function VoiceSettings() {
               </button>
             ))}
           </div>
-          <Btn className="mt-3 w-full" onClick={() => say('Ahoj! Šest krát sedm je čtyřicet dva. Tři čtvrtiny z dvaceti je patnáct.')}>▶ Thử giọng</Btn>
+          <Btn className="mt-3 w-full" onClick={() => say('Ahoj! Šest krát sedm je čtyřicet dva. Tři čtvrtiny z dvaceti je patnáct.')}>{tx("▶ Thử giọng")}</Btn>
         </>
       ) : (
         <div className="mt-2">
-          <p className="font-bold text-rose-700">Máy này chưa có giọng tiếng Séc nên app sẽ không đọc (để tránh đọc bằng giọng Việt).</p>
+          <p className="font-bold text-rose-700">{tx("Máy này chưa có giọng tiếng Séc nên app sẽ không đọc (để tránh đọc bằng giọng Việt).")}</p>
           <ol className="mt-2 list-decimal space-y-1 pl-5">
-            <li>Mở <b>Cài đặt</b> của iPhone → <b>Trợ năng</b> → <b>Nội dung được đọc</b> → <b>Giọng nói</b>.</li>
-            <li>Chọn <b>Tiếng Séc</b> → tải giọng <b>Zuzana</b>.</li>
-            <li>Tắt hẳn Safari (vuốt lên đóng app) rồi mở lại trang.</li>
+            <li>{tx("Mở")} <b>{tx("Cài đặt")}</b> {tx("của iPhone →")} <b>{tx("Trợ năng")}</b> → <b>{tx("Nội dung được đọc")}</b> → <b>{tx("Giọng nói")}</b>.</li>
+            <li>{tx("Chọn")} <b>{tx("Tiếng Séc")}</b> {tx("→ tải giọng")} <b>Zuzana</b>.</li>
+            <li>{tx("Tắt hẳn Safari (vuốt lên đóng app) rồi mở lại trang.")}</li>
           </ol>
-          <Btn tone="soft" className="mt-3 w-full" onClick={() => setList(listCzechVoices())}>🔄 Kiểm tra lại</Btn>
+          <Btn tone="soft" className="mt-3 w-full" onClick={() => setList(listCzechVoices())}>{tx("🔄 Kiểm tra lại")}</Btn>
         </div>
       )}
-      <p className="mt-3 text-sm text-ink/60">Phiên bản app: {APP_VERSION}</p>
+      <p className="mt-3 text-sm text-ink/60">{tx("Phiên bản app: {0}", APP_VERSION)}</p>
     </Card>
   )
 }
@@ -449,17 +451,17 @@ function DeleteAccount() {
   const [txt, setTxt] = useState('')
   const [err, setErr] = useState('')
   if (s.isAdmin) return null
-  if (step === 0) return <button onClick={() => setStep(1)} className="mt-4 text-sm font-bold text-rose-700 underline">🗑️ Xóa tài khoản và toàn bộ dữ liệu</button>
+  if (step === 0) return <button onClick={() => setStep(1)} className="mt-4 text-sm font-bold text-rose-700 underline">{tx("🗑️ Xóa tài khoản và toàn bộ dữ liệu")}</button>
   return (
     <div className="mt-4 rounded-2xl border-2 border-rose-300 bg-rose-50 p-3">
-      <div className="font-black text-rose-800">Xóa vĩnh viễn tài khoản?</div>
-      <p className="mt-1 text-sm">Nếu bạn là người duy nhất trong gia đình, gia đình, hồ sơ các bé và toàn bộ điểm sẽ bị xóa ngay, không khôi phục được. Nếu còn bố/mẹ kia, chỉ tài khoản của bạn bị xóa.</p>
-      <label className="mt-2 block text-sm font-bold">Gõ chữ XOA để xác nhận
+      <div className="font-black text-rose-800">{tx("Xóa vĩnh viễn tài khoản?")}</div>
+      <p className="mt-1 text-sm">{tx("Nếu bạn là người duy nhất trong gia đình, gia đình, hồ sơ các bé và toàn bộ điểm sẽ bị xóa ngay, không khôi phục được. Nếu còn bố/mẹ kia, chỉ tài khoản của bạn bị xóa.")}</p>
+      <label className="mt-2 block text-sm font-bold">{tx("Gõ chữ XOA để xác nhận")}
         <input value={txt} onChange={(e) => setTxt(e.target.value)} className="mt-1 h-11 w-full rounded-xl border-2 border-rose-300 px-3" /></label>
       {err && <p className="mt-2 font-bold text-rose-700">{err}</p>}
       <div className="mt-3 grid grid-cols-2 gap-2">
-        <Btn tone="soft" onClick={() => { setStep(0); setTxt('') }}>Hủy</Btn>
-        <Btn className="bg-rose-600! shadow-none!" disabled={txt.trim().toUpperCase() !== 'XOA'} onClick={async () => { setErr(''); try { await deleteMyAccount() } catch (e) { setErr(viError(e)) } }}>Xóa vĩnh viễn</Btn>
+        <Btn tone="soft" onClick={() => { setStep(0); setTxt('') }}>{tx("Hủy")}</Btn>
+        <Btn className="bg-rose-600! shadow-none!" disabled={!['XOA', 'SMAZAT'].includes(txt.trim().toUpperCase())} onClick={async () => { setErr(''); try { await deleteMyAccount() } catch (e) { setErr(viError(e)) } }}>{tx("Xóa vĩnh viễn")}</Btn>
       </div>
     </div>
   )
@@ -470,21 +472,21 @@ function AccountCard() {
   const [copied, setCopied] = useState(false)
   return (
     <Card className="tone-3">
-      <div className="text-lg font-black">👨‍👩‍👧 Tài khoản gia đình</div>
-      <div className="mt-2 text-sm">Đăng nhập: <b>{s.email}</b></div>
-      <div className="text-sm">Gia đình: <b>{s.family?.name}</b></div>
+      <div className="text-lg font-black">{tx("👨‍👩‍👧 Tài khoản gia đình")}</div>
+      <div className="mt-2 text-sm">{tx("Đăng nhập:")} <b>{s.email}</b></div>
+      <div className="text-sm">{tx("Gia đình:")} <b>{s.family?.name}</b></div>
       <div className="mt-3 rounded-2xl bg-[var(--cl)] p-3">
-        <div className="text-sm font-bold">Mã mời cho bố/mẹ còn lại</div>
+        <div className="text-sm font-bold">{tx("Mã mời cho bố/mẹ còn lại")}</div>
         <div className="flex items-center gap-3">
           <span className="flex-1 text-3xl font-black tracking-[.3em]">{s.family?.invite_code}</span>
-          <Btn tone="soft" className="bg-white!" onClick={async () => { try { await navigator.clipboard.writeText(s.family?.invite_code ?? ''); setCopied(true) } catch { /* */ } }}>{copied ? 'Đã chép' : 'Chép'}</Btn>
+          <Btn tone="soft" className="bg-white!" onClick={async () => { try { await navigator.clipboard.writeText(s.family?.invite_code ?? ''); setCopied(true) } catch { /* */ } }}>{copied ? tx('Đã chép') : tx('Chép')}</Btn>
         </div>
-        <p className="mt-1 text-xs text-ink/60">Người kia tạo tài khoản riêng, chọn „Tham gia gia đình đã có“ và nhập mã này. Chỉ đưa mã cho người trong nhà.</p>
+        <p className="mt-1 text-xs text-ink/60">{tx("Người kia tạo tài khoản riêng, chọn „Tham gia gia đình đã có“ và nhập mã này. Chỉ đưa mã cho người trong nhà.")}</p>
       </div>
-      {s.pending.length > 0 && <p className="mt-2 text-sm text-amber-700">⏳ {s.pending.length} kết quả chờ gửi (đang mất mạng) – sẽ tự gửi khi có mạng.</p>}
+      {s.pending.length > 0 && <p className="mt-2 text-sm text-amber-700">⏳ {tx('{0} kết quả chờ gửi (đang mất mạng) – sẽ tự gửi khi có mạng.', s.pending.length)}</p>}
       <div className="mt-3 grid gap-2 sm:grid-cols-2">
-        <Btn tone="soft" onClick={() => setState((x) => ({ ...x, overlay: 'password' }))}>🔑 Đổi mật khẩu</Btn>
-        <Btn tone="soft" onClick={() => void signOut()}>Đăng xuất</Btn>
+        <Btn tone="soft" onClick={() => setState((x) => ({ ...x, overlay: 'password' }))}>{tx("🔑 Đổi mật khẩu")}</Btn>
+        <Btn tone="soft" onClick={() => void signOut()}>{tx("Đăng xuất")}</Btn>
       </div>
       <DeleteAccount />
     </Card>
@@ -505,17 +507,17 @@ function StudentCard({ st }: { st: Student }) {
   }
   return (
     <Card className={`tone-${st.grade}`}>
-      <label className="block text-sm font-bold text-ink/60" htmlFor={`n-${st.id}`}>Tên hiển thị</label>
+      <label className="block text-sm font-bold text-ink/60" htmlFor={`n-${st.id}`}>{tx("Tên hiển thị")}</label>
       <input id={`n-${st.id}`} value={name} maxLength={30} onChange={(e) => setName(e.target.value)} onBlur={() => name.trim() && name !== st.name && void upd({ name: name.trim() })}
         className="mt-1 h-12 w-full rounded-xl border-2 border-ink/15 px-3 text-base font-bold focus:border-[var(--c)] focus:outline-none" />
-      <div className="mt-3 text-sm font-bold text-ink/60">Lớp</div>
+      <div className="mt-3 text-sm font-bold text-ink/60">{tx("Lớp")}</div>
       <div className="mt-1 grid grid-cols-5 gap-2">
         {GRADES.map((g) => (
-          <button key={g} onClick={() => (g > 5 && !entitlements(s).upper ? setMsg('Lớp 6–9 đang khóa – cần chủ app duyệt.') : void upd({ grade: g }))}
-            className={`h-11 flex-1 rounded-xl text-sm font-black ${st.grade === g ? 'bg-[var(--c)] text-white' : 'bg-[var(--cl)]'} ${g > 5 && !entitlements(s).upper ? 'opacity-50' : ''}`}>{g > 5 && !entitlements(s).upper ? '🔒 ' : ''}Lớp {g}</button>
+          <button key={g} onClick={() => (g > 5 && !entitlements(s).upper ? setMsg(tx('Lớp 6–9 đang khóa – cần chủ app duyệt.')) : void upd({ grade: g }))}
+            className={`h-11 flex-1 rounded-xl text-sm font-black ${st.grade === g ? 'bg-[var(--c)] text-white' : 'bg-[var(--cl)]'} ${g > 5 && !entitlements(s).upper ? 'opacity-50' : ''}`}>{g > 5 && !entitlements(s).upper ? '🔒 ' : ''}{tx('Lớp {0}', g)}</button>
         ))}
       </div>
-      <div className="mt-3 text-sm font-bold text-ink/60">Hình đại diện</div>
+      <div className="mt-3 text-sm font-bold text-ink/60">{tx("Hình đại diện")}</div>
       <div className="mt-1 flex flex-wrap gap-1">
         {AVATARS.map((av) => (
           <button key={av} onClick={() => void upd({ avatar: av })} className={`size-11 rounded-xl text-2xl ${st.avatar === av ? 'bg-[var(--cl)] ring-2 ring-[var(--c)]' : ''}`}>{av}</button>
@@ -523,17 +525,17 @@ function StudentCard({ st }: { st: Student }) {
       </div>
       {cloud && (
         <>
-          <div className="mt-4 text-sm font-bold text-ink/60">Mã PIN của bé: {st.hasPin ? '🔒 đã đặt' : 'chưa đặt'}</div>
+          <div className="mt-4 text-sm font-bold text-ink/60">{tx("Mã PIN của bé:")} {st.hasPin ? tx('🔒 đã đặt') : tx('chưa đặt')}</div>
           <div className="mt-1 flex gap-2">
-            <input inputMode="numeric" maxLength={4} placeholder="4 số" value={pin} onChange={(e) => setPinV(e.target.value.replace(/\D/g, ''))}
-              className="h-12 w-28 rounded-xl border-2 border-ink/15 px-3 text-center text-base font-bold tracking-widest focus:border-[var(--c)] focus:outline-none" aria-label="PIN mới" />
-            <Btn tone="soft" disabled={pin.length !== 4} onClick={async () => { try { await setPin(st.id, pin); setPinV(''); setMsg('Đã lưu PIN mới.') } catch (e) { setMsg(viError(e)) } }}>Lưu PIN</Btn>
-            {st.hasPin && <Btn tone="ghost" onClick={async () => { try { await setPin(st.id, ''); setMsg('Đã bỏ PIN.') } catch (e) { setMsg(viError(e)) } }}>Bỏ PIN</Btn>}
+            <input inputMode="numeric" maxLength={4} placeholder={tx("4 số")} value={pin} onChange={(e) => setPinV(e.target.value.replace(/\D/g, ''))}
+              className="h-12 w-28 rounded-xl border-2 border-ink/15 px-3 text-center text-base font-bold tracking-widest focus:border-[var(--c)] focus:outline-none" aria-label={tx("PIN mới")} />
+            <Btn tone="soft" disabled={pin.length !== 4} onClick={async () => { try { await setPin(st.id, pin); setPinV(''); setMsg(tx('Đã lưu PIN mới.')) } catch (e) { setMsg(viError(e)) } }}>{tx("Lưu PIN")}</Btn>
+            {st.hasPin && <Btn tone="ghost" onClick={async () => { try { await setPin(st.id, ''); setMsg(tx('Đã bỏ PIN.')) } catch (e) { setMsg(viError(e)) } }}>{tx("Bỏ PIN")}</Btn>}
           </div>
           <div className="mt-4">
             {del
-              ? <Btn className="bg-rose-600! shadow-none!" onClick={async () => { try { await deleteStudent(st.id) } catch (e) { setMsg(viError(e)) } }}>Chắc chắn xoá {st.name} và toàn bộ điểm?</Btn>
-              : <Btn tone="ghost" onClick={() => setDel(true)}>Xoá hồ sơ bé này</Btn>}
+              ? <Btn className="bg-rose-600! shadow-none!" onClick={async () => { try { await deleteStudent(st.id) } catch (e) { setMsg(viError(e)) } }}>{tx('Chắc chắn xoá {0} và toàn bộ điểm?', st.name)}</Btn>
+              : <Btn tone="ghost" onClick={() => setDel(true)}>{tx("Xoá hồ sơ bé này")}</Btn>}
           </div>
         </>
       )}

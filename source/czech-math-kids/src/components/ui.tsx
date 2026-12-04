@@ -2,6 +2,7 @@ import { useEffect, useState, type ReactNode } from 'react'
 import { speakCs } from '../engine/speech'
 import type { Bi, Visual } from '../types'
 import { useStore } from '../store/progress'
+import { setLang, tx, uiLang } from '../i18n'
 
 // Đọc to bằng giọng tiếng Séc. Nếu máy thiếu giọng Séc → hiện hướng dẫn cài.
 export const say = (text: string, quiet = false, lang: 'cs' | 'en' | 'de' = 'cs') => {
@@ -26,17 +27,17 @@ export function VoiceNotice() {
   if (!r) return null
   return (
     <div className="fixed inset-x-3 bottom-[max(12px,env(safe-area-inset-bottom))] z-50 mx-auto max-w-lg rounded-3xl bg-ink p-5 text-white shadow-2xl pop" role="dialog">
-      <div className="text-lg font-black">🔇 Máy chưa có giọng đọc tiếng Séc</div>
+      <div className="text-lg font-black">{tx("🔇 Máy chưa có giọng đọc tiếng Séc")}</div>
       {r === 'unsupported' ? (
-        <p className="mt-2">Trình duyệt này không hỗ trợ đọc to. Hãy mở app bằng Safari (iPhone/iPad) hoặc Chrome.</p>
+        <p className="mt-2">{tx("Trình duyệt này không hỗ trợ đọc to. Hãy mở app bằng Safari (iPhone/iPad) hoặc Chrome.")}</p>
       ) : (
         <ol className="mt-2 list-decimal space-y-1 pl-5">
-          <li>Mở <b>Cài đặt</b> → <b>Trợ năng</b> → <b>Nội dung được đọc</b> → <b>Giọng nói</b>.</li>
-          <li>Chọn <b>Tiếng Séc</b> → tải giọng <b>Zuzana</b>.</li>
-          <li>Tắt hẳn app rồi mở lại.</li>
+          <li>{tx("Mở")} <b>{tx("Cài đặt")}</b> → <b>{tx("Trợ năng")}</b> → <b>{tx("Nội dung được đọc")}</b> → <b>{tx("Giọng nói")}</b>.</li>
+          <li>{tx("Chọn")} <b>{tx("Tiếng Séc")}</b> {tx("→ tải giọng")} <b>Zuzana</b>.</li>
+          <li>{tx("Tắt hẳn app rồi mở lại.")}</li>
         </ol>
       )}
-      <button onClick={() => setR(null)} className="mt-4 h-12 w-full rounded-2xl bg-white font-black text-ink">Đã hiểu</button>
+      <button onClick={() => setR(null)} className="mt-4 h-12 w-full rounded-2xl bg-white font-black text-ink">{tx("Đã hiểu")}</button>
     </div>
   )
 }
@@ -236,4 +237,14 @@ function Passage({ v }: { v: Extract<Visual, { type: 'text' }> }) {
       {showVi && <p className="mt-2 border-t border-ink/10 pt-2 text-[17px] text-vi" lang="vi">{v.vi}</p>}
     </div>
   )
+}
+
+// Chọn ngôn ngữ giao diện (lưu trên máy, tải lại trang)
+export function LangSwitch({ compact = false }: { compact?: boolean }) {
+  const cur = uiLang()
+  const opt = (l: 'vi' | 'cs', label: string) => (
+    <button key={l} onClick={() => l !== cur && setLang(l)} aria-pressed={cur === l}
+      className={`rounded-full ${compact ? 'px-3 py-2 text-sm' : 'px-4 py-2'} font-black shadow-sm ${cur === l ? 'bg-[var(--c)] text-white' : 'bg-white'}`}>{label}</button>
+  )
+  return <div className="flex gap-1.5">{opt('cs', compact ? 'CZ' : '🇨🇿 Čeština')}{opt('vi', compact ? 'VI' : '🇻🇳 Tiếng Việt')}</div>
 }

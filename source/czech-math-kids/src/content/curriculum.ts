@@ -81,13 +81,19 @@ export const subjectsFor = (g: Grade) => SUBJECTS.filter((s) => OUTLINE[s.id][g]
 // Tên kỹ năng tiếng Việt cho báo cáo: tên riêng nếu có, nếu không lấy tên bài học
 import { SKILL_VI } from '../store/progress'
 const SKILL_LESSON: Record<string, string> = {}
+const SKILL_LESSON_CS: Record<string, string> = {}
 for (const l of LESSONS)
   for (const lv of ['easy', 'medium', 'hard'] as const)
     for (let i = 0; i < 25; i++) {
       const sk = l.gen(lv, Math.random).skill
       SKILL_LESSON[sk] ??= l.title.vi
+      SKILL_LESSON_CS[sk] ??= l.title.cs
     }
+const PREFIX_CS: Record<string, string> = {}
 const prefix = (sk: string) => sk.split('-').slice(0, 2).join('-')
 const SKILL_PREFIX: Record<string, string> = {}
 for (const [sk, t] of Object.entries(SKILL_LESSON)) SKILL_PREFIX[prefix(sk)] ??= t
+for (const [sk, t] of Object.entries(SKILL_LESSON_CS)) PREFIX_CS[prefix(sk)] ??= t
+// tên kỹ năng tiếng Séc (theo tên bài) cho giao diện tiếng Séc
+export const skillNameCs = (sk: string) => SKILL_LESSON_CS[sk] ?? PREFIX_CS[prefix(sk)] ?? sk
 export const skillName = (sk: string) => SKILL_VI[sk] ?? SKILL_LESSON[sk] ?? SKILL_PREFIX[prefix(sk)] ?? sk
