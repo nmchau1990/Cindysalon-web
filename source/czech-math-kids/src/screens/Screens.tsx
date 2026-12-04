@@ -11,6 +11,8 @@ import { listCzechVoices, setPreferredVoice } from '../engine/speech'
 import { APP_VERSION } from '../store/progress'
 import { useEffect } from 'react'
 
+const LV_VI: Record<string, string> = { easy: 'dễ', medium: 'trung bình', hard: 'khó', mix: 'trộn' }
+
 const GRADE_CS: Record<Grade, string> = { 1: '1. třída', 2: '2. třída', 3: '3. třída', 4: '4. třída', 5: '5. třída' }
 
 // ---------- Thanh trên cùng ----------
@@ -24,7 +26,7 @@ export function TopBar({ student, onHome, right }: { student?: Student; onHome?:
             <span className="grid size-10 place-items-center rounded-full bg-[var(--cl)] text-2xl">{student?.avatar ?? '🏠'}</span>
             <span className="font-extrabold">{student?.name ?? 'Domů'}</span>
           </button>
-        ) : <span className="text-xl font-black">Czech Math Kids</span>}
+        ) : <span className="text-xl font-black">Czech Kids</span>}
         <span className="flex-1" />
         {student && <span className="rounded-full bg-white px-3 py-2 font-black shadow">⭐ {stars(s, student.id)}</span>}
         <button
@@ -45,7 +47,7 @@ export function PickStudent({ onPick, onParent }: { onPick: (id: string) => void
   return (
     <div className="mx-auto max-w-4xl px-4 pb-12 pt-[max(env(safe-area-inset-top),24px)]">
       <div className="py-6">
-        <div className="text-sm font-black uppercase tracking-wide text-ink/50">Czech Math Kids</div>
+        <div className="text-sm font-black uppercase tracking-wide text-ink/50">Czech Kids</div>
         <T big bi={{ cs: 'Kdo se bude dnes učit?', vi: 'Hôm nay ai học nào?' }} className="mt-1" />
       </div>
       <div className="grid gap-4 sm:grid-cols-3">
@@ -271,7 +273,7 @@ export function StudentReport({ st, src }: { st: Student; src?: State }) {
             {tests.map((t, k) => (
               <li key={k} className="flex items-center gap-2">
                 <span className={`grid size-8 place-items-center rounded-full font-black text-white ${t.znamka! <= 2 ? 'bg-emerald-500' : t.znamka === 3 ? 'bg-amber-500' : 'bg-rose-500'}`}>{t.znamka}</span>
-                <span className="flex-1">{t.lessonId.startsWith('all:') ? `Tổng hợp ${t.lessonId.includes('czech') ? 'tiếng Séc' : 'toán'}` : lessonById(t.lessonId)?.title.vi} · {t.correct}/{t.total}</span>
+                <span className="flex-1">{t.lessonId.startsWith('all:') ? `Tổng hợp ${SUBJECTS.find((x) => x.id === t.lessonId.split(':')[1])?.vi ?? ''}` : lessonById(t.lessonId)?.title.vi} · {t.correct}/{t.total}{LV_VI[t.level] ? ` · ${LV_VI[t.level]}` : ''}</span>
                 <span className="text-ink/50">{new Date(t.at).toLocaleDateString('vi-VN')}</span>
               </li>
             ))}

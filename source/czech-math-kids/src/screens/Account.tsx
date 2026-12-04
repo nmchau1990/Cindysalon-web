@@ -28,7 +28,7 @@ export function Welcome() {
     <Shell>
       <div className="text-center">
         <img src="./icon.svg" alt="" className="mx-auto size-24 rounded-3xl shadow-lg" />
-        <h1 className="mt-4 text-3xl font-black">Czech Math Kids</h1>
+        <h1 className="mt-4 text-3xl font-black">Czech Kids</h1>
         <p className="mt-1 text-ink/70">Toán và tiếng Séc lớp 1–5, song ngữ Séc – Việt cho con và bố mẹ.</p>
       </div>
       <div className="mt-8 grid gap-3">

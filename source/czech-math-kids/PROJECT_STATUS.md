@@ -4,7 +4,12 @@ Cập nhật: 04/12/2026 · Project ID: EDU-001 (thuộc MASTER AI)
 
 ## Trạng thái: Giai đoạn 1 (MVP) – ĐANG CHẠY THẬT
 
-Địa chỉ: https://cindysalon.at/math/ (thư mục /math trong repo nmchau1990/Cindysalon-web, GitHub Pages; Google được phép tìm thấy theo ý sếp)
+Địa chỉ: https://cindysalon.at/hoc/ (thư mục /hoc trong repo nmchau1990/Cindysalon-web, GitHub Pages; Google được phép tìm thấy theo ý sếp)
+
+### Bản 2.0 (04/12/2026) – địa chỉ mới, chọn độ khó bài kiểm tra
+- Địa chỉ mới: https://cindysalon.at/hoc/ (link cũ /math tự chuyển sang). Tên app: Czech Kids. Dữ liệu và tài khoản giữ nguyên.
+- Bài kiểm tra: chọn độ khó Dễ / Trung bình / Khó / Trộn ngay đầu màn hình; báo cáo bố mẹ ghi độ khó từng bài.
+- Việc sếp cần làm: Supabase → Authentication → URL Configuration → đổi Site URL thành https://cindysalon.at/hoc/.
 
 ### Bản 1.9 (04/12/2026) – đủ các môn
 - Prvouka lớp 1–3: 12 bài (gia đình, trường, mùa, an toàn 150/155/158/112, cơ thể, động vật, cây, tháng, Séc, bản đồ, thiên nhiên, sức khỏe).
@@ -23,7 +28,7 @@ Cập nhật: 04/12/2026 · Project ID: EDU-001 (thuộc MASTER AI)
 - Supabase project master-ai (dùng chung, bảng tiền tố cmk_: families, members, students, attempts). RLS: mỗi gia đình chỉ đọc/ghi dữ liệu của mình; đã kiểm tra bằng 2 gia đình giả (B không thấy A, không thấy bảng MASTER AI).
 - Phụ huynh: email + mật khẩu. Tạo gia đình hoặc tham gia bằng mã mời 6 ký tự. Bé: chọn tên + PIN 4 số (lưu mã hoá bcrypt, kiểm tra trên máy chủ).
 - Đồng bộ điểm giữa các máy; mất mạng thì xếp hàng chờ gửi. Chế độ „Dùng thử“ không cần tài khoản vẫn giữ; dữ liệu dùng thử chuyển lên tài khoản được.
-- Việc sếp cần làm trên Supabase: tắt „Confirm email“ (email mặc định của Supabase chỉ gửi được cho thành viên tổ chức) và đặt Site URL = https://cindysalon.at/math/.
+- Việc sếp cần làm trên Supabase: tắt „Confirm email“ (email mặc định của Supabase chỉ gửi được cho thành viên tổ chức) và đặt Site URL = https://cindysalon.at/hoc/.
 - Chưa có: quên mật khẩu qua email (cần dịch vụ gửi email riêng), xoá tài khoản tự phục vụ.
 
 ### Bản 1.5 (04/12/2026) – đủ chương trình
@@ -74,7 +79,7 @@ Cập nhật: 04/12/2026 · Project ID: EDU-001 (thuộc MASTER AI)
 - Nội dung chương trình: RVP ZV chỉ quy định đầu ra cuối lớp 3 và cuối lớp 5; thứ tự bài cần đối chiếu bộ sách của trường.
 
 ## Nơi lưu
-- App chạy: thư mục `/math` trong repo GitHub nmchau1990/Cindysalon-web (GitHub Pages → cindysalon.at/math).
+- App chạy: thư mục `/hoc` trong repo GitHub nmchau1990/Cindysalon-web (GitHub Pages → cindysalon.at/hoc; /math tự chuyển sang /hoc).
 - Mã nguồn: `source/czech-math-kids/` trong cùng repo. Mỗi lần sửa app, cập nhật cả hai.
 
 ## Kiến trúc

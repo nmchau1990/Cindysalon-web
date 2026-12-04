@@ -24,7 +24,7 @@ export const viError = (e: unknown): string => {
 
 // ---- đăng ký / đăng nhập ----
 export const signUp = async (email: string, password: string) => {
-  const { data, error } = await sb.auth.signUp({ email, password, options: { emailRedirectTo: 'https://cindysalon.at/math/' } })
+  const { data, error } = await sb.auth.signUp({ email, password, options: { emailRedirectTo: 'https://cindysalon.at/hoc/' } })
   if (error) throw error
   return { needsConfirm: !data.session }
 }

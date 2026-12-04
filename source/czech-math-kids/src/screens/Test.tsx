@@ -8,8 +8,17 @@ import { Btn, CHOICE_CLS, Card, SpeakBtn, T, VisualView, choiceLen } from '../co
 
 type Q = { ex: Exercise; lesson: Lesson }
 
-const buildTest = (pool: Lesson[], n: number): Q[] => {
-  const plan: Level[] = Array.from({ length: n }, (_, i) => (i < n * 0.3 ? 'easy' : i < n * 0.7 ? 'medium' : 'hard'))
+type Diff = Level | 'mix'
+const DIFFS: { id: Diff; icon: string; cs: string; vi: string }[] = [
+  { id: 'easy', icon: '🌱', cs: 'Lehký', vi: 'Dễ' },
+  { id: 'medium', icon: '⭐', cs: 'Střední', vi: 'Trung bình' },
+  { id: 'hard', icon: '🚀', cs: 'Těžký', vi: 'Khó' },
+  { id: 'mix', icon: '🎲', cs: 'Mix', vi: 'Trộn cả 3' },
+]
+
+const buildTest = (pool: Lesson[], n: number, diff: Diff): Q[] => {
+  const plan: Level[] = Array.from({ length: n }, (_, i) =>
+    diff !== 'mix' ? diff : i < n * 0.3 ? 'easy' : i < n * 0.7 ? 'medium' : 'hard')
   const out: Q[] = []
   const seen = new Set<string>()
   let guard = 0
@@ -35,7 +44,8 @@ const mmss = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, 
 export function TestTab({ lesson, gradeLessons, student }: { lesson: Lesson; gradeLessons: Lesson[]; student: Student }) {
   const [minutes, setMinutes] = useState(15)
   const [scope, setScope] = useState<'lesson' | 'grade'>('lesson')
-  const [run, setRun] = useState<null | { qs: Q[]; min: number; scope: 'lesson' | 'grade' }>(null)
+  const [diff, setDiff] = useState<Diff>('medium')
+  const [run, setRun] = useState<null | { qs: Q[]; min: number; scope: 'lesson' | 'grade'; diff: Diff }>(null)
 
   if (run)
     return <TestRun key={run.qs.length + run.min} {...run} lesson={lesson} student={student} onNew={() => setRun(null)} />
@@ -43,6 +53,20 @@ export function TestTab({ lesson, gradeLessons, student }: { lesson: Lesson; gra
   const n = TEST_LENGTHS.find((t) => t.min === minutes)!.n
   return (
     <div className="grid gap-4">
+      <div>
+        <T bi={{ cs: 'Obtížnost', vi: 'Độ khó – bố mẹ chọn cho con' }} className="mb-2 font-black" />
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+          {DIFFS.map((d) => (
+            <button key={d.id} onClick={() => setDiff(d.id)} aria-pressed={diff === d.id}
+              className={`rounded-2xl p-3 text-center ${diff === d.id ? 'bg-[var(--c)] text-white' : 'bg-white'}`}>
+              <span className="block text-2xl">{d.icon}</span>
+              <span className="block font-black">{d.cs}</span>
+              <span className="block text-sm font-bold opacity-80">{d.vi}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+
       <Card>
         <T bi={{ cs: 'Písemná práce', vi: 'Bài kiểm tra' }} className="text-xl font-black" />
         <T bi={{ cs: 'Během testu se nic neopravuje. Na konci klepni na „Odeslat“ a dostaneš známku 1–5.', vi: 'Trong lúc làm không báo đúng sai. Làm xong bấm „Odeslat“ (Nộp bài) để chấm điểm theo thang 1–5 của Séc. Nộp rồi thì không sửa được.' }} className="mt-2" />
@@ -74,7 +98,7 @@ export function TestTab({ lesson, gradeLessons, student }: { lesson: Lesson; gra
         </div>
       </div>
 
-      <Btn className="w-full" onClick={() => setRun({ qs: buildTest(scope === 'lesson' ? [lesson] : gradeLessons, n), min: minutes, scope })}>
+      <Btn className="w-full" onClick={() => setRun({ qs: buildTest(scope === 'lesson' ? [lesson] : gradeLessons, n, diff), min: minutes, scope, diff })}>
         <T bi={{ cs: '▶ Začít test', vi: 'Bắt đầu làm bài' }} />
       </Btn>
 
@@ -98,7 +122,7 @@ export function TestTab({ lesson, gradeLessons, student }: { lesson: Lesson; gra
   )
 }
 
-function TestRun({ qs, min, scope, lesson, student, onNew }: { qs: Q[]; min: number; scope: 'lesson' | 'grade'; lesson: Lesson; student: Student; onNew: () => void }) {
+function TestRun({ qs, min, scope, diff, lesson, student, onNew }: { qs: Q[]; min: number; scope: 'lesson' | 'grade'; diff: Diff; lesson: Lesson; student: Student; onNew: () => void }) {
   const [vals, setVals] = useState<string[][]>(() => qs.map((q) => (q.ex.fields ?? [{}]).map(() => '')))
   const [left, setLeft] = useState(min * 60)
   const [done, setDone] = useState(false)
@@ -116,7 +140,7 @@ function TestRun({ qs, min, scope, lesson, student, onNew }: { qs: Q[]; min: num
     setDone(true); setConfirm(false)
     const seconds = Math.round((Date.now() - started.current) / 1000)
     recordAttempt({
-        sid: student.id, lessonId: scope === 'lesson' ? lesson.id : `all:${lesson.subject ?? 'math'}:${student.grade}`, mode: 'test', level: 'mix',
+        sid: student.id, lessonId: scope === 'lesson' ? lesson.id : `all:${lesson.subject ?? 'math'}:${student.grade}`, mode: 'test', level: diff,
         correct, total: qs.length, seconds, at: Date.now(), znamka: zn.z, minutes: min,
         wrong: qs.filter((_, k) => !results[k]).map((q) => q.ex.skill),
       })
