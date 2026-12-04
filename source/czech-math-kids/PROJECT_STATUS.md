@@ -6,6 +6,11 @@ Cập nhật: 04/12/2026 · Project ID: EDU-001 (thuộc MASTER AI)
 
 Địa chỉ: https://cindysalon.at/math/ (thư mục /math trong repo nmchau1990/Cindysalon-web, GitHub Pages; Google được phép tìm thấy theo ý sếp)
 
+### Bản 1.7 (04/12/2026) – tài khoản gốc (quản trị)
+- Tài khoản gốc: cindysalonbeauty@gmail.com (bảng cmk_admins). Quyền CHỈ XEM mọi gia đình; đã kiểm tra: không sửa/xoá được dữ liệu gia đình khác, người thường không gọi được cmk_admin_overview.
+- Màn hình 🛡️ Quản trị (trong Dành cho bố mẹ): tổng số gia đình/học sinh/lượt học, tìm kiếm, xem báo cáo từng bé.
+- Màn hình đăng ký có ghi rõ người quản lý app xem được số liệu học tập.
+
 ### Bản 1.6 (04/12/2026) – Giai đoạn 2: tài khoản gia đình
 - Supabase project master-ai (dùng chung, bảng tiền tố cmk_: families, members, students, attempts). RLS: mỗi gia đình chỉ đọc/ghi dữ liệu của mình; đã kiểm tra bằng 2 gia đình giả (B không thấy A, không thấy bảng MASTER AI).
 - Phụ huynh: email + mật khẩu. Tạo gia đình hoặc tham gia bằng mã mời 6 ký tự. Bé: chọn tên + PIN 4 số (lưu mã hoá bcrypt, kiểm tra trên máy chủ).

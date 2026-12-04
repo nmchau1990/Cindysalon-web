@@ -9,6 +9,7 @@ import { VoiceNotice } from './components/ui'
 import { setPreferredVoice } from './engine/speech'
 import { FamilySetup, KidPin, KidsSetup, Welcome } from './screens/Account'
 import { loadAll } from './store/cloud'
+import { AdminView } from './screens/Admin'
 
 type View =
   | { v: 'pick' }
@@ -19,6 +20,7 @@ type View =
   | { v: 'gate' }
   | { v: 'parent' }
   | { v: 'settings' }
+  | { v: 'admin' }
 
 export default function App() {
   const s = useStore()
@@ -56,7 +58,8 @@ export default function App() {
       </div>
     )
   else if (view.v === 'gate') body = <><TopBar onHome={() => go({ v: 'pick' })} /><ParentGate onOk={() => go({ v: 'parent' })} /></>
-  else if (view.v === 'parent') body = <><TopBar onHome={() => go({ v: 'pick' })} /><ParentDashboard onSettings={() => go({ v: 'settings' })} /></>
+  else if (view.v === 'parent') body = <><TopBar onHome={() => go({ v: 'pick' })} /><ParentDashboard onSettings={() => go({ v: 'settings' })} onAdmin={() => go({ v: 'admin' })} /></>
+  else if (view.v === 'admin') body = <><TopBar onHome={() => go({ v: 'parent' })} /><AdminView /></>
   else if (view.v === 'settings') body = <><TopBar onHome={() => go({ v: 'parent' })} /><Settings /></>
   else body = <PickStudent onPick={pick} onParent={() => go({ v: 'gate' })} />
 

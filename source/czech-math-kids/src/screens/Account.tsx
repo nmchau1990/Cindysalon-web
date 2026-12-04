@@ -42,6 +42,7 @@ export function Welcome() {
           <li>Bố mẹ đăng nhập bằng email. Các con không cần email – mỗi bé chọn tên mình và nhập mã PIN 4 số.</li>
           <li>Điểm số đồng bộ giữa điện thoại, iPad và máy tính.</li>
           <li>Mỗi gia đình chỉ thấy dữ liệu của nhà mình.</li>
+          <li>Người quản lý app có thể xem số liệu học tập (tên gọi, lớp, điểm) để hỗ trợ và cải thiện bài học – không sửa, không chia sẻ cho ai.</li>
         </ul>
       </Card>
     </Shell>

@@ -2,7 +2,7 @@ import { useState, type ReactNode } from 'react'
 import type { Grade, Subject } from '../types'
 import { LESSONS, OUTLINE, SUBJECTS, lessonById, skillName } from '../content/curriculum'
 import {
-  BADGES, DAILY_GOAL, dayKey, lessonStats, mine, resetAll, setState, stars, streak, todayCorrect, useStore, type Student,
+  BADGES, DAILY_GOAL, dayKey, type State, lessonStats, mine, resetAll, setState, stars, streak, todayCorrect, useStore, type Student,
 } from '../store/progress'
 import { Bar, Btn, Card, Keypad, T, say } from '../components/ui'
 import { AVATARS, StudentForm } from './Account'
@@ -188,12 +188,13 @@ export function ParentGate({ onOk }: { onOk: () => void }) {
 }
 
 const DAY = 864e5
-export function ParentDashboard({ onSettings }: { onSettings: () => void }) {
+export function ParentDashboard({ onSettings, onAdmin }: { onSettings: () => void; onAdmin: () => void }) {
   const s = useStore()
   return (
     <div className="tone-p mx-auto max-w-5xl px-4 pb-12">
       <div className="flex flex-wrap items-end gap-3 pt-2">
         <h1 className="flex-1 text-3xl font-black">Báo cáo học tập</h1>
+        {s.isAdmin && <Btn tone="soft" onClick={onAdmin}>🛡️ Quản trị</Btn>}
         <Btn tone="soft" onClick={onSettings}>⚙️ Cài đặt</Btn>
       </div>
       <p className="mt-1 text-ink/70">Số liệu lưu trên thiết bị này. Khi có tài khoản (giai đoạn 2), mọi máy sẽ dùng chung dữ liệu.</p>
@@ -204,8 +205,9 @@ export function ParentDashboard({ onSettings }: { onSettings: () => void }) {
   )
 }
 
-function StudentReport({ st }: { st: Student }) {
-  const s = useStore()
+export function StudentReport({ st, src }: { st: Student; src?: State }) {
+  const store = useStore()
+  const s = src ?? store
   const a = mine(s, st.id)
   const total = a.reduce((n, x) => n + x.total, 0)
   const correct = a.reduce((n, x) => n + x.correct, 0)

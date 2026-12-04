@@ -55,9 +55,17 @@ const toRow = (a: Attempt) => ({
 export const loadAll = async () => {
   const { data: u } = await sb.auth.getUser()
   if (!u.user) return false
-  const { data: fams, error } = await sb.from('cmk_families').select('id,name,invite_code').order('created_at').limit(1)
+  // gia đình của chính mình (qua bảng thành viên – quản trị viên xem được mọi gia đình nên không lấy thẳng)
+  const { data: mem, error } = await sb.from('cmk_members').select('family_id, created_at').eq('user_id', u.user.id).order('created_at').limit(1)
   if (error) throw error
-  const family = (fams?.[0] as Family) ?? null
+  let family: Family | null = null
+  if (mem?.[0]) {
+    const f = await sb.from('cmk_families').select('id,name,invite_code').eq('id', mem[0].family_id).single()
+    if (f.error) throw f.error
+    family = f.data as Family
+  }
+  const adm = await sb.rpc('cmk_is_admin')
+  const isAdmin = adm.data === true
   let students: Student[] = [], attempts: Attempt[] = []
   if (family) {
     const st = await sb.from('cmk_students').select('id,name,grade,avatar,pin_hash').eq('family_id', family.id).order('created_at')
@@ -70,7 +78,7 @@ export const loadAll = async () => {
       attempts = (at.data as AttemptRow[]).map(toAttempt)
     }
   }
-  setState((s) => ({ ...s, mode: 'cloud', email: u.user!.email, family, students, attempts: [...attempts, ...(s.mode === 'cloud' ? s.pending : [])] }))
+  setState((s) => ({ ...s, mode: 'cloud', email: u.user!.email, isAdmin, family, students, attempts: [...attempts, ...(s.mode === 'cloud' ? s.pending : [])] }))
   await flushPending()
   return true
 }
@@ -155,4 +163,24 @@ export const importLocal = async () => {
     if (error) throw error
   }
   await loadAll()
+}
+
+// ---- quản trị viên: chỉ xem ----
+export type FamilyOverview = { family_id: string; family_name: string; created_at: string; parents: string[]; students: number; attempts: number; last_activity: string | null }
+export const adminOverview = async () => {
+  const { data, error } = await sb.rpc('cmk_admin_overview')
+  if (error) throw error
+  return data as FamilyOverview[]
+}
+export const adminFamily = async (familyId: string) => {
+  const st = await sb.from('cmk_students').select('id,name,grade,avatar,pin_hash').eq('family_id', familyId).order('created_at')
+  if (st.error) throw st.error
+  const students = (st.data as StudentRow[]).map(toStudent)
+  let attempts: Attempt[] = []
+  if (students.length) {
+    const at = await sb.from('cmk_attempts').select('student_id,lesson_id,mode,level,correct,total,seconds,at,wrong,znamka,minutes').in('student_id', students.map((x) => x.id)).order('at').limit(5000)
+    if (at.error) throw at.error
+    attempts = (at.data as AttemptRow[]).map(toAttempt)
+  }
+  return { students, attempts }
 }
