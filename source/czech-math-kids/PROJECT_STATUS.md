@@ -15,6 +15,8 @@ Cập nhật: 04/12/2026 · Project ID: EDU-001 (thuộc MASTER AI)
 - File „Czech Kids - kontrola uloh.xlsx“: 3 064 câu hỏi cho giáo viên Séc rà soát.
 - 2.5.1: đồng hồ bài kiểm tra ghim cuối màn hình, đỏ khi còn < 5 phút.
 - 2.5.2: rà toàn bộ ngân hàng câu hỏi (≈3 600 câu). Chấm ô nhập nhận nhiều cách ghi đúng (Rozlož číslo 3/1/9 hoặc 300/10/9; 2,50 = 2,5; gõ kèm đơn vị; phân số bằng nhau ở lớp 4–5). Sửa ngữ pháp số đếm Séc và vài câu khó hiểu. Thanh giờ đổi màu xanh → vàng → cam → đỏ. Đề kiểm tra/thi thử tránh câu đã ra gần đây (lưu 400 câu/bé trên máy). Test tự động audit.test.ts chặn câu lỗi/mơ hồ.
+- 2.5.3: Báo cáo bố mẹ – „📚 Đánh giá từng môn“ (xếp loại Giỏi/Khá/Trung bình/Cần ôn theo tỉ lệ đúng 20 lượt gần nhất, điểm kiểm tra TB, số chủ đề vững, xu hướng, bài nên ôn) và „📊 Lịch sử bài kiểm tra“ (biểu đồ % đúng theo thời gian, lọc theo môn, tiến bộ từng bài 4→3→2, danh sách đầy đủ có thời gian làm; thi thử có biểu đồ điểm /50).
+- Nút „🎯 Přijímačky nanečisto“ chuyển lên đầu trang chủ của bé, gọn 1 dòng, hiện cho mọi lớp (lớp 1–3 ghi „lớp 4–9“; vào được đề gym. 8 năm). Trước đây chỉ hiện từ lớp 4 và nằm dưới huy hiệu nên khó thấy. Khóa 🔒 nếu gia đình chưa được mở.
 
 ### Bản 2.4 (04/12/2026) – báo đã duyệt, giữ màn hình sáng
 - Sếp bấm Lưu quyền → app của gia đình đó hiện popup „🎉 Đã được duyệt“ + nút Tải lại trang. App chỉ kiểm tra (30 giây/lần, khi đang mở trên màn hình) lúc gia đình có yêu cầu chờ duyệt; mở app lần sau cũng hiện thông báo nếu đã được duyệt. Chi phí: gói Supabase miễn phí, không giới hạn số lần gọi; mỗi lần ~1 KB.

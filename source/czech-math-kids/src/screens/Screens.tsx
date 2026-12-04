@@ -10,9 +10,9 @@ import { deleteMyAccount, deleteStudent, resetCloudProgress, setPin, signOut, up
 import { listCzechVoices, setPreferredVoice } from '../engine/speech'
 import { APP_VERSION, entitlements, studentLocked } from '../store/progress'
 import { LockCard } from './Lock'
+import { SubjectReview, TestHistory } from './History'
 import { useEffect } from 'react'
 
-const LV_VI: Record<string, string> = { easy: 'dễ', medium: 'trung bình', hard: 'khó', mix: 'trộn' }
 
 const GRADE_CS = (g: Grade) => `${g}. třída`
 
@@ -104,6 +104,15 @@ export function Home({ student, onLesson, onExam }: { student: Student; onLesson
   const subj = SUBJECTS.find((x) => x.id === subject)!
   return (
     <div className="mx-auto max-w-4xl px-4 pb-12">
+      <div className="pt-2" />
+      {onExam && (
+        <button onClick={onExam} className="mb-3 flex w-full items-center gap-3 rounded-2xl border-2 border-[var(--c)] bg-white px-4 py-2.5 text-left shadow-sm">
+          <span className="text-2xl">{entitlements(s).exam ? '🎯' : '🔒'}</span>
+          <span className="min-w-0 flex-1 leading-tight"><span className="block font-black">Přijímačky nanečisto</span>
+            <span className="block truncate text-sm font-bold text-vi">Ôn thi gymnázium / cấp 3{student.grade < 4 ? ' · lớp 4–9' : ' · thi thử /50'}</span></span>
+          <span className="text-xl">›</span>
+        </button>
+      )}
       <div className="grid gap-4 pt-2 md:grid-cols-[1.3fr_1fr]">
         <Card className="bg-[var(--c)]! text-white">
           <div className="text-3xl font-black">Ahoj, {student.name}! 👋</div>
@@ -121,14 +130,6 @@ export function Home({ student, onLesson, onExam }: { student: Student; onLesson
         </Card>
       </div>
 
-      {onExam && student.grade >= 4 && (
-        <button onClick={onExam} className="mt-4 flex w-full items-center gap-4 rounded-3xl border-4 border-[var(--c)] bg-white p-4 text-left shadow">
-          <span className="text-4xl">{entitlements(s).exam ? '🎯' : '🔒'}</span>
-          <span className="flex-1"><span className="block text-xl font-black">Přijímačky nanečisto</span>
-            <span className="block text-[17px] font-bold text-vi">Ôn thi vào gymnázium / cấp 3 – thi thử như thật, chấm điểm /50</span></span>
-          <span className="text-2xl">›</span>
-        </button>
-      )}
 
       {student.grade > 5 && !entitlements(s).upper ? <div className="mt-6"><LockCard kind="upper" /></div> : <>
       <div className="mt-6 flex gap-2 overflow-x-auto pb-2" role="tablist">
@@ -234,8 +235,6 @@ export function StudentReport({ st, src }: { st: Student; src?: State }) {
   const weak = lessons.filter((x) => x.st.total >= 6 && x.st.acc < 0.6)
   const errs = Object.entries(a.flatMap((x) => x.wrong).reduce<Record<string, number>>((m, k) => ((m[k] = (m[k] ?? 0) + 1), m), {}))
     .sort((p, q) => q[1] - p[1]).slice(0, 3)
-  const tests = a.filter((x) => x.znamka).slice(-5).reverse()
-  const exams = a.filter((x) => x.lessonId.startsWith('exam:')).slice(-5).reverse()
   const now = new Date(); now.setHours(0, 0, 0, 0)
   const days = Array.from({ length: 7 }, (_, k) => {
     const d = now.getTime() - (6 - k) * DAY
@@ -282,34 +281,8 @@ export function StudentReport({ st, src }: { st: Student; src?: State }) {
           <ul className="text-sm">{errs.map(([k, n]) => <li key={k}>• {skillName(k)}: sai {n} lần</li>)}</ul>
         ) : <div className="text-sm text-ink/50">Chưa có dữ liệu</div>}
 
-        <div className="mt-4 font-black">Bài kiểm tra gần đây (điểm 1–5)</div>
-        {tests.length ? (
-          <ul className="mt-1 grid gap-1 text-sm">
-            {tests.map((t, k) => (
-              <li key={k} className="flex items-center gap-2">
-                <span className={`grid size-8 place-items-center rounded-full font-black text-white ${t.znamka! <= 2 ? 'bg-emerald-500' : t.znamka === 3 ? 'bg-amber-500' : 'bg-rose-500'}`}>{t.znamka}</span>
-                <span className="flex-1">{t.lessonId.startsWith('all:') ? `Tổng hợp ${SUBJECTS.find((x) => x.id === t.lessonId.split(':')[1])?.vi ?? ''}` : lessonById(t.lessonId)?.title.vi} · {t.correct}/{t.total}{LV_VI[t.level] ? ` · ${LV_VI[t.level]}` : ''}</span>
-                <span className="text-ink/50">{new Date(t.at).toLocaleDateString('vi-VN')}</span>
-              </li>
-            ))}
-          </ul>
-        ) : <div className="text-sm text-ink/50">Chưa làm bài kiểm tra nào</div>}
-
-        {exams.length > 0 && (<>
-          <div className="mt-4 font-black">🎯 Thi thử vào gymnázium / cấp 3 (điểm /50)</div>
-          <ul className="mt-1 grid gap-1 text-sm">
-            {exams.map((t, k) => {
-              const [, id, sub, q] = t.lessonId.split(':')
-              return (
-                <li key={k} className="flex items-center gap-2">
-                  <span className="w-16 font-black tabular-nums">{t.correct}/{t.total}</span>
-                  <span className="flex-1">{sub === 'math' ? 'Toán' : 'Tiếng Séc'} · {id === '4' ? 'cấp 3' : `gymnázium ${id} năm`}{q ? ' · luyện nhanh' : ''}</span>
-                  <span className="text-ink/50">{new Date(t.at).toLocaleDateString('vi-VN')}</span>
-                </li>
-              )
-            })}
-          </ul>
-        </>)}
+        <SubjectReview attempts={a} grade={st.grade} />
+        <TestHistory attempts={a} />
 
         <div className="mt-4 font-black">Câu đúng 7 ngày qua</div>
         <div className="mt-2"><Bars rows={days} /></div>
