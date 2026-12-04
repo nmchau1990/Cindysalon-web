@@ -6,6 +6,13 @@ Cập nhật: 04/12/2026 · Project ID: EDU-001 (thuộc MASTER AI)
 
 Địa chỉ: https://cindysalon.at/math/ (thư mục /math trong repo nmchau1990/Cindysalon-web, GitHub Pages; Google được phép tìm thấy theo ý sếp)
 
+### Bản 1.6 (04/12/2026) – Giai đoạn 2: tài khoản gia đình
+- Supabase project master-ai (dùng chung, bảng tiền tố cmk_: families, members, students, attempts). RLS: mỗi gia đình chỉ đọc/ghi dữ liệu của mình; đã kiểm tra bằng 2 gia đình giả (B không thấy A, không thấy bảng MASTER AI).
+- Phụ huynh: email + mật khẩu. Tạo gia đình hoặc tham gia bằng mã mời 6 ký tự. Bé: chọn tên + PIN 4 số (lưu mã hoá bcrypt, kiểm tra trên máy chủ).
+- Đồng bộ điểm giữa các máy; mất mạng thì xếp hàng chờ gửi. Chế độ „Dùng thử“ không cần tài khoản vẫn giữ; dữ liệu dùng thử chuyển lên tài khoản được.
+- Việc sếp cần làm trên Supabase: tắt „Confirm email“ (email mặc định của Supabase chỉ gửi được cho thành viên tổ chức) và đặt Site URL = https://cindysalon.at/math/.
+- Chưa có: quên mật khẩu qua email (cần dịch vụ gửi email riêng), xoá tài khoản tự phục vụ.
+
 ### Bản 1.5 (04/12/2026) – đủ chương trình
 - 59 bài: Toán 40 bài (lớp 1: 8, lớp 2: 7, lớp 3: 8, lớp 4: 8, lớp 5: 9), Tiếng Séc 19 bài (lớp 1: 3, lớp 2–5: mỗi lớp 4). Không còn chủ đề khóa.
 - Bài mới có ví dụ giải mẫu tự sinh từ bộ câu hỏi (luôn khớp đáp án) + kế hoạch dạy mặc định cho mẹ.
