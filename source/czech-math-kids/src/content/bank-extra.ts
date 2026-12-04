@@ -1,10 +1,69 @@
 // Câu hỏi bổ sung cho các bài kiến thức lớp 1–5, để bài test không lặp lại.
 // Mỗi bài: [Dễ, Trung bình, Nâng cao]. Cùng định dạng Item với bank.ts.
 import type { Item } from './bank'
+import { animalsGen, europeGen, krajeGen, monthsGen, planetsGen } from './gen-items'
 
 type X = [Item[], Item[], Item[]]
 
 export const EXTRA: Record<string, X> = {
+  'v4-kraje': [[], [], [
+    ['Ve kterém kraji je zámek Hluboká?', 'zámek Hluboká nằm ở vùng (kraj) nào?', 'Jihočeský kraj', ['Plzeňský kraj', 'Liberecký kraj'], 'zámek Hluboká: Jihočeský kraj.'],
+    ['Ve kterém kraji je hrad Karlštejn?', 'hrad Karlštejn nằm ở vùng (kraj) nào?', 'Středočeský kraj', ['Královéhradecký kraj', 'Jihomoravský kraj'], 'hrad Karlštejn: Středočeský kraj.'],
+    ['Ve kterém kraji je zámek Lednice?', 'zámek Lednice nằm ở vùng (kraj) nào?', 'Jihomoravský kraj', ['Moravskoslezský kraj', 'Plzeňský kraj'], 'zámek Lednice: Jihomoravský kraj.'],
+    ['Ve kterém kraji je propast Macocha?', 'propast Macocha nằm ở vùng (kraj) nào?', 'Jihomoravský kraj', ['Ústecký kraj', 'Pardubický kraj'], 'propast Macocha: Jihomoravský kraj.'],
+    ['Ve kterém kraji je Pravčická brána?', 'Pravčická brána nằm ở vùng (kraj) nào?', 'Ústecký kraj', ['Olomoucký kraj', 'Středočeský kraj'], 'Pravčická brána: Ústecký kraj.'],
+    ['Ve kterém kraji je Sněžka?', 'Sněžka nằm ở vùng (kraj) nào?', 'Královéhradecký kraj', ['Plzeňský kraj', 'Liberecký kraj'], 'Sněžka: Královéhradecký kraj.'],
+    ['Ve kterém kraji je jezero Lipno?', 'jezero Lipno nằm ở vùng (kraj) nào?', 'Jihočeský kraj', ['Kraj Vysočina', 'Zlínský kraj'], 'jezero Lipno: Jihočeský kraj.'],
+    ['Ve kterém kraji je elektrárna Temelín?', 'elektrárna Temelín nằm ở vùng (kraj) nào?', 'Jihočeský kraj', ['Středočeský kraj', 'Ústecký kraj'], 'elektrárna Temelín: Jihočeský kraj.'],
+    ['Ve kterém kraji je elektrárna Dukovany?', 'elektrárna Dukovany nằm ở vùng (kraj) nào?', 'Kraj Vysočina', ['Liberecký kraj', 'Jihomoravský kraj'], 'elektrárna Dukovany: Kraj Vysočina.'],
+    ['Ve kterém kraji je náměstí v Telči?', 'náměstí v Telči nằm ở vùng (kraj) nào?', 'Kraj Vysočina', ['Zlínský kraj', 'Jihočeský kraj'], 'náměstí v Telči: Kraj Vysočina.'],
+    ['Ve kterém kraji je zámek Litomyšl?', 'zámek Litomyšl nằm ở vùng (kraj) nào?', 'Pardubický kraj', ['Karlovarský kraj', 'Královéhradecký kraj'], 'zámek Litomyšl: Pardubický kraj.'],
+    ['Ve kterém kraji je Štramberk?', 'Štramberk nằm ở vùng (kraj) nào?', 'Moravskoslezský kraj', ['Kraj Vysočina', 'Zlínský kraj'], 'Štramberk: Moravskoslezský kraj.'],
+    ['Ve kterém kraji je hrad Bouzov?', 'hrad Bouzov nằm ở vùng (kraj) nào?', 'Olomoucký kraj', ['Jihočeský kraj', 'Ústecký kraj'], 'hrad Bouzov: Olomoucký kraj.'],
+    ['Ve kterém kraji je zámek Konopiště?', 'zámek Konopiště nằm ở vùng (kraj) nào?', 'Středočeský kraj', ['Královéhradecký kraj', 'Jihomoravský kraj'], 'zámek Konopiště: Středočeský kraj.'],
+    ['Ve kterém kraji je Mariánské Lázně?', 'Mariánské Lázně nằm ở vùng (kraj) nào?', 'Karlovarský kraj', ['Moravskoslezský kraj', 'Plzeňský kraj'], 'Mariánské Lázně: Karlovarský kraj.'],
+    ['Ve kterém kraji je Ještěd?', 'Ještěd nằm ở vùng (kraj) nào?', 'Liberecký kraj', ['Ústecký kraj', 'Kraj Vysočina'], 'Ještěd: Liberecký kraj.'],
+    ['Ve kterém kraji je Velehrad?', 'Velehrad nằm ở vùng (kraj) nào?', 'Zlínský kraj', ['Jihomoravský kraj', 'Středočeský kraj'], 'Velehrad: Zlínský kraj.'],
+    ['Ve kterém kraji je hrad Pernštejn?', 'hrad Pernštejn nằm ở vùng (kraj) nào?', 'Jihomoravský kraj', ['Plzeňský kraj', 'Liberecký kraj'], 'hrad Pernštejn: Jihomoravský kraj.'],
+    ['Ve kterém kraji je Dolní Vítkovice?', 'Dolní Vítkovice nằm ở vùng (kraj) nào?', 'Moravskoslezský kraj', ['Pardubický kraj', 'Olomoucký kraj'], 'Dolní Vítkovice: Moravskoslezský kraj.'],
+    ['Ve kterém kraji je hrad Křivoklát?', 'hrad Křivoklát nằm ở vùng (kraj) nào?', 'Středočeský kraj', ['Moravskoslezský kraj', 'Karlovarský kraj'], 'hrad Křivoklát: Středočeský kraj.'],
+    ['Ve kterém kraji je Lysá hora?', 'Lysá hora nằm ở vùng (kraj) nào?', 'Moravskoslezský kraj', ['Olomoucký kraj', 'Jihočeský kraj'], 'Lysá hora: Moravskoslezský kraj.'],
+    ['Ve kterém kraji je Klínovec?', 'Klínovec nằm ở vùng (kraj) nào?', 'Karlovarský kraj', ['Ústecký kraj', 'Pardubický kraj'], 'Klínovec: Karlovarský kraj.'],
+    ['Ve kterém kraji je zámek Český Krumlov?', 'zámek Český Krumlov nằm ở vùng (kraj) nào?', 'Jihočeský kraj', ['Jihomoravský kraj', 'Moravskoslezský kraj'], 'zámek Český Krumlov: Jihočeský kraj.'],
+  ]],
+  'pr5-space-x': [[
+    ['Kolik hodin má den?', 'Một ngày có bao nhiêu giờ?', '24', ['12', '60'], '24 giờ.'],
+    ['Kolik dní má rok?', 'Một năm có bao nhiêu ngày?', '365 (přestupný 366)', ['100', '52'], '365 ngày, năm nhuận 366.'],
+    ['Kde vychází Slunce?', 'Mặt Trời mọc ở đâu?', 'na východě', ['na západě', 'na severu'], 'Phía đông.'],
+    ['Co je Měsíc v úplňku?', 'Trăng tròn (úplněk) là gì?', 'celý Měsíc je osvětlený', ['Měsíc není vidět', 'je vidět jen půlka'], 'Thấy cả mặt trăng sáng.'],
+    ['Co je nov?', 'Trăng non (nov) là gì?', 'Měsíc není skoro vidět', ['Měsíc je celý', 'Měsíc je červený'], 'Gần như không thấy trăng.'],
+    ['Proč svítí Měsíc?', 'Vì sao Mặt Trăng sáng?', 'odráží světlo Slunce', ['sám hoří', 'svítí jako žárovka'], 'Phản chiếu ánh sáng Mặt Trời.'],
+    ['Čím se díváme na hvězdy?', 'Nhìn sao bằng gì?', 'dalekohledem', ['mikroskopem', 'teploměrem'], 'Kính thiên văn (dalekohled).'],
+    ['Co je astronaut?', 'Phi hành gia là ai?', 'člověk, který letí do vesmíru', ['hvězdář na Zemi', 'pilot letadla'], 'Người bay vào vũ trụ.'],
+  ], [
+    ['Jak se jmenuje vrstva vzduchu kolem Země?', 'Lớp không khí bao quanh Trái Đất gọi là?', 'atmosféra', ['litosféra', 'oběžná dráha'], 'Khí quyển (atmosféra).'],
+    ['Proč na Zemi může žít člověk?', 'Vì sao con người sống được trên Trái Đất?', 'je tu voda, vzduch a vhodná teplota', ['je nejblíž Slunci', 'je největší planeta'], 'Có nước, không khí, nhiệt độ hợp lý.'],
+    ['Co je souhvězdí?', 'Chòm sao là gì?', 'skupina hvězd tvořící obrazec', ['jedna planeta', 'měsíc Jupiteru'], 'Nhóm sao tạo hình.'],
+    ['Které souhvězdí připomíná vůz?', 'Chòm sao nào giống cỗ xe?', 'Velký vůz', ['Orion', 'Štír'], 'Velký vůz (Đại Hùng).'],
+    ['Co je kometa?', 'Sao chổi là gì?', 'těleso z ledu a prachu s ohonem', ['malá hvězda', 'měsíc Marsu'], 'Khối băng, bụi có đuôi.'],
+    ['Co je meteorit?', 'Thiên thạch là gì?', 'kámen z vesmíru, který dopadl na Zemi', ['umělá družice', 'kousek Slunce'], 'Đá từ vũ trụ rơi xuống đất.'],
+    ['Jak se nazývá padající „hvězda“?', '„Sao băng“ gọi là gì?', 'meteor', ['planeta', 'kometa Halley'], 'Sao băng là meteor.'],
+    ['Co je umělá družice?', 'Vệ tinh nhân tạo là gì?', 'přístroj obíhající Zemi', ['měsíc Země', 'hvězda'], 'Thiết bị con người phóng lên quay quanh Trái Đất.'],
+    ['Za jak dlouho oběhne Měsíc Zemi?', 'Mặt Trăng quay quanh Trái Đất mất bao lâu?', 'asi za měsíc', ['za den', 'za rok'], 'Khoảng 27–29 ngày.'],
+  ], [
+    ['Jak daleko je Měsíc od Země?', 'Mặt Trăng cách Trái Đất bao xa?', 'asi 384 000 km', ['asi 3 840 km', 'asi 150 milionů km'], 'Khoảng 384 000 km.'],
+    ['Jak daleko je Slunce od Země?', 'Mặt Trời cách Trái Đất bao xa?', 'asi 150 milionů km', ['asi 384 000 km', 'asi 1 milion km'], 'Khoảng 150 triệu km.'],
+    ['Která planeta má největší sopku sluneční soustavy?', 'Hành tinh có núi lửa lớn nhất hệ Mặt Trời?', 'Mars', ['Země', 'Merkur'], 'Olympus Mons trên Sao Hỏa.'],
+    ['Která planeta má Velkou rudou skvrnu?', 'Hành tinh có Vết Đỏ Lớn?', 'Jupiter', ['Mars', 'Neptun'], 'Cơn bão khổng lồ trên Sao Mộc.'],
+    ['Která planeta se otáčí „vleže“, skoro na boku?', 'Hành tinh nào quay gần như nằm nghiêng?', 'Uran', ['Saturn', 'Země'], 'Trục Sao Thiên Vương nghiêng ~98°.'],
+    ['Pluto je dnes…', 'Sao Diêm Vương ngày nay được xếp là…', 'trpasličí planeta', ['9. planeta', 'měsíc Země'], 'Từ 2006 là hành tinh lùn.'],
+    ['Kdy přistáli lidé poprvé na Měsíci?', 'Con người lần đầu lên Mặt Trăng năm nào?', '1969', ['1961', '1989'], 'Apollo 11, 1969.'],
+    ['Ve kterém roce letěl Jurij Gagarin do vesmíru?', 'Gagarin bay vào vũ trụ năm nào?', '1961', ['1969', '1945'], 'Năm 1961.'],
+    ['Co způsobuje příliv a odliv na moři?', 'Thủy triều do đâu?', 'přitažlivost Měsíce', ['vítr', 'ryby'], 'Lực hút của Mặt Trăng.'],
+    ['Co je zatmění Slunce?', 'Nhật thực là gì?', 'Měsíc zakryje Slunce', ['Země zakryje Měsíc', 'Slunce zhasne'], 'Mặt Trăng che Mặt Trời.'],
+    ['Co je zatmění Měsíce?', 'Nguyệt thực là gì?', 'Měsíc je ve stínu Země', ['Slunce zakryje Měsíc', 'Měsíc zmizí navždy'], 'Mặt Trăng đi vào bóng Trái Đất.'],
+    ['Kolik hvězd je ve sluneční soustavě?', 'Hệ Mặt Trời có mấy ngôi sao?', 'jedna – Slunce', ['osm', 'žádná'], 'Chỉ Mặt Trời.'],
+  ]],
   // ===== Prvouka lớp 1 =====
   'p1-family': [[
     ['Maminka a tatínek jsou tvoji…', 'Mẹ và bố là … của con', 'rodiče', ['prarodiče', 'sourozenci'], 'Bố mẹ là rodiče.'],
@@ -349,4 +408,13 @@ export const EXTRA: Record<string, X> = {
     ['Jak se jmenuje čára, která spojuje místa se stejnou výškou?', 'Đường nối các điểm cùng độ cao?', 'vrstevnice', ['rovnoběžka', 'poledník'], 'Đường đồng mức.'],
     ['Husté vrstevnice znamenají…', 'Đường đồng mức dày đặc nghĩa là…', 'prudký svah', ['rovinu', 'jezero'], 'Dốc đứng.'],
   ]],
+}
+
+// Câu sinh từ bảng dữ liệu, gộp vào câu viết tay
+const GEN: Record<string, () => X> = { 'p2-months': monthsGen, 'p2-animals': animalsGen, 'v5-europe': europeGen, 'v4-kraje': krajeGen, 'pr5-space': planetsGen }
+for (const [id, g] of Object.entries(GEN)) {
+  const add = g()
+  const cur = EXTRA[id] ?? [[], [], []]
+  const x = EXTRA[id + '-x']; if (x) { cur[0].push(...x[0]); cur[1].push(...x[1]); cur[2].push(...x[2]); delete EXTRA[id + '-x'] }
+  EXTRA[id] = [[...cur[0], ...add[0]], [...cur[1], ...add[1]], [...cur[2], ...add[2]]]
 }

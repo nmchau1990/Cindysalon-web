@@ -167,9 +167,38 @@ const days: Lesson = {
   parentTip: 'Mỗi sáng hỏi con „Jaký je dnes den?“ (Hôm nay thứ mấy?). Bấm 🔊 để nghe cách đọc 7 ngày.',
   gen(level, rnd) {
     const i = int(rnd, 0, 6)
-    const shift = level === 'easy' ? 1 : level === 'medium' ? pick(rnd, [-1, 1]) : pick(rnd, [-1, 2])
+    const opts = (right: string, all: string[]) => shuffle(rnd, [right, ...shuffle(rnd, all.filter((x) => x !== right)).slice(0, 2)])
+    const form = rnd() < 0.5 ? 0 : level === 'easy' ? 1 : level === 'medium' ? 2 : 3
+    if (form === 1) { // thứ tự trong tuần
+      const ask = rnd() < 0.5
+      const ord = DAYS.map((_, k) => `${k + 1}.`)
+      return ask
+        ? { kind: 'choice', skill: 'g1-days-order', choices: opts(ord[i], ord), answer: ord[i],
+            prompt: { cs: `Kolikátý den v týdnu je ${DAYS[i]}?`, vi: `${DAYS_VI[i]} (${DAYS[i]}) là ngày thứ mấy trong tuần (tuần Séc bắt đầu từ thứ Hai)?` },
+            hint: { cs: 'Týden začíná pondělím.', vi: 'Tuần bắt đầu từ pondělí (thứ Hai).' }, explain: { cs: `${DAYS[i]} je ${i + 1}. den.`, vi: `${DAYS[i]} là ngày thứ ${i + 1}.` } }
+        : { kind: 'choice', skill: 'g1-days-order', choices: opts(DAYS[i], DAYS), answer: DAYS[i],
+            prompt: { cs: `Který den je v týdnu ${i + 1}.?`, vi: `Ngày thứ ${i + 1} trong tuần (bắt đầu từ thứ Hai) là ngày nào?` },
+            hint: { cs: 'Týden začíná pondělím.', vi: 'Tuần bắt đầu từ pondělí (thứ Hai).' }, explain: { cs: `${i + 1}. den je ${DAYS[i]}.`, vi: `Ngày thứ ${i + 1} là ${DAYS_VI[i]} (${DAYS[i]}).` } }
+    }
+    if (form === 2) { // pracovní den / víkend
+      const ans = i < 5 ? 'pracovní den' : 'víkend'
+      return { kind: 'choice', skill: 'g1-days-weekend', choices: ['pracovní den', 'víkend'], answer: ans,
+        prompt: { cs: `Je ${DAYS[i]} pracovní den, nebo víkend?`, vi: `${DAYS_VI[i]} (${DAYS[i]}) là ngày đi học/đi làm hay cuối tuần?` },
+        hint: { cs: 'Víkend je sobota a neděle.', vi: 'Cuối tuần là thứ Bảy và Chủ nhật.' }, explain: { cs: `${DAYS[i]}: ${ans}.`, vi: i < 5 ? 'Ngày đi học, đi làm.' : 'Cuối tuần.' } }
+    }
+    if (form === 3) { // za k dní / před k dny
+      const fwd = rnd() < 0.6
+      const k = int(rnd, 2, fwd ? 6 : 4)
+      const j = (i + (fwd ? k : -k) + 7) % 7
+      const cs = fwd ? `Dnes je ${DAYS[i]}. Jaký den bude za ${k} ${k < 5 ? 'dny' : 'dní'}?` : `Dnes je ${DAYS[i]}. Jaký den byl před ${k} dny?`
+      return { kind: 'choice', skill: 'g1-days-k', choices: opts(DAYS[j], DAYS), answer: DAYS[j],
+        prompt: { cs, vi: `Hôm nay là ${DAYS_VI[i]} (${DAYS[i]}). ${fwd ? `${k} ngày nữa` : `${k} ngày trước`} là thứ mấy?` },
+        hint: { cs: `Počítej po dnech ${fwd ? 'dopředu' : 'dozadu'}.`, vi: `Đếm từng ngày ${fwd ? 'về sau' : 'lùi lại'}.` },
+        explain: { cs: `${DAYS[i]} ${fwd ? '+' : '−'} ${k} → ${DAYS[j]}`, vi: `Là ${DAYS_VI[j]} (${DAYS[j]}).` } }
+    }
+    const shift = level === 'easy' ? 1 : level === 'medium' ? pick(rnd, [-1, 1]) : pick(rnd, [-1, 2, -2])
     const j = (i + shift + 7) % 7
-    const word = { 1: ['zítra', 'ngày mai'], [-1]: ['včera', 'hôm qua'], 2: ['pozítří', 'ngày kia'] }[shift]!
+    const word = { 1: ['zítra', 'ngày mai'], [-1]: ['včera', 'hôm qua'], 2: ['pozítří', 'ngày kia'], [-2]: ['předevčírem', 'hôm kia'] }[shift]!
     const choices = shuffle(rnd, [DAYS[j], ...shuffle(rnd, DAYS.filter((_, k) => k !== j)).slice(0, 2)])
     const verb = shift < 0 ? 'byl' : 'bude'
     return { kind: 'choice', skill: `g1-days-${shift}`, choices, answer: DAYS[j],

@@ -17,7 +17,7 @@ const sentence = (id: string, _level: Level, rnd: () => number, items: [string, 
 }
 
 // ===== Lớp 3 =====
-const COLORS: Word[] = [['red', 'červená', 'màu đỏ', '🔴'], ['blue', 'modrá', 'xanh dương', '🔵'], ['green', 'zelená', 'xanh lá', '🟢'], ['yellow', 'žlutá', 'màu vàng', '🟡'], ['orange', 'oranžová', 'màu cam', '🟠'], ['purple', 'fialová', 'màu tím', '🟣'], ['black', 'černá', 'màu đen', '⚫'], ['white', 'bílá', 'màu trắng', '⚪'], ['brown', 'hnědá', 'màu nâu', '🟤'], ['pink', 'růžová', 'màu hồng', '🩷']]
+const COLORS: Word[] = [['red', 'červená', 'màu đỏ', '🔴'], ['blue', 'modrá', 'xanh dương', '🔵'], ['green', 'zelená', 'xanh lá', '🟢'], ['yellow', 'žlutá', 'màu vàng', '🟡'], ['orange', 'oranžová', 'màu cam', '🟠'], ['purple', 'fialová', 'màu tím', '🟣'], ['black', 'černá', 'màu đen', '⚫'], ['white', 'bílá', 'màu trắng', '⚪'], ['brown', 'hnědá', 'màu nâu', '🟤'], ['pink', 'růžová', 'màu hồng', '🩷'], ['grey', 'šedá', 'màu xám', '🩶'], ['gold', 'zlatá', 'màu vàng kim', '🥇'], ['silver', 'stříbrná', 'màu bạc', '🥈'], ['light blue', 'světle modrá', 'xanh nhạt', '🩵']]
 const colors = vocabLesson({ ...base, id: 'en3-colours', grade: 3, icon: '🎨',
   title: { cs: 'Colours – barvy', vi: 'Màu sắc' },
   theory: [{ cs: 'Barvy anglicky: red, blue, green, yellow…', vi: 'Tên màu tiếng Anh – bấm 🔊 ở bảng từ để nghe giọng Anh.' }, { cs: 'Otázka: What colour is it? – It is red.', vi: 'Hỏi: Nó màu gì? – Nó màu đỏ.' }],
@@ -61,7 +61,7 @@ const numbers = vocabLesson({ ...base, id: 'en3-numbers', grade: 3, icon: '🔢'
     explain: { cs: `${a} + ${b} = ${a + b} = ${NUMS[a + b]}`, vi: `${a} + ${b} = ${a + b} = ${NUMS[a + b]}` }, speak: { text: `${NUMS[a]} plus ${NUMS[b]}`, lang: 'en' } }
 })
 
-const ANIMALS: Word[] = [['dog', 'pes', 'con chó', '🐶'], ['cat', 'kočka', 'con mèo', '🐱'], ['fish', 'ryba', 'con cá', '🐟'], ['bird', 'pták', 'con chim', '🐦'], ['horse', 'kůň', 'con ngựa', '🐴'], ['cow', 'kráva', 'con bò', '🐮'], ['pig', 'prase', 'con lợn', '🐷'], ['rabbit', 'králík', 'con thỏ', '🐰'], ['mouse', 'myš', 'con chuột', '🐭'], ['duck', 'kachna', 'con vịt', '🦆'], ['lion', 'lev', 'sư tử', '🦁'], ['elephant', 'slon', 'con voi', '🐘'], ['monkey', 'opice', 'con khỉ', '🐵']]
+const ANIMALS: Word[] = [['dog', 'pes', 'con chó', '🐶'], ['cat', 'kočka', 'con mèo', '🐱'], ['fish', 'ryba', 'con cá', '🐟'], ['bird', 'pták', 'con chim', '🐦'], ['horse', 'kůň', 'con ngựa', '🐴'], ['cow', 'kráva', 'con bò', '🐮'], ['pig', 'prase', 'con lợn', '🐷'], ['rabbit', 'králík', 'con thỏ', '🐰'], ['mouse', 'myš', 'con chuột', '🐭'], ['duck', 'kachna', 'con vịt', '🦆'], ['lion', 'lev', 'sư tử', '🦁'], ['elephant', 'slon', 'con voi', '🐘'], ['monkey', 'opice', 'con khỉ', '🐵'], ['sheep', 'ovce', 'con cừu', '🐑'], ['goat', 'koza', 'con dê', '🐐'], ['hen', 'slepice', 'con gà mái', '🐔'], ['frog', 'žába', 'con ếch', '🐸'], ['bear', 'medvěd', 'con gấu', '🐻'], ['tiger', 'tygr', 'con hổ', '🐯'], ['snake', 'had', 'con rắn', '🐍'], ['bee', 'včela', 'con ong', '🐝'], ['fox', 'liška', 'con cáo', '🦊'], ['owl', 'sova', 'con cú', '🦉']]
 const animals = vocabLesson({ ...base, id: 'en3-animals', grade: 3, icon: '🐶',
   title: { cs: 'Animals – zvířata', vi: 'Con vật' },
   theory: [{ cs: 'Zvířata anglicky. I have got a dog. = Mám psa.', vi: 'Tên con vật tiếng Anh. I have got a dog. = Con có một con chó.' }],
@@ -72,7 +72,7 @@ const animals = vocabLesson({ ...base, id: 'en3-animals', grade: 3, icon: '🐶'
   parentTip: 'Xem sách tranh con vật, hỏi „What is it?“, con trả lời bằng tiếng Anh.',
 }, ANIMALS)
 
-const FAMILY: Word[] = [['mum', 'máma', 'mẹ', '👩'], ['dad', 'táta', 'bố', '👨'], ['sister', 'sestra', 'chị/em gái', '👧'], ['brother', 'bratr', 'anh/em trai', '👦'], ['grandma', 'babička', 'bà', '👵'], ['grandpa', 'dědeček', 'ông', '👴'], ['baby', 'miminko', 'em bé', '👶'], ['family', 'rodina', 'gia đình', '👨‍👩‍👧']]
+const FAMILY: Word[] = [['mum', 'máma', 'mẹ', '👩'], ['dad', 'táta', 'bố', '👨'], ['sister', 'sestra', 'chị/em gái', '👧'], ['brother', 'bratr', 'anh/em trai', '👦'], ['grandma', 'babička', 'bà', '👵'], ['grandpa', 'dědeček', 'ông', '👴'], ['baby', 'miminko', 'em bé', '👶'], ['family', 'rodina', 'gia đình', '👨‍👩‍👧'], ['aunt', 'teta', 'cô / dì', '👩‍🦰'], ['uncle', 'strýc', 'chú / bác', '🧔'], ['cousin', 'bratranec / sestřenice', 'anh chị em họ', '🧒'], ['parents', 'rodiče', 'bố mẹ', '👫'], ['son', 'syn', 'con trai'], ['daughter', 'dcera', 'con gái'], ['grandparents', 'prarodiče', 'ông bà'], ['friend', 'kamarád', 'bạn', '🤝'], ['twins', 'dvojčata', 'sinh đôi', '👯']]
 const family = vocabLesson({ ...base, id: 'en3-family', grade: 3, icon: '👪',
   title: { cs: 'Family and greetings – rodina a pozdravy', vi: 'Gia đình và lời chào' },
   theory: [{ cs: 'Pozdravy: Hello! Goodbye! Good morning! Thank you. Please.', vi: 'Chào hỏi: Xin chào! Tạm biệt! Chào buổi sáng! Cảm ơn. Làm ơn.' }, { cs: 'This is my mum. = To je moje máma.', vi: 'Đây là mẹ con.' }],
@@ -89,7 +89,7 @@ const family = vocabLesson({ ...base, id: 'en3-family', grade: 3, icon: '👪',
 ]) : null)
 
 // ===== Lớp 4 =====
-const FOOD: Word[] = [['apple', 'jablko', 'quả táo', '🍎'], ['banana', 'banán', 'quả chuối', '🍌'], ['bread', 'chléb', 'bánh mì', '🍞'], ['milk', 'mléko', 'sữa', '🥛'], ['egg', 'vejce', 'quả trứng', '🥚'], ['cheese', 'sýr', 'phô mai', '🧀'], ['cake', 'dort', 'bánh ngọt', '🎂'], ['water', 'voda', 'nước', '💧'], ['carrot', 'mrkev', 'cà rốt', '🥕'], ['ice cream', 'zmrzlina', 'kem', '🍦'], ['pizza', 'pizza', 'bánh pizza', '🍕'], ['tea', 'čaj', 'trà', '🍵']]
+const FOOD: Word[] = [['apple', 'jablko', 'quả táo', '🍎'], ['banana', 'banán', 'quả chuối', '🍌'], ['bread', 'chléb', 'bánh mì', '🍞'], ['milk', 'mléko', 'sữa', '🥛'], ['egg', 'vejce', 'quả trứng', '🥚'], ['cheese', 'sýr', 'phô mai', '🧀'], ['cake', 'dort', 'bánh ngọt', '🎂'], ['water', 'voda', 'nước', '💧'], ['carrot', 'mrkev', 'cà rốt', '🥕'], ['ice cream', 'zmrzlina', 'kem', '🍦'], ['pizza', 'pizza', 'bánh pizza', '🍕'], ['tea', 'čaj', 'trà', '🍵'], ['orange', 'pomeranč', 'quả cam', '🍊'], ['tomato', 'rajče', 'cà chua', '🍅'], ['potato', 'brambora', 'khoai tây', '🥔'], ['soup', 'polévka', 'súp, canh', '🍲'], ['juice', 'džus', 'nước ép', '🧃'], ['chicken', 'kuře', 'thịt gà', '🍗'], ['fish', 'ryba', 'cá', '🐟'], ['rice', 'rýže', 'cơm, gạo', '🍚'], ['sandwich', 'sendvič', 'bánh mì kẹp', '🥪'], ['strawberry', 'jahoda', 'dâu tây', '🍓']]
 const food = vocabLesson({ ...base, id: 'en4-food', grade: 4, icon: '🍎',
   title: { cs: 'Food – jídlo', vi: 'Đồ ăn, thức uống' },
   theory: [{ cs: 'I like apples. I don’t like carrots.', vi: 'Con thích táo. Con không thích cà rốt.' }, { cs: 'Can I have some milk, please?', vi: 'Cho con xin chút sữa được không ạ?' }],
@@ -104,7 +104,7 @@ const food = vocabLesson({ ...base, id: 'en4-food', grade: 4, icon: '🍎',
   ['I like ___. (🍎🍎)', 'apples', ['apple', 'an apples'], 'Con thích táo.'],
 ]) : null)
 
-const SCHOOL: Word[] = [['pen', 'pero', 'bút mực', '🖊️'], ['pencil', 'tužka', 'bút chì', '✏️'], ['book', 'kniha', 'quyển sách', '📖'], ['school bag', 'aktovka', 'cặp sách', '🎒'], ['ruler', 'pravítko', 'thước kẻ', '📏'], ['scissors', 'nůžky', 'cái kéo', '✂️'], ['chair', 'židle', 'cái ghế', '🪑'], ['computer', 'počítač', 'máy tính', '💻'], ['clock', 'hodiny', 'đồng hồ', '🕒'], ['teacher', 'učitel / učitelka', 'thầy/cô giáo', '🧑‍🏫']]
+const SCHOOL: Word[] = [['pen', 'pero', 'bút mực', '🖊️'], ['pencil', 'tužka', 'bút chì', '✏️'], ['book', 'kniha', 'quyển sách', '📖'], ['school bag', 'aktovka', 'cặp sách', '🎒'], ['ruler', 'pravítko', 'thước kẻ', '📏'], ['scissors', 'nůžky', 'cái kéo', '✂️'], ['chair', 'židle', 'cái ghế', '🪑'], ['computer', 'počítač', 'máy tính', '💻'], ['clock', 'hodiny', 'đồng hồ', '🕒'], ['teacher', 'učitel / učitelka', 'thầy/cô giáo', '🧑‍🏫'], ['desk', 'lavice', 'bàn học'], ['rubber', 'guma', 'cục tẩy', '🧽'], ['crayon', 'pastelka', 'bút màu', '🖍️'], ['notebook', 'sešit', 'quyển vở', '📓'], ['board', 'tabule', 'cái bảng'], ['classroom', 'třída', 'lớp học', '🏫'], ['glue', 'lepidlo', 'keo dán', '🧴'], ['pencil case', 'penál', 'hộp bút'], ['map', 'mapa', 'bản đồ', '🗺️'], ['lesson', 'hodina', 'tiết học', '📚']]
 const school = vocabLesson({ ...base, id: 'en4-school', grade: 4, icon: '🎒',
   title: { cs: 'School – škola', vi: 'Đồ dùng học tập' },
   theory: [{ cs: 'I have got a pen. = Mám pero.', vi: 'Con có một cây bút.' }, { cs: 'Open your book. Close your book.', vi: 'Mở sách ra. Gấp sách lại.' }],
@@ -115,7 +115,7 @@ const school = vocabLesson({ ...base, id: 'en4-school', grade: 4, icon: '🎒',
   parentTip: 'Khi con soạn cặp, đố con gọi tên từng đồ bằng tiếng Anh.',
 }, SCHOOL)
 
-const BODY: Word[] = [['head', 'hlava', 'cái đầu', '🙂'], ['eye', 'oko', 'mắt', '👁️'], ['ear', 'ucho', 'tai', '👂'], ['nose', 'nos', 'mũi', '👃'], ['mouth', 'pusa', 'miệng', '👄'], ['hand', 'ruka', 'bàn tay', '✋'], ['foot', 'chodidlo', 'bàn chân', '🦶'], ['leg', 'noha', 'cái chân', '🦵'], ['arm', 'paže', 'cánh tay', '💪'], ['hair', 'vlasy', 'tóc', '💇']]
+const BODY: Word[] = [['head', 'hlava', 'cái đầu', '🙂'], ['eye', 'oko', 'mắt', '👁️'], ['ear', 'ucho', 'tai', '👂'], ['nose', 'nos', 'mũi', '👃'], ['mouth', 'pusa', 'miệng', '👄'], ['hand', 'ruka', 'bàn tay', '✋'], ['foot', 'chodidlo', 'bàn chân', '🦶'], ['leg', 'noha', 'cái chân', '🦵'], ['arm', 'paže', 'cánh tay', '💪'], ['hair', 'vlasy', 'tóc', '💇'], ['face', 'obličej', 'khuôn mặt', '😀'], ['teeth', 'zuby', 'răng', '🦷'], ['finger', 'prst', 'ngón tay', '☝️'], ['knee', 'koleno', 'đầu gối'], ['shoulder', 'rameno', 'vai'], ['neck', 'krk', 'cổ', '🧣'], ['back', 'záda', 'lưng', '🧍'], ['tummy', 'bříško', 'bụng', '🤰'], ['toe', 'prst na noze', 'ngón chân'], ['tongue', 'jazyk', 'cái lưỡi', '👅']]
 const body = vocabLesson({ ...base, id: 'en4-body', grade: 4, icon: '🙂',
   title: { cs: 'My body – tělo', vi: 'Các bộ phận cơ thể' },
   theory: [{ cs: 'Touch your nose! = Dotkni se nosu!', vi: 'Chạm vào mũi!' }, { cs: 'one foot – two feet, one tooth – two teeth', vi: 'Số nhiều bất quy tắc: foot → feet, tooth → teeth.' }],
@@ -126,7 +126,7 @@ const body = vocabLesson({ ...base, id: 'en4-body', grade: 4, icon: '🙂',
   parentTip: 'Chơi „Touch your …!“ – mẹ nói, con chạm vào đúng chỗ.',
 }, BODY)
 
-const VERBS: Word[] = [['run', 'běhat', 'chạy', '🏃'], ['swim', 'plavat', 'bơi', '🏊'], ['jump', 'skákat', 'nhảy', '🤸'], ['sing', 'zpívat', 'hát', '🎤'], ['read', 'číst', 'đọc', '📖'], ['write', 'psát', 'viết', '✍️'], ['dance', 'tančit', 'múa, nhảy', '💃'], ['ride a bike', 'jezdit na kole', 'đi xe đạp', '🚲'], ['play football', 'hrát fotbal', 'đá bóng', '⚽']]
+const VERBS: Word[] = [['run', 'běhat', 'chạy', '🏃'], ['swim', 'plavat', 'bơi', '🏊'], ['jump', 'skákat', 'nhảy', '🤸'], ['sing', 'zpívat', 'hát', '🎤'], ['read', 'číst', 'đọc', '📖'], ['write', 'psát', 'viết', '✍️'], ['dance', 'tančit', 'múa, nhảy', '💃'], ['ride a bike', 'jezdit na kole', 'đi xe đạp', '🚲'], ['play football', 'hrát fotbal', 'đá bóng', '⚽'], ['walk', 'chodit', 'đi bộ', '🚶'], ['eat', 'jíst', 'ăn', '🍽️'], ['drink', 'pít', 'uống', '🥤'], ['sleep', 'spát', 'ngủ', '😴'], ['draw', 'kreslit', 'vẽ', '🖍️'], ['cook', 'vařit', 'nấu ăn', '🍳'], ['climb', 'lézt', 'leo trèo', '🧗'], ['fly', 'létat', 'bay', '✈️'], ['play the piano', 'hrát na klavír', 'chơi đàn piano', '🎹'], ['listen', 'poslouchat', 'nghe', '👂']]
 const verbs = vocabLesson({ ...base, id: 'en4-verbs', grade: 4, icon: '🏃',
   title: { cs: 'I can… – slovesa', vi: 'Con có thể… (động từ)' },
   theory: [{ cs: 'I can swim. = Umím plavat. I can’t sing. = Neumím zpívat.', vi: 'Con biết bơi. Con không biết hát.' }, { cs: 'Can you dance? – Yes, I can. / No, I can’t.', vi: 'Con biết nhảy không? – Có. / Không.' }],
@@ -159,7 +159,7 @@ const days = vocabLesson({ ...base, id: 'en5-days', grade: 5, icon: '📅',
 ]) : null)
 
 const TIME: [string, string, string][] = [['seven o’clock', '7:00', 'bảy giờ đúng'], ['half past seven', '7:30', 'bảy giờ rưỡi'], ['quarter past seven', '7:15', 'bảy giờ mười lăm'], ['quarter to eight', '7:45', 'tám giờ kém mười lăm'], ['three o’clock', '3:00', 'ba giờ'], ['half past two', '2:30', 'hai giờ rưỡi'], ['quarter to ten', '9:45', 'mười giờ kém mười lăm'], ['quarter past five', '5:15', 'năm giờ mười lăm']]
-const ROUTINE: Word[] = [['get up', 'vstávat', 'thức dậy', '⏰'], ['have breakfast', 'snídat', 'ăn sáng', '🥣'], ['go to school', 'jít do školy', 'đi học', '🏫'], ['do homework', 'dělat úkoly', 'làm bài tập', '📝'], ['go to bed', 'jít spát', 'đi ngủ', '🛏️'], ['brush my teeth', 'čistit si zuby', 'đánh răng', '🪥']]
+const ROUTINE: Word[] = [['get up', 'vstávat', 'thức dậy', '⏰'], ['have breakfast', 'snídat', 'ăn sáng', '🥣'], ['go to school', 'jít do školy', 'đi học', '🏫'], ['do homework', 'dělat úkoly', 'làm bài tập', '📝'], ['go to bed', 'jít spát', 'đi ngủ', '🛏️'], ['brush my teeth', 'čistit si zuby', 'đánh răng', '🪥'], ['wash my face', 'umýt si obličej', 'rửa mặt', '🧼'], ['get dressed', 'obléknout se', 'mặc quần áo', '👕'], ['have lunch', 'obědvat', 'ăn trưa', '🍲'], ['have dinner', 'večeřet', 'ăn tối', '🍽️'], ['come home', 'přijít domů', 'về nhà', '🏠'], ['watch TV', 'dívat se na televizi', 'xem TV', '📺'], ['take a shower', 'osprchovat se', 'tắm vòi sen', '🚿'], ['play with friends', 'hrát si s kamarády', 'chơi với bạn', '🤝']]
 const time = vocabLesson({ ...base, id: 'en5-time', grade: 5, icon: '⏰',
   title: { cs: 'Time and my day – čas a můj den', vi: 'Giờ và một ngày của con' },
   theory: [{ cs: 'What time is it? – It’s seven o’clock.', vi: 'Mấy giờ rồi? – 7 giờ.' }, { cs: 'half past seven = 7:30 (česky „půl osmé“)', vi: '„half past seven“ = 7:30 – tiếng Anh nói theo giờ đã qua, tiếng Séc nói theo giờ sắp tới.' }, { cs: 'I get up at seven o’clock.', vi: 'Con dậy lúc 7 giờ.' }],
@@ -205,7 +205,7 @@ const grammar = vocabLesson({ ...base, id: 'en5-grammar', grade: 5, icon: '🧩'
   ['___ she got a bike?', 'Has', ['Have', 'Is'], 'Bạn ấy có xe đạp không?'],
 ]))
 
-const PLACES: Word[] = [['school', 'škola', 'trường học', '🏫'], ['hospital', 'nemocnice', 'bệnh viện', '🏥'], ['shop', 'obchod', 'cửa hàng', '🏪'], ['park', 'park', 'công viên', '🌳'], ['station', 'nádraží', 'nhà ga', '🚉'], ['church', 'kostel', 'nhà thờ', '⛪'], ['cinema', 'kino', 'rạp chiếu phim', '🎬'], ['library', 'knihovna', 'thư viện', '📚'], ['bank', 'banka', 'ngân hàng', '🏦'], ['post office', 'pošta', 'bưu điện', '📮']]
+const PLACES: Word[] = [['school', 'škola', 'trường học', '🏫'], ['hospital', 'nemocnice', 'bệnh viện', '🏥'], ['shop', 'obchod', 'cửa hàng', '🏪'], ['park', 'park', 'công viên', '🌳'], ['station', 'nádraží', 'nhà ga', '🚉'], ['church', 'kostel', 'nhà thờ', '⛪'], ['cinema', 'kino', 'rạp chiếu phim', '🎬'], ['library', 'knihovna', 'thư viện', '📚'], ['bank', 'banka', 'ngân hàng', '🏦'], ['post office', 'pošta', 'bưu điện', '📮'], ['supermarket', 'supermarket', 'siêu thị', '🛒'], ['restaurant', 'restaurace', 'nhà hàng', '🍽️'], ['bus stop', 'zastávka', 'trạm xe buýt', '🚏'], ['museum', 'muzeum', 'bảo tàng', '🏛️'], ['zoo', 'zoo', 'sở thú', '🦁'], ['playground', 'hřiště', 'sân chơi', '🛝'], ['swimming pool', 'bazén', 'bể bơi', '🏊'], ['bakery', 'pekárna', 'tiệm bánh', '🥖'], ['street', 'ulice', 'con đường', '🛣️'], ['bridge', 'most', 'cây cầu', '🌉']]
 const town = vocabLesson({ ...base, id: 'en5-town', grade: 5, icon: '🏙️',
   title: { cs: 'My town – město', vi: 'Thành phố của con' },
   theory: [{ cs: 'Where is the station? – Go straight on, turn left.', vi: 'Nhà ga ở đâu? – Đi thẳng, rẽ trái.' }, { cs: 'There is a park in my town.', vi: 'Thành phố con có một công viên.' }],

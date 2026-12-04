@@ -31,6 +31,25 @@ export const bankLesson = (meta: Meta, items: Item[]): Lesson => ({
   },
 })
 
+// Điền chữ cái còn thiếu (luyện chính tả). Chữ sai lấy khác loại (nguyên âm ↔ phụ âm) để không có 2 đáp án đúng.
+const VOW = 'aeiouyäöü', CONS = 'bcdfghklmnprstvwz'
+const missingLetter = (id: string, w: Word, rnd: () => number, lang: 'en' | 'de'): Exercise | null => {
+  const [en, cs, vi] = w
+  const start = /^(der|die|das) /.test(en) ? 4 : 0
+  const pos = [...en].map((c, i) => (i >= start && /[a-zäöüß]/.test(c) ? i : -1)).filter((i) => i >= 0)
+  if (pos.length < 3) return null
+  const i = pick(rnd, pos), c = en[i]
+  if (c === 'ß') return null
+  const pool = [...(VOW.includes(c) ? CONS : VOW)].filter((o) => o !== c && !(lang === 'en' && 'äöü'.includes(o)))
+  const blank = en.slice(0, i) + '_' + en.slice(i + 1)
+  return {
+    kind: 'choice', skill: `${id}-spell`, choices: shuffle(rnd, [c, ...shuffle(rnd, pool).slice(0, 2)]), answer: c,
+    prompt: { cs: `Doplň chybějící písmeno: ${blank} (${cs})`, vi: `Điền chữ còn thiếu: ${blank} (${vi})` },
+    hint: { cs: 'Poslechni si slovo 🔊.', vi: 'Bấm 🔊 nghe từ đó.' },
+    explain: { cs: `Správně: ${en}`, vi: `Viết đúng: ${en}` }, speak: { text: en, lang },
+  }
+}
+
 // Từ vựng tiếng Anh: [tiếng Anh, tiếng Séc, tiếng Việt, hình]
 export type Word = [string, string, string, string?]
 const LANG = { en: { cs: 'anglicky', vi: 'tiếng Anh' }, de: { cs: 'německy', vi: 'tiếng Đức' } }
@@ -43,6 +62,7 @@ export const vocabLesson = (meta: Meta, words: Word[], extra?: (level: Level, rn
     const x = extra?.(level, rnd)
     if (x) return x
     const w = pick(rnd, words)
+    if (level !== 'easy' && rnd() < 0.4) { const m = missingLetter(meta.id, w, rnd, lang); if (m) return m }
     const others = shuffle(rnd, words.filter((o) => o !== w)).slice(0, 3)
     const [en, cs, vi, e] = w
     if (level === 'easy' && e)
