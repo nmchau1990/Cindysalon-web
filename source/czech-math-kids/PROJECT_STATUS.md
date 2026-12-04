@@ -9,7 +9,7 @@ Cập nhật: 04/12/2026 · Project ID: EDU-001 (thuộc MASTER AI)
 ### Bản 2.3 (04/12/2026) – khóa tính năng, sếp duyệt (chuẩn bị thu phí)
 - Mặc định mỗi tài khoản gia đình: 1 bé, lớp 1–5; KHÓA lớp 6–9 và phần ôn thi gymnázium. Dùng thử không tài khoản: 1 bé, lớp 1–5, không ôn thi.
 - Khóa nằm trên máy chủ Supabase (không lách được bằng cách sửa app): giới hạn số bé khi thêm, chặn đặt lớp 6–9, chặn lưu kết quả thi thử, phụ huynh không tự sửa được quyền; mỗi tài khoản chỉ tự tạo được 1 gia đình. Đã kiểm tra 15 trường hợp trong giao dịch thử (rollback).
-- Phụ huynh bấm „Gửi yêu cầu mở khóa“ trong app hoặc liên hệ email chủ app (file src/config.ts – số điện thoại chưa điền).
+- Phụ huynh bấm „Gửi yêu cầu mở khóa“ trong app hoặc liên hệ chủ app: cindysalonbeauty@gmail.com, +420 732 578 888 (file src/config.ts).
 - Màn hình 🛡️ Quản trị: hiện gia đình đang chờ duyệt lên đầu, sếp chỉnh số bé tối đa, bật/tắt Ôn thi và Lớp 6–9, bấm Lưu.
 - Gia đình của sếp: 5 bé, mở hết. Bé cũ vượt giới hạn vẫn giữ dữ liệu nhưng bị khóa cho tới khi được duyệt.
 - Giới hạn: nội dung bài học nằm trong app (tải về máy), nên khóa ở giao diện + máy chủ đủ cho gia đình bình thường; nếu thu phí lớn nên chuyển nội dung trả phí lên máy chủ.
