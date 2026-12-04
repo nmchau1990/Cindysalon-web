@@ -1,0 +1,158 @@
+// Kết nối tài khoản (Supabase). Khoá „publishable“ dưới đây được thiết kế để nằm trong app;
+// dữ liệu được bảo vệ bằng luật RLS trên máy chủ: mỗi gia đình chỉ đọc/ghi được dữ liệu của mình.
+import { createClient } from '@supabase/supabase-js'
+import type { Grade } from '../types'
+import { getState, onAttempt, readLocal, setState, clearCloudCache, type Attempt, type Family, type Student } from './progress'
+
+const URL = 'https://bwzmkotsvojchhcaxzub.supabase.co'
+const KEY = 'sb_publishable_YHmPvQRyPwEmc0JbgUaZLQ_izZ1tQqO'
+export const sb = createClient(URL, KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: 'czech-math-kids-auth' } })
+
+// ---- lỗi → câu tiếng Việt dễ hiểu ----
+export const viError = (e: unknown): string => {
+  const m = String((e as { message?: string })?.message ?? e)
+  if (/Invalid login credentials/i.test(m)) return 'Sai email hoặc mật khẩu.'
+  if (/already registered|already been registered/i.test(m)) return 'Email này đã có tài khoản – hãy chọn Đăng nhập.'
+  if (/Email not confirmed/i.test(m)) return 'Email chưa được xác nhận. Kiểm tra hộp thư (cả mục Spam).'
+  if (/Password should be|weak/i.test(m)) return 'Mật khẩu quá yếu – dùng ít nhất 8 ký tự.'
+  if (/rate limit|too many/i.test(m)) return 'Thử quá nhiều lần, đợi vài phút rồi thử lại.'
+  if (/invalid_code/.test(m)) return 'Mã mời không đúng.'
+  if (/invalid_pin/.test(m)) return 'Mã PIN phải gồm 4 chữ số.'
+  if (/fetch|network|Failed to fetch/i.test(m)) return 'Không có mạng. Kiểm tra kết nối rồi thử lại.'
+  return 'Có lỗi: ' + m
+}
+
+// ---- đăng ký / đăng nhập ----
+export const signUp = async (email: string, password: string) => {
+  const { data, error } = await sb.auth.signUp({ email, password, options: { emailRedirectTo: 'https://cindysalon.at/math/' } })
+  if (error) throw error
+  return { needsConfirm: !data.session }
+}
+export const signIn = async (email: string, password: string) => {
+  const { error } = await sb.auth.signInWithPassword({ email, password })
+  if (error) throw error
+  await loadAll()
+}
+export const signOut = async () => {
+  await sb.auth.signOut()
+  clearCloudCache()
+  setState((s) => ({ ...readLocal(), showVi: s.showVi, speak: s.speak, voiceURI: s.voiceURI, mode: null }))
+}
+
+// ---- tải toàn bộ dữ liệu gia đình ----
+type StudentRow = { id: string; name: string; grade: number; avatar: string; pin_hash: string | null }
+type AttemptRow = { student_id: string; lesson_id: string; mode: 'practice' | 'test'; level: Attempt['level']; correct: number; total: number; seconds: number; at: string; wrong: string[]; znamka: number | null; minutes: number | null }
+const toStudent = (r: StudentRow): Student => ({ id: r.id, name: r.name, grade: r.grade as Grade, avatar: r.avatar, hasPin: !!r.pin_hash })
+const toAttempt = (r: AttemptRow): Attempt => ({
+  sid: r.student_id, lessonId: r.lesson_id, mode: r.mode, level: r.level, correct: r.correct, total: r.total, seconds: r.seconds,
+  at: new Date(r.at).getTime(), wrong: r.wrong ?? [], znamka: r.znamka ?? undefined, minutes: r.minutes ?? undefined,
+})
+const toRow = (a: Attempt) => ({
+  student_id: a.sid, lesson_id: a.lessonId, mode: a.mode, level: a.level, correct: a.correct, total: a.total,
+  seconds: a.seconds, at: new Date(a.at).toISOString(), wrong: a.wrong, znamka: a.znamka ?? null, minutes: a.minutes ?? null,
+})
+
+export const loadAll = async () => {
+  const { data: u } = await sb.auth.getUser()
+  if (!u.user) return false
+  const { data: fams, error } = await sb.from('cmk_families').select('id,name,invite_code').order('created_at').limit(1)
+  if (error) throw error
+  const family = (fams?.[0] as Family) ?? null
+  let students: Student[] = [], attempts: Attempt[] = []
+  if (family) {
+    const st = await sb.from('cmk_students').select('id,name,grade,avatar,pin_hash').eq('family_id', family.id).order('created_at')
+    if (st.error) throw st.error
+    students = (st.data as StudentRow[]).map(toStudent)
+    if (students.length) {
+      const at = await sb.from('cmk_attempts').select('student_id,lesson_id,mode,level,correct,total,seconds,at,wrong,znamka,minutes')
+        .in('student_id', students.map((s) => s.id)).order('at').limit(5000)
+      if (at.error) throw at.error
+      attempts = (at.data as AttemptRow[]).map(toAttempt)
+    }
+  }
+  setState((s) => ({ ...s, mode: 'cloud', email: u.user!.email, family, students, attempts: [...attempts, ...(s.mode === 'cloud' ? s.pending : [])] }))
+  await flushPending()
+  return true
+}
+
+// ---- gia đình ----
+export const createFamily = async (name: string) => {
+  const { error } = await sb.rpc('cmk_create_family', { p_name: name })
+  if (error) throw error
+  await loadAll()
+}
+export const joinFamily = async (code: string) => {
+  const { error } = await sb.rpc('cmk_join_family', { p_code: code })
+  if (error) throw error
+  await loadAll()
+}
+
+// ---- học sinh ----
+export const addStudent = async (name: string, grade: Grade, avatar: string, pin: string) => {
+  const fam = getState().family
+  if (!fam) return
+  const { data, error } = await sb.from('cmk_students').insert({ family_id: fam.id, name, grade, avatar }).select('id').single()
+  if (error) throw error
+  if (pin) await setPin(data.id, pin)
+  await loadAll()
+  return data.id as string
+}
+export const updateStudent = async (id: string, p: { name?: string; grade?: Grade; avatar?: string }) => {
+  setState((s) => ({ ...s, students: s.students.map((x) => (x.id === id ? { ...x, ...p } : x)) }))
+  const { error } = await sb.from('cmk_students').update(p).eq('id', id)
+  if (error) throw error
+}
+export const deleteStudent = async (id: string) => {
+  const { error } = await sb.from('cmk_students').delete().eq('id', id)
+  if (error) throw error
+  setState((s) => ({ ...s, students: s.students.filter((x) => x.id !== id), attempts: s.attempts.filter((a) => a.sid !== id) }))
+}
+export const setPin = async (id: string, pin: string) => {
+  const { error } = await sb.rpc('cmk_set_pin', { p_student: id, p_pin: pin })
+  if (error) throw error
+  setState((s) => ({ ...s, students: s.students.map((x) => (x.id === id ? { ...x, hasPin: !!pin } : x)) }))
+}
+export const checkPin = async (id: string, pin: string) => {
+  const { data, error } = await sb.rpc('cmk_check_pin', { p_student: id, p_pin: pin })
+  if (error) throw error
+  return data === true
+}
+export const resetCloudProgress = async () => {
+  const ids = getState().students.map((s) => s.id)
+  if (ids.length) {
+    const { error } = await sb.from('cmk_attempts').delete().in('student_id', ids)
+    if (error) throw error
+  }
+  setState((s) => ({ ...s, attempts: [], pending: [] }))
+}
+
+// ---- gửi kết quả học; mất mạng thì để hàng chờ, gửi lại sau ----
+const push = async (a: Attempt) => {
+  const { error } = await sb.from('cmk_attempts').insert(toRow(a))
+  if (error) setState((s) => ({ ...s, pending: [...s.pending, a] }))
+}
+export const flushPending = async () => {
+  const p = getState().pending
+  if (!p.length) return
+  const { error } = await sb.from('cmk_attempts').insert(p.map(toRow))
+  if (!error) setState((s) => ({ ...s, pending: [] }))
+}
+onAttempt((a) => { void push(a) })
+try { addEventListener('online', () => { void flushPending() }) } catch { /* */ }
+
+// ---- chuyển dữ liệu dùng thử trên máy này lên tài khoản ----
+export const localHasData = () => readLocal().attempts.length > 0
+export const importLocal = async () => {
+  const local = readLocal()
+  const map = new Map<string, string>()
+  for (const st of local.students) {
+    const id = await addStudent(st.name, st.grade, st.avatar, '')
+    if (id) map.set(st.id, id)
+  }
+  const rows = local.attempts.filter((a) => map.has(a.sid)).map((a) => toRow({ ...a, sid: map.get(a.sid)! }))
+  for (let i = 0; i < rows.length; i += 500) {
+    const { error } = await sb.from('cmk_attempts').insert(rows.slice(i, i + 500))
+    if (error) throw error
+  }
+  await loadAll()
+}

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { Exercise, Lesson, Level } from '../types'
-import { BADGES, setState, useStore, type Student } from '../store/progress'
+import { BADGES, recordAttempt, useStore, type Student } from '../store/progress'
 import { same, shuffle } from '../engine/util'
 import { Bar, Btn, Card, Keypad, SpeakBtn, T, VisualView, choiceLen, say } from '../components/ui'
 
@@ -131,13 +131,10 @@ export function Practice({ student, lesson, mode, startLevel, onExit }: {
 
   const finish = () => {
     const before = BADGES.filter((b) => b.test(store, student.id)).map((b) => b.id)
-    setState((s) => ({
-      ...s,
-      attempts: [...s.attempts, {
+    recordAttempt({
         sid: student.id, lessonId: lesson.id, mode, level: mode === 'test' ? 'mix' : startLevel,
         correct: score, total: N, seconds: Math.round((Date.now() - started.current) / 1000), at: Date.now(), wrong,
-      }],
-    }))
+      })
     // huy hiệu mới = chưa có trước khi lưu, kiểm lại khi hiển thị
     setDone({ badges: BADGES.filter((b) => !before.includes(b.id)) })
   }

@@ -1,8 +1,10 @@
-// Lưu dữ liệu trên máy (giai đoạn 1). Giai đoạn 2 sẽ thay bằng Supabase, giữ nguyên các hàm này.
+// Dữ liệu của app. Hai chế độ:
+//  - 'local': dùng thử trên một máy, không cần tài khoản (lưu trong trình duyệt)
+//  - 'cloud': đăng nhập tài khoản phụ huynh, dữ liệu lưu trên Supabase, đồng bộ mọi máy
 import { useSyncExternalStore } from 'react'
 import type { Grade, Level } from '../types'
 
-export type Student = { id: string; name: string; grade: Grade; avatar: string }
+export type Student = { id: string; name: string; grade: Grade; avatar: string; hasPin?: boolean }
 export type Attempt = {
   sid: string
   lessonId: string
@@ -16,53 +18,79 @@ export type Attempt = {
   znamka?: number // điểm bài kiểm tra (thang 1–5 của Séc)
   minutes?: number // thời gian cho phép của bài kiểm tra
 }
+export type Family = { id: string; name: string; invite_code: string }
 export type State = {
+  mode: 'local' | 'cloud' | null // null = chưa chọn (màn hình chào)
+  email?: string
+  family?: Family | null
   students: Student[]
   attempts: Attempt[]
+  pending: Attempt[] // kết quả chưa gửi được lên máy chủ (mất mạng)
   showVi: boolean
   speak: boolean
   pin: string
   voiceURI: string
 }
 
-const KEY = 'czech-math-kids-v1'
+const KEY = 'czech-math-kids-v1' // dữ liệu chế độ dùng thử
+const CLOUD_KEY = 'czech-math-kids-cloud-v1' // bản sao dữ liệu tài khoản (mở nhanh, dùng khi mất mạng)
 const initial: State = {
+  mode: null,
   students: [
     { id: 's5', name: 'Bé lớp 5', grade: 5, avatar: '🦊' },
     { id: 's3', name: 'Bé lớp 3', grade: 3, avatar: '🐼' },
     { id: 's1', name: 'Bé lớp 1', grade: 1, avatar: '🐰' },
   ],
   attempts: [],
+  pending: [],
   showVi: true,
   speak: true,
   pin: '',
   voiceURI: '',
 }
 
+const read = (k: string) => {
+  try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : null } catch { return null }
+}
+export const readLocal = (): State => ({ ...initial, ...(read(KEY) ?? {}) })
+
 const load = (): State => {
-  try {
-    const raw = localStorage.getItem(KEY)
-    return raw ? { ...initial, ...JSON.parse(raw) } : initial
-  } catch {
-    return initial
-  }
+  const local = read(KEY)
+  const cloud = read(CLOUD_KEY)
+  if (cloud?.mode === 'cloud') return { ...initial, ...cloud }
+  // người dùng bản cũ (đã có dữ liệu) → tiếp tục chế độ dùng thử
+  if (local) return { ...initial, mode: 'local', ...local }
+  return initial
 }
 
 let state = load()
 const subs = new Set<() => void>()
 
+export const getState = () => state
 export const setState = (fn: (s: State) => State) => {
   state = fn(state)
-  try { localStorage.setItem(KEY, JSON.stringify(state)) } catch { /* bộ nhớ không khả dụng */ }
+  try {
+    if (state.mode === 'cloud') localStorage.setItem(CLOUD_KEY, JSON.stringify(state))
+    else if (state.mode === 'local') localStorage.setItem(KEY, JSON.stringify(state))
+  } catch { /* bộ nhớ không khả dụng */ }
   subs.forEach((f) => f())
 }
+export const clearCloudCache = () => { try { localStorage.removeItem(CLOUD_KEY) } catch { /* */ } }
 export const useStore = () =>
   useSyncExternalStore((cb) => (subs.add(cb), () => subs.delete(cb)), () => state)
 
-export const resetAll = () => setState(() => ({ ...initial, pin: state.pin }))
+// Lưu một lượt học; ở chế độ tài khoản thì gửi lên máy chủ (nếu mất mạng sẽ gửi lại sau)
+let pushHook: ((a: Attempt) => void) | null = null
+export const onAttempt = (fn: (a: Attempt) => void) => { pushHook = fn }
+export const recordAttempt = (a: Attempt) => {
+  setState((s) => ({ ...s, attempts: [...s.attempts, a] }))
+  if (state.mode === 'cloud') pushHook?.(a)
+}
+
+export const resetAll = () => setState((s) => ({ ...initial, mode: s.mode, pin: s.pin, family: s.family, email: s.email, students: s.mode === 'cloud' ? s.students : initial.students }))
 
 // ---- Số liệu thống kê ----
-export const APP_VERSION = '1.5 · 04.12.2026'
+export const APP_VERSION = '1.6 · 04.12.2026'
 export const DAILY_GOAL = 15
 export const dayKey = (t: number) => {
   const d = new Date(t)

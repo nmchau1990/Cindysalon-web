@@ -5,6 +5,8 @@ import {
   BADGES, DAILY_GOAL, dayKey, lessonStats, mine, resetAll, setState, stars, streak, todayCorrect, useStore, type Student,
 } from '../store/progress'
 import { Bar, Btn, Card, Keypad, T, say } from '../components/ui'
+import { AVATARS, StudentForm } from './Account'
+import { deleteStudent, resetCloudProgress, setPin, signOut, updateStudent, viError } from '../store/cloud'
 import { listCzechVoices, setPreferredVoice } from '../engine/speech'
 import { APP_VERSION } from '../store/progress'
 import { useEffect } from 'react'
@@ -78,6 +80,10 @@ export function PickStudent({ onPick, onParent }: { onPick: (id: string) => void
         </span>
         <span className="text-2xl">›</span>
       </button>
+      {s.mode === 'local' && (
+        <button onClick={() => setState((x) => ({ ...x, mode: null }))} className="mt-4 w-full text-center font-bold text-[var(--cd)] underline underline-offset-4">☁️ Đăng nhập / tạo tài khoản gia đình</button>
+      )}
+      {s.mode === 'cloud' && <p className="mt-4 text-center text-sm text-ink/60">☁️ {s.family?.name} · {s.email}</p>}
       <p className="mt-6 text-center text-sm text-ink/50">Phiên bản {APP_VERSION}</p>
     </div>
   )
@@ -281,32 +287,25 @@ function StudentReport({ st }: { st: Student }) {
 export function Settings() {
   const s = useStore()
   const [confirm, setConfirm] = useState(false)
-  const AVATARS = ['🦊', '🐼', '🐰', '🐯', '🦁', '🐸', '🐨', '🦄', '🐙', '🐳']
-  const upd = (id: string, p: Partial<Student>) => setState((x) => ({ ...x, students: x.students.map((st) => (st.id === id ? { ...st, ...p } : st)) }))
   return (
     <div className="tone-p mx-auto max-w-3xl px-4 pb-12">
       <h1 className="pt-2 text-3xl font-black">Cài đặt</h1>
       <div className="mt-4 grid gap-4">
         <VoiceSettings />
-        {s.students.map((st) => (
-          <Card key={st.id}>
-            <label className="block text-sm font-bold text-ink/60" htmlFor={`n-${st.id}`}>Tên hiển thị</label>
-            <input id={`n-${st.id}`} value={st.name} maxLength={20} onChange={(e) => upd(st.id, { name: e.target.value })}
-              className="mt-1 h-12 w-full rounded-xl border-2 border-ink/15 px-3 text-base font-bold focus:border-[var(--c)] focus:outline-none" />
-            <div className="mt-3 text-sm font-bold text-ink/60">Lớp</div>
-            <div className="mt-1 flex gap-2">
-              {([1, 2, 3, 4, 5] as Grade[]).map((g) => (
-                <button key={g} onClick={() => upd(st.id, { grade: g })} className={`h-11 flex-1 rounded-xl text-sm font-black ${st.grade === g ? 'bg-[var(--c)] text-white' : 'bg-[var(--cl)]'}`}>Lớp {g}</button>
-              ))}
-            </div>
-            <div className="mt-3 text-sm font-bold text-ink/60">Hình đại diện</div>
-            <div className="mt-1 flex flex-wrap gap-1">
-              {AVATARS.map((av) => (
-                <button key={av} onClick={() => upd(st.id, { avatar: av })} className={`size-11 rounded-xl text-2xl ${st.avatar === av ? 'bg-[var(--cl)] ring-2 ring-[var(--c)]' : ''}`}>{av}</button>
-              ))}
-            </div>
+        {s.mode === 'cloud' ? <AccountCard /> : (
+          <Card className="tone-3 border-2 border-[var(--cl)]">
+            <div className="text-lg font-black">☁️ Dùng trên nhiều máy, cho bạn bè dùng</div>
+            <p className="mt-1 text-sm text-ink/70">Đang dùng thử: dữ liệu chỉ nằm trên máy này. Tạo tài khoản gia đình để đồng bộ điểm giữa các máy – dữ liệu hiện có sẽ được chuyển lên.</p>
+            <Btn className="mt-3 w-full" onClick={() => setState((x) => ({ ...x, mode: null }))}>Tạo tài khoản / Đăng nhập</Btn>
           </Card>
-        ))}
+        )}
+        {s.students.map((st) => <StudentCard key={st.id} st={st} />)}
+        {s.mode === 'cloud' && (
+          <Card>
+            <div className="mb-3 text-lg font-black">➕ Thêm bé</div>
+            <StudentForm />
+          </Card>
+        )}
         <Card>
           {[
             ['showVi', 'Hiện tiếng Việt', 'Bé chủ yếu học tiếng Séc; bật khi bố mẹ cùng học.'],
@@ -318,9 +317,9 @@ export function Settings() {
             </label>
           ))}
           <div className="flex flex-wrap gap-3 pt-3">
-            <Btn tone="soft" onClick={() => setState((x) => ({ ...x, pin: '' }))}>Đổi mã PIN</Btn>
+            <Btn tone="soft" onClick={() => setState((x) => ({ ...x, pin: '' }))}>Đổi mã PIN bố mẹ</Btn>
             {confirm
-              ? <Btn onClick={() => { resetAll(); setConfirm(false) }} className="bg-rose-600! shadow-none!">Chắc chắn xoá toàn bộ điểm?</Btn>
+              ? <Btn onClick={() => { if (s.mode === 'cloud') void resetCloudProgress(); else resetAll(); setConfirm(false) }} className="bg-rose-600! shadow-none!">Chắc chắn xoá toàn bộ điểm?</Btn>
               : <Btn tone="soft" onClick={() => setConfirm(true)}>Xoá toàn bộ tiến độ</Btn>}
           </div>
         </Card>
@@ -368,6 +367,78 @@ function VoiceSettings() {
         </div>
       )}
       <p className="mt-3 text-sm text-ink/60">Phiên bản app: {APP_VERSION}</p>
+    </Card>
+  )
+}
+
+function AccountCard() {
+  const s = useStore()
+  const [copied, setCopied] = useState(false)
+  return (
+    <Card className="tone-3">
+      <div className="text-lg font-black">👨‍👩‍👧 Tài khoản gia đình</div>
+      <div className="mt-2 text-sm">Đăng nhập: <b>{s.email}</b></div>
+      <div className="text-sm">Gia đình: <b>{s.family?.name}</b></div>
+      <div className="mt-3 rounded-2xl bg-[var(--cl)] p-3">
+        <div className="text-sm font-bold">Mã mời cho bố/mẹ còn lại</div>
+        <div className="flex items-center gap-3">
+          <span className="flex-1 text-3xl font-black tracking-[.3em]">{s.family?.invite_code}</span>
+          <Btn tone="soft" className="bg-white!" onClick={async () => { try { await navigator.clipboard.writeText(s.family?.invite_code ?? ''); setCopied(true) } catch { /* */ } }}>{copied ? 'Đã chép' : 'Chép'}</Btn>
+        </div>
+        <p className="mt-1 text-xs text-ink/60">Người kia tạo tài khoản riêng, chọn „Tham gia gia đình đã có“ và nhập mã này. Chỉ đưa mã cho người trong nhà.</p>
+      </div>
+      {s.pending.length > 0 && <p className="mt-2 text-sm text-amber-700">⏳ {s.pending.length} kết quả chờ gửi (đang mất mạng) – sẽ tự gửi khi có mạng.</p>}
+      <Btn tone="soft" className="mt-3 w-full" onClick={() => void signOut()}>Đăng xuất</Btn>
+    </Card>
+  )
+}
+
+function StudentCard({ st }: { st: Student }) {
+  const s = useStore()
+  const cloud = s.mode === 'cloud'
+  const [name, setName] = useState(st.name)
+  const [pin, setPinV] = useState('')
+  const [msg, setMsg] = useState('')
+  const [del, setDel] = useState(false)
+  const upd = async (p: Partial<Student>) => {
+    setMsg('')
+    if (!cloud) return setState((x) => ({ ...x, students: x.students.map((y) => (y.id === st.id ? { ...y, ...p } : y)) }))
+    try { await updateStudent(st.id, p as { name?: string; grade?: Grade; avatar?: string }) } catch (e) { setMsg(viError(e)) }
+  }
+  return (
+    <Card className={`tone-${st.grade}`}>
+      <label className="block text-sm font-bold text-ink/60" htmlFor={`n-${st.id}`}>Tên hiển thị</label>
+      <input id={`n-${st.id}`} value={name} maxLength={30} onChange={(e) => setName(e.target.value)} onBlur={() => name.trim() && name !== st.name && void upd({ name: name.trim() })}
+        className="mt-1 h-12 w-full rounded-xl border-2 border-ink/15 px-3 text-base font-bold focus:border-[var(--c)] focus:outline-none" />
+      <div className="mt-3 text-sm font-bold text-ink/60">Lớp</div>
+      <div className="mt-1 flex gap-2">
+        {([1, 2, 3, 4, 5] as Grade[]).map((g) => (
+          <button key={g} onClick={() => void upd({ grade: g })} className={`h-11 flex-1 rounded-xl text-sm font-black ${st.grade === g ? 'bg-[var(--c)] text-white' : 'bg-[var(--cl)]'}`}>Lớp {g}</button>
+        ))}
+      </div>
+      <div className="mt-3 text-sm font-bold text-ink/60">Hình đại diện</div>
+      <div className="mt-1 flex flex-wrap gap-1">
+        {AVATARS.map((av) => (
+          <button key={av} onClick={() => void upd({ avatar: av })} className={`size-11 rounded-xl text-2xl ${st.avatar === av ? 'bg-[var(--cl)] ring-2 ring-[var(--c)]' : ''}`}>{av}</button>
+        ))}
+      </div>
+      {cloud && (
+        <>
+          <div className="mt-4 text-sm font-bold text-ink/60">Mã PIN của bé: {st.hasPin ? '🔒 đã đặt' : 'chưa đặt'}</div>
+          <div className="mt-1 flex gap-2">
+            <input inputMode="numeric" maxLength={4} placeholder="4 số" value={pin} onChange={(e) => setPinV(e.target.value.replace(/\D/g, ''))}
+              className="h-12 w-28 rounded-xl border-2 border-ink/15 px-3 text-center text-base font-bold tracking-widest focus:border-[var(--c)] focus:outline-none" aria-label="PIN mới" />
+            <Btn tone="soft" disabled={pin.length !== 4} onClick={async () => { try { await setPin(st.id, pin); setPinV(''); setMsg('Đã lưu PIN mới.') } catch (e) { setMsg(viError(e)) } }}>Lưu PIN</Btn>
+            {st.hasPin && <Btn tone="ghost" onClick={async () => { try { await setPin(st.id, ''); setMsg('Đã bỏ PIN.') } catch (e) { setMsg(viError(e)) } }}>Bỏ PIN</Btn>}
+          </div>
+          <div className="mt-4">
+            {del
+              ? <Btn className="bg-rose-600! shadow-none!" onClick={async () => { try { await deleteStudent(st.id) } catch (e) { setMsg(viError(e)) } }}>Chắc chắn xoá {st.name} và toàn bộ điểm?</Btn>
+              : <Btn tone="ghost" onClick={() => setDel(true)}>Xoá hồ sơ bé này</Btn>}
+          </div>
+        </>
+      )}
+      {msg && <p className="mt-2 text-sm font-bold">{msg}</p>}
     </Card>
   )
 }

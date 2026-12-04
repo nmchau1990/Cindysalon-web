@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import type { Level } from './types'
 import { lessonById } from './content/curriculum'
 import { useStore } from './store/progress'
@@ -7,9 +7,12 @@ import { Practice } from './screens/Practice'
 import { LessonPage } from './screens/Lesson'
 import { VoiceNotice } from './components/ui'
 import { setPreferredVoice } from './engine/speech'
+import { FamilySetup, KidPin, KidsSetup, Welcome } from './screens/Account'
+import { loadAll } from './store/cloud'
 
 type View =
   | { v: 'pick' }
+  | { v: 'pin'; sid: string }
   | { v: 'home'; sid: string }
   | { v: 'lesson'; sid: string; lid: string }
   | { v: 'run'; sid: string; lid: string; mode: 'practice' | 'test'; level: Level }
@@ -21,6 +24,12 @@ export default function App() {
   const s = useStore()
   setPreferredVoice(s.voiceURI)
   const [view, go] = useState<View>({ v: 'pick' })
+  // mở app ở chế độ tài khoản → tải dữ liệu mới nhất từ máy chủ (dùng bản lưu trên máy nếu mất mạng)
+  useEffect(() => { if (s.mode === 'cloud') loadAll().catch(() => {}) }, [s.mode])
+  const pick = (sid: string) => {
+    const st = s.students.find((x) => x.id === sid)
+    go(s.mode === 'cloud' && st?.hasPin ? { v: 'pin', sid } : { v: 'home', sid })
+  }
   const student = 'sid' in view ? s.students.find((x) => x.id === view.sid) : undefined
   const tone = student ? `tone-${student.grade}` : 'tone-p'
 
@@ -29,7 +38,11 @@ export default function App() {
   )
 
   let body
-  if (view.v === 'pick') body = <PickStudent onPick={(sid) => go({ v: 'home', sid })} onParent={() => go({ v: 'gate' })} />
+  if (s.mode === null) body = <Welcome />
+  else if (s.mode === 'cloud' && !s.family) body = <FamilySetup />
+  else if (s.mode === 'cloud' && s.students.length === 0) body = <KidsSetup />
+  else if (view.v === 'pin' && student) body = <KidPin student={student} onOk={() => go({ v: 'home', sid: student.id })} onCancel={() => go({ v: 'pick' })} />
+  else if (view.v === 'pick') body = <PickStudent onPick={pick} onParent={() => go({ v: 'gate' })} />
   else if (view.v === 'home' && student)
     body = <>{top(() => go({ v: 'pick' }))}<Home student={student} onLesson={(lid) => go({ v: 'lesson', sid: student.id, lid })} /></>
   else if (view.v === 'lesson' && student) {
@@ -45,7 +58,7 @@ export default function App() {
   else if (view.v === 'gate') body = <><TopBar onHome={() => go({ v: 'pick' })} /><ParentGate onOk={() => go({ v: 'parent' })} /></>
   else if (view.v === 'parent') body = <><TopBar onHome={() => go({ v: 'pick' })} /><ParentDashboard onSettings={() => go({ v: 'settings' })} /></>
   else if (view.v === 'settings') body = <><TopBar onHome={() => go({ v: 'parent' })} /><Settings /></>
-  else body = <PickStudent onPick={(sid) => go({ v: 'home', sid })} onParent={() => go({ v: 'gate' })} />
+  else body = <PickStudent onPick={pick} onParent={() => go({ v: 'gate' })} />
 
   return <div className={`${tone} min-h-dvh pb-[env(safe-area-inset-bottom)]`}>{body}<VoiceNotice /></div>
 }

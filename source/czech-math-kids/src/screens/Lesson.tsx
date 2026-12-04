@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import type { Exercise, Lesson, Level } from '../types'
 import { getTeach, COMMON_PHRASES, type Worked } from '../content/textbook'
-import { setState, useStore, type Student } from '../store/progress'
+import { recordAttempt, useStore, type Student } from '../store/progress'
 import { same } from '../engine/util'
 import { Btn, CHOICE_CLS, Card, SpeakBtn, T, VisualView, choiceLen } from '../components/ui'
 import { TestTab } from './Test'
@@ -163,13 +163,10 @@ function Section({ lesson, student, sec }: { lesson: Lesson; student: Student; s
     if (!saved) {
       // điểm tính theo lần chấm đầu tiên
       setSaved(true)
-      setState((s) => ({
-        ...s,
-        attempts: [...s.attempts, {
+      recordAttempt({
           sid: student.id, lessonId: lesson.id, mode: 'practice', level: sec.level, correct: st.filter((x) => x === 'ok').length, total: items.length,
           seconds: Math.round((Date.now() - started) / 1000), at: Date.now(), wrong: items.filter((_, k) => st[k] === 'bad').map((e) => e.skill),
-        }],
-      }))
+        })
     }
   }
   const fresh = () => {

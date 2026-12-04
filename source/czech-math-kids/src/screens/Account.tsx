@@ -1,0 +1,227 @@
+// Màn hình tài khoản: chào mừng, đăng ký/đăng nhập, gia đình, thêm bé, PIN của bé
+import { useState, type FormEvent, type ReactNode } from 'react'
+import type { Grade } from '../types'
+import { setState, useStore, type Student } from '../store/progress'
+import { addStudent, checkPin, createFamily, importLocal, joinFamily, localHasData, signIn, signUp, viError } from '../store/cloud'
+import { Btn, Card, Keypad } from '../components/ui'
+
+export const AVATARS = ['🦊', '🐼', '🐰', '🐯', '🦁', '🐸', '🐨', '🦄', '🐙', '🐳']
+
+function Shell({ children }: { children: ReactNode }) {
+  return <div className="tone-3 mx-auto max-w-md px-4 pb-12 pt-[max(env(safe-area-inset-top),28px)]">{children}</div>
+}
+function Field({ label, ...p }: { label: string } & React.InputHTMLAttributes<HTMLInputElement>) {
+  return (
+    <label className="block">
+      <span className="text-sm font-bold text-ink/70">{label}</span>
+      <input {...p} className="mt-1 h-12 w-full rounded-xl border-2 border-ink/15 bg-white px-3 text-base focus:border-[var(--c)] focus:outline-none" />
+    </label>
+  )
+}
+const Err = ({ m }: { m: string }) => (m ? <p role="alert" className="rounded-xl bg-rose-50 p-3 font-bold text-rose-700">{m}</p> : null)
+
+// ---------- Chào mừng ----------
+export function Welcome() {
+  const [view, setView] = useState<'home' | 'login' | 'signup'>('home')
+  if (view !== 'home') return <AuthForm kind={view} onBack={() => setView('home')} onSwitch={() => setView(view === 'login' ? 'signup' : 'login')} />
+  return (
+    <Shell>
+      <div className="text-center">
+        <img src="./icon.svg" alt="" className="mx-auto size-24 rounded-3xl shadow-lg" />
+        <h1 className="mt-4 text-3xl font-black">Czech Math Kids</h1>
+        <p className="mt-1 text-ink/70">Toán và tiếng Séc lớp 1–5, song ngữ Séc – Việt cho con và bố mẹ.</p>
+      </div>
+      <div className="mt-8 grid gap-3">
+        <Btn onClick={() => setView('login')}>Đăng nhập</Btn>
+        <Btn tone="soft" onClick={() => setView('signup')}>Tạo tài khoản gia đình</Btn>
+        <Btn tone="ghost" onClick={() => setState((s) => ({ ...s, mode: 'local' }))}>Dùng thử trên máy này (không cần tài khoản)</Btn>
+      </div>
+      <Card className="mt-8 text-sm">
+        <div className="font-black">Tài khoản dùng để làm gì?</div>
+        <ul className="mt-2 grid list-disc gap-1 pl-5 text-ink/80">
+          <li>Bố mẹ đăng nhập bằng email. Các con không cần email – mỗi bé chọn tên mình và nhập mã PIN 4 số.</li>
+          <li>Điểm số đồng bộ giữa điện thoại, iPad và máy tính.</li>
+          <li>Mỗi gia đình chỉ thấy dữ liệu của nhà mình.</li>
+        </ul>
+      </Card>
+    </Shell>
+  )
+}
+
+function AuthForm({ kind, onBack, onSwitch }: { kind: 'login' | 'signup'; onBack: () => void; onSwitch: () => void }) {
+  const [email, setEmail] = useState('')
+  const [pw, setPw] = useState('')
+  const [pw2, setPw2] = useState('')
+  const [err, setErr] = useState('')
+  const [busy, setBusy] = useState(false)
+  const [sent, setSent] = useState(false)
+  const submit = async (e: FormEvent) => {
+    e.preventDefault()
+    setErr('')
+    if (kind === 'signup' && pw.length < 8) return setErr('Mật khẩu cần ít nhất 8 ký tự.')
+    if (kind === 'signup' && pw !== pw2) return setErr('Hai lần nhập mật khẩu không khớp.')
+    setBusy(true)
+    try {
+      if (kind === 'login') await signIn(email.trim(), pw)
+      else {
+        const r = await signUp(email.trim(), pw)
+        if (r.needsConfirm) setSent(true)
+        else await signIn(email.trim(), pw)
+      }
+    } catch (x) { setErr(viError(x)) } finally { setBusy(false) }
+  }
+  if (sent)
+    return (
+      <Shell>
+        <div className="text-center text-6xl">📧</div>
+        <h1 className="mt-3 text-center text-2xl font-black">Kiểm tra hộp thư</h1>
+        <p className="mt-2 text-center">Đã gửi email xác nhận tới <b>{email}</b>. Bấm vào liên kết trong email (xem cả mục Spam), rồi quay lại đây đăng nhập.</p>
+        <Btn className="mt-6 w-full" onClick={onSwitch}>Đăng nhập</Btn>
+      </Shell>
+    )
+  return (
+    <Shell>
+      <button onClick={onBack} className="mb-4 font-bold text-ink/60">‹ Quay lại</button>
+      <h1 className="text-3xl font-black">{kind === 'login' ? 'Đăng nhập' : 'Tạo tài khoản gia đình'}</h1>
+      <p className="mt-1 text-ink/70">{kind === 'login' ? 'Dành cho bố mẹ.' : 'Bố hoặc mẹ tạo một lần. Người còn lại tham gia bằng mã mời.'}</p>
+      <form onSubmit={submit} className="mt-6 grid gap-4">
+        <Field label="Email" type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} />
+        <Field label="Mật khẩu" type="password" autoComplete={kind === 'login' ? 'current-password' : 'new-password'} required value={pw} onChange={(e) => setPw(e.target.value)} />
+        {kind === 'signup' && <Field label="Nhập lại mật khẩu" type="password" autoComplete="new-password" required value={pw2} onChange={(e) => setPw2(e.target.value)} />}
+        <Err m={err} />
+        <Btn disabled={busy}>{busy ? 'Đang xử lý…' : kind === 'login' ? 'Đăng nhập' : 'Tạo tài khoản'}</Btn>
+      </form>
+      <button onClick={onSwitch} className="mt-5 w-full text-center font-bold text-[var(--cd)] underline underline-offset-4">
+        {kind === 'login' ? 'Chưa có tài khoản? Tạo tài khoản' : 'Đã có tài khoản? Đăng nhập'}
+      </button>
+    </Shell>
+  )
+}
+
+// ---------- Tạo / tham gia gia đình ----------
+export function FamilySetup() {
+  const s = useStore()
+  const [name, setName] = useState('')
+  const [code, setCode] = useState('')
+  const [err, setErr] = useState('')
+  const [busy, setBusy] = useState(false)
+  const run = async (f: () => Promise<void>) => { setErr(''); setBusy(true); try { await f() } catch (x) { setErr(viError(x)) } finally { setBusy(false) } }
+  return (
+    <Shell>
+      <h1 className="text-3xl font-black">Chào bố mẹ! 👋</h1>
+      <p className="mt-1 text-ink/70">Đăng nhập: {s.email}</p>
+      <Card className="mt-6">
+        <div className="text-lg font-black">🏠 Tạo gia đình mới</div>
+        <form onSubmit={(e) => { e.preventDefault(); if (name.trim()) void run(() => createFamily(name.trim())) }} className="mt-3 grid gap-3">
+          <Field label="Tên gia đình (ví dụ: Nhà Nguyễn)" required maxLength={60} value={name} onChange={(e) => setName(e.target.value)} />
+          <Btn disabled={busy}>Tạo gia đình</Btn>
+        </form>
+      </Card>
+      <Card className="mt-4">
+        <div className="text-lg font-black">🔑 Tham gia gia đình đã có</div>
+        <p className="mt-1 text-sm text-ink/70">Dành cho bố/mẹ thứ hai: nhập mã mời 6 ký tự (xem trong Cài đặt của người đã tạo).</p>
+        <form onSubmit={(e) => { e.preventDefault(); if (code.trim()) void run(() => joinFamily(code)) }} className="mt-3 grid gap-3">
+          <Field label="Mã mời" required maxLength={6} value={code} onChange={(e) => setCode(e.target.value.toUpperCase())} className="uppercase tracking-widest" />
+          <Btn tone="soft" disabled={busy}>Tham gia</Btn>
+        </form>
+      </Card>
+      <div className="mt-4"><Err m={err} /></div>
+    </Shell>
+  )
+}
+
+// ---------- Thêm bé ----------
+export function StudentForm({ onDone, submitLabel = 'Thêm bé' }: { onDone?: () => void; submitLabel?: string }) {
+  const [name, setName] = useState('')
+  const [grade, setGrade] = useState<Grade>(1)
+  const [avatar, setAvatar] = useState(AVATARS[0])
+  const [pin, setPin] = useState('')
+  const [err, setErr] = useState('')
+  const [busy, setBusy] = useState(false)
+  const submit = async (e: FormEvent) => {
+    e.preventDefault(); setErr('')
+    if (pin && !/^\d{4}$/.test(pin)) return setErr('Mã PIN phải gồm đúng 4 chữ số (hoặc để trống).')
+    setBusy(true)
+    try { await addStudent(name.trim(), grade, avatar, pin); setName(''); setPin(''); onDone?.() } catch (x) { setErr(viError(x)) } finally { setBusy(false) }
+  }
+  return (
+    <form onSubmit={submit} className="grid gap-3">
+      <Field label="Tên của bé (tên gọi ở nhà là đủ)" required maxLength={30} value={name} onChange={(e) => setName(e.target.value)} />
+      <div>
+        <div className="text-sm font-bold text-ink/70">Lớp</div>
+        <div className="mt-1 flex gap-2">
+          {([1, 2, 3, 4, 5] as Grade[]).map((g) => (
+            <button type="button" key={g} onClick={() => setGrade(g)} className={`h-11 flex-1 rounded-xl font-black ${grade === g ? 'bg-[var(--c)] text-white' : 'bg-[var(--cl)]'}`}>{g}</button>
+          ))}
+        </div>
+      </div>
+      <div>
+        <div className="text-sm font-bold text-ink/70">Hình đại diện</div>
+        <div className="mt-1 flex flex-wrap gap-1">
+          {AVATARS.map((a) => <button type="button" key={a} onClick={() => setAvatar(a)} className={`size-11 rounded-xl text-2xl ${avatar === a ? 'bg-[var(--cl)] ring-2 ring-[var(--c)]' : ''}`}>{a}</button>)}
+        </div>
+      </div>
+      <Field label="Mã PIN 4 số của bé (để trống nếu không cần)" inputMode="numeric" maxLength={4} value={pin} onChange={(e) => setPin(e.target.value.replace(/\D/g, ''))} />
+      <Err m={err} />
+      <Btn disabled={busy}>{busy ? 'Đang lưu…' : submitLabel}</Btn>
+    </form>
+  )
+}
+
+export function KidsSetup() {
+  const s = useStore()
+  const [err, setErr] = useState('')
+  const [busy, setBusy] = useState(false)
+  const canImport = localHasData()
+  return (
+    <Shell>
+      <h1 className="text-3xl font-black">Thêm các con</h1>
+      <p className="mt-1 text-ink/70">Gia đình: <b>{s.family?.name}</b></p>
+      {canImport && (
+        <Card className="mt-6 border-2 border-[var(--c)]">
+          <div className="font-black">📲 Chuyển dữ liệu trên máy này lên tài khoản</div>
+          <p className="mt-1 text-sm">Máy này đã có hồ sơ và điểm của các con từ lúc dùng thử. Chuyển hết lên tài khoản để không mất.</p>
+          <Btn className="mt-3 w-full" disabled={busy} onClick={async () => { setBusy(true); setErr(''); try { await importLocal() } catch (x) { setErr(viError(x)) } finally { setBusy(false) } }}>
+            {busy ? 'Đang chuyển…' : 'Chuyển dữ liệu lên'}
+          </Btn>
+          <div className="mt-2"><Err m={err} /></div>
+        </Card>
+      )}
+      <Card className="mt-4">
+        <StudentForm />
+      </Card>
+    </Shell>
+  )
+}
+
+// ---------- Bé nhập PIN ----------
+export function KidPin({ student, onOk, onCancel }: { student: Student; onOk: () => void; onCancel: () => void }) {
+  const [pin, setPin] = useState('')
+  const [err, setErr] = useState('')
+  const [busy, setBusy] = useState(false)
+  const key = async (k: string) => {
+    if (busy) return
+    if (k === '⌫') return setPin((p) => p.slice(0, -1))
+    const p = (pin + k).slice(0, 4)
+    setPin(p)
+    if (p.length < 4) return
+    setBusy(true)
+    try {
+      if (await checkPin(student.id, p)) onOk()
+      else { setErr('Sai mã rồi, thử lại nhé! · Špatný kód, zkus to znovu.'); setPin('') }
+    } catch (x) { setErr(viError(x)); setPin('') } finally { setBusy(false) }
+  }
+  return (
+    <div className={`tone-${student.grade} mx-auto max-w-sm px-4 py-10 text-center`}>
+      <div className="mx-auto grid size-24 place-items-center rounded-full bg-[var(--cl)] text-6xl">{student.avatar}</div>
+      <h1 className="mt-3 text-2xl font-black">Ahoj, {student.name}!</h1>
+      <p className="text-ink/70">Zadej svůj PIN · Nhập mã PIN của con</p>
+      <div className="my-6 flex justify-center gap-3">
+        {[0, 1, 2, 3].map((k) => <span key={k} className={`size-5 rounded-full ${k < pin.length ? 'bg-ink' : 'bg-ink/15'}`} />)}
+      </div>
+      {err && <p className="mb-4 font-bold text-rose-600">{err}</p>}
+      <Keypad onKey={(k) => void key(k)} />
+      <button onClick={onCancel} className="mt-6 font-bold text-ink/60 underline underline-offset-4">Zpět · Quay lại</button>
+    </div>
+  )
+}

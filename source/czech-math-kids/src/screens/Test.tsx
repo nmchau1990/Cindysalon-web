@@ -1,7 +1,7 @@
 // Bài kiểm tra có giờ: làm hết → bấm Odeslat → chấm thang điểm 5 của Séc, giải thích câu sai.
 import { useEffect, useRef, useState } from 'react'
 import type { Exercise, Lesson, Level } from '../types'
-import { setState, type Student } from '../store/progress'
+import { recordAttempt, type Student } from '../store/progress'
 import { same, shuffle } from '../engine/util'
 import { TEST_LENGTHS, ZNAMKY, znamka } from '../engine/grade'
 import { Btn, CHOICE_CLS, Card, SpeakBtn, T, VisualView, choiceLen } from '../components/ui'
@@ -115,14 +115,11 @@ function TestRun({ qs, min, scope, lesson, student, onNew }: { qs: Q[]; min: num
     if (done) return
     setDone(true); setConfirm(false)
     const seconds = Math.round((Date.now() - started.current) / 1000)
-    setState((s) => ({
-      ...s,
-      attempts: [...s.attempts, {
+    recordAttempt({
         sid: student.id, lessonId: scope === 'lesson' ? lesson.id : `all:${lesson.subject ?? 'math'}:${student.grade}`, mode: 'test', level: 'mix',
         correct, total: qs.length, seconds, at: Date.now(), znamka: zn.z, minutes: min,
         wrong: qs.filter((_, k) => !results[k]).map((q) => q.ex.skill),
-      }],
-    }))
+      })
     setTimeout(() => top.current?.scrollIntoView({ behavior: 'smooth' }), 50)
   }
 
