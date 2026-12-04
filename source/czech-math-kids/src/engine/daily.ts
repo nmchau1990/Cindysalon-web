@@ -6,7 +6,8 @@ import { OUTLINE, lessonById } from '../content/curriculum'
 import { mine, type State, type Student } from '../store/progress'
 
 export const PRACTICE_GOAL = 10 // số câu luyện tập đúng mỗi bài
-export const PASS = 0.75 // bài kiểm tra đạt từ 75 % (điểm 2- trở lên)
+export const PASS = 0.75
+export const MAX_TRIES = 2 // chỉ 2 lần kiểm tra đầu tiên trong ngày được tính // bài kiểm tra đạt từ 75 % (điểm 2- trở lên)
 const DAILY_SUBJECTS: Subject[] = ['math', 'czech']
 const COUNTS = new Set(['medium', 'hard', 'mix', 'expert']) // bài kiểm tra Dễ không tính là đã nắm bài
 
@@ -14,7 +15,7 @@ export const startOfDay = (now = Date.now()) => { const d = new Date(now); d.set
 
 export const dailyPlan = (s: State, st: Student, now = Date.now()): Lesson[] => {
   const t0 = startOfDay(now)
-  const before = mine(s, st.id).filter((a) => a.at < t0 && a.mode === 'test' && COUNTS.has(a.level))
+  const before = mine(s, st.id).filter((a) => a.at < t0 && a.mode === 'test' && !!a.minutes && a.total >= 10 && COUNTS.has(a.level))
   const best = (id: string) => Math.max(0, ...before.filter((a) => a.lessonId === id).map((a) => a.correct / a.total))
   return DAILY_SUBJECTS.flatMap((sub) => {
     const ls = OUTLINE[sub][st.grade].map((t) => (t.lessonId ? lessonById(t.lessonId) : undefined)).filter((l): l is Lesson => !!l)
@@ -26,10 +27,13 @@ export const dailyPlan = (s: State, st: Student, now = Date.now()): Lesson[] => 
 export const lessonToday = (s: State, sid: string, lid: string, now = Date.now()) => {
   const t0 = startOfDay(now)
   const a = mine(s, sid).filter((x) => x.at >= t0 && x.lessonId === lid)
-  const practice = a.filter((x) => x.mode === 'practice').reduce((n, x) => n + x.correct, 0)
-  const test = Math.max(0, ...a.filter((x) => x.mode === 'test' && COUNTS.has(x.level)).map((x) => x.correct / x.total))
+  // chống „chọn bài dễ“: luyện tập chỉ tính câu mức Trung bình/Khó; kiểm tra chỉ tính bài kiểm tra thật
+  // (có giờ, ≥ 10 câu, mức Trung bình trở lên), và chỉ 2 lần làm đầu tiên trong ngày
+  const practice = a.filter((x) => x.mode === 'practice' && (x.level === 'medium' || x.level === 'hard')).reduce((n, x) => n + x.correct, 0)
+  const tests = a.filter((x) => x.mode === 'test' && x.minutes && x.total >= 10 && COUNTS.has(x.level)).sort((x, y) => x.at - y.at).slice(0, MAX_TRIES)
+  const test = Math.max(0, ...tests.map((x) => x.correct / x.total))
   const p = 0.5 * Math.min(1, practice / PRACTICE_GOAL) + 0.5 * Math.min(1, test / PASS)
-  return { practice, test, p, done: practice >= PRACTICE_GOAL && test >= PASS }
+  return { practice, test, tries: tests.length, p, done: practice >= PRACTICE_GOAL && test >= PASS }
 }
 
 export const dayProgress = (s: State, st: Student, now = Date.now()) => {

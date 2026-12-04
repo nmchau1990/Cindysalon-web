@@ -13,7 +13,7 @@ import { LockCard } from './Lock'
 import { SubjectReview, TestHistory } from './History'
 import { useEffect } from 'react'
 import { isCs, pick, tx, uiLang } from '../i18n'
-import { PASS, PRACTICE_GOAL, dailyPlan, dayProgress, lessonToday } from '../engine/daily'
+import { MAX_TRIES, PASS, PRACTICE_GOAL, dailyPlan, dayProgress, lessonToday } from '../engine/daily'
 
 
 const GRADE_CS = (g: Grade) => `${g}. třída`
@@ -147,7 +147,7 @@ function DailyPlan({ student, onLesson }: { student: Student; onLesson: (id: str
               <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-white/25 text-2xl">{t.done ? '✅' : l.icon}</span>
               <span className="min-w-0 flex-1 leading-tight">
                 <span className="block truncate font-extrabold">{pick(l.title)}</span>
-                <span className="block text-sm font-bold opacity-90">✏️ {Math.min(t.practice, PRACTICE_GOAL)}/{PRACTICE_GOAL} · 📝 {t.test >= PASS ? `✓ ${Math.round(t.test * 100)} %` : t.test > 0 ? `${Math.round(t.test * 100)} % → ${PASS * 100} %` : tx('test chưa làm')}</span>
+                <span className="block text-sm font-bold opacity-90">✏️ {Math.min(t.practice, PRACTICE_GOAL)}/{PRACTICE_GOAL} · 📝 {t.test >= PASS ? `✓ ${Math.round(t.test * 100)} %` : t.tries >= MAX_TRIES ? tx('hết lượt, mai thử lại') : t.test > 0 ? `${Math.round(t.test * 100)} % → ${PASS * 100} %` : tx('test chưa làm')}</span>
               </span>
               <span className="text-xl">›</span>
             </button>
@@ -155,7 +155,7 @@ function DailyPlan({ student, onLesson }: { student: Student; onLesson: (id: str
         })}
       </div>
       <button onClick={() => setInfo(!info)} className="mt-2 text-sm font-bold underline underline-offset-4 opacity-90">{tx('Cách tính %?')}</button>
-      {info && <p className="mt-1 text-sm opacity-95">{tx('Mỗi ngày học bài tiếp theo chưa vững của Toán và Tiếng Séc. Mỗi bài 50 %: luyện tập đúng {0} câu + 50 %: bài kiểm tra "Bài này" mức Trung bình trở lên đạt ≥ {1} % (điểm 2- trở lên). 100 % = hôm nay con đã học và kiểm tra đạt cả hai bài. Đạt rồi thì hôm sau tự chuyển sang bài mới.', PRACTICE_GOAL, PASS * 100)}</p>}
+      {info && <p className="mt-1 text-sm opacity-95">{tx('App tự chọn bài (con không đổi được): bài tiếp theo chưa vững của Toán và Tiếng Séc. Mỗi bài 50 %: làm đúng {0} câu bài tập mức Trung bình hoặc Khó (mức Dễ không tính) + 50 %: bài kiểm tra "Bài này" có giờ, mức Trung bình trở lên, đạt ≥ {1} % (điểm 2- trở lên); chỉ 2 lần kiểm tra đầu tiên trong ngày được tính. Học bài khác hay làm trò chơi không cộng %. 100 % = hôm nay con đã học và kiểm tra đạt cả hai bài; hôm sau tự sang bài mới.', PRACTICE_GOAL, PASS * 100)}</p>}
     </div>
   )
 }

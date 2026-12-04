@@ -1,6 +1,7 @@
 // Câu hỏi bổ sung cho các bài kiến thức lớp 1–5, để bài test không lặp lại.
 // Mỗi bài: [Dễ, Trung bình, Nâng cao]. Cùng định dạng Item với bank.ts.
 import type { Item } from './bank'
+import { P1_FAMILY, P1_SAFETY, P1_SAFETY_2, P1_SCHOOL, P1_SCHOOL_2, P1_SEASONS, P1_SEASONS_2 } from './more/p1'
 import { animalsGen, europeGen, krajeGen, monthsGen, planetsGen } from './gen-items'
 
 type X = [Item[], Item[], Item[]]
@@ -417,4 +418,14 @@ for (const [id, g] of Object.entries(GEN)) {
   const cur = EXTRA[id] ?? [[], [], []]
   const x = EXTRA[id + '-x']; if (x) { cur[0].push(...x[0]); cur[1].push(...x[1]); cur[2].push(...x[2]); delete EXTRA[id + '-x'] }
   EXTRA[id] = [[...cur[0], ...add[0]], [...cur[1], ...add[1]], [...cur[2], ...add[2]]]
+}
+
+// Câu viết thêm theo từng đợt (thư mục more/)
+const MORE: Record<string, X[]> = {
+  'p1-family': [P1_FAMILY], 'p1-school': [P1_SCHOOL, P1_SCHOOL_2], 'p1-seasons': [P1_SEASONS, P1_SEASONS_2], 'p1-safety': [P1_SAFETY, P1_SAFETY_2],
+}
+for (const [id, list] of Object.entries(MORE)) {
+  const cur = EXTRA[id] ?? [[], [], []]
+  for (const x of list) { cur[0].push(...x[0]); cur[1].push(...x[1]); cur[2].push(...x[2]) }
+  EXTRA[id] = cur
 }
