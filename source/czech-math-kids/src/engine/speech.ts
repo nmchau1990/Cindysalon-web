@@ -110,13 +110,20 @@ export const englishVoice = () => {
   return en.find((v) => /en-gb/i.test(v.lang.replace('_', '-')) && v.localService) ?? en.find((v) => /en-gb/i.test(v.lang.replace('_', '-'))) ?? en.find((v) => v.localService) ?? en[0] ?? null
 }
 
+// Giọng tiếng Đức: ưu tiên de-DE
+export const germanVoice = () => {
+  if (!voices.length) loadVoices()
+  const de = voices.filter((v) => v.lang.toLowerCase().replace('_', '-').startsWith('de'))
+  return de.find((v) => /de-de/i.test(v.lang.replace('_', '-')) && v.localService) ?? de.find((v) => /de-de/i.test(v.lang.replace('_', '-'))) ?? de[0] ?? null
+}
+
 export type SpeakResult = 'ok' | 'novoice' | 'unsupported'
 
-export const speakCs = (text: string, lang: 'cs' | 'en' = 'cs'): SpeakResult => {
+export const speakCs = (text: string, lang: 'cs' | 'en' | 'de' = 'cs'): SpeakResult => {
   if (typeof speechSynthesis === 'undefined') return 'unsupported'
-  const voice = lang === 'en' ? englishVoice() : czechVoice()
+  const voice = lang === 'en' ? englishVoice() : lang === 'de' ? germanVoice() : czechVoice()
   if (!voice) return 'novoice'
-  const u = new SpeechSynthesisUtterance(lang === 'en' ? text.replace(/\u00a0/g, ' ') : toSpoken(text))
+  const u = new SpeechSynthesisUtterance(lang !== 'cs' ? text.replace(/\u00a0/g, ' ') : toSpoken(text))
   u.voice = voice
   u.lang = voice.lang
   u.rate = 0.85

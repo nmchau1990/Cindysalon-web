@@ -44,7 +44,7 @@ describe('bài tập sinh ra có đáp án đúng', () => {
           }
 
           const ans = ex.fields!.map((f) => f.answer)
-          for (const a of ans) expect(a).toMatch(/^\d+([/,]\d+)?$/)
+          for (const a of ans) expect(a).toMatch(/^-?\d+([/,]\d+)?$/)
           const decm = text.match(/^([\d,]+) ([+−]) ([\d,]+) = \?$/)
           if (decm) {
             const f = (x: string) => Number(x.replace(',', '.'))

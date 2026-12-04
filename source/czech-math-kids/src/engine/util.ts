@@ -25,7 +25,7 @@ export const fmt = (n: number) =>
 
 // Chuẩn hoá: bỏ khoảng trắng, đổi dấu chấm thành phẩy, bỏ số 0 thừa ở đầu
 export const norm = (s: string) =>
-  s.trim().toLowerCase().replace(/\s| /g, '').replace('.', ',').replace(/^0+(?=\d)/, '')
+  s.trim().toLowerCase().replace(/\s| /g, '').replace(/[−–]/g, '-').replace('.', ',').replace(/^0+(?=\d)/, '')
 
 export const same = (given: string, answer: string) => norm(given) === norm(answer)
 

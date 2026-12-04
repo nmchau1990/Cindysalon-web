@@ -1,4 +1,5 @@
-import type { Grade, Lesson, Subject, Topic } from '../types'
+import { GRADES, type Grade, type Lesson, type Subject, type Topic } from '../types'
+import { UPPER } from './upper'
 import { grade1 } from './grade1'
 import { grade2 } from './grade2'
 import { grade3 } from './grade3'
@@ -15,7 +16,7 @@ import { grade4b } from './grade4b'
 import { grade5b } from './grade5b'
 import { grade5 } from './grade5'
 
-export const LESSONS: Lesson[] = [...grade1, ...grade1b, ...grade2, ...grade2b, ...grade3, ...grade3b, ...grade4, ...grade4b, ...grade5, ...grade5b, ...czech, ...czech2, ...prvouka, ...priroda, ...vlast, ...english]
+export const LESSONS: Lesson[] = [...grade1, ...grade1b, ...grade2, ...grade2b, ...grade3, ...grade3b, ...grade4, ...grade4b, ...grade5, ...grade5b, ...czech, ...czech2, ...prvouka, ...priroda, ...vlast, ...english, ...UPPER]
 export const lessonById = (id: string) => LESSONS.find((l) => l.id === id)
 
 // Môn học: hiện có Toán, các môn khác thêm sau (chỉ cần thêm nội dung, không sửa giao diện)
@@ -26,11 +27,19 @@ export const SUBJECTS: { id: Subject; icon: string; cs: string; vi: string }[] =
   { id: 'priroda', icon: '🔬', cs: 'Přírodověda', vi: 'Khoa học' },
   { id: 'vlast', icon: '🏰', cs: 'Vlastivěda', vi: 'Lịch sử – Địa lý' },
   { id: 'english', icon: '🇬🇧', cs: 'Angličtina', vi: 'Tiếng Anh' },
+  { id: 'nemcina', icon: '🇩🇪', cs: 'Němčina', vi: 'Tiếng Đức' },
+  { id: 'dejepis', icon: '🏛️', cs: 'Dějepis', vi: 'Lịch sử' },
+  { id: 'zemepis', icon: '🌍', cs: 'Zeměpis', vi: 'Địa lý' },
+  { id: 'prirodopis', icon: '🦋', cs: 'Přírodopis', vi: 'Sinh học' },
+  { id: 'fyzika', icon: '⚡', cs: 'Fyzika', vi: 'Vật lý' },
+  { id: 'chemie', icon: '⚗️', cs: 'Chemie', vi: 'Hóa học' },
+  { id: 'obcanka', icon: '⚖️', cs: 'Výchova k občanství', vi: 'Giáo dục công dân' },
 ]
 
 // Thứ tự bài theo lớp (khung RVP ZV; RVP chỉ quy định đầu ra cuối lớp 3 và cuối lớp 5,
 // thứ tự cụ thể từng tháng do trường và bộ sách quyết định).
-const ORDER: Record<Subject, Record<Grade, string[]>> = {
+// Lớp 6–9: thứ tự = thứ tự bài trong các file nội dung (upper*.ts)
+const ORDER: Partial<Record<Subject, Partial<Record<Grade, string[]>>>> = {
   math: {
     1: ['g1-count20', 'g1-compare20', 'g1-add10', 'g1-add20', 'g1-word', 'g1-money', 'g1-shapes', 'g1-days'],
     2: ['g2-num100', 'g2-add100', 'g2-times25', 'g2-clock', 'g2-units', 'g2-segment', 'g2-word'],
@@ -61,9 +70,10 @@ const ORDER: Record<Subject, Record<Grade, string[]>> = {
   },
 }
 const toTopics = (ids: string[]): Topic[] => ids.map((id) => ({ title: lessonById(id)!.title, lessonId: id }))
-const grades = [1, 2, 3, 4, 5] as Grade[]
+const ids = (sub: Subject, g: Grade) =>
+  g <= 5 ? ORDER[sub]?.[g] ?? [] : LESSONS.filter((l) => l.grade === g && (l.subject ?? 'math') === sub).map((l) => l.id)
 export const OUTLINE = Object.fromEntries(
-  (Object.keys(ORDER) as Subject[]).map((sub) => [sub, Object.fromEntries(grades.map((g) => [g, toTopics(ORDER[sub][g])]))]),
+  SUBJECTS.map((s) => [s.id, Object.fromEntries(GRADES.map((g) => [g, toTopics(ids(s.id, g))]))]),
 ) as Record<Subject, Record<Grade, Topic[]>>
 // Môn có bài cho lớp này (trang chủ chỉ hiện những môn này)
 export const subjectsFor = (g: Grade) => SUBJECTS.filter((s) => OUTLINE[s.id][g].length > 0)

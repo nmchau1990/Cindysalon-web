@@ -4,13 +4,13 @@ import type { Bi, Visual } from '../types'
 import { useStore } from '../store/progress'
 
 // Đọc to bằng giọng tiếng Séc. Nếu máy thiếu giọng Séc → hiện hướng dẫn cài.
-export const say = (text: string, quiet = false, lang: 'cs' | 'en' = 'cs') => {
+export const say = (text: string, quiet = false, lang: 'cs' | 'en' | 'de' = 'cs') => {
   const r = speakCs(text, lang)
   if (r !== 'ok' && !quiet) dispatchEvent(new CustomEvent('cmk-voice', { detail: r }))
   return r
 }
 
-export function SpeakBtn({ text, className = '', lang = 'cs' }: { text: string; className?: string; lang?: 'cs' | 'en' }) {
+export function SpeakBtn({ text, className = '', lang = 'cs' }: { text: string; className?: string; lang?: 'cs' | 'en' | 'de' }) {
   return (
     <button onClick={() => say(text, false, lang)} className={`grid size-11 shrink-0 place-items-center rounded-full bg-[var(--cl)] text-xl ${className}`} aria-label="Přečíst nahlas">🔊</button>
   )
@@ -195,8 +195,9 @@ export function VisualView({ v }: { v: Visual }) {
 }
 
 // Bàn phím số trên màn hình – to, dễ bấm cho trẻ, không bị bàn phím điện thoại che
-export function Keypad({ onKey, slash, comma }: { onKey: (k: string) => void; slash?: boolean; comma?: boolean }) {
-  const keys = ['1', '2', '3', '4', '5', '6', '7', '8', '9', slash ? '/' : comma ? ',' : '', '0', '⌫']
+export function Keypad({ onKey, slash, comma, minus }: { onKey: (k: string) => void; slash?: boolean; comma?: boolean; minus?: boolean }) {
+  const special = slash ? '/' : comma ? ',' : minus ? '−' : ''
+  const keys = ['1', '2', '3', '4', '5', '6', '7', '8', '9', special, '0', '⌫', ...(minus && special !== '−' ? ['−', '', ''] : [])]
   return (
     <div className="grid grid-cols-3 gap-2">
       {keys.map((k, i) =>

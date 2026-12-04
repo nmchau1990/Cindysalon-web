@@ -1,8 +1,10 @@
 // Kiểu dữ liệu dùng chung. Mọi nội dung đều song ngữ: cs = tiếng Séc, vi = tiếng Việt.
 export type Bi = { cs: string; vi: string }
 
-export type Grade = 1 | 2 | 3 | 4 | 5
-export type Subject = 'math' | 'czech' | 'prvouka' | 'priroda' | 'vlast' | 'english'
+export type Grade = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9
+export const GRADES: Grade[] = [1, 2, 3, 4, 5, 6, 7, 8, 9]
+export type Subject = 'math' | 'czech' | 'prvouka' | 'priroda' | 'vlast' | 'english' | 'nemcina' | 'dejepis' | 'zemepis' | 'prirodopis' | 'fyzika' | 'chemie' | 'obcanka'
+export type Lang = 'cs' | 'en' | 'de'
 export type Level = 'easy' | 'medium' | 'hard'
 
 export type Visual =
@@ -30,7 +32,7 @@ export type Exercise = {
   hint: Bi
   explain: Bi
   skill: string // mã kỹ năng, dùng để thống kê lỗi hay gặp
-  speak?: { text: string; lang: 'cs' | 'en' } // nút 🔊 đọc câu khác (vd. từ tiếng Anh bằng giọng Anh)
+  speak?: { text: string; lang: Lang } // nút 🔊 đọc câu khác (vd. từ tiếng Anh bằng giọng Anh)
 }
 
 export type Lesson = {
@@ -49,7 +51,8 @@ export type Lesson = {
   remember?: Bi
   phrases?: Bi[]
   mistakes?: string[]
-  vocab?: { en: string; cs: string; vi: string; e?: string }[] // bảng từ (môn tiếng Anh)
+  vocab?: { en: string; cs: string; vi: string; e?: string }[] // bảng từ ngoại ngữ (en = từ nước ngoài)
+  vocabLang?: 'en' | 'de' // mặc định tiếng Anh
 }
 
 export type Topic = { title: Bi; lessonId?: string; note?: string }

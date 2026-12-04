@@ -53,6 +53,7 @@ export function Practice({ student, lesson, mode, startLevel, onExit }: {
 
   const slash = !!ex.fields?.some((f) => f.answer.includes('/'))
   const comma = !!ex.fields?.some((f) => f.answer.includes(','))
+  const minus = !!ex.fields?.some((f) => f.answer.startsWith('-'))
   const key = (k: string) => {
     if (phase === 'ok' || phase === 'reveal') return
     setVals((v) => v.map((x, j) => (j !== field ? x : k === '⌫' ? x.slice(0, -1) : x.length < 7 ? x + k : x)))
@@ -61,6 +62,7 @@ export function Practice({ student, lesson, mode, startLevel, onExit }: {
   useEffect(() => {
     const h = (e: KeyboardEvent) => {
       if (/^[0-9/,]$/.test(e.key)) key(e.key)
+      else if (e.key === '-') key('−')
       else if (e.key === '.') key(',')
       else if (e.key === 'Backspace') key('⌫')
       else if (e.key === 'Enter') (phase === 'ok' || phase === 'reveal' ? next() : check())
@@ -258,7 +260,7 @@ export function Practice({ student, lesson, mode, startLevel, onExit }: {
       )}
 
       <div className="mt-4 grid gap-3">
-        {ex.kind === 'input' && phase !== 'ok' && phase !== 'reveal' && <Keypad onKey={key} slash={slash} comma={comma} />}
+        {ex.kind === 'input' && phase !== 'ok' && phase !== 'reveal' && <Keypad onKey={key} slash={slash} comma={comma} minus={minus} />}
         {phase === 'ok' || phase === 'reveal' ? (
           <Btn onClick={next} className="w-full"><T bi={{ cs: i + 1 >= N ? 'Hotovo' : 'Další', vi: i + 1 >= N ? 'Xem kết quả' : 'Câu tiếp' }} /></Btn>
         ) : ex.kind !== 'match' && (

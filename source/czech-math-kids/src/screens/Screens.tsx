@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react'
-import type { Grade, Subject } from '../types'
+import { GRADES, type Grade, type Subject } from '../types'
 import { LESSONS, OUTLINE, SUBJECTS, lessonById, skillName, subjectsFor } from '../content/curriculum'
 import {
   BADGES, DAILY_GOAL, dayKey, type State, lessonStats, mine, resetAll, setState, stars, streak, todayCorrect, useStore, type Student,
@@ -13,7 +13,7 @@ import { useEffect } from 'react'
 
 const LV_VI: Record<string, string> = { easy: 'dễ', medium: 'trung bình', hard: 'khó', mix: 'trộn' }
 
-const GRADE_CS: Record<Grade, string> = { 1: '1. třída', 2: '2. třída', 3: '3. třída', 4: '4. třída', 5: '5. třída' }
+const GRADE_CS = (g: Grade) => `${g}. třída`
 
 // ---------- Thanh trên cùng ----------
 export function TopBar({ student, onHome, right }: { student?: Student; onHome?: () => void; right?: ReactNode }) {
@@ -60,7 +60,7 @@ export function PickStudent({ onPick, onParent }: { onPick: (id: string) => void
                   <div className="grid size-20 place-items-center rounded-full bg-white/25 text-5xl sm:size-24 sm:text-6xl">{st.avatar}</div>
                   <div className="sm:mt-4">
                     <div className="text-2xl font-black">{st.name}</div>
-                    <div className="font-bold opacity-90">{GRADE_CS[st.grade]}</div>
+                    <div className="font-bold opacity-90">{GRADE_CS(st.grade)}</div>
                   </div>
                 </div>
                 <div className="mt-4 flex items-center justify-between text-sm font-bold">
@@ -127,7 +127,7 @@ export function Home({ student, onLesson }: { student: Student; onLesson: (id: s
         ))}
       </div>
 
-      <T big bi={{ cs: `${subj.cs} – ${GRADE_CS[student.grade]}`, vi: `${subj.vi} lớp ${student.grade}` }} className="mt-4" />
+      <T big bi={{ cs: `${subj.cs} – ${GRADE_CS(student.grade)}`, vi: `${subj.vi} lớp ${student.grade}` }} className="mt-4" />
       <div className="mt-4 grid gap-3 sm:grid-cols-2">
         {outline.map((t, k) => {
           const l = t.lessonId ? lessonById(t.lessonId) : undefined
@@ -416,8 +416,8 @@ function StudentCard({ st }: { st: Student }) {
       <input id={`n-${st.id}`} value={name} maxLength={30} onChange={(e) => setName(e.target.value)} onBlur={() => name.trim() && name !== st.name && void upd({ name: name.trim() })}
         className="mt-1 h-12 w-full rounded-xl border-2 border-ink/15 px-3 text-base font-bold focus:border-[var(--c)] focus:outline-none" />
       <div className="mt-3 text-sm font-bold text-ink/60">Lớp</div>
-      <div className="mt-1 flex gap-2">
-        {([1, 2, 3, 4, 5] as Grade[]).map((g) => (
+      <div className="mt-1 grid grid-cols-5 gap-2">
+        {GRADES.map((g) => (
           <button key={g} onClick={() => void upd({ grade: g })} className={`h-11 flex-1 rounded-xl text-sm font-black ${st.grade === g ? 'bg-[var(--c)] text-white' : 'bg-[var(--cl)]'}`}>Lớp {g}</button>
         ))}
       </div>

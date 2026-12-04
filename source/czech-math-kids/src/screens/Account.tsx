@@ -1,6 +1,6 @@
 // Màn hình tài khoản: chào mừng, đăng ký/đăng nhập, gia đình, thêm bé, PIN của bé
 import { useState, type FormEvent, type ReactNode } from 'react'
-import type { Grade } from '../types'
+import { GRADES, type Grade } from '../types'
 import { setState, useStore, type Student } from '../store/progress'
 import { addStudent, checkPin, createFamily, importLocal, joinFamily, localHasData, signIn, signUp, viError } from '../store/cloud'
 import { Btn, Card, Keypad } from '../components/ui'
@@ -150,8 +150,8 @@ export function StudentForm({ onDone, submitLabel = 'Thêm bé' }: { onDone?: ()
       <Field label="Tên của bé (tên gọi ở nhà là đủ)" required maxLength={30} value={name} onChange={(e) => setName(e.target.value)} />
       <div>
         <div className="text-sm font-bold text-ink/70">Lớp</div>
-        <div className="mt-1 flex gap-2">
-          {([1, 2, 3, 4, 5] as Grade[]).map((g) => (
+        <div className="mt-1 grid grid-cols-5 gap-2">
+          {GRADES.map((g) => (
             <button type="button" key={g} onClick={() => setGrade(g)} className={`h-11 flex-1 rounded-xl font-black ${grade === g ? 'bg-[var(--c)] text-white' : 'bg-[var(--cl)]'}`}>{g}</button>
           ))}
         </div>

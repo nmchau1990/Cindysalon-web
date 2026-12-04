@@ -64,13 +64,13 @@ function Learn({ lesson, onPractice }: { lesson: Lesson; onPractice: () => void 
 
       {lesson.vocab && (
         <Card>
-          <T bi={{ cs: 'Slovíčka', vi: 'Từ vựng – bấm 🔊 để nghe giọng Anh' }} className="text-sm font-black uppercase tracking-wide text-[var(--cd)]" />
+          <T bi={{ cs: 'Slovíčka', vi: `Từ vựng – bấm 🔊 để nghe giọng ${lesson.vocabLang === 'de' ? 'Đức' : 'Anh'}` }} className="text-sm font-black uppercase tracking-wide text-[var(--cd)]" />
           <ul className="mt-2 grid gap-1 sm:grid-cols-2">
             {lesson.vocab.map((w) => (
               <li key={w.en} className="flex items-center gap-3 rounded-2xl bg-[var(--cl)] p-2">
                 {w.e && <span className="text-3xl">{w.e}</span>}
-                <span className="flex-1"><span className="block text-xl font-black" lang="en">{w.en}</span><span className="block text-[16px]">{w.cs}<span className="text-vi"> · {w.vi}</span></span></span>
-                <SpeakBtn text={w.en} lang="en" className="size-10! bg-white! text-lg" />
+                <span className="flex-1"><span className="block text-xl font-black" lang={lesson.vocabLang ?? 'en'}>{w.en}</span><span className="block text-[16px]">{w.cs}<span className="text-vi"> · {w.vi}</span></span></span>
+                <SpeakBtn text={w.en} lang={lesson.vocabLang ?? 'en'} className="size-10! bg-white! text-lg" />
               </li>
             ))}
           </ul>
@@ -219,8 +219,8 @@ function Section({ lesson, student, sec }: { lesson: Lesson; student: Student; s
                 )) : ex.fields!.map((f, j) => (
                   <label key={j} className="flex items-center gap-2">
                     {f.label && <span className="text-sm font-bold">{f.label.cs}{f.label.vi !== f.label.cs && <span className="block text-xs text-vi">{f.label.vi}</span>}</span>}
-                    <input value={vals[k][j]} disabled={good} onChange={(e) => set(k, j, e.target.value.replace(/[^\d/,.]/g, ''))}
-                      inputMode={f.answer.includes('/') ? 'text' : f.answer.includes(',') ? 'decimal' : 'numeric'} aria-label={`odpověď ${LETTERS[k]}`}
+                    <input value={vals[k][j]} disabled={good} onChange={(e) => set(k, j, e.target.value.replace(/[^\d/,.\-−]/g, ''))}
+                      inputMode={/[/-]/.test(f.answer) ? 'text' : f.answer.includes(',') ? 'decimal' : 'numeric'} aria-label={`odpověď ${LETTERS[k]}`}
                       className={`h-14 w-28 rounded-2xl border-4 px-3 text-center text-2xl font-black focus:border-[var(--c)] focus:outline-none disabled:bg-emerald-50 ${bad ? 'border-rose-400 bg-rose-50' : 'border-ink/15'}`} />
                     {f.suffix && <span className="font-extrabold">{f.suffix}</span>}
                   </label>

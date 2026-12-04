@@ -6,6 +6,13 @@ Cập nhật: 04/12/2026 · Project ID: EDU-001 (thuộc MASTER AI)
 
 Địa chỉ: https://cindysalon.at/hoc/ (thư mục /hoc trong repo nmchau1990/Cindysalon-web, GitHub Pages; Google được phép tìm thấy theo ý sếp)
 
+### Bản 2.1 (04/12/2026) – lớp 6–9 (cấp 2, 2. stupeň)
+- Hồ sơ bé chọn được lớp 1–9 (Supabase: ràng buộc lớp nâng lên 1–9).
+- 124 bài mới cho lớp 6–9, 13 môn: Toán 27 bài (bài tự sinh, bám dạng thi vào cấp 3: phương trình, hệ, Pi-ta-go, phần trăm, hình khối…), Tiếng Séc 16, Tiếng Anh 12, Tiếng Đức 9 (lớp 7–9, giọng đọc Đức), Sinh học 12, Vật lý 12, Hóa học 8 (lớp 8–9), Lịch sử 9, Địa lý 12, Giáo dục công dân 7.
+- Toán: hỗ trợ đáp án số âm (nút − trên bàn phím), phân số tối giản, số thập phân.
+- Kiểm chứng độc lập: thay nghiệm vào phương trình/hệ, tính lại phân số, Pi-ta-go, hàm số. 694 test đạt.
+- Lưu ý: chương trình cấp 2 theo khung RVP ZV chung cả nước (đầu ra cuối lớp 9); thứ tự bài từng lớp tùy trường. Chương trình RVP sửa đổi bắt buộc với trường cơ sở muộn nhất từ 9/2028 – sẽ cập nhật khi áp dụng.
+
 ### Bản 2.0 (04/12/2026) – địa chỉ mới, chọn độ khó bài kiểm tra
 - Địa chỉ mới: https://cindysalon.at/hoc/ (link cũ /math tự chuyển sang). Tên app: Czech Kids. Dữ liệu và tài khoản giữ nguyên.
 - Bài kiểm tra: chọn độ khó Dễ / Trung bình / Khó / Trộn ngay đầu màn hình; báo cáo bố mẹ ghi độ khó từng bài.

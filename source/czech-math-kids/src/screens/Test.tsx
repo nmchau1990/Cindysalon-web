@@ -199,8 +199,8 @@ function TestRun({ qs, min, scope, diff, lesson, student, onNew }: { qs: Q[]; mi
               )) : ex.fields!.map((f, j) => (
                 <label key={j} className="flex items-center gap-2">
                   {f.label && <span className="text-sm font-bold">{f.label.cs}</span>}
-                  <input value={vals[k][j]} disabled={done} onChange={(e) => set(k, j, e.target.value.replace(/[^\d/,.:]/g, ''))}
-                    inputMode={/[/:]/.test(f.answer) ? 'text' : f.answer.includes(',') ? 'decimal' : 'numeric'} aria-label={`úloha ${k + 1}`}
+                  <input value={vals[k][j]} disabled={done} onChange={(e) => set(k, j, e.target.value.replace(/[^\d/,.:\-−]/g, ''))}
+                    inputMode={/[/:-]/.test(f.answer) ? 'text' : f.answer.includes(',') ? 'decimal' : 'numeric'} aria-label={`úloha ${k + 1}`}
                     className="h-14 w-28 rounded-2xl border-4 border-ink/15 px-3 text-center text-2xl font-black focus:border-[var(--c)] focus:outline-none disabled:bg-ink/5" />
                   {f.suffix && <span className="font-extrabold">{f.suffix}</span>}
                 </label>
