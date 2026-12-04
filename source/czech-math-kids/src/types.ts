@@ -18,6 +18,7 @@ export type Visual =
   | { type: 'grid'; a: number; b: number } // hình trên lưới ô vuông
   | { type: 'fraction'; num: number; den: number } // thanh phân số
   | { type: 'rect'; a: number; b: number; unit: string } // hình chữ nhật / vuông
+  | { type: 'text'; title: string; cs: string; vi: string } // đoạn văn đọc hiểu (ôn thi)
 
 export type Field = { label?: Bi; answer: string; suffix?: string }
 

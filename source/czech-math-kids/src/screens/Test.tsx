@@ -6,7 +6,7 @@ import { same, shuffle } from '../engine/util'
 import { TEST_LENGTHS, ZNAMKY, znamka } from '../engine/grade'
 import { Btn, CHOICE_CLS, Card, SpeakBtn, T, VisualView, choiceLen } from '../components/ui'
 
-type Q = { ex: Exercise; lesson: Lesson }
+type Q = { ex: Exercise; lesson: Lesson; points?: number }
 
 type Diff = Level | 'mix'
 const DIFFS: { id: Diff; icon: string; cs: string; vi: string }[] = [
@@ -122,7 +122,7 @@ export function TestTab({ lesson, gradeLessons, student }: { lesson: Lesson; gra
   )
 }
 
-function TestRun({ qs, min, scope, diff, lesson, student, onNew }: { qs: Q[]; min: number; scope: 'lesson' | 'grade'; diff: Diff; lesson: Lesson; student: Student; onNew: () => void }) {
+export function TestRun({ qs, min, scope, diff, lesson, student, onNew, exam }: { qs: Q[]; min: number; scope: 'lesson' | 'grade'; diff: Diff; lesson: Lesson; student: Student; onNew: () => void; exam?: { lessonId: string } }) {
   const [vals, setVals] = useState<string[][]>(() => qs.map((q) => (q.ex.fields ?? [{}]).map(() => '')))
   const [left, setLeft] = useState(min * 60)
   const [done, setDone] = useState(false)
@@ -134,12 +134,18 @@ function TestRun({ qs, min, scope, diff, lesson, student, onNew }: { qs: Q[]; mi
   const results = qs.map((q, k) => isRight(q.ex, vals[k]))
   const correct = results.filter(Boolean).length
   const zn = znamka(correct, qs.length)
+  // chế độ thi thử: tính điểm theo từng câu (tổng 50 như đề CERMAT)
+  const maxPts = qs.reduce((n, q) => n + (q.points ?? 1), 0)
+  const pts = qs.reduce((n, q, k) => n + (results[k] ? q.points ?? 1 : 0), 0)
 
   const submit = () => {
     if (done) return
     setDone(true); setConfirm(false)
     const seconds = Math.round((Date.now() - started.current) / 1000)
-    recordAttempt({
+    recordAttempt(exam ? {
+        sid: student.id, lessonId: exam.lessonId, mode: 'test', level: 'mix', correct: pts, total: maxPts, seconds, at: Date.now(), minutes: min,
+        wrong: qs.filter((_, k) => !results[k]).map((q) => q.ex.skill),
+      } : {
         sid: student.id, lessonId: scope === 'lesson' ? lesson.id : `all:${lesson.subject ?? 'math'}:${student.grade}`, mode: 'test', level: diff,
         correct, total: qs.length, seconds, at: Date.now(), znamka: zn.z, minutes: min,
         wrong: qs.filter((_, k) => !results[k]).map((q) => q.ex.skill),
@@ -165,9 +171,19 @@ function TestRun({ qs, min, scope, diff, lesson, student, onNew }: { qs: Q[]; mi
       {!done ? (
         <div className="sticky top-[72px] z-10 flex items-center gap-3 rounded-2xl bg-ink p-3 text-white shadow-lg">
           <span className={`text-2xl font-black tabular-nums ${left < 120 ? 'text-rose-300' : ''}`}>⏱ {mmss(left)}</span>
-          <span className="flex-1 text-sm font-bold">✍️ {answered}/{qs.length}</span>
-          <button onClick={() => setConfirm(true)} className="h-11 rounded-xl bg-white px-4 font-black text-ink">Odeslat · Nộp</button>
+          <span className="min-w-0 flex-1 text-sm font-bold">✍️ {answered}/{qs.length}</span>
+          <button onClick={() => setConfirm(true)} className="h-11 shrink-0 rounded-xl bg-white px-3 font-black text-ink">📨 Odeslat</button>
         </div>
+      ) : exam ? (
+        <Card className="text-center pop">
+          <T bi={{ cs: 'Výsledek', vi: 'Kết quả thi thử' }} className="font-black" />
+          <div className="mx-auto mt-2 grid size-32 place-items-center rounded-full bg-[var(--c)] text-white"><span className="text-5xl font-black">{pts}<span className="block text-lg">/ {maxPts} b.</span></span></div>
+          <div className="mt-3 text-2xl font-black">{Math.round((pts / maxPts) * 100)} %</div>
+          <div className="mt-1 font-bold">✅ {correct} / {qs.length} úloh · ⏱ {mmss(Math.round((Date.now() - started.current) / 1000))}</div>
+          {left === 0 && <p className="mt-1 text-sm text-rose-600">Hết giờ – bài đã tự nộp · Čas vypršel</p>}
+          <p className="mt-2 text-sm text-ink/70">Mỗi trường có ngưỡng điểm riêng, phụ thuộc số thí sinh từng năm. Xem kết quả tuyển sinh năm trước trên web của trường.</p>
+          <Btn className="mt-4 w-full" onClick={onNew}><T bi={{ cs: '🎯 Další zkouška nanečisto', vi: 'Làm đề thi thử khác' }} /></Btn>
+        </Card>
       ) : (
         <Card className="text-center pop">
           <T bi={{ cs: 'Známka', vi: 'Điểm' }} className="font-black" />
@@ -186,12 +202,12 @@ function TestRun({ qs, min, scope, diff, lesson, student, onNew }: { qs: Q[]; mi
         return (
           <div key={k} className={`rounded-3xl border-4 bg-white p-4 ${done ? (r ? 'border-emerald-400' : 'border-rose-400') : 'border-transparent'}`}>
             <div className="flex items-start gap-2">
-              <span className="font-black text-[var(--cd)]">{k + 1}.</span>
+              <span className="font-black text-[var(--cd)]">{k + 1}.{exam && <span className="block text-xs font-bold text-ink/50">{q.points} b.</span>}</span>
               <T bi={ex.prompt} className="flex-1 text-lg font-bold" />
               {done && <span className="text-2xl">{r ? '✅' : '❌'}</span>}
               <SpeakBtn text={ex.speak?.text ?? ex.prompt.cs} lang={ex.speak?.lang} className="size-9! text-base" />
             </div>
-            {ex.visual && <div className="mt-3"><VisualView v={ex.visual} /></div>}
+            {ex.visual && !(ex.visual.type === 'text' && k > 0 && qs[k - 1].ex.visual?.type === 'text' && (qs[k - 1].ex.visual as { title: string }).title === ex.visual.title) && <div className="mt-3"><VisualView v={ex.visual} /></div>}
             <div className={`mt-3 ${ex.kind === 'choice' ? CHOICE_CLS[choiceLen(ex.choices!)].wrap : 'flex flex-wrap items-end gap-3'}`}>
               {ex.kind === 'choice' ? ex.choices!.map((c) => (
                 <button key={c} disabled={done} onClick={() => set(k, 0, c)}

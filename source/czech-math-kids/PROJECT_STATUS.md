@@ -6,6 +6,13 @@ Cập nhật: 04/12/2026 · Project ID: EDU-001 (thuộc MASTER AI)
 
 Địa chỉ: https://cindysalon.at/hoc/ (thư mục /hoc trong repo nmchau1990/Cindysalon-web, GitHub Pages; Google được phép tìm thấy theo ý sếp)
 
+### Bản 2.2 (04/12/2026) – module ôn thi vào gymnázium / cấp 3 (Přijímačky)
+- Nút 🎯 „Přijímačky nanečisto“ trên trang chủ (từ lớp 4). Ba loại kỳ thi: gymnázium 8 năm (thi lớp 5), 6 năm (thi lớp 7), cấp 3 / 4 năm (thi lớp 9).
+- Lịch thi 2027 theo MŠMT (MSMT-525/2026-13): gym. 8/6 năm 14. và 15. 4. 2027; 4 năm 12. và 13. 4. 2027; thi bù 29.–30. 4. 2027. Đếm ngược số ngày.
+- Thi thử đầy đủ như đề CERMAT: Toán 70 phút / 50 điểm (20 câu: 13 × 2 b. + 4 × 3 b. + 3 câu kiểu đề thi × 4 b.), Tiếng Séc 60 phút / 50 điểm (đọc hiểu 1 đoạn văn 4 × 3 b. + 19 × 2 b.). Luyện nhanh 20 phút.
+- 36 bài toán kiểu đề thi + 9 đoạn văn đọc hiểu tự soạn (có bản dịch tiếng Việt cho bố mẹ). Kết quả lưu điểm /50, hiện trong báo cáo bố mẹ.
+- Không phải đề thật; khuyến khích làm thêm đề cũ trên prijimacky.cermat.cz. 695 test đạt.
+
 ### Bản 2.1 (04/12/2026) – lớp 6–9 (cấp 2, 2. stupeň)
 - Hồ sơ bé chọn được lớp 1–9 (Supabase: ràng buộc lớp nâng lên 1–9).
 - 124 bài mới cho lớp 6–9, 13 môn: Toán 27 bài (bài tự sinh, bám dạng thi vào cấp 3: phương trình, hệ, Pi-ta-go, phần trăm, hình khối…), Tiếng Séc 16, Tiếng Anh 12, Tiếng Đức 9 (lớp 7–9, giọng đọc Đức), Sinh học 12, Vật lý 12, Hóa học 8 (lớp 8–9), Lịch sử 9, Địa lý 12, Giáo dục công dân 7.

@@ -92,7 +92,7 @@ export function PickStudent({ onPick, onParent }: { onPick: (id: string) => void
 }
 
 // ---------- Trang chủ của bé ----------
-export function Home({ student, onLesson }: { student: Student; onLesson: (id: string) => void }) {
+export function Home({ student, onLesson, onExam }: { student: Student; onLesson: (id: string) => void; onExam?: () => void }) {
   const s = useStore()
   const today = todayCorrect(s, student.id)
   const [picked, setSubject] = useState<Subject>('math')
@@ -117,6 +117,15 @@ export function Home({ student, onLesson }: { student: Student; onLesson: (id: s
           <div className="mt-3 font-bold">🔥 {streak(s, student.id)} {s.showVi ? 'ngày liền' : 'dní v řadě'}</div>
         </Card>
       </div>
+
+      {onExam && student.grade >= 4 && (
+        <button onClick={onExam} className="mt-4 flex w-full items-center gap-4 rounded-3xl border-4 border-[var(--c)] bg-white p-4 text-left shadow">
+          <span className="text-4xl">🎯</span>
+          <span className="flex-1"><span className="block text-xl font-black">Přijímačky nanečisto</span>
+            <span className="block text-[17px] font-bold text-vi">Ôn thi vào gymnázium / cấp 3 – thi thử như thật, chấm điểm /50</span></span>
+          <span className="text-2xl">›</span>
+        </button>
+      )}
 
       <div className="mt-6 flex gap-2 overflow-x-auto pb-2" role="tablist">
         {subjectsFor(student.grade).map((sub) => (
@@ -221,6 +230,7 @@ export function StudentReport({ st, src }: { st: Student; src?: State }) {
   const errs = Object.entries(a.flatMap((x) => x.wrong).reduce<Record<string, number>>((m, k) => ((m[k] = (m[k] ?? 0) + 1), m), {}))
     .sort((p, q) => q[1] - p[1]).slice(0, 3)
   const tests = a.filter((x) => x.znamka).slice(-5).reverse()
+  const exams = a.filter((x) => x.lessonId.startsWith('exam:')).slice(-5).reverse()
   const now = new Date(); now.setHours(0, 0, 0, 0)
   const days = Array.from({ length: 7 }, (_, k) => {
     const d = now.getTime() - (6 - k) * DAY
@@ -279,6 +289,22 @@ export function StudentReport({ st, src }: { st: Student; src?: State }) {
             ))}
           </ul>
         ) : <div className="text-sm text-ink/50">Chưa làm bài kiểm tra nào</div>}
+
+        {exams.length > 0 && (<>
+          <div className="mt-4 font-black">🎯 Thi thử vào gymnázium / cấp 3 (điểm /50)</div>
+          <ul className="mt-1 grid gap-1 text-sm">
+            {exams.map((t, k) => {
+              const [, id, sub, q] = t.lessonId.split(':')
+              return (
+                <li key={k} className="flex items-center gap-2">
+                  <span className="w-16 font-black tabular-nums">{t.correct}/{t.total}</span>
+                  <span className="flex-1">{sub === 'math' ? 'Toán' : 'Tiếng Séc'} · {id === '4' ? 'cấp 3' : `gymnázium ${id} năm`}{q ? ' · luyện nhanh' : ''}</span>
+                  <span className="text-ink/50">{new Date(t.at).toLocaleDateString('vi-VN')}</span>
+                </li>
+              )
+            })}
+          </ul>
+        </>)}
 
         <div className="mt-4 font-black">Câu đúng 7 ngày qua</div>
         <div className="mt-2"><Bars rows={days} /></div>

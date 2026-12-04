@@ -91,7 +91,7 @@ export const recordAttempt = (a: Attempt) => {
 export const resetAll = () => setState((s) => ({ ...initial, mode: s.mode, pin: s.pin, family: s.family, email: s.email, students: s.mode === 'cloud' ? s.students : initial.students }))
 
 // ---- Số liệu thống kê ----
-export const APP_VERSION = '2.1 · 04.12.2026'
+export const APP_VERSION = '2.2 · 04.12.2026'
 export const DAILY_GOAL = 15
 export const dayKey = (t: number) => {
   const d = new Date(t)
@@ -198,5 +198,17 @@ export const SKILL_VI: Record<string, string> = {
   'cz4-number': 'Tiếng Séc: số thứ tự 10 từ loại',
   'cz5-question': 'Tiếng Séc: câu hỏi của các cách',
   'cz5-phrase': 'Tiếng Séc: xác định cách',
+  'ex8-math-easy': 'Thi thử: bài toán kiểu đề thi (gym. 8 năm)',
+  'ex8-math-medium': 'Thi thử: bài toán kiểu đề thi (gym. 8 năm)',
+  'ex8-math-hard': 'Thi thử: bài toán kiểu đề thi (gym. 8 năm)',
+  'ex6-math-easy': 'Thi thử: bài toán kiểu đề thi (gym. 6 năm)',
+  'ex6-math-medium': 'Thi thử: bài toán kiểu đề thi (gym. 6 năm)',
+  'ex6-math-hard': 'Thi thử: bài toán kiểu đề thi (gym. 6 năm)',
+  'ex4-math-easy': 'Thi thử: bài toán kiểu đề thi (cấp 3)',
+  'ex4-math-medium': 'Thi thử: bài toán kiểu đề thi (cấp 3)',
+  'ex4-math-hard': 'Thi thử: bài toán kiểu đề thi (cấp 3)',
+  'ex8-read-text': 'Thi thử: đọc hiểu văn bản (gym. 8 năm)',
+  'ex6-read-text': 'Thi thử: đọc hiểu văn bản (gym. 6 năm)',
+  'ex4-read-text': 'Thi thử: đọc hiểu văn bản (cấp 3)',
   'cz5-number': 'Tiếng Séc: số thứ tự các cách',
 }

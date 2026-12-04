@@ -88,3 +88,23 @@ describe('khung lớp 6–9', () => {
     for (const g of [7, 8, 9] as const) expect(subjectsFor(g).map((x) => x.id)).toContain('nemcina')
   })
 })
+
+import { buildExam, examPoints, EXAMS } from './exam'
+import { skillName as sn } from './curriculum'
+describe('thi thử vào gymnázium', () => {
+  it('đề đầy đủ luôn đủ 50 điểm, không trùng câu, đáp án nằm trong lựa chọn', () => {
+    for (const e of EXAMS) for (const sub of ['math', 'czech'] as const) for (let i = 0; i < 40; i++) {
+      const rnd = seeded(i * 7 + e.id.charCodeAt(0) + sub.length)
+      const qs = buildExam(e.id, sub, false, rnd)
+      expect(examPoints(qs), `${e.id} ${sub}`).toBe(50)
+      expect(new Set(qs.map((q) => q.ex.prompt.cs + JSON.stringify(q.ex.visual ?? ''))).size).toBe(qs.length)
+      for (const q of qs) {
+        if (q.ex.kind === 'choice') { expect(q.ex.choices).toContain(q.ex.answer); expect(new Set(q.ex.choices).size).toBe(q.ex.choices!.length) }
+        expect(q.ex.kind).not.toBe('match')
+        expect(sn(q.ex.skill), q.ex.skill).not.toBe(q.ex.skill)
+      }
+      const quick = buildExam(e.id, sub, true, rnd)
+      expect(quick.length).toBeGreaterThanOrEqual(8)
+    }
+  })
+})

@@ -83,6 +83,7 @@ const coinStyle = (v: number) =>
     : 'bg-gradient-to-br from-slate-100 to-slate-400 text-slate-800 border-slate-500'
 
 export function VisualView({ v }: { v: Visual }) {
+  if (v.type === 'text') return <Passage v={v} />
   if (v.type === 'objects')
     return (
       <div className="flex flex-wrap items-center justify-center gap-3">
@@ -220,4 +221,19 @@ export const CHOICE_CLS = {
   sm: { wrap: 'flex flex-wrap items-end gap-3', btn: 'h-14 min-w-16 px-2 text-3xl' },
   md: { wrap: 'flex flex-wrap gap-2', btn: 'min-h-14 px-4 py-2 text-xl' },
   lg: { wrap: 'grid gap-2', btn: 'w-full min-h-14 px-4 py-2 text-left text-lg leading-snug' },
+}
+
+// Đoạn văn đọc hiểu: chữ Séc to, bấm 🔊 để nghe, bản dịch tiếng Việt hiện khi bật CZ+VI
+function Passage({ v }: { v: Extract<Visual, { type: 'text' }> }) {
+  const { showVi } = useStore()
+  return (
+    <div className="rounded-2xl border-2 border-[var(--c)] bg-[var(--cl)] p-4 text-left">
+      <div className="flex items-center gap-2">
+        <span className="flex-1 text-lg font-black">📄 {v.title}</span>
+        <SpeakBtn text={v.cs} className="bg-white!" />
+      </div>
+      <p className="mt-2 text-[19px] leading-relaxed" lang="cs">{v.cs}</p>
+      {showVi && <p className="mt-2 border-t border-ink/10 pt-2 text-[17px] text-vi" lang="vi">{v.vi}</p>}
+    </div>
+  )
 }

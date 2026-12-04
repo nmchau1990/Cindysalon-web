@@ -10,12 +10,14 @@ import { setPreferredVoice } from './engine/speech'
 import { FamilySetup, KidPin, KidsSetup, Welcome } from './screens/Account'
 import { loadAll } from './store/cloud'
 import { AdminView } from './screens/Admin'
+import { ExamPage } from './screens/Exam'
 
 type View =
   | { v: 'pick' }
   | { v: 'pin'; sid: string }
   | { v: 'home'; sid: string }
-  | { v: 'lesson'; sid: string; lid: string }
+  | { v: 'lesson'; sid: string; lid: string; back?: 'exam' }
+  | { v: 'exam'; sid: string }
   | { v: 'run'; sid: string; lid: string; mode: 'practice' | 'test'; level: Level }
   | { v: 'gate' }
   | { v: 'parent' }
@@ -46,10 +48,12 @@ export default function App() {
   else if (view.v === 'pin' && student) body = <KidPin student={student} onOk={() => go({ v: 'home', sid: student.id })} onCancel={() => go({ v: 'pick' })} />
   else if (view.v === 'pick') body = <PickStudent onPick={pick} onParent={() => go({ v: 'gate' })} />
   else if (view.v === 'home' && student)
-    body = <>{top(() => go({ v: 'pick' }))}<Home student={student} onLesson={(lid) => go({ v: 'lesson', sid: student.id, lid })} /></>
+    body = <>{top(() => go({ v: 'pick' }))}<Home student={student} onLesson={(lid) => go({ v: 'lesson', sid: student.id, lid })} onExam={() => go({ v: 'exam', sid: student.id })} /></>
+  else if (view.v === 'exam' && student)
+    body = <>{top(() => go({ v: 'home', sid: student.id }))}<ExamPage student={student} onLesson={(lid) => go({ v: 'lesson', sid: student.id, lid, back: 'exam' })} /></>
   else if (view.v === 'lesson' && student) {
     const l = lessonById(view.lid)!
-    body = <>{top(() => go({ v: 'home', sid: student.id }))}<LessonPage lesson={l} student={student} onStart={(mode, level) => go({ v: 'run', sid: student.id, lid: l.id, mode, level })} /></>
+    body = <>{top(() => go(view.back === 'exam' ? { v: 'exam', sid: student.id } : { v: 'home', sid: student.id }))}<LessonPage lesson={l} student={student} onStart={(mode, level) => go({ v: 'run', sid: student.id, lid: l.id, mode, level })} /></>
   } else if (view.v === 'run' && student)
     body = (
       <div className="pt-[env(safe-area-inset-top)]">
