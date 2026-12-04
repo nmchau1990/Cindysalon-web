@@ -14,7 +14,9 @@ const slice = <T,>(arr: T[], level: Level) => {
   return part.length ? part : arr
 }
 
-export const bankLesson = (meta: Meta, items: Item[]): Lesson => ({
+// bài dạng ngân hàng câu (câu bổ sung đã được trộn sẵn trong gen)
+export const BANKED = new Set<string>()
+export const bankLesson = (meta: Meta, items: Item[]): Lesson => (BANKED.add(meta.id), {
   examples: [],
   ...meta,
   gen(level, rnd): Exercise {

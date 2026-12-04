@@ -1,9 +1,12 @@
 // Câu hỏi bổ sung cho các bài kiến thức lớp 1–5, để bài test không lặp lại.
 // Mỗi bài: [Dễ, Trung bình, Nâng cao]. Cùng định dạng Item với bank.ts.
 import type { Item } from './bank'
+import { DAILY } from './daily'
 import { P1_FAMILY, P1_SAFETY, P1_SAFETY_2, P1_SCHOOL, P1_SCHOOL_2, P1_SEASONS, P1_SEASONS_2 } from './more/p1'
 import { P2_BODY, P2_BODY_2, P2_PLANTS, P2_PLANTS_2 } from './more/p2'
 import { P3_CZECHIA, P3_HEALTH, P3_MAP, P3_MORE, P3_MORE2, P3_NATURE } from './more/p3'
+import { PR4_ECO, PR4_MATTER, PR4_MORE, PR4_MORE2, PR4_MORE3, PR4_PLANTS, PR4_WEATHER } from './more/pr4'
+import { PR5_BODY, PR5_ECOLOGY, PR5_ENERGY, PR5_MORE } from './more/pr5'
 import { animalsGen, europeGen, krajeGen, monthsGen, planetsGen } from './gen-items'
 
 type X = [Item[], Item[], Item[]]
@@ -426,9 +429,18 @@ for (const [id, g] of Object.entries(GEN)) {
 const MORE: Record<string, X[]> = {
   'p1-family': [P1_FAMILY], 'p1-school': [P1_SCHOOL, P1_SCHOOL_2], 'p1-seasons': [P1_SEASONS, P1_SEASONS_2], 'p1-safety': [P1_SAFETY, P1_SAFETY_2],
   'p2-body': [P2_BODY, P2_BODY_2], 'p2-plants': [P2_PLANTS, P2_PLANTS_2], 'p3-czechia': [P3_CZECHIA, P3_MORE.czechia, P3_MORE2.czechia], 'p3-map': [P3_MAP, P3_MORE.map, P3_MORE2.map], 'p3-nature': [P3_NATURE, P3_MORE.nature, P3_MORE2.nature], 'p3-health': [P3_HEALTH, P3_MORE.health, P3_MORE2.health],
+  'pr4-eco': [PR4_ECO, PR4_MORE.eco, PR4_MORE2.eco, PR4_MORE3.eco], 'pr4-plants': [PR4_PLANTS, PR4_MORE.plants, PR4_MORE2.plants, PR4_MORE3.plants], 'pr4-matter': [PR4_MATTER, PR4_MORE.matter, PR4_MORE2.matter, PR4_MORE3.matter], 'pr4-weather': [PR4_WEATHER, PR4_MORE.weather, PR4_MORE2.weather, PR4_MORE3.weather],
+  'pr5-body': [PR5_BODY, PR5_MORE.body], 'pr5-energy': [PR5_ENERGY, PR5_MORE.energy], 'pr5-ecology': [PR5_ECOLOGY, PR5_MORE.ecology], 'pr5-space': [PR5_MORE.space],
 }
 for (const [id, list] of Object.entries(MORE)) {
   const cur = EXTRA[id] ?? [[], [], []]
   for (const x of list) { cur[0].push(...x[0]); cur[1].push(...x[1]); cur[2].push(...x[2]) }
+  EXTRA[id] = cur
+}
+
+// Câu bổ sung hằng ngày (thư mục daily/)
+for (const [id, x] of Object.entries(DAILY)) {
+  const cur = EXTRA[id] ?? [[], [], []]
+  cur[0].push(...x[0]); cur[1].push(...x[1]); cur[2].push(...x[2])
   EXTRA[id] = cur
 }

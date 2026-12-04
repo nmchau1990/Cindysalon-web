@@ -155,7 +155,7 @@ function DailyPlan({ student, onLesson }: { student: Student; onLesson: (id: str
         })}
       </div>
       <button onClick={() => setInfo(!info)} className="mt-2 text-sm font-bold underline underline-offset-4 opacity-90">{tx('Cách tính %?')}</button>
-      {info && <p className="mt-1 text-sm opacity-95">{tx('App tự chọn bài (con không đổi được): bài tiếp theo chưa vững của Toán và Tiếng Séc. Mỗi bài 50 %: làm đúng {0} câu bài tập mức Trung bình hoặc Khó (mức Dễ không tính) + 50 %: bài kiểm tra "Bài này" có giờ, mức Trung bình trở lên, đạt ≥ {1} % (điểm 2- trở lên); chỉ 2 lần kiểm tra đầu tiên trong ngày được tính. Học bài khác hay làm trò chơi không cộng %. 100 % = hôm nay con đã học và kiểm tra đạt cả hai bài; hôm sau tự sang bài mới.', PRACTICE_GOAL, PASS * 100)}</p>}
+      {info && <p className="mt-1 text-sm opacity-95">{tx('App tự chọn bài (con không đổi được): mỗi ngày bài tiếp theo chưa vững của Toán, Tiếng Séc và 1 môn khác (Prvouka, Tiếng Anh… đổi theo ngày, cả tuần đủ các môn). Mỗi bài: 50 %: làm đúng {0} câu bài tập mức Trung bình hoặc Khó (mức Dễ không tính) + 50 %: bài kiểm tra "Bài này" có giờ, mức Trung bình trở lên, đạt ≥ {1} % (điểm 2- trở lên); chỉ 2 lần kiểm tra đầu tiên trong ngày được tính. Học bài khác hay làm trò chơi không cộng %. 100 % = hôm nay con đã học và kiểm tra đạt tất cả các bài trong kế hoạch; hôm sau tự sang bài mới.', PRACTICE_GOAL, PASS * 100)}</p>}
     </div>
   )
 }

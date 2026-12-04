@@ -221,7 +221,6 @@ Kdy se ptáci vracejí a stavějí hnízda? | Chim về làm tổ khi nào? | na
 Kdy se rodí mláďata zvířat nejčastěji? | Thú con sinh nhiều nhất mùa nào? | na jaře | na podzim; v zimě | Mùa xuân.
 Kdy krmíme ptáčky v krmítku? | Cho chim ăn ở máng mùa nào? | v zimě | v létě; na jaře v květnu | Mùa đông.
 Kdy sklízíme obilí na polích? | Gặt lúa mì khi nào? | v létě | v zimě; na jaře | Mùa hè.
-Kdy pouštíme draky? | Thả diều mùa nào? | na podzim | v létě; v zimě | Mùa thu, nhiều gió.
 Kdy slavíme Velikonoce? | Lễ Phục Sinh vào mùa nào? | na jaře | na podzim; v létě | Mùa xuân.
 Kdy přichází Mikuláš? | Ông Mikuláš đến khi nào? | 5. prosince večer | v létě; na jaře | Tối 5/12.
 Kdy jsou Vánoce? | Giáng sinh ngày nào? | 24.–26. prosince | 1. ledna; 31. října | 24–26/12.

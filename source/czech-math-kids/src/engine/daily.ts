@@ -1,8 +1,8 @@
 // Kế hoạch học mỗi ngày: 100 % = hôm nay bé đã học xong và kiểm tra đạt các bài trong kế hoạch.
-// Kế hoạch = bài tiếp theo chưa vững của Toán và Tiếng Séc (theo thứ tự bài trong lớp).
+// Kế hoạch = bài tiếp theo chưa vững của Toán, Tiếng Séc và 1 môn khác xoay vòng theo ngày.
 // Chọn theo kết quả TRƯỚC hôm nay, nên kế hoạch không đổi giữa ngày.
 import type { Lesson, Subject } from '../types'
-import { OUTLINE, lessonById } from '../content/curriculum'
+import { OUTLINE, lessonById, subjectsFor } from '../content/curriculum'
 import { mine, type State, type Student } from '../store/progress'
 
 export const PRACTICE_GOAL = 10 // số câu luyện tập đúng mỗi bài
@@ -17,7 +17,11 @@ export const dailyPlan = (s: State, st: Student, now = Date.now()): Lesson[] => 
   const t0 = startOfDay(now)
   const before = mine(s, st.id).filter((a) => a.at < t0 && a.mode === 'test' && !!a.minutes && a.total >= 10 && COUNTS.has(a.level))
   const best = (id: string) => Math.max(0, ...before.filter((a) => a.lessonId === id).map((a) => a.correct / a.total))
-  return DAILY_SUBJECTS.flatMap((sub) => {
+  // Toán + Tiếng Séc mỗi ngày, cộng 1 môn khác xoay vòng theo ngày (cả tuần đủ các môn của lớp)
+  const others = subjectsFor(st.grade).map((x) => x.id).filter((id) => !DAILY_SUBJECTS.includes(id))
+  const day = Math.floor((t0 - new Date(2026, 0, 1).getTime()) / 86400000 + 0.5)
+  const subs = others.length ? [...DAILY_SUBJECTS, others[((day % others.length) + others.length) % others.length]] : DAILY_SUBJECTS
+  return subs.flatMap((sub) => {
     const ls = OUTLINE[sub][st.grade].map((t) => (t.lessonId ? lessonById(t.lessonId) : undefined)).filter((l): l is Lesson => !!l)
     if (!ls.length) return []
     return [ls.find((l) => best(l.id) < PASS) ?? [...ls].sort((a, b) => best(a.id) - best(b.id))[0]]

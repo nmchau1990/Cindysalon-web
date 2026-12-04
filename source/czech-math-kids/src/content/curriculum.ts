@@ -15,8 +15,30 @@ import { grade3b } from './grade3b'
 import { grade4b } from './grade4b'
 import { grade5b } from './grade5b'
 import { grade5 } from './grade5'
+import { BANKED } from './bank'
+import { EXTRA } from './bank-extra'
+import { pick, shuffle } from '../engine/util'
 
-export const LESSONS: Lesson[] = [...grade1, ...grade1b, ...grade2, ...grade2b, ...grade3, ...grade3b, ...grade4, ...grade4b, ...grade5, ...grade5b, ...czech, ...czech2, ...prvouka, ...priroda, ...vlast, ...english, ...UPPER]
+// Bài tự sinh (Toán, Tiếng Séc…) có câu bổ sung → thỉnh thoảng ra câu bổ sung thay câu tự sinh
+const withExtra = (l: Lesson): Lesson => {
+  const x = EXTRA[l.id]
+  if (!x || BANKED.has(l.id)) return l
+  const lv = (level: string) => x[level === 'easy' ? 0 : level === 'medium' ? 1 : 2]
+  return {
+    ...l,
+    gen(level, rnd) {
+      const items = lv(level).length ? lv(level) : [...x[0], ...x[1], ...x[2]]
+      if (!items.length || rnd() >= Math.min(0.5, items.length / (items.length + 30))) return l.gen(level, rnd)
+      const [q, qv, a, wrong, ev] = pick(rnd, items)
+      return {
+        kind: 'choice', skill: `${l.id}-extra`, choices: shuffle(rnd, [a, ...wrong]), answer: a, prompt: { cs: q, vi: qv },
+        hint: { cs: 'Přečti zadání ještě jednou pozorně.', vi: 'Đọc lại đề thật kỹ.' }, explain: { cs: `Správně: ${a}.`, vi: ev },
+      }
+    },
+  }
+}
+
+export const LESSONS: Lesson[] = ([...grade1, ...grade1b, ...grade2, ...grade2b, ...grade3, ...grade3b, ...grade4, ...grade4b, ...grade5, ...grade5b, ...czech, ...czech2, ...prvouka, ...priroda, ...vlast, ...english, ...UPPER] as Lesson[]).map(withExtra)
 export const lessonById = (id: string) => LESSONS.find((l) => l.id === id)
 
 // Môn học: hiện có Toán, các môn khác thêm sau (chỉ cần thêm nội dung, không sửa giao diện)

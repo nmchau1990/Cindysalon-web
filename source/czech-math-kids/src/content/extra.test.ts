@@ -14,6 +14,10 @@ describe('bank extras', () => {
         expect(new Set(wrong).size, q).toBe(wrong.length)
       }
       expect(seen.size, id).toBeGreaterThanOrEqual(17)
+      const prompts = lv.flat().map((it) => it[0])
+      const dup = prompts.filter((p, i) => prompts.indexOf(p) !== i)
+      expect(dup, id).toEqual([])
+      for (const it of lv.flat()) for (const f of it.slice(0, 3)) expect(String(f).trim().length, id + ': ' + it[0]).toBeGreaterThan(0)
     }
   })
 })

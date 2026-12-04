@@ -60,7 +60,7 @@ const DOMESTIC = ['pes', 'kočka', 'kráva', 'kůň', 'koza', 'ovce', 'prase', '
 const WILD = ['liška', 'jelen', 'srna', 'zajíc', 'veverka', 'ježek', 'divoké prase', 'medvěd', 'vlk', 'jezevec', 'sova', 'krtek']
 // [samec/samice, zvíře 2. pád, odpověď, vi]
 const MALE: [string, string, string, string][] = [
-  ['Samec slepice je…', 'gà', 'kohout', 'Gà trống là kohout.'], ['Samec kachny je…', 'vịt', 'kačer', 'Vịt đực là kačer.'], ['Samec husy je…', 'ngỗng', 'houser', 'Ngỗng đực là houser.'],
+  ['Samec kachny je…', 'vịt', 'kačer', 'Vịt đực là kačer.'], ['Samec husy je…', 'ngỗng', 'houser', 'Ngỗng đực là houser.'],
   ['Samec kozy je…', 'dê', 'kozel', 'Dê đực là kozel.'], ['Samec ovce je…', 'cừu', 'beran', 'Cừu đực là beran.'], ['Samec krávy je…', 'bò', 'býk', 'Bò đực là býk.'],
   ['Samec kočky je…', 'mèo', 'kocour', 'Mèo đực là kocour.'], ['Samice psa je…', 'chó', 'fena', 'Chó cái là fena.'], ['Samec koně je…', 'ngựa', 'hřebec', 'Ngựa đực là hřebec.'],
   ['Samice koně je…', 'ngựa', 'klisna', 'Ngựa cái là klisna.'], ['Samice jelena je…', 'hươu', 'laň', 'Hươu cái là laň.'],
@@ -76,7 +76,7 @@ export const animalsGen = (): X => {
   const sounds = SOUND.map((x) => x[1]), sAnimals = SOUND.map((x) => x[0])
   SOUND.forEach(([a, s, vi], i) => {
     easy.push([`Co dělá ${a}?`, `Con ${vi} kêu thế nào?`, s, wrong(sounds, s, 2, i), `${a} ${s}.`])
-    medium.push([`Které zvíře ${s}?`, `Con nào „${s}“?`, a, wrong(sAnimals, a, 2, i + 2), `${a} (${vi}) ${s}.`])
+    medium.push([`Kdo ${s}?`, `Con gì „${s}“?`, a, wrong(sAnimals, a, 2, i + 2), `${a} (${vi}) ${s}.`])
   })
   DOMESTIC.forEach((a) => easy.push([`Je ${a} domácí, nebo volně žijící zvíře?`, `${a} là vật nuôi hay thú hoang?`, 'domácí zvíře', ['volně žijící zvíře'], `${a} là vật nuôi trong nhà.`]))
   WILD.forEach((a) => medium.push([`Je ${a} domácí, nebo volně žijící zvíře?`, `${a} là vật nuôi hay thú hoang?`, 'volně žijící zvíře', ['domácí zvíře'], `${a} sống tự do ngoài thiên nhiên.`]))
