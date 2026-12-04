@@ -6,6 +6,15 @@ Cập nhật: 04/12/2026 · Project ID: EDU-001 (thuộc MASTER AI)
 
 Địa chỉ: https://cindysalon.at/hoc/ (thư mục /hoc trong repo nmchau1990/Cindysalon-web, GitHub Pages; Google được phép tìm thấy theo ý sếp)
 
+### Bản 2.5 (04/12/2026) – chuẩn bị thu phí
+- Quên mật khẩu: nút „Quên mật khẩu?“ gửi email đặt lại (cần dịch vụ gửi email SMTP riêng – CHƯA cấu hình, hiện Supabase chỉ gửi cho thành viên tổ chức); sếp đặt mật khẩu tạm trong Quản trị → 🔑 Mật khẩu; phụ huynh tự đổi mật khẩu trong Cài đặt.
+- Nút ⚑ Báo sai ở Bài tập, Trò chơi và sau khi nộp bài kiểm tra → Quản trị → Báo lỗi (đánh dấu Đã sửa / Câu đúng). Dùng thử không tài khoản: mở email gửi chủ app.
+- GDPR: trang Chính sách quyền riêng tư (Séc + Việt), đồng ý khi tạo tài khoản, tự xóa tài khoản (xóa gia đình, bé, điểm; báo lỗi giữ ẩn danh). Tên pháp nhân vận hành chưa ghi – chờ sếp quyết định.
+- Thu phí QR Platba: cấu hình trong src/config.ts (PAYMENT: IBAN, giá) – đang tắt vì chưa có số tài khoản và giá. Mỗi gia đình có variabilní symbol (hiện trong Quản trị) để đối chiếu tiền.
+- Sao lưu: workflow n8n „Czech Kids – weekly backup“ (ID SNkTeg6EHEDTC1PU), Chủ nhật 3:00 giờ Praha: hàm cmk_backup_dump → file JSON → email tới cindysalonbeauty@gmail.com, xóa email sao lưu > 90 ngày trong hộp thư gửi. Đã chạy thử thành công.
+- File „Czech Kids - kontrola uloh.xlsx“: 3 064 câu hỏi cho giáo viên Séc rà soát.
+- 2.5.1: đồng hồ bài kiểm tra ghim cuối màn hình, đỏ khi còn < 5 phút.
+
 ### Bản 2.4 (04/12/2026) – báo đã duyệt, giữ màn hình sáng
 - Sếp bấm Lưu quyền → app của gia đình đó hiện popup „🎉 Đã được duyệt“ + nút Tải lại trang. App chỉ kiểm tra (30 giây/lần, khi đang mở trên màn hình) lúc gia đình có yêu cầu chờ duyệt; mở app lần sau cũng hiện thông báo nếu đã được duyệt. Chi phí: gói Supabase miễn phí, không giới hạn số lần gọi; mỗi lần ~1 KB.
 - Màn hình không tự tối khi đang dùng app (Screen Wake Lock); tắt được trong Cài đặt.
