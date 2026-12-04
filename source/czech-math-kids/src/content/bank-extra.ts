@@ -2,6 +2,8 @@
 // Mỗi bài: [Dễ, Trung bình, Nâng cao]. Cùng định dạng Item với bank.ts.
 import type { Item } from './bank'
 import { P1_FAMILY, P1_SAFETY, P1_SAFETY_2, P1_SCHOOL, P1_SCHOOL_2, P1_SEASONS, P1_SEASONS_2 } from './more/p1'
+import { P2_BODY, P2_BODY_2, P2_PLANTS, P2_PLANTS_2 } from './more/p2'
+import { P3_CZECHIA, P3_HEALTH, P3_MAP, P3_MORE, P3_MORE2, P3_NATURE } from './more/p3'
 import { animalsGen, europeGen, krajeGen, monthsGen, planetsGen } from './gen-items'
 
 type X = [Item[], Item[], Item[]]
@@ -423,6 +425,7 @@ for (const [id, g] of Object.entries(GEN)) {
 // Câu viết thêm theo từng đợt (thư mục more/)
 const MORE: Record<string, X[]> = {
   'p1-family': [P1_FAMILY], 'p1-school': [P1_SCHOOL, P1_SCHOOL_2], 'p1-seasons': [P1_SEASONS, P1_SEASONS_2], 'p1-safety': [P1_SAFETY, P1_SAFETY_2],
+  'p2-body': [P2_BODY, P2_BODY_2], 'p2-plants': [P2_PLANTS, P2_PLANTS_2], 'p3-czechia': [P3_CZECHIA, P3_MORE.czechia, P3_MORE2.czechia], 'p3-map': [P3_MAP, P3_MORE.map, P3_MORE2.map], 'p3-nature': [P3_NATURE, P3_MORE.nature, P3_MORE2.nature], 'p3-health': [P3_HEALTH, P3_MORE.health, P3_MORE2.health],
 }
 for (const [id, list] of Object.entries(MORE)) {
   const cur = EXTRA[id] ?? [[], [], []]
