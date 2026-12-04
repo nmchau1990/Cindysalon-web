@@ -252,12 +252,16 @@ export function ParentDashboard({ onSettings, onAdmin }: { onSettings: () => voi
   const s = useStore()
   return (
     <div className="tone-p mx-auto max-w-5xl px-4 pb-12">
-      <div className="flex flex-wrap items-end gap-3 pt-2">
-        <h1 className="flex-1 text-3xl font-black">Báo cáo học tập</h1>
-        {s.isAdmin && <Btn tone="soft" onClick={onAdmin}>🛡️ Quản trị</Btn>}
-        <Btn tone="soft" onClick={onSettings}>⚙️ Cài đặt</Btn>
+      <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
+        <h1 className="min-w-full text-3xl font-black sm:min-w-0">Báo cáo học tập</h1>
+        <div className="flex gap-2">
+          {s.isAdmin && <Btn tone="soft" onClick={onAdmin}>🛡️ Quản trị</Btn>}
+          <Btn tone="soft" onClick={onSettings}>⚙️ Cài đặt</Btn>
+        </div>
       </div>
-      <p className="mt-1 text-ink/70">Số liệu lưu trên thiết bị này. Khi có tài khoản (giai đoạn 2), mọi máy sẽ dùng chung dữ liệu.</p>
+      <p className="mt-2 text-ink/70">{s.mode === 'cloud'
+        ? `☁️ Số liệu của gia đình „${s.family?.name ?? ''}“, đồng bộ trên mọi máy đăng nhập cùng tài khoản.`
+        : 'Đang dùng thử: số liệu chỉ lưu trên máy này. Tạo tài khoản gia đình (trong Cài đặt) để dùng chung trên nhiều máy.'}</p>
       <div className="mt-5 grid gap-5 lg:grid-cols-3">
         {s.students.map((st) => <StudentReport key={st.id} st={st} />)}
       </div>
