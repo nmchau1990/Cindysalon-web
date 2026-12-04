@@ -57,6 +57,28 @@ const toRow = (a: Attempt) => ({
   seconds: a.seconds, at: new Date(a.at).toISOString(), wrong: a.wrong, znamka: a.znamka ?? null, minutes: a.minutes ?? null,
 })
 
+// so sánh quyền cũ và mới: trả về những gì vừa được mở
+const gained = (a: Family | null | undefined, b: Family | null) => {
+  if (!a || !b || a.id !== b.id) return []
+  const k: string[] = []
+  if ((b.max_students ?? 1) > (a.max_students ?? 1)) k.push('student')
+  if (b.allow_exam && !a.allow_exam) k.push('exam')
+  if (b.allow_upper && !a.allow_upper) k.push('upper')
+  return k
+}
+const FAMILY_COLS = 'id,name,invite_code,max_students,allow_exam,allow_upper'
+
+// kiểm tra nhẹ (mỗi 30 giây / khi mở lại app): chủ app đã duyệt chưa?
+export const checkApproval = async () => {
+  const s = getState()
+  if (s.mode !== 'cloud' || !s.family) return
+  const f = await sb.from('cmk_families').select(FAMILY_COLS).eq('id', s.family.id).single()
+  if (f.error || !f.data) return
+  const fam = f.data as Family
+  const k = gained(s.family, fam)
+  if (k.length) setState((x) => ({ ...x, family: fam, requests: (x.requests ?? []).filter((r) => !k.includes(r)), approved: { kinds: k, reload: true } }))
+}
+
 export const loadAll = async () => {
   const { data: u } = await sb.auth.getUser()
   if (!u.user) return false
@@ -65,7 +87,7 @@ export const loadAll = async () => {
   if (error) throw error
   let family: Family | null = null
   if (mem?.[0]) {
-    const f = await sb.from('cmk_families').select('id,name,invite_code,max_students,allow_exam,allow_upper').eq('id', mem[0].family_id).single()
+    const f = await sb.from('cmk_families').select(FAMILY_COLS).eq('id', mem[0].family_id).single()
     if (f.error) throw f.error
     family = f.data as Family
   }
@@ -85,7 +107,8 @@ export const loadAll = async () => {
       attempts = (at.data as AttemptRow[]).map(toAttempt)
     }
   }
-  setState((s) => ({ ...s, mode: 'cloud', email: u.user!.email, isAdmin, family, students, requests, attempts: [...attempts, ...(s.mode === 'cloud' ? s.pending : [])] }))
+  const k = gained(getState().family, family)
+  setState((s) => ({ ...s, ...(k.length ? { approved: { kinds: k, reload: false } } : {}), mode: 'cloud', email: u.user!.email, isAdmin, family, students, requests, attempts: [...attempts, ...(s.mode === 'cloud' ? s.pending : [])] }))
   await flushPending()
   return true
 }

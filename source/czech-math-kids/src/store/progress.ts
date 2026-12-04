@@ -28,8 +28,10 @@ export type State = {
   attempts: Attempt[]
   pending: Attempt[] // kết quả chưa gửi được lên máy chủ (mất mạng)
   requests?: string[] // yêu cầu mở khóa đang chờ chủ app duyệt (student | exam | upper)
+  approved?: { kinds: string[]; reload: boolean } // vừa được duyệt → hiện thông báo
   showVi: boolean
   speak: boolean
+  keepAwake?: boolean // giữ màn hình sáng khi đang dùng app (mặc định bật)
   pin: string
   voiceURI: string
 }
@@ -90,7 +92,7 @@ export const recordAttempt = (a: Attempt) => {
 export const resetAll = () => setState((s) => ({ ...initial, mode: s.mode, pin: s.pin, family: s.family, email: s.email, students: s.mode === 'cloud' ? s.students : initial.students }))
 
 // ---- Số liệu thống kê ----
-export const APP_VERSION = '2.3.1 · 04.12.2026'
+export const APP_VERSION = '2.4.1 · 04.12.2026'
 // Quyền sử dụng: dùng thử (không tài khoản) = 1 bé, lớp 1–5, chưa có ôn thi.
 // Tài khoản gia đình: theo cấu hình do chủ app duyệt trên máy chủ (mặc định 1 bé, khóa ôn thi và lớp 6–9).
 export type Entitlements = { maxStudents: number; exam: boolean; upper: boolean }

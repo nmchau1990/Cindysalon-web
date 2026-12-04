@@ -349,10 +349,11 @@ export function Settings() {
           {[
             ['showVi', 'Hiện tiếng Việt', 'Bé chủ yếu học tiếng Séc; bật khi bố mẹ cùng học.'],
             ['speak', 'Tự đọc đề cho lớp 1', 'Đọc đề bằng giọng tiếng Séc (cần máy có giọng đọc Séc).'],
+            ['keepAwake', 'Giữ màn hình luôn sáng', 'Màn hình không tự tối khi bé đang học (chỉ khi app đang mở).'],
           ].map(([k, t, d]) => (
             <label key={k} className="flex items-center gap-4 border-b border-ink/10 py-3 last:border-0">
               <span className="flex-1"><span className="block font-bold">{t}</span><span className="block text-sm text-ink/60">{d}</span></span>
-              <input type="checkbox" className="size-6 accent-[var(--c)]" checked={s[k as 'showVi' | 'speak']} onChange={(e) => setState((x) => ({ ...x, [k]: e.target.checked }))} />
+              <input type="checkbox" className="size-6 accent-[var(--c)]" checked={k === 'keepAwake' ? s.keepAwake !== false : s[k as 'showVi' | 'speak']} onChange={(e) => setState((x) => ({ ...x, [k]: e.target.checked }))} />
             </label>
           ))}
           <div className="flex flex-wrap gap-3 pt-3">

@@ -6,6 +6,10 @@ Cập nhật: 04/12/2026 · Project ID: EDU-001 (thuộc MASTER AI)
 
 Địa chỉ: https://cindysalon.at/hoc/ (thư mục /hoc trong repo nmchau1990/Cindysalon-web, GitHub Pages; Google được phép tìm thấy theo ý sếp)
 
+### Bản 2.4 (04/12/2026) – báo đã duyệt, giữ màn hình sáng
+- Sếp bấm Lưu quyền → app của gia đình đó hiện popup „🎉 Đã được duyệt“ + nút Tải lại trang. App chỉ kiểm tra (30 giây/lần, khi đang mở trên màn hình) lúc gia đình có yêu cầu chờ duyệt; mở app lần sau cũng hiện thông báo nếu đã được duyệt. Chi phí: gói Supabase miễn phí, không giới hạn số lần gọi; mỗi lần ~1 KB.
+- Màn hình không tự tối khi đang dùng app (Screen Wake Lock); tắt được trong Cài đặt.
+
 ### Bản 2.3 (04/12/2026) – khóa tính năng, sếp duyệt (chuẩn bị thu phí)
 - Mặc định mỗi tài khoản gia đình: 1 bé, lớp 1–5; KHÓA lớp 6–9 và phần ôn thi gymnázium. Dùng thử không tài khoản: 1 bé, lớp 1–5, không ôn thi.
 - Khóa nằm trên máy chủ Supabase (không lách được bằng cách sửa app): giới hạn số bé khi thêm, chặn đặt lớp 6–9, chặn lưu kết quả thi thử, phụ huynh không tự sửa được quyền; mỗi tài khoản chỉ tự tạo được 1 gia đình. Đã kiểm tra 15 trường hợp trong giao dịch thử (rollback).

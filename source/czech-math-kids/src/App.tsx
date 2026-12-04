@@ -9,7 +9,8 @@ import { LessonPage } from './screens/Lesson'
 import { VoiceNotice } from './components/ui'
 import { setPreferredVoice } from './engine/speech'
 import { FamilySetup, KidPin, KidsSetup, Welcome } from './screens/Account'
-import { loadAll } from './store/cloud'
+import { checkApproval, loadAll } from './store/cloud'
+import { ApprovedPopup } from './screens/Lock'
 import { AdminView } from './screens/Admin'
 import { ExamPage } from './screens/Exam'
 
@@ -31,6 +32,31 @@ export default function App() {
   const [view, go] = useState<View>({ v: 'pick' })
   // mở app ở chế độ tài khoản → tải dữ liệu mới nhất từ máy chủ (dùng bản lưu trên máy nếu mất mạng)
   useEffect(() => { if (s.mode === 'cloud') loadAll().catch(() => {}) }, [s.mode])
+  // giữ màn hình sáng khi đang dùng app (Screen Wake Lock; trình duyệt tự nhả khi chuyển app nên xin lại khi quay về)
+  const awake = s.keepAwake !== false
+  useEffect(() => {
+    const wl = (navigator as Navigator & { wakeLock?: { request: (t: 'screen') => Promise<{ release: () => Promise<void> }> } }).wakeLock
+    if (!awake || !wl) return
+    let lock: { release: () => Promise<void> } | null = null
+    let alive = true
+    const get = () => {
+      if (document.visibilityState !== 'visible') return
+      wl.request('screen').then((l) => { if (alive) lock = l; else void l.release() }).catch(() => {})
+    }
+    get()
+    document.addEventListener('visibilitychange', get)
+    return () => { alive = false; document.removeEventListener('visibilitychange', get); void lock?.release().catch(() => {}) }
+  }, [awake])
+
+  // chờ chủ app duyệt: chỉ khi gia đình đang có yêu cầu chờ duyệt – kiểm tra mỗi 30 giây và khi quay lại app
+  const waiting = (s.requests?.length ?? 0) > 0
+  useEffect(() => {
+    if (s.mode !== 'cloud' || !s.family || s.isAdmin || !waiting) return
+    const run = () => { if (document.visibilityState === 'visible') checkApproval().catch(() => {}) }
+    const t = setInterval(run, 30000)
+    document.addEventListener('visibilitychange', run)
+    return () => { clearInterval(t); document.removeEventListener('visibilitychange', run) }
+  }, [s.mode, s.family?.id, s.isAdmin, waiting])
   const pick = (sid: string) => {
     const st = s.students.find((x) => x.id === sid)
     go(s.mode === 'cloud' && st?.hasPin ? { v: 'pin', sid } : { v: 'home', sid })
@@ -71,5 +97,5 @@ export default function App() {
   else if (view.v === 'settings') body = <><TopBar onHome={() => go({ v: 'parent' })} /><Settings /></>
   else body = <PickStudent onPick={pick} onParent={() => go({ v: 'gate' })} />
 
-  return <div className={`${tone} min-h-dvh pb-[env(safe-area-inset-bottom)]`}>{body}<VoiceNotice /></div>
+  return <div className={`${tone} min-h-dvh pb-[env(safe-area-inset-bottom)]`}>{body}<VoiceNotice /><ApprovedPopup /></div>
 }

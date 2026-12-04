@@ -56,3 +56,31 @@ export function LockCard({ kind, compact }: { kind: Kind; compact?: boolean }) {
     </Card>
   )
 }
+
+// Thông báo khi chủ app vừa duyệt yêu cầu của gia đình
+const GAINED: Record<string, string> = { student: '👧 Thêm bé', exam: '🎯 Ôn thi gymnázium / cấp 3', upper: '📚 Nội dung lớp 6–9' }
+export function ApprovedPopup() {
+  const s = useStore()
+  const a = s.approved
+  if (!a) return null
+  const close = () => setState((x) => ({ ...x, approved: undefined }))
+  return (
+    <div className="fixed inset-0 z-50 grid place-items-center bg-ink/50 p-4" role="dialog" aria-modal="true">
+      <div className="pop w-full max-w-sm rounded-3xl bg-white p-6 text-center">
+        <div className="text-6xl">🎉</div>
+        <div className="mt-2 text-2xl font-black">Đã được duyệt!</div>
+        <p className="mt-1 text-ink/70">Schváleno · Chủ app đã mở cho gia đình bạn:</p>
+        <ul className="mt-3 grid gap-1 text-lg font-bold">{a.kinds.map((k) => <li key={k}>✅ {GAINED[k] ?? k}</li>)}</ul>
+        {a.reload ? (
+          <>
+            <p className="mt-3 text-[17px]">Mời bạn tải lại trang để bắt đầu dùng.</p>
+            <Btn className="mt-4 w-full" onClick={() => { setState((x) => ({ ...x, approved: undefined })); location.reload() }}>🔄 Tải lại trang</Btn>
+            <button onClick={close} className="mt-2 text-sm font-bold text-ink/60">Để sau</button>
+          </>
+        ) : (
+          <Btn className="mt-4 w-full" onClick={close}>OK – bắt đầu học</Btn>
+        )}
+      </div>
+    </div>
+  )
+}
