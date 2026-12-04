@@ -278,3 +278,20 @@ export const adminResetPassword = async (email: string, password: string) => {
   const { error } = await sb.rpc('cmk_admin_reset_password', { p_email: email, p_password: password })
   if (error) throw error
 }
+
+// ---------- Mã PIN bố mẹ dùng chung cả gia đình (đăng nhập máy khác không phải tạo lại) ----------
+const fam = () => getState().family?.id
+export const familyPinExists = async (): Promise<boolean> => {
+  const { data, error } = await sb.rpc('cmk_family_pin_set', { p_family: fam() })
+  if (error) throw error
+  return data === true
+}
+export const setFamilyPin = async (pin: string) => {
+  const { error } = await sb.rpc('cmk_set_family_pin', { p_family: fam(), p_pin: pin })
+  if (error) throw error
+}
+export const checkFamilyPin = async (pin: string): Promise<boolean> => {
+  const { data, error } = await sb.rpc('cmk_check_family_pin', { p_family: fam(), p_pin: pin })
+  if (error) throw error
+  return data === true
+}

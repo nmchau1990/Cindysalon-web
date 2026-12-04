@@ -6,7 +6,7 @@ import {
 } from '../store/progress'
 import { Bar, Btn, Card, Keypad, T, say } from '../components/ui'
 import { AVATARS, StudentForm } from './Account'
-import { deleteMyAccount, deleteStudent, resetCloudProgress, setPin, signOut, updateStudent, viError } from '../store/cloud'
+import { checkFamilyPin, deleteMyAccount, deleteStudent, familyPinExists, resetCloudProgress, setFamilyPin, setPin, signOut, updateStudent, viError } from '../store/cloud'
 import { listCzechVoices, setPreferredVoice } from '../engine/speech'
 import { APP_VERSION, entitlements, studentLocked } from '../store/progress'
 import { LockCard } from './Lock'
@@ -177,25 +177,50 @@ export function ParentGate({ onOk }: { onOk: () => void }) {
   const [pin, setPin] = useState('')
   const [first, setFirst] = useState('')
   const [err, setErr] = useState('')
-  const creating = !s.pin
+  const [busy, setBusy] = useState(false)
+  // Tài khoản gia đình: PIN lưu trên máy chủ, dùng chung mọi máy. 'offline' = không hỏi được → dùng PIN trên máy này.
+  const cloud = s.mode === 'cloud' && !!s.family
+  const [remote, setRemote] = useState<'loading' | 'set' | 'none' | 'offline'>(cloud ? 'loading' : 'offline')
+  useEffect(() => {
+    if (!cloud) return
+    familyPinExists().then((x) => setRemote(x ? 'set' : 'none')).catch(() => setRemote('offline'))
+  }, [cloud])
+  const creating = remote === 'set' ? false : !s.pin
+  const ok = (p: string) => { setState((x) => ({ ...x, pin: p })); onOk() }
   const key = (k: string) => {
+    if (busy || remote === 'loading') return
     if (k === '⌫') return setPin((p) => p.slice(0, -1))
     const p = (pin + k).slice(0, 4)
     setPin(p)
     if (p.length < 4) return
-    setTimeout(() => {
+    setTimeout(async () => {
       setPin('')
-      if (!creating) return p === s.pin ? onOk() : setErr('Sai mã PIN, thử lại nhé.')
-      if (!first) { setFirst(p); setErr('') }
-      else if (first === p) { setState((x) => ({ ...x, pin: p })); onOk() }
-      else { setFirst(''); setErr('Hai lần nhập không khớp, làm lại từ đầu nhé.') }
+      if (!creating) {
+        if (remote === 'set') {
+          setBusy(true)
+          try { return (await checkFamilyPin(p)) ? ok(p) : setErr('Sai mã PIN, thử lại nhé.') }
+          catch { return p === s.pin ? ok(p) : setErr('Không kết nối được. Thử lại sau nhé.') }
+          finally { setBusy(false) }
+        }
+        if (p !== s.pin) return setErr('Sai mã PIN, thử lại nhé.')
+        if (remote === 'none') void setFamilyPin(p).catch(() => {}) // đưa PIN cũ của máy này lên cho cả gia đình
+        return ok(p)
+      }
+      if (!first) { setFirst(p); setErr(''); return }
+      if (first !== p) { setFirst(''); return setErr('Hai lần nhập không khớp, làm lại từ đầu nhé.') }
+      if (cloud) {
+        setBusy(true)
+        try { await setFamilyPin(p) } catch { setBusy(false); setFirst(''); return setErr('Không lưu được mã PIN (mất mạng?). Thử lại nhé.') }
+        setBusy(false)
+      }
+      ok(p)
     }, 150)
   }
   return (
     <div className="tone-p mx-auto max-w-sm px-4 py-10 text-center">
       <div className="text-5xl">🔐</div>
       <h1 className="mt-3 text-2xl font-black">{creating ? (first ? 'Nhập lại mã PIN' : 'Tạo mã PIN cho bố mẹ') : 'Nhập mã PIN bố mẹ'}</h1>
-      <p className="mt-1 text-ink/70">{creating ? '4 chữ số – để các con không vào được phần cài đặt.' : 'Khu vực dành riêng cho bố mẹ.'}</p>
+      <p className="mt-1 text-ink/70">{remote === 'loading' ? 'Đang kiểm tra…' : creating ? `4 chữ số – để các con không vào được phần cài đặt.${cloud ? ' Dùng chung cho mọi máy của gia đình.' : ''}` : `Khu vực dành riêng cho bố mẹ.${cloud ? ' Mã PIN chung của gia đình.' : ''}`}</p>
       <div className="my-6 flex justify-center gap-3">
         {[0, 1, 2, 3].map((k) => <span key={k} className={`size-5 rounded-full ${k < pin.length ? 'bg-ink' : 'bg-ink/15'}`} />)}
       </div>
@@ -331,7 +356,7 @@ export function Settings() {
             </label>
           ))}
           <div className="flex flex-wrap gap-3 pt-3">
-            <Btn tone="soft" onClick={() => setState((x) => ({ ...x, pin: '' }))}>Đổi mã PIN bố mẹ</Btn>
+            <Btn tone="soft" onClick={async () => { if (s.mode === 'cloud') { try { await setFamilyPin('') } catch { return alert('Không kết nối được, thử lại sau.') } } setState((x) => ({ ...x, pin: '' })) }}>Đổi mã PIN bố mẹ</Btn>
             {confirm
               ? <Btn onClick={() => { if (s.mode === 'cloud') void resetCloudProgress(); else resetAll(); setConfirm(false) }} className="bg-rose-600! shadow-none!">Chắc chắn xoá toàn bộ điểm?</Btn>
               : <Btn tone="soft" onClick={() => setConfirm(true)}>Xoá toàn bộ tiến độ</Btn>}
