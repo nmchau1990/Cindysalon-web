@@ -1,0 +1,219 @@
+// Bài kiểm tra có giờ: làm hết → bấm Odeslat → chấm thang điểm 5 của Séc, giải thích câu sai.
+import { useEffect, useRef, useState } from 'react'
+import type { Exercise, Lesson, Level } from '../types'
+import { setState, type Student } from '../store/progress'
+import { same, shuffle } from '../engine/util'
+import { TEST_LENGTHS, ZNAMKY, znamka } from '../engine/grade'
+import { Btn, CHOICE_CLS, Card, SpeakBtn, T, VisualView, choiceLen } from '../components/ui'
+
+type Q = { ex: Exercise; lesson: Lesson }
+
+const buildTest = (pool: Lesson[], n: number): Q[] => {
+  const plan: Level[] = Array.from({ length: n }, (_, i) => (i < n * 0.3 ? 'easy' : i < n * 0.7 ? 'medium' : 'hard'))
+  const out: Q[] = []
+  const seen = new Set<string>()
+  let guard = 0
+  // xoay vòng các bài để đề phủ đều chủ đề
+  const order = shuffle(Math.random, pool)
+  while (out.length < n && guard++ < n * 40) {
+    const lesson = order[out.length % order.length]
+    const ex = lesson.gen(plan[out.length], Math.random)
+    const key = ex.prompt.cs + JSON.stringify(ex.visual ?? '')
+    if (ex.kind === 'match' || seen.has(key)) continue
+    seen.add(key)
+    out.push({ ex, lesson })
+  }
+  return out
+}
+
+const isRight = (ex: Exercise, v: string[]) =>
+  ex.kind === 'choice' ? v[0] === ex.answer : ex.fields!.every((f, j) => same(v[j] ?? '', f.answer))
+const answerText = (ex: Exercise) =>
+  ex.kind === 'choice' ? ex.answer! : ex.fields!.map((f) => `${f.label ? f.label.cs + ' ' : ''}${f.answer}${f.suffix ? ' ' + f.suffix : ''}`).join(', ')
+const mmss = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`
+
+export function TestTab({ lesson, gradeLessons, student }: { lesson: Lesson; gradeLessons: Lesson[]; student: Student }) {
+  const [minutes, setMinutes] = useState(15)
+  const [scope, setScope] = useState<'lesson' | 'grade'>('lesson')
+  const [run, setRun] = useState<null | { qs: Q[]; min: number; scope: 'lesson' | 'grade' }>(null)
+
+  if (run)
+    return <TestRun key={run.qs.length + run.min} {...run} lesson={lesson} student={student} onNew={() => setRun(null)} />
+
+  const n = TEST_LENGTHS.find((t) => t.min === minutes)!.n
+  return (
+    <div className="grid gap-4">
+      <Card>
+        <T bi={{ cs: 'Písemná práce', vi: 'Bài kiểm tra' }} className="text-xl font-black" />
+        <T bi={{ cs: 'Během testu se nic neopravuje. Na konci klepni na „Odeslat“ a dostaneš známku 1–5.', vi: 'Trong lúc làm không báo đúng sai. Làm xong bấm „Odeslat“ (Nộp bài) để chấm điểm theo thang 1–5 của Séc. Nộp rồi thì không sửa được.' }} className="mt-2" />
+      </Card>
+
+      <div>
+        <T bi={{ cs: 'Kolik času?', vi: 'Thời gian làm bài' }} className="mb-2 font-black" />
+        <div className="grid grid-cols-3 gap-2">
+          {TEST_LENGTHS.map((t) => (
+            <button key={t.min} onClick={() => setMinutes(t.min)} aria-pressed={minutes === t.min}
+              className={`rounded-2xl p-3 text-center ${minutes === t.min ? 'bg-[var(--c)] text-white' : 'bg-white'}`}>
+              <span className="block text-2xl font-black">{t.min === 60 ? '1 h' : `${t.min} min`}</span>
+              <span className="block text-sm font-bold opacity-80">{t.n} úloh · {t.n} câu</span>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div>
+        <T bi={{ cs: 'Z čeho?', vi: 'Phạm vi' }} className="mb-2 font-black" />
+        <div className="grid grid-cols-2 gap-2">
+          {([['lesson', 'Tato lekce', 'Chỉ bài này'], ['grade', 'Všechny lekce', `Tất cả các bài của lớp (${gradeLessons.length} bài)`]] as const).map(([id, cs, vi]) => (
+            <button key={id} onClick={() => setScope(id)} aria-pressed={scope === id}
+              className={`rounded-2xl p-3 text-left ${scope === id ? 'bg-[var(--c)] text-white' : 'bg-white'}`}>
+              <span className="block font-black">{cs}</span>
+              <span className="block text-sm font-bold opacity-80">{vi}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <Btn className="w-full" onClick={() => setRun({ qs: buildTest(scope === 'lesson' ? [lesson] : gradeLessons, n), min: minutes, scope })}>
+        <T bi={{ cs: '▶ Začít test', vi: 'Bắt đầu làm bài' }} />
+      </Btn>
+
+      <Card>
+        <div className="font-black">Thang điểm (známky)</div>
+        <table className="mt-2 w-full text-left text-[15px]">
+          <tbody>
+            {ZNAMKY.map((z, k) => (
+              <tr key={z.z} className="border-t border-ink/10">
+                <td className="py-2 pr-2 text-xl font-black">{z.z}</td>
+                <td className="py-2 pr-2 font-bold">{z.cs}</td>
+                <td className="py-2 pr-2 text-vi">{z.vi}</td>
+                <td className="py-2 text-right tabular-nums">{k === 0 ? '≥ 90 %' : `${z.min}–${ZNAMKY[k - 1].min - 1} %`}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p className="mt-2 text-sm text-ink/60">Ngưỡng phổ biến ở trường tiểu học Séc; trường của con có thể chấm hơi khác.</p>
+      </Card>
+    </div>
+  )
+}
+
+function TestRun({ qs, min, scope, lesson, student, onNew }: { qs: Q[]; min: number; scope: 'lesson' | 'grade'; lesson: Lesson; student: Student; onNew: () => void }) {
+  const [vals, setVals] = useState<string[][]>(() => qs.map((q) => (q.ex.fields ?? [{}]).map(() => '')))
+  const [left, setLeft] = useState(min * 60)
+  const [done, setDone] = useState(false)
+  const [confirm, setConfirm] = useState(false)
+  const started = useRef(Date.now())
+  const top = useRef<HTMLDivElement>(null)
+
+  const answered = vals.filter((v) => v.every((x) => x)).length
+  const results = qs.map((q, k) => isRight(q.ex, vals[k]))
+  const correct = results.filter(Boolean).length
+  const zn = znamka(correct, qs.length)
+
+  const submit = () => {
+    if (done) return
+    setDone(true); setConfirm(false)
+    const seconds = Math.round((Date.now() - started.current) / 1000)
+    setState((s) => ({
+      ...s,
+      attempts: [...s.attempts, {
+        sid: student.id, lessonId: scope === 'lesson' ? lesson.id : `all:${lesson.subject ?? 'math'}:${student.grade}`, mode: 'test', level: 'mix',
+        correct, total: qs.length, seconds, at: Date.now(), znamka: zn.z, minutes: min,
+        wrong: qs.filter((_, k) => !results[k]).map((q) => q.ex.skill),
+      }],
+    }))
+    setTimeout(() => top.current?.scrollIntoView({ behavior: 'smooth' }), 50)
+  }
+
+  // đồng hồ đếm ngược; hết giờ thì tự nộp
+  useEffect(() => {
+    if (done) return
+    const t = setInterval(() => {
+      const l = min * 60 - Math.floor((Date.now() - started.current) / 1000)
+      setLeft(Math.max(0, l))
+      if (l <= 0) submit()
+    }, 1000)
+    return () => clearInterval(t)
+  })
+
+  const set = (k: number, j: number, v: string) => !done && setVals((all) => all.map((row, i) => (i !== k ? row : row.map((x, jj) => (jj === j ? v : x)))))
+
+  return (
+    <div ref={top} className="grid gap-4">
+      {!done ? (
+        <div className="sticky top-[72px] z-10 flex items-center gap-3 rounded-2xl bg-ink p-3 text-white shadow-lg">
+          <span className={`text-2xl font-black tabular-nums ${left < 120 ? 'text-rose-300' : ''}`}>⏱ {mmss(left)}</span>
+          <span className="flex-1 text-sm font-bold">✍️ {answered}/{qs.length}</span>
+          <button onClick={() => setConfirm(true)} className="h-11 rounded-xl bg-white px-4 font-black text-ink">Odeslat · Nộp</button>
+        </div>
+      ) : (
+        <Card className="text-center pop">
+          <T bi={{ cs: 'Známka', vi: 'Điểm' }} className="font-black" />
+          <div className={`mx-auto mt-2 grid size-28 place-items-center rounded-full text-7xl font-black text-white ${zn.z <= 2 ? 'bg-emerald-500' : zn.z === 3 ? 'bg-amber-500' : 'bg-rose-500'}`}>{zn.z}</div>
+          <div className="mt-3 text-2xl font-black">{zn.cs}</div>
+          <div className="text-vi font-bold">{zn.vi}</div>
+          <div className="mt-2 font-bold">{correct} / {qs.length} · {zn.pct} % · ⏱ {mmss(Math.round((Date.now() - started.current) / 1000))}</div>
+          {left === 0 && <p className="mt-1 text-sm text-rose-600">Hết giờ – bài đã tự nộp · Čas vypršel</p>}
+          <Btn className="mt-4 w-full" onClick={onNew}><T bi={{ cs: '📝 Nový test', vi: 'Làm bài kiểm tra mới' }} /></Btn>
+        </Card>
+      )}
+
+      {qs.map((q, k) => {
+        const ex = q.ex
+        const r = results[k]
+        return (
+          <div key={k} className={`rounded-3xl border-4 bg-white p-4 ${done ? (r ? 'border-emerald-400' : 'border-rose-400') : 'border-transparent'}`}>
+            <div className="flex items-start gap-2">
+              <span className="font-black text-[var(--cd)]">{k + 1}.</span>
+              <T bi={ex.prompt} className="flex-1 text-lg font-bold" />
+              {done && <span className="text-2xl">{r ? '✅' : '❌'}</span>}
+              <SpeakBtn text={ex.prompt.cs} className="size-9! text-base" />
+            </div>
+            {ex.visual && <div className="mt-3"><VisualView v={ex.visual} /></div>}
+            <div className={`mt-3 ${ex.kind === 'choice' ? CHOICE_CLS[choiceLen(ex.choices!)].wrap : 'flex flex-wrap items-end gap-3'}`}>
+              {ex.kind === 'choice' ? ex.choices!.map((c) => (
+                <button key={c} disabled={done} onClick={() => set(k, 0, c)}
+                  className={`rounded-2xl border-4 font-black ${CHOICE_CLS[choiceLen(ex.choices!)].btn} ${vals[k][0] === c ? 'border-[var(--c)] bg-[var(--cl)]' : 'border-ink/10'}`}>{c}</button>
+              )) : ex.fields!.map((f, j) => (
+                <label key={j} className="flex items-center gap-2">
+                  {f.label && <span className="text-sm font-bold">{f.label.cs}</span>}
+                  <input value={vals[k][j]} disabled={done} onChange={(e) => set(k, j, e.target.value.replace(/[^\d/,.:]/g, ''))}
+                    inputMode={/[/:]/.test(f.answer) ? 'text' : f.answer.includes(',') ? 'decimal' : 'numeric'} aria-label={`úloha ${k + 1}`}
+                    className="h-14 w-28 rounded-2xl border-4 border-ink/15 px-3 text-center text-2xl font-black focus:border-[var(--c)] focus:outline-none disabled:bg-ink/5" />
+                  {f.suffix && <span className="font-extrabold">{f.suffix}</span>}
+                </label>
+              ))}
+            </div>
+            {done && !r && (
+              <div className="mt-3 rounded-2xl bg-rose-50 p-3 text-[15px]">
+                <div className="font-black">Správně · Đáp án đúng: {answerText(ex)}</div>
+                {!vals[k].every((x) => x) && <div className="text-rose-700">Nevyplněno · Con bỏ trống câu này</div>}
+                <T bi={ex.explain} className="mt-1" />
+              </div>
+            )}
+          </div>
+        )
+      })}
+
+      {!done && (
+        <Btn className="w-full" onClick={() => setConfirm(true)}><T bi={{ cs: '📨 Odeslat', vi: 'Nộp bài' }} /></Btn>
+      )}
+
+      {confirm && (
+        <div className="fixed inset-0 z-50 grid place-items-center bg-ink/50 p-4" role="dialog">
+          <div className="pop w-full max-w-sm rounded-3xl bg-white p-5 text-center">
+            <div className="text-4xl">📨</div>
+            <T bi={{ cs: 'Opravdu odeslat?', vi: 'Nộp bài thật nhé?' }} className="mt-2 text-xl font-black" />
+            {answered < qs.length && <T bi={{ cs: `Nevyplněno: ${qs.length - answered} úloh.`, vi: `Còn ${qs.length - answered} câu chưa làm.` }} className="mt-2 text-rose-700" />}
+            <T bi={{ cs: 'Po odeslání už nejde nic změnit.', vi: 'Nộp rồi sẽ không sửa được nữa.' }} className="mt-2 text-sm" />
+            <div className="mt-4 grid grid-cols-2 gap-2">
+              <Btn tone="soft" onClick={() => setConfirm(false)}>Zpět · Quay lại</Btn>
+              <Btn onClick={submit}>Odeslat · Nộp</Btn>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  )
+}

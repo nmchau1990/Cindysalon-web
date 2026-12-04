@@ -1,0 +1,53 @@
+// Kiểu dữ liệu dùng chung. Mọi nội dung đều song ngữ: cs = tiếng Séc, vi = tiếng Việt.
+export type Bi = { cs: string; vi: string }
+
+export type Grade = 1 | 2 | 3 | 4 | 5
+export type Subject = 'math' | 'czech'
+export type Level = 'easy' | 'medium' | 'hard'
+
+export type Visual =
+  | { type: 'objects'; emoji: string; groups: number[] } // nhóm đồ vật để đếm
+  | { type: 'coins'; values: number[] } // đồng xu/tiền giấy Kč
+  | { type: 'column'; a: number; b: number; op: '+' | '−' | '·' } // đặt tính dọc
+  | { type: 'clock'; h: number; m: number } // đồng hồ kim
+  | { type: 'emoji'; char: string } // một hình minh hoạ lớn
+  | { type: 'shape'; shape: 'kruh' | 'čtverec' | 'trojúhelník' | 'obdélník' } // hình học
+  | { type: 'ruler'; from: number; to: number } // thước kẻ + đoạn thẳng (cm)
+  | { type: 'grid'; a: number; b: number } // hình trên lưới ô vuông
+  | { type: 'fraction'; num: number; den: number } // thanh phân số
+  | { type: 'rect'; a: number; b: number; unit: string } // hình chữ nhật / vuông
+
+export type Field = { label?: Bi; answer: string; suffix?: string }
+
+export type Exercise = {
+  kind: 'input' | 'choice' | 'match'
+  prompt: Bi
+  visual?: Visual
+  fields?: Field[] // kind = input (1 hoặc nhiều ô)
+  choices?: string[] // kind = choice
+  answer?: string // kind = choice
+  pairs?: [string, string][] // kind = match (nối phép tính với kết quả)
+  hint: Bi
+  explain: Bi
+  skill: string // mã kỹ năng, dùng để thống kê lỗi hay gặp
+}
+
+export type Lesson = {
+  id: string
+  grade: Grade
+  subject?: Subject // mặc định: toán
+  icon: string
+  title: Bi
+  rvp: string // đầu ra RVP ZV liên quan (ghi chú tham chiếu)
+  theory: Bi[]
+  examples: Bi[]
+  terms: Bi[] // thuật ngữ Séc – Việt cho phụ huynh
+  parentTip: string // hướng dẫn phụ huynh (tiếng Việt)
+  gen: (level: Level, rnd: () => number) => Exercise
+  // phần SGK rút gọn (bài nào không có mục riêng trong textbook.ts)
+  remember?: Bi
+  phrases?: Bi[]
+  mistakes?: string[]
+}
+
+export type Topic = { title: Bi; lessonId?: string; note?: string }

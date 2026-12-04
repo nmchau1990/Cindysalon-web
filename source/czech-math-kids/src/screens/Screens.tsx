@@ -1,0 +1,373 @@
+import { useState, type ReactNode } from 'react'
+import type { Grade, Subject } from '../types'
+import { LESSONS, OUTLINE, SUBJECTS, lessonById, skillName } from '../content/curriculum'
+import {
+  BADGES, DAILY_GOAL, dayKey, lessonStats, mine, resetAll, setState, stars, streak, todayCorrect, useStore, type Student,
+} from '../store/progress'
+import { Bar, Btn, Card, Keypad, T, say } from '../components/ui'
+import { listCzechVoices, setPreferredVoice } from '../engine/speech'
+import { APP_VERSION } from '../store/progress'
+import { useEffect } from 'react'
+
+const GRADE_CS: Record<Grade, string> = { 1: '1. třída', 2: '2. třída', 3: '3. třída', 4: '4. třída', 5: '5. třída' }
+
+// ---------- Thanh trên cùng ----------
+export function TopBar({ student, onHome, right }: { student?: Student; onHome?: () => void; right?: ReactNode }) {
+  const s = useStore()
+  return (
+    <header className="sticky top-0 z-10 bg-paper/90 backdrop-blur pt-[env(safe-area-inset-top)]">
+      <div className="mx-auto flex max-w-4xl items-center gap-3 px-4 py-3">
+        {onHome ? (
+          <button onClick={onHome} className="flex items-center gap-2 rounded-full bg-white py-1 pl-1 pr-4 shadow">
+            <span className="grid size-10 place-items-center rounded-full bg-[var(--cl)] text-2xl">{student?.avatar ?? '🏠'}</span>
+            <span className="font-extrabold">{student?.name ?? 'Domů'}</span>
+          </button>
+        ) : <span className="text-xl font-black">Czech Math Kids</span>}
+        <span className="flex-1" />
+        {student && <span className="rounded-full bg-white px-3 py-2 font-black shadow">⭐ {stars(s, student.id)}</span>}
+        <button
+          onClick={() => setState((x) => ({ ...x, showVi: !x.showVi }))}
+          className={`rounded-full px-3 py-2 text-sm font-black shadow ${s.showVi ? 'bg-[var(--c)] text-white' : 'bg-white'}`}
+          aria-pressed={s.showVi}
+          title="Hiện / ẩn tiếng Việt"
+        >CZ{s.showVi ? '+VI' : ''}</button>
+        {right}
+      </div>
+    </header>
+  )
+}
+
+// ---------- Chọn học sinh ----------
+export function PickStudent({ onPick, onParent }: { onPick: (id: string) => void; onParent: () => void }) {
+  const s = useStore()
+  return (
+    <div className="mx-auto max-w-4xl px-4 pb-12 pt-[max(env(safe-area-inset-top),24px)]">
+      <div className="py-6">
+        <div className="text-sm font-black uppercase tracking-wide text-ink/50">Czech Math Kids</div>
+        <T big bi={{ cs: 'Kdo se bude dnes učit?', vi: 'Hôm nay ai học nào?' }} className="mt-1" />
+      </div>
+      <div className="grid gap-4 sm:grid-cols-3">
+        {s.students.map((st) => {
+          const today = todayCorrect(s, st.id)
+          return (
+            <button key={st.id} onClick={() => onPick(st.id)} className={`tone-${st.grade} group text-left`}>
+              <div className="rounded-[2rem] bg-[var(--c)] p-5 text-white shadow-[0_6px_0_var(--cd)] transition group-active:translate-y-1 group-active:shadow-[0_2px_0_var(--cd)]">
+                <div className="flex items-center gap-4 sm:block">
+                  <div className="grid size-20 place-items-center rounded-full bg-white/25 text-5xl sm:size-24 sm:text-6xl">{st.avatar}</div>
+                  <div className="sm:mt-4">
+                    <div className="text-2xl font-black">{st.name}</div>
+                    <div className="font-bold opacity-90">{GRADE_CS[st.grade]}</div>
+                  </div>
+                </div>
+                <div className="mt-4 flex items-center justify-between text-sm font-bold">
+                  <span>⭐ {stars(s, st.id)}</span>
+                  <span>🔥 {streak(s, st.id)}</span>
+                  <span>{Math.min(today, DAILY_GOAL)}/{DAILY_GOAL}</span>
+                </div>
+                <div className="mt-2 h-2 overflow-hidden rounded-full bg-white/30"><div className="h-full bg-white" style={{ width: `${Math.min(100, (today / DAILY_GOAL) * 100)}%` }} /></div>
+              </div>
+            </button>
+          )
+        })}
+      </div>
+      <button onClick={onParent} className="tone-p mt-8 flex w-full items-center gap-4 rounded-3xl bg-white p-5 text-left shadow">
+        <span className="grid size-14 place-items-center rounded-2xl bg-[var(--cl)] text-3xl">👨‍👩‍👧</span>
+        <span className="flex-1">
+          <span className="block text-lg font-black">Dành cho bố mẹ</span>
+          <span className="block text-ink/70">Báo cáo tiến độ, điểm yếu, cài đặt</span>
+        </span>
+        <span className="text-2xl">›</span>
+      </button>
+      <p className="mt-6 text-center text-sm text-ink/50">Phiên bản {APP_VERSION}</p>
+    </div>
+  )
+}
+
+// ---------- Trang chủ của bé ----------
+export function Home({ student, onLesson }: { student: Student; onLesson: (id: string) => void }) {
+  const s = useStore()
+  const today = todayCorrect(s, student.id)
+  const [subject, setSubject] = useState<Subject>('math')
+  const outline = OUTLINE[subject][student.grade]
+  const subj = SUBJECTS.find((x) => x.id === subject)!
+  return (
+    <div className="mx-auto max-w-4xl px-4 pb-12">
+      <div className="grid gap-4 pt-2 md:grid-cols-[1.3fr_1fr]">
+        <Card className="bg-[var(--c)]! text-white">
+          <div className="text-3xl font-black">Ahoj, {student.name}! 👋</div>
+          {s.showVi && <div className="opacity-90">Chào con!</div>}
+          <div className="mt-4 font-bold">🎯 Dnešní úkol: {DAILY_GOAL} správných odpovědí{s.showVi && ' · Nhiệm vụ hôm nay: trả lời đúng 15 câu'}</div>
+          <div className="mt-2 h-4 overflow-hidden rounded-full bg-white/30"><div className="h-full rounded-full bg-amber-300 transition-all" style={{ width: `${Math.min(100, (today / DAILY_GOAL) * 100)}%` }} /></div>
+          <div className="mt-1 text-sm font-bold">{today >= DAILY_GOAL ? '✅ Splněno! · Hoàn thành!' : `${today} / ${DAILY_GOAL}`}</div>
+        </Card>
+        <Card>
+          <T bi={{ cs: 'Moje odznaky', vi: 'Huy hiệu của con' }} className="font-black" />
+          <div className="mt-3 grid grid-cols-6 gap-1 text-3xl">
+            {BADGES.map((b) => <span key={b.id} title={`${b.cs} · ${b.vi}`} className={b.test(s, student.id) ? '' : 'opacity-20 grayscale'}>{b.icon}</span>)}
+          </div>
+          <div className="mt-3 font-bold">🔥 {streak(s, student.id)} {s.showVi ? 'ngày liền' : 'dní v řadě'}</div>
+        </Card>
+      </div>
+
+      <div className="mt-6 flex gap-2 overflow-x-auto pb-2" role="tablist">
+        {SUBJECTS.map((sub) => (
+          <button key={sub.id} role="tab" aria-selected={subject === sub.id} disabled={!sub.ready} onClick={() => setSubject(sub.id as Subject)}
+            className={`flex min-h-12 shrink-0 items-center gap-2 rounded-full px-4 py-2 font-extrabold ${subject === sub.id ? 'bg-[var(--c)] text-white' : sub.ready ? 'bg-white' : 'bg-white/60 text-ink/40'}`}>
+            {sub.icon} {sub.cs}{!sub.ready && ' · brzy'}
+          </button>
+        ))}
+      </div>
+
+      <T big bi={{ cs: `${subj.cs} – ${GRADE_CS[student.grade]}`, vi: `${subj.vi} lớp ${student.grade}` }} className="mt-4" />
+      <div className="mt-4 grid gap-3 sm:grid-cols-2">
+        {outline.map((t, k) => {
+          const l = t.lessonId ? lessonById(t.lessonId) : undefined
+          const st = l ? lessonStats(s, student.id, l.id) : null
+          return l ? (
+            <button key={k} onClick={() => onLesson(l.id)} className="flex items-center gap-4 rounded-3xl bg-white p-4 text-left shadow transition active:scale-[.98]">
+              <span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-[var(--cl)] text-3xl">{l.icon}</span>
+              <span className="flex-1">
+                <T bi={l.title} className="font-extrabold" />
+                <Bar value={st!.bestTest || st!.acc * 0.7} className="mt-2" />
+              </span>
+              {st!.bestTest >= 0.8 && <span className="text-2xl" title="Zvládnuto">🏅</span>}
+            </button>
+          ) : (
+            <div key={k} className="flex items-center gap-4 rounded-3xl border-2 border-dashed border-ink/15 p-4">
+              <span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-ink/5 text-2xl">🔒</span>
+              <span className="flex-1 text-ink/60">
+                <T bi={t.title} className="font-bold" />
+                <span className="text-sm">Připravujeme{s.showVi && ' · Đang soạn'}</span>
+              </span>
+            </div>
+          )
+        })}
+      </div>
+    </div>
+  )
+}
+
+// ---------- Khu vực phụ huynh ----------
+export function ParentGate({ onOk }: { onOk: () => void }) {
+  const s = useStore()
+  const [pin, setPin] = useState('')
+  const [first, setFirst] = useState('')
+  const [err, setErr] = useState('')
+  const creating = !s.pin
+  const key = (k: string) => {
+    if (k === '⌫') return setPin((p) => p.slice(0, -1))
+    const p = (pin + k).slice(0, 4)
+    setPin(p)
+    if (p.length < 4) return
+    setTimeout(() => {
+      setPin('')
+      if (!creating) return p === s.pin ? onOk() : setErr('Sai mã PIN, thử lại nhé.')
+      if (!first) { setFirst(p); setErr('') }
+      else if (first === p) { setState((x) => ({ ...x, pin: p })); onOk() }
+      else { setFirst(''); setErr('Hai lần nhập không khớp, làm lại từ đầu nhé.') }
+    }, 150)
+  }
+  return (
+    <div className="tone-p mx-auto max-w-sm px-4 py-10 text-center">
+      <div className="text-5xl">🔐</div>
+      <h1 className="mt-3 text-2xl font-black">{creating ? (first ? 'Nhập lại mã PIN' : 'Tạo mã PIN cho bố mẹ') : 'Nhập mã PIN bố mẹ'}</h1>
+      <p className="mt-1 text-ink/70">{creating ? '4 chữ số – để các con không vào được phần cài đặt.' : 'Khu vực dành riêng cho bố mẹ.'}</p>
+      <div className="my-6 flex justify-center gap-3">
+        {[0, 1, 2, 3].map((k) => <span key={k} className={`size-5 rounded-full ${k < pin.length ? 'bg-ink' : 'bg-ink/15'}`} />)}
+      </div>
+      {err && <p className="mb-4 font-bold text-rose-600">{err}</p>}
+      <Keypad onKey={key} />
+    </div>
+  )
+}
+
+const DAY = 864e5
+export function ParentDashboard({ onSettings }: { onSettings: () => void }) {
+  const s = useStore()
+  return (
+    <div className="tone-p mx-auto max-w-5xl px-4 pb-12">
+      <div className="flex flex-wrap items-end gap-3 pt-2">
+        <h1 className="flex-1 text-3xl font-black">Báo cáo học tập</h1>
+        <Btn tone="soft" onClick={onSettings}>⚙️ Cài đặt</Btn>
+      </div>
+      <p className="mt-1 text-ink/70">Số liệu lưu trên thiết bị này. Khi có tài khoản (giai đoạn 2), mọi máy sẽ dùng chung dữ liệu.</p>
+      <div className="mt-5 grid gap-5 lg:grid-cols-3">
+        {s.students.map((st) => <StudentReport key={st.id} st={st} />)}
+      </div>
+    </div>
+  )
+}
+
+function StudentReport({ st }: { st: Student }) {
+  const s = useStore()
+  const a = mine(s, st.id)
+  const total = a.reduce((n, x) => n + x.total, 0)
+  const correct = a.reduce((n, x) => n + x.correct, 0)
+  const minutes = Math.round(a.reduce((n, x) => n + x.seconds, 0) / 60)
+  const lessons = LESSONS.filter((l) => l.grade === st.grade).map((l) => ({ l, st: lessonStats(s, st.id, l.id) }))
+  const mastered = lessons.filter((x) => x.st.bestTest >= 0.8 || (x.st.total >= 16 && x.st.acc >= 0.85))
+  const weak = lessons.filter((x) => x.st.total >= 6 && x.st.acc < 0.6)
+  const errs = Object.entries(a.flatMap((x) => x.wrong).reduce<Record<string, number>>((m, k) => ((m[k] = (m[k] ?? 0) + 1), m), {}))
+    .sort((p, q) => q[1] - p[1]).slice(0, 3)
+  const tests = a.filter((x) => x.znamka).slice(-5).reverse()
+  const now = new Date(); now.setHours(0, 0, 0, 0)
+  const days = Array.from({ length: 7 }, (_, k) => {
+    const d = now.getTime() - (6 - k) * DAY
+    return { label: new Date(d).toLocaleDateString('vi-VN', { weekday: 'short' }), v: a.filter((x) => dayKey(x.at) === dayKey(d)).reduce((n, x) => n + x.correct, 0) }
+  })
+  const weeks = Array.from({ length: 4 }, (_, k) => {
+    const end = now.getTime() + DAY - (3 - k) * 7 * DAY, start = end - 7 * DAY
+    return { label: k === 3 ? 'Tuần này' : `${3 - k} tuần trước`, v: a.filter((x) => x.at >= start && x.at < end).reduce((n, x) => n + x.correct, 0) }
+  })
+  const Bars = ({ rows }: { rows: { label: string; v: number }[] }) => {
+    const max = Math.max(1, ...rows.map((r) => r.v))
+    return (
+      <div className="grid gap-1">
+        {rows.map((r, k) => (
+          <div key={k} className="grid grid-cols-[5.5rem_1fr_2rem] items-center gap-2 text-sm">
+            <span className="truncate text-ink/70">{r.label}</span>
+            <span className="h-3 rounded-full bg-ink/5"><span className="block h-full rounded-full bg-[var(--c)]" style={{ width: `${(r.v / max) * 100}%` }} /></span>
+            <span className="text-right font-bold tabular-nums">{r.v}</span>
+          </div>
+        ))}
+      </div>
+    )
+  }
+  return (
+    <div className={`tone-${st.grade}`}>
+      <Card>
+        <div className="flex items-center gap-3">
+          <span className="grid size-14 place-items-center rounded-full bg-[var(--cl)] text-3xl">{st.avatar}</span>
+          <div><div className="text-xl font-black">{st.name}</div><div className="text-ink/60">Lớp {st.grade}</div></div>
+        </div>
+        <div className="mt-4 grid grid-cols-3 gap-2 text-center">
+          {[['⭐', stars(s, st.id), 'sao'], ['✅', a.length, 'lượt học'], ['⏱️', minutes, 'phút']].map(([i, v, l]) => (
+            <div key={l as string} className="rounded-2xl bg-[var(--cl)] p-2"><div className="text-xl font-black">{i} {v}</div><div className="text-xs font-bold text-ink/60">{l}</div></div>
+          ))}
+        </div>
+        <div className="mt-3 text-sm">Tỉ lệ đúng: <b>{total ? Math.round((correct / total) * 100) : 0}%</b> · Chuỗi ngày học: <b>{streak(s, st.id)}</b></div>
+
+        <div className="mt-4 font-black">Đã nắm vững</div>
+        <div className="text-sm">{mastered.length ? mastered.map((x) => x.l.title.vi).join(' · ') : <span className="text-ink/50">Chưa có (cần làm bài kiểm tra đạt từ 8/10)</span>}</div>
+        <div className="mt-3 font-black">Còn yếu</div>
+        <div className="text-sm">{weak.length ? weak.map((x) => `${x.l.title.vi} (${Math.round(x.st.acc * 100)}%)`).join(' · ') : <span className="text-ink/50">Chưa thấy chủ đề yếu</span>}</div>
+        <div className="mt-3 font-black">Lỗi hay gặp</div>
+        {errs.length ? (
+          <ul className="text-sm">{errs.map(([k, n]) => <li key={k}>• {skillName(k)}: sai {n} lần</li>)}</ul>
+        ) : <div className="text-sm text-ink/50">Chưa có dữ liệu</div>}
+
+        <div className="mt-4 font-black">Bài kiểm tra gần đây (điểm 1–5)</div>
+        {tests.length ? (
+          <ul className="mt-1 grid gap-1 text-sm">
+            {tests.map((t, k) => (
+              <li key={k} className="flex items-center gap-2">
+                <span className={`grid size-8 place-items-center rounded-full font-black text-white ${t.znamka! <= 2 ? 'bg-emerald-500' : t.znamka === 3 ? 'bg-amber-500' : 'bg-rose-500'}`}>{t.znamka}</span>
+                <span className="flex-1">{t.lessonId.startsWith('all:') ? `Tổng hợp ${t.lessonId.includes('czech') ? 'tiếng Séc' : 'toán'}` : lessonById(t.lessonId)?.title.vi} · {t.correct}/{t.total}</span>
+                <span className="text-ink/50">{new Date(t.at).toLocaleDateString('vi-VN')}</span>
+              </li>
+            ))}
+          </ul>
+        ) : <div className="text-sm text-ink/50">Chưa làm bài kiểm tra nào</div>}
+
+        <div className="mt-4 font-black">Câu đúng 7 ngày qua</div>
+        <div className="mt-2"><Bars rows={days} /></div>
+        <div className="mt-4 font-black">Câu đúng 4 tuần qua</div>
+        <div className="mt-2"><Bars rows={weeks} /></div>
+      </Card>
+    </div>
+  )
+}
+
+export function Settings() {
+  const s = useStore()
+  const [confirm, setConfirm] = useState(false)
+  const AVATARS = ['🦊', '🐼', '🐰', '🐯', '🦁', '🐸', '🐨', '🦄', '🐙', '🐳']
+  const upd = (id: string, p: Partial<Student>) => setState((x) => ({ ...x, students: x.students.map((st) => (st.id === id ? { ...st, ...p } : st)) }))
+  return (
+    <div className="tone-p mx-auto max-w-3xl px-4 pb-12">
+      <h1 className="pt-2 text-3xl font-black">Cài đặt</h1>
+      <div className="mt-4 grid gap-4">
+        <VoiceSettings />
+        {s.students.map((st) => (
+          <Card key={st.id}>
+            <label className="block text-sm font-bold text-ink/60" htmlFor={`n-${st.id}`}>Tên hiển thị</label>
+            <input id={`n-${st.id}`} value={st.name} maxLength={20} onChange={(e) => upd(st.id, { name: e.target.value })}
+              className="mt-1 h-12 w-full rounded-xl border-2 border-ink/15 px-3 text-base font-bold focus:border-[var(--c)] focus:outline-none" />
+            <div className="mt-3 text-sm font-bold text-ink/60">Lớp</div>
+            <div className="mt-1 flex gap-2">
+              {([1, 2, 3, 4, 5] as Grade[]).map((g) => (
+                <button key={g} onClick={() => upd(st.id, { grade: g })} className={`h-11 flex-1 rounded-xl text-sm font-black ${st.grade === g ? 'bg-[var(--c)] text-white' : 'bg-[var(--cl)]'}`}>Lớp {g}</button>
+              ))}
+            </div>
+            <div className="mt-3 text-sm font-bold text-ink/60">Hình đại diện</div>
+            <div className="mt-1 flex flex-wrap gap-1">
+              {AVATARS.map((av) => (
+                <button key={av} onClick={() => upd(st.id, { avatar: av })} className={`size-11 rounded-xl text-2xl ${st.avatar === av ? 'bg-[var(--cl)] ring-2 ring-[var(--c)]' : ''}`}>{av}</button>
+              ))}
+            </div>
+          </Card>
+        ))}
+        <Card>
+          {[
+            ['showVi', 'Hiện tiếng Việt', 'Bé chủ yếu học tiếng Séc; bật khi bố mẹ cùng học.'],
+            ['speak', 'Tự đọc đề cho lớp 1', 'Đọc đề bằng giọng tiếng Séc (cần máy có giọng đọc Séc).'],
+          ].map(([k, t, d]) => (
+            <label key={k} className="flex items-center gap-4 border-b border-ink/10 py-3 last:border-0">
+              <span className="flex-1"><span className="block font-bold">{t}</span><span className="block text-sm text-ink/60">{d}</span></span>
+              <input type="checkbox" className="size-6 accent-[var(--c)]" checked={s[k as 'showVi' | 'speak']} onChange={(e) => setState((x) => ({ ...x, [k]: e.target.checked }))} />
+            </label>
+          ))}
+          <div className="flex flex-wrap gap-3 pt-3">
+            <Btn tone="soft" onClick={() => setState((x) => ({ ...x, pin: '' }))}>Đổi mã PIN</Btn>
+            {confirm
+              ? <Btn onClick={() => { resetAll(); setConfirm(false) }} className="bg-rose-600! shadow-none!">Chắc chắn xoá toàn bộ điểm?</Btn>
+              : <Btn tone="soft" onClick={() => setConfirm(true)}>Xoá toàn bộ tiến độ</Btn>}
+          </div>
+        </Card>
+      </div>
+    </div>
+  )
+}
+
+function VoiceSettings() {
+  const s = useStore()
+  const [list, setList] = useState(() => listCzechVoices())
+  useEffect(() => {
+    const h = () => setList(listCzechVoices())
+    const t = setTimeout(h, 500)
+    try { speechSynthesis.addEventListener('voiceschanged', h) } catch { /* không hỗ trợ */ }
+    return () => { clearTimeout(t); try { speechSynthesis.removeEventListener('voiceschanged', h) } catch { /* */ } }
+  }, [])
+  const current = list.find((v) => v.voiceURI === s.voiceURI) ?? list.find((v) => /zuzana/i.test(v.name)) ?? list[0]
+  return (
+    <Card>
+      <div className="text-lg font-black">🔊 Giọng đọc tiếng Séc</div>
+      {list.length ? (
+        <>
+          <p className="mt-1 text-sm text-ink/70">App chỉ đọc bằng giọng tiếng Séc, không dùng giọng tiếng Việt của máy.</p>
+          <div className="mt-3 grid gap-2">
+            {list.map((v) => (
+              <button key={v.voiceURI} onClick={() => { setState((x) => ({ ...x, voiceURI: v.voiceURI })); setPreferredVoice(v.voiceURI) }}
+                className={`flex min-h-12 items-center gap-3 rounded-xl px-3 text-left font-bold ${current?.voiceURI === v.voiceURI ? 'bg-[var(--c)] text-white' : 'bg-[var(--cl)]'}`}>
+                <span className="flex-1">{v.name} <span className="text-sm opacity-75">({v.lang})</span></span>
+                {current?.voiceURI === v.voiceURI && <span>✓</span>}
+              </button>
+            ))}
+          </div>
+          <Btn className="mt-3 w-full" onClick={() => say('Ahoj! Šest krát sedm je čtyřicet dva. Tři čtvrtiny z dvaceti je patnáct.')}>▶ Thử giọng</Btn>
+        </>
+      ) : (
+        <div className="mt-2">
+          <p className="font-bold text-rose-700">Máy này chưa có giọng tiếng Séc nên app sẽ không đọc (để tránh đọc bằng giọng Việt).</p>
+          <ol className="mt-2 list-decimal space-y-1 pl-5">
+            <li>Mở <b>Cài đặt</b> của iPhone → <b>Trợ năng</b> → <b>Nội dung được đọc</b> → <b>Giọng nói</b>.</li>
+            <li>Chọn <b>Tiếng Séc</b> → tải giọng <b>Zuzana</b>.</li>
+            <li>Tắt hẳn Safari (vuốt lên đóng app) rồi mở lại trang.</li>
+          </ol>
+          <Btn tone="soft" className="mt-3 w-full" onClick={() => setList(listCzechVoices())}>🔄 Kiểm tra lại</Btn>
+        </div>
+      )}
+      <p className="mt-3 text-sm text-ink/60">Phiên bản app: {APP_VERSION}</p>
+    </Card>
+  )
+}

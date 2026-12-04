@@ -1,0 +1,122 @@
+// Đọc to bằng giọng tiếng Séc.
+// 1) Đổi ký hiệu toán thành chữ Séc để máy đọc đúng (·, :, phân số, Kč, cm²…)
+// 2) Chọn đúng giọng cs-CZ có trên máy; nếu máy không có → báo cho bố mẹ cách cài.
+
+const NUM_F = ['nula', 'jedna', 'dvě', 'tři', 'čtyři'] // giống cái (dùng cho tử số)
+// mẫu số: [1 phần, 2–4 phần, từ 5 phần]
+const DEN: Record<number, [string, string, string]> = {
+  2: ['polovina', 'poloviny', 'polovin'],
+  3: ['třetina', 'třetiny', 'třetin'],
+  4: ['čtvrtina', 'čtvrtiny', 'čtvrtin'],
+  5: ['pětina', 'pětiny', 'pětin'],
+  6: ['šestina', 'šestiny', 'šestin'],
+  7: ['sedmina', 'sedminy', 'sedmin'],
+  8: ['osmina', 'osminy', 'osmin'],
+  9: ['devítina', 'devítiny', 'devítin'],
+  10: ['desetina', 'desetiny', 'desetin'],
+  12: ['dvanáctina', 'dvanáctiny', 'dvanáctin'],
+}
+
+export const fractionCs = (n: number, d: number) => {
+  const w = DEN[d]
+  if (!w) return `${n} lomeno ${d}`
+  if (n === 1) return `jedna ${w[0]}`
+  if (n >= 2 && n <= 4) return `${NUM_F[n]} ${w[1]}`
+  return `${n} ${w[2]}`
+}
+
+// 1 metr, 2–4 metry, 5+ metrů
+const unit = (n: number, f: [string, string, string]) => (n === 1 ? f[0] : n >= 2 && n <= 4 ? f[1] : f[2])
+
+const UNIT_GEN: Record<string, string> = {
+  mm: 'milimetrů', cm: 'centimetrů', dm: 'decimetrů', m: 'metrů', km: 'kilometrů', g: 'gramů', kg: 'kilogramů', t: 'tun',
+  l: 'litrů', ml: 'mililitrů', h: 'hodin', min: 'minut', Kč: 'korun',
+  'mm²': 'milimetrů čtverečních', 'cm²': 'centimetrů čtverečních', 'dm²': 'decimetrů čtverečních', 'm²': 'metrů čtverečních',
+}
+
+export const toSpoken = (text: string) =>
+  text
+    .replace(/(\d+)\s*\/\s*(\d+)/g, (_, n, d) => fractionCs(+n, +d))
+    .replace(/(\d+) dm²/g, (_, n) => `${n} ${unit(+n, ['decimetr čtvereční', 'decimetry čtvereční', 'decimetrů čtverečních'])}`)
+    .replace(/(\d+) mm²/g, (_, n) => `${n} ${unit(+n, ['milimetr čtvereční', 'milimetry čtvereční', 'milimetrů čtverečních'])}`)
+    .replace(/(\d+) cm²/g, (_, n) => `${n} ${unit(+n, ['centimetr čtvereční', 'centimetry čtvereční', 'centimetrů čtverečních'])}`)
+    .replace(/(\d+) m²/g, (_, n) => `${n} ${unit(+n, ['metr čtvereční', 'metry čtvereční', 'metrů čtverečních'])}`)
+    .replace(/(\d+) Kč/g, (_, n) => `${n} ${unit(+n, ['koruna', 'koruny', 'korun'])}`)
+    .replace(/\? (mm²|cm²|dm²|m²|mm|cm|dm|km|kg|ml|min|Kč|m|g|l|h|t)(?![\wá-ž²])/g, (_, u) => `kolik ${UNIT_GEN[u]}`)
+    .replace(/(\d+),(\d+)/g, '$1 celá $2')
+    .replace(/(\d+) °C/g, (_, n) => `${n} ${unit(+n, ['stupeň', 'stupně', 'stupňů'])}`)
+    .replace(/(\d+) mm\b/g, (_, n) => `${n} ${unit(+n, ['milimetr', 'milimetry', 'milimetrů'])}`)
+    .replace(/(\d+) dm\b/g, (_, n) => `${n} ${unit(+n, ['decimetr', 'decimetry', 'decimetrů'])}`)
+    .replace(/(\d+) kg\b/g, (_, n) => `${n} ${unit(+n, ['kilogram', 'kilogramy', 'kilogramů'])}`)
+    .replace(/(\d+) g\b/g, (_, n) => `${n} ${unit(+n, ['gram', 'gramy', 'gramů'])}`)
+    .replace(/(\d+) ml\b/g, (_, n) => `${n} ${unit(+n, ['mililitr', 'mililitry', 'mililitrů'])}`)
+    .replace(/(\d+) l\b/g, (_, n) => `${n} ${unit(+n, ['litr', 'litry', 'litrů'])}`)
+    .replace(/(\d+) t\b/g, (_, n) => `${n} ${unit(+n, ['tuna', 'tuny', 'tun'])}`)
+    .replace(/(\d+) min\b/g, (_, n) => `${n} ${unit(+n, ['minuta', 'minuty', 'minut'])}`)
+    .replace(/(\d+) h\b/g, (_, n) => `${n} ${unit(+n, ['hodina', 'hodiny', 'hodin'])}`)
+    .replace(/(\d+) km\b/g, (_, n) => `${n} ${unit(+n, ['kilometr', 'kilometry', 'kilometrů'])}`)
+    .replace(/(\d+) cm\b/g, (_, n) => `${n} ${unit(+n, ['centimetr', 'centimetry', 'centimetrů'])}`)
+    .replace(/(\d+) m\b/g, (_, n) => `${n} ${unit(+n, ['metr', 'metry', 'metrů'])}`)
+    .replace(/Kč/g, 'korun')
+    .replace(/cm²/g, 'centimetrů čtverečních')
+    .replace(/(\d)\s*:\s*(?=\d)/g, '$1 děleno ')
+    .replace(/[·×]/g, ' krát ')
+    .replace(/−/g, ' mínus ')
+    .replace(/\+/g, ' plus ')
+    .replace(/</g, ' je menší než ')
+    .replace(/>/g, ' je větší než ')
+    .replace(/=/g, ' je ')
+    .replace(/☐/g, ' kolik ')
+    .replace(/≐/g, ' je přibližně ')
+    .replace(/_/g, '…')
+    .replace(/→/g, ', ')
+    .replace(/\bzb\./g, 'zbytek')
+    .replace(/\bnapř\./g, 'například')
+    .replace(/[()]/g, ', ')
+    .replace(/\s+,/g, ',')
+    .replace(/\s{2,}/g, ' ')
+    .trim()
+
+// ---- phần chạy trên trình duyệt ----
+let voices: SpeechSynthesisVoice[] = []
+const loadVoices = () => {
+  try { voices = speechSynthesis.getVoices() } catch { voices = [] }
+}
+try {
+  loadVoices()
+  speechSynthesis.addEventListener?.('voiceschanged', loadVoices)
+} catch { /* không hỗ trợ */ }
+
+let preferredURI = ''
+export const setPreferredVoice = (uri: string) => { preferredURI = uri }
+
+const isCzech = (v: SpeechSynthesisVoice) => v.lang.toLowerCase().replace('_', '-').startsWith('cs')
+
+// Chỉ trả về giọng tiếng Séc. Không bao giờ dùng giọng mặc định của máy (thường là tiếng Việt).
+export const listCzechVoices = () => {
+  if (!voices.length) loadVoices()
+  return voices.filter(isCzech)
+}
+
+export const czechVoice = () => {
+  const cs = listCzechVoices()
+  return cs.find((v) => v.voiceURI === preferredURI) ?? cs.find((v) => /zuzana/i.test(v.name)) ?? cs.find((v) => v.localService) ?? cs[0] ?? null
+}
+
+export type SpeakResult = 'ok' | 'novoice' | 'unsupported'
+
+export const speakCs = (text: string): SpeakResult => {
+  if (typeof speechSynthesis === 'undefined') return 'unsupported'
+  const voice = czechVoice()
+  if (!voice) return 'novoice'
+  const u = new SpeechSynthesisUtterance(toSpoken(text))
+  u.voice = voice
+  u.lang = voice.lang
+  u.rate = 0.85
+  // Safari trên iPhone hay bỏ câu nếu gọi speak ngay sau cancel → chờ một nhịp
+  if (speechSynthesis.speaking || speechSynthesis.pending) {
+    speechSynthesis.cancel()
+    setTimeout(() => speechSynthesis.speak(u), 80)
+  } else speechSynthesis.speak(u)
+  return 'ok'
+}

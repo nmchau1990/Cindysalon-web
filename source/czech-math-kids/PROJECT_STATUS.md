@@ -1,0 +1,79 @@
+# CZECH MATH KIDS – PROJECT_STATUS
+
+Cập nhật: 04/12/2026 · Project ID: EDU-001 (thuộc MASTER AI)
+
+## Trạng thái: Giai đoạn 1 (MVP) – ĐANG CHẠY THẬT
+
+Địa chỉ: https://cindysalon.at/math/ (thư mục /math trong repo nmchau1990/Cindysalon-web, GitHub Pages; Google được phép tìm thấy theo ý sếp)
+
+### Bản 1.5 (04/12/2026) – đủ chương trình
+- 59 bài: Toán 40 bài (lớp 1: 8, lớp 2: 7, lớp 3: 8, lớp 4: 8, lớp 5: 9), Tiếng Séc 19 bài (lớp 1: 3, lớp 2–5: mỗi lớp 4). Không còn chủ đề khóa.
+- Bài mới có ví dụ giải mẫu tự sinh từ bộ câu hỏi (luôn khớp đáp án) + kế hoạch dạy mặc định cho mẹ.
+- Hình mới: hình học, thước kẻ, lưới ô vuông. Phím dấu phẩy cho số thập phân. Đáp án dài hiển thị theo hàng.
+- Ngữ pháp số nhiều tiếng Séc trong đề (1 jablko / 2 jablka / 5 jablek). Giọng đọc thêm đơn vị kg, g, l, ml, mm, dm, t, h, min, °C, số thập phân.
+- 192/192 test đạt (đáp án, chính tả y/i, từ liệt kê, câu Séc, thang điểm, giọng đọc).
+- Còn thiếu: môn Tự nhiên – Xã hội (Prvouka/Přírodověda/Vlastivěda), Tiếng Anh; giai đoạn 2 (đăng nhập, đồng bộ dữ liệu).
+
+### Bản 1.4 (04/12/2026)
+- Toán lớp 2 (cộng trừ đến 100, nhân chia 2–5, đồng hồ kiểu Séc) và lớp 4 (làm tròn, nhân, chia đặt tính).
+- Môn Tiếng Séc lớp 1–5: chữ cái/âm tiết, y/i sau phụ âm cứng-mềm, vyjmenovaná slova po B, 10 từ loại, 7 cách.
+- Mỗi bài: Výklad · Cvičení (sửa được, có trò chơi) · Test (15/30/60 phút, không sửa, nộp → điểm 1–5 theo thang Séc: ≥90 % = 1, ≥75 % = 2, ≥50 % = 3, ≥30 % = 4) · Mẹ dạy con.
+- Hồ sơ bé chọn lớp 1–5; trang chủ chuyển môn; báo cáo bố mẹ có điểm các bài kiểm tra.
+- Giọng đọc: chỉ giọng Séc, chọn giọng + Thử giọng trong Cài đặt; số phiên bản hiện ở màn hình chọn bé.
+- 74/74 test đạt.
+- Còn thiếu: các chủ đề có 🔒 (đang soạn), môn Prvouka/Přírodověda/Vlastivěda, Tiếng Anh.
+
+### Cập nhật 04/12/2026 (1.2–1.3)
+- Mỗi bài có 4 tab: Výklad (lý thuyết + ô Zapamatuj si + ví dụ giải từng bước có hình), Procvič si (trang bài tập Cvičení 1–3, chấm cả trang), Mẹ dạy con (tiếng Việt: kế hoạch buổi học, câu tiếng Séc nói với con có 🔊, lỗi hay gặp, từ vựng), Hra a test.
+- Giọng đọc: chọn đúng giọng cs-CZ, đọc ký hiệu toán/phân số/đơn vị bằng chữ Séc đúng ngữ pháp, sửa lỗi Safari; máy thiếu giọng Séc thì hiện hướng dẫn cài (Zuzana).
+- 35/35 test đạt, gồm kiểm tra mọi phép tính trong ví dụ giải mẫu.
+
+### Đã làm
+- 3 hồ sơ học sinh (lớp 1, 3, 5), đổi tên, hình đại diện, lớp trong Cài đặt.
+- Khung chương trình theo RVP ZV cho 3 lớp (8–9 chủ đề/lớp).
+- 9 bài học mẫu song ngữ Séc – Việt, mỗi bài có lý thuyết, ví dụ, thuật ngữ, hướng dẫn cho bố mẹ:
+  - Lớp 1: Cộng trừ trong phạm vi 10 · So sánh số đến 20 · Tiền korun
+  - Lớp 3: Bảng cửu chương · Chia có dư · Đặt tính cộng trừ đến 1000
+  - Lớp 5: Thứ tự phép tính · Phân số · Chu vi và diện tích
+- Bài tập tự sinh không lặp: 3 mức (dễ / trung bình / nâng cao) + bài kiểm tra 10 câu.
+- Dạng bài: điền số, trắc nghiệm, so sánh, nối phép tính, đặt tính, toán có lời văn, chia có dư (2 ô).
+- Gợi ý trước khi cho đáp án; sai lần 1 được thử lại; tự tăng/giảm độ khó; lời nhắn không gây áp lực.
+- Sao, 6 huy hiệu, nhiệm vụ hằng ngày (15 câu đúng), chuỗi ngày học.
+- Đọc đề bằng giọng tiếng Séc; bật/tắt tiếng Việt (nút CZ/CZ+VI).
+- Khu bố mẹ có mã PIN: điểm, số lượt, thời gian, chủ đề vững/yếu, lỗi hay gặp, biểu đồ 7 ngày & 4 tuần.
+- Bàn phím số trên màn hình, giao diện iPhone + iPad, icon + manifest PWA.
+
+### Kiểm tra
+- 29/29 bài test tự động đạt: 10.800 câu hỏi được tính lại độc lập, đáp án đúng 100%.
+- Chạy thử trên trình duyệt cỡ iPhone (390px) và iPad (1024px): không lỗi.
+
+### Giới hạn hiện tại
+- Dữ liệu lưu trên từng máy (iPad của bé và iPhone của bố không dùng chung).
+- Chưa có đăng nhập, AI Tutor, chụp ảnh bài tập (giai đoạn 2–4).
+- Cài lên màn hình chính đúng chuẩn PWA cần tên miền riêng (Vercel, giai đoạn 5).
+- Nội dung chương trình: RVP ZV chỉ quy định đầu ra cuối lớp 3 và cuối lớp 5; thứ tự bài cần đối chiếu bộ sách của trường.
+
+## Kiến trúc
+- Frontend: React + TypeScript + Tailwind, build bằng Vite (nhẹ, chạy ở mọi nơi).
+- Backend (giai đoạn 2–3): Supabase – Auth, PostgreSQL có RLS, Edge Functions giữ Claude API key phía server.
+- Hosting (giai đoạn 5): Vercel + tên miền.
+
+## Cấu trúc thư mục
+```
+src/
+  types.ts              kiểu dữ liệu song ngữ
+  content/              nội dung học (thêm môn mới = thêm file ở đây)
+    curriculum.ts       khung chủ đề RVP + danh sách môn
+    grade1.ts grade3.ts grade5.ts
+    lessons.test.ts     kiểm chứng đáp án
+  engine/util.ts        sinh số, chấm điểm (chấp nhận 0,5 / 0.5, 3 / 4)
+  store/progress.ts     lưu tiến độ (sẽ nối Supabase)
+  components/ui.tsx     chữ song ngữ, hình minh hoạ, bàn phím số
+  screens/              chọn bé, trang chủ, bài học, làm bài, bố mẹ, cài đặt
+public/                 icon, manifest PWA
+```
+
+## Việc tiếp theo (giai đoạn 2) – cần bố mẹ
+1. Cho biết tên bộ sách toán của từng bé (ví dụ Fraus, Hejný, Prodos, SPN, Didaktis).
+2. Tạo tài khoản GitHub (miễn phí) để lưu mã nguồn lâu dài.
+3. Duyệt dùng Supabase (đã có tài khoản kết nối) – gói miễn phí đủ cho gia đình.

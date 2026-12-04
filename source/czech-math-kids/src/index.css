@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #1b2340;
+  --color-vi: #4f5fa8;
+  --color-paper: #fff8ec;
+  --font-sans: "Nunito", ui-rounded, system-ui, sans-serif;
+}
+
+:root { color-scheme: light; }
+html, body { background: var(--color-paper); color: var(--color-ink); }
+body { margin: 0; font-size: 17px; -webkit-tap-highlight-color: transparent; overflow-x: clip; }
+@layer base { * { min-width: 0; } }
+
+/* Màu riêng cho từng lớp: --c chính, --cd đậm, --cl nhạt */
+.tone-1 { --c: #ff6a3d; --cd: #c4421c; --cl: #ffe6dc; }
+.tone-2 { --c: #e0457b; --cd: #a82a58; --cl: #fde1ec; }
+.tone-3 { --c: #2f7bff; --cd: #1b55c4; --cl: #dfeaff; }
+.tone-4 { --c: #7a52d9; --cd: #5634a8; --cl: #ebe3fb; }
+.tone-5 { --c: #0f9e8f; --cd: #0a6f65; --cl: #d6f3ef; }
+.tone-p { --c: #3d4a7a; --cd: #262f55; --cl: #e4e7f3; }
+
+@keyframes pop { 0% { transform: scale(.85); opacity: 0 } 100% { transform: scale(1); opacity: 1 } }
+@keyframes shake { 25% { transform: translateX(-6px) } 75% { transform: translateX(6px) } }
+.pop { animation: pop .25s ease-out; }
+.shake { animation: shake .3s; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
