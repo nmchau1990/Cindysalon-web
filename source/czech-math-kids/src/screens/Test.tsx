@@ -168,10 +168,10 @@ export function TestRun({ qs, min, scope, diff, lesson, student, onNew, exam }: 
   const set = (k: number, j: number, v: string) => !done && setVals((all) => all.map((row, i) => (i !== k ? row : row.map((x, jj) => (jj === j ? v : x)))))
 
   return (
-    <div ref={top} className="grid gap-4">
+    <div ref={top} className={`grid gap-4 ${done ? '' : 'pb-24'}`}>
       {!done ? (
-        <div className="sticky top-[72px] z-10 flex items-center gap-3 rounded-2xl bg-ink p-3 text-white shadow-lg">
-          <span className={`text-2xl font-black tabular-nums ${left < 120 ? 'text-rose-300' : ''}`}>⏱ {mmss(left)}</span>
+        <div className={`fixed inset-x-3 bottom-[calc(env(safe-area-inset-bottom)+10px)] z-40 mx-auto flex max-w-3xl items-center gap-3 rounded-2xl p-3 text-white shadow-2xl ${left < 300 ? 'bg-rose-700' : 'bg-ink'}`} role="timer" aria-live="off">
+          <span className="text-2xl font-black tabular-nums">⏱ {mmss(left)}</span>{left < 300 && <span className="text-xs font-bold">Zbývá málo času!<br />Sắp hết giờ!</span>}
           <span className="min-w-0 flex-1 text-sm font-bold">✍️ {answered}/{qs.length}</span>
           <button onClick={() => setConfirm(true)} className="h-11 shrink-0 rounded-xl bg-white px-3 font-black text-ink">📨 Odeslat</button>
         </div>
