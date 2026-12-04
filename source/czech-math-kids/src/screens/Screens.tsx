@@ -8,7 +8,8 @@ import { Bar, Btn, Card, Keypad, T, say } from '../components/ui'
 import { AVATARS, StudentForm } from './Account'
 import { deleteStudent, resetCloudProgress, setPin, signOut, updateStudent, viError } from '../store/cloud'
 import { listCzechVoices, setPreferredVoice } from '../engine/speech'
-import { APP_VERSION } from '../store/progress'
+import { APP_VERSION, entitlements, studentLocked } from '../store/progress'
+import { LockCard } from './Lock'
 import { useEffect } from 'react'
 
 const LV_VI: Record<string, string> = { easy: 'dễ', medium: 'trung bình', hard: 'khó', mix: 'trộn' }
@@ -53,8 +54,10 @@ export function PickStudent({ onPick, onParent }: { onPick: (id: string) => void
       <div className="grid gap-4 sm:grid-cols-3">
         {s.students.map((st) => {
           const today = todayCorrect(s, st.id)
+          const locked = studentLocked(s, st.id)
           return (
-            <button key={st.id} onClick={() => onPick(st.id)} className={`tone-${st.grade} group text-left`}>
+            <button key={st.id} onClick={() => !locked && onPick(st.id)} aria-disabled={locked} className={`tone-${st.grade} group relative text-left ${locked ? 'opacity-50 grayscale' : ''}`}>
+              {locked && <span className="absolute right-3 top-3 z-10 rounded-full bg-white px-3 py-1 text-sm font-black text-ink">🔒 Cần duyệt</span>}
               <div className="rounded-[2rem] bg-[var(--c)] p-5 text-white shadow-[0_6px_0_var(--cd)] transition group-active:translate-y-1 group-active:shadow-[0_2px_0_var(--cd)]">
                 <div className="flex items-center gap-4 sm:block">
                   <div className="grid size-20 place-items-center rounded-full bg-white/25 text-5xl sm:size-24 sm:text-6xl">{st.avatar}</div>
@@ -120,13 +123,14 @@ export function Home({ student, onLesson, onExam }: { student: Student; onLesson
 
       {onExam && student.grade >= 4 && (
         <button onClick={onExam} className="mt-4 flex w-full items-center gap-4 rounded-3xl border-4 border-[var(--c)] bg-white p-4 text-left shadow">
-          <span className="text-4xl">🎯</span>
+          <span className="text-4xl">{entitlements(s).exam ? '🎯' : '🔒'}</span>
           <span className="flex-1"><span className="block text-xl font-black">Přijímačky nanečisto</span>
             <span className="block text-[17px] font-bold text-vi">Ôn thi vào gymnázium / cấp 3 – thi thử như thật, chấm điểm /50</span></span>
           <span className="text-2xl">›</span>
         </button>
       )}
 
+      {student.grade > 5 && !entitlements(s).upper ? <div className="mt-6"><LockCard kind="upper" /></div> : <>
       <div className="mt-6 flex gap-2 overflow-x-auto pb-2" role="tablist">
         {subjectsFor(student.grade).map((sub) => (
           <button key={sub.id} role="tab" aria-selected={subject === sub.id} onClick={() => setSubject(sub.id)}
@@ -161,6 +165,7 @@ export function Home({ student, onLesson, onExam }: { student: Student; onLesson
           )
         })}
       </div>
+      </>}
     </div>
   )
 }
@@ -331,12 +336,15 @@ export function Settings() {
           </Card>
         )}
         {s.students.map((st) => <StudentCard key={st.id} st={st} />)}
-        {s.mode === 'cloud' && (
+        {s.mode === 'cloud' && s.students.length < entitlements(s).maxStudents && (
           <Card>
             <div className="mb-3 text-lg font-black">➕ Thêm bé</div>
             <StudentForm />
           </Card>
         )}
+        {s.students.length >= entitlements(s).maxStudents && <LockCard kind="student" />}
+        {s.mode === 'cloud' && !entitlements(s).upper && <LockCard kind="upper" compact />}
+        {s.mode === 'cloud' && !entitlements(s).exam && <LockCard kind="exam" compact />}
         <Card>
           {[
             ['showVi', 'Hiện tiếng Việt', 'Bé chủ yếu học tiếng Séc; bật khi bố mẹ cùng học.'],
@@ -444,7 +452,8 @@ function StudentCard({ st }: { st: Student }) {
       <div className="mt-3 text-sm font-bold text-ink/60">Lớp</div>
       <div className="mt-1 grid grid-cols-5 gap-2">
         {GRADES.map((g) => (
-          <button key={g} onClick={() => void upd({ grade: g })} className={`h-11 flex-1 rounded-xl text-sm font-black ${st.grade === g ? 'bg-[var(--c)] text-white' : 'bg-[var(--cl)]'}`}>Lớp {g}</button>
+          <button key={g} onClick={() => (g > 5 && !entitlements(s).upper ? setMsg('Lớp 6–9 đang khóa – cần chủ app duyệt.') : void upd({ grade: g }))}
+            className={`h-11 flex-1 rounded-xl text-sm font-black ${st.grade === g ? 'bg-[var(--c)] text-white' : 'bg-[var(--cl)]'} ${g > 5 && !entitlements(s).upper ? 'opacity-50' : ''}`}>{g > 5 && !entitlements(s).upper ? '🔒 ' : ''}Lớp {g}</button>
         ))}
       </div>
       <div className="mt-3 text-sm font-bold text-ink/60">Hình đại diện</div>

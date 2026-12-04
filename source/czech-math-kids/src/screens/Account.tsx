@@ -1,7 +1,7 @@
 // Màn hình tài khoản: chào mừng, đăng ký/đăng nhập, gia đình, thêm bé, PIN của bé
 import { useState, type FormEvent, type ReactNode } from 'react'
 import { GRADES, type Grade } from '../types'
-import { setState, useStore, type Student } from '../store/progress'
+import { entitlements, setState, useStore, type Student } from '../store/progress'
 import { addStudent, checkPin, createFamily, importLocal, joinFamily, localHasData, signIn, signUp, viError } from '../store/cloud'
 import { Btn, Card, Keypad } from '../components/ui'
 
@@ -42,6 +42,7 @@ export function Welcome() {
           <li>Bố mẹ đăng nhập bằng email. Các con không cần email – mỗi bé chọn tên mình và nhập mã PIN 4 số.</li>
           <li>Điểm số đồng bộ giữa điện thoại, iPad và máy tính.</li>
           <li>Mỗi gia đình chỉ thấy dữ liệu của nhà mình.</li>
+          <li>Mỗi tài khoản gia đình dùng cho 1 bé, lớp 1–5. Thêm bé, mở lớp 6–9 và phần ôn thi gymnázium cần chủ app duyệt (gửi yêu cầu ngay trong app).</li>
           <li>Người quản lý app có thể xem số liệu học tập (tên gọi, lớp, điểm) để hỗ trợ và cải thiện bài học – không sửa, không chia sẻ cho ai.</li>
         </ul>
       </Card>
@@ -133,6 +134,7 @@ export function FamilySetup() {
 
 // ---------- Thêm bé ----------
 export function StudentForm({ onDone, submitLabel = 'Thêm bé' }: { onDone?: () => void; submitLabel?: string }) {
+  const upper = entitlements(useStore()).upper
   const [name, setName] = useState('')
   const [grade, setGrade] = useState<Grade>(1)
   const [avatar, setAvatar] = useState(AVATARS[0])
@@ -152,7 +154,8 @@ export function StudentForm({ onDone, submitLabel = 'Thêm bé' }: { onDone?: ()
         <div className="text-sm font-bold text-ink/70">Lớp</div>
         <div className="mt-1 grid grid-cols-5 gap-2">
           {GRADES.map((g) => (
-            <button type="button" key={g} onClick={() => setGrade(g)} className={`h-11 flex-1 rounded-xl font-black ${grade === g ? 'bg-[var(--c)] text-white' : 'bg-[var(--cl)]'}`}>{g}</button>
+            <button type="button" key={g} onClick={() => (g > 5 && !upper ? setErr('Lớp 6–9 đang khóa – cần chủ app duyệt (xem mục Liên hệ trong Cài đặt).') : setGrade(g))}
+              className={`h-11 flex-1 rounded-xl font-black ${grade === g ? 'bg-[var(--c)] text-white' : 'bg-[var(--cl)]'} ${g > 5 && !upper ? 'opacity-50' : ''}`}>{g > 5 && !upper ? `🔒${g}` : g}</button>
           ))}
         </div>
       </div>

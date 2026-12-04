@@ -6,6 +6,14 @@ Cập nhật: 04/12/2026 · Project ID: EDU-001 (thuộc MASTER AI)
 
 Địa chỉ: https://cindysalon.at/hoc/ (thư mục /hoc trong repo nmchau1990/Cindysalon-web, GitHub Pages; Google được phép tìm thấy theo ý sếp)
 
+### Bản 2.3 (04/12/2026) – khóa tính năng, sếp duyệt (chuẩn bị thu phí)
+- Mặc định mỗi tài khoản gia đình: 1 bé, lớp 1–5; KHÓA lớp 6–9 và phần ôn thi gymnázium. Dùng thử không tài khoản: 1 bé, lớp 1–5, không ôn thi.
+- Khóa nằm trên máy chủ Supabase (không lách được bằng cách sửa app): giới hạn số bé khi thêm, chặn đặt lớp 6–9, chặn lưu kết quả thi thử, phụ huynh không tự sửa được quyền; mỗi tài khoản chỉ tự tạo được 1 gia đình. Đã kiểm tra 15 trường hợp trong giao dịch thử (rollback).
+- Phụ huynh bấm „Gửi yêu cầu mở khóa“ trong app hoặc liên hệ email chủ app (file src/config.ts – số điện thoại chưa điền).
+- Màn hình 🛡️ Quản trị: hiện gia đình đang chờ duyệt lên đầu, sếp chỉnh số bé tối đa, bật/tắt Ôn thi và Lớp 6–9, bấm Lưu.
+- Gia đình của sếp: 5 bé, mở hết. Bé cũ vượt giới hạn vẫn giữ dữ liệu nhưng bị khóa cho tới khi được duyệt.
+- Giới hạn: nội dung bài học nằm trong app (tải về máy), nên khóa ở giao diện + máy chủ đủ cho gia đình bình thường; nếu thu phí lớn nên chuyển nội dung trả phí lên máy chủ.
+
 ### Bản 2.2 (04/12/2026) – module ôn thi vào gymnázium / cấp 3 (Přijímačky)
 - Nút 🎯 „Přijímačky nanečisto“ trên trang chủ (từ lớp 4). Ba loại kỳ thi: gymnázium 8 năm (thi lớp 5), 6 năm (thi lớp 7), cấp 3 / 4 năm (thi lớp 9).
 - Lịch thi 2027 theo MŠMT (MSMT-525/2026-13): gym. 8/6 năm 14. và 15. 4. 2027; 4 năm 12. và 13. 4. 2027; thi bù 29.–30. 4. 2027. Đếm ngược số ngày.

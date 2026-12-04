@@ -1,0 +1,58 @@
+// Thẻ "đang khóa": giải thích, thông tin liên hệ chủ app và nút gửi yêu cầu mở khóa
+import { useState } from 'react'
+import { CONTACT } from '../config'
+import { setState, useStore } from '../store/progress'
+import { requestUnlock, viError } from '../store/cloud'
+import { Btn, Card } from '../components/ui'
+
+type Kind = 'student' | 'exam' | 'upper'
+const TEXT: Record<Kind, { icon: string; title: string; body: string }> = {
+  student: { icon: '👧', title: 'Thêm bé cần được duyệt', body: 'Mỗi tài khoản gia đình dùng được cho 1 bé. Muốn thêm bé, hãy gửi yêu cầu hoặc liên hệ chủ app.' },
+  exam: { icon: '🎯', title: 'Phần ôn thi gymnázium / cấp 3 đang khóa', body: 'Phần thi thử chấm điểm /50 cần được chủ app mở cho gia đình bạn.' },
+  upper: { icon: '📚', title: 'Lớp 6–9 đang khóa', body: 'Nội dung lớp 6–9 (13 môn) cần được chủ app mở cho gia đình bạn.' },
+}
+
+export function LockCard({ kind, compact }: { kind: Kind; compact?: boolean }) {
+  const s = useStore()
+  const [busy, setBusy] = useState(false)
+  const [err, setErr] = useState('')
+  const t = TEXT[kind]
+  const sent = s.requests?.includes(kind)
+  const subject = encodeURIComponent(`Czech Kids – xin mở: ${t.title}`)
+  const body = encodeURIComponent(`Gia đình: ${s.family?.name ?? ''}\nTài khoản: ${s.email ?? ''}\nMã gia đình: ${s.family?.invite_code ?? ''}\n`)
+  return (
+    <Card className="border-4 border-amber-300 bg-amber-50!">
+      <div className="flex items-start gap-3">
+        <span className="text-4xl">🔒</span>
+        <div className="flex-1">
+          <div className="text-lg font-black">{t.icon} {t.title}</div>
+          {!compact && <p className="mt-1 text-[17px]">{t.body}</p>}
+        </div>
+      </div>
+      {s.mode === 'cloud' ? (
+        <>
+          {sent ? (
+            <p className="mt-3 rounded-xl bg-white p-3 font-bold text-emerald-700">✅ Đã gửi yêu cầu – đang chờ chủ app duyệt. Duyệt xong, mở lại app là dùng được.</p>
+          ) : (
+            <Btn className="mt-3 w-full" disabled={busy} onClick={async () => {
+              setBusy(true); setErr('')
+              try { await requestUnlock(kind) } catch (e) { setErr(viError(e)) } finally { setBusy(false) }
+            }}>{busy ? 'Đang gửi…' : '📩 Gửi yêu cầu mở khóa'}</Btn>
+          )}
+          {err && <p className="mt-2 font-bold text-rose-700">{err}</p>}
+          <p className="mt-3 text-sm">Mã gia đình của bạn: <b className="tracking-widest">{s.family?.invite_code}</b> (ghi mã này khi liên hệ)</p>
+        </>
+      ) : (
+        <>
+          <p className="mt-3 text-sm">Bạn đang dùng thử không có tài khoản. Hãy tạo tài khoản gia đình trước, sau đó gửi yêu cầu mở khóa.</p>
+          <Btn className="mt-2 w-full" onClick={() => setState((x) => ({ ...x, mode: null }))}>Tạo tài khoản / Đăng nhập</Btn>
+        </>
+      )}
+      <div className="mt-3 grid gap-1 text-[17px]">
+        <div className="font-bold">Liên hệ chủ app:</div>
+        <a className="font-bold text-[var(--cd)] underline" href={`mailto:${CONTACT.email}?subject=${subject}&body=${body}`}>✉️ {CONTACT.email}</a>
+        {CONTACT.phone && <a className="font-bold text-[var(--cd)] underline" href={`tel:${CONTACT.phone.replace(/\s/g, '')}`}>📞 {CONTACT.phone}</a>}
+      </div>
+    </Card>
+  )
+}

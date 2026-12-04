@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
 import type { Level } from './types'
 import { lessonById } from './content/curriculum'
-import { useStore } from './store/progress'
+import { entitlements, studentLocked, useStore } from './store/progress'
+import { LockCard } from './screens/Lock'
 import { Home, ParentDashboard, ParentGate, PickStudent, Settings, TopBar } from './screens/Screens'
 import { Practice } from './screens/Practice'
 import { LessonPage } from './screens/Lesson'
@@ -46,6 +47,9 @@ export default function App() {
   else if (s.mode === 'cloud' && !s.family) body = <FamilySetup />
   else if (s.mode === 'cloud' && s.students.length === 0) body = <KidsSetup />
   else if (view.v === 'pin' && student) body = <KidPin student={student} onOk={() => go({ v: 'home', sid: student.id })} onCancel={() => go({ v: 'pick' })} />
+  else if (student && studentLocked(s, student.id)) body = <PickStudent onPick={pick} onParent={() => go({ v: 'gate' })} />
+  else if ((view.v === 'lesson' || view.v === 'run') && student && lessonById(view.lid)!.grade > 5 && !entitlements(s).upper)
+    body = <>{top(() => go({ v: 'home', sid: student.id }))}<div className="mx-auto max-w-3xl px-4 pt-4"><LockCard kind="upper" /></div></>
   else if (view.v === 'pick') body = <PickStudent onPick={pick} onParent={() => go({ v: 'gate' })} />
   else if (view.v === 'home' && student)
     body = <>{top(() => go({ v: 'pick' }))}<Home student={student} onLesson={(lid) => go({ v: 'lesson', sid: student.id, lid })} onExam={() => go({ v: 'exam', sid: student.id })} /></>

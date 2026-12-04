@@ -18,7 +18,7 @@ export type Attempt = {
   znamka?: number // điểm bài kiểm tra (thang 1–5 của Séc)
   minutes?: number // thời gian cho phép của bài kiểm tra
 }
-export type Family = { id: string; name: string; invite_code: string }
+export type Family = { id: string; name: string; invite_code: string; max_students?: number; allow_exam?: boolean; allow_upper?: boolean }
 export type State = {
   mode: 'local' | 'cloud' | null // null = chưa chọn (màn hình chào)
   email?: string
@@ -27,6 +27,7 @@ export type State = {
   students: Student[]
   attempts: Attempt[]
   pending: Attempt[] // kết quả chưa gửi được lên máy chủ (mất mạng)
+  requests?: string[] // yêu cầu mở khóa đang chờ chủ app duyệt (student | exam | upper)
   showVi: boolean
   speak: boolean
   pin: string
@@ -38,9 +39,7 @@ const CLOUD_KEY = 'czech-math-kids-cloud-v1' // bản sao dữ liệu tài kho�
 const initial: State = {
   mode: null,
   students: [
-    { id: 's5', name: 'Bé lớp 5', grade: 5, avatar: '🦊' },
-    { id: 's3', name: 'Bé lớp 3', grade: 3, avatar: '🐼' },
-    { id: 's1', name: 'Bé lớp 1', grade: 1, avatar: '🐰' },
+    { id: 's1', name: 'Bé', grade: 1, avatar: '🦊' },
   ],
   attempts: [],
   pending: [],
@@ -91,7 +90,18 @@ export const recordAttempt = (a: Attempt) => {
 export const resetAll = () => setState((s) => ({ ...initial, mode: s.mode, pin: s.pin, family: s.family, email: s.email, students: s.mode === 'cloud' ? s.students : initial.students }))
 
 // ---- Số liệu thống kê ----
-export const APP_VERSION = '2.2 · 04.12.2026'
+export const APP_VERSION = '2.3 · 04.12.2026'
+// Quyền sử dụng: dùng thử (không tài khoản) = 1 bé, lớp 1–5, chưa có ôn thi.
+// Tài khoản gia đình: theo cấu hình do chủ app duyệt trên máy chủ (mặc định 1 bé, khóa ôn thi và lớp 6–9).
+export type Entitlements = { maxStudents: number; exam: boolean; upper: boolean }
+export const entitlements = (s: State): Entitlements => {
+  if (s.mode === 'cloud' && s.isAdmin) return { maxStudents: 99, exam: true, upper: true }
+  if (s.mode === 'cloud' && s.family) return { maxStudents: s.family.max_students ?? 1, exam: !!s.family.allow_exam, upper: !!s.family.allow_upper }
+  return { maxStudents: 1, exam: false, upper: false }
+}
+// bé thứ mấy vượt giới hạn thì bị khóa (dữ liệu cũ vẫn giữ)
+export const studentLocked = (s: State, sid: string) => s.students.findIndex((x) => x.id === sid) >= entitlements(s).maxStudents
+
 export const DAILY_GOAL = 15
 export const dayKey = (t: number) => {
   const d = new Date(t)

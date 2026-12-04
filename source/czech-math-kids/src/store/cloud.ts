@@ -18,6 +18,11 @@ export const viError = (e: unknown): string => {
   if (/rate limit|too many/i.test(m)) return 'Thử quá nhiều lần, đợi vài phút rồi thử lại.'
   if (/invalid_code/.test(m)) return 'Mã mời không đúng.'
   if (/invalid_pin/.test(m)) return 'Mã PIN phải gồm 4 chữ số.'
+  if (/limit_students/.test(m)) return 'Tài khoản đã đủ số bé được phép. Muốn thêm bé, hãy liên hệ chủ app để được duyệt.'
+  if (/locked_upper/.test(m)) return 'Lớp 6–9 đang khóa. Liên hệ chủ app để được mở.'
+  if (/locked_exam/.test(m)) return 'Phần ôn thi đang khóa. Liên hệ chủ app để được mở.'
+  if (/one_family_only/.test(m)) return 'Mỗi tài khoản chỉ tạo được 1 gia đình.'
+  if (/duplicate key.*cmk_requests/.test(m)) return 'Yêu cầu đã được gửi, đang chờ duyệt.'
   if (/fetch|network|Failed to fetch/i.test(m)) return 'Không có mạng. Kiểm tra kết nối rồi thử lại.'
   return 'Có lỗi: ' + m
 }
@@ -60,14 +65,16 @@ export const loadAll = async () => {
   if (error) throw error
   let family: Family | null = null
   if (mem?.[0]) {
-    const f = await sb.from('cmk_families').select('id,name,invite_code').eq('id', mem[0].family_id).single()
+    const f = await sb.from('cmk_families').select('id,name,invite_code,max_students,allow_exam,allow_upper').eq('id', mem[0].family_id).single()
     if (f.error) throw f.error
     family = f.data as Family
   }
   const adm = await sb.rpc('cmk_is_admin')
   const isAdmin = adm.data === true
-  let students: Student[] = [], attempts: Attempt[] = []
+  let students: Student[] = [], attempts: Attempt[] = [], requests: string[] = []
   if (family) {
+    const rq = await sb.from('cmk_requests').select('kind').eq('family_id', family.id).eq('status', 'open')
+    requests = (rq.data ?? []).map((r: { kind: string }) => r.kind)
     const st = await sb.from('cmk_students').select('id,name,grade,avatar,pin_hash').eq('family_id', family.id).order('created_at')
     if (st.error) throw st.error
     students = (st.data as StudentRow[]).map(toStudent)
@@ -78,7 +85,7 @@ export const loadAll = async () => {
       attempts = (at.data as AttemptRow[]).map(toAttempt)
     }
   }
-  setState((s) => ({ ...s, mode: 'cloud', email: u.user!.email, isAdmin, family, students, attempts: [...attempts, ...(s.mode === 'cloud' ? s.pending : [])] }))
+  setState((s) => ({ ...s, mode: 'cloud', email: u.user!.email, isAdmin, family, students, requests, attempts: [...attempts, ...(s.mode === 'cloud' ? s.pending : [])] }))
   await flushPending()
   return true
 }
@@ -165,8 +172,22 @@ export const importLocal = async () => {
   await loadAll()
 }
 
-// ---- quản trị viên: chỉ xem ----
-export type FamilyOverview = { family_id: string; family_name: string; created_at: string; parents: string[]; students: number; attempts: number; last_activity: string | null }
+// ---- xin mở khóa (phụ huynh) ----
+export const requestUnlock = async (kind: 'student' | 'exam' | 'upper', note = '') => {
+  const fam = getState().family
+  if (!fam) throw new Error('no_family')
+  const { error } = await sb.from('cmk_requests').insert({ family_id: fam.id, kind, note: note.slice(0, 300) || null })
+  if (error && !/duplicate key/.test(error.message)) throw error
+  setState((s) => ({ ...s, requests: [...new Set([...(s.requests ?? []), kind])] }))
+}
+
+// ---- quản trị viên: xem mọi gia đình, duyệt quyền ----
+export type FamilyOverview = { family_id: string; family_name: string; created_at: string; parents: string[]; students: number; attempts: number; last_activity: string | null
+  max_students: number; allow_exam: boolean; allow_upper: boolean; open_requests: string[] }
+export const adminSetFamily = async (familyId: string, max: number, exam: boolean, upper: boolean) => {
+  const { error } = await sb.rpc('cmk_admin_set_family', { p_family: familyId, p_max: max, p_exam: exam, p_upper: upper })
+  if (error) throw error
+}
 export const adminOverview = async () => {
   const { data, error } = await sb.rpc('cmk_admin_overview')
   if (error) throw error

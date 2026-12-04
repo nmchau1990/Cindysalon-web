@@ -1,7 +1,8 @@
 // Ôn thi vào gymnázium / cấp 3 (Jednotná přijímací zkouška – CERMAT)
 import { useState } from 'react'
 import type { Lesson } from '../types'
-import { useStore, mine, type Student } from '../store/progress'
+import { entitlements, useStore, mine, type Student } from '../store/progress'
+import { LockCard } from './Lock'
 import { Btn, Card, T } from '../components/ui'
 import { TestRun } from './Test'
 import { EXAMS, EXAM_FORMAT, SUBSTITUTE_DATES, buildExam, daysUntil, examById, examFor, examLessonId, examLessons, parseExamId, type ExamId, type ExamQ, type ExamSubject } from '../content/exam'
@@ -15,6 +16,7 @@ export function ExamPage({ student, onLesson }: { student: Student; onLesson: (l
   const [run, setRun] = useState<null | { qs: ExamQ[]; min: number; lid: string }>(null)
   const [topics, setTopics] = useState<ExamSubject | null>(null)
   const e = examById(id)
+  const open = entitlements(s).exam
 
   if (run)
     return (
@@ -63,6 +65,8 @@ export function ExamPage({ student, onLesson }: { student: Student; onLesson: (l
         </ul>
       </Card>
 
+      {!open && <LockCard kind="exam" />}
+
       {SUBJECTS.map((sub) => {
         const f = EXAM_FORMAT[sub]
         const best = Math.max(0, ...mine(s, student.id).filter((a) => a.lessonId === examLessonId(id, sub, false)).map((a) => a.correct))
@@ -75,10 +79,10 @@ export function ExamPage({ student, onLesson }: { student: Student; onLesson: (l
                 <div className="text-sm font-bold text-ink/70">⏱ {f.min} min · {f.points} bodů{best > 0 && ` · nejlepší / cao nhất: ${best} b.`}</div>
               </div>
             </div>
-            <div className="mt-3 grid gap-2 sm:grid-cols-2">
+            {open && <div className="mt-3 grid gap-2 sm:grid-cols-2">
               <Btn onClick={() => start(sub, false)}><T bi={{ cs: `🎯 Zkouška nanečisto (${f.min} min)`, vi: 'Thi thử đầy đủ như thật' }} /></Btn>
               <Btn tone="soft" onClick={() => start(sub, true)}><T bi={{ cs: '⚡ Rychlý trénink (20 min)', vi: 'Luyện nhanh 20 phút' }} /></Btn>
-            </div>
+            </div>}
             <button onClick={() => setTopics(topics === sub ? null : sub)} className="mt-3 w-full rounded-xl bg-[var(--cl)] p-2 text-sm font-black">
               📚 {topics === sub ? 'Skrýt témata · Ẩn' : 'Témata k opakování · Các bài cần ôn'}
             </button>
