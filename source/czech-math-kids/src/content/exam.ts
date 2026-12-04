@@ -4,6 +4,7 @@ import type { Bi, Exercise, Grade, Lesson, Level } from '../types'
 import { bankLesson, type Item } from './bank'
 import { LESSONS } from './curriculum'
 import { shuffle } from '../engine/util'
+import { exKey } from '../engine/recent'
 
 export type ExamId = '8' | '6' | '4'
 export type ExamSubject = 'math' | 'czech'
@@ -170,7 +171,7 @@ export const EXAM_BANK_SIZE = { M8: M8.length, M6: M6.length, M4: M4.length, R8:
 
 export type ExamQ = { ex: Exercise; lesson: Lesson; points: number }
 
-const draw = (pool: Lesson[], plan: { level: Level; points: number }[], rnd: () => number): ExamQ[] => {
+const draw = (pool: Lesson[], plan: { level: Level; points: number }[], rnd: () => number, avoid: Set<string>): ExamQ[] => {
   const out: ExamQ[] = []
   const seen = new Set<string>()
   const order = shuffle(rnd, pool)
@@ -181,19 +182,21 @@ const draw = (pool: Lesson[], plan: { level: Level; points: number }[], rnd: () 
     const ex = lesson.gen(level, rnd)
     const key = ex.prompt.cs + JSON.stringify(ex.visual ?? '')
     if (ex.kind === 'match' || seen.has(key)) continue
+    if (avoid.has(exKey(ex)) && guard < plan.length * 35) continue
     seen.add(key)
     out.push({ ex, lesson, points })
   }
   return out
 }
 const repeat = (n: number, level: Level, points: number) => Array.from({ length: n }, () => ({ level, points }))
-const bankDraw = (l: Lesson, n: number, points: number, rnd: () => number): ExamQ[] => {
+const bankDraw = (l: Lesson, n: number, points: number, rnd: () => number, avoid: Set<string>): ExamQ[] => {
   const out: ExamQ[] = []
   const seen = new Set<string>()
   let guard = 0
   while (out.length < n && guard++ < 200) {
     const ex = l.gen((['easy', 'medium', 'hard'] as Level[])[Math.floor(rnd() * 3)], rnd)
     if (seen.has(ex.prompt.cs)) continue
+    if (avoid.has(exKey(ex)) && guard < 150) continue
     seen.add(ex.prompt.cs)
     out.push({ ex, lesson: l, points })
   }
@@ -201,17 +204,20 @@ const bankDraw = (l: Lesson, n: number, points: number, rnd: () => number): Exam
 }
 
 // Đề thi thử đầy đủ: 50 điểm. quick = bản rút gọn ~20 phút.
-export const buildExam = (id: ExamId, subject: ExamSubject, quick: boolean, rnd: () => number = Math.random): ExamQ[] => {
+export const buildExam = (id: ExamId, subject: ExamSubject, quick: boolean, rnd: () => number = Math.random, avoid: Set<string> = new Set()): ExamQ[] => {
   const e = examById(id)
   const pool = POOLS[id]
   if (subject === 'math') {
     const lessons = LESSONS.filter((l) => (l.subject ?? 'math') === 'math' && e.mathGrades.includes(l.grade))
-    if (quick) return [...draw(lessons, [...repeat(5, 'medium', 2), ...repeat(2, 'hard', 3)], rnd), ...bankDraw(pool.mBank, 1, 4, rnd)]
+    if (quick) return [...draw(lessons, [...repeat(5, 'medium', 2), ...repeat(2, 'hard', 3)], rnd, avoid), ...bankDraw(pool.mBank, 1, 4, rnd, avoid)]
     // 13 × 2 b. + 4 × 3 b. + 3 × 4 b. = 50 b.
-    return [...draw(lessons, [...repeat(6, 'easy', 2), ...repeat(7, 'medium', 2), ...repeat(4, 'hard', 3)], rnd), ...bankDraw(pool.mBank, 3, 4, rnd)]
+    return [...draw(lessons, [...repeat(6, 'easy', 2), ...repeat(7, 'medium', 2), ...repeat(4, 'hard', 3)], rnd, avoid), ...bankDraw(pool.mBank, 3, 4, rnd, avoid)]
   }
   const lessons = LESSONS.filter((l) => l.subject === 'czech' && e.czechGrades.includes(l.grade))
-  const passage = pool.read[Math.floor(rnd() * pool.read.length)]
+  // ưu tiên đoạn văn chưa đọc gần đây
+  const fresh = pool.read.filter((r) => ![...avoid].some((k) => k.includes(r.p.title)))
+  const from = fresh.length ? fresh : pool.read
+  const passage = from[Math.floor(rnd() * from.length)]
   const read: ExamQ[] = passage.p.qs.map((_, i) => {
     const [q, qv, a, wrong, ev] = passage.p.qs[i]
     return {
@@ -221,9 +227,9 @@ export const buildExam = (id: ExamId, subject: ExamSubject, quick: boolean, rnd:
         hint: { cs: 'Vrať se do textu.', vi: 'Đọc lại đoạn văn.' }, explain: { cs: `Správně: ${a}.`, vi: ev } },
     }
   })
-  if (quick) return [...read, ...draw(lessons, [...repeat(4, 'medium', 2), ...repeat(2, 'hard', 2)], rnd)]
+  if (quick) return [...read, ...draw(lessons, [...repeat(4, 'medium', 2), ...repeat(2, 'hard', 2)], rnd, avoid)]
   // đọc hiểu 4 × 3 b. + 19 × 2 b. = 50 b.
-  return [...read, ...draw(lessons, [...repeat(6, 'easy', 2), ...repeat(7, 'medium', 2), ...repeat(6, 'hard', 2)], rnd)]
+  return [...read, ...draw(lessons, [...repeat(6, 'easy', 2), ...repeat(7, 'medium', 2), ...repeat(6, 'hard', 2)], rnd, avoid)]
 }
 export const examPoints = (qs: ExamQ[]) => qs.reduce((n, q) => n + q.points, 0)
 export const examLessonId = (id: ExamId, subject: ExamSubject, quick: boolean) => `exam:${id}:${subject}${quick ? ':q' : ''}`

@@ -6,6 +6,7 @@ import { LockCard } from './Lock'
 import { Btn, Card, T } from '../components/ui'
 import { TestRun } from './Test'
 import { EXAMS, EXAM_FORMAT, SUBSTITUTE_DATES, buildExam, daysUntil, examById, examFor, examLessonId, examLessons, parseExamId, type ExamId, type ExamQ, type ExamSubject } from '../content/exam'
+import { loadRecent, rememberQuestions } from '../engine/recent'
 
 const fmtDate = (iso: string) => { const [y, m, d] = iso.split('-').map(Number); return `${d}. ${m}. ${y}` }
 const SUBJECTS: ExamSubject[] = ['math', 'czech']
@@ -27,7 +28,8 @@ export function ExamPage({ student, onLesson }: { student: Student; onLesson: (l
     )
 
   const start = (subject: ExamSubject, quick: boolean) => {
-    const qs = buildExam(id, subject, quick)
+    const qs = buildExam(id, subject, quick, Math.random, loadRecent(student.id))
+    rememberQuestions(student.id, qs.map((q) => q.ex))
     setRun({ qs, min: quick ? 20 : EXAM_FORMAT[subject].min, lid: examLessonId(id, subject, quick) })
     scrollTo(0, 0)
   }

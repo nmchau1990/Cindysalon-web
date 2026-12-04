@@ -281,7 +281,7 @@ const pady: Lesson = {
     const p = pick(rnd, PADY.filter((x) => x.n !== 1 && x.n !== 4))
     return {
       kind: 'input', skill: 'cz5-number',
-      prompt: { cs: `Ptáme se „${p.q}“. Který je to pád?`, vi: `Câu hỏi „${p.q}“ là cách mấy?` },
+      prompt: p.q.startsWith('oslov') ? { cs: 'Když někoho oslovujeme nebo voláme, který je to pád?', vi: 'Khi gọi, xưng hô với ai đó thì là cách mấy?' } : { cs: `Ptáme se „${p.q}“. Který je to pád?`, vi: `Câu hỏi „${p.q}“ là cách mấy?` },
       fields: [{ answer: String(p.n) }],
       hint: { cs: 'Řekni si pády popořadě.', vi: 'Đọc 7 cách theo thứ tự.' },
       explain: { cs: `${p.q} → ${p.n}. pád`, vi: `${p.q} → cách ${p.n}` },

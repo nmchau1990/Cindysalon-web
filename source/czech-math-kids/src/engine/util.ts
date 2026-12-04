@@ -27,7 +27,29 @@ export const fmt = (n: number) =>
 export const norm = (s: string) =>
   s.trim().toLowerCase().replace(/\s| /g, '').replace(/[−–]/g, '-').replace('.', ',').replace(/^0+(?=\d)/, '')
 
-export const same = (given: string, answer: string) => norm(given) === norm(answer)
+// Giá trị số của chuỗi đã chuẩn hoá ('2,50' → 2.5); không phải số → null
+const numVal = (t: string) => (/^-?\d+(,\d+)?$/.test(t) ? parseFloat(t.replace(',', '.')) : null)
+const fracVal = (t: string) => {
+  const m = t.match(/^(-?\d+)\/(\d+)$/)
+  return m ? (+m[2] ? +m[1] / +m[2] : null) : numVal(t)
+}
+const eq = (p: number | null, q: number | null) => p !== null && q !== null && Math.abs(p - q) < 1e-9
+
+// Đúng nếu giống hệt sau chuẩn hoá, hoặc cùng giá trị số (2,50 = 2,5)
+export const same = (given: string, answer: string) => {
+  const x = norm(given), y = norm(answer)
+  return x === y || eq(numVal(x), numVal(y))
+}
+
+// Ô nhập đúng nếu khớp đáp án chính hoặc cách ghi khác (alt). Bé lỡ gõ cả đơn vị (300 cm) vẫn tính.
+export const fieldOk = (f: { answer: string; alt?: string[]; suffix?: string; equiv?: boolean }, given: string) => {
+  let g = norm(given).replace(/[.,]$/, '') // '3.' (cách 3.) vẫn tính là 3
+  const s = f.suffix ? norm(f.suffix) : ''
+  if (s && g.length > s.length && g.endsWith(s)) g = g.slice(0, -s.length)
+  if (same(g, f.answer) || (f.alt ?? []).some((a) => same(g, a))) return true
+  return !!f.equiv && eq(fracVal(g), fracVal(norm(f.answer)))
+}
+
 
 // Tạo các lựa chọn sai hợp lý quanh đáp án đúng
 export const numChoices = (rnd: () => number, ans: number, spread = 3, n = 4) => {

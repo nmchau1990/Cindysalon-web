@@ -1,6 +1,6 @@
 // Toán lớp 5 – các chủ đề bổ sung
 import type { Lesson, Exercise } from '../types'
-import { int, pick, fmt, shuffle } from '../engine/util'
+import { int, pick, fmt, shuffle , pl } from '../engine/util'
 
 const inp = (answers: (string | number)[], skill: string, prompt: Exercise['prompt'], hint: Exercise['hint'], explain: Exercise['explain'], extra: Partial<Exercise> = {}, suffix?: string, labels?: Exercise['prompt'][]): Exercise =>
   ({ kind: 'input', skill, prompt, hint, explain, fields: answers.map((a, i) => ({ answer: String(a), suffix, label: labels?.[i] })), ...extra })
@@ -210,7 +210,7 @@ const logic: Lesson = {
     if (rnd() < 0.5) {
       // tuổi: hai anh em
       const y = int(rnd, 3, 9), d = int(rnd, 2, 6), sum = 2 * y + d
-      return inp([y + d], 'g5-logic-age', { cs: `Bratr je o ${d} let starší než sestra. Dohromady mají ${sum} let. Kolik let je bratrovi?`, vi: `Anh lớn hơn em gái ${d} tuổi. Tổng tuổi hai anh em là ${sum}. Anh bao nhiêu tuổi?` },
+      return inp([y + d], 'g5-logic-age', { cs: `Bratr je o ${d} ${pl(d, ['rok', 'roky', 'let'])} starší než sestra. Dohromady mají ${sum} ${pl(sum, ['rok', 'roky', 'let'])}. Kolik let je bratrovi?`, vi: `Anh lớn hơn em gái ${d} tuổi. Tổng tuổi hai anh em là ${sum}. Anh bao nhiêu tuổi?` },
         { cs: 'Odečti rozdíl a zbytek rozděl na dvě stejné části.', vi: 'Lấy tổng trừ hiệu, rồi chia đôi để ra tuổi em.' }, { cs: `(${sum} − ${d}) : 2 = ${y} (sestra), ${y} + ${d} = ${y + d}`, vi: `(${sum} − ${d}) : 2 = ${y} (em gái), ${y} + ${d} = ${y + d}` })
     }
     const legs = pick(rnd, [[2, 4]]), hens = int(rnd, 2, 9), rabbits = int(rnd, 2, 9)

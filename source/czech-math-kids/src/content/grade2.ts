@@ -1,5 +1,5 @@
 import type { Lesson, Exercise } from '../types'
-import { int, pick, shuffle } from '../engine/util'
+import { int, pick, shuffle , pl } from '../engine/util'
 
 const add100: Lesson = {
   id: 'g2-add100',
@@ -90,7 +90,7 @@ const times25: Lesson = {
         prompt: { cs: `${n} · ${t} = ?`, vi: `${n} · ${t} = ?` },
         visual: { type: 'objects', emoji: pick(rnd, ['🍓', '⚽', '🌼']), groups: Array(n).fill(t) },
         fields: [{ answer: String(n * t) }],
-        hint: { cs: `Spočítej ${n} skupiny po ${t}.`, vi: `Đếm ${n} nhóm, mỗi nhóm ${t}.` },
+        hint: { cs: `Spočítej ${n} ${pl(n, ['skupinu', 'skupiny', 'skupin'])} po ${t}.`, vi: `Đếm ${n} nhóm, mỗi nhóm ${t}.` },
         explain: { cs: `${Array(n).fill(t).join(' + ')} = ${n * t}`, vi: `${Array(n).fill(t).join(' + ')} = ${n * t}` },
       }
     }

@@ -2,7 +2,7 @@ import { useState } from 'react'
 import type { Exercise, Lesson, Level } from '../types'
 import { getTeach, COMMON_PHRASES, type Worked } from '../content/textbook'
 import { recordAttempt, useStore, type Student } from '../store/progress'
-import { same } from '../engine/util'
+import { fieldOk } from '../engine/util'
 import { Btn, CHOICE_CLS, Card, SpeakBtn, T, VisualView, choiceLen } from '../components/ui'
 import { TestTab } from './Test'
 import { ReportBtn } from './Report'
@@ -168,7 +168,7 @@ function Section({ lesson, student, sec }: { lesson: Lesson; student: Student; s
   const [started] = useState(Date.now())
 
   const ok = (ex: Exercise, k: number) =>
-    ex.kind === 'choice' ? vals[k][0] === ex.answer : ex.fields!.every((f, j) => same(vals[k][j] ?? '', f.answer))
+    ex.kind === 'choice' ? vals[k][0] === ex.answer : ex.fields!.every((f, j) => fieldOk(f, vals[k][j] ?? ''))
   const filled = vals.every((v) => v.every((x) => x))
   const allOk = status.every((x) => x === 'ok')
   const nOk = status.filter((x) => x === 'ok').length

@@ -2,7 +2,8 @@
 import { useEffect, useRef, useState } from 'react'
 import type { Exercise, Lesson, Level } from '../types'
 import { recordAttempt, type Student } from '../store/progress'
-import { same, shuffle } from '../engine/util'
+import { fieldOk, shuffle } from '../engine/util'
+import { exKey, loadRecent, rememberQuestions } from '../engine/recent'
 import { TEST_LENGTHS, ZNAMKY, znamka } from '../engine/grade'
 import { ReportBtn } from './Report'
 import { Btn, CHOICE_CLS, Card, SpeakBtn, T, VisualView, choiceLen } from '../components/ui'
@@ -17,7 +18,8 @@ const DIFFS: { id: Diff; icon: string; cs: string; vi: string }[] = [
   { id: 'mix', icon: '🎲', cs: 'Mix', vi: 'Trộn cả 3' },
 ]
 
-const buildTest = (pool: Lesson[], n: number, diff: Diff): Q[] => {
+// Đề ngẫu nhiên, không trùng câu trong đề; tránh cả câu đã ra ở các bài gần đây (nếu kho câu đủ lớn)
+const buildTest = (pool: Lesson[], n: number, diff: Diff, avoid: Set<string> = new Set()): Q[] => {
   const plan: Level[] = Array.from({ length: n }, (_, i) =>
     diff !== 'mix' ? diff : i < n * 0.3 ? 'easy' : i < n * 0.7 ? 'medium' : 'hard')
   const out: Q[] = []
@@ -30,6 +32,7 @@ const buildTest = (pool: Lesson[], n: number, diff: Diff): Q[] => {
     const ex = lesson.gen(plan[out.length], Math.random)
     const key = ex.prompt.cs + JSON.stringify(ex.visual ?? '')
     if (ex.kind === 'match' || seen.has(key)) continue
+    if (avoid.has(exKey(ex)) && guard < n * 30) continue
     seen.add(key)
     out.push({ ex, lesson })
   }
@@ -37,7 +40,7 @@ const buildTest = (pool: Lesson[], n: number, diff: Diff): Q[] => {
 }
 
 const isRight = (ex: Exercise, v: string[]) =>
-  ex.kind === 'choice' ? v[0] === ex.answer : ex.fields!.every((f, j) => same(v[j] ?? '', f.answer))
+  ex.kind === 'choice' ? v[0] === ex.answer : ex.fields!.every((f, j) => fieldOk(f, v[j] ?? ''))
 const answerText = (ex: Exercise) =>
   ex.kind === 'choice' ? ex.answer! : ex.fields!.map((f) => `${f.label ? f.label.cs + ' ' : ''}${f.answer}${f.suffix ? ' ' + f.suffix : ''}`).join(', ')
 const mmss = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`
@@ -99,7 +102,11 @@ export function TestTab({ lesson, gradeLessons, student }: { lesson: Lesson; gra
         </div>
       </div>
 
-      <Btn className="w-full" onClick={() => setRun({ qs: buildTest(scope === 'lesson' ? [lesson] : gradeLessons, n, diff), min: minutes, scope, diff })}>
+      <Btn className="w-full" onClick={() => {
+        const qs = buildTest(scope === 'lesson' ? [lesson] : gradeLessons, n, diff, loadRecent(student.id))
+        rememberQuestions(student.id, qs.map((q) => q.ex))
+        setRun({ qs, min: minutes, scope, diff })
+      }}>
         <T bi={{ cs: '▶ Začít test', vi: 'Bắt đầu làm bài' }} />
       </Btn>
 
@@ -121,6 +128,13 @@ export function TestTab({ lesson, gradeLessons, student }: { lesson: Lesson; gra
       </Card>
     </div>
   )
+}
+
+// Màu thanh giờ: còn trên nửa → xanh lá, dưới nửa → vàng, còn 1/4 → cam, sắp hết (≤15 % hoặc 2 phút) → đỏ
+const lowTime = (left: number, total: number) => left / total <= 0.15 || left < 120
+const timeColor = (left: number, total: number) => {
+  const r = left / total
+  return lowTime(left, total) ? '#be123c' : r <= 0.25 ? '#ea580c' : r <= 0.5 ? '#ca8a04' : '#15803d'
 }
 
 export function TestRun({ qs, min, scope, diff, lesson, student, onNew, exam }: { qs: Q[]; min: number; scope: 'lesson' | 'grade'; diff: Diff; lesson: Lesson; student: Student; onNew: () => void; exam?: { lessonId: string } }) {
@@ -170,9 +184,11 @@ export function TestRun({ qs, min, scope, diff, lesson, student, onNew, exam }: 
   return (
     <div ref={top} className={`grid gap-4 ${done ? '' : 'pb-24'}`}>
       {!done ? (
-        <div className={`fixed inset-x-3 bottom-[calc(env(safe-area-inset-bottom)+10px)] z-40 mx-auto flex max-w-3xl items-center gap-3 rounded-2xl p-3 text-white shadow-2xl ${left < 300 ? 'bg-rose-700' : 'bg-ink'}`} role="timer" aria-live="off">
-          <span className="text-2xl font-black tabular-nums">⏱ {mmss(left)}</span>{left < 300 && <span className="text-xs font-bold">Zbývá málo času!<br />Sắp hết giờ!</span>}
-          <span className="min-w-0 flex-1 text-sm font-bold">✍️ {answered}/{qs.length}</span>
+        <div className="fixed inset-x-3 bottom-[calc(env(safe-area-inset-bottom)+10px)] z-40 mx-auto flex max-w-3xl items-center gap-3 overflow-hidden rounded-2xl p-3 text-white shadow-2xl transition-colors duration-1000"
+          style={{ background: timeColor(left, min * 60) }} role="timer" aria-live="off">
+          <span className="absolute inset-x-0 bottom-0 h-1.5 bg-white/25"><span className="block h-full bg-white/80 transition-[width] duration-1000" style={{ width: `${(left / (min * 60)) * 100}%` }} /></span>
+          <span className={`shrink-0 whitespace-nowrap text-2xl font-black tabular-nums ${lowTime(left, min * 60) ? 'animate-pulse' : ''}`}>⏱ {mmss(left)}</span>{lowTime(left, min * 60) && <span className="hidden text-xs font-bold sm:block">Zbývá málo času!<br />Sắp hết giờ!</span>}
+          <span className="min-w-0 flex-1 whitespace-nowrap text-sm font-bold">✍️ {answered}/{qs.length}</span>
           <button onClick={() => setConfirm(true)} className="h-11 shrink-0 rounded-xl bg-white px-3 font-black text-ink">📨 Odeslat</button>
         </div>
       ) : exam ? (

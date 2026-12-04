@@ -1,6 +1,6 @@
 // Toán lớp 6 và 7 (2. stupeň)
 import type { Lesson } from '../types'
-import { int, pick } from '../engine/util'
+import { int, pick, pl } from '../engine/util'
 import { choice, frac, gcd, inp, lcm, mathLesson, nf, num, par, sg } from './upper-util'
 
 // ============================ LỚP 6 ============================
@@ -258,13 +258,13 @@ const fr7 = mathLesson({
   if (level === 'medium') {
     const plus = rnd() < 0.6 || a * d <= c * b
     const N = plus ? a * d + c * b : a * d - c * b, D = b * d
-    return inp([frac(N, D)], 'g7-frac-add', { cs: `${a}/${b} ${plus ? '+' : '−'} ${c}/${d} = ?`, vi: `${a}/${b} ${plus ? '+' : '−'} ${c}/${d} = ?` },
+    return inp([frac(N, D)], 'g7-frac-add', { cs: `${a}/${b} ${plus ? '+' : '−'} ${c}/${d} = ? (výsledek v základním tvaru)`, vi: `${a}/${b} ${plus ? '+' : '−'} ${c}/${d} = ? (rút gọn kết quả)` },
       { cs: `Společný jmenovatel: ${lcm(b, d)}.`, vi: `Mẫu số chung: ${lcm(b, d)}.` },
       { cs: `${a}/${b} ${plus ? '+' : '−'} ${c}/${d} = ${a * d}/${D} ${plus ? '+' : '−'} ${c * b}/${D} = ${N}/${D} = ${frac(N, D)}`, vi: `Quy đồng: ${a * d}/${D} ${plus ? '+' : '−'} ${c * b}/${D} = ${N}/${D} = ${frac(N, D)}` })
   }
   const mul = rnd() < 0.5
   const N = mul ? a * c : a * d, D = mul ? b * d : b * c
-  return inp([frac(N, D)], mul ? 'g7-frac-mul' : 'g7-frac-div', { cs: `${a}/${b} ${mul ? '·' : ':'} ${c}/${d} = ?`, vi: `${a}/${b} ${mul ? '·' : ':'} ${c}/${d} = ?` },
+  return inp([frac(N, D)], mul ? 'g7-frac-mul' : 'g7-frac-div', { cs: `${a}/${b} ${mul ? '·' : ':'} ${c}/${d} = ? (výsledek v základním tvaru)`, vi: `${a}/${b} ${mul ? '·' : ':'} ${c}/${d} = ? (rút gọn kết quả)` },
     { cs: mul ? 'Čitatel krát čitatel, jmenovatel krát jmenovatel.' : 'Děl = násob převráceným zlomkem.', vi: mul ? 'Tử nhân tử, mẫu nhân mẫu.' : 'Chia = nhân với phân số đảo ngược.' },
     { cs: mul ? `${a}/${b} · ${c}/${d} = ${N}/${D} = ${frac(N, D)}` : `${a}/${b} · ${d}/${c} = ${N}/${D} = ${frac(N, D)}`, vi: mul ? `${a}/${b} · ${c}/${d} = ${N}/${D} = ${frac(N, D)}` : `${a}/${b} · ${d}/${c} = ${N}/${D} = ${frac(N, D)}` })
 })
@@ -327,7 +327,7 @@ const ratio = mathLesson({
   if (level === 'medium') {
     const a = int(rnd, 1, 7), b = int(rnd, 1, 7), part = int(rnd, 2, 30), tot = (a + b) * part
     return inp([a * part, b * part], 'g7-ratio-split', { cs: `Rozděl ${tot} Kč v poměru ${a} : ${b}.`, vi: `Chia ${tot} Kč theo tỉ số ${a} : ${b}.` },
-      { cs: `Celkem ${a + b} dílů.`, vi: `Tổng cộng ${a + b} phần.` },
+      { cs: `Celkem ${a + b} ${pl(a + b, ['díl', 'díly', 'dílů'])}.`, vi: `Tổng cộng ${a + b} phần.` },
       { cs: `1 díl = ${tot} : ${a + b} = ${part} Kč → ${a * part} Kč a ${b * part} Kč`, vi: `1 phần = ${tot} : ${a + b} = ${part} Kč → ${a * part} Kč và ${b * part} Kč` }, {}, 'Kč',
       [{ cs: '1. část', vi: 'phần 1' }, { cs: '2. část', vi: 'phần 2' }])
   }
@@ -354,13 +354,13 @@ const prop = mathLesson({
 }, (level, rnd) => {
   if (level === 'easy') {
     const p = int(rnd, 3, 25), n = int(rnd, 2, 6), m = int(rnd, 3, 12)
-    return inp([p * m], 'g7-prop-direct', { cs: `${n} sešity stojí ${p * n} Kč. Kolik stojí ${m} sešitů?`, vi: `${n} quyển vở giá ${p * n} Kč. ${m} quyển giá bao nhiêu?` },
-      { cs: 'Nejdřív cena 1 sešitu.', vi: 'Tính giá 1 quyển trước.' }, { cs: `1 sešit: ${p * n} : ${n} = ${p} Kč, ${m} sešitů: ${p} · ${m} = ${p * m} Kč`, vi: `1 quyển: ${p * n} : ${n} = ${p} Kč, ${m} quyển: ${p} · ${m} = ${p * m} Kč` }, {}, 'Kč')
+    return inp([p * m], 'g7-prop-direct', { cs: `${n} ${pl(n, ['sešit', 'sešity', 'sešitů'])} stojí ${p * n} Kč. Kolik stojí ${m} ${pl(m, ['sešit', 'sešity', 'sešitů'])}?`, vi: `${n} quyển vở giá ${p * n} Kč. ${m} quyển giá bao nhiêu?` },
+      { cs: 'Nejdřív cena 1 sešitu.', vi: 'Tính giá 1 quyển trước.' }, { cs: `1 sešit: ${p * n} : ${n} = ${p} Kč, ${m} ${pl(m, ['sešit', 'sešity', 'sešitů'])}: ${p} · ${m} = ${p * m} Kč`, vi: `1 quyển: ${p * n} : ${n} = ${p} Kč, ${m} quyển: ${p} · ${m} = ${p * m} Kč` }, {}, 'Kč')
   }
   if (level === 'medium') {
     const total = pick(rnd, [12, 24, 36, 48, 60, 72]), ds = [2, 3, 4, 6, 8, 12].filter((x) => total % x === 0)
     const a = pick(rnd, ds), b = pick(rnd, ds.filter((x) => x !== a))
-    return inp([total / b], 'g7-prop-inverse', { cs: `${a} dělníci by práci udělali za ${total / a} dní. Za kolik dní ji udělá ${b} dělníků?`, vi: `${a} công nhân làm xong việc trong ${total / a} ngày. ${b} công nhân làm xong trong mấy ngày?` },
+    return inp([total / b], 'g7-prop-inverse', { cs: `${a} ${pl(a, ['dělník', 'dělníci', 'dělníků'])} by práci ${a <= 4 ? 'udělali' : 'udělalo'} za ${total / a} ${pl(total / a, ['den', 'dny', 'dní'])}. Za kolik dní ji ${b <= 4 ? 'udělají' : 'udělá'} ${b} ${pl(b, ['dělník', 'dělníci', 'dělníků'])}?`, vi: `${a} công nhân làm xong việc trong ${total / a} ngày. ${b} công nhân làm xong trong mấy ngày?` },
       { cs: 'Víc dělníků → méně dní (nepřímá úměrnost).', vi: 'Nhiều thợ hơn → ít ngày hơn (tỉ lệ nghịch).' },
       { cs: `${a} · ${total / a} = ${total} dní pro 1 dělníka, ${total} : ${b} = ${total / b}`, vi: `1 người cần ${a} · ${total / a} = ${total} ngày, ${b} người: ${total} : ${b} = ${total / b} ngày` }, {}, 'dní')
   }

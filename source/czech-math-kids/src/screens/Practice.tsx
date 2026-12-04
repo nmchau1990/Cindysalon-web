@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { Exercise, Lesson, Level } from '../types'
 import { BADGES, recordAttempt, useStore, type Student } from '../store/progress'
-import { same, shuffle } from '../engine/util'
+import { fieldOk, shuffle } from '../engine/util'
 import { ReportBtn } from './Report'
 import { Bar, Btn, Card, Keypad, SpeakBtn, T, VisualView, choiceLen, say } from '../components/ui'
 
@@ -110,7 +110,7 @@ export function Practice({ student, lesson, mode, startLevel, onExit }: {
   const check = () => {
     if (phase === 'ok' || phase === 'reveal') return
     if (ex.kind === 'choice') { if (picked) result(picked === ex.answer); return }
-    if (ex.kind === 'input' && vals.every((v) => v)) result(ex.fields!.every((f, j) => same(vals[j], f.answer)))
+    if (ex.kind === 'input' && vals.every((v) => v)) result(ex.fields!.every((f, j) => fieldOk(f, vals[j] ?? '')))
   }
 
   const tapMatch = (side: 'l' | 'r', v: string) => {

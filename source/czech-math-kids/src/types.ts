@@ -20,7 +20,7 @@ export type Visual =
   | { type: 'rect'; a: number; b: number; unit: string } // hình chữ nhật / vuông
   | { type: 'text'; title: string; cs: string; vi: string } // đoạn văn đọc hiểu (ôn thi)
 
-export type Field = { label?: Bi; answer: string; suffix?: string }
+export type Field = { label?: Bi; answer: string; suffix?: string; alt?: string[]; equiv?: boolean } // alt: cách ghi khác cũng đúng; equiv: phân số bằng nhau đều đúng (2/4 = 1/2)
 
 export type Exercise = {
   kind: 'input' | 'choice' | 'match'

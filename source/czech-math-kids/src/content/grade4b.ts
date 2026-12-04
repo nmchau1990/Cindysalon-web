@@ -64,8 +64,10 @@ const fractions4: Lesson = {
     const den = pick(rnd, [2, 3, 4, 5, 6, 8])
     if (level === 'easy') {
       const num = int(rnd, 1, den - 1)
-      return inp([`${num}/${den}`], 'g4-frac-read', { cs: 'Jaká část je vybarvená? Napiš zlomek.', vi: 'Phần tô màu là bao nhiêu? Viết phân số.' },
+      const ex = inp([`${num}/${den}`], 'g4-frac-read', { cs: 'Jaká část je vybarvená? Napiš zlomek.', vi: 'Phần tô màu là bao nhiêu? Viết phân số.' },
         { cs: 'Dole: kolik dílů celkem. Nahoře: kolik vybarvených.', vi: 'Dưới: tổng số phần. Trên: số phần tô màu.' }, { cs: `${num}/${den}`, vi: `${num}/${den}` }, { visual: { type: 'fraction', num, den } })
+      ex.fields![0].equiv = true
+      return ex
     }
     const m = int(rnd, 2, 10), n = den * m
     if (level === 'medium')

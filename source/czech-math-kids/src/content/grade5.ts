@@ -1,5 +1,5 @@
 import type { Lesson, Exercise } from '../types'
-import { int, pick, fmt } from '../engine/util'
+import { int, pick, fmt , pl } from '../engine/util'
 
 const order: Lesson = {
   id: 'g5-order',
@@ -85,9 +85,9 @@ const fractions: Lesson = {
       return {
         kind: 'input', skill: 'g5-frac-read', visual: { type: 'fraction', num, den },
         prompt: { cs: 'Jaká část obdélníku je vybarvená? Napiš zlomek (např. 2/5).', vi: 'Phần tô màu là bao nhiêu phần của hình? Viết phân số (ví dụ 2/5).' },
-        fields: [{ answer: `${num}/${den}` }],
+        fields: [{ answer: `${num}/${den}`, equiv: true }],
         hint: { cs: 'Kolik je všech dílů? To je jmenovatel. Kolik je vybarvených? To je čitatel.', vi: 'Có tất cả mấy phần? Đó là mẫu số. Mấy phần được tô? Đó là tử số.' },
-        explain: { cs: `Celek má ${den} dílů, vybarvené jsou ${num}: ${num}/${den}.`, vi: `Hình có ${den} phần, tô màu ${num} phần: ${num}/${den}.` },
+        explain: { cs: `Celek má ${den} ${pl(den, ['díl', 'díly', 'dílů'])}, vybarvené jsou ${num}: ${num}/${den}.`, vi: `Hình có ${den} phần, tô màu ${num} phần: ${num}/${den}.` },
       }
     }
     if (level === 'medium') {
@@ -110,7 +110,7 @@ const fractions: Lesson = {
       return {
         kind: 'input', skill: 'g5-frac-addsub',
         prompt: { cs: `${x}/${den} ${op} ${y}/${den} = ?`, vi: `${x}/${den} ${op} ${y}/${den} = ?` },
-        fields: [{ answer: `${r}/${den}` }],
+        fields: [{ answer: `${r}/${den}`, equiv: true }],
         hint: { cs: 'Jmenovatel zůstává stejný, počítej jen s čitateli.', vi: 'Giữ nguyên mẫu số, chỉ tính tử số.' },
         explain: { cs: `${x} ${op} ${y} = ${r}, takže ${r}/${den}.`, vi: `${x} ${op} ${y} = ${r}, nên kết quả là ${r}/${den}.` },
       }

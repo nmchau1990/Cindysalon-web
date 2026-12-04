@@ -67,7 +67,7 @@ const spell6 = bankLesson({ ...cz, id: 'cz6-pravopis', grade: 6, icon: '✍️',
   mistakes: ['Viết „zjet z kopce“ – đúng là „sjet z kopce“ (đi xuống).'],
   parentTip: 'Đây là lỗi chính tả hay gặp nhất của học sinh Séc lớp 6.',
 }, [
-  ['Doplň: _uk (úkol, ůkol)', 'Từ đúng chính tả là?', 'úkol', ['ůkol', 'ukol'], 'ú ở đầu từ → úkol (bài tập).'],
+  ['Které slovo je napsané správně?', 'Từ nào viết đúng chính tả?', 'úkol', ['ůkol', 'ukol'], 'ú ở đầu từ → úkol (bài tập).'],
   ['Doplň: d_m', 'Từ đúng là?', 'dům', ['dúm', 'dum'], 'ů ở giữa từ, đổi với o: dům – domy.'],
   ['Které slovo je napsáno správně?', 'Từ nào viết đúng?', 'neúspěch', ['neůspěch', 'neuspěch'], 'Sau tiền tố viết ú: ne + úspěch.'],
   ['Doplň: Auto _jelo z kopce.', 'Điền: Xe ô tô _ (đi xuống) từ đồi.', 'sjelo', ['zjelo', 'vzjelo'], 'Đi xuống từ bề mặt → s-: sjelo.'],
@@ -99,7 +99,7 @@ const lit6 = bankLesson({ ...cz, id: 'cz6-lit', grade: 6, icon: '📚',
   ['Kdo je autorem bajek o lišce a havranovi?', 'Ai là tác giả ngụ ngôn về con cáo và con quạ?', 'Ezop', ['Erben', 'Jirásek'], 'Aesop (Ezop) – Hy Lạp cổ đại.'],
   ['Text psaný ve verších se nazývá…', 'Văn bản viết theo câu thơ gọi là…', 'poezie', ['próza', 'drama'], 'Thơ (poezie).'],
   ['Kdo sbíral a psal pohádky i v knize „Národní báchorky a pověsti“?', 'Ai viết „Národní báchorky a pověsti“?', 'Božena Němcová', ['Karel Hynek Mácha', 'Alois Jirásek'], 'Božena Němcová.'],
-  ['Pověst o Horymírovi a jeho koni se jmenuje…', 'Con ngựa trong truyền thuyết về Horymír tên là…', 'Šemík', ['Bivoj', 'Krok'], 'Ngựa Šemík nhảy từ thành Vyšehrad.'],
+  ['Jak se jmenoval Horymírův kůň z pověsti?', 'Con ngựa trong truyền thuyết về Horymír tên là…', 'Šemík', ['Bivoj', 'Krok'], 'Ngựa Šemík nhảy từ thành Vyšehrad.'],
 ])
 
 // ============================ LỚP 7 ============================

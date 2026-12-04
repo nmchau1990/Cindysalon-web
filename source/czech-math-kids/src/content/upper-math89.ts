@@ -1,6 +1,6 @@
 // Toán lớp 8 và 9 (2. stupeň) – bám dạng bài thi vào cấp 3 (přijímačky)
 import type { Lesson } from '../types'
-import { int, pick, shuffle } from '../engine/util'
+import { int, pick, shuffle , pl } from '../engine/util'
 import { choice, frac, inp, mathLesson, nf, num, par, sg } from './upper-util'
 
 const SUP: Record<string, string> = { 0: '⁰', 1: '¹', 2: '²', 3: '³', 4: '⁴', 5: '⁵', 6: '⁶', 7: '⁷', 8: '⁸', 9: '⁹' }
@@ -395,7 +395,7 @@ const fin = mathLesson({
   }
   if (level === 'medium') {
     const j = int(rnd, 1, 30) * 1000, n = int(rnd, 2, 5), u = (j * p * n) / 100
-    return inp([j + u], 'g9-fin-years', { cs: `Půjčka ${nf(j)} Kč na ${n} roky s jednoduchým úrokem ${p} % ročně. Kolik se vrací celkem?`, vi: `Vay ${nf(j)} Kč trong ${n} năm, lãi đơn ${p} %/năm. Tổng số tiền phải trả là bao nhiêu?` },
+    return inp([j + u], 'g9-fin-years', { cs: `Půjčka ${nf(j)} Kč na ${n} ${pl(n, ['rok', 'roky', 'let'])} s jednoduchým úrokem ${p} % ročně. Kolik se vrací celkem?`, vi: `Vay ${nf(j)} Kč trong ${n} năm, lãi đơn ${p} %/năm. Tổng số tiền phải trả là bao nhiêu?` },
       { cs: 'Úrok za 1 rok krát počet let, pak přičti jistinu.', vi: 'Lãi 1 năm nhân số năm, rồi cộng tiền gốc.' },
       { cs: `úrok ${nf(j)} · ${p} · ${n} : 100 = ${nf(u)} Kč, celkem ${nf(j + u)} Kč`, vi: `lãi ${nf(u)} Kč, tổng ${nf(j + u)} Kč` }, {}, 'Kč')
   }
@@ -430,7 +430,7 @@ const word9 = mathLesson({
       { cs: 'Za hodinu se přiblíží o v₁ + v₂.', vi: 'Mỗi giờ hai xe lại gần nhau thêm v₁ + v₂.' }, { cs: `t = ${d} : (${v1} + ${v2}) = ${t} h`, vi: `t = ${d} : (${v1} + ${v2}) = ${t} giờ` }, {}, 'h')
   }
   const [a, b, t] = pick(rnd, WORK)
-  return inp([t], 'g9-word-work', { cs: `První čerpadlo napustí bazén za ${a} hodin, druhé za ${b} hodin. Za kolik hodin ho napustí obě společně?`, vi: `Máy bơm thứ nhất bơm đầy bể trong ${a} giờ, máy thứ hai trong ${b} giờ. Cả hai cùng bơm thì mấy giờ đầy bể?` },
+  return inp([t], 'g9-word-work', { cs: `První čerpadlo napustí bazén za ${a} ${pl(a, ['hodinu', 'hodiny', 'hodin'])}, druhé za ${b} ${pl(b, ['hodinu', 'hodiny', 'hodin'])}. Za kolik hodin ho napustí obě společně?`, vi: `Máy bơm thứ nhất bơm đầy bể trong ${a} giờ, máy thứ hai trong ${b} giờ. Cả hai cùng bơm thì mấy giờ đầy bể?` },
     { cs: `Za 1 h: 1/${a} + 1/${b} bazénu.`, vi: `Trong 1 giờ: 1/${a} + 1/${b} bể.` }, { cs: `1/${a} + 1/${b} = 1/${t} → ${t} h`, vi: `1/${a} + 1/${b} = 1/${t} → ${t} giờ` }, {}, 'h')
 })
 

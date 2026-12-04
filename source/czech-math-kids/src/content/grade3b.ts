@@ -24,9 +24,10 @@ const num1000: Lesson = {
   gen(level, rnd) {
     const n = int(rnd, 101, 999)
     if (level === 'easy')
-      return inp([Math.floor(n / 100), Math.floor(n / 10) % 10, n % 10], 'g3-place', { cs: `Rozlož číslo ${n}.`, vi: `Phân tích số ${n}.` },
-        { cs: 'První číslice = stovky.', vi: 'Chữ số đầu là hàng trăm.' }, { cs: `${n} = ${Math.floor(n / 100) * 100} + ${(Math.floor(n / 10) % 10) * 10} + ${n % 10}`, vi: `${n} = ${Math.floor(n / 100) * 100} + ${(Math.floor(n / 10) % 10) * 10} + ${n % 10}` }, {},
-        [{ cs: 'stovky', vi: 'trăm' }, { cs: 'desítky', vi: 'chục' }, { cs: 'jednotky', vi: 'đơn vị' }])
+      return { ...inp([Math.floor(n / 100), Math.floor(n / 10) % 10, n % 10], 'g3-place', { cs: `Kolik stovek, desítek a jednotek má číslo ${n}?`, vi: `Số ${n} có mấy trăm, mấy chục, mấy đơn vị? (ghi 3 hay 300 đều được)` },
+        { cs: 'První číslice = stovky.', vi: 'Chữ số đầu là hàng trăm.' }, { cs: `${n} = ${Math.floor(n / 100)} ${pl(Math.floor(n / 100), ['stovka', 'stovky', 'stovek'])}, ${Math.floor(n / 10) % 10} ${pl(Math.floor(n / 10) % 10, ['desítka', 'desítky', 'desítek'])}, ${n % 10} ${pl(n % 10, ['jednotka', 'jednotky', 'jednotek'])} = ${Math.floor(n / 100) * 100} + ${(Math.floor(n / 10) % 10) * 10} + ${n % 10}`, vi: `${n} = ${Math.floor(n / 100)} trăm, ${Math.floor(n / 10) % 10} chục, ${n % 10} đơn vị = ${Math.floor(n / 100) * 100} + ${(Math.floor(n / 10) % 10) * 10} + ${n % 10}` }, {},
+        [{ cs: 'stovky', vi: 'trăm' }, { cs: 'desítky', vi: 'chục' }, { cs: 'jednotky', vi: 'đơn vị' }]),
+        fields: [100, 10, 1].map((p, i) => ({ label: [{ cs: 'stovky', vi: 'trăm' }, { cs: 'desítky', vi: 'chục' }, { cs: 'jednotky', vi: 'đơn vị' }][i], answer: String(Math.floor(n / p) % 10), alt: [String((Math.floor(n / p) % 10) * p)] })) }
     if (level === 'medium') {
       const m = rnd() < 0.5 ? Math.floor(n / 100) * 100 + int(rnd, 0, 99) : int(rnd, 101, 999)
       return { kind: 'choice', skill: 'g3-compare', choices: ['<', '=', '>'], answer: cmp(n, m), prompt: { cs: `Porovnej: ${n} ☐ ${m}`, vi: `So sánh: ${n} ☐ ${m}` },
