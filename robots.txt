@@ -3,6 +3,5 @@ Allow: /
 Disallow: /tools/
 Disallow: /kasse/
 Disallow: /kassa/
-Disallow: /math/
 
 Sitemap: https://cindysalon.at/sitemap.xml
