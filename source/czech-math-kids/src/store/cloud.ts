@@ -28,6 +28,7 @@ export const viError = (e: unknown): string => {
   if (/user_not_found/.test(m)) return 'Không tìm thấy tài khoản với email này.'
   if (/weak_password/.test(m)) return 'Mật khẩu phải có ít nhất 8 ký tự.'
   if (/admin_cannot_delete/.test(m)) return 'Tài khoản gốc không xóa được.'
+  if (/permission denied for|JWT expired|invalid JWT|session_not_found|refresh_token/i.test(m)) return 'Phiên đăng nhập đã hết. Bấm 🚪 Đăng xuất ở màn hình chọn bé rồi đăng nhập lại.'
   if (/fetch|network|Failed to fetch/i.test(m)) return 'Không có mạng. Kiểm tra kết nối rồi thử lại.'
   return 'Có lỗi: ' + m
 }
@@ -43,11 +44,13 @@ export const signIn = async (email: string, password: string) => {
   if (error) throw error
   await loadAll()
 }
-export const signOut = async () => {
-  await sb.auth.signOut()
+// chỉ đăng xuất máy này – các máy khác của gia đình vẫn đăng nhập
+export const signOut = async (notice?: string) => {
+  await sb.auth.signOut({ scope: 'local' }).catch(() => {})
   clearCloudCache()
-  setState((s) => ({ ...readLocal(), showVi: s.showVi, speak: s.speak, voiceURI: s.voiceURI, mode: null }))
+  setState((s) => ({ ...readLocal(), showVi: s.showVi, speak: s.speak, voiceURI: s.voiceURI, mode: null, authNotice: notice }))
 }
+const EXPIRED = 'Phiên đăng nhập trên máy này đã hết. Bố mẹ đăng nhập lại nhé – dữ liệu vẫn còn nguyên.'
 
 // ---- tải toàn bộ dữ liệu gia đình ----
 type StudentRow = { id: string; name: string; grade: number; avatar: string; pin_hash: string | null }
@@ -85,8 +88,14 @@ export const checkApproval = async () => {
 }
 
 export const loadAll = async () => {
-  const { data: u } = await sb.auth.getUser()
-  if (!u.user) return false
+  // không còn phiên đăng nhập (hết hạn / bị thu hồi) → về màn hình đăng nhập thay vì hiện dữ liệu cũ rồi báo lỗi quyền
+  const { data: sess } = await sb.auth.getSession()
+  if (!sess.session) { if (getState().mode === 'cloud') await signOut(EXPIRED); return false }
+  const { data: u, error: ue } = await sb.auth.getUser()
+  if (!u.user) {
+    if (ue && !/fetch|network|Failed/i.test(ue.message) && getState().mode === 'cloud') await signOut(EXPIRED) // mất mạng thì giữ dữ liệu cũ
+    return false
+  }
   // gia đình của chính mình (qua bảng thành viên – quản trị viên xem được mọi gia đình nên không lấy thẳng)
   const { data: mem, error } = await sb.from('cmk_members').select('family_id, created_at').eq('user_id', u.user.id).order('created_at').limit(1)
   if (error) throw error

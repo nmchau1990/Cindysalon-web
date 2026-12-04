@@ -23,6 +23,7 @@ const Err = ({ m }: { m: string }) => (m ? <p role="alert" className="rounded-xl
 
 // ---------- Chào mừng ----------
 export function Welcome() {
+  const notice = useStore().authNotice
   const [view, setView] = useState<'home' | 'login' | 'signup'>('home')
   if (view !== 'home') return <AuthForm kind={view} onBack={() => setView('home')} onSwitch={() => setView(view === 'login' ? 'signup' : 'login')} />
   return (
@@ -32,6 +33,7 @@ export function Welcome() {
         <h1 className="mt-4 text-3xl font-black">Czech Kids</h1>
         <p className="mt-1 text-ink/70">Các môn học lớp 1–9 theo chương trình Séc, song ngữ Séc – Việt cho con và bố mẹ.</p>
       </div>
+      {notice && <p className="mt-4 rounded-2xl bg-amber-100 p-3 text-center font-bold text-amber-900">{notice}</p>}
       <div className="mt-8 grid gap-3">
         <Btn onClick={() => setView('login')}>Đăng nhập</Btn>
         <Btn tone="soft" onClick={() => setView('signup')}>Tạo tài khoản gia đình</Btn>

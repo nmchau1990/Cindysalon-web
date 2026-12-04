@@ -32,6 +32,7 @@ export type State = {
   showVi: boolean
   speak: boolean
   keepAwake?: boolean // giữ màn hình sáng khi đang dùng app (mặc định bật)
+  authNotice?: string // thông báo ở màn hình đăng nhập (vd. phiên đăng nhập đã hết)
   overlay?: 'privacy' | 'password' // cửa sổ đang mở: chính sách quyền riêng tư / đặt mật khẩu mới
   pin: string
   voiceURI: string
@@ -94,7 +95,7 @@ export const recordAttempt = (a: Attempt) => {
 export const resetAll = () => setState((s) => ({ ...initial, mode: s.mode, pin: s.pin, family: s.family, email: s.email, students: s.mode === 'cloud' ? s.students : initial.students }))
 
 // ---- Số liệu thống kê ----
-export const APP_VERSION = '2.5.10 · 04.12.2026'
+export const APP_VERSION = '2.5.11 · 04.12.2026'
 // Quyền sử dụng: dùng thử (không tài khoản) = 1 bé, lớp 1–5, chưa có ôn thi.
 // Tài khoản gia đình: theo cấu hình do chủ app duyệt trên máy chủ (mặc định 1 bé, khóa ôn thi và lớp 6–9).
 export type Entitlements = { maxStudents: number; exam: boolean; upper: boolean }

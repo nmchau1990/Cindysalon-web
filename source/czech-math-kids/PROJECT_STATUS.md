@@ -24,6 +24,7 @@ Cập nhật: 04/12/2026 · Project ID: EDU-001 (thuộc MASTER AI)
 - 2.5.8: Nút „🚪 Đăng xuất“ ngay màn hình chọn bé (bấm 2 lần để xác nhận). Sửa thông báo khi đặt lại mật khẩu trùng mật khẩu cũ: trước báo nhầm „quá yếu“, giờ báo „phải khác mật khẩu cũ“ (Supabase không cho dùng lại mật khẩu cũ).
 - 2.5.9: Sửa tiêu đề „Báo cáo học tập“ bị nút Quản trị/Cài đặt đè lên trên điện thoại (nút xuống dòng riêng). Bỏ dòng cũ „Số liệu lưu trên thiết bị này… giai đoạn 2“ – tài khoản gia đình giờ ghi „đồng bộ trên mọi máy“, dùng thử ghi „chỉ lưu trên máy này“.
 - 2.5.10: Nút „🚪 Đăng xuất“ đưa lên góc phải trên cùng màn hình chọn bé (bấm lần 2 trong 5 giây để xác nhận); nút ở cuối trang vẫn giữ.
+- 2.5.11: Lỗi „permission denied for function cmk_admin_overview“: do đăng xuất ở máy này đã đăng xuất luôn mọi máy khác (Supabase mặc định), máy kia vẫn hiện dữ liệu cũ nên gọi máy chủ không có quyền. Sửa: đăng xuất chỉ máy đang dùng (scope local); máy nào hết phiên thì tự về màn hình đăng nhập kèm thông báo „Phiên đăng nhập… đã hết“ (mất mạng thì vẫn giữ dữ liệu cũ); lỗi quyền hiện câu dễ hiểu.
 
 ### Bản 2.4 (04/12/2026) – báo đã duyệt, giữ màn hình sáng
 - Sếp bấm Lưu quyền → app của gia đình đó hiện popup „🎉 Đã được duyệt“ + nút Tải lại trang. App chỉ kiểm tra (30 giây/lần, khi đang mở trên màn hình) lúc gia đình có yêu cầu chờ duyệt; mở app lần sau cũng hiện thông báo nếu đã được duyệt. Chi phí: gói Supabase miễn phí, không giới hạn số lần gọi; mỗi lần ~1 KB.
