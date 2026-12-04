@@ -6,6 +6,14 @@ Cập nhật: 04/12/2026 · Project ID: EDU-001 (thuộc MASTER AI)
 
 Địa chỉ: https://cindysalon.at/math/ (thư mục /math trong repo nmchau1990/Cindysalon-web, GitHub Pages; Google được phép tìm thấy theo ý sếp)
 
+### Bản 1.9 (04/12/2026) – đủ các môn
+- Prvouka lớp 1–3: 12 bài (gia đình, trường, mùa, an toàn 150/155/158/112, cơ thể, động vật, cây, tháng, Séc, bản đồ, thiên nhiên, sức khỏe).
+- Přírodověda lớp 4–5: 8 bài. Vlastivěda lớp 4–5: 8 bài (14 kraj, địa lý, láng giềng, nhà nước, lịch sử, châu Âu, bản đồ).
+- Angličtina lớp 3–5: 12 bài, giọng đọc tiếng Anh (en-GB), bảng từ vựng trong tab Lý thuyết.
+- Trang chủ chỉ hiện môn có bài cho đúng lớp của bé. 313 test đạt.
+
+### Bản 1.8 (04/12/2026) – chữ to hơn cho trẻ em (cỡ gốc 19px).
+
 ### Bản 1.7 (04/12/2026) – tài khoản gốc (quản trị)
 - Tài khoản gốc: cindysalonbeauty@gmail.com (bảng cmk_admins). Quyền CHỈ XEM mọi gia đình; đã kiểm tra: không sửa/xoá được dữ liệu gia đình khác, người thường không gọi được cmk_admin_overview.
 - Màn hình 🛡️ Quản trị (trong Dành cho bố mẹ): tổng số gia đình/học sinh/lượt học, tìm kiếm, xem báo cáo từng bé.
