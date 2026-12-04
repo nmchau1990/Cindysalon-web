@@ -5,7 +5,7 @@ import { recordAttempt, type Student } from '../store/progress'
 import { fieldOk, shuffle } from '../engine/util'
 import { exKey, loadRecent, rememberQuestions } from '../engine/recent'
 import { clearActiveTest, saveActiveTest } from '../engine/activeTest'
-import { TEST_LENGTHS, ZNAMKY, znamka } from '../engine/grade'
+import { GRADE_TABLE, TEST_LENGTHS, znamka } from '../engine/grade'
 import { ReportBtn } from './Report'
 import { Btn, CHOICE_CLS, Card, SpeakBtn, T, VisualView, choiceLen } from '../components/ui'
 
@@ -115,12 +115,11 @@ export function TestTab({ lesson, gradeLessons, student }: { lesson: Lesson; gra
         <div className="font-black">Thang điểm (známky)</div>
         <table className="mt-2 w-full text-left text-[18px]">
           <tbody>
-            {ZNAMKY.map((z, k) => (
-              <tr key={z.z} className="border-t border-ink/10">
-                <td className="py-2 pr-2 text-xl font-black">{z.z}</td>
-                <td className="py-2 pr-2 font-bold">{z.cs}</td>
-                <td className="py-2 pr-2 text-vi">{z.vi}</td>
-                <td className="py-2 text-right tabular-nums">{k === 0 ? '≥ 90 %' : `${z.min}–${ZNAMKY[k - 1].min - 1} %`}</td>
+            {GRADE_TABLE.map((z) => (
+              <tr key={z.label} className="border-t border-ink/10">
+                <td className="py-2 pr-2 text-xl font-black">{z.label}</td>
+                <td className="py-2 pr-2"><div className="font-bold leading-tight">{z.cs}</div><div className="text-sm text-vi">{z.vi}</div></td>
+                <td className="whitespace-nowrap py-2 text-right tabular-nums">{z.to === 100 ? `≥ ${z.from} %` : `${z.from}–${z.to} %`}</td>
               </tr>
             ))}
           </tbody>
@@ -216,9 +215,9 @@ export function TestRun({ qs, min, scope, diff, lesson, student, onNew, exam, re
       ) : (
         <Card className="text-center pop">
           <T bi={{ cs: 'Známka', vi: 'Điểm' }} className="font-black" />
-          <div className={`mx-auto mt-2 grid size-28 place-items-center rounded-full text-7xl font-black text-white ${zn.z <= 2 ? 'bg-emerald-500' : zn.z === 3 ? 'bg-amber-500' : 'bg-rose-500'}`}>{zn.z}</div>
-          <div className="mt-3 text-2xl font-black">{zn.cs}</div>
-          <div className="text-vi font-bold">{zn.vi}</div>
+          <div className={`mx-auto mt-2 grid size-28 place-items-center rounded-full text-7xl font-black text-white ${zn.z <= 2 ? 'bg-emerald-500' : zn.z === 3 ? 'bg-amber-500' : 'bg-rose-500'}`}>{zn.label}</div>
+          <div className="mt-3 text-2xl font-black">{zn.cs}{zn.minus ? ' (s mínusem)' : ''}</div>
+          <div className="text-vi font-bold">{zn.vi}{zn.minus ? ' – gần lên điểm trên, cố thêm chút nữa!' : ''}</div>
           <div className="mt-2 font-bold">{correct} / {qs.length} · {zn.pct} % · ⏱ {mmss(Math.round((Date.now() - started.current) / 1000))}</div>
           {left === 0 && <p className="mt-1 text-sm text-rose-600">Hết giờ – bài đã tự nộp · Čas vypršel</p>}
           <Btn className="mt-4 w-full" onClick={onNew}><T bi={{ cs: '📝 Nový test', vi: 'Làm bài kiểm tra mới' }} /></Btn>

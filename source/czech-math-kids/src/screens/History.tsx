@@ -2,6 +2,7 @@
 import { useState } from 'react'
 import { LESSONS, SUBJECTS, lessonById } from '../content/curriculum'
 import type { Attempt } from '../store/progress'
+import { znamka } from '../engine/grade'
 
 const LV_VI: Record<string, string> = { easy: 'dễ', medium: 'trung bình', hard: 'khó', mix: 'trộn' }
 const pct = (t: Attempt) => (t.total ? Math.round((t.correct / t.total) * 100) : 0)
@@ -16,6 +17,8 @@ const nameOf = (t: Attempt) => {
   }
   return lessonById(t.lessonId)?.title.vi ?? t.lessonId
 }
+// nhãn điểm có dấu trừ, tính lại từ số câu đúng (bài cũ cũng hiện đúng)
+const glabel = (t: Attempt) => (t.total ? znamka(t.correct, t.total).label : String(t.znamka ?? ''))
 const gradeColor = (z?: number) => (z === undefined ? 'bg-ink/40' : z <= 2 ? 'bg-emerald-500' : z === 3 ? 'bg-amber-500' : 'bg-rose-500')
 const dotColor = (p: number) => (p >= 75 ? '#10b981' : p >= 50 ? '#f59e0b' : '#f43f5e')
 
@@ -103,7 +106,7 @@ export function TestHistory({ attempts }: { attempts: Attempt[] }) {
                 <li key={xs[0].lessonId} className="flex items-center gap-2">
                   <span className="min-w-0 flex-1 truncate">{nameOf(xs[0])}</span>
                   <span className="flex items-center gap-0.5">
-                    {xs.slice(-5).map((t, k) => <span key={k} className={`grid size-6 place-items-center rounded-full text-xs font-black text-white ${gradeColor(t.znamka)}`}>{t.znamka}</span>)}
+                    {xs.slice(-5).map((t, k) => <span key={k} className={`grid h-6 min-w-6 place-items-center rounded-full px-1 text-xs font-black text-white ${gradeColor(t.znamka)}`}>{glabel(t)}</span>)}
                   </span>
                   <span className="w-5 text-center">{last < first ? '⬆️' : last > first ? '⬇️' : '·'}</span>
                 </li>
@@ -116,7 +119,7 @@ export function TestHistory({ attempts }: { attempts: Attempt[] }) {
         <ul className="mt-1 grid gap-1 text-sm">
           {(all ? list : list.slice(0, 5)).map((t, k) => (
             <li key={k} className="flex items-center gap-2">
-              <span className={`grid size-8 shrink-0 place-items-center rounded-full font-black text-white ${gradeColor(t.znamka)}`}>{t.znamka}</span>
+              <span className={`grid size-8 shrink-0 place-items-center rounded-full font-black text-white ${gradeColor(t.znamka)}`}>{glabel(t)}</span>
               <span className="min-w-0 flex-1">
                 <span className="block truncate">{nameOf(t)}</span>
                 <span className="text-xs text-ink/60">{t.correct}/{t.total} đúng · {pct(t)}%{LV_VI[t.level] ? ` · ${LV_VI[t.level]}` : ''} · {Math.max(1, Math.round(t.seconds / 60))}{t.minutes ? `/${t.minutes}` : ''} phút</span>
