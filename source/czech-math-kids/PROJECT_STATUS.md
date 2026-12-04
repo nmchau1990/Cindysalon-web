@@ -14,6 +14,7 @@ Cập nhật: 04/12/2026 · Project ID: EDU-001 (thuộc MASTER AI)
 - Sao lưu: workflow n8n „Czech Kids – weekly backup“ (ID SNkTeg6EHEDTC1PU), Chủ nhật 3:00 giờ Praha: hàm cmk_backup_dump → file JSON → email tới cindysalonbeauty@gmail.com, xóa email sao lưu > 90 ngày trong hộp thư gửi. Đã chạy thử thành công.
 - File „Czech Kids - kontrola uloh.xlsx“: 3 064 câu hỏi cho giáo viên Séc rà soát.
 - 2.5.1: đồng hồ bài kiểm tra ghim cuối màn hình, đỏ khi còn < 5 phút.
+- 2.5.2: rà toàn bộ ngân hàng câu hỏi (≈3 600 câu). Chấm ô nhập nhận nhiều cách ghi đúng (Rozlož číslo 3/1/9 hoặc 300/10/9; 2,50 = 2,5; gõ kèm đơn vị; phân số bằng nhau ở lớp 4–5). Sửa ngữ pháp số đếm Séc và vài câu khó hiểu. Thanh giờ đổi màu xanh → vàng → cam → đỏ. Đề kiểm tra/thi thử tránh câu đã ra gần đây (lưu 400 câu/bé trên máy). Test tự động audit.test.ts chặn câu lỗi/mơ hồ.
 
 ### Bản 2.4 (04/12/2026) – báo đã duyệt, giữ màn hình sáng
 - Sếp bấm Lưu quyền → app của gia đình đó hiện popup „🎉 Đã được duyệt“ + nút Tải lại trang. App chỉ kiểm tra (30 giây/lần, khi đang mở trên màn hình) lúc gia đình có yêu cầu chờ duyệt; mở app lần sau cũng hiện thông báo nếu đã được duyệt. Chi phí: gói Supabase miễn phí, không giới hạn số lần gọi; mỗi lần ~1 KB.
