@@ -208,7 +208,7 @@ export function ParentGate({ onOk }: { onOk: () => void }) {
       }
       if (!first) { setFirst(p); setErr(''); return }
       if (first !== p) { setFirst(''); return setErr('Hai lần nhập không khớp, làm lại từ đầu nhé.') }
-      if (cloud) {
+      if (cloud && remote !== 'offline') {
         setBusy(true)
         try { await setFamilyPin(p) } catch { setBusy(false); setFirst(''); return setErr('Không lưu được mã PIN (mất mạng?). Thử lại nhé.') }
         setBusy(false)

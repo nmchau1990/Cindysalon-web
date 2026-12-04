@@ -60,7 +60,7 @@ function ReportsPanel({ onCount }: { onCount: (n: number) => void }) {
         {(['open', 'all'] as const).map((k) => <Btn key={k} tone={show === k ? undefined : 'soft'} onClick={() => setShow(k)}>{k === 'open' ? 'Chưa xử lý' : 'Tất cả'}</Btn>)}
       </div>
       {err && <p className="font-bold text-rose-700">{err}</p>}
-      {!list ? <p>Đang tải…</p> : shown.length === 0 ? <p className="text-ink/60">Không có báo lỗi nào. 🎉</p> : shown.map((r) => {
+      {!list ? (err ? null : <p>Đang tải…</p>) : shown.length === 0 ? <p className="text-ink/60">Không có báo lỗi nào. 🎉</p> : shown.map((r) => {
         const l = lessonById(r.lesson_id)
         return (
           <div key={r.id} className={`rounded-3xl bg-white p-4 shadow ${r.status === 'open' ? 'border-l-8 border-rose-400' : 'opacity-70'}`}>
@@ -168,7 +168,7 @@ export function AdminView() {
       <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Tìm theo tên gia đình hoặc email…" aria-label="Tìm"
         className="mt-4 h-12 w-full rounded-xl border-2 border-ink/15 bg-white px-3 text-base focus:border-[var(--c)] focus:outline-none" />
       {err && <p className="mt-3 font-bold text-rose-700">{err}</p>}
-      {!list ? <p className="mt-6">Đang tải…</p> : (
+      {!list ? (err ? null : <p className="mt-6">Đang tải…</p>) : (
         <div className="mt-4 grid gap-3">
           {shown.map((f) => (
             <button key={f.family_id} onClick={() => setOpen(f)} className="rounded-3xl bg-white p-4 text-left shadow active:scale-[.99]">
