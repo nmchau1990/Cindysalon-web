@@ -2,6 +2,7 @@
 import { useState } from 'react'
 import { LESSONS, SUBJECTS, lessonById } from '../content/curriculum'
 import { ADULT_EXAMS, ADULT_LESSONS, adultExamLessonId } from '../content/adult'
+import { SPEAK_TASKS, WRITE_TASKS } from '../content/adult/produce'
 import type { Attempt } from '../store/progress'
 import { znamka } from '../engine/grade'
 import { isCs, pick, tx, uiLang } from '../i18n'
@@ -10,10 +11,15 @@ const LV_VI: Record<string, string> = { easy: tx('dễ'), medium: tx('trung bìn
 const pct = (t: Attempt) => (t.total ? Math.round((t.correct / t.total) * 100) : 0)
 const date = (at: number) => new Date(at).toLocaleDateString(uiLang() === 'cs' ? 'cs-CZ' : 'vi-VN', { day: 'numeric', month: 'numeric' })
 const dateY = (at: number) => new Date(at).toLocaleDateString(uiLang() === 'cs' ? 'cs-CZ' : 'vi-VN', { day: 'numeric', month: 'numeric', year: '2-digit' })
-const subjOf = (t: Attempt) => (t.lessonId.startsWith('adexam:') || t.lessonId.startsWith('words:') ? 'adult' : t.lessonId.startsWith('all:') ? t.lessonId.split(':')[1] : lessonById(t.lessonId)?.subject ?? 'math')
+const subjOf = (t: Attempt) => (/^(adexam|words|adwrite|adspeak):/.test(t.lessonId) ? 'adult' : t.lessonId.startsWith('all:') ? t.lessonId.split(':')[1] : lessonById(t.lessonId)?.subject ?? 'math')
 const nameOf = (t: Attempt) => {
   if (t.lessonId.startsWith('all:')) return tx('Tổng hợp {0}', SUBJECTS.find((x) => x.id === t.lessonId.split(':')[1])?.[isCs() ? 'cs' : 'vi'] ?? '')
   if (t.lessonId.startsWith('words:')) return t.lessonId === 'words:new' ? 'Từ mới hôm nay' : 'Ôn từ vựng'
+  if (/^ad(write|speak):/.test(t.lessonId)) {
+    const id = t.lessonId.split(':')[1]
+    const w = WRITE_TASKS.find((x) => x.id === id), sp = SPEAK_TASKS.find((x) => x.id === id)
+    return w ? `Viết: ${w.title.vi}` : sp ? `Nói: ${sp.q.vi}` : t.lessonId
+  }
   if (t.lessonId.startsWith('adexam:')) return ADULT_EXAMS.find((e) => adultExamLessonId(e.id) === t.lessonId)?.title.vi ?? t.lessonId
   if (t.lessonId.startsWith('exam:')) {
     const [, id, sub, q] = t.lessonId.split(':')

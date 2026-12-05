@@ -6,6 +6,13 @@ Cập nhật: 05/12/2026 · Project ID: EDU-001 (thuộc MASTER AI)
 
 Địa chỉ: https://cindysalon.at/hoc/ (thư mục /hoc trong repo nmchau1990/Cindysalon-web, GitHub Pages; Google được phép tìm thấy theo ý sếp)
 
+### Bản 2.9.0 (05/12/2026) – Luyện viết, luyện nói, AI chấm (người lớn)
+- Trang người lớn có 2 nút ✍️ Psaní (luyện viết) và 🗣️ Mluvení (luyện nói). Nội dung: src/content/adult/produce.ts – 22 đề viết (A1 6, A2 8, B1 8: có các ý bắt buộc, độ dài, bài mẫu + dịch) và 36 câu nói (12/mức: câu hỏi giám khảo + tình huống, trả lời mẫu 🔊, mẹo). A1 miễn phí, A2–B1 theo quyền allow_adult (guard máy chủ khóa adwrite:/adspeak: mức a2|b1).
+- Viết: ô viết lưu nháp trên máy, đếm từ, tick ý đã viết, xem bài mẫu. Nói: nút 🎤 nhận giọng nói tiếng Séc của trình duyệt (cs-CZ), sửa được bằng tay.
+- 🤖 AI chấm (chỉ tài khoản gia đình): Edge Function cmk-ai-grade (Supabase) gọi Claude Haiku 4.5 bằng secret ANTHROPIC_API_KEY (sếp tự dán trong Supabase → Edge Functions → Secrets). Trả về điểm /100, đạt ≥ 60, ý đủ/thiếu, lỗi + giải thích tiếng Việt, bài đã sửa, mẹo. Chưa có khóa → app báo „chủ app chưa bật AI chấm“.
+- Giới hạn chi phí: hàm cmk_ai_take – 5 lượt/người/ngày, 300 lượt/ngày toàn hệ thống; bảng cmk_ai_uses ghi token mỗi lượt; AI lỗi thì trả lại lượt (cmk_ai_done chỉ service_role gọi được). Đã thử trong giao dịch rollback: lượt 6 bị chặn, người ngoài gia đình bị chặn, người dùng không tự trả lượt được.
+- Scheduled task từ mới hằng ngày: 60 từ/ngày (20/mức), dừng khi kho A1 ≥ 900, A2 ≥ 1 800, B1 ≥ 3 500.
+
 ### Bản 2.8.1 (05/12/2026) – Thi thử A1
 - Đề `adexam:a1` miễn phí: 25 câu (5 từ vựng + 12 ngữ pháp/đọc + 8 nghe) chỉ lấy từ 15 bài A1, 30 phút, đạt ≥ 60 %.
 - Cuối danh sách A1 có thẻ „Thi qua A1“ → „Đã qua A1 ✅ 🏅“ khi đạt.

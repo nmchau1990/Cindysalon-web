@@ -79,3 +79,23 @@ describe('Tiếng Séc người lớn', () => {
     for (const [id, bs] of Object.entries(DAILY_THEORY)) { expect(ids.has(id), id).toBe(true); for (const b of bs) expect(b.cs && b.vi, id).toBeTruthy() }
   })
 })
+
+import { WRITE_TASKS, SPEAK_TASKS, countWords } from './produce'
+describe('luyện viết / nói', () => {
+  it('mã không trùng, bài mẫu đúng độ dài, đủ ý', () => {
+    const ids = [...WRITE_TASKS, ...SPEAK_TASKS].map((t) => t.id)
+    expect(new Set(ids).size).toBe(ids.length)
+    for (const t of WRITE_TASKS) {
+      const n = countWords(t.model.cs)
+      expect(n, t.id + ' ' + n).toBeGreaterThanOrEqual(t.words[0])
+      expect(n, t.id + ' ' + n).toBeLessThanOrEqual(t.words[1])
+      expect(t.points.length).toBeGreaterThanOrEqual(3)
+      expect(t.id.startsWith('w-' + t.level.toLowerCase())).toBe(true)
+    }
+    for (const t of SPEAK_TASKS) expect(t.id.startsWith('s-' + t.level.toLowerCase())).toBe(true)
+    for (const lv of ['A1', 'A2', 'B1']) {
+      expect(WRITE_TASKS.filter((t) => t.level === lv).length).toBeGreaterThanOrEqual(6)
+      expect(SPEAK_TASKS.filter((t) => t.level === lv).length).toBeGreaterThanOrEqual(12)
+    }
+  })
+})

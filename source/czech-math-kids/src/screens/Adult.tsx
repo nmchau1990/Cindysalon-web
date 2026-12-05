@@ -103,7 +103,7 @@ export function AdultForm({ onDone }: { onDone?: () => void }) {
 }
 
 // ---------- Trang chủ người lớn ----------
-export function AdultHome({ student, onLesson, onExam, onWords }: { student: Student; onLesson: (lid: string) => void; onExam: () => void; onWords: (mode: 'new' | 'review', extra?: number) => void }) {
+export function AdultHome({ student, onLesson, onExam, onWords, onProduce }: { student: Student; onLesson: (lid: string) => void; onExam: () => void; onWords: (mode: 'new' | 'review', extra?: number) => void; onProduce: (kind: 'write' | 'speak') => void }) {
   const s = useStore()
   const open = entitlements(s).adult
   useEffect(() => { scrollTo(0, 0) }, [])
@@ -122,6 +122,16 @@ export function AdultHome({ student, onLesson, onExam, onWords }: { student: Stu
         <span className="flex-1"><span className="block text-lg font-black">Zkouška nanečisto</span><span className="block text-sm font-bold text-vi">Thi A1 · A2 (thường trú) · B1 (quốc tịch) · reálie</span></span>
         <span className="text-2xl">›</span>
       </button>
+      <div className="mt-3 grid grid-cols-2 gap-3">
+        <button onClick={() => onProduce('write')} className="flex items-center gap-2 rounded-3xl bg-white p-3 text-left shadow">
+          <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-[var(--cl)] text-2xl">✍️</span>
+          <span><span className="block font-black">Psaní</span><span className="block text-sm font-bold text-vi">Luyện viết</span></span>
+        </button>
+        <button onClick={() => onProduce('speak')} className="flex items-center gap-2 rounded-3xl bg-white p-3 text-left shadow">
+          <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-[var(--cl)] text-2xl">🗣️</span>
+          <span><span className="block font-black">Mluvení</span><span className="block text-sm font-bold text-vi">Luyện nói</span></span>
+        </button>
+      </div>
       <div className="mt-5 grid grid-cols-3 gap-2 rounded-2xl bg-white p-1 shadow" role="tablist">
         {CEFRS.map((c) => (
           <button key={c} role="tab" aria-selected={lv === c} onClick={() => setLv(c)} className={`rounded-xl px-2 py-2 text-center ${lv === c ? 'bg-[var(--c)] text-white' : ''}`}>

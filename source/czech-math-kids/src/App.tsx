@@ -19,6 +19,7 @@ import { findLesson } from './content/exam'
 import { TestRun } from './screens/Test'
 import { AdultExamPage, AdultHome, AdultLesson } from './screens/Adult'
 import { WordSession } from './screens/Words'
+import { ProducePage } from './screens/Produce'
 import { adultById } from './content/adult'
 
 type View =
@@ -28,6 +29,7 @@ type View =
   | { v: 'lesson'; sid: string; lid: string; back?: 'exam' }
   | { v: 'exam'; sid: string }
   | { v: 'aexam'; sid: string }
+  | { v: 'produce'; sid: string; kind: 'write' | 'speak' }
   | { v: 'words'; sid: string; mode: 'new' | 'review'; extra?: number }
   | { v: 'run'; sid: string; lid: string; mode: 'practice' | 'test'; level: Level }
   | { v: 'gate' }
@@ -92,9 +94,11 @@ export default function App() {
   else if (s.mode === 'cloud' && s.students.length === 0) body = <KidsSetup />
   else if (view.v === 'pin' && student) body = <KidPin student={student} onOk={() => go({ v: 'home', sid: student.id })} onCancel={() => go({ v: 'pick' })} />
   else if (student?.grade === 0 && view.v === 'home')
-    body = <>{top(() => go({ v: 'pick' }))}<AdultHome student={student} onLesson={(lid) => go({ v: 'lesson', sid: student.id, lid })} onExam={() => go({ v: 'aexam', sid: student.id })} onWords={(mode, extra) => go({ v: 'words', sid: student.id, mode, extra })} /></>
+    body = <>{top(() => go({ v: 'pick' }))}<AdultHome student={student} onLesson={(lid) => go({ v: 'lesson', sid: student.id, lid })} onExam={() => go({ v: 'aexam', sid: student.id })} onWords={(mode, extra) => go({ v: 'words', sid: student.id, mode, extra })} onProduce={(kind) => go({ v: 'produce', sid: student.id, kind })} /></>
   else if (student?.grade === 0 && view.v === 'words')
     body = <div className="pt-[env(safe-area-inset-top)]"><WordSession key={view.mode + (view.extra ?? '')} student={student} mode={view.mode} extra={view.extra} onExit={() => go({ v: 'home', sid: student.id })} /></div>
+  else if (student?.grade === 0 && view.v === 'produce')
+    body = <>{top(() => go({ v: 'home', sid: student.id }))}<ProducePage key={view.kind} student={student} kind={view.kind} /></>
   else if (student?.grade === 0 && view.v === 'aexam')
     body = <>{top(() => go({ v: 'home', sid: student.id }))}<AdultExamPage student={student} /></>
   else if (student?.grade === 0 && view.v === 'lesson' && adultById(view.lid)) {
