@@ -45,9 +45,11 @@ export function VoiceNotice() {
 // Chữ song ngữ: tiếng Séc to, tiếng Việt nhỏ bên dưới (bật/tắt trong cài đặt)
 // Ẩn tiếng Việt tạm thời (bài kiểm tra / thi thử tiếng Séc của người lớn khi chưa nộp)
 export const HideVi = createContext(false)
+// Luôn hiện tiếng Việt (luyện tập của người lớn), kể cả khi đang bật chế độ chỉ tiếng Séc
+export const ForceVi = createContext(false)
 
 export function T({ bi, big, className = '' }: { bi: Bi; big?: boolean; className?: string }) {
-  const showVi = useStore().showVi && !useContext(HideVi)
+  const showVi = (useStore().showVi || useContext(ForceVi)) && !useContext(HideVi)
   return (
     <span className={`block ${className}`}>
       <span className={`block whitespace-pre-line ${big ? 'text-2xl sm:text-3xl font-extrabold leading-tight' : ''}`}>{bi.cs}</span>
@@ -229,7 +231,7 @@ export const CHOICE_CLS = {
 
 // Đoạn văn đọc hiểu: chữ Séc to, bấm 🔊 để nghe, bản dịch tiếng Việt hiện khi bật CZ+VI
 function Passage({ v }: { v: Extract<Visual, { type: 'text' }> }) {
-  const showVi = useStore().showVi && !useContext(HideVi)
+  const showVi = (useStore().showVi || useContext(ForceVi)) && !useContext(HideVi)
   return (
     <div className="rounded-2xl border-2 border-[var(--c)] bg-[var(--cl)] p-4 text-left">
       <div className="flex items-center gap-2">

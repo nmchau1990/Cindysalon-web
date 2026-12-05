@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from 'react'
 import type { Exercise, Lesson, Level } from '../types'
 import { addMistake } from '../store/mistakes'
-import { WORD_BANK } from '../content/adult/words'
+import { answerVi, wordVi } from '../content/adult/answerVi'
 import { entitlements, recordAttempt, useStore, type State, type Student } from '../store/progress'
 import { findLesson } from '../content/exam'
 import { LESSONS } from '../content/curriculum'
@@ -86,13 +86,6 @@ const answerText = (ex: Exercise) =>
   ex.kind === 'choice' ? ex.answer! : ex.fields!.map((f) => `${f.label ? f.label.cs + ' ' : ''}${f.answer}${f.suffix ? ' ' + f.suffix : ''}`).join(', ')
 const mmss = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`
 
-// nghĩa tiếng Việt của một từ/cụm tiếng Séc (kho từ người lớn) – dùng khi xem lại đáp án
-let WORD_VI: Map<string, string> | null = null
-const wordVi = (cs: string) => {
-  if (!WORD_VI) WORD_VI = new Map(WORD_BANK.map((w) => [w.cs.toLowerCase(), w.vi]))
-  return WORD_VI.get(cs.trim().toLowerCase()) ?? ''
-}
-const answerVi = (ex: Exercise) => (ex.answerVi && ex.answerVi !== ex.answer ? ex.answerVi : ex.kind === 'choice' && ex.answer ? wordVi(ex.answer) : '')
 
 export function TestTab({ lesson, gradeLessons, student }: { lesson: Lesson; gradeLessons: Lesson[]; student: Student }) {
   const [minutes, setMinutes] = useState(15)
