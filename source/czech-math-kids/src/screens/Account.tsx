@@ -5,8 +5,7 @@ import { entitlements, setState, useStore, type Student } from '../store/progres
 import { addStudent, checkPin, createFamily, importLocal, joinFamily, localHasData, requestPasswordReset, signIn, signUp, viError } from '../store/cloud'
 import { CONTACT } from '../config'
 import { Btn, Card, Keypad, LangSwitch } from '../components/ui'
-import { isCs, tx } from '../i18n'
-import { AdultForm } from './Adult'
+import { tx } from '../i18n'
 
 export const AVATARS = ['🦊', '🐼', '🐰', '🐯', '🦁', '🐸', '🐨', '🦄', '🐙', '🐳']
 
@@ -34,22 +33,8 @@ export function Welcome() {
       <div className="text-center">
         <img src="./icon.svg" alt="" className="mx-auto size-24 rounded-3xl shadow-lg" />
         <h1 className="mt-4 text-3xl font-black">Czech Kids</h1>
-        <p className="mt-1 text-ink/70">{isCs() ? tx("Các môn học lớp 1–9 theo chương trình Séc, song ngữ Séc – Việt cho con và bố mẹ.") : 'Học các môn lớp 1–9 theo chương trình Séc cho con, và học – ôn thi tiếng Séc cho bố mẹ. Song ngữ Séc – Việt.'}</p>
+        <p className="mt-1 text-ink/70">{tx("Các môn học lớp 1–9 theo chương trình Séc, song ngữ Séc – Việt cho con và bố mẹ.")}</p>
       </div>
-      {!isCs() && (
-        <div className="mt-5 grid gap-3">
-          <div className="flex items-start gap-3 rounded-3xl bg-white p-4 shadow">
-            <span className="w-10 shrink-0 text-center text-3xl leading-none">🧒</span>
-            <div className="min-w-0"><div className="font-black">Cho các con · lớp 1–9</div>
-              <div className="text-[15px] text-ink/75">Toán, tiếng Séc, tự nhiên – xã hội, tiếng Anh, tiếng Đức… theo chương trình trường Séc. Có bài tập, kiểm tra chấm điểm kiểu Séc, ôn thi vào gymnázium / cấp 3, hướng dẫn bằng tiếng Việt cho bố mẹ.</div></div>
-          </div>
-          <div className="flex items-start gap-3 rounded-3xl bg-white p-4 shadow">
-            <span className="w-10 shrink-0 text-center text-3xl leading-none">🇨🇿</span>
-            <div className="min-w-0"><div className="font-black">Cho người lớn · tiếng Séc A1–B2</div>
-              <div className="text-[15px] text-ink/75">Học từ đầu đến nâng cao, giải thích bằng tiếng Việt. Ôn thi <b>thường trú (A2)</b>, <b>quốc tịch (B1 + reálie)</b> và <b>B2</b> với đề thi thử có giờ. Mỗi ngày từ mới và ôn tập, luyện nghe – viết – nói, luyện phát âm, AI chấm bài và thi nói thử với AI giám khảo.</div></div>
-          </div>
-        </div>
-      )}
       {notice && <p className="mt-4 rounded-2xl bg-amber-100 p-3 text-center font-bold text-amber-900">{notice}</p>}
       <div className="mt-8 grid gap-3">
         <Btn onClick={() => setView('login')}>{tx("Đăng nhập")}</Btn>
@@ -63,7 +48,6 @@ export function Welcome() {
           <li>{tx("Điểm số đồng bộ giữa điện thoại, iPad và máy tính.")}</li>
           <li>{tx("Mỗi gia đình chỉ thấy dữ liệu của nhà mình.")}</li>
           <li>{tx("Mỗi tài khoản gia đình dùng cho 1 bé, lớp 1–5. Thêm bé, mở lớp 6–9 và phần ôn thi gymnázium cần chủ app duyệt (gửi yêu cầu ngay trong app).")}</li>
-          {!isCs() && <li>Tiếng Séc người lớn: mỗi gia đình tối đa 4 người lớn, bài học A1 và A2 miễn phí (thi thử A1 cũng miễn phí); B1–B2, đề thi thử A2–B2 và AI chấm cần chủ app mở.</li>}
           <li>{tx("Người quản lý app có thể xem số liệu học tập (tên gọi, lớp, điểm) để hỗ trợ và cải thiện bài học – không sửa, không chia sẻ cho ai.")}</li>
         </ul>
         <button onClick={() => setState((x) => ({ ...x, overlay: 'privacy' }))} className="mt-3 font-bold text-[var(--cd)] underline">{tx("🔐 Chính sách quyền riêng tư · Ochrana osobních údajů")}</button>
@@ -239,7 +223,6 @@ export function KidsSetup() {
       <Card className="mt-4">
         <StudentForm />
       </Card>
-      {!isCs() && <Card className="tone-0 mt-4"><p className="mb-3 text-ink/70">{tx('Chỉ muốn học tiếng Séc cho người lớn? Thêm hồ sơ người học ở đây:')}</p><AdultForm /></Card>}
     </Shell>
   )
 }

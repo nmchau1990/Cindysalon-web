@@ -117,24 +117,16 @@ export const germanVoice = () => {
   return de.find((v) => /de-de/i.test(v.lang.replace('_', '-')) && v.localService) ?? de.find((v) => /de-de/i.test(v.lang.replace('_', '-'))) ?? de[0] ?? null
 }
 
-export type SpeakResult = 'ok' | 'novoice' | 'unsupported' | 'inapp' | 'silent'
+export type SpeakResult = 'ok' | 'novoice' | 'unsupported'
 
-// Trình duyệt bên trong Messenger / Facebook / Instagram / Zalo thường không phát được giọng đọc
-export const inAppBrowser = () => typeof navigator !== 'undefined' && /FBAN|FBAV|FB_IAB|FBIOS|Messenger|Instagram|Zalo|Line\//i.test(navigator.userAgent)
-
-export const speakCs = (text: string, lang: 'cs' | 'en' | 'de' = 'cs', onSilent?: () => void): SpeakResult => {
-  if (typeof speechSynthesis === 'undefined') return inAppBrowser() ? 'inapp' : 'unsupported'
+export const speakCs = (text: string, lang: 'cs' | 'en' | 'de' = 'cs'): SpeakResult => {
+  if (typeof speechSynthesis === 'undefined') return 'unsupported'
   const voice = lang === 'en' ? englishVoice() : lang === 'de' ? germanVoice() : czechVoice()
-  // máy không liệt kê giọng nào (hay gặp trong trình duyệt của app khác) → vẫn thử đọc theo mã ngôn ngữ
-  if (!voice && voices.length > 0) return inAppBrowser() ? 'inapp' : 'novoice'
+  if (!voice) return 'novoice'
   const u = new SpeechSynthesisUtterance(lang !== 'cs' ? text.replace(/\u00a0/g, ' ') : toSpoken(text))
-  if (voice) { u.voice = voice; u.lang = voice.lang } else u.lang = lang === 'en' ? 'en-GB' : lang === 'de' ? 'de-DE' : 'cs-CZ'
+  u.voice = voice
+  u.lang = voice.lang
   u.rate = 0.85
-  // không phát ra tiếng sau 2,5 giây → báo cho người dùng cách xử lý
-  let started = false
-  u.onstart = () => { started = true }
-  u.onend = () => { started = true }
-  if (onSilent) setTimeout(() => { if (!started) onSilent() }, 2500)
   // Safari trên iPhone hay bỏ câu nếu gọi speak ngay sau cancel → chờ một nhịp
   if (speechSynthesis.speaking || speechSynthesis.pending) {
     speechSynthesis.cancel()

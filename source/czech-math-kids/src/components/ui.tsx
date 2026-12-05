@@ -1,12 +1,12 @@
-import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
-import { inAppBrowser, speakCs } from '../engine/speech'
+import { useEffect, useState, type ReactNode } from 'react'
+import { speakCs } from '../engine/speech'
 import type { Bi, Visual } from '../types'
 import { useStore } from '../store/progress'
 import { setLang, tx, uiLang } from '../i18n'
 
 // Đọc to bằng giọng tiếng Séc. Nếu máy thiếu giọng Séc → hiện hướng dẫn cài.
 export const say = (text: string, quiet = false, lang: 'cs' | 'en' | 'de' = 'cs') => {
-  const r = speakCs(text, lang, quiet ? undefined : () => dispatchEvent(new CustomEvent('cmk-voice', { detail: inAppBrowser() ? 'inapp' : 'silent' })))
+  const r = speakCs(text, lang)
   if (r !== 'ok' && !quiet) dispatchEvent(new CustomEvent('cmk-voice', { detail: r }))
   return r
 }
@@ -27,20 +27,8 @@ export function VoiceNotice() {
   if (!r) return null
   return (
     <div className="fixed inset-x-3 bottom-[max(12px,env(safe-area-inset-bottom))] z-50 mx-auto max-w-lg rounded-3xl bg-ink p-5 text-white shadow-2xl pop" role="dialog">
-      <div className="text-lg font-black">{r === 'inapp' ? '🔇 Đang mở trong Messenger / Facebook' : r === 'silent' ? '🔇 Không nghe thấy tiếng?' : tx("🔇 Máy chưa có giọng đọc tiếng Séc")}</div>
-      {r === 'inapp' ? (
-        <ol className="mt-2 list-decimal space-y-1 pl-5">
-          <li>Trình duyệt bên trong Messenger, Facebook, Zalo… không phát được giọng đọc.</li>
-          <li>Bấm <b>⋯</b> (góc trên bên phải) → <b>Mở bằng trình duyệt</b> / <b>Mở trong Safari</b> (Android: <b>Chrome</b>).</li>
-          <li>Đăng nhập lại một lần. Nên bấm <b>Chia sẻ → Thêm vào MH chính</b> để lần sau mở thẳng app.</li>
-        </ol>
-      ) : r === 'silent' ? (
-        <ol className="mt-2 list-decimal space-y-1 pl-5">
-          <li>Tăng âm lượng; iPhone: gạt nút bên hông ra khỏi chế độ <b>im lặng</b>.</li>
-          <li>Mở app bằng <b>Safari</b> (iPhone) hoặc <b>Chrome</b> (Android), không mở trong Messenger/Facebook.</li>
-          <li>Nếu vẫn im: Cài đặt → Trợ năng → Nội dung được đọc → Giọng nói → <b>Tiếng Séc</b> → tải giọng <b>Zuzana</b>, rồi tắt hẳn app và mở lại.</li>
-        </ol>
-      ) : r === 'unsupported' ? (
+      <div className="text-lg font-black">{tx("🔇 Máy chưa có giọng đọc tiếng Séc")}</div>
+      {r === 'unsupported' ? (
         <p className="mt-2">{tx("Trình duyệt này không hỗ trợ đọc to. Hãy mở app bằng Safari (iPhone/iPad) hoặc Chrome.")}</p>
       ) : (
         <ol className="mt-2 list-decimal space-y-1 pl-5">
@@ -55,13 +43,8 @@ export function VoiceNotice() {
 }
 
 // Chữ song ngữ: tiếng Séc to, tiếng Việt nhỏ bên dưới (bật/tắt trong cài đặt)
-// Ẩn tiếng Việt tạm thời (bài kiểm tra / thi thử tiếng Séc của người lớn khi chưa nộp)
-export const HideVi = createContext(false)
-// Luôn hiện tiếng Việt (luyện tập của người lớn), kể cả khi đang bật chế độ chỉ tiếng Séc
-export const ForceVi = createContext(false)
-
 export function T({ bi, big, className = '' }: { bi: Bi; big?: boolean; className?: string }) {
-  const showVi = (useStore().showVi || useContext(ForceVi)) && !useContext(HideVi)
+  const { showVi } = useStore()
   return (
     <span className={`block ${className}`}>
       <span className={`block whitespace-pre-line ${big ? 'text-2xl sm:text-3xl font-extrabold leading-tight' : ''}`}>{bi.cs}</span>
@@ -243,7 +226,7 @@ export const CHOICE_CLS = {
 
 // Đoạn văn đọc hiểu: chữ Séc to, bấm 🔊 để nghe, bản dịch tiếng Việt hiện khi bật CZ+VI
 function Passage({ v }: { v: Extract<Visual, { type: 'text' }> }) {
-  const showVi = (useStore().showVi || useContext(ForceVi)) && !useContext(HideVi)
+  const { showVi } = useStore()
   return (
     <div className="rounded-2xl border-2 border-[var(--c)] bg-[var(--cl)] p-4 text-left">
       <div className="flex items-center gap-2">

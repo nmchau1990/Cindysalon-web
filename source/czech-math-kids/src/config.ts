@@ -10,7 +10,7 @@ export const PAYMENT = {
   iban: '', // ví dụ 'CZ6508000000192000145399'
   accountLabel: '', // số tài khoản dạng Séc để hiện cho phụ huynh, ví dụ '19-2000145399/0800'
   accountName: '', // tên chủ tài khoản
-  prices: { student: 0, exam: 0, upper: 0, adult: 0, ai: 0 }, // Kč, ví dụ { student: 290, exam: 490, upper: 390 }
+  prices: { student: 0, exam: 0, upper: 0 }, // Kč, ví dụ { student: 290, exam: 490, upper: 390 }
   period: 'một lần', // ví dụ 'một năm học'
 }
 
