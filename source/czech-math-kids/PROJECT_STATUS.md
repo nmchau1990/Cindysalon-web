@@ -6,6 +6,13 @@ Cập nhật: 05/12/2026 · Project ID: EDU-001 (thuộc MASTER AI)
 
 Địa chỉ: https://cindysalon.at/hoc/ (thư mục /hoc trong repo nmchau1990/Cindysalon-web, GitHub Pages; Google được phép tìm thấy theo ý sếp)
 
+### Bản 2.7.0 (05/12/2026) – Tiếng Séc người lớn: đủ chương trình A1–B1
+- Bám khung chính thức: sylabus khóa chuẩn bị thi A2 của NPI ČR (17 khối chủ đề + ngữ pháp) và 30 chủ đề của Databanka testových úloh z českých reálií.
+- 57 bài (~6 000 câu): A1 15 bài, A2 20 bài (thêm: số nhiều, cách 2, cách 7 + kde/kam, số thứ tự – ngày tháng – cách 5, mệnh lệnh – dịch vụ, cách 2 số nhiều – mua sắm, so sánh – đi lại, cách 3, đại từ – cơ quan, ngày lễ – lời chúc), B1 15 bài (thêm: bị động, động từ + giới từ, số đếm biến cách, lời nói gián tiếp, động từ chuyển động, y tế – an sinh, pháp luật – người tiêu dùng, CV – phỏng vấn) + 7 bài reálie theo 30 chủ đề (thay bài reálie cũ czb1-realie).
+- Mỗi bài có thêm: bảng ngữ pháp (111 bảng), hội thoại mẫu có 🔊 từng câu và cả đoạn (57), bài đọc có bản dịch + câu hỏi tự chấm (57). Câu đọc hiểu cũng vào bài luyện, kiểm tra và đề thi thử.
+- Đề thi thử reálie lấy câu rải đều 7 bài (giống đề thật 1 câu/chủ đề).
+- File: src/content/adult/ a1b.ts, a2b.ts, a2c.ts, b1b.ts, realie.ts (7 bài), enrich-a1/a2/b1.ts (phần học thêm cho 28 bài cũ), engine.ts (định dạng # table / # dialog / # read / # readvi / # rq). Test adult.test.ts kiểm tra ≥ 100 câu/bài, bảng đủ cột, hội thoại, bài đọc.
+
 ### Bản 2.6.0 (05/12/2026) – Tiếng Séc cho người lớn (A1–B1)
 - Màn hình chọn người học có khối „🇨🇿 Tiếng Séc cho người lớn“: thêm hồ sơ người lớn (bố, mẹ, ông bà; tối đa 4/gia đình, KHÔNG tính vào số bé). Trên máy chủ: grade = 0, trigger cmk_students_guard (limit_adults, adult_profile).
 - 3 trình độ, 28 bài, ~3 000 câu: A1 (10 bài, miễn phí), A2 – thi thường trú (10 bài: cách 4, cách 6, quá khứ, tương lai, muset/moct…, bác sĩ, cơ quan/OAMP, thuê nhà, công việc, trường của con), B1 – thi quốc tịch (7 bài ngữ pháp/viết thư/kinh doanh–thuế/xã hội + bài České reálie ~95 câu).

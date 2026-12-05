@@ -33,6 +33,13 @@ describe('Tiếng Séc người lớn', () => {
         expect(wrong.length, tag).toBeGreaterThanOrEqual(2)
         expect(wrong, tag).not.toContain(a)
       }
+      // phần học thêm: bảng đủ cột, hội thoại có người nói, bài đọc có câu hỏi hợp lệ
+      for (const t of d.tables) { expect(t.rows.length, t.title).toBeGreaterThanOrEqual(2); for (const r of t.rows) expect(r.length, `${t.title}: ${r.join('|')}`).toBe(t.rows[0].length) }
+      for (const g of d.dialogs) for (const ln of g.lines) expect(ln.who && ln.cs && ln.vi, `${g.title}: ${ln.cs}`).toBeTruthy()
+      for (const r of d.readings) {
+        expect(r.cs && r.vi && r.qs.length >= 2, r.title).toBeTruthy()
+        for (const [q, qv, a, wrong, ev] of r.qs) { expect(q && qv && a && ev, q).toBeTruthy(); expect(wrong, q).not.toContain(a); expect(wrong.length, q).toBeGreaterThanOrEqual(2) }
+      }
       const rnd = seeded(7)
       for (const lv of ['easy', 'medium', 'hard'] as const)
         for (let i = 0; i < 60; i++) {
@@ -42,6 +49,14 @@ describe('Tiếng Séc người lớn', () => {
           expect(ex.choices!.length).toBeGreaterThanOrEqual(3)
         }
     })
+
+  it('mỗi bài có bảng ngữ pháp, hội thoại và bài đọc', () => {
+    for (const l of ADULT_LESSONS) {
+      expect(l.data.tables.length, l.id).toBeGreaterThanOrEqual(1)
+      expect(l.data.dialogs.length, l.id).toBeGreaterThanOrEqual(1)
+      expect(l.data.readings.length, l.id).toBeGreaterThanOrEqual(1)
+    }
+  })
 
   it('đề thi thử đủ câu, không trùng', () => {
     for (const [id, n] of [['a2', 30], ['b1', 35], ['realie', 30]] as const) {

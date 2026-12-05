@@ -2,7 +2,7 @@
 // Dành cho người Việt nên chữ giao diện viết thẳng tiếng Việt (khu này ẩn khi app chạy giao diện tiếng Séc).
 import { useState, type FormEvent } from 'react'
 import type { Level } from '../types'
-import { ADULT, ADULT_EXAMS, CEFRS, LEVEL_INFO, adultExamLessonId, adultFree, buildAdultExam, type AdultExamId, type AdultLessonT, type Cefr } from '../content/adult'
+import { ADULT, ADULT_EXAMS, CEFRS, LEVEL_INFO, adultExamLessonId, adultFree, buildAdultExam, isRealie, type AdultExamId, type AdultLessonT, type Cefr } from '../content/adult'
 import { MAX_ADULTS, adults, entitlements, lessonStats, mine, setState, stars, streak, useStore, type Student } from '../store/progress'
 import { addStudent, viError } from '../store/cloud'
 import { exKey, loadRecent, rememberQuestions } from '../engine/recent'
@@ -130,11 +130,13 @@ export function AdultHome({ student, onLesson, onExam }: { student: Student; onL
         {ADULT[lv].map((l, k) => {
           const st = lessonStats(s, student.id, l.id)
           const ok = st.bestTest >= 0.75
-          return (
-            <button key={l.id} onClick={() => onLesson(l.id)} className="flex items-center gap-3 rounded-3xl bg-white p-3 text-left shadow">
+          const head = isRealie(l.id) && !isRealie(ADULT[lv][k - 1]?.id ?? '')
+          return (<div key={l.id} className="grid gap-3">
+            {head && <div className="mt-4 rounded-2xl bg-[var(--cl)] p-3"><div className="text-lg font-black">📜 České reálie</div><div className="text-[16px]">Bài thi kiến thức về Séc khi xin quốc tịch: 30 câu, mỗi chủ đề 1 câu, 30 phút. 7 bài dưới đây bao đủ 30 chủ đề.</div></div>}
+            <button onClick={() => onLesson(l.id)} className="flex items-center gap-3 rounded-3xl bg-white p-3 text-left shadow">
               <span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-[var(--cl)] text-3xl">{l.icon}</span>
               <span className="min-w-0 flex-1">
-                <span className="block text-sm font-bold text-ink/50">{lv} · Bài {k + 1}</span>
+                <span className="block text-sm font-bold text-ink/50">{isRealie(l.id) ? 'Reálie' : `${lv} · Bài ${k + 1}`}</span>
                 <span className="block text-lg font-black leading-tight">{l.title.cs}</span>
                 <span className="block text-[16px] leading-snug text-vi">{l.title.vi}</span>
               </span>
@@ -142,7 +144,7 @@ export function AdultHome({ student, onLesson, onExam }: { student: Student; onL
                 {locked ? '🔒' : ok ? '✅' : st.sessions ? `${Math.round(st.acc * 100)} %` : ''}
               </span>
             </button>
-          )
+          </div>)
         })}
       </div>
     </div>
@@ -188,6 +190,41 @@ export function AdultLesson({ lesson, student, onStart }: { lesson: AdultLessonT
               ))}
             </div>
           </Card>
+          {d.tables.map((t, k) => (
+            <Card key={`t${k}`}>
+              <div className="text-sm font-black uppercase tracking-wide text-[var(--cd)]">📊 {t.title}</div>
+              <div className="-mx-2 mt-2 overflow-x-auto px-2">
+                <table className={`w-full border-collapse text-left text-[16px] ${t.rows[0].length > 4 ? 'min-w-max' : ''}`} lang="cs">
+                  <thead><tr>{t.rows[0].map((c, j) => <th key={j} className="border-b-2 border-[var(--c)] px-2 py-1.5 font-black">{c}</th>)}</tr></thead>
+                  <tbody>{t.rows.slice(1).map((r, i) => (
+                    <tr key={i} className="odd:bg-[var(--cl)]/60">{r.map((c, j) => <td key={j} className={`px-2 py-1.5 align-top ${j === 0 ? 'font-bold' : ''}`}>{c}</td>)}</tr>
+                  ))}</tbody>
+                </table>
+              </div>
+            </Card>
+          ))}
+          {d.dialogs.map((g, k) => (
+            <Card key={`d${k}`}>
+              <div className="flex items-center gap-2">
+                <div className="flex-1 text-sm font-black uppercase tracking-wide text-[var(--cd)]">💬 Hội thoại: {g.title}</div>
+                <SpeakBtn text={g.lines.map((l) => l.cs).join(' ')} className="size-10! text-lg" />
+              </div>
+              <ul className="mt-3 grid gap-2">{g.lines.map((ln, i) => {
+                const right = ln.who !== g.lines[0].who
+                return (
+                  <li key={i} className={`flex items-start gap-2 ${right ? 'flex-row-reverse text-right' : ''}`}>
+                    <div className={`max-w-[85%] rounded-2xl p-3 ${right ? 'bg-[var(--c)] text-white' : 'bg-[var(--cl)]'}`}>
+                      <div className="text-xs font-black opacity-70">{ln.who}</div>
+                      <div className="text-[17px] font-bold" lang="cs">{ln.cs}</div>
+                      <div className="text-[15px] opacity-80">{ln.vi}</div>
+                    </div>
+                    <SpeakBtn text={ln.cs} className="size-9! shrink-0 text-base" />
+                  </li>
+                )
+              })}</ul>
+            </Card>
+          ))}
+          {d.readings.map((r, k) => <ReadingCard key={`r${k}`} r={r} />)}
           {lesson.remember && (
             <div className="rounded-3xl border-4 border-amber-300 bg-amber-50 p-5">
               <div className="font-black text-amber-700">⭐ Zapamatujte si · Ghi nhớ</div>
@@ -251,6 +288,37 @@ export function AdultLesson({ lesson, student, onStart }: { lesson: AdultLessonT
         </div>
       )}
     </div>
+  )
+}
+
+function ReadingCard({ r }: { r: AdultLessonT['data']['readings'][number] }) {
+  const [vi, setVi] = useState(false)
+  const [ans, setAns] = useState<Record<number, string>>({})
+  return (
+    <Card>
+      <div className="flex items-center gap-2">
+        <div className="flex-1 text-sm font-black uppercase tracking-wide text-[var(--cd)]">📄 Bài đọc: {r.title}</div>
+        <SpeakBtn text={r.cs} className="size-10! text-lg" />
+      </div>
+      <p className="mt-2 rounded-2xl bg-[var(--cl)] p-3 text-[18px] leading-relaxed" lang="cs">{r.cs}</p>
+      <button onClick={() => setVi(!vi)} className="mt-2 text-sm font-bold text-[var(--cd)] underline">{vi ? 'Ẩn bản dịch' : '🇻🇳 Xem bản dịch'}</button>
+      {vi && <p className="mt-1 text-[16px] text-ink/80">{r.vi}</p>}
+      <ol className="mt-3 grid gap-3">{r.qs.map(([q, qv, a, wrong, ev], i) => {
+        const picked = ans[i]
+        const opts = [a, ...wrong].sort()
+        return (
+          <li key={i}>
+            <div className="font-bold" lang="cs">{i + 1}. {q}</div>
+            <div className="text-sm text-ink/60">{qv}</div>
+            <div className="mt-1 flex flex-wrap gap-2">{opts.map((o) => (
+              <button key={o} onClick={() => setAns({ ...ans, [i]: o })}
+                className={`rounded-xl border-2 px-3 py-1.5 text-left font-bold ${picked === o ? (o === a ? 'border-emerald-500 bg-emerald-50' : 'border-rose-400 bg-rose-50') : 'border-ink/10'}`}>{o}</button>
+            ))}</div>
+            {picked && <div className={`mt-1 text-sm font-bold ${picked === a ? 'text-emerald-700' : 'text-rose-700'}`}>{picked === a ? '✅ Đúng. ' : '❌ Chưa đúng. '}{ev}</div>}
+          </li>
+        )
+      })}</ol>
+    </Card>
   )
 }
 

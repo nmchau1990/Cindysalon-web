@@ -5,13 +5,23 @@ import { exKey } from '../../engine/recent'
 import { A1 } from './a1'
 import { A2 } from './a2'
 import { B1 } from './b1'
-import { REALIE } from './realie'
+import { A1B } from './a1b'
+import { A2B } from './a2b'
+import { A2C } from './a2c'
+import { B1B } from './b1b'
+import { REALIE_LESSONS } from './realie'
 import type { Cefr } from './engine'
 export { CEFRS, type Cefr, adultCount } from './engine'
 
 export type AdultLessonT = (typeof A1)[number]
-export const ADULT: Record<Cefr, AdultLessonT[]> = { A1, A2, B1: [...B1, REALIE] }
-export const ADULT_LESSONS: AdultLessonT[] = [...A1, ...A2, ...B1, REALIE]
+// thứ tự bài theo giáo trình (sylabus NPI ČR cho A2; B1 theo độ khó ngữ pháp)
+const order = <T extends { id: string }>(all: T[], ids: string[]) => ids.map((id) => { const l = all.find((x) => x.id === id); if (!l) throw new Error(id); return l })
+const A1ALL = order([...A1, ...A1B], ['cza1-hello', 'cza1-sounds', 'cza1-numbers', 'cza1-family', 'cza1-adj', 'cza1-time', 'cza1-day', 'cza1-verbs', 'cza1-shop', 'cza1-clothes', 'cza1-weather', 'cza1-home', 'cza1-city', 'cza1-free', 'cza1-forms'])
+const A2ALL = order([...A2, ...A2B, ...A2C], ['cza2-akuz', 'cza2-past', 'cza2-plural', 'cza2-future', 'cza2-genitiv', 'cza2-lokal', 'cza2-instr', 'cza2-dates', 'cza2-doctor', 'cza2-modal', 'cza2-services', 'cza2-shopping', 'cza2-travel', 'cza2-work', 'cza2-dativ', 'cza2-school', 'cza2-pronouns', 'cza2-office', 'cza2-housing', 'cza2-holidays'])
+const B1ALL = order([...B1, ...B1B], ['czb1-cases', 'czb1-aspect', 'czb1-verbsprep', 'czb1-cond', 'czb1-conj', 'czb1-speech', 'czb1-passive', 'czb1-numerals', 'czb1-motion', 'czb1-letter', 'czb1-career', 'czb1-business', 'czb1-health', 'czb1-law', 'czb1-society'])
+export const ADULT: Record<Cefr, AdultLessonT[]> = { A1: A1ALL, A2: A2ALL, B1: [...B1ALL, ...REALIE_LESSONS] }
+export const ADULT_LESSONS: AdultLessonT[] = [...A1ALL, ...A2ALL, ...B1ALL, ...REALIE_LESSONS]
+export const isRealie = (id: string) => id.startsWith('czb1-r-')
 export const adultById = (id: string) => ADULT_LESSONS.find((l) => l.id === id)
 
 export const LEVEL_INFO: Record<Cefr, { icon: string; cs: string; vi: string; note: string }> = {
@@ -56,13 +66,17 @@ const draw = (pool: Lesson[], n: number, ok: (ex: Exercise) => boolean, levels: 
 
 export const buildAdultExam = (id: AdultExamId, avoid: Set<string> = new Set()): Q[] => {
   const seen = new Set<string>()
-  if (id === 'realie') return draw([REALIE], 30, (e) => !isVocab(e) && !isListen(e), ['easy', 'medium', 'hard', 'medium'], avoid, seen)
+  if (id === 'realie') {
+    // như đề thật: câu rải đều các chủ đề (7 bài × 4–5 câu)
+    const per = [5, 4, 4, 5, 4, 5, 3]
+    return REALIE_LESSONS.flatMap((l, i) => draw([l], per[i], (e) => !isVocab(e) && !isListen(e) && !e.skill.endsWith('-read'), ['easy', 'medium', 'hard', 'medium'], avoid, seen))
+  }
   if (id === 'a2') {
-    const read = draw([...A2, ...A2, ...A1], 20, (e) => !isListen(e), ['medium', 'hard'], avoid, seen)
-    const hear = draw([...A2, ...A1], 10, isListen, ['medium', 'hard'], avoid, seen)
+    const read = draw([...A2ALL, ...A2ALL, ...A1ALL], 20, (e) => !isListen(e), ['medium', 'hard'], avoid, seen)
+    const hear = draw([...A2ALL, ...A1ALL], 10, isListen, ['medium', 'hard'], avoid, seen)
     return [...shuffle(Math.random, read), ...hear]
   }
-  const read = draw([...B1, ...B1, ...A2], 25, (e) => !isListen(e), ['medium', 'hard', 'hard'], avoid, seen)
-  const hear = draw([...B1, ...A2], 10, isListen, ['medium', 'hard'], avoid, seen)
+  const read = draw([...B1ALL, ...B1ALL, ...A2ALL], 25, (e) => !isListen(e), ['medium', 'hard', 'hard'], avoid, seen)
+  const hear = draw([...B1ALL, ...A2ALL], 10, isListen, ['medium', 'hard'], avoid, seen)
   return [...shuffle(Math.random, read), ...hear]
 }
