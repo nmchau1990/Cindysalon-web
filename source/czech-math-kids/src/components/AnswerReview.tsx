@@ -33,18 +33,26 @@ export function AnswerReview({ ex, lessonId, picked, right }: { ex: Exercise; le
   const blank = parts.length === 2
   const pv = picked ? wordVi(picked) : ''
   const why = !ex.transcript && ex.explain.vi && ex.explain.vi !== ex.explain.cs ? ex.explain.vi : ''
-  const rule = ruleFor(ex, lessonId)
+  // bài nghe / đọc hiểu là hỏi nội dung, không gắn quy tắc ngữ pháp (tránh bắt nhầm)
+  const rule = /-(listen|read)$/.test(ex.skill) ? null : ruleFor(ex, lessonId)
+  // câu hỏi + bản dịch (bỏ phần hướng dẫn „Bấm nghe, rồi trả lời:“)
+  const qcs = ex.prompt.cs.replace(/^[🎧📄]\s*/u, '')
+  const qvi = (ex.prompt.vi ?? '').replace(/^.*?trả lời:\s*/u, '').replace(/^[🎧📄]\s*/u, '')
   const Box = ({ ok, children }: { ok: boolean; children: string }) => (
     <span className={`mx-1 inline-block rounded-md border-2 px-1.5 font-black ${ok ? 'border-emerald-600 text-emerald-700' : 'border-rose-500 text-rose-600'}`}>{children}</span>
   )
   return (
     <div className="grid gap-2 text-[17px] leading-relaxed">
+      {!blank && qvi && qvi !== qcs && (
+        <div className="rounded-xl bg-white/80 p-2"><b>❓ Câu hỏi:</b> {qcs}<div className="text-vi">{qvi}</div></div>
+      )}
       {blank ? (
         <div className="text-[19px]">
           {parts[0]}
           {!right && picked && <><Box ok={false}>{picked}</Box><span className="text-rose-600">✘</span></>}
           <Box ok>{ex.answer}</Box>{right && <span className="text-emerald-600">✔</span>}
           {parts[1]}
+          {qvi && qvi !== qcs && <div className="text-[16px] text-vi">{qvi}</div>}
         </div>
       ) : (
         <div>
@@ -58,13 +66,13 @@ export function AnswerReview({ ex, lessonId, picked, right }: { ex: Exercise; le
           {ex.transcript.vi && <div className="text-vi">{ex.transcript.vi}</div>}
         </div>
       )}
-      <div className="border-l-4 border-ink/70 bg-white/80 py-2 pl-3 pr-2">
+      {(!right || avi || why || rule) && <div className="border-l-4 border-ink/70 bg-white/80 py-2 pl-3 pr-2">
         {!right && <div className="font-black text-emerald-700">Đáp án đúng: {ex.answer}{avi && <span className="font-bold"> – {avi}</span>}</div>}
         {right && avi && <div className="font-bold text-emerald-700">{ex.answer} – {avi}</div>}
         {!right && picked && pv && <div className="text-rose-700">„{picked}“ nghĩa là: {pv}</div>}
         {why && <div>▸ {why}</div>}
         {rule && <div className="mt-1">▸ <b>{rule.cs}</b><div className="text-[16px] text-ink/80">{rule.vi}</div></div>}
-      </div>
+      </div>}
     </div>
   )
 }

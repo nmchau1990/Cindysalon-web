@@ -3,7 +3,7 @@ import type { Exercise, Lesson, Level } from '../types'
 import { BADGES, recordAttempt, useStore, type Student } from '../store/progress'
 import { fieldOk, shuffle } from '../engine/util'
 import { ReportBtn } from './Report'
-import { Bar, Btn, Card, ForceVi, Keypad, SpeakBtn, T, VisualView, choiceLen, say } from '../components/ui'
+import { Bar, Btn, Card, ForceVi, HideVi, Keypad, SpeakBtn, T, VisualView, choiceLen, say } from '../components/ui'
 import { wordVi } from '../content/adult/answerVi'
 import { AnswerReview } from '../components/AnswerReview'
 import { tx } from '../i18n'
@@ -187,6 +187,7 @@ export function Practice({ student, lesson, mode, startLevel, onExit, count }: {
   const adult = student.grade === 0
   return (
     <ForceVi.Provider value={adult}>
+    <HideVi.Provider value={adult && phase !== 'ok' && phase !== 'reveal'}>
     <div className="mx-auto max-w-2xl px-4 pb-10">
       <div className="flex items-center gap-3 py-3">
         <button onClick={onExit} className="size-11 rounded-full bg-white text-xl shadow" aria-label="Zpět">✕</button>
@@ -288,6 +289,7 @@ export function Practice({ student, lesson, mode, startLevel, onExit, count }: {
         )}
       </div>
     </div>
+    </HideVi.Provider>
     </ForceVi.Provider>
   )
 }
