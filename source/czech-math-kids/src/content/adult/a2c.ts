@@ -72,11 +72,11 @@ E-shop: „Zboží můžete vrátit do 14 dnů bez udání důvodu.“ znamená�
 „Zásilka je připravena k vyzvednutí, úložní doba 7 dní.“ | Bạn phải… | đến lấy hàng trong 7 ngày | đợi 7 ngày nữa; trả tiền trong 7 ngày | úložní doba = thời gian giữ hàng.
 Doplňte: V supermarketu je mnoho ___. (regál) | Siêu thị có nhiều kệ hàng. | regálů | regály; regál | mnoho + 2 pl.
 # listen
-Prosím deset deka šunky a šest rohlíků. | Kolik rohlíků chce? | Muốn mấy bánh mì que? | šest | deset; dva | šest rohlíků.
-Kilo jablek stojí třicet devět korun. | Kolik stojí kilo jablek? | 1 kí táo giá bao nhiêu? | 39 Kč | 93 Kč; 30 Kč | třicet devět.
-Vaše zásilka bude doručena zítra mezi desátou a dvanáctou. | Kdy přijde zásilka? | Khi nào hàng đến? | zítra 10–12 | dnes 10–12; zítra 12–14 | mezi desátou a dvanáctou.
-Tuhle bundu vám vyměníme jen s účtenkou. | Co je potřeba k výměně? | Đổi hàng cần gì? | účtenka | pas; karta | jen s účtenkou.
-V sobotu bylo v obchodním centru strašně moc lidí. | Kolik lidí tam bylo? | Có bao nhiêu người? | hodně | málo; nikdo | strašně moc lidí.
+Prosím deset deka šunky a šest rohlíků. | Kolik rohlíků chce? | Muốn mấy bánh mì que? | šest | deset; dva | šest rohlíků. | Cho tôi một lạng giăm bông và sáu cái bánh mì rohlík.
+Kilo jablek stojí třicet devět korun. | Kolik stojí kilo jablek? | 1 kí táo giá bao nhiêu? | 39 Kč | 93 Kč; 30 Kč | třicet devět. | Một ký táo giá ba mươi chín korun.
+Vaše zásilka bude doručena zítra mezi desátou a dvanáctou. | Kdy přijde zásilka? | Khi nào hàng đến? | zítra 10–12 | dnes 10–12; zítra 12–14 | mezi desátou a dvanáctou. | Bưu kiện của anh sẽ được giao ngày mai từ mười đến mười hai giờ.
+Tuhle bundu vám vyměníme jen s účtenkou. | Co je potřeba k výměně? | Đổi hàng cần gì? | účtenka | pas; karta | jen s účtenkou. | Chiếc áo khoác này chỉ đổi được khi có hóa đơn.
+V sobotu bylo v obchodním centru strašně moc lidí. | Kolik lidí tam bylo? | Có bao nhiêu người? | hodně | málo; nikdo | strašně moc lidí. | Thứ Bảy trung tâm thương mại đông khủng khiếp.
 # table: Genitiv množného čísla
 Rod | 1. pád mn. č. | 2. pád mn. č. | Příklad
 mužský | rohlíky, studenti | rohlíků, studentů | pět rohlíků
@@ -181,11 +181,11 @@ Policie: „Máte u sebe technický průkaz a zelenou kartu?“ Co chtějí? | C
 „Max. rychlost v obci 50 km/h“ – jedete 70 km/h. | Bạn chạy 70 km/h trong khu dân cư. | dostanete pokutu | je to v pořádku; musíte jet rychleji | překročení rychlosti.
 Při nehodě se zraněním voláte ___. | Tai nạn có người bị thương gọi ___. | 155 a 158 (nebo 112) | jen pojišťovnu; 150 | cấp cứu + cảnh sát.
 # listen
-Vlakem je to do Prahy pomalejší, ale mnohem levnější než autem. | Proč jede vlakem? | Tại sao đi tàu? | je to levnější | je to rychlejší; nemá řidičák | levnější.
-Silniční kontrola. Váš řidičský průkaz a technický průkaz, prosím. | Co chce policista? | Cảnh sát cần gì? | řidičák a technický průkaz | pas a vízum; pojištění domu | řidičský + technický.
-Let do Hanoje má zpoždění tři hodiny. | Kolik hodin zpoždění? | Trễ mấy tiếng? | tři | dvě; třináct | tři hodiny.
-Nejbližší čerpací stanice je za dva kilometry. | Jak daleko je benzínka? | Trạm xăng cách bao xa? | 2 km | 12 km; 20 km | dva kilometry.
-Zimní pneumatiky musíte mít od listopadu do března. | Kdy musí mít zimní pneumatiky? | Khi nào bắt buộc lốp đông? | od listopadu do března | od října do dubna; celý rok | listopad–březen.
+Vlakem je to do Prahy pomalejší, ale mnohem levnější než autem. | Proč jede vlakem? | Tại sao đi tàu? | je to levnější | je to rychlejší; nemá řidičák | levnější. | Đi Praha bằng tàu chậm hơn nhưng rẻ hơn nhiều so với đi ô tô.
+Silniční kontrola. Váš řidičský průkaz a technický průkaz, prosím. | Co chce policista? | Cảnh sát cần gì? | řidičák a technický průkaz | pas a vízum; pojištění domu | řidičský + technický. | Kiểm tra giao thông. Xin xuất trình bằng lái và giấy đăng ký xe.
+Let do Hanoje má zpoždění tři hodiny. | Kolik hodin zpoždění? | Trễ mấy tiếng? | tři | dvě; třináct | tři hodiny. | Chuyến bay đi Hà Nội bị trễ ba tiếng.
+Nejbližší čerpací stanice je za dva kilometry. | Jak daleko je benzínka? | Trạm xăng cách bao xa? | 2 km | 12 km; 20 km | dva kilometry. | Trạm xăng gần nhất cách đây hai cây số.
+Zimní pneumatiky musíte mít od listopadu do března. | Kdy musí mít zimní pneumatiky? | Khi nào bắt buộc lốp đông? | od listopadu do března | od října do dubna; celý rok | listopad–březen. | Phải dùng lốp mùa đông từ tháng Mười một đến tháng Ba.
 # table: Stupňování přídavných jmen
 1. stupeň | 2. stupeň | 3. stupeň
 rychlý | rychlejší | nejrychlejší
@@ -291,11 +291,11 @@ Paní učitelka: „Řekněte synovi, ať si přinese pastelky.“ Co máte udě
 „Je mi líto.“ znamená… | „Je mi líto.“ nghĩa là… | Tôi rất tiếc. | Tôi lạnh.; Tôi vui. | líto = tiếc.
 Doplňte: Proti ___ je lékárna. (nemocnice) | Đối diện bệnh viện là hiệu thuốc. | nemocnici | nemocnice; nemocnicí | proti + 3.
 # listen
-Zavolej prosím babičce, má dneska narozeniny. | Komu má zavolat? | Gọi cho ai? | babičce | dědovi; mámě | babičce.
-Díky sousedce jsme našli dobrou školku. | Kdo jim pomohl? | Ai đã giúp? | sousedka | učitelka; sestra | díky sousedce.
-Ten nový salon se mi moc líbí, je moderní. | Co se jí líbí? | Chị ấy thích gì? | nový salon | nový byt; nové auto | salon se mi líbí.
-Kvůli nemoci jsem tři dny nebyl v práci. | Proč nebyl v práci? | Tại sao không đi làm? | kvůli nemoci | kvůli dovolené; kvůli dětem | nemoc = bệnh.
-Synovi jsme koupili k narozeninám kolo. | Co dostal syn? | Con trai được gì? | kolo | telefon; boty | kolo.
+Zavolej prosím babičce, má dneska narozeniny. | Komu má zavolat? | Gọi cho ai? | babičce | dědovi; mámě | babičce. | Gọi điện cho bà nhé, hôm nay bà sinh nhật.
+Díky sousedce jsme našli dobrou školku. | Kdo jim pomohl? | Ai đã giúp? | sousedka | učitelka; sestra | díky sousedce. | Nhờ chị hàng xóm mà chúng tôi tìm được trường mẫu giáo tốt.
+Ten nový salon se mi moc líbí, je moderní. | Co se jí líbí? | Chị ấy thích gì? | nový salon | nový byt; nové auto | salon se mi líbí. | Tôi rất thích tiệm mới đó, rất hiện đại.
+Kvůli nemoci jsem tři dny nebyl v práci. | Proč nebyl v práci? | Tại sao không đi làm? | kvůli nemoci | kvůli dovolené; kvůli dětem | nemoc = bệnh. | Vì bị ốm, tôi nghỉ làm ba ngày.
+Synovi jsme koupili k narozeninám kolo. | Co dostal syn? | Con trai được gì? | kolo | telefon; boty | kolo. | Chúng tôi mua cho con trai xe đạp nhân sinh nhật.
 # table: Dativ jednotného čísla
 Rod | 1. pád | 3. pád
 mužský živý | syn, pan Novák | synovi, panu Novákovi
@@ -392,11 +392,11 @@ Vyberte správně. | Chọn đúng. | Čekáme na ně už hodinu. | Čekáme na 
 „Žádost podává zákonný zástupce dítěte.“ Kdo podá žádost za dítě? | Ai nộp đơn thay trẻ? | rodič nebo opatrovník | učitel; samo dítě | zákonný zástupce.
 Úředník: „Dostavte se k nám osobně.“ znamená… | Câu này nghĩa là… | hãy đến trực tiếp | gửi qua email; gọi điện | dostavit se = có mặt.
 # listen
-Paní úřednice mi řekla, že mi pošlou rozhodnutí poštou. | Jak dostane rozhodnutí? | Nhận quyết định bằng cách nào? | poštou | e-mailem; osobně | poštou.
-Manžel je nemocný, přišla jsem místo něj s plnou mocí. | Proč přišla místo manžela? | Tại sao đến thay chồng? | manžel je nemocný | manžel je v práci; manžel nemá čas | je nemocný.
-Na úřadu práce mi poradili, kde hledat kurz. | Kde jí poradili? | Ai khuyên cô ấy? | na úřadu práce | na matrice; na policii | úřad práce.
-S ní jsem mluvil včera, s ním zítra. | S kým bude mluvit zítra? | Mai nói với ai? | s ním | s ní; s nimi | s ním zítra.
-Rodný list dítěte si vyzvedněte na matrice za dva týdny. | Kde si vyzvedne rodný list? | Lấy giấy khai sinh ở đâu? | na matrice | v porodnici; na úřadu práce | matrika.
+Paní úřednice mi řekla, že mi pošlou rozhodnutí poštou. | Jak dostane rozhodnutí? | Nhận quyết định bằng cách nào? | poštou | e-mailem; osobně | poštou. | Chị cán bộ nói với tôi là quyết định sẽ được gửi qua bưu điện.
+Manžel je nemocný, přišla jsem místo něj s plnou mocí. | Proč přišla místo manžela? | Tại sao đến thay chồng? | manžel je nemocný | manžel je v práci; manžel nemá čas | je nemocný. | Chồng tôi bị ốm, tôi đến thay anh ấy với giấy ủy quyền.
+Na úřadu práce mi poradili, kde hledat kurz. | Kde jí poradili? | Ai khuyên cô ấy? | na úřadu práce | na matrice; na policii | úřad práce. | Ở phòng lao động người ta chỉ cho tôi chỗ tìm khóa học.
+S ní jsem mluvil včera, s ním zítra. | S kým bude mluvit zítra? | Mai nói với ai? | s ním | s ní; s nimi | s ním zítra. | Với cô ấy tôi nói hôm qua, với anh ấy thì ngày mai.
+Rodný list dítěte si vyzvedněte na matrice za dva týdny. | Kde si vyzvedne rodný list? | Lấy giấy khai sinh ở đâu? | na matrice | v porodnici; na úřadu práce | matrika. | Giấy khai sinh của bé lấy ở phòng hộ tịch sau hai tuần.
 # table: Osobní zájmena v pádech
 Pád | já | ty | on | ona | my | vy | oni
 1. | já | ty | on | ona | my | vy | oni
@@ -498,11 +498,11 @@ Vyberte správně. | Chọn đúng. | Všechno nejlepší ke svátku! | Všechno
 „Pálení čarodějnic“ je ___. | Lễ đốt phù thủy là ___. | 30. dubna | 1. května; 31. října | 30/4.
 Kolega vás pozval na svatbu. Odpovíte zdvořile: | Đồng nghiệp mời đám cưới. Trả lời lịch sự: | Děkujeme za pozvání, rádi přijdeme. | Jo, dobře, uvidíme.; Nemáme čas, ahoj. | Lịch sự.
 # listen
-V sobotu slavíme dceři narozeniny, přijďte ve tři. | V kolik má přijít? | Mấy giờ đến? | ve tři | ve dvě; v šest | ve tři.
-Na Štědrý den večeříme kapra a bramborový salát. | Co jedí na Štědrý den? | Ăn gì đêm 24/12? | kapra a bramborový salát | řízek a rýži; husu | kapr + salát.
-Šťastný nový rok a hodně zdraví! | Co přeje? | Chúc gì? | šťastný nový rok | veselé Vánoce; dobrou chuť | nový rok.
-U nás doma slavíme i vietnamský Tet, vaříme bánh chưng. | Co slaví doma? | Nhà đó đón gì? | vietnamský Tet | Halloween; Velikonoce | Tet.
-O Velikonocích dostávají kluci od holek vajíčka. | Co dostávají kluci? | Con trai nhận được gì? | vajíčka | peníze; cukroví | vajíčka.
+V sobotu slavíme dceři narozeniny, přijďte ve tři. | V kolik má přijít? | Mấy giờ đến? | ve tři | ve dvě; v šest | ve tři. | Thứ Bảy chúng tôi tổ chức sinh nhật con gái, mời đến lúc ba giờ.
+Na Štědrý den večeříme kapra a bramborový salát. | Co jedí na Štědrý den? | Ăn gì đêm 24/12? | kapra a bramborový salát | řízek a rýži; husu | kapr + salát. | Đêm Giáng sinh chúng tôi ăn tối cá chép và salad khoai tây.
+Šťastný nový rok a hodně zdraví! | Co přeje? | Chúc gì? | šťastný nový rok | veselé Vánoce; dobrou chuť | nový rok. | Chúc mừng năm mới, nhiều sức khỏe!
+U nás doma slavíme i vietnamský Tet, vaříme bánh chưng. | Co slaví doma? | Nhà đó đón gì? | vietnamský Tet | Halloween; Velikonoce | Tet. | Ở nhà chúng tôi cũng ăn Tết Việt, gói bánh chưng.
+O Velikonocích dostávají kluci od holek vajíčka. | Co dostávají kluci? | Con trai nhận được gì? | vajíčka | peníze; cukroví | vajíčka. | Lễ Phục sinh các bạn trai được các bạn gái tặng trứng.
 # table: Přání
 Příležitost | Přání
 narozeniny | Všechno nejlepší k narozeninám!

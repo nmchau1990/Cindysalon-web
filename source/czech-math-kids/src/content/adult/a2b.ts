@@ -76,11 +76,11 @@ Recept: „Brambory oloupejte a uvařte doměkka.“ Co máte udělat? | Công t
 Které slovo je vždy jen v množném čísle? | Từ nào chỉ có số nhiều? | těstoviny | rohlík; jablko | těstoviny.
 „Jídelna nabízí dvě hlavní jídla a polévku.“ Kolik je hlavních jídel? | Có mấy món chính? | dvě | jedno; tři | dvě hlavní jídla.
 # listen
-Do košíku dej brambory, cibuli, mrkev a dvě rajčata. | Kolik rajčat? | Mấy quả cà chua? | dvě | tři; žádné | dvě rajčata.
-Ty jahody jsou z naší zahrady, jsou úplně sladké. | Odkud jsou jahody? | Dâu từ đâu? | ze zahrady | z obchodu; z trhu | z naší zahrady.
-Na oběd budou knedlíky s masem a zelím. | Co bude na oběd? | Trưa ăn gì? | knedlíky s masem a zelím | těstoviny; polévka | knedlíky.
-Potřebujeme nové talíře, staré jsou rozbité. | Proč potřebují nové talíře? | Tại sao cần đĩa mới? | staré jsou rozbité | jsou levné; mají návštěvu | rozbité = vỡ.
-V jídelně mají dnes dvě jídla: řízek a rizoto. | Kolik jídel mají? | Có mấy món? | dvě | jedno; tři | dvě jídla.
+Do košíku dej brambory, cibuli, mrkev a dvě rajčata. | Kolik rajčat? | Mấy quả cà chua? | dvě | tři; žádné | dvě rajčata. | Cho vào giỏ khoai tây, hành, cà rốt và hai quả cà chua.
+Ty jahody jsou z naší zahrady, jsou úplně sladké. | Odkud jsou jahody? | Dâu từ đâu? | ze zahrady | z obchodu; z trhu | z naší zahrady. | Dâu này từ vườn nhà mình, ngọt lắm.
+Na oběd budou knedlíky s masem a zelím. | Co bude na oběd? | Trưa ăn gì? | knedlíky s masem a zelím | těstoviny; polévka | knedlíky. | Bữa trưa có knedlík với thịt và bắp cải.
+Potřebujeme nové talíře, staré jsou rozbité. | Proč potřebují nové talíře? | Tại sao cần đĩa mới? | staré jsou rozbité | jsou levné; mají návštěvu | rozbité = vỡ. | Chúng ta cần đĩa mới, đĩa cũ bị vỡ rồi.
+V jídelně mají dnes dvě jídla: řízek a rizoto. | Kolik jídel mají? | Có mấy món? | dvě | jedno; tři | dvě jídla. | Hôm nay nhà ăn có hai món: thịt tẩm bột chiên và cơm risotto.
 # table: Množné číslo – 1. a 4. pád
 Rod | jednotné | množné
 mužský neživý | rohlík, talíř | rohlíky, talíře
@@ -183,11 +183,11 @@ Inzerát: „Byt 3+1, 2. NP, sklep, bez výtahu.“ Co byt NEMÁ? | Căn hộ KH
 „Provize RK“ je… | „Provize RK“ là… | phí môi giới của văn phòng BĐS | tiền thuê; tiền cọc | RK = realitní kancelář.
 „Byt je k nastěhování ihned.“ znamená… | Câu này nghĩa là… | dọn vào ở được ngay | phải sửa trước; đã có người thuê | nastěhovat se.
 # listen
-Byt je blízko centra, ale bez parkovacího místa. | Co byt nemá? | Căn hộ thiếu gì? | parkovací místo | balkon; výtah | bez parkovacího místa.
-Jedeme do Brna k tchyni, vrátíme se v neděli. | Ke komu jedou? | Đi thăm ai? | k tchyni | k bratrovi; ke kamarádům | tchyně = mẹ chồng/vợ.
-Dům stojí vedle školy, naproti je park. | Co je naproti domu? | Đối diện nhà là gì? | park | škola; pošta | naproti je park.
-Makléř říká, že provize je jeden měsíční nájem. | Kolik je provize? | Phí môi giới bao nhiêu? | jeden nájem | dva nájmy; nic | jeden měsíční nájem.
-Kromě kuchyně je všechno nové. | Co není nové? | Cái gì không mới? | kuchyně | koupelna; okna | kromě kuchyně.
+Byt je blízko centra, ale bez parkovacího místa. | Co byt nemá? | Căn hộ thiếu gì? | parkovací místo | balkon; výtah | bez parkovacího místa. | Căn hộ gần trung tâm nhưng không có chỗ đỗ xe.
+Jedeme do Brna k tchyni, vrátíme se v neděli. | Ke komu jedou? | Đi thăm ai? | k tchyni | k bratrovi; ke kamarádům | tchyně = mẹ chồng/vợ. | Chúng tôi đến Brno thăm mẹ vợ, Chủ nhật về.
+Dům stojí vedle školy, naproti je park. | Co je naproti domu? | Đối diện nhà là gì? | park | škola; pošta | naproti je park. | Ngôi nhà nằm cạnh trường, đối diện là công viên.
+Makléř říká, že provize je jeden měsíční nájem. | Kolik je provize? | Phí môi giới bao nhiêu? | jeden nájem | dva nájmy; nic | jeden měsíční nájem. | Người môi giới nói phí môi giới bằng một tháng tiền thuê.
+Kromě kuchyně je všechno nové. | Co není nové? | Cái gì không mới? | kuchyně | koupelna; okna | kromě kuchyně. | Trừ bếp ra, mọi thứ đều mới.
 # table: Genitiv jednotného čísla
 Rod | 1. pád | 2. pád
 mužský živý | pan Novák, lékař | pana Nováka, lékaře
@@ -294,11 +294,11 @@ Vyberte správně. | Chọn đúng. | Bydlím s rodiči a se sestrou. | Bydlím 
 Sestavujete skříň: „Police vložte nad šuplíky.“ Kam patří police? | Lắp tủ: kệ đặt ở đâu? | nad šuplíky | pod šuplíky; vedle skříně | nad = phía trên.
 Doplňte: Před ___ je zahrádka. (okna) | Trước cửa sổ có vườn nhỏ. | okny | okna; oknech | před + 7 số nhiều: okny.
 # listen
-Klíče jsou v šuplíku pod zrcadlem. | Kde jsou klíče? | Chìa khóa ở đâu? | v šuplíku pod zrcadlem | na stole; v kabátě | v šuplíku.
-Gauč dáme ke zdi a křeslo k oknu. | Kam dají křeslo? | Ghế bành đặt đâu? | k oknu | ke zdi; doprostřed | křeslo k oknu.
-Do práce jezdím vlakem, domů s kolegou autem. | Jak jezdí domů? | Về nhà bằng gì? | autem s kolegou | vlakem; autobusem | domů s kolegou autem.
-Pes spí pod stolem v kuchyni. | Kde spí pes? | Chó ngủ đâu? | pod stolem | na gauči; na balkoně | pod stolem.
-Talíře dej do myčky a hrnce nech ve dřezu. | Kam dát talíře? | Đĩa để đâu? | do myčky | do dřezu; do skříně | do myčky.
+Klíče jsou v šuplíku pod zrcadlem. | Kde jsou klíče? | Chìa khóa ở đâu? | v šuplíku pod zrcadlem | na stole; v kabátě | v šuplíku. | Chìa khóa ở trong ngăn kéo dưới gương.
+Gauč dáme ke zdi a křeslo k oknu. | Kam dají křeslo? | Ghế bành đặt đâu? | k oknu | ke zdi; doprostřed | křeslo k oknu. | Ghế sofa kê sát tường, ghế bành đặt cạnh cửa sổ.
+Do práce jezdím vlakem, domů s kolegou autem. | Jak jezdí domů? | Về nhà bằng gì? | autem s kolegou | vlakem; autobusem | domů s kolegou autem. | Tôi đi làm bằng tàu, về nhà đi ô tô với đồng nghiệp.
+Pes spí pod stolem v kuchyni. | Kde spí pes? | Chó ngủ đâu? | pod stolem | na gauči; na balkoně | pod stolem. | Con chó ngủ dưới gầm bàn trong bếp.
+Talíře dej do myčky a hrnce nech ve dřezu. | Kam dát talíře? | Đĩa để đâu? | do myčky | do dřezu; do skříně | do myčky. | Cho đĩa vào máy rửa bát, còn nồi để trong bồn rửa.
 # table: Instrumentál jednotného čísla
 Rod | 1. pád | 7. pád
 mužský | manžel, stůl | (s) manželem, stolem
@@ -402,11 +402,11 @@ Vyberte správně. | Chọn đúng. | Pane řediteli, mohu vás poprosit? | Pan 
 „Každé první úterý v měsíci“ znamená… | Câu này nghĩa là… | thứ Ba đầu tiên mỗi tháng | mỗi thứ Ba; ngày 1 hằng tháng | první úterý.
 Oslovte paní učitelku Svobodovou: | Gọi cô giáo Svobodová: | Paní učitelko! | Paní učitelka!; Paní učitelku! | Cách 5: učitelko.
 # listen
-Termín u zubaře máte dvanáctého listopadu v devět. | Kdy je termín? | Hẹn ngày nào? | 12. 11. v 9:00 | 12. 10. v 9:00; 2. 11. v 9:00 | dvanáctého listopadu.
-Bydlíme ve čtvrtém patře, výtah nejezdí. | Ve kterém patře bydlí? | Ở tầng mấy? | ve čtvrtém | ve třetím; v pátém | čtvrté.
-Narodila se dvacátého třetího února. | Kdy se narodila? | Sinh ngày nào? | 23. 2. | 23. 12.; 3. 2. | dvacátého třetího února.
-Paní doktorko, můj syn má od rána horečku. | S kým mluví? | Nói với ai? | s lékařkou | s učitelkou; se sestrou ve škole | paní doktorko.
-Zápis do první třídy je sedmého a osmého dubna. | Kdy je zápis? | Ghi danh khi nào? | 7. a 8. dubna | 7. a 8. května; 17. dubna | sedmého a osmého dubna.
+Termín u zubaře máte dvanáctého listopadu v devět. | Kdy je termín? | Hẹn ngày nào? | 12. 11. v 9:00 | 12. 10. v 9:00; 2. 11. v 9:00 | dvanáctého listopadu. | Lịch khám nha sĩ của anh là ngày mười hai tháng Mười một lúc chín giờ.
+Bydlíme ve čtvrtém patře, výtah nejezdí. | Ve kterém patře bydlí? | Ở tầng mấy? | ve čtvrtém | ve třetím; v pátém | čtvrté. | Chúng tôi ở tầng bốn, thang máy không chạy.
+Narodila se dvacátého třetího února. | Kdy se narodila? | Sinh ngày nào? | 23. 2. | 23. 12.; 3. 2. | dvacátého třetího února. | Cô ấy sinh ngày hai mươi ba tháng Hai.
+Paní doktorko, můj syn má od rána horečku. | S kým mluví? | Nói với ai? | s lékařkou | s učitelkou; se sestrou ve škole | paní doktorko. | Thưa bác sĩ, con trai tôi sốt từ sáng.
+Zápis do první třídy je sedmého a osmého dubna. | Kdy je zápis? | Ghi danh khi nào? | 7. a 8. dubna | 7. a 8. května; 17. dubna | sedmého a osmého dubna. | Đăng ký vào lớp một là ngày bảy và tám tháng Tư.
 # table: Datum – jak říct
 Napsáno | Řekneme
 1. 1. | prvního ledna
@@ -511,11 +511,11 @@ Ceník: „Střih + foukaná 550 Kč, barvení od 900 Kč, dětský střih 250 K
 Autoservis: „Výměna pneumatik bez objednání jen do 10 hodin.“ | Thay lốp không hẹn trước thì… | chỉ trước 10 giờ | sau 10 giờ; không được | bez objednání = không hẹn.
 Kadeřnice zákaznici: „Zakloňte hlavu.“ Co má zákaznice udělat? | Khách phải làm gì? | ngả đầu ra sau | cúi đầu; quay đầu sang trái | zaklonit = ngả ra sau.
 # listen
-Posaďte se, prosím. Kolega přijde za pět minut. | Za jak dlouho přijde kolega? | Bao lâu đồng nghiệp đến? | za 5 minut | za 15 minut; hned | za pět minut.
-Kabát bude z čistírny hotový ve čtvrtek odpoledne. | Kdy bude kabát hotový? | Khi nào áo xong? | ve čtvrtek odpoledne | ve středu ráno; v pátek | čtvrtek odpoledne.
-Nezapomeňte si vzít účtenku, bez ní boty nevydáme. | Co musí mít? | Phải có gì? | účtenku | pas; peníze předem | bez účtenky nevydáme.
-Chtěla bych se objednat na manikúru a pedikúru na sobotu. | Na co se objednává? | Đặt lịch làm gì? | manikúru a pedikúru | střih a barvení; masáž | manikúru a pedikúru.
-Vyměníme olej a zkontrolujeme brzdy, bude to stát asi tři tisíce. | Kolik to bude stát? | Bao nhiêu tiền? | asi 3 000 Kč | asi 300 Kč; asi 13 000 Kč | tři tisíce.
+Posaďte se, prosím. Kolega přijde za pět minut. | Za jak dlouho přijde kolega? | Bao lâu đồng nghiệp đến? | za 5 minut | za 15 minut; hned | za pět minut. | Mời anh/chị ngồi. Đồng nghiệp tôi năm phút nữa đến.
+Kabát bude z čistírny hotový ve čtvrtek odpoledne. | Kdy bude kabát hotový? | Khi nào áo xong? | ve čtvrtek odpoledne | ve středu ráno; v pátek | čtvrtek odpoledne. | Áo khoác giặt khô xong vào chiều thứ Năm.
+Nezapomeňte si vzít účtenku, bez ní boty nevydáme. | Co musí mít? | Phải có gì? | účtenku | pas; peníze předem | bez účtenky nevydáme. | Đừng quên lấy phiếu, không có phiếu chúng tôi không trả giày.
+Chtěla bych se objednat na manikúru a pedikúru na sobotu. | Na co se objednává? | Đặt lịch làm gì? | manikúru a pedikúru | střih a barvení; masáž | manikúru a pedikúru. | Tôi muốn đặt lịch làm móng tay và móng chân vào thứ Bảy.
+Vyměníme olej a zkontrolujeme brzdy, bude to stát asi tři tisíce. | Kolik to bude stát? | Bao nhiêu tiền? | asi 3 000 Kč | asi 300 Kč; asi 13 000 Kč | tři tisíce. | Chúng tôi sẽ thay dầu và kiểm tra phanh, giá khoảng ba nghìn.
 # table: Rozkazovací způsob
 Infinitiv | oni (přítomný) | ty! | vy!
 dělat | dělají | dělej | dělejte

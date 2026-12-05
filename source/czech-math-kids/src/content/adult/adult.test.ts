@@ -99,3 +99,9 @@ describe('luyện viết / nói', () => {
     }
   })
 })
+
+describe('bài nghe có bản dịch', () => {
+  it('mỗi câu nghe có dịch tiếng Việt', () => {
+    for (const l of ADULT_LESSONS) for (const x of l.data.listen) expect(x[6], l.id + ': ' + x[0]).toBeTruthy()
+  })
+})

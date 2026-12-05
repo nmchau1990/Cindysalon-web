@@ -78,11 +78,11 @@ Ve kterém pádu je „dětem“? „Dal jsem dětem dárky.“ | „dětem“ �
 Ve kterém pádu je „autem“? „Jedu autem.“ | „autem“ ở cách mấy? | 7. pád | 3. pád; 2. pád | Čím? → cách 7.
 Doplňte: Bydlím naproti ___. (pošta) | Tôi ở đối diện bưu điện. | poště | pošty; poštou | naproti + 3.
 # listen
-Kvůli sněhu přijel autobus o půl hodiny později. | Proč přijel autobus později? | Tại sao xe buýt đến muộn? | kvůli sněhu | kvůli nehodě; kvůli stávce | sníh = tuyết.
-Bez potvrzení od zaměstnavatele vám žádost nepřijmeme. | Co potřebuje? | Cần gì? | potvrzení od zaměstnavatele | potvrzení od lékaře; nájemní smlouvu | bez potvrzení = thiếu xác nhận.
-Díky kurzu češtiny jsem udělala zkoušku napoprvé. | Co jí pomohlo? | Điều gì đã giúp cô ấy? | kurz češtiny | kamarádka; internet | díky kurzu.
-Klíče jsou pod rohožkou před dveřmi. | Kde jsou klíče? | Chìa khóa ở đâu? | pod rohožkou | na stole; za dveřmi | pod rohožkou = dưới thảm chùi chân.
-Mluvil jsem s panem Novákem o smlouvě. | S kým mluvil? | Đã nói chuyện với ai? | s panem Novákem | s paní Novákovou; s ředitelem | s panem Novákem.
+Kvůli sněhu přijel autobus o půl hodiny později. | Proč přijel autobus později? | Tại sao xe buýt đến muộn? | kvůli sněhu | kvůli nehodě; kvůli stávce | sníh = tuyết. | Vì tuyết, xe buýt đến muộn nửa tiếng.
+Bez potvrzení od zaměstnavatele vám žádost nepřijmeme. | Co potřebuje? | Cần gì? | potvrzení od zaměstnavatele | potvrzení od lékaře; nájemní smlouvu | bez potvrzení = thiếu xác nhận. | Không có xác nhận của chủ lao động, chúng tôi không nhận đơn.
+Díky kurzu češtiny jsem udělala zkoušku napoprvé. | Co jí pomohlo? | Điều gì đã giúp cô ấy? | kurz češtiny | kamarádka; internet | díky kurzu. | Nhờ khóa tiếng Séc, tôi thi đỗ ngay lần đầu.
+Klíče jsou pod rohožkou před dveřmi. | Kde jsou klíče? | Chìa khóa ở đâu? | pod rohožkou | na stole; za dveřmi | pod rohožkou = dưới thảm chùi chân. | Chìa khóa để dưới tấm thảm chùi chân trước cửa.
+Mluvil jsem s panem Novákem o smlouvě. | S kým mluvil? | Đã nói chuyện với ai? | s panem Novákem | s paní Novákovou; s ředitelem | s panem Novákem. | Tôi đã nói chuyện với ông Novák về hợp đồng.
 `)
 
 const aspect = adultLesson({
@@ -159,11 +159,11 @@ Vyberte správnou větu. | Chọn câu đúng. | Každou sobotu uklízíme byt. 
 Doplňte: Než ___ smlouvu, přečtěte si ji. | Trước khi ___ hợp đồng, hãy đọc nó. | podepíšete | podepisujete; podepsali | Một lần trong tương lai.
 Doplňte: Peníze vám ___ do konce týdne. | Chúng tôi sẽ ___ tiền trước cuối tuần. | vrátíme | vracíme; budeme vrátit | Một lần → vrátíme.
 # listen
-Celé dopoledne jsem vyplňoval daňové přiznání a odpoledne jsem ho odeslal. | Co udělal odpoledne? | Buổi chiều đã làm gì? | odeslal přiznání | vyplňoval přiznání; zaplatil daň | odeslal = đã gửi đi.
-Každý měsíc posílám rodičům peníze do Vietnamu. | Jak často posílá peníze? | Gửi tiền bao lâu một lần? | každý měsíc | jednou za rok; každý týden | každý měsíc.
-Až dostanu výplatu, zaplatím fakturu za elektřinu. | Kdy zaplatí fakturu? | Khi nào trả hóa đơn? | po výplatě | hned teď; minulý měsíc | až dostanu výplatu.
-Když jsem čekala na autobus, potkala jsem sousedku. | Co dělala, když potkala sousedku? | Đang làm gì thì gặp hàng xóm? | čekala na autobus | nakupovala; vařila | čekala = đang đợi.
-Hned vám to pošlu e-mailem. | Jak to pošle? | Gửi bằng cách nào? | e-mailem | poštou; SMS | e-mailem.
+Celé dopoledne jsem vyplňoval daňové přiznání a odpoledne jsem ho odeslal. | Co udělal odpoledne? | Buổi chiều đã làm gì? | odeslal přiznání | vyplňoval přiznání; zaplatil daň | odeslal = đã gửi đi. | Cả buổi sáng tôi điền tờ khai thuế, buổi chiều thì gửi đi.
+Každý měsíc posílám rodičům peníze do Vietnamu. | Jak často posílá peníze? | Gửi tiền bao lâu một lần? | každý měsíc | jednou za rok; každý týden | každý měsíc. | Tháng nào tôi cũng gửi tiền về cho bố mẹ ở Việt Nam.
+Až dostanu výplatu, zaplatím fakturu za elektřinu. | Kdy zaplatí fakturu? | Khi nào trả hóa đơn? | po výplatě | hned teď; minulý měsíc | až dostanu výplatu. | Khi nhận lương, tôi sẽ trả hóa đơn tiền điện.
+Když jsem čekala na autobus, potkala jsem sousedku. | Co dělala, když potkala sousedku? | Đang làm gì thì gặp hàng xóm? | čekala na autobus | nakupovala; vařila | čekala = đang đợi. | Khi đang đợi xe buýt, tôi gặp chị hàng xóm.
+Hned vám to pošlu e-mailem. | Jak to pošle? | Gửi bằng cách nào? | e-mailem | poštou; SMS | e-mailem. | Tôi gửi email cho anh/chị ngay.
 `)
 
 const cond = adultLesson({
@@ -240,11 +240,11 @@ Která věta je nejzdvořilejší (úřad)? | Câu nào lịch sự nhất (cơ 
 Doplňte: Byl bych rád, ___ mi odpověděli do pátku. | Tôi rất mong ___ trả lời tôi trước thứ Sáu. | kdybyste | abych; bychom | Mong người khác làm → kdybyste.
 „Ať“ nebo „aby“? Řekněte mu, ___ zavolá. | Hãy bảo anh ấy ___ gọi. | ať | aby by; kdyby | Truyền mệnh lệnh: ať.
 # listen
-Kdybych měla víc času, chodila bych na kurz češtiny. | Proč nechodí na kurz? | Tại sao không đi học? | nemá čas | nemá peníze; kurz je daleko | Giả định → thực tế không có thời gian.
-Chtěl bych se objednat na prohlídku auta na příští týden. | Co chce? | Muốn gì? | objednat se na prohlídku auta | koupit auto; prodat auto | prohlídka = kiểm tra.
-Šetříme, abychom mohli koupit vlastní byt. | Proč šetří? | Tiết kiệm để làm gì? | aby koupili byt | aby jeli na dovolenou; aby koupili auto | abychom koupili byt.
-Paní učitelka chce, aby děti nosily přezůvky. | Co mají děti nosit? | Con phải mang gì? | přezůvky | uniformy; svačinu | přezůvky = dép đi trong nhà.
-Kdyby nepršelo, šli bychom na procházku. | Proč nešli na procházku? | Tại sao không đi dạo? | protože pršelo | protože byli nemocní; neměli čas | kdyby nepršelo → trời đã mưa.
+Kdybych měla víc času, chodila bych na kurz češtiny. | Proč nechodí na kurz? | Tại sao không đi học? | nemá čas | nemá peníze; kurz je daleko | Giả định → thực tế không có thời gian. | Nếu có nhiều thời gian hơn, tôi sẽ đi học lớp tiếng Séc.
+Chtěl bych se objednat na prohlídku auta na příští týden. | Co chce? | Muốn gì? | objednat se na prohlídku auta | koupit auto; prodat auto | prohlídka = kiểm tra. | Tôi muốn đặt lịch kiểm tra xe vào tuần sau.
+Šetříme, abychom mohli koupit vlastní byt. | Proč šetří? | Tiết kiệm để làm gì? | aby koupili byt | aby jeli na dovolenou; aby koupili auto | abychom koupili byt. | Chúng tôi tiết kiệm để mua được căn hộ riêng.
+Paní učitelka chce, aby děti nosily přezůvky. | Co mají děti nosit? | Con phải mang gì? | přezůvky | uniformy; svačinu | přezůvky = dép đi trong nhà. | Cô giáo muốn các con mang dép đi trong lớp.
+Kdyby nepršelo, šli bychom na procházku. | Proč nešli na procházku? | Tại sao không đi dạo? | protože pršelo | protože byli nemocní; neměli čas | kdyby nepršelo → trời đã mưa. | Nếu trời không mưa, chúng tôi đã đi dạo.
 `)
 
 const conj = adultLesson({
@@ -322,11 +322,11 @@ To jsou lidé, s ___ pracuji. | Đó là những người ___ tôi làm cùng. |
 Úředník se ptá, ___ máte všechny doklady. | Nhân viên hỏi ___ bạn có đủ giấy tờ không. | zda | že; protože | zda = jestli (trang trọng).
 Doplňte: Nevím, ___ úřad otevírá. | Tôi không biết mấy giờ cơ quan mở cửa. | kdy | kde; kdo | kdy = khi nào.
 # listen
-Na úřad jsem nešel, protože měl zavřeno kvůli svátku. | Proč nešel na úřad? | Tại sao không đến cơ quan? | úřad měl zavřeno | byl nemocný; zapomněl | kvůli svátku = vì ngày lễ.
-Ta paní, která sedí u okna, je naše nová sousedka. | Kdo je u okna? | Ai ngồi cạnh cửa sổ? | nová sousedka | nová učitelka; nová kolegyně | sousedka = hàng xóm.
-I když je syn malý, mluví česky lépe než my. | Kdo mluví lépe česky? | Ai nói tiếng Séc giỏi hơn? | syn | rodiče; sousedé | lépe než my.
-Až dostanu odpověď z ministerstva, dám vám vědět. | Kdy dá vědět? | Khi nào sẽ báo? | až dostane odpověď | hned; zítra ráno | až = khi.
-Nevím, jestli mám podat žádost osobně, nebo poštou. | Co neví? | Không biết điều gì? | jak podat žádost | kde je úřad; kolik stojí poplatek | osobně nebo poštou.
+Na úřad jsem nešel, protože měl zavřeno kvůli svátku. | Proč nešel na úřad? | Tại sao không đến cơ quan? | úřad měl zavřeno | byl nemocný; zapomněl | kvůli svátku = vì ngày lễ. | Tôi không đến cơ quan vì hôm đó đóng cửa nghỉ lễ.
+Ta paní, která sedí u okna, je naše nová sousedka. | Kdo je u okna? | Ai ngồi cạnh cửa sổ? | nová sousedka | nová učitelka; nová kolegyně | sousedka = hàng xóm. | Người phụ nữ ngồi cạnh cửa sổ là hàng xóm mới của chúng tôi.
+I když je syn malý, mluví česky lépe než my. | Kdo mluví lépe česky? | Ai nói tiếng Séc giỏi hơn? | syn | rodiče; sousedé | lépe než my. | Dù con trai còn nhỏ, cháu nói tiếng Séc giỏi hơn chúng tôi.
+Až dostanu odpověď z ministerstva, dám vám vědět. | Kdy dá vědět? | Khi nào sẽ báo? | až dostane odpověď | hned; zítra ráno | až = khi. | Khi nhận được trả lời của Bộ, tôi sẽ báo anh/chị.
+Nevím, jestli mám podat žádost osobně, nebo poštou. | Co neví? | Không biết điều gì? | jak podat žádost | kde je úřad; kolik stojí poplatek | osobně nebo poštou. | Tôi không biết nên nộp đơn trực tiếp hay qua bưu điện.
 `)
 
 const letter = adultLesson({
@@ -404,11 +404,11 @@ Reklamace: co MUSÍTE uvést? | Khiếu nại: phải ghi gì? | kdy jste zbož�
 Vyberte nejlepší začátek e-mailu škole (neznáte jméno). | Mở đầu email cho trường (không biết tên): | Dobrý den, | Ahoj škole,; Vážený pane škola, | Không biết tên → Dobrý den.
 Doplňte: Těším se na Vaši ___. | Tôi mong thư trả lời của Quý vị. | odpověď | odpovědět; odpovědi | těšit se na + 4.
 # listen
-Píšu reklamaci, protože bunda, kterou jsem koupila před týdnem, má roztržený zip. | Co je s bundou? | Áo khoác bị gì? | má roztržený zip | je malá; má špatnou barvu | zip = khóa kéo.
-V příloze vám posílám potvrzení o příjmu za poslední tři měsíce. | Co posílá? | Gửi gì? | potvrzení o příjmu | výpis z rejstříku trestů; nájemní smlouvu | příjem = thu nhập.
-Chtěl bych změnit termín schůzky z úterý na čtvrtek. | Na kdy chce schůzku? | Muốn đổi sang hôm nào? | na čtvrtek | na úterý; na pátek | z úterý na čtvrtek.
-Vážený pane řediteli, obracím se na Vás s prosbou o uvolnění syna z výuky. | Komu píše? | Viết cho ai? | řediteli školy | třídní učitelce; lékaři | pane řediteli.
-Předem děkuji za vyřízení a jsem s pozdravem Lan Nguyenová. | Jak se jmenuje pisatelka? | Người viết tên gì? | Lan Nguyenová | Lan Nguyen; Anna Nováková | Nguyenová.
+Píšu reklamaci, protože bunda, kterou jsem koupila před týdnem, má roztržený zip. | Co je s bundou? | Áo khoác bị gì? | má roztržený zip | je malá; má špatnou barvu | zip = khóa kéo. | Tôi viết thư khiếu nại vì chiếc áo khoác mua tuần trước bị rách khóa kéo.
+V příloze vám posílám potvrzení o příjmu za poslední tři měsíce. | Co posílá? | Gửi gì? | potvrzení o příjmu | výpis z rejstříku trestů; nájemní smlouvu | příjem = thu nhập. | Tôi gửi kèm giấy xác nhận thu nhập ba tháng gần nhất.
+Chtěl bych změnit termín schůzky z úterý na čtvrtek. | Na kdy chce schůzku? | Muốn đổi sang hôm nào? | na čtvrtek | na úterý; na pátek | z úterý na čtvrtek. | Tôi muốn đổi lịch họp từ thứ Ba sang thứ Năm.
+Vážený pane řediteli, obracím se na Vás s prosbou o uvolnění syna z výuky. | Komu píše? | Viết cho ai? | řediteli školy | třídní učitelce; lékaři | pane řediteli. | Kính gửi thầy hiệu trưởng, tôi xin phép cho con trai nghỉ học.
+Předem děkuji za vyřízení a jsem s pozdravem Lan Nguyenová. | Jak se jmenuje pisatelka? | Người viết tên gì? | Lan Nguyenová | Lan Nguyen; Anna Nováková | Nguyenová. | Xin cảm ơn trước vì đã giải quyết, trân trọng, Lan Nguyenová.
 `)
 
 const business = adultLesson({
@@ -487,11 +487,11 @@ Kontrola z ČOI chce vidět ___. | Thanh tra thương mại muốn xem ___. | ce
 „Uplatnit výdaje paušálem“ znamená… | Câu này nghĩa là… | khai chi phí theo tỷ lệ % thu nhập (không cần hóa đơn) | không khai chi phí; nộp thuế cố định | výdajový paušál ≠ paušální daň.
 „Přerušit živnost“ znamená… | „Přerušit živnost“ là… | tạm ngừng kinh doanh | đóng cửa vĩnh viễn; mở chi nhánh | přerušit = tạm dừng.
 # listen
-Daňové přiznání za minulý rok musíte podat do prvního dubna, elektronicky o měsíc později. | Do kdy podá přiznání na papíře? | Nộp tờ khai bằng giấy đến khi nào? | do 1. dubna | do 1. května; do 1. března | do prvního dubna.
-Od ledna jsem v paušálním režimu, takže platím jednu částku měsíčně. | Kolik plateb měsíčně? | Mỗi tháng trả mấy khoản? | jednu | tři; žádnou | jednu částku.
-Zákaznice chtěla fakturu na firmu, tak jsem jí ji vystavila. | Co chtěla zákaznice? | Khách muốn gì? | fakturu | slevu; účtenku v hotovosti | faktura na firmu.
-Na provozovně musí být vidět jméno podnikatele a IČO. | Co musí být vidět na provozovně? | Ở cơ sở phải ghi gì? | jméno a IČO | jen otevírací doba; ceník a fotky | jméno a IČO.
-Finanční úřad mi vrátil přeplatek tři tisíce korun. | Co mu úřad vrátil? | Cơ quan thuế trả lại gì? | přeplatek | pokutu; fakturu | přeplatek = tiền đóng thừa.
+Daňové přiznání za minulý rok musíte podat do prvního dubna, elektronicky o měsíc později. | Do kdy podá přiznání na papíře? | Nộp tờ khai bằng giấy đến khi nào? | do 1. dubna | do 1. května; do 1. března | do prvního dubna. | Tờ khai thuế năm trước phải nộp trước ngày một tháng Tư, nộp điện tử thì muộn hơn một tháng.
+Od ledna jsem v paušálním režimu, takže platím jednu částku měsíčně. | Kolik plateb měsíčně? | Mỗi tháng trả mấy khoản? | jednu | tři; žádnou | jednu částku. | Từ tháng Một tôi đóng thuế khoán nên mỗi tháng chỉ trả một khoản.
+Zákaznice chtěla fakturu na firmu, tak jsem jí ji vystavila. | Co chtěla zákaznice? | Khách muốn gì? | fakturu | slevu; účtenku v hotovosti | faktura na firmu. | Khách muốn hóa đơn đứng tên công ty nên tôi đã xuất cho chị ấy.
+Na provozovně musí být vidět jméno podnikatele a IČO. | Co musí být vidět na provozovně? | Ở cơ sở phải ghi gì? | jméno a IČO | jen otevírací doba; ceník a fotky | jméno a IČO. | Tại cơ sở kinh doanh phải ghi rõ tên chủ và mã số IČO.
+Finanční úřad mi vrátil přeplatek tři tisíce korun. | Co mu úřad vrátil? | Cơ quan thuế trả lại gì? | přeplatek | pokutu; fakturu | přeplatek = tiền đóng thừa. | Cục thuế trả lại cho tôi ba nghìn korun nộp thừa.
 `)
 
 const society = adultLesson({
@@ -567,11 +567,11 @@ Které téma NEPATŘÍ k životnímu prostředí? | Chủ đề nào KHÔNG thu�
 Co je „zdravotní gramotnost“? | „Zdravotní gramotnost“ là gì? | khả năng hiểu thông tin về sức khỏe | biết chữ; bằng cấp bác sĩ | gramotnost = khả năng đọc hiểu.
 Doplňte: Čím víc lidí jezdí autem, ___ je vzduch horší. | Càng nhiều người đi ô tô, không khí ___ xấu. | tím | tak; proto | Čím … tím = càng… càng.
 # listen
-Podle mě je největší výhodou malého města klid a příroda. | Co je podle něj výhodou malého města? | Ưu điểm thị trấn nhỏ theo anh ấy? | klid a příroda | dobrá práce; hodně obchodů | klid = yên tĩnh.
-Zprávy čtu hlavně na internetu, televizi skoro nesleduji. | Kde čte zprávy? | Đọc tin ở đâu? | na internetu | v novinách; v televizi | hlavně na internetu.
-Doma třídíme odpad, ale bioodpad zatím ne. | Co netřídí? | Không phân loại rác gì? | bioodpad | plasty; papír | bioodpad = rác hữu cơ.
-Dvakrát týdně chodím plavat a nekouřím. | Kolikrát týdně plave? | Bơi mấy lần một tuần? | dvakrát | jednou; třikrát | dvakrát týdně.
-Na jedné straně je život v Česku bezpečný, na druhé straně jsou tu vysoké ceny bydlení. | Co je nevýhodou? | Nhược điểm là gì? | vysoké ceny bydlení | bezpečnost; počasí | vysoké ceny.
+Podle mě je největší výhodou malého města klid a příroda. | Co je podle něj výhodou malého města? | Ưu điểm thị trấn nhỏ theo anh ấy? | klid a příroda | dobrá práce; hodně obchodů | klid = yên tĩnh. | Theo tôi, ưu điểm lớn nhất của thị trấn nhỏ là yên tĩnh và thiên nhiên.
+Zprávy čtu hlavně na internetu, televizi skoro nesleduji. | Kde čte zprávy? | Đọc tin ở đâu? | na internetu | v novinách; v televizi | hlavně na internetu. | Tôi đọc tin tức chủ yếu trên mạng, gần như không xem tivi.
+Doma třídíme odpad, ale bioodpad zatím ne. | Co netřídí? | Không phân loại rác gì? | bioodpad | plasty; papír | bioodpad = rác hữu cơ. | Ở nhà chúng tôi phân loại rác, nhưng rác hữu cơ thì chưa.
+Dvakrát týdně chodím plavat a nekouřím. | Kolikrát týdně plave? | Bơi mấy lần một tuần? | dvakrát | jednou; třikrát | dvakrát týdně. | Mỗi tuần tôi đi bơi hai lần và không hút thuốc.
+Na jedné straně je život v Česku bezpečný, na druhé straně jsou tu vysoké ceny bydlení. | Co je nevýhodou? | Nhược điểm là gì? | vysoké ceny bydlení | bezpečnost; počasí | vysoké ceny. | Một mặt, sống ở Séc an toàn, mặt khác giá nhà ở rất cao.
 `)
 
 export const B1 = [cases, aspect, cond, conj, letter, business, society]

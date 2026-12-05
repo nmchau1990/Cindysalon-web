@@ -22,7 +22,7 @@ const build = (): BankWord[] => {
   for (const level of ['A1', 'A2', 'B1', 'B2'] as Cefr[]) {
     for (const l of ADULT[level]) {
       const d = l.data
-      const sources: Bi[] = [...(l.phrases ?? []), ...d.dialogs.flatMap((g) => g.lines.map((x) => ({ cs: x.cs, vi: x.vi }))), ...d.listen.map((x) => ({ cs: x[0], vi: '' }))]
+      const sources: Bi[] = [...(l.phrases ?? []), ...d.dialogs.flatMap((g) => g.lines.map((x) => ({ cs: x.cs, vi: x.vi }))), ...d.listen.map((x) => ({ cs: x[0], vi: x[6] }))]
       for (const [cs, vi, e] of d.words) push({ cs, vi, e, ex: findExample(cs, sources), level, lesson: l.id })
     }
     for (const w of DAILY_WORDS[level] ?? []) push({ ...w, level })

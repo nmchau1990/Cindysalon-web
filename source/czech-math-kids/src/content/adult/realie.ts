@@ -73,11 +73,11 @@ Kde se hlásí dítě do 1. třídy? | Ghi danh lớp 1 ở đâu? | u zápisu n
 Kdo má nárok na ošetření na pohotovosti? | Ai được khám cấp cứu ngoài giờ? | každý v akutní situaci | jen občané ČR; jen děti | mọi người khi cấp thiết.
 Co znamená, že „vjezd do obytné zóny“? | „Khu dân cư (obytná zóna)“ thì… | chodci mohou chodit po celé silnici, max. 20 km/h | lze jet 50 km/h; vjezd zakázán | 20 km/h.
 # listen
-Na Štědrý den večer rozbalujeme dárky pod stromečkem. | Kdy rozbalují dárky? | Khi nào mở quà? | na Štědrý večer | ráno 25. 12.; o Silvestru | Štědrý den večer.
-V Česku je povinná školní docházka devět let. | Jak dlouho trvá povinná docházka? | Học bắt buộc bao lâu? | 9 let | 10 let; 8 let | devět let.
-Když hoří, volejte hasiče na číslo sto padesát. | Jaké číslo mají hasiči? | Số cứu hỏa? | 150 | 155; 158 | sto padesát.
-Třicátého dubna se v celé republice pálí čarodějnice. | Kdy se pálí čarodějnice? | Ngày đốt phù thủy? | 30. dubna | 1. května; 30. června | třicátého dubna.
-Děti do osmnácti let musí na kole nosit přilbu. | Kdo musí nosit přilbu? | Ai phải đội mũ? | děti do 18 let | všichni; jen řidiči motocyklů | do osmnácti let.
+Na Štědrý den večer rozbalujeme dárky pod stromečkem. | Kdy rozbalují dárky? | Khi nào mở quà? | na Štědrý večer | ráno 25. 12.; o Silvestru | Štědrý den večer. | Tối đêm Giáng sinh chúng tôi mở quà dưới cây thông.
+V Česku je povinná školní docházka devět let. | Jak dlouho trvá povinná docházka? | Học bắt buộc bao lâu? | 9 let | 10 let; 8 let | devět let. | Ở Séc, đi học bắt buộc chín năm.
+Když hoří, volejte hasiče na číslo sto padesát. | Jaké číslo mají hasiči? | Số cứu hỏa? | 150 | 155; 158 | sto padesát. | Khi có cháy, gọi cứu hỏa số 150.
+Třicátého dubna se v celé republice pálí čarodějnice. | Kdy se pálí čarodějnice? | Ngày đốt phù thủy? | 30. dubna | 1. května; 30. června | třicátého dubna. | Ngày ba mươi tháng Tư, khắp cả nước đốt hình phù thủy.
+Děti do osmnácti let musí na kole nosit přilbu. | Kdo musí nosit přilbu? | Ai phải đội mũ? | děti do 18 let | všichni; jen řidiči motocyklů | do osmnácti let. | Trẻ dưới mười tám tuổi đi xe đạp phải đội mũ bảo hiểm.
 # table: Svátky a tradice
 Datum | Tradice
 5. 12. | Mikuláš, anděl a čert
@@ -177,11 +177,11 @@ Co může prezident udělat se zákonem, se kterým nesouhlasí? | Tổng thốn
 Na kolik let se volí obecní zastupitelstvo? | Hội đồng xã nhiệm kỳ mấy năm? | 4 roky | 6 let; 5 let | 4 năm.
 Kdo může volit v obecních volbách (kromě občanů ČR)? | Ngoài công dân Séc ai được bầu cử địa phương? | občané EU přihlášení v obci k pobytu | všichni cizinci; nikdo | Công dân EU có đăng ký cư trú ở xã.
 # listen
-Poslanecká sněmovna má dvě stě poslanců, kteří jsou voleni na čtyři roky. | Na kolik let jsou voleni poslanci? | Nhiệm kỳ đại biểu? | 4 roky | 2 roky; 6 let | čtyři roky.
-Senát má osmdesát jedna senátorů. | Kolik senátorů má Senát? | Có bao nhiêu thượng nghị sĩ? | 81 | 18; 200 | osmdesát jedna.
-Prezidenta volí občané přímo na pět let. | Kdo volí prezidenta? | Ai bầu tổng thống? | občané | poslanci; senátoři | přímo občané.
-Ústavní soud sídlí v Brně. | Kde sídlí Ústavní soud? | Tòa Hiến pháp ở đâu? | v Brně | v Praze; v Ostravě | Brno.
-Volit mohou občané, kteří dosáhli osmnácti let. | Od kolika let se volí? | Bầu cử từ mấy tuổi? | od 18 | od 15; od 21 | osmnácti.
+Poslanecká sněmovna má dvě stě poslanců, kteří jsou voleni na čtyři roky. | Na kolik let jsou voleni poslanci? | Nhiệm kỳ đại biểu? | 4 roky | 2 roky; 6 let | čtyři roky. | Hạ viện có hai trăm đại biểu, được bầu với nhiệm kỳ bốn năm.
+Senát má osmdesát jedna senátorů. | Kolik senátorů má Senát? | Có bao nhiêu thượng nghị sĩ? | 81 | 18; 200 | osmdesát jedna. | Thượng viện có tám mươi mốt thượng nghị sĩ.
+Prezidenta volí občané přímo na pět let. | Kdo volí prezidenta? | Ai bầu tổng thống? | občané | poslanci; senátoři | přímo občané. | Tổng thống do công dân bầu trực tiếp, nhiệm kỳ năm năm.
+Ústavní soud sídlí v Brně. | Kde sídlí Ústavní soud? | Tòa Hiến pháp ở đâu? | v Brně | v Praze; v Ostravě | Brno. | Tòa án Hiến pháp đặt trụ sở ở Brno.
+Volit mohou občané, kteří dosáhli osmnácti let. | Od kolika let se volí? | Bầu cử từ mấy tuổi? | od 18 | od 15; od 21 | osmnácti. | Công dân đủ mười tám tuổi được đi bầu.
 # table: Ústavní orgány
 Orgán | Složení | Období
 Poslanecká sněmovna | 200 poslanců | 4 roky
@@ -280,11 +280,11 @@ Kdo může sepsat závěť ve formě veřejné listiny? | Ai lập di chúc dạ
 Kdy může soud svěřit dítě do střídavé péče? | Khi nào tòa cho nuôi con luân phiên? | když je to v zájmu dítěte | vždy na přání otce; nikdy | lợi ích của trẻ.
 Co je „exekuce“? | „Exekuce“ là gì? | nucené vymáhání dluhu | druh daně; svatební obřad | cưỡng chế thi hành nợ.
 # listen
-O rozvodu manželství rozhoduje soud. | Kdo rozhoduje o rozvodu? | Ai quyết định ly hôn? | soud | matrika; notář | soud.
-Trestně odpovědný je člověk od patnácti let. | Od kolika let je trestně odpovědný? | Từ mấy tuổi chịu trách nhiệm hình sự? | od 15 | od 18; od 12 | patnácti.
-Dědictví projedná notář, kterého určí soud. | Kdo projedná dědictví? | Ai giải quyết thừa kế? | notář | advokát; starosta | notář.
-Vlastníka pozemku najdete v katastru nemovitostí. | Kde najdeme vlastníka pozemku? | Chủ đất tra ở đâu? | v katastru nemovitostí | na matrice; na úřadu práce | katastr.
-Rodný list vašeho dítěte vydá matrika. | Kdo vydá rodný list? | Ai cấp giấy khai sinh? | matrika | nemocnice; policie | matrika.
+O rozvodu manželství rozhoduje soud. | Kdo rozhoduje o rozvodu? | Ai quyết định ly hôn? | soud | matrika; notář | soud. | Việc ly hôn do tòa án quyết định.
+Trestně odpovědný je člověk od patnácti let. | Od kolika let je trestně odpovědný? | Từ mấy tuổi chịu trách nhiệm hình sự? | od 15 | od 18; od 12 | patnácti. | Một người chịu trách nhiệm hình sự từ mười lăm tuổi.
+Dědictví projedná notář, kterého určí soud. | Kdo projedná dědictví? | Ai giải quyết thừa kế? | notář | advokát; starosta | notář. | Thừa kế do công chứng viên được tòa chỉ định giải quyết.
+Vlastníka pozemku najdete v katastru nemovitostí. | Kde najdeme vlastníka pozemku? | Chủ đất tra ở đâu? | v katastru nemovitostí | na matrice; na úřadu práce | katastr. | Chủ sở hữu mảnh đất tra ở sổ địa chính.
+Rodný list vašeho dítěte vydá matrika. | Kdo vydá rodný list? | Ai cấp giấy khai sinh? | matrika | nemocnice; policie | matrika. | Giấy khai sinh của con anh/chị do phòng hộ tịch cấp.
 # table: Kdo co řeší
 Věc | Úřad / osoba
 narození, sňatek, úmrtí | matrika
@@ -384,11 +384,11 @@ Co je „minimální mzda“? | „Lương tối thiểu“ là gì? | nejnižš
 Co je „sociální pojištění“ zaměstnance? | Bảo hiểm xã hội gồm… | důchodové, nemocenské pojištění a příspěvek na zaměstnanost | jen zdravotní pojištění; daň z nemovitostí | hưu trí, ốm đau, việc làm.
 Kdo může vydat dluhopisy státu? | Ai phát hành trái phiếu chính phủ? | Ministerstvo financí | ČNB nikdy; obec | Bộ Tài chính.
 # listen
-Bankovky a mince vydává Česká národní banka. | Kdo vydává bankovky? | Ai phát hành tiền giấy? | ČNB | vláda; ministerstvo financí | Česká národní banka.
-Základní sazba daně z přidané hodnoty je dvacet jedna procent. | Jaká je základní sazba DPH? | VAT cơ bản bao nhiêu? | 21 % | 12 %; 15 % | dvacet jedna.
-Na dohodu o provedení práce můžete u jednoho zaměstnavatele pracovat nejvýše tři sta hodin ročně. | Kolik hodin? | Tối đa bao nhiêu giờ? | 300 | 30; 3 000 | tři sta.
-Živnostenský list vydává živnostenský úřad. | Kdo vydává živnostenský list? | Ai cấp giấy phép kinh doanh? | živnostenský úřad | finanční úřad; ČNB | živnostenský úřad.
-Každý zaměstnanec má nárok nejméně na čtyři týdny dovolené. | Kolik dovolené minimálně? | Nghỉ phép tối thiểu? | 4 týdny | 3 týdny; 5 týdnů | čtyři týdny.
+Bankovky a mince vydává Česká národní banka. | Kdo vydává bankovky? | Ai phát hành tiền giấy? | ČNB | vláda; ministerstvo financí | Česká národní banka. | Tiền giấy và tiền xu do Ngân hàng Quốc gia Séc phát hành.
+Základní sazba daně z přidané hodnoty je dvacet jedna procent. | Jaká je základní sazba DPH? | VAT cơ bản bao nhiêu? | 21 % | 12 %; 15 % | dvacet jedna. | Thuế suất cơ bản của thuế giá trị gia tăng là hai mươi mốt phần trăm.
+Na dohodu o provedení práce můžete u jednoho zaměstnavatele pracovat nejvýše tři sta hodin ročně. | Kolik hodin? | Tối đa bao nhiêu giờ? | 300 | 30; 3 000 | tři sta. | Theo thỏa thuận DPP, anh/chị được làm cho một chủ tối đa ba trăm giờ mỗi năm.
+Živnostenský list vydává živnostenský úřad. | Kdo vydává živnostenský list? | Ai cấp giấy phép kinh doanh? | živnostenský úřad | finanční úřad; ČNB | živnostenský úřad. | Giấy phép kinh doanh do phòng đăng ký kinh doanh cấp.
+Každý zaměstnanec má nárok nejméně na čtyři týdny dovolené. | Kolik dovolené minimálně? | Nghỉ phép tối thiểu? | 4 týdny | 3 týdny; 5 týdnů | čtyři týdny. | Mỗi người lao động được nghỉ phép ít nhất bốn tuần.
 # table: Daně a odvody
 Daň / odvod | Kam
 daň z příjmu | finanční úřad
@@ -486,11 +486,11 @@ Kdy vstoupila ČR do schengenského prostoru? | Séc vào Schengen khi nào? | 2
 Která památka v Brně je na seznamu UNESCO? | Di sản UNESCO ở Brno? | vila Tugendhat | Špilberk; katedrála | vila Tugendhat.
 Ve kterém kraji leží Olomouc? | Olomouc thuộc vùng nào? | v Olomouckém | ve Zlínském; v Moravskoslezském | Olomoucký.
 # listen
-Česká republika sousedí s Německem, Polskem, Slovenskem a Rakouskem. | Kolik sousedů má ČR? | Séc có mấy nước láng giềng? | čtyři | tři; pět | 4.
-Sněžka v Krkonoších měří tisíc šest set tři metry. | Jak vysoká je Sněžka? | Sněžka cao bao nhiêu? | 1 603 m | 1 306 m; 1 630 m | tisíc šest set tři.
-Labe odvádí vodu z Čech do Severního moře. | Kam teče Labe? | Labe chảy ra đâu? | do Severního moře | do Černého moře; do Středozemního moře | Severního.
-Historické centrum Českého Krumlova je zapsáno na seznamu UNESCO. | Co je na seznamu UNESCO? | Cái gì là di sản UNESCO? | centrum Českého Krumlova | zámek Hluboká; Lipno | Český Krumlov.
-Česko je od roku dva tisíce čtyři členem Evropské unie. | Od kdy je Česko v EU? | Từ khi nào trong EU? | od 2004 | od 1999; od 2007 | dva tisíce čtyři.
+Česká republika sousedí s Německem, Polskem, Slovenskem a Rakouskem. | Kolik sousedů má ČR? | Séc có mấy nước láng giềng? | čtyři | tři; pět | 4. | Cộng hòa Séc giáp Đức, Ba Lan, Slovakia và Áo.
+Sněžka v Krkonoších měří tisíc šest set tři metry. | Jak vysoká je Sněžka? | Sněžka cao bao nhiêu? | 1 603 m | 1 306 m; 1 630 m | tisíc šest set tři. | Núi Sněžka ở dãy Krkonoše cao một nghìn sáu trăm lẻ ba mét.
+Labe odvádí vodu z Čech do Severního moře. | Kam teče Labe? | Labe chảy ra đâu? | do Severního moře | do Černého moře; do Středozemního moře | Severního. | Sông Labe đưa nước từ Séc ra Biển Bắc.
+Historické centrum Českého Krumlova je zapsáno na seznamu UNESCO. | Co je na seznamu UNESCO? | Cái gì là di sản UNESCO? | centrum Českého Krumlova | zámek Hluboká; Lipno | Český Krumlov. | Trung tâm lịch sử Český Krumlov nằm trong danh sách UNESCO.
+Česko je od roku dva tisíce čtyři členem Evropské unie. | Od kdy je Česko v EU? | Từ khi nào trong EU? | od 2004 | od 1999; od 2007 | dva tisíce čtyři. | Séc là thành viên Liên minh châu Âu từ năm 2004.
 # table: Česko v číslech
 Údaj | Hodnota
 rozloha | asi 78 900 km²
@@ -591,11 +591,11 @@ Kdo vedl husitská vojska? | Ai chỉ huy quân Hussite? | Jan Žižka | Jan Hus
 Co bylo „období normalizace“? | Thời „bình thường hóa“ là gì? | období po roce 1968, návrat tvrdého komunistického režimu | období po roce 1989; doba Karla IV. | sau 1968.
 Kdo byl prezidentem během 2. světové války v exilu? | Ai là tổng thống lưu vong trong Thế chiến II? | Edvard Beneš | T. G. Masaryk; Klement Gottwald | Beneš.
 # listen
-Československá republika vznikla osmadvacátého října devatenáct set osmnáct. | Kdy vzniklo Československo? | Tiệp Khắc ra đời khi nào? | 28. 10. 1918 | 28. 10. 1938; 18. 10. 1928 | osmadvacátého října 1918.
-V roce tisíc šest set dvacet prohráli čeští stavové bitvu na Bílé hoře. | Kdy byla bitva na Bílé hoře? | Trận Bílá hora năm nào? | 1620 | 1260; 1602 | šest set dvacet.
-V lednu devatenáct set šedesát devět se na Václavském náměstí upálil Jan Palach. | Kdo se upálil? | Ai tự thiêu? | Jan Palach | Jan Hus; Václav Havel | Jan Palach.
-Karel Čtvrtý založil v roce tisíc tři sta čtyřicet osm univerzitu. | Kdy byla založena univerzita? | Đại học lập năm nào? | 1348 | 1438; 1384 | tři sta čtyřicet osm.
-Prvního ledna devatenáct set devadesát tři se Československo rozdělilo. | Co se stalo v roce 1993? | Năm 1993 xảy ra gì? | rozdělení Československa | vstup do EU; sametová revoluce | rozdělilo.
+Československá republika vznikla osmadvacátého října devatenáct set osmnáct. | Kdy vzniklo Československo? | Tiệp Khắc ra đời khi nào? | 28. 10. 1918 | 28. 10. 1938; 18. 10. 1928 | osmadvacátého října 1918. | Cộng hòa Tiệp Khắc ra đời ngày 28 tháng 10 năm 1918.
+V roce tisíc šest set dvacet prohráli čeští stavové bitvu na Bílé hoře. | Kdy byla bitva na Bílé hoře? | Trận Bílá hora năm nào? | 1620 | 1260; 1602 | šest set dvacet. | Năm 1620, các đẳng cấp Séc thua trận ở Bílá hora (Núi Trắng).
+V lednu devatenáct set šedesát devět se na Václavském náměstí upálil Jan Palach. | Kdo se upálil? | Ai tự thiêu? | Jan Palach | Jan Hus; Václav Havel | Jan Palach. | Tháng 1 năm 1969, Jan Palach tự thiêu ở quảng trường Venceslas.
+Karel Čtvrtý založil v roce tisíc tři sta čtyřicet osm univerzitu. | Kdy byla založena univerzita? | Đại học lập năm nào? | 1348 | 1438; 1384 | tři sta čtyřicet osm. | Năm 1348, vua Karel IV thành lập trường đại học.
+Prvního ledna devatenáct set devadesát tři se Československo rozdělilo. | Co se stalo v roce 1993? | Năm 1993 xảy ra gì? | rozdělení Československa | vstup do EU; sametová revoluce | rozdělilo. | Ngày 1 tháng 1 năm 1993, Tiệp Khắc chia tách.
 # table: Důležitá data
 Rok | Událost
 863 | příchod Cyrila a Metoděje
@@ -699,11 +699,11 @@ Která stavba v Praze je v gotickém slohu? | Công trình nào ở Praha theo p
 Kde je slavná vila v Brně (UNESCO), dílo architekta Miese van der Rohe? | Biệt thự nổi tiếng ở Brno của Mies van der Rohe? | vila Tugendhat | vila Müller; Bertramka | Tugendhat.
 Který hokejista je legendou NHL? | Cầu thủ khúc côn cầu huyền thoại NHL? | Jaromír Jágr | Emil Zátopek; Tomáš Rosický | Jágr.
 # listen
-Bedřich Smetana složil cyklus symfonických básní Má vlast, jehož součástí je Vltava. | Co složil Smetana? | Smetana sáng tác gì? | Má vlast | Z Nového světa; Rusalka | Má vlast.
-Slovo robot poprvé použil Karel Čapek ve hře R.U.R. | Kde se poprvé objevilo slovo robot? | Từ robot xuất hiện lần đầu ở đâu? | ve hře R.U.R. | v románu Babička; ve filmu Amadeus | R.U.R.
-Národní divadlo bylo postaveno ze sbírek lidí, proto nápis Národ sobě. | Proč je tam nápis Národ sobě? | Vì sao có dòng chữ Národ sobě? | postavili ho lidé ze sbírek | postavil ho císař; je to reklama | sbírky = quyên góp.
-Alfons Mucha je známý plakáty pro herečku Sarah Bernhardt. | Čím je Mucha známý? | Mucha nổi tiếng vì gì? | plakáty | sochami; filmy | plakáty.
-Emil Zátopek vyhrál v Helsinkách tři zlaté olympijské medaile. | Kolik zlatých medailí? | Bao nhiêu HCV? | tři | dvě; pět | tři.
+Bedřich Smetana složil cyklus symfonických básní Má vlast, jehož součástí je Vltava. | Co složil Smetana? | Smetana sáng tác gì? | Má vlast | Z Nového světa; Rusalka | Má vlast. | Bedřich Smetana sáng tác tổ khúc giao hưởng Má vlast (Tổ quốc tôi), trong đó có bản Vltava.
+Slovo robot poprvé použil Karel Čapek ve hře R.U.R. | Kde se poprvé objevilo slovo robot? | Từ robot xuất hiện lần đầu ở đâu? | ve hře R.U.R. | v románu Babička; ve filmu Amadeus | R.U.R. | Từ „robot“ lần đầu được Karel Čapek dùng trong vở kịch R.U.R.
+Národní divadlo bylo postaveno ze sbírek lidí, proto nápis Národ sobě. | Proč je tam nápis Národ sobě? | Vì sao có dòng chữ Národ sobě? | postavili ho lidé ze sbírek | postavil ho císař; je to reklama | sbírky = quyên góp. | Nhà hát Quốc gia được xây bằng tiền quyên góp của dân, nên có dòng chữ „Národ sobě“ (Dân tộc cho chính mình).
+Alfons Mucha je známý plakáty pro herečku Sarah Bernhardt. | Čím je Mucha známý? | Mucha nổi tiếng vì gì? | plakáty | sochami; filmy | plakáty. | Alfons Mucha nổi tiếng với các áp phích cho nữ diễn viên Sarah Bernhardt.
+Emil Zátopek vyhrál v Helsinkách tři zlaté olympijské medaile. | Kolik zlatých medailí? | Bao nhiêu HCV? | tři | dvě; pět | tři. | Emil Zátopek giành ba huy chương vàng Olympic ở Helsinki.
 # table: Osobnosti
 Obor | Osobnost | Dílo / úspěch
 hudba | Bedřich Smetana | Má vlast, Prodaná nevěsta

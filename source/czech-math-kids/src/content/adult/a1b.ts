@@ -72,11 +72,11 @@ Které slovo je středního rodu? | Từ nào giống trung? | nádraží | nám
 Pokoj je ___, nikdo v něm není. | Phòng ___, không có ai. | prázdný | plný; špinavý | prázdný = trống.
 Je to ___ úkol, udělám ho za minutu. | Bài này ___, một phút là xong. | lehký | těžký; dlouhý | lehký = dễ.
 # listen
-Ten nový telefon je moc drahý. | Jaký je telefon? | Điện thoại thế nào? | drahý | levný; starý | moc drahý.
-Bydlíme v malém, ale moderním bytě. | Jaký je byt? | Căn hộ thế nào? | malý a moderní | velký a starý; malý a starý | malém, ale moderním.
-Ta polévka je studená, prosím ohřát. | Co je s polévkou? | Súp bị sao? | je studená | je slaná; je drahá | studená = nguội.
-Ten film byl dlouhý a nudný. | Jaký byl film? | Phim thế nào? | dlouhý a nudný | krátký a zábavný; dobrý | dlouhý, nudný.
-Auto je čisté, ale kolo je špinavé. | Co je špinavé? | Cái gì bẩn? | kolo | auto; byt | kolo je špinavé.
+Ten nový telefon je moc drahý. | Jaký je telefon? | Điện thoại thế nào? | drahý | levný; starý | moc drahý. | Chiếc điện thoại mới đó đắt quá.
+Bydlíme v malém, ale moderním bytě. | Jaký je byt? | Căn hộ thế nào? | malý a moderní | velký a starý; malý a starý | malém, ale moderním. | Chúng tôi sống trong căn hộ nhỏ nhưng hiện đại.
+Ta polévka je studená, prosím ohřát. | Co je s polévkou? | Súp bị sao? | je studená | je slaná; je drahá | studená = nguội. | Bát súp này nguội rồi, xin hâm nóng lại.
+Ten film byl dlouhý a nudný. | Jaký byl film? | Phim thế nào? | dlouhý a nudný | krátký a zábavný; dobrý | dlouhý, nudný. | Bộ phim đó dài và chán.
+Auto je čisté, ale kolo je špinavé. | Co je špinavé? | Cái gì bẩn? | kolo | auto; byt | kolo je špinavé. | Ô tô thì sạch nhưng xe đạp thì bẩn.
 # table: Rod a přídavné jméno
 Rod | ten / ta / to | přídavné jméno | příklad
 mužský | ten | -ý | ten nový telefon
@@ -180,11 +180,11 @@ Prodavačka: „Kabinky jsou vzadu vpravo.“ Co tam uděláte? | Ở đó bạn
 „Zboží lze vrátit do 30 dnů s účtenkou.“ znamená… | Câu này nghĩa là… | trả hàng trong 30 ngày, cần hóa đơn | giảm giá 30 %; đổi miễn phí không cần hóa đơn | vrátit = trả lại.
 Které slovo je vždy v množném čísle? | Từ nào luôn ở số nhiều? | kalhoty | sukně; bunda | kalhoty (cái quần) luôn số nhiều.
 # listen
-Hledám zimní bundu pro syna, velikost sto čtyřicet. | Co hledá? | Tìm gì? | zimní bundu | zimní boty; čepici | bundu = áo khoác.
-Ty černé boty mi jsou malé, máte čtyřicet dva? | Jakou velikost chce? | Muốn cỡ mấy? | 42 | 40; 24 | čtyřicet dva.
-Ta červená sukně je ve slevě, stojí jen tři sta korun. | Kolik stojí sukně? | Váy giá bao nhiêu? | 300 Kč | 30 Kč; 3 000 Kč | tři sta.
-Dneska mám na sobě bílou košili a modré kalhoty. | Jakou barvu má košile? | Áo sơ mi màu gì? | bílou | modrou; černou | bílou košili.
-Venku prší, nezapomeň si deštník. | Co si nemá zapomenout? | Không được quên gì? | deštník | rukavice; klíče | deštník = ô.
+Hledám zimní bundu pro syna, velikost sto čtyřicet. | Co hledá? | Tìm gì? | zimní bundu | zimní boty; čepici | bundu = áo khoác. | Tôi tìm áo khoác mùa đông cho con trai, cỡ 140.
+Ty černé boty mi jsou malé, máte čtyřicet dva? | Jakou velikost chce? | Muốn cỡ mấy? | 42 | 40; 24 | čtyřicet dva. | Đôi giày đen này hơi chật, có cỡ 42 không?
+Ta červená sukně je ve slevě, stojí jen tři sta korun. | Kolik stojí sukně? | Váy giá bao nhiêu? | 300 Kč | 30 Kč; 3 000 Kč | tři sta. | Chiếc váy đỏ đó đang giảm giá, chỉ ba trăm korun.
+Dneska mám na sobě bílou košili a modré kalhoty. | Jakou barvu má košile? | Áo sơ mi màu gì? | bílou | modrou; černou | bílou košili. | Hôm nay tôi mặc áo sơ mi trắng và quần xanh.
+Venku prší, nezapomeň si deštník. | Co si nemá zapomenout? | Không được quên gì? | deštník | rukavice; klíče | deštník = ô. | Ngoài trời đang mưa, đừng quên ô nhé.
 # table: Barvy podle rodu
 mužský (ten svetr) | ženský (ta bunda) | střední (to tričko) | množné (ty boty)
 černý | černá | černé | černé
@@ -279,11 +279,11 @@ Vyberte správně. | Chọn đúng. | Na jaře je teplo. | V jaro je teplo.; Na 
 „Teploty klesnou pod nulu.“ znamená… | Câu này nghĩa là… | nhiệt độ xuống dưới 0 | nhiệt độ lên 30; trời nóng hơn | klesnout = giảm.
 Ve kterém měsíci je v Česku nejtepleji? | Tháng nào ở Séc nóng nhất? | v červenci | v lednu; v říjnu | Thường tháng 7.
 # listen
-Zítra bude slunečno, teploty kolem dvaceti pěti stupňů. | Jaká bude teplota? | Nhiệt độ bao nhiêu? | kolem 25 °C | kolem 15 °C; kolem 5 °C | dvaceti pěti.
-Odpoledne bude pršet, vezměte si deštník. | Kdy bude pršet? | Khi nào mưa? | odpoledne | ráno; v noci | odpoledne.
-V noci bude mrznout, na silnicích může být led. | Co může být na silnicích? | Trên đường có thể có gì? | led | mlha; sníh a voda | led = băng.
-Na horách napadlo dvacet centimetrů sněhu. | Kolik sněhu napadlo? | Tuyết rơi bao nhiêu? | 20 cm | 2 cm; 12 cm | dvacet centimetrů.
-Je mi zima, zavři prosím okno. | Proč chce zavřít okno? | Tại sao muốn đóng cửa sổ? | je mu zima | prší; je hluk | je mi zima.
+Zítra bude slunečno, teploty kolem dvaceti pěti stupňů. | Jaká bude teplota? | Nhiệt độ bao nhiêu? | kolem 25 °C | kolem 15 °C; kolem 5 °C | dvaceti pěti. | Ngày mai trời nắng, nhiệt độ khoảng hai mươi lăm độ.
+Odpoledne bude pršet, vezměte si deštník. | Kdy bude pršet? | Khi nào mưa? | odpoledne | ráno; v noci | odpoledne. | Buổi chiều sẽ mưa, hãy mang theo ô.
+V noci bude mrznout, na silnicích může být led. | Co může být na silnicích? | Trên đường có thể có gì? | led | mlha; sníh a voda | led = băng. | Đêm nay sẽ có băng giá, đường có thể đóng băng.
+Na horách napadlo dvacet centimetrů sněhu. | Kolik sněhu napadlo? | Tuyết rơi bao nhiêu? | 20 cm | 2 cm; 12 cm | dvacet centimetrů. | Trên núi tuyết rơi dày hai mươi phân.
+Je mi zima, zavři prosím okno. | Proč chce zavřít okno? | Tại sao muốn đóng cửa sổ? | je mu zima | prší; je hluk | je mi zima. | Tôi lạnh, đóng giúp cửa sổ với.
 # table: Počasí – jak to říct
 Jev | Přítomnost | Minulost | Budoucnost
 déšť | prší | pršelo | bude pršet
@@ -383,11 +383,11 @@ Doplňte: Před spaním ___ čtu knihu. | Trước khi ngủ tôi ___ đọc sá
 Doplňte: Obleč ___, je zima! | Mặc đồ vào, lạnh đấy! | se | si; tě | obléct se.
 Doplňte: Vezmi ___ deštník. | Mang ô theo (cho mình). | si | se; ho | vzít si.
 # listen
-Vstávám ve čtvrt na šest, protože začínám pracovat v sedm. | V kolik vstává? | Dậy lúc mấy giờ? | 5:15 | 6:15; 5:45 | čtvrt na šest = 5:15.
-Obvykle obědvám v práci, ale v pátek jdeme s kolegy do restaurace. | Kde obědvá v pátek? | Thứ Sáu ăn trưa ở đâu? | v restauraci | v práci; doma | v pátek do restaurace.
-Večer se sprchuju, dívám se na zprávy a v jedenáct jdu spát. | V kolik jde spát? | Đi ngủ lúc mấy giờ? | v 11 | v 10; ve 12 | v jedenáct.
-Nikdy nesnídám, jen si dám kafe. | Co ráno dělá? | Buổi sáng làm gì? | pije jen kafe | snídá rohlík; nic nepije | jen si dám kafe.
-V sobotu uklízím a v neděli odpočíváme. | Co dělá v sobotu? | Thứ Bảy làm gì? | uklízí | odpočívá; pracuje | v sobotu uklízím.
+Vstávám ve čtvrt na šest, protože začínám pracovat v sedm. | V kolik vstává? | Dậy lúc mấy giờ? | 5:15 | 6:15; 5:45 | čtvrt na šest = 5:15. | Tôi dậy lúc năm giờ mười lăm vì bảy giờ bắt đầu làm.
+Obvykle obědvám v práci, ale v pátek jdeme s kolegy do restaurace. | Kde obědvá v pátek? | Thứ Sáu ăn trưa ở đâu? | v restauraci | v práci; doma | v pátek do restaurace. | Thường tôi ăn trưa ở chỗ làm, nhưng thứ Sáu đi nhà hàng với đồng nghiệp.
+Večer se sprchuju, dívám se na zprávy a v jedenáct jdu spát. | V kolik jde spát? | Đi ngủ lúc mấy giờ? | v 11 | v 10; ve 12 | v jedenáct. | Buổi tối tôi tắm, xem thời sự và mười một giờ đi ngủ.
+Nikdy nesnídám, jen si dám kafe. | Co ráno dělá? | Buổi sáng làm gì? | pije jen kafe | snídá rohlík; nic nepije | jen si dám kafe. | Tôi không bao giờ ăn sáng, chỉ uống cà phê.
+V sobotu uklízím a v neděli odpočíváme. | Co dělá v sobotu? | Thứ Bảy làm gì? | uklízí | odpočívá; pracuje | v sobotu uklízím. | Thứ Bảy tôi dọn dẹp, Chủ nhật chúng tôi nghỉ ngơi.
 # table: se / si
 Sloveso se se | Sloveso se si
 mýt se (tắm rửa) | mýt si ruce (rửa tay)
@@ -490,11 +490,11 @@ Vyberte správně (žena). | Chọn đúng (phụ nữ nói). | Ve volném čase
 „Lístky jsou vyprodané.“ znamená… | Câu này nghĩa là… | vé đã bán hết | vé giảm giá; vé miễn phí | vyprodané.
 Co NENÍ sport? | Cái nào KHÔNG phải thể thao? | čtení | plavání; běh | čtení = đọc.
 # listen
-Ve volném čase rád rybařím a v zimě lyžuju. | Co dělá v zimě? | Mùa đông làm gì? | lyžuje | rybaří; plave | lyžovat = trượt tuyết.
-Naše dcera hraje na housle a syn chodí na karate. | Co dělá syn? | Con trai làm gì? | chodí na karate | hraje na housle; hraje fotbal | syn – karate.
-V sobotu jdeme do divadla, lístky už mám. | Kam jdou v sobotu? | Thứ Bảy đi đâu? | do divadla | do kina; na koncert | do divadla.
-Nemám moc volného času, ale v neděli chodím běhat. | Kdy chodí běhat? | Khi nào chạy bộ? | v neděli | každý den; v sobotu | v neděli.
-Ráda čtu, hlavně detektivky. | Co ráda čte? | Thích đọc gì? | detektivky | časopisy; noviny | detektivky = truyện trinh thám.
+Ve volném čase rád rybařím a v zimě lyžuju. | Co dělá v zimě? | Mùa đông làm gì? | lyžuje | rybaří; plave | lyžovat = trượt tuyết. | Lúc rảnh tôi thích câu cá, mùa đông thì trượt tuyết.
+Naše dcera hraje na housle a syn chodí na karate. | Co dělá syn? | Con trai làm gì? | chodí na karate | hraje na housle; hraje fotbal | syn – karate. | Con gái chúng tôi chơi violin, con trai học karate.
+V sobotu jdeme do divadla, lístky už mám. | Kam jdou v sobotu? | Thứ Bảy đi đâu? | do divadla | do kina; na koncert | do divadla. | Thứ Bảy chúng tôi đi xem kịch, vé tôi có rồi.
+Nemám moc volného času, ale v neděli chodím běhat. | Kdy chodí běhat? | Khi nào chạy bộ? | v neděli | každý den; v sobotu | v neděli. | Tôi không có nhiều thời gian rảnh, nhưng Chủ nhật tôi đi chạy bộ.
+Ráda čtu, hlavně detektivky. | Co ráda čte? | Thích đọc gì? | detektivky | časopisy; noviny | detektivky = truyện trinh thám. | Tôi thích đọc sách, nhất là truyện trinh thám.
 # table: Mít rád
 Osoba | rád (muž) | ráda (žena)
 já | mám rád | mám ráda

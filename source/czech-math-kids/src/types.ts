@@ -33,6 +33,8 @@ export type Exercise = {
   hint: Bi
   explain: Bi
   skill: string // mã kỹ năng, dùng để thống kê lỗi hay gặp
+  transcript?: Bi // nội dung bài nghe + dịch (hiện sau khi nộp bài)
+  answerVi?: string // nghĩa tiếng Việt của đáp án đúng
   speak?: { text: string; lang: Lang } // nút 🔊 đọc câu khác (vd. từ tiếng Anh bằng giọng Anh)
 }
 

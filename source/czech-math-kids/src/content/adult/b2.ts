@@ -74,11 +74,11 @@ Vyberte správně. | Chọn câu đúng. | Neplatný doklad je nutné vyměnit. 
 „Nezaměstnaný“ je člověk, který… | Người này… | nemá práci | má dvě práce; pracuje z domu | nezaměstnaný.
 Vyberte správně. | Chọn câu đúng. | Rostoucí nájmy trápí mladé rodiny. | Rostlé nájmy trápí mladé rodiny.; Rostoucími nájmy trápí mladé rodiny. | chủ ngữ cách 1: rostoucí nájmy.
 # listen
-Cestující do Brna, nastupte prosím na třetí nástupiště. | Kam mají jít cestující do Brna? | Hành khách đi Brno ra đâu? | na třetí nástupiště | na první nástupiště; do pokladny | třetí nástupiště.
-Žadatelé splňující podmínky budou do pátku pozváni na pohovor. | Kdo bude pozván na pohovor? | Ai được mời phỏng vấn? | ti, kdo splňují podmínky | všichni žadatelé; nikdo | splňující podmínky.
-Vyplněný formulář odevzdejte prosím v okénku číslo pět. | Kam odevzdat formulář? | Nộp mẫu đơn ở đâu? | v okénku číslo pět | v okénku číslo dvě; poštou | okénko 5.
-V uplynulém roce vzrostl počet zákazníků o deset procent. | O kolik vzrostl počet zákazníků? | Số khách tăng bao nhiêu? | o deset procent | o dvě procenta; o polovinu | deset procent.
-Zboží zakoupené ve výprodeji nelze vrátit ani vyměnit. | Co platí pro zboží z výprodeje? | Hàng mua lúc xả hàng thì sao? | nelze ho vrátit | lze ho vrátit do 14 dnů; je zdarma | nelze vrátit.
+Cestující do Brna, nastupte prosím na třetí nástupiště. | Kam mají jít cestující do Brna? | Hành khách đi Brno ra đâu? | na třetí nástupiště | na první nástupiště; do pokladny | třetí nástupiště. | Hành khách đi Brno xin lên sân ga số ba.
+Žadatelé splňující podmínky budou do pátku pozváni na pohovor. | Kdo bude pozván na pohovor? | Ai được mời phỏng vấn? | ti, kdo splňují podmínky | všichni žadatelé; nikdo | splňující podmínky. | Những người nộp đơn đáp ứng điều kiện sẽ được mời phỏng vấn trước thứ Sáu.
+Vyplněný formulář odevzdejte prosím v okénku číslo pět. | Kam odevzdat formulář? | Nộp mẫu đơn ở đâu? | v okénku číslo pět | v okénku číslo dvě; poštou | okénko 5. | Mẫu đơn đã điền xin nộp ở ô cửa số năm.
+V uplynulém roce vzrostl počet zákazníků o deset procent. | O kolik vzrostl počet zákazníků? | Số khách tăng bao nhiêu? | o deset procent | o dvě procenta; o polovinu | deset procent. | Năm vừa qua số khách tăng mười phần trăm.
+Zboží zakoupené ve výprodeji nelze vrátit ani vyměnit. | Co platí pro zboží z výprodeje? | Hàng mua lúc xả hàng thì sao? | nelze ho vrátit | lze ho vrátit do 14 dnů; je zdarma | nelze vrátit. | Hàng mua khi xả hàng không được trả lại hay đổi.
 # table: Přídavná jména slovesná
 Typ | Jak vzniká | Příklad | Význam
 činné přítomné | -oucí / -ící / -ající | pracující, kupující | který (něco) dělá
@@ -176,11 +176,11 @@ Vyberte správně. | Chọn câu đúng. | Pokud nezaplatíte do pátku, bude v�
 „Kéž bys tu byl!“ znamená, že mluvčí… | Người nói… | chce, aby tu ten člověk byl | se zlobí; ptá se, kde je | kéž by = ước gì.
 Vyberte správně. | Chọn câu đúng. | Nebýt tvé pomoci, nezvládl bych to. | Nebyl tvé pomoci, nezvládl bych to.; Nebýt tvou pomocí, nezvládl bych to. | nebýt + cách 2 = nếu không có.
 # listen
-Kdybych věděl, že přijdeš, upekl bych dort. | Proč není dort? | Vì sao không có bánh? | mluvčí nevěděl, že host přijde | dort snědly děti; obchod byl zavřený | kdybych věděl.
-Pokud do pátku nezaplatíte, budeme vám účtovat penále. | Co se stane po pátku bez platby? | Sau thứ Sáu không trả thì sao? | zaplatíte penále | dostanete slevu; nic | penále = tiền phạt.
-Na tvém místě bych tu práci vzal, plat je dobrý. | Co radí mluvčí? | Người nói khuyên gì? | vzít tu práci | odmítnout tu práci; studovat | na tvém místě bych vzal.
-Kdyby nás soused neupozornil, voda by zatopila celý byt. | Kdo pomohl? | Ai đã giúp? | soused | hasiči; majitel | soused upozornil.
-Bylo by lepší, kdybyste přišli o hodinu dřív, kvůli frontám. | Proč přijít dřív? | Vì sao đến sớm? | kvůli frontám | kvůli dopravě; kvůli počasí | fronta = hàng người xếp hàng.
+Kdybych věděl, že přijdeš, upekl bych dort. | Proč není dort? | Vì sao không có bánh? | mluvčí nevěděl, že host přijde | dort snědly děti; obchod byl zavřený | kdybych věděl. | Nếu biết bạn đến, tôi đã nướng bánh.
+Pokud do pátku nezaplatíte, budeme vám účtovat penále. | Co se stane po pátku bez platby? | Sau thứ Sáu không trả thì sao? | zaplatíte penále | dostanete slevu; nic | penále = tiền phạt. | Nếu đến thứ Sáu không trả, chúng tôi sẽ tính tiền phạt.
+Na tvém místě bych tu práci vzal, plat je dobrý. | Co radí mluvčí? | Người nói khuyên gì? | vzít tu práci | odmítnout tu práci; studovat | na tvém místě bych vzal. | Ở vị trí của bạn, tôi sẽ nhận việc đó, lương tốt.
+Kdyby nás soused neupozornil, voda by zatopila celý byt. | Kdo pomohl? | Ai đã giúp? | soused | hasiči; majitel | soused upozornil. | Nếu hàng xóm không báo, nước đã ngập cả căn hộ.
+Bylo by lepší, kdybyste přišli o hodinu dřív, kvůli frontám. | Proč přijít dřív? | Vì sao đến sớm? | kvůli frontám | kvůli dopravě; kvůli počasí | fronta = hàng người xếp hàng. | Sẽ tốt hơn nếu các anh chị đến sớm một tiếng vì phải xếp hàng.
 # table: Podmínkové věty
 Typ | Spojka | Příklad
 reálná | jestli / když / pokud | Když bude hezky, půjdeme ven.
@@ -283,11 +283,11 @@ Vyberte správně. | Chọn đúng. | Neseme odpovědnost za škody. | Neseme od
 Odvoďte: číst → ___ (činnost) | đọc → việc đọc | čtení | čtečka; čtenář | -ní: čtení.
 Vyberte správně. | Chọn đúng. | Tuto větu prosím vypusťte. | Tuto větu prosím vypusťit.; Tuto větu prosím vypouštějte se. | vypustit = bỏ ra.
 # listen
-Prosím, podepište se tady dole a napište datum. | Kam se má podepsat? | Ký ở đâu? | dole | nahoře; na zadní straně | tady dole.
-Popište policistovi, jak k nehodě došlo. | Co má člověk udělat? | Phải làm gì? | popsat nehodu | podepsat pokutu; zaplatit | popsat.
-Šlo jen o nedorozumění, faktura už je opravená. | Co se stalo s fakturou? | Hóa đơn thế nào? | byla opravena | byla zrušena; nebyla zaplacena | opravená.
-Naše mezinárodní firma hledá spolehlivého zaměstnance do skladu. | Jakého zaměstnance hledají? | Tìm người thế nào? | spolehlivého | mladého; zkušeného řidiče | spolehlivého.
-Placení kartou je u nás bohužel dočasně nemožné. | Jak nelze platit? | Không trả được bằng gì? | kartou | hotově; převodem | placení kartou nemožné.
+Prosím, podepište se tady dole a napište datum. | Kam se má podepsat? | Ký ở đâu? | dole | nahoře; na zadní straně | tady dole. | Xin ký tên ở phía dưới và ghi ngày.
+Popište policistovi, jak k nehodě došlo. | Co má člověk udělat? | Phải làm gì? | popsat nehodu | podepsat pokutu; zaplatit | popsat. | Hãy mô tả cho cảnh sát tai nạn đã xảy ra thế nào.
+Šlo jen o nedorozumění, faktura už je opravená. | Co se stalo s fakturou? | Hóa đơn thế nào? | byla opravena | byla zrušena; nebyla zaplacena | opravená. | Chỉ là hiểu lầm, hóa đơn đã được sửa.
+Naše mezinárodní firma hledá spolehlivého zaměstnance do skladu. | Jakého zaměstnance hledají? | Tìm người thế nào? | spolehlivého | mladého; zkušeného řidiče | spolehlivého. | Công ty quốc tế của chúng tôi tìm nhân viên kho đáng tin cậy.
+Placení kartou je u nás bohužel dočasně nemožné. | Jak nelze platit? | Không trả được bằng gì? | kartou | hotově; převodem | placení kartou nemožné. | Rất tiếc, hiện tạm thời không thể thanh toán bằng thẻ.
 # table: Předpony u slovesa psát
 Sloveso | Význam | Příklad
 napsat | dokončit psaní | Napsal jsem dopis.
@@ -389,11 +389,11 @@ Vyberte správně. | Chọn câu đúng. | Co se týče cen, zůstávají stejn�
 Spojte: Byl dobře připravený. Zkoušku nesložil. | Nối hai câu: | I když byl dobře připravený, zkoušku nesložil. | Protože byl dobře připravený, zkoušku nesložil.; Byl dobře připravený, tudíž zkoušku nesložil. | nhượng bộ.
 Vyberte správně. | Chọn đúng. | Firma neprosperuje, tedy musí šetřit. | Firma neprosperuje, ačkoli musí šetřit.; Firma neprosperuje, zatímco musí šetřit. | tedy = vậy thì.
 # listen
-Ačkoli je cena vyšší, kvalita odpovídá a máte tříletou záruku. | Co je výhodou? | Ưu điểm là gì? | kvalita a záruka | nízká cena; rychlé dodání | kvalita odpovídá.
-Jelikož jste nezaplatili včas, připočítali jsme poplatek. | Proč je tu poplatek? | Vì sao có phí? | kvůli pozdní platbě | kvůli dopravě; kvůli DPH | nezaplatili včas.
-Já pracuji ráno, kdežto manželka odpoledne. | Kdy pracuje manželka? | Vợ làm khi nào? | odpoledne | ráno; v noci | kdežto manželka odpoledne.
-Co se týče parkování, je k dispozici garáž pod domem. | Kde se parkuje? | Đỗ xe ở đâu? | v garáži pod domem | na ulici; na náměstí | garáž.
-Kurz vám pomůže nejen v práci, ale i při jednání na úřadech. | Kde kurz pomůže? | Khóa học giúp ở đâu? | v práci i na úřadech | jen v práci; jen ve škole | nejen … ale i.
+Ačkoli je cena vyšší, kvalita odpovídá a máte tříletou záruku. | Co je výhodou? | Ưu điểm là gì? | kvalita a záruka | nízká cena; rychlé dodání | kvalita odpovídá. | Dù giá cao hơn, chất lượng tương xứng và có bảo hành ba năm.
+Jelikož jste nezaplatili včas, připočítali jsme poplatek. | Proč je tu poplatek? | Vì sao có phí? | kvůli pozdní platbě | kvůli dopravě; kvůli DPH | nezaplatili včas. | Vì anh/chị không trả đúng hạn, chúng tôi đã cộng thêm phí.
+Já pracuji ráno, kdežto manželka odpoledne. | Kdy pracuje manželka? | Vợ làm khi nào? | odpoledne | ráno; v noci | kdežto manželka odpoledne. | Tôi làm buổi sáng, còn vợ tôi làm buổi chiều.
+Co se týče parkování, je k dispozici garáž pod domem. | Kde se parkuje? | Đỗ xe ở đâu? | v garáži pod domem | na ulici; na náměstí | garáž. | Về chỗ đỗ xe, có gara dưới tòa nhà.
+Kurz vám pomůže nejen v práci, ale i při jednání na úřadech. | Kde kurz pomůže? | Khóa học giúp ở đâu? | v práci i na úřadech | jen v práci; jen ve škole | nejen … ale i. | Khóa học giúp anh/chị không chỉ trong công việc mà cả khi làm việc với cơ quan.
 # table: Spojovací výrazy podle významu
 Význam | Neutrální | Formální
 odpor | ale | avšak, nicméně
@@ -494,11 +494,11 @@ Vyberte správně. | Chọn đúng. | Na základě Vašeho dotazu Vám zasílám
 „Jednací číslo“ najdeme… | Thấy ở… | na úředním dopise | na účtence z obchodu; na jízdence | č. j. = số hồ sơ.
 „Dotčené osoby budou informovány.“ = | Nghĩa là… | lidé, kterých se to týká, dostanou informaci | nikdo nebude informován; informace jsou tajné | dotčený = liên quan.
 # listen
-Na základě Vaší žádosti Vám sdělujeme, že povolení bylo vydáno. | Jak dopadla žádost? | Đơn thế nào? | povolení bylo vydáno | žádost byla zamítnuta; chybí doklady | vydáno.
-Dovoluji si Vás upozornit, že lhůta pro doložení dokladů uplyne 30. června. | Do kdy je nutné doložit doklady? | Hạn nộp bổ sung? | do 30. června | do 13. června; do konce roku | 30. června.
-Proti tomuto rozhodnutí můžete podat odvolání do patnácti dnů. | Co lze podat? | Có thể nộp gì? | odvolání | novou žádost; stížnost na úředníka | odvolání do 15 dnů.
-Fakturu prosím uhraďte neprodleně, je již po splatnosti. | Proč platit hned? | Vì sao trả ngay? | faktura je po splatnosti | je sleva; faktura je nová | po splatnosti = quá hạn.
-Do předmětu e-mailu uveďte prosím jednací číslo. | Co napsat do předmětu? | Viết gì vào tiêu đề? | jednací číslo | své jméno; datum narození | jednací číslo.
+Na základě Vaší žádosti Vám sdělujeme, že povolení bylo vydáno. | Jak dopadla žádost? | Đơn thế nào? | povolení bylo vydáno | žádost byla zamítnuta; chybí doklady | vydáno. | Căn cứ vào đơn của quý vị, chúng tôi thông báo giấy phép đã được cấp.
+Dovoluji si Vás upozornit, že lhůta pro doložení dokladů uplyne 30. června. | Do kdy je nutné doložit doklady? | Hạn nộp bổ sung? | do 30. června | do 13. června; do konce roku | 30. června. | Xin lưu ý quý vị rằng thời hạn nộp bổ sung giấy tờ hết vào ngày 30 tháng 6.
+Proti tomuto rozhodnutí můžete podat odvolání do patnácti dnů. | Co lze podat? | Có thể nộp gì? | odvolání | novou žádost; stížnost na úředníka | odvolání do 15 dnů. | Quý vị có thể kháng nghị quyết định này trong vòng mười lăm ngày.
+Fakturu prosím uhraďte neprodleně, je již po splatnosti. | Proč platit hned? | Vì sao trả ngay? | faktura je po splatnosti | je sleva; faktura je nová | po splatnosti = quá hạn. | Xin thanh toán hóa đơn ngay, đã quá hạn.
+Do předmětu e-mailu uveďte prosím jednací číslo. | Co napsat do předmětu? | Viết gì vào tiêu đề? | jednací číslo | své jméno; datum narození | jednací číslo. | Xin ghi số hồ sơ vào tiêu đề email.
 # table: Neutrální × formální
 Neutrální | Formální
 zaplatit | uhradit
@@ -601,11 +601,11 @@ Vhodné do formálního dopisu? | Hợp với thư trang trọng? | ne, idiomy j
 „Mít hlavu v oblacích“ = | Nghĩa là… | být nepozorný, snít | být chytrý; létat letadlem | đầu óc trên mây.
 Kolega je pořád nespokojený a stěžuje si. Co mu řeknete? | Bạn nói gì? | Nedělej z komára velblouda. | Máš to v malíčku.; Máš kliku. | đừng chuyện bé xé to.
 # listen
-Měli jsme kliku, na koncert zbyly poslední dva lístky. | Proč měli kliku? | Vì sao may? | sehnali poslední lístky | koncert byl zrušen; vyhráli v loterii | poslední dva lístky.
-Přestaň chodit kolem horké kaše a řekni mi, co se stalo. | Co chce mluvčí? | Người nói muốn gì? | aby druhý mluvil rovnou | aby uvařil kaši; aby odešel | nói thẳng.
-Celý den lilo jako z konve, tak jsme zůstali doma. | Proč zůstali doma? | Vì sao ở nhà? | silně pršelo | byli nemocní; neměli čas | lít jako z konve.
-Ten nový program mám už v malíčku, nauč se ho taky. | Jak umí program? | Biết chương trình thế nào? | velmi dobře | vůbec ne; trochu | v malíčku.
-Mám toho plné zuby, ten soused zase celou noc vrtal. | Jak se mluvčí cítí? | Người nói cảm thấy? | je naštvaný | je šťastný; je nemocný | plné zuby.
+Měli jsme kliku, na koncert zbyly poslední dva lístky. | Proč měli kliku? | Vì sao may? | sehnali poslední lístky | koncert byl zrušen; vyhráli v loterii | poslední dva lístky. | May quá, còn đúng hai vé cuối cùng cho buổi hòa nhạc.
+Přestaň chodit kolem horké kaše a řekni mi, co se stalo. | Co chce mluvčí? | Người nói muốn gì? | aby druhý mluvil rovnou | aby uvařil kaši; aby odešel | nói thẳng. | Thôi vòng vo đi, nói cho tôi biết chuyện gì đã xảy ra.
+Celý den lilo jako z konve, tak jsme zůstali doma. | Proč zůstali doma? | Vì sao ở nhà? | silně pršelo | byli nemocní; neměli čas | lít jako z konve. | Cả ngày mưa như trút nên chúng tôi ở nhà.
+Ten nový program mám už v malíčku, nauč se ho taky. | Jak umí program? | Biết chương trình thế nào? | velmi dobře | vůbec ne; trochu | v malíčku. | Chương trình mới đó tôi đã thạo rồi, bạn cũng học đi.
+Mám toho plné zuby, ten soused zase celou noc vrtal. | Jak se mluvčí cítí? | Người nói cảm thấy? | je naštvaný | je šťastný; je nemocný | plné zuby. | Tôi chán ngấy rồi, ông hàng xóm lại khoan suốt đêm.
 # table: Idiomy podle významu
 Význam | Idiom
 úspěch | jde to jako po másle · mít kliku
@@ -707,11 +707,11 @@ Kdo hájí zájmy zaměstnanců? | Ai bảo vệ quyền lợi người lao đ�
 Co platí ve zkušební době? | Trong thời gian thử việc? | obě strany mohou ukončit poměr bez udání důvodu | nelze odejít; zaměstnanec nedostává mzdu | không cần lý do.
 Vyberte správně. | Chọn đúng. | Chtěla bych se zeptat na výši hrubé mzdy. | Chtěla bych se zeptat na výše hrubá mzda.; Chtěla bych se zeptat o výši hrubou mzdu. | zeptat se na + cách 4.
 # listen
-Zkušební doba je tři měsíce, smlouva je zatím na dobu určitou do konce roku. | Do kdy je smlouva? | Hợp đồng đến khi nào? | do konce roku | na tři měsíce; na dobu neurčitou | do konce roku.
-Hrubá mzda je čtyřicet tisíc, k tomu stravenky a příspěvek na penzijní spoření. | Jaký benefit firma nabízí? | Phúc lợi gì? | stravenky | služební auto; telefon | stravenky.
-Podal jsem výpověď v březnu, takže končím posledního května. | Kdy končí? | Khi nào nghỉ? | koncem května | koncem března; v dubnu | 2 tháng báo trước: tháng 4–5.
-Za práci o víkendu vám náleží příplatek deset procent. | Co dostanu za víkend? | Làm cuối tuần được gì? | příplatek | volno navíc; nic | příplatek.
-Zaměstnavatel mi tři měsíce neplatí, půjdu na inspektorát práce. | Kam jde mluvčí? | Người nói đi đâu? | na inspektorát práce | na úřad práce; k soudu | inspektorát.
+Zkušební doba je tři měsíce, smlouva je zatím na dobu určitou do konce roku. | Do kdy je smlouva? | Hợp đồng đến khi nào? | do konce roku | na tři měsíce; na dobu neurčitou | do konce roku. | Thử việc ba tháng, hợp đồng tạm thời có thời hạn đến cuối năm.
+Hrubá mzda je čtyřicet tisíc, k tomu stravenky a příspěvek na penzijní spoření. | Jaký benefit firma nabízí? | Phúc lợi gì? | stravenky | služební auto; telefon | stravenky. | Lương gộp bốn mươi nghìn, kèm phiếu ăn và hỗ trợ quỹ hưu trí.
+Podal jsem výpověď v březnu, takže končím posledního května. | Kdy končí? | Khi nào nghỉ? | koncem května | koncem března; v dubnu | 2 tháng báo trước: tháng 4–5. | Tôi nộp đơn nghỉ việc vào tháng Ba nên làm đến hết tháng Năm.
+Za práci o víkendu vám náleží příplatek deset procent. | Co dostanu za víkend? | Làm cuối tuần được gì? | příplatek | volno navíc; nic | příplatek. | Làm cuối tuần anh/chị được phụ cấp mười phần trăm.
+Zaměstnavatel mi tři měsíce neplatí, půjdu na inspektorát práce. | Kam jde mluvčí? | Người nói đi đâu? | na inspektorát práce | na úřad práce; k soudu | inspektorát. | Chủ đã ba tháng không trả lương, tôi sẽ đến thanh tra lao động.
 # table: Formy zaměstnání
 Forma | Rozsah | Poznámka
 pracovní smlouva | plný / zkrácený úvazek | dovolená, nemocenská
@@ -812,11 +812,11 @@ Kdo jmenuje premiéra? | Ai bổ nhiệm thủ tướng? | prezident | Senát; o
 Vyberte správně. | Chọn đúng. | Hlasovalo pro to sto poslanců. | Hlasovali pro to sto poslanci.; Hlasovalo pro to sto poslancům. | sto + cách 2 số nhiều, động từ trung tính.
 Které slovo je nejbližší „podle zdrojů“? | Gần nghĩa nhất? | údajně | určitě; oficiálně | údajně.
 # listen
-Podle průzkumu by se voleb zúčastnilo šedesát procent voličů. | Jaká by byla volební účast? | Tỉ lệ đi bầu? | šedesát procent | šestnáct procent; devadesát procent | 60 %.
-Sněmovna schválila zákon, nyní ho projedná Senát. | Kdo bude zákon projednávat? | Ai sẽ thảo luận tiếp? | Senát | vláda; prezident | Senát.
-Ministr financí údajně zvažuje rezignaci, oficiálně to ale nepotvrdil. | Je rezignace potvrzená? | Đã xác nhận chưa? | ne | ano; ano, včera | údajně, nepotvrdil.
-Občané Evropské unie mohou v Česku volit v komunálních volbách. | Kde mohou občané EU volit? | Công dân EU bầu ở đâu? | v komunálních volbách | ve volbách do Senátu; ve volbě prezidenta | komunální volby.
-Dezinformace se šíří hlavně na sociálních sítích, proto ověřujte zdroje. | Co doporučuje mluvčí? | Lời khuyên? | ověřovat zdroje | nečíst zprávy; sdílet vše | ověřovat zdroje.
+Podle průzkumu by se voleb zúčastnilo šedesát procent voličů. | Jaká by byla volební účast? | Tỉ lệ đi bầu? | šedesát procent | šestnáct procent; devadesát procent | 60 %. | Theo khảo sát, sáu mươi phần trăm cử tri sẽ đi bầu.
+Sněmovna schválila zákon, nyní ho projedná Senát. | Kdo bude zákon projednávat? | Ai sẽ thảo luận tiếp? | Senát | vláda; prezident | Senát. | Hạ viện đã thông qua luật, giờ Thượng viện sẽ thảo luận.
+Ministr financí údajně zvažuje rezignaci, oficiálně to ale nepotvrdil. | Je rezignace potvrzená? | Đã xác nhận chưa? | ne | ano; ano, včera | údajně, nepotvrdil. | Bộ trưởng Tài chính được cho là đang cân nhắc từ chức, nhưng chưa xác nhận chính thức.
+Občané Evropské unie mohou v Česku volit v komunálních volbách. | Kde mohou občané EU volit? | Công dân EU bầu ở đâu? | v komunálních volbách | ve volbách do Senátu; ve volbě prezidenta | komunální volby. | Công dân EU có thể bầu cử địa phương ở Séc.
+Dezinformace se šíří hlavně na sociálních sítích, proto ověřujte zdroje. | Co doporučuje mluvčí? | Lời khuyên? | ověřovat zdroje | nečíst zprávy; sdílet vše | ověřovat zdroje. | Tin giả lan truyền chủ yếu trên mạng xã hội, vì vậy hãy kiểm chứng nguồn tin.
 # table: Ústavní orgány ČR
 Orgán | Počet / funkční období | Jak vzniká
 Poslanecká sněmovna | 200 poslanců / 4 roky | volby
@@ -917,11 +917,11 @@ Která věta vyjadřuje názor? | Câu nào nêu ý kiến? | Domnívám se, že
 Vyberte správně. | Chọn đúng. | Důsledkem sucha jsou nižší výnosy. | Důsledek sucha jsou nižší výnosy.; Důsledkem suchem jsou nižší výnosy. | cách 7 + cách 2.
 Vhodný závěr eseje: | Kết luận phù hợp: | Celkově lze říci, že ochrana přírody je odpovědností nás všech. | Tak to je všechno, čau.; Nevím, co si myslet. | celkově lze říci.
 # listen
-Plasty patří do žlutého kontejneru, papír do modrého a sklo do zeleného. | Kam patří papír? | Giấy bỏ đâu? | do modrého | do žlutého; do zeleného | papír – modrý.
-Kvůli dlouhému suchu letos klesla úroda brambor o třetinu. | Proč klesla úroda? | Vì sao mất mùa? | kvůli suchu | kvůli povodni; kvůli mrazu | sucho.
-Domnívám se, že bychom měli víc jezdit vlakem a méně létat. | Co navrhuje mluvčí? | Người nói đề xuất gì? | víc jezdit vlakem | víc létat; jezdit autem | vlakem.
-Vědci vyvinuli novou baterii, která se nabije za deset minut. | Jak rychle se baterie nabije? | Sạc mất bao lâu? | za deset minut | za hodinu; za den | deset minut.
-Na jedné straně umělá inteligence šetří čas, na druhé straně může ohrozit některá pracovní místa. | Jaká je nevýhoda AI? | Nhược điểm của AI? | může ohrozit pracovní místa | je drahá; je pomalá | ohrozit pracovní místa.
+Plasty patří do žlutého kontejneru, papír do modrého a sklo do zeleného. | Kam patří papír? | Giấy bỏ đâu? | do modrého | do žlutého; do zeleného | papír – modrý. | Rác nhựa vào thùng vàng, giấy vào thùng xanh dương, thủy tinh vào thùng xanh lá.
+Kvůli dlouhému suchu letos klesla úroda brambor o třetinu. | Proč klesla úroda? | Vì sao mất mùa? | kvůli suchu | kvůli povodni; kvůli mrazu | sucho. | Vì hạn hán kéo dài, năm nay sản lượng khoai tây giảm một phần ba.
+Domnívám se, že bychom měli víc jezdit vlakem a méně létat. | Co navrhuje mluvčí? | Người nói đề xuất gì? | víc jezdit vlakem | víc létat; jezdit autem | vlakem. | Tôi cho rằng chúng ta nên đi tàu nhiều hơn và bay ít hơn.
+Vědci vyvinuli novou baterii, která se nabije za deset minut. | Jak rychle se baterie nabije? | Sạc mất bao lâu? | za deset minut | za hodinu; za den | deset minut. | Các nhà khoa học đã phát triển loại pin mới sạc đầy trong mười phút.
+Na jedné straně umělá inteligence šetří čas, na druhé straně může ohrozit některá pracovní místa. | Jaká je nevýhoda AI? | Nhược điểm của AI? | může ohrozit pracovní místa | je drahá; je pomalá | ohrozit pracovní místa. | Một mặt AI tiết kiệm thời gian, mặt khác có thể đe dọa một số việc làm.
 # table: Třídění odpadu
 Barva | Druh odpadu | Příklad
 žlutá | plasty | lahve, kelímky, fólie
@@ -1022,11 +1022,11 @@ Která investice je obecně nejméně riziková? | Đầu tư nào thường ít
 Vyberte správně. | Chọn đúng. | Daňové přiznání je nutné podat do termínu. | Daňové přiznání je nutná podat do termínu.; Daňové přiznání nutné podávat se do termínu. | je nutné + inf.
 Firma má víc dluhů než majetku. Je… | Công ty nợ nhiều hơn tài sản. Là… | předlužená | zisková; plátcem DPH | předlužená = nợ quá mức.
 # listen
-Úroková sazba je čtyři celé dva procenta, RPSN je čtyři celé pět. | Jaké je RPSN? | RPSN bao nhiêu? | 4,5 % | 4,2 %; 5,4 % | čtyři celé pět.
-Měsíční splátka hypotéky bude osmnáct tisíc korun na třicet let. | Na jak dlouho je hypotéka? | Vay bao lâu? | na třicet let | na třináct let; na dvacet let | třicet let.
-Tržby salonu vzrostly, ale kvůli dražší energii klesl zisk. | Proč klesl zisk? | Vì sao lãi giảm? | kvůli dražší energii | kvůli nižším tržbám; kvůli dani | energie.
-Daňové přiznání za vás může podat účetní, pak máte delší lhůtu. | Jaká je výhoda účetní? | Lợi ích khi có kế toán? | delší lhůta | nižší daň; žádné papíry | delší lhůta.
-Na faktuře chybí DIČ odběratele, prosím opravte ji. | Co chybí na faktuře? | Hóa đơn thiếu gì? | DIČ odběratele | datum; podpis dodavatele | DIČ.
+Úroková sazba je čtyři celé dva procenta, RPSN je čtyři celé pět. | Jaké je RPSN? | RPSN bao nhiêu? | 4,5 % | 4,2 %; 5,4 % | čtyři celé pět. | Lãi suất bốn phẩy hai phần trăm, RPSN bốn phẩy năm.
+Měsíční splátka hypotéky bude osmnáct tisíc korun na třicet let. | Na jak dlouho je hypotéka? | Vay bao lâu? | na třicet let | na třináct let; na dvacet let | třicet let. | Mỗi tháng trả góp vay mua nhà mười tám nghìn korun trong ba mươi năm.
+Tržby salonu vzrostly, ale kvůli dražší energii klesl zisk. | Proč klesl zisk? | Vì sao lãi giảm? | kvůli dražší energii | kvůli nižším tržbám; kvůli dani | energie. | Doanh thu của tiệm tăng, nhưng vì năng lượng đắt hơn nên lợi nhuận giảm.
+Daňové přiznání za vás může podat účetní, pak máte delší lhůtu. | Jaká je výhoda účetní? | Lợi ích khi có kế toán? | delší lhůta | nižší daň; žádné papíry | delší lhůta. | Kế toán có thể nộp tờ khai thuế thay bạn, khi đó bạn có hạn dài hơn.
+Na faktuře chybí DIČ odběratele, prosím opravte ji. | Co chybí na faktuře? | Hóa đơn thiếu gì? | DIČ odběratele | datum; podpis dodavatele | DIČ. | Hóa đơn thiếu mã số thuế DIČ của bên mua, xin sửa lại.
 # table: Základní pojmy
 Pojem | Význam
 příjmy − výdaje | zisk / ztráta

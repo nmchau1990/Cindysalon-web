@@ -76,11 +76,11 @@ Co potřebujete? – ___ | Anh/chị cần gì? – ___ | Novou smlouvu. | Nová
 Která věta je špatně? | Câu nào SAI? | Vidím můj kamarád. | Vidím mého kamaráda.; Vidím svou kamarádku. | kamarád → kamaráda.
 Za kolik je ten byt? – Za ___ korun. | Căn hộ giá bao nhiêu? – ___ | dvanáct tisíc | dvanácti tisíci; dvanáct tisícům | za + số.
 # listen
-Hledám paní Dvořákovou, má tady kancelář? | Koho hledá? | Người này tìm ai? | paní Dvořákovou | pana Dvořáka; paní doktorku | -ovou = paní Dvořáková.
-Na nádraží čekám na sestru, přijede vlakem z Prahy. | Na koho čeká? | Đợi ai? | na sestru | na bratra; na manžela | na sestru.
-Potřebuji potvrzení o zaměstnání pro cizineckou policii. | Co potřebuje? | Cần gì? | potvrzení o zaměstnání | výpis z účtu; nájemní smlouvu | potvrzení o zaměstnání = xác nhận việc làm.
-Mám rád českou kuchyni, hlavně svíčkovou. | Co má rád? | Thích gì? | českou kuchyni | vietnamskou kuchyni; italskou kuchyni | česká kuchyně.
-Synovi kupuju k narozeninám nové kolo. | Co kupuje synovi? | Mua gì cho con trai? | kolo | počítač; telefon | nové kolo = xe đạp mới.
+Hledám paní Dvořákovou, má tady kancelář? | Koho hledá? | Người này tìm ai? | paní Dvořákovou | pana Dvořáka; paní doktorku | -ovou = paní Dvořáková. | Tôi tìm bà Dvořáková, bà ấy có văn phòng ở đây không?
+Na nádraží čekám na sestru, přijede vlakem z Prahy. | Na koho čeká? | Đợi ai? | na sestru | na bratra; na manžela | na sestru. | Tôi đợi chị gái ở nhà ga, chị ấy đi tàu từ Praha về.
+Potřebuji potvrzení o zaměstnání pro cizineckou policii. | Co potřebuje? | Cần gì? | potvrzení o zaměstnání | výpis z účtu; nájemní smlouvu | potvrzení o zaměstnání = xác nhận việc làm. | Tôi cần giấy xác nhận việc làm cho cảnh sát ngoại kiều.
+Mám rád českou kuchyni, hlavně svíčkovou. | Co má rád? | Thích gì? | českou kuchyni | vietnamskou kuchyni; italskou kuchyni | česká kuchyně. | Tôi thích món ăn Séc, nhất là svíčková.
+Synovi kupuju k narozeninám nové kolo. | Co kupuje synovi? | Mua gì cho con trai? | kolo | počítač; telefon | nové kolo = xe đạp mới. | Tôi mua cho con trai chiếc xe đạp mới nhân sinh nhật.
 `)
 
 const lokal = adultLesson({
@@ -157,11 +157,11 @@ Kde jste se narodil? – ___ | Anh sinh ở đâu? – ___ | Ve Vietnamu, v Hano
 O čem je ten dopis? – ___ | Lá thư nói về gì? – ___ | O prodloužení pobytu. | Prodloužení pobytu na.; Pro prodloužení pobytu. | o + cách 6.
 Bydlíme ___ vesnici u Českého Krumlova. | Chúng tôi sống ___ làng gần Český Krumlov. | na | v; do | na vesnici.
 # listen
-Manžel je teď v práci, vrátí se v šest. | Kde je manžel? | Chồng đang ở đâu? | v práci | doma; na úřadě | v práci = ở chỗ làm.
-Syn je ve škole a dcera ve školce. | Kde je dcera? | Con gái ở đâu? | ve školce | ve škole; doma | školka = mẫu giáo.
-Včera jsem byla na poště a pak v lékárně. | Kde byla nakonec? | Cuối cùng cô ấy ở đâu? | v lékárně | na poště; v bance | pak = sau đó.
-Sejdeme se na náměstí u kašny. | Kde se sejdou? | Gặp nhau ở đâu? | na náměstí | na nádraží; v kavárně | u kašny = ở đài phun nước.
-Mluvili jsme o dovolené v Itálii. | O čem mluvili? | Họ nói về gì? | o dovolené | o práci; o škole | dovolená = kỳ nghỉ.
+Manžel je teď v práci, vrátí se v šest. | Kde je manžel? | Chồng đang ở đâu? | v práci | doma; na úřadě | v práci = ở chỗ làm. | Chồng tôi giờ đang đi làm, sáu giờ về.
+Syn je ve škole a dcera ve školce. | Kde je dcera? | Con gái ở đâu? | ve školce | ve škole; doma | školka = mẫu giáo. | Con trai ở trường, con gái ở mẫu giáo.
+Včera jsem byla na poště a pak v lékárně. | Kde byla nakonec? | Cuối cùng cô ấy ở đâu? | v lékárně | na poště; v bance | pak = sau đó. | Hôm qua tôi ra bưu điện rồi đến hiệu thuốc.
+Sejdeme se na náměstí u kašny. | Kde se sejdou? | Gặp nhau ở đâu? | na náměstí | na nádraží; v kavárně | u kašny = ở đài phun nước. | Chúng ta gặp nhau ở quảng trường cạnh đài phun nước.
+Mluvili jsme o dovolené v Itálii. | O čem mluvili? | Họ nói về gì? | o dovolené | o práci; o škole | dovolená = kỳ nghỉ. | Chúng tôi đã nói chuyện về kỳ nghỉ ở Ý.
 `)
 
 const past = adultLesson({
@@ -239,11 +239,11 @@ Co jste dělala o víkendu? – ___ | Cuối tuần chị làm gì? – ___ | By
 „Před pěti lety“ znamená… | „Před pěti lety“ nghĩa là… | năm năm trước | sau năm năm; trong năm năm | před + thời gian = … trước.
 Muž: „Zapomněl jsem doklady doma.“ Co se stalo? | Chuyện gì xảy ra? | Quên giấy tờ ở nhà. | Mất giấy tờ.; Giấy tờ hết hạn. | zapomenout = quên.
 # listen
-V roce dva tisíce pět jsem přijel do Prahy a pracoval jsem na tržnici. | Kde pracoval? | Ông ấy đã làm ở đâu? | na tržnici | v restauraci; v továrně | tržnice = chợ.
-Včera jsem byla celý den doma, protože jsem byla nemocná. | Proč byla doma? | Tại sao ở nhà? | byla nemocná | měla dovolenou; čekala na opraváře | nemocná = bị ốm.
-O víkendu jsme jeli s dětmi na hory. | Kam jeli o víkendu? | Cuối tuần đi đâu? | na hory | k moři; do Prahy | hory = núi.
-Minulý týden jsem ztratil peněženku, ale někdo ji našel a vrátil. | Co se stalo s peněženkou? | Chuyện gì với cái ví? | někdo ji vrátil | ukradli ji; je pořád ztracená | vrátil = trả lại.
-Ve Vietnamu jsem studovala ekonomiku, tady jsem začala jako prodavačka. | Co studovala? | Cô ấy đã học gì? | ekonomiku | medicínu; češtinu | ekonomika = kinh tế.
+V roce dva tisíce pět jsem přijel do Prahy a pracoval jsem na tržnici. | Kde pracoval? | Ông ấy đã làm ở đâu? | na tržnici | v restauraci; v továrně | tržnice = chợ. | Năm 2005 tôi sang Praha và làm ở chợ.
+Včera jsem byla celý den doma, protože jsem byla nemocná. | Proč byla doma? | Tại sao ở nhà? | byla nemocná | měla dovolenou; čekala na opraváře | nemocná = bị ốm. | Hôm qua tôi ở nhà cả ngày vì bị ốm.
+O víkendu jsme jeli s dětmi na hory. | Kam jeli o víkendu? | Cuối tuần đi đâu? | na hory | k moři; do Prahy | hory = núi. | Cuối tuần chúng tôi đưa các con lên núi.
+Minulý týden jsem ztratil peněženku, ale někdo ji našel a vrátil. | Co se stalo s peněženkou? | Chuyện gì với cái ví? | někdo ji vrátil | ukradli ji; je pořád ztracená | vrátil = trả lại. | Tuần trước tôi đánh rơi ví, nhưng có người nhặt được và trả lại.
+Ve Vietnamu jsem studovala ekonomiku, tady jsem začala jako prodavačka. | Co studovala? | Cô ấy đã học gì? | ekonomiku | medicínu; češtinu | ekonomika = kinh tế. | Ở Việt Nam tôi học kinh tế, ở đây tôi bắt đầu làm nhân viên bán hàng.
 `)
 
 const future = adultLesson({
@@ -319,11 +319,11 @@ Co budete dělat o víkendu? – ___ | Cuối tuần anh/chị sẽ làm gì? �
 Úřednice: „Rozhodnutí vám pošleme poštou.“ | Nhân viên: „Quyết định sẽ được gửi qua bưu điện.“ Bạn hiểu: | Họ sẽ gửi quyết định qua bưu điện. | Bạn phải đến lấy.; Quyết định đã gửi rồi. | pošleme = sẽ gửi.
 „Pozítří“ je… | „Pozítří“ là… | ngày kia | hôm kia; ngày mai | pozítří = sau ngày mai.
 # listen
-Zítra budu celý den v práci, zavolám ti večer. | Kdy zavolá? | Khi nào sẽ gọi? | večer | ráno; v poledne | zavolám ti večer.
-Příští týden pojedeme na úřad prodloužit pobyt. | Proč pojedou na úřad? | Đi cơ quan để làm gì? | prodloužit pobyt | zaplatit daně; vyzvednout pas | prodloužit pobyt = gia hạn cư trú.
-Kurz češtiny začne patnáctého září a bude každou středu. | Kdy bude kurz? | Khóa học vào hôm nào? | každou středu | každé pondělí; každý den | každou středu = mỗi thứ Tư.
-Až skončím práci, půjdu vyzvednout děti ze školy. | Co udělá po práci? | Sau giờ làm sẽ làm gì? | vyzvedne děti | půjde nakoupit; pojede na úřad | vyzvednout = đón.
-V červenci poletíme do Vietnamu na tři týdny. | Na jak dlouho poletí? | Đi bao lâu? | na tři týdny | na tři měsíce; na týden | tři týdny = ba tuần.
+Zítra budu celý den v práci, zavolám ti večer. | Kdy zavolá? | Khi nào sẽ gọi? | večer | ráno; v poledne | zavolám ti večer. | Mai tôi đi làm cả ngày, tối tôi gọi cho bạn.
+Příští týden pojedeme na úřad prodloužit pobyt. | Proč pojedou na úřad? | Đi cơ quan để làm gì? | prodloužit pobyt | zaplatit daně; vyzvednout pas | prodloužit pobyt = gia hạn cư trú. | Tuần sau chúng tôi lên cơ quan gia hạn cư trú.
+Kurz češtiny začne patnáctého září a bude každou středu. | Kdy bude kurz? | Khóa học vào hôm nào? | každou středu | každé pondělí; každý den | každou středu = mỗi thứ Tư. | Khóa tiếng Séc bắt đầu ngày mười lăm tháng Chín, học mỗi thứ Tư.
+Až skončím práci, půjdu vyzvednout děti ze školy. | Co udělá po práci? | Sau giờ làm sẽ làm gì? | vyzvedne děti | půjde nakoupit; pojede na úřad | vyzvednout = đón. | Khi làm xong việc, tôi sẽ đi đón các con ở trường.
+V červenci poletíme do Vietnamu na tři týdny. | Na jak dlouho poletí? | Đi bao lâu? | na tři týdny | na tři měsíce; na týden | tři týdny = ba tuần. | Tháng Bảy chúng tôi bay về Việt Nam ba tuần.
 `)
 
 const modal = adultLesson({
@@ -400,11 +400,11 @@ Vyberte správnou větu. | Chọn câu đúng. | Nemůžu přijít, musím praco
 Lékař: „Tři dny nesmíte sportovat.“ | Bác sĩ: „Ba ngày ___ chơi thể thao.“ | không được | không cần; không biết | nesmíte.
 Úřednice: „Musíte to podat osobně.“ | Nhân viên: „Phải nộp trực tiếp.“ Bạn: | phải tự đến nộp | gửi qua mạng được; nhờ người khác nộp | osobně = trực tiếp.
 # listen
-Musíte přinést kopii pasu a potvrzení o ubytování. | Co musí přinést? | Phải mang gì? | kopii pasu a potvrzení o ubytování | jen pas; fotografii | potvrzení o ubytování = xác nhận chỗ ở.
-Dneska nemůžu, musím vyzvednout dceru ze školky. | Proč nemůže? | Tại sao không thể? | musí vyzvednout dceru | je nemocná; musí do práce | vyzvednout = đón.
-Tady nesmíte parkovat, je to jen pro zásobování. | Smí tam parkovat? | Có được đỗ xe ở đó không? | ne | ano; jen v noci | nesmíte = không được.
-Nemusíte se objednávat, přijďte kdykoli dopoledne. | Musí se objednat? | Có phải đặt hẹn không? | ne, nemusí | ano, musí; jen telefonicky | nemusíte = không cần.
-Můj manžel umí trochu německy, ale česky neumí. | Jaký jazyk manžel neumí? | Chồng không biết tiếng gì? | češtinu | němčinu; angličtinu | česky neumí.
+Musíte přinést kopii pasu a potvrzení o ubytování. | Co musí přinést? | Phải mang gì? | kopii pasu a potvrzení o ubytování | jen pas; fotografii | potvrzení o ubytování = xác nhận chỗ ở. | Anh phải mang bản sao hộ chiếu và giấy xác nhận chỗ ở.
+Dneska nemůžu, musím vyzvednout dceru ze školky. | Proč nemůže? | Tại sao không thể? | musí vyzvednout dceru | je nemocná; musí do práce | vyzvednout = đón. | Hôm nay tôi không được, tôi phải đón con gái ở mẫu giáo.
+Tady nesmíte parkovat, je to jen pro zásobování. | Smí tam parkovat? | Có được đỗ xe ở đó không? | ne | ano; jen v noci | nesmíte = không được. | Ở đây không được đỗ xe, chỗ này chỉ dành cho xe giao hàng.
+Nemusíte se objednávat, přijďte kdykoli dopoledne. | Musí se objednat? | Có phải đặt hẹn không? | ne, nemusí | ano, musí; jen telefonicky | nemusíte = không cần. | Không cần đặt lịch, cứ đến lúc nào buổi sáng cũng được.
+Můj manžel umí trochu německy, ale česky neumí. | Jaký jazyk manžel neumí? | Chồng không biết tiếng gì? | češtinu | němčinu; angličtinu | česky neumí. | Chồng tôi biết chút tiếng Đức, nhưng không biết tiếng Séc.
 `)
 
 const doctor = adultLesson({
@@ -483,11 +483,11 @@ Lékař: „Potřebujete vyšetření u specialisty, dám vám žádanku.“ | B
 Dítě má 40 °C a nereaguje. Co uděláte? | Con sốt 40 độ, không phản ứng. Làm gì? | Zavolám 155. | Počkám do pondělí.; Napíšu e-mail lékaři. | Khẩn cấp: 155.
 „Pojištěnec VZP“ znamená… | „Pojištěnec VZP“ là… | người được bảo hiểm ở VZP | nhân viên VZP; bác sĩ VZP | VZP = Všeobecná zdravotní pojišťovna.
 # listen
-Dobrý den, od pondělí mám kašel a teplotu třicet osm. | Od kdy je nemocný? | Ốm từ khi nào? | od pondělí | od neděle; od včera | od pondělí = từ thứ Hai.
-Berte tyto tablety dvakrát denně, ráno a večer, vždy po jídle. | Kolikrát denně? | Mấy lần mỗi ngày? | dvakrát | třikrát; jednou | dvakrát = hai lần.
-Paní doktorka ordinuje dnes jen do dvanácti, odpoledne je tu pohotovost. | Do kolika ordinuje doktorka? | Bác sĩ khám đến mấy giờ? | do 12:00 | do 15:00; do 18:00 | do dvanácti.
-Syna bolí ucho a má rýmu, potřebuji ho objednat k pediatrovi. | Co syna bolí? | Con trai đau gì? | ucho | zub; břicho | ucho = tai.
-Na tenhle lék potřebujete recept, bez receptu vám ho nemůžu dát. | Co potřebuje? | Cần gì để mua thuốc? | recept | pojišťovnu; občanku | recept = đơn thuốc.
+Dobrý den, od pondělí mám kašel a teplotu třicet osm. | Od kdy je nemocný? | Ốm từ khi nào? | od pondělí | od neděle; od včera | od pondělí = từ thứ Hai. | Chào bác sĩ, từ thứ Hai tôi bị ho và sốt ba mươi tám độ.
+Berte tyto tablety dvakrát denně, ráno a večer, vždy po jídle. | Kolikrát denně? | Mấy lần mỗi ngày? | dvakrát | třikrát; jednou | dvakrát = hai lần. | Uống thuốc này ngày hai lần, sáng và tối, luôn sau khi ăn.
+Paní doktorka ordinuje dnes jen do dvanácti, odpoledne je tu pohotovost. | Do kolika ordinuje doktorka? | Bác sĩ khám đến mấy giờ? | do 12:00 | do 15:00; do 18:00 | do dvanácti. | Hôm nay bác sĩ chỉ khám đến mười hai giờ, buổi chiều có phòng cấp cứu.
+Syna bolí ucho a má rýmu, potřebuji ho objednat k pediatrovi. | Co syna bolí? | Con trai đau gì? | ucho | zub; břicho | ucho = tai. | Con trai tôi đau tai và sổ mũi, tôi cần đặt lịch bác sĩ nhi.
+Na tenhle lék potřebujete recept, bez receptu vám ho nemůžu dát. | Co potřebuje? | Cần gì để mua thuốc? | recept | pojišťovnu; občanku | recept = đơn thuốc. | Thuốc này cần đơn bác sĩ, không có đơn tôi không bán được.
 `)
 
 const office = adultLesson({
@@ -566,11 +566,11 @@ Banka: „Kartu vám zablokujeme.“ Kdy to říká? | Khi nào ngân hàng nói
 „Plná moc“ je… | „Plná moc“ là… | giấy ủy quyền | quyền lực tuyệt đối; giấy phép lái xe | plná moc = ủy quyền.
 „Hlášení změny adresy“ musí cizinec udělat… | Báo thay đổi địa chỉ, người nước ngoài phải làm… | v zákonné lhůtě (do 30 dnů) | jen jednou za 5 let; nikdy | Phải báo trong hạn luật định.
 # listen
-Na podání žádosti si musíte vzít pořadové číslo u vchodu. | Co si musí vzít? | Phải lấy gì? | pořadové číslo | formulář; kolek | pořadové číslo.
-Váš dopis je uložený na poště do patnáctého. | Do kdy si musí dopis vyzvednout? | Lấy thư trước ngày nào? | do 15. | do 5.; do 25. | do patnáctého.
-Správní poplatek můžete zaplatit kartou přímo tady u přepážky. | Jak může zaplatit? | Trả lệ phí thế nào? | kartou u přepážky | jen hotově; převodem z banky | kartou = thẻ.
-Chcete převod okamžitý, nebo standardní? Okamžitý je zdarma. | Kolik stojí okamžitý převod? | Chuyển khoản tức thì giá bao nhiêu? | nic | 10 Kč; 50 Kč | zdarma = miễn phí.
-Úřad má úřední hodiny v pondělí a ve středu od osmi do sedmnácti. | Kdy jsou úřední hodiny? | Giờ làm việc khi nào? | pondělí a středa | úterý a čtvrtek; každý den | pondělí, středa.
+Na podání žádosti si musíte vzít pořadové číslo u vchodu. | Co si musí vzít? | Phải lấy gì? | pořadové číslo | formulář; kolek | pořadové číslo. | Để nộp đơn, anh phải lấy số thứ tự ở cửa vào.
+Váš dopis je uložený na poště do patnáctého. | Do kdy si musí dopis vyzvednout? | Lấy thư trước ngày nào? | do 15. | do 5.; do 25. | do patnáctého. | Thư của anh được giữ ở bưu điện đến ngày mười lăm.
+Správní poplatek můžete zaplatit kartou přímo tady u přepážky. | Jak může zaplatit? | Trả lệ phí thế nào? | kartou u přepážky | jen hotově; převodem z banky | kartou = thẻ. | Lệ phí hành chính có thể trả bằng thẻ ngay tại quầy này.
+Chcete převod okamžitý, nebo standardní? Okamžitý je zdarma. | Kolik stojí okamžitý převod? | Chuyển khoản tức thì giá bao nhiêu? | nic | 10 Kč; 50 Kč | zdarma = miễn phí. | Anh muốn chuyển khoản nhanh hay thường? Chuyển nhanh miễn phí.
+Úřad má úřední hodiny v pondělí a ve středu od osmi do sedmnácti. | Kdy jsou úřední hodiny? | Giờ làm việc khi nào? | pondělí a středa | úterý a čtvrtek; každý den | pondělí, středa. | Cơ quan làm việc thứ Hai và thứ Tư từ tám giờ đến mười bảy giờ.
 `)
 
 const housing = adultLesson({
@@ -648,11 +648,11 @@ Napište správně majiteli: | Viết đúng cho chủ nhà: | Dobrý den, v kuc
 „Předávací protokol“ je… | „Předávací protokol“ là… | biên bản bàn giao nhà | hợp đồng mua; hóa đơn điện | předat = bàn giao.
 „Stav měřidel“ zapíšeme při… | Ghi chỉ số đồng hồ khi… | khi chuyển vào và chuyển đi | mỗi ngày; không cần | měřidla = đồng hồ điện, nước, ga.
 # listen
-Nájem je třináct tisíc, k tomu zálohy na vodu a teplo dva a půl tisíce. | Kolik jsou zálohy? | Tiền tạm ứng bao nhiêu? | 2 500 Kč | 13 000 Kč; 15 500 Kč | dva a půl tisíce.
-Kauci vám vrátím, až se odstěhujete a byt bude v pořádku. | Kdy vrátí kauci? | Khi nào trả cọc? | po odstěhování | hned; za rok | až se odstěhujete.
-V kuchyni kape kohoutek a v koupelně je plíseň. | Co je v koupelně? | Phòng tắm có gì? | plíseň | kape kohoutek; rozbité okno | plíseň.
-Výpověď musíte podat písemně, lhůta jsou tři měsíce. | Jak se podává výpověď? | Chấm dứt hợp đồng bằng cách nào? | písemně | telefonicky; ústně u souseda | písemně = bằng văn bản.
-Plasty dávejte do žlutého kontejneru za domem. | Kam patří plasty? | Nhựa bỏ đâu? | do žlutého kontejneru | do modrého; do koše v bytě | žlutý = vàng.
+Nájem je třináct tisíc, k tomu zálohy na vodu a teplo dva a půl tisíce. | Kolik jsou zálohy? | Tiền tạm ứng bao nhiêu? | 2 500 Kč | 13 000 Kč; 15 500 Kč | dva a půl tisíce. | Tiền thuê mười ba nghìn, cộng tiền ứng trước nước và sưởi hai nghìn rưỡi.
+Kauci vám vrátím, až se odstěhujete a byt bude v pořádku. | Kdy vrátí kauci? | Khi nào trả cọc? | po odstěhování | hned; za rok | až se odstěhujete. | Tiền đặt cọc tôi sẽ trả lại khi anh chuyển đi và căn hộ không hư hỏng.
+V kuchyni kape kohoutek a v koupelně je plíseň. | Co je v koupelně? | Phòng tắm có gì? | plíseň | kape kohoutek; rozbité okno | plíseň. | Vòi nước bếp bị nhỏ giọt, trong phòng tắm bị mốc.
+Výpověď musíte podat písemně, lhůta jsou tři měsíce. | Jak se podává výpověď? | Chấm dứt hợp đồng bằng cách nào? | písemně | telefonicky; ústně u souseda | písemně = bằng văn bản. | Báo chấm dứt hợp đồng phải làm bằng văn bản, thời hạn ba tháng.
+Plasty dávejte do žlutého kontejneru za domem. | Kam patří plasty? | Nhựa bỏ đâu? | do žlutého kontejneru | do modrého; do koše v bytě | žlutý = vàng. | Rác nhựa bỏ vào thùng màu vàng sau nhà.
 `)
 
 const work = adultLesson({
@@ -729,11 +729,11 @@ Na pohovoru se zeptáte: | Ở buổi phỏng vấn bạn hỏi: | Jaká je prac
 „Pracovní neschopnost“ znamená… | „Pracovní neschopnost“ là… | nghỉ ốm (không làm việc được) | không có kinh nghiệm; bị đuổi việc | neschopnost = không có khả năng.
 „Mzdu vyplácíme převodem na účet.“ znamená… | Câu này nghĩa là… | lương trả bằng chuyển khoản | lương trả tiền mặt; không trả lương | převod = chuyển khoản.
 # listen
-Hledáme kuchaře na plný úvazek, mzda třicet dva tisíc hrubého. | Jaká je mzda? | Lương bao nhiêu? | 32 000 Kč hrubého | 32 000 Kč čistého; 23 000 Kč hrubého | třicet dva tisíc hrubého.
-Pracuji na dvě směny, jeden týden ranní, druhý odpolední. | Jak pracuje? | Làm thế nào? | na dvě směny | jen v noci; jen o víkendu | dvě směny = hai ca.
-Zkušební doba je tři měsíce, potom smlouva na dobu neurčitou. | Jak dlouhá je zkušební doba? | Thử việc bao lâu? | tři měsíce | tři týdny; rok | tři měsíce.
-Mám živnost, dělám nehty a řasy. | Co dělá? | Người này làm gì? | nehty a řasy | vlasy a masáže; účetnictví | nehty = móng, řasy = mi.
-V srpnu mám čtrnáct dní dovolenou, pojedeme do Chorvatska. | Kolik dní dovolené má? | Nghỉ phép bao nhiêu ngày? | čtrnáct | čtyři; čtyřicet | čtrnáct = 14.
+Hledáme kuchaře na plný úvazek, mzda třicet dva tisíc hrubého. | Jaká je mzda? | Lương bao nhiêu? | 32 000 Kč hrubého | 32 000 Kč čistého; 23 000 Kč hrubého | třicet dva tisíc hrubého. | Chúng tôi tuyển đầu bếp toàn thời gian, lương ba mươi hai nghìn trước thuế.
+Pracuji na dvě směny, jeden týden ranní, druhý odpolední. | Jak pracuje? | Làm thế nào? | na dvě směny | jen v noci; jen o víkendu | dvě směny = hai ca. | Tôi làm hai ca, một tuần ca sáng, tuần sau ca chiều.
+Zkušební doba je tři měsíce, potom smlouva na dobu neurčitou. | Jak dlouhá je zkušební doba? | Thử việc bao lâu? | tři měsíce | tři týdny; rok | tři měsíce. | Thử việc ba tháng, sau đó là hợp đồng không thời hạn.
+Mám živnost, dělám nehty a řasy. | Co dělá? | Người này làm gì? | nehty a řasy | vlasy a masáže; účetnictví | nehty = móng, řasy = mi. | Tôi có giấy phép kinh doanh, làm móng và nối mi.
+V srpnu mám čtrnáct dní dovolenou, pojedeme do Chorvatska. | Kolik dní dovolené má? | Nghỉ phép bao nhiêu ngày? | čtrnáct | čtyři; čtyřicet | čtrnáct = 14. | Tháng Tám tôi được nghỉ phép mười bốn ngày, chúng tôi đi Croatia.
 `)
 
 const school = adultLesson({
@@ -811,11 +811,11 @@ Napište omluvenku správně: | Viết giấy xin nghỉ đúng: | Omlouvám syn
 „Opravná zkouška“ je… | „Opravná zkouška“ là… | thi lại | kiểm tra giữa kỳ; thi vào lớp 1 | opravná = sửa lại.
 „Asistent pedagoga“ je… | „Asistent pedagoga“ là… | trợ giảng (hỗ trợ học sinh trong lớp) | hiệu phó; phụ huynh | asistent.
 # listen
-Třídní schůzky budou ve čtvrtek v pět hodin ve třídě 3.B. | Kdy budou schůzky? | Họp phụ huynh khi nào? | ve čtvrtek v 17:00 | ve středu v 17:00; ve čtvrtek v 15:00 | čtvrtek, pět hodin.
-Zítra jedeme na výlet, děti potřebují svačinu a pláštěnku. | Co děti potřebují? | Con cần mang gì? | svačinu a pláštěnku | peníze a sešit; jen učebnici | svačina = đồ ăn nhẹ, pláštěnka = áo mưa.
-Váš syn dnes dostal jedničku z matematiky. | Jakou známku dostal? | Con được điểm mấy? | 1 | 5; 3 | jednička = điểm 1.
-Družina je otevřená do půl páté. | Do kolika je družina? | Lớp trông trẻ đến mấy giờ? | do 16:30 | do 15:30; do 17:30 | půl páté = 4:30.
-Omluvenku prosím pošlete přes Bakaláře do tří dnů. | Jak poslat omluvenku? | Gửi giấy xin nghỉ thế nào? | přes Bakaláře | poštou; přes ředitele osobně | přes aplikaci Bakaláři.
+Třídní schůzky budou ve čtvrtek v pět hodin ve třídě 3.B. | Kdy budou schůzky? | Họp phụ huynh khi nào? | ve čtvrtek v 17:00 | ve středu v 17:00; ve čtvrtek v 15:00 | čtvrtek, pět hodin. | Họp phụ huynh vào thứ Năm lúc năm giờ ở lớp 3.B.
+Zítra jedeme na výlet, děti potřebují svačinu a pláštěnku. | Co děti potřebují? | Con cần mang gì? | svačinu a pláštěnku | peníze a sešit; jen učebnici | svačina = đồ ăn nhẹ, pláštěnka = áo mưa. | Mai đi dã ngoại, các con cần mang đồ ăn nhẹ và áo mưa.
+Váš syn dnes dostal jedničku z matematiky. | Jakou známku dostal? | Con được điểm mấy? | 1 | 5; 3 | jednička = điểm 1. | Hôm nay con trai anh chị được điểm một môn toán.
+Družina je otevřená do půl páté. | Do kolika je družina? | Lớp trông trẻ đến mấy giờ? | do 16:30 | do 15:30; do 17:30 | půl páté = 4:30. | Lớp sinh hoạt sau giờ học mở cửa đến bốn rưỡi.
+Omluvenku prosím pošlete přes Bakaláře do tří dnů. | Jak poslat omluvenku? | Gửi giấy xin nghỉ thế nào? | přes Bakaláře | poštou; přes ředitele osobně | přes aplikaci Bakaláři. | Giấy xin phép nghỉ học vui lòng gửi qua Bakaláři trong ba ngày.
 `)
 
 export const A2 = [akuz, lokal, past, future, modal, doctor, office, housing, work, school]

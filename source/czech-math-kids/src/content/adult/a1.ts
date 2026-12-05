@@ -81,11 +81,11 @@ Jsem ___ Česku pět let. | Tôi ở Séc năm năm. | v | z; do | v Česku = �
 Moje ___ je Nguyen. Jméno je Mai. | ___ của tôi là Nguyễn. Tên là Mai. | příjmení | jméno; adresa | Họ = příjmení.
 Jste paní Tranová? – Ano, ___. | Chị là bà Trần? – Vâng, ___. | to jsem já | to jste vy; to je on | „Đúng là tôi.“
 # listen
-Dobrý den, jmenuji se Petr Novák. | Jak se jmenuje muž? | Người đàn ông tên gì? | Petr Novák | Pavel Novák; Petr Dvořák | Tên ở ngay sau „jmenuji se“.
-Ahoj, já jsem Linh a jsem z Vietnamu. | Odkud je Linh? | Linh từ đâu đến? | z Vietnamu | z Česka; ze Slovenska | „z Vietnamu“.
-Bydlím v Brně, ale pracuju v Praze. | Kde bydlí? | Người này sống ở đâu? | v Brně | v Praze; v Plzni | bydlím = tôi sống.
-Promiňte, nerozumím. Mluvte pomalu, prosím. | Co chce? | Người này muốn gì? | aby mluvil pomaleji | aby odešel; aby mu pomohl s taškou | Mluvte pomalu = nói chậm.
-Dobrý večer, paní Svobodová. Jak se máte? | Kdy se lidé potkali? | Họ gặp nhau lúc nào? | večer | ráno; v poledne | Dobrý večer = buổi tối.
+Dobrý den, jmenuji se Petr Novák. | Jak se jmenuje muž? | Người đàn ông tên gì? | Petr Novák | Pavel Novák; Petr Dvořák | Tên ở ngay sau „jmenuji se“. | Xin chào, tôi tên là Petr Novák.
+Ahoj, já jsem Linh a jsem z Vietnamu. | Odkud je Linh? | Linh từ đâu đến? | z Vietnamu | z Česka; ze Slovenska | „z Vietnamu“. | Chào, mình là Linh và mình đến từ Việt Nam.
+Bydlím v Brně, ale pracuju v Praze. | Kde bydlí? | Người này sống ở đâu? | v Brně | v Praze; v Plzni | bydlím = tôi sống. | Tôi sống ở Brno nhưng làm việc ở Praha.
+Promiňte, nerozumím. Mluvte pomalu, prosím. | Co chce? | Người này muốn gì? | aby mluvil pomaleji | aby odešel; aby mu pomohl s taškou | Mluvte pomalu = nói chậm. | Xin lỗi, tôi không hiểu. Xin nói chậm thôi.
+Dobrý večer, paní Svobodová. Jak se máte? | Kdy se lidé potkali? | Họ gặp nhau lúc nào? | večer | ráno; v poledne | Dobrý večer = buổi tối. | Chào buổi tối bà Svobodová. Bà khỏe không?
 `)
 
 const sounds = adultLesson({
@@ -166,11 +166,11 @@ Které slovo začíná na „ch“? | Từ nào bắt đầu bằng „ch“? | 
 Které slovo NEMÁ dlouhou samohlásku? | Từ nào KHÔNG có nguyên âm dài? | ryba | dům; káva | ryba – không có ´ hay °.
 Jak napíšete jméno „Hà“ česky bez vietnamských znamének? | Viết tên „Hà“ không dấu tiếng Việt? | Ha | Chá; Há | Giấy tờ Séc viết tên không dấu tiếng Việt.
 # listen
-řeka | Které slovo slyšíte? | Bạn nghe thấy từ nào? | řeka | reka; žeka | Âm ř.
-chléb | Které slovo slyšíte? | Bạn nghe thấy từ nào? | chléb | klep; slép | ch = kh.
-cena | Které slovo slyšíte? | Bạn nghe thấy từ nào? | cena | čena; kena | c = ts.
-být | Které slovo slyšíte? | Bạn nghe thấy từ nào? | být | byt; bít | ý dài.
-děti | Které slovo slyšíte? | Bạn nghe thấy từ nào? | děti | deti; dety | dě = đie.
+řeka | Které slovo slyšíte? | Bạn nghe thấy từ nào? | řeka | reka; žeka | Âm ř. | con sông
+chléb | Které slovo slyšíte? | Bạn nghe thấy từ nào? | chléb | klep; slép | ch = kh. | bánh mì
+cena | Které slovo slyšíte? | Bạn nghe thấy từ nào? | cena | čena; kena | c = ts. | giá
+být | Které slovo slyšíte? | Bạn nghe thấy từ nào? | být | byt; bít | ý dài. | thì, là, ở
+děti | Které slovo slyšíte? | Bạn nghe thấy từ nào? | děti | deti; dety | dě = đie. | trẻ em, các con
 `)
 
 const numbers = adultLesson({
@@ -251,11 +251,11 @@ Moje telefonní ___ je 777 123 456. | ___ điện thoại của tôi là… | č
 „Dvě stě“ je… | „Dvě stě“ là… | 200 | 2 000; 20 | dvě stě = 200.
 Kolik je „tisíc pět set“? | „tisíc pět set“ là bao nhiêu? | 1 500 | 1 005; 15 000 | pět set = 500.
 # listen
-Ten chleba stojí čtyřicet pět korun. | Kolik stojí chleba? | Bánh mì giá bao nhiêu? | 45 Kč | 54 Kč; 40 Kč | čtyřicet pět = 45.
-Moje číslo je sedm tři dva, pět sedm osm, osm osm osm. | Jaké je číslo? | Số điện thoại là? | 732 578 888 | 732 587 888; 723 578 888 | Đọc từng nhóm.
-Je mi třicet osm let. | Kolik je mu let? | Người này bao nhiêu tuổi? | 38 | 28; 83 | třicet osm = 38.
-To je dohromady dvě stě dvacet korun. | Kolik zaplatí? | Phải trả bao nhiêu? | 220 Kč | 202 Kč; 120 Kč | dvě stě dvacet.
-Autobus číslo patnáct jede za pět minut. | Který autobus jede? | Xe buýt số mấy? | 15 | 5; 50 | patnáct = 15.
+Ten chleba stojí čtyřicet pět korun. | Kolik stojí chleba? | Bánh mì giá bao nhiêu? | 45 Kč | 54 Kč; 40 Kč | čtyřicet pět = 45. | Ổ bánh mì đó giá bốn mươi lăm korun.
+Moje číslo je sedm tři dva, pět sedm osm, osm osm osm. | Jaké je číslo? | Số điện thoại là? | 732 578 888 | 732 587 888; 723 578 888 | Đọc từng nhóm. | Số của tôi là 732 578 888.
+Je mi třicet osm let. | Kolik je mu let? | Người này bao nhiêu tuổi? | 38 | 28; 83 | třicet osm = 38. | Tôi ba mươi tám tuổi.
+To je dohromady dvě stě dvacet korun. | Kolik zaplatí? | Phải trả bao nhiêu? | 220 Kč | 202 Kč; 120 Kč | dvě stě dvacet. | Tổng cộng là hai trăm hai mươi korun.
+Autobus číslo patnáct jede za pět minut. | Který autobus jede? | Xe buýt số mấy? | 15 | 5; 50 | patnáct = 15. | Xe buýt số mười lăm năm phút nữa chạy.
 `)
 
 const family = adultLesson({
@@ -335,11 +335,11 @@ Rodiče mého manžela jsou moji ___. | Bố mẹ chồng tôi là ___ tôi. | t
 Ve formuláři: Rodinný stav – ___ (nemám manžela) | Trong đơn: Tình trạng hôn nhân – ___ (nữ, chưa chồng) | svobodná | vdaná; ženatý | svobodná = độc thân.
 Můj syn ___ osm let. | Con trai tôi ___ 8 tuổi. | je mu | má; je | Je mu osm let.
 # listen
-Mám manželku a dva syny. Starší syn chodí do páté třídy. | Kolik má dětí? | Người này có mấy con? | dvě | tři; jedno | dva syny = hai con trai.
-Moje sestra je doktorka a bydlí v Ostravě. | Kde bydlí sestra? | Chị gái sống ở đâu? | v Ostravě | v Praze; ve Vietnamu | v Ostravě.
-Je mi padesát let a jsem rozvedený. | Jaký je jeho rodinný stav? | Tình trạng hôn nhân? | rozvedený | ženatý; svobodný | rozvedený = ly hôn.
-Babička je stará, je jí osmdesát dva let. | Kolik je babičce let? | Bà bao nhiêu tuổi? | 82 | 28; 72 | osmdesát dva = 82.
-Nemáme děti, ale máme psa. | Co mají? | Họ có gì? | psa | děti; kočku | máme psa = có chó.
+Mám manželku a dva syny. Starší syn chodí do páté třídy. | Kolik má dětí? | Người này có mấy con? | dvě | tři; jedno | dva syny = hai con trai. | Tôi có vợ và hai con trai. Con lớn học lớp năm.
+Moje sestra je doktorka a bydlí v Ostravě. | Kde bydlí sestra? | Chị gái sống ở đâu? | v Ostravě | v Praze; ve Vietnamu | v Ostravě. | Chị gái tôi là bác sĩ và sống ở Ostrava.
+Je mi padesát let a jsem rozvedený. | Jaký je jeho rodinný stav? | Tình trạng hôn nhân? | rozvedený | ženatý; svobodný | rozvedený = ly hôn. | Tôi năm mươi tuổi và đã ly hôn.
+Babička je stará, je jí osmdesát dva let. | Kolik je babičce let? | Bà bao nhiêu tuổi? | 82 | 28; 72 | osmdesát dva = 82. | Bà đã già, bà tám mươi hai tuổi.
+Nemáme děti, ale máme psa. | Co mají? | Họ có gì? | psa | děti; kočku | máme psa = có chó. | Chúng tôi không có con nhưng có một con chó.
 `)
 
 const time = adultLesson({
@@ -423,11 +423,11 @@ Narozeniny: 12. 10. To je 12. ___. | Sinh nhật 12. 10. Là ngày 12 tháng ___
 „Za týden“ znamená… | „Za týden“ nghĩa là… | sau một tuần nữa | một tuần trước; mỗi tuần | za + thời gian = sau … nữa.
 „Před hodinou“ znamená… | „Před hodinou“ nghĩa là… | một tiếng trước | sau một tiếng; mỗi giờ | před = trước.
 # listen
-Pošta má otevřeno od osmi do šesti, v sobotu jen do dvanácti. | Do kolika je pošta otevřená v sobotu? | Thứ Bảy bưu điện mở đến mấy giờ? | do 12:00 | do 18:00; do 8:00 | „v sobotu jen do dvanácti“.
-Sejdeme se zítra v půl třetí. | Kdy se sejdou? | Khi nào họ gặp nhau? | zítra ve 14:30 | dnes ve 14:30; zítra v 15:30 | půl třetí = 2:30.
-Lékař ordinuje v úterý a ve čtvrtek odpoledne. | Kdy ordinuje lékař? | Bác sĩ khám khi nào? | úterý a čtvrtek odpoledne | pondělí a středa; každé ráno | ordinuje = khám bệnh.
-Narodila jsem se třetího března. | Kdy se narodila? | Cô ấy sinh khi nào? | 3. března | 3. května; 13. března | třetího března.
-Vlak odjíždí v devět hodin patnáct minut. | Kdy jede vlak? | Tàu chạy lúc mấy giờ? | 9:15 | 9:50; 15:09 | devět patnáct.
+Pošta má otevřeno od osmi do šesti, v sobotu jen do dvanácti. | Do kolika je pošta otevřená v sobotu? | Thứ Bảy bưu điện mở đến mấy giờ? | do 12:00 | do 18:00; do 8:00 | „v sobotu jen do dvanácti“. | Bưu điện mở cửa từ tám giờ đến sáu giờ, thứ Bảy chỉ đến mười hai giờ.
+Sejdeme se zítra v půl třetí. | Kdy se sejdou? | Khi nào họ gặp nhau? | zítra ve 14:30 | dnes ve 14:30; zítra v 15:30 | půl třetí = 2:30. | Mai chúng ta gặp nhau lúc hai rưỡi.
+Lékař ordinuje v úterý a ve čtvrtek odpoledne. | Kdy ordinuje lékař? | Bác sĩ khám khi nào? | úterý a čtvrtek odpoledne | pondělí a středa; každé ráno | ordinuje = khám bệnh. | Bác sĩ khám vào chiều thứ Ba và thứ Năm.
+Narodila jsem se třetího března. | Kdy se narodila? | Cô ấy sinh khi nào? | 3. března | 3. května; 13. března | třetího března. | Tôi sinh ngày mùng ba tháng Ba.
+Vlak odjíždí v devět hodin patnáct minut. | Kdy jede vlak? | Tàu chạy lúc mấy giờ? | 9:15 | 9:50; 15:09 | devět patnáct. | Tàu khởi hành lúc chín giờ mười lăm phút.
 `)
 
 const shop = adultLesson({
@@ -505,11 +505,11 @@ Vyberte správnou větu do restaurace. | Chọn câu đúng ở nhà hàng. | Mo
 „Bez lepku“ znamená… | „Bez lepku“ nghĩa là… | không chứa gluten | không đường; không thịt | lepek = gluten.
 „Vratná záloha na lahev 3 Kč“ znamená… | „Vratná záloha na lahev 3 Kč“ là… | trả vỏ chai được hoàn 3 Kč | chai giá 3 Kč; giảm 3 Kč | záloha = tiền cọc vỏ.
 # listen
-Dobrý den, prosím si dvacet deka salámu a jeden chleba. | Kolik salámu chce? | Mua bao nhiêu xúc xích? | 200 g | 20 g; 2 kg | dvacet deka = 200 g.
-Dám si kuřecí polévku a jako hlavní jídlo smažený sýr. | Co si dá jako hlavní jídlo? | Món chính là gì? | smažený sýr | kuřecí polévku; rybu | hlavní jídlo = món chính.
-Mléko je v akci, stojí jen devatenáct korun. | Kolik stojí mléko? | Sữa giá bao nhiêu? | 19 Kč | 90 Kč; 9 Kč | devatenáct = 19.
-Zaplatím kartou, hotovost u sebe nemám. | Jak zaplatí? | Trả bằng gì? | kartou | hotově; zítra | kartou = bằng thẻ.
-Prosím vás, kde najdu rýži? – Ve třetí uličce vlevo. | Kde je rýže? | Gạo ở đâu? | ve třetí uličce vlevo | u pokladny; ve druhé uličce vpravo | třetí = thứ ba, vlevo = bên trái.
+Dobrý den, prosím si dvacet deka salámu a jeden chleba. | Kolik salámu chce? | Mua bao nhiêu xúc xích? | 200 g | 20 g; 2 kg | dvacet deka = 200 g. | Chào anh/chị, cho tôi hai lạng xúc xích và một ổ bánh mì.
+Dám si kuřecí polévku a jako hlavní jídlo smažený sýr. | Co si dá jako hlavní jídlo? | Món chính là gì? | smažený sýr | kuřecí polévku; rybu | hlavní jídlo = món chính. | Tôi gọi súp gà, món chính là phô mai chiên.
+Mléko je v akci, stojí jen devatenáct korun. | Kolik stojí mléko? | Sữa giá bao nhiêu? | 19 Kč | 90 Kč; 9 Kč | devatenáct = 19. | Sữa đang khuyến mãi, chỉ mười chín korun.
+Zaplatím kartou, hotovost u sebe nemám. | Jak zaplatí? | Trả bằng gì? | kartou | hotově; zítra | kartou = bằng thẻ. | Tôi trả bằng thẻ, tôi không mang tiền mặt.
+Prosím vás, kde najdu rýži? – Ve třetí uličce vlevo. | Kde je rýže? | Gạo ở đâu? | ve třetí uličce vlevo | u pokladny; ve druhé uličce vpravo | třetí = thứ ba, vlevo = bên trái. | Xin hỏi, gạo ở đâu ạ? – Dãy thứ ba bên trái.
 `)
 
 const home = adultLesson({
@@ -587,11 +587,11 @@ Inzerát: „… 14 000 Kč + energie“ – co platíte navíc? | „… 14 000
 Napíšete majiteli: „Dobrý den, ___ nám kohoutek v koupelně.“ | Viết cho chủ nhà: vòi nước phòng tắm bị chảy. | kape | spí; vaří | kape = nhỏ giọt.
 „Domovní řád“ je… | „Domovní řád“ là… | nội quy tòa nhà | hợp đồng thuê; sổ hộ khẩu | řád = quy định.
 # listen
-Byt je ve čtvrtém patře, ale je tam výtah. | Ve kterém patře je byt? | Căn hộ ở tầng mấy? | ve čtvrtém | ve třetím; v pátém | čtvrté = thứ tư.
-Nájem je dvanáct tisíc a energie asi tři tisíce měsíčně. | Kolik je nájem? | Tiền thuê bao nhiêu? | 12 000 Kč | 3 000 Kč; 15 000 Kč | nájem dvanáct tisíc.
-V koupelně nefunguje sprcha, můžete poslat opraváře? | Co nefunguje? | Cái gì hỏng? | sprcha | topení; lednička | sprcha = vòi sen.
-Klíče jsou u sousedky v prvním patře. | Kde jsou klíče? | Chìa khóa ở đâu? | u sousedky | pod rohožkou; v poštovní schránce | u sousedky = ở chỗ chị hàng xóm.
-Hledáme byt dva plus jedna blízko školy. | Jaký byt hledají? | Tìm căn hộ loại nào? | 2+1 | 1+1; 3+kk | dva plus jedna.
+Byt je ve čtvrtém patře, ale je tam výtah. | Ve kterém patře je byt? | Căn hộ ở tầng mấy? | ve čtvrtém | ve třetím; v pátém | čtvrté = thứ tư. | Căn hộ ở tầng bốn nhưng có thang máy.
+Nájem je dvanáct tisíc a energie asi tři tisíce měsíčně. | Kolik je nájem? | Tiền thuê bao nhiêu? | 12 000 Kč | 3 000 Kč; 15 000 Kč | nájem dvanáct tisíc. | Tiền thuê mười hai nghìn, điện nước khoảng ba nghìn mỗi tháng.
+V koupelně nefunguje sprcha, můžete poslat opraváře? | Co nefunguje? | Cái gì hỏng? | sprcha | topení; lednička | sprcha = vòi sen. | Vòi sen trong phòng tắm bị hỏng, anh có thể gửi thợ đến không?
+Klíče jsou u sousedky v prvním patře. | Kde jsou klíče? | Chìa khóa ở đâu? | u sousedky | pod rohožkou; v poštovní schránce | u sousedky = ở chỗ chị hàng xóm. | Chìa khóa để ở nhà bà hàng xóm tầng một.
+Hledáme byt dva plus jedna blízko školy. | Jaký byt hledají? | Tìm căn hộ loại nào? | 2+1 | 1+1; 3+kk | dva plus jedna. | Chúng tôi tìm căn hộ hai phòng cộng bếp gần trường học.
 `)
 
 const city = adultLesson({
@@ -669,11 +669,11 @@ Jak se zeptáte na cestu? | Hỏi đường thế nào? | Promiňte, jak se dost
 „Vlak má zpoždění 20 minut.“ znamená… | Câu này nghĩa là… | tàu bị chậm 20 phút | tàu đến sớm 20 phút; tàu bị hủy | zpoždění = trễ.
 „Jízdenka platí 90 minut.“ znamená… | Câu này nghĩa là… | vé có giá trị 90 phút | vé giá 90 Kč; tàu chạy 90 phút | platí = có hiệu lực.
 # listen
-Pošta je hned za rohem, vedle banky. | Kde je pošta? | Bưu điện ở đâu? | vedle banky | vedle lékárny; naproti škole | vedle banky = cạnh ngân hàng.
-Do nemocnice jeďte tramvají číslo devět, je to šest zastávek. | Čím pojede do nemocnice? | Đi bệnh viện bằng gì? | tramvají číslo 9 | autobusem číslo 6; metrem | tramvají devět.
-Vlak do Brna má zpoždění patnáct minut. | Kolik minut má vlak zpoždění? | Tàu trễ bao nhiêu phút? | 15 | 50; 5 | patnáct = 15.
-Jděte rovně a u semaforu doleva. | Kam má jít u semaforu? | Đến đèn giao thông thì đi đâu? | doleva | doprava; rovně | doleva = rẽ trái.
-Na lince C musíte přestoupit na Florenci. | Kde musí přestoupit? | Đổi tàu ở đâu? | na Florenci | na Můstku; na nádraží Holešovice | přestoupit na Florenci.
+Pošta je hned za rohem, vedle banky. | Kde je pošta? | Bưu điện ở đâu? | vedle banky | vedle lékárny; naproti škole | vedle banky = cạnh ngân hàng. | Bưu điện ngay sau góc phố, cạnh ngân hàng.
+Do nemocnice jeďte tramvají číslo devět, je to šest zastávek. | Čím pojede do nemocnice? | Đi bệnh viện bằng gì? | tramvají číslo 9 | autobusem číslo 6; metrem | tramvají devět. | Đến bệnh viện đi tàu điện số chín, sáu bến.
+Vlak do Brna má zpoždění patnáct minut. | Kolik minut má vlak zpoždění? | Tàu trễ bao nhiêu phút? | 15 | 50; 5 | patnáct = 15. | Tàu đi Brno bị trễ mười lăm phút.
+Jděte rovně a u semaforu doleva. | Kam má jít u semaforu? | Đến đèn giao thông thì đi đâu? | doleva | doprava; rovně | doleva = rẽ trái. | Đi thẳng, đến đèn giao thông thì rẽ trái.
+Na lince C musíte přestoupit na Florenci. | Kde musí přestoupit? | Đổi tàu ở đâu? | na Florenci | na Můstku; na nádraží Holešovice | přestoupit na Florenci. | Ở tuyến C anh phải đổi tàu ở ga Florenc.
 `)
 
 const verbs = adultLesson({
@@ -751,11 +751,11 @@ Vyberte správnou větu. | Chọn câu đúng. | Nepracujeme v neděli. | Ne pra
 Oni ___ v Česku deset let. (žít) | Họ ___ ở Séc mười năm. | žijí | žije; žijeme | žít: žiju, žije, žijí.
 Kde ___ hledat práci? (já, moct) | Tôi ___ tìm việc ở đâu? | můžu | může; můžeme | moct: můžu/mohu.
 # listen
-Pracuji v nehtovém studiu v Českém Krumlově. | Kde pracuje? | Người này làm ở đâu? | v nehtovém studiu | v restauraci; v obchodě s ovocem | nehtové studio = tiệm nail.
-Moje žena mluví česky lépe než já. | Kdo mluví lépe česky? | Ai nói tiếng Séc giỏi hơn? | jeho žena | on; jejich syn | lépe než já = giỏi hơn tôi.
-Ráno piju kávu a jím rohlík s máslem. | Co pije ráno? | Buổi sáng uống gì? | kávu | čaj; mléko | piju kávu.
-V sobotu nepracujeme, jedeme k moři. | Co dělají v sobotu? | Thứ Bảy họ làm gì? | jedou k moři | pracují; jsou doma | jedeme k moři = đi biển.
-Učím se česky každý den půl hodiny. | Jak dlouho se učí? | Học bao lâu mỗi ngày? | půl hodiny | hodinu; dvě hodiny | půl hodiny = nửa tiếng.
+Pracuji v nehtovém studiu v Českém Krumlově. | Kde pracuje? | Người này làm ở đâu? | v nehtovém studiu | v restauraci; v obchodě s ovocem | nehtové studio = tiệm nail. | Tôi làm ở tiệm nail ở Český Krumlov.
+Moje žena mluví česky lépe než já. | Kdo mluví lépe česky? | Ai nói tiếng Séc giỏi hơn? | jeho žena | on; jejich syn | lépe než já = giỏi hơn tôi. | Vợ tôi nói tiếng Séc giỏi hơn tôi.
+Ráno piju kávu a jím rohlík s máslem. | Co pije ráno? | Buổi sáng uống gì? | kávu | čaj; mléko | piju kávu. | Buổi sáng tôi uống cà phê và ăn bánh mì phết bơ.
+V sobotu nepracujeme, jedeme k moři. | Co dělají v sobotu? | Thứ Bảy họ làm gì? | jedou k moři | pracují; jsou doma | jedeme k moři = đi biển. | Thứ Bảy chúng tôi không làm, chúng tôi đi biển.
+Učím se česky každý den půl hodiny. | Jak dlouho se učí? | Học bao lâu mỗi ngày? | půl hodiny | hodinu; dvě hodiny | půl hodiny = nửa tiếng. | Tôi học tiếng Séc mỗi ngày nửa tiếng.
 `)
 
 const forms = adultLesson({
@@ -833,11 +833,11 @@ Kam napíšete „Rybní 12“? | „Rybní 12“ ghi vào ô nào? | Ulice a č
 „Ověřený podpis“ je… | „Ověřený podpis“ là… | chữ ký có công chứng | chữ ký điện tử; chữ ký giả | ověřit = công chứng, xác minh.
 „Přílohy“ k žádosti jsou… | „Přílohy“ của đơn là… | giấy tờ đính kèm | lệ phí; chữ ký | příloha = phụ lục, đính kèm.
 # listen
-Vyplňte prosím jméno, příjmení a datum narození hůlkovým písmem. | Jak má psát? | Phải viết thế nào? | hůlkovým písmem | tužkou; anglicky | IN HOA.
-Podepište se tady dole a napište dnešní datum. | Kde se má podepsat? | Ký ở đâu? | dole | nahoře; na druhé straně | dole = phía dưới.
-Vaše povolení k pobytu platí do konce září. | Do kdy platí povolení? | Thẻ cư trú hạn đến khi nào? | do konce září | do začátku září; do konce srpna | konec září = cuối tháng 9.
-Potřebuji kopii pasu a fotografii. | Co potřebuje úřednice? | Nhân viên cần gì? | kopii pasu a fotku | jen pas; rodný list | kopie pasu + ảnh.
-Bydlím na adrese Masarykova dvacet osm, Brno, PSČ šest nula dva nula nula. | Jaké je PSČ? | Mã bưu chính là? | 602 00 | 620 00; 602 80 | šest nula dva nula nula.
+Vyplňte prosím jméno, příjmení a datum narození hůlkovým písmem. | Jak má psát? | Phải viết thế nào? | hůlkovým písmem | tužkou; anglicky | IN HOA. | Xin điền tên, họ và ngày sinh bằng chữ in hoa.
+Podepište se tady dole a napište dnešní datum. | Kde se má podepsat? | Ký ở đâu? | dole | nahoře; na druhé straně | dole = phía dưới. | Ký tên ở phía dưới và ghi ngày hôm nay.
+Vaše povolení k pobytu platí do konce září. | Do kdy platí povolení? | Thẻ cư trú hạn đến khi nào? | do konce září | do začátku září; do konce srpna | konec září = cuối tháng 9. | Giấy phép cư trú của anh có hiệu lực đến cuối tháng Chín.
+Potřebuji kopii pasu a fotografii. | Co potřebuje úřednice? | Nhân viên cần gì? | kopii pasu a fotku | jen pas; rodný list | kopie pasu + ảnh. | Tôi cần bản sao hộ chiếu và ảnh.
+Bydlím na adrese Masarykova dvacet osm, Brno, PSČ šest nula dva nula nula. | Jaké je PSČ? | Mã bưu chính là? | 602 00 | 620 00; 602 80 | šest nula dva nula nula. | Tôi sống ở địa chỉ Masarykova 28, Brno, mã bưu điện 602 00.
 `)
 
 export const A1 = [hello, sounds, numbers, family, time, shop, home, city, verbs, forms]

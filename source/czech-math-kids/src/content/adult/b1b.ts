@@ -73,11 +73,11 @@ Vyberte správně. | Chọn đúng. | Smlouvy musí být podepsány oběma stran
 „Přístup povolen pouze zaměstnancům.“ znamená… | Câu này nghĩa là… | chỉ nhân viên được vào | ai cũng được vào; nhân viên bị cấm vào | povolen pouze.
 „Parkoviště je zpoplatněno.“ znamená… | Câu này nghĩa là… | bãi đỗ xe phải trả phí | đỗ miễn phí; bãi đã đầy | zpoplatněno = có thu phí.
 # listen
-Vaše žádost o trvalý pobyt byla schválena. Kartu si vyzvedněte za dva týdny. | Jak dopadla žádost? | Kết quả hồ sơ? | byla schválena | byla zamítnuta; nebyla podána | schválena.
-Obchod bude z důvodu inventury v pondělí zavřen. | Proč bude obchod zavřen? | Tại sao đóng cửa? | kvůli inventuře | kvůli svátku; kvůli nemoci | inventura = kiểm kê.
-Let do Prahy byl zrušen, cestující budou převezeni autobusem. | Jak se cestující dostanou do Prahy? | Hành khách đi Praha bằng gì? | autobusem | vlakem; jiným letadlem | převezeni autobusem.
-Kostel byl postaven ve čtrnáctém století. | Kdy byl kostel postaven? | Nhà thờ xây khi nào? | ve 14. století | ve 4. století; v 19. století | čtrnáctém.
-Na tomhle parkovišti se platí od osmi do osmnácti. | Kdy se platí? | Trả phí khi nào? | 8–18 hodin | celý den; jen v noci | od osmi do osmnácti.
+Vaše žádost o trvalý pobyt byla schválena. Kartu si vyzvedněte za dva týdny. | Jak dopadla žádost? | Kết quả hồ sơ? | byla schválena | byla zamítnuta; nebyla podána | schválena. | Đơn xin thường trú của anh đã được duyệt. Hai tuần nữa đến lấy thẻ.
+Obchod bude z důvodu inventury v pondělí zavřen. | Proč bude obchod zavřen? | Tại sao đóng cửa? | kvůli inventuře | kvůli svátku; kvůli nemoci | inventura = kiểm kê. | Thứ Hai cửa hàng đóng cửa để kiểm kê.
+Let do Prahy byl zrušen, cestující budou převezeni autobusem. | Jak se cestující dostanou do Prahy? | Hành khách đi Praha bằng gì? | autobusem | vlakem; jiným letadlem | převezeni autobusem. | Chuyến bay đi Praha bị hủy, hành khách sẽ được đưa đi bằng xe buýt.
+Kostel byl postaven ve čtrnáctém století. | Kdy byl kostel postaven? | Nhà thờ xây khi nào? | ve 14. století | ve 4. století; v 19. století | čtrnáctém. | Nhà thờ được xây vào thế kỷ mười bốn.
+Na tomhle parkovišti se platí od osmi do osmnácti. | Kdy se platí? | Trả phí khi nào? | 8–18 hodin | celý den; jen v noci | od osmi do osmnácti. | Bãi đỗ xe này thu phí từ tám giờ đến mười tám giờ.
 # table: Příčestí trpné
 Infinitiv | muž | žena | střední / mn. č.
 otevřít | otevřen | otevřena | otevřeno
@@ -180,11 +180,11 @@ Doplňte: Rozešla se ___ přítelem. | Cô ấy chia tay bạn trai. | s | o; n
 Doplňte: Můžete se spolehnout ___ mě. | Anh/chị có thể trông cậy vào tôi. | na | o; s | spolehnout se na.
 Doplňte: Hádají se ___ peníze. | Họ cãi nhau vì tiền. | o | na; s | hádat se o (co).
 # listen
-Moc se těším na Vánoce, přijede celá rodina. | Na co se těší? | Mong điều gì? | na Vánoce | na dovolenou; na léto | těším se na Vánoce.
-Babička se stará o naše děti, když jsme v práci. | Kdo se stará o děti? | Ai trông các con? | babička | sousedka; školka | babička se stará.
-Sousedé si stěžovali na hluk z našeho bytu. | Na co si stěžovali? | Phàn nàn về gì? | na hluk | na psa; na odpad | na hluk.
-Zúčastnil jsem se kurzu podnikání na úřadu práce. | Čeho se zúčastnil? | Tham gia gì? | kurzu podnikání | kurzu vaření; schůze | kurzu podnikání.
-Souhlasím s vámi, ale musím o tom ještě přemýšlet. | Co ještě musí udělat? | Còn phải làm gì? | přemýšlet o tom | podepsat to; zaplatit | přemýšlet.
+Moc se těším na Vánoce, přijede celá rodina. | Na co se těší? | Mong điều gì? | na Vánoce | na dovolenou; na léto | těším se na Vánoce. | Tôi rất mong đến Giáng sinh, cả nhà sẽ về.
+Babička se stará o naše děti, když jsme v práci. | Kdo se stará o děti? | Ai trông các con? | babička | sousedka; školka | babička se stará. | Bà trông các con khi chúng tôi đi làm.
+Sousedé si stěžovali na hluk z našeho bytu. | Na co si stěžovali? | Phàn nàn về gì? | na hluk | na psa; na odpad | na hluk. | Hàng xóm phàn nàn về tiếng ồn từ căn hộ của chúng tôi.
+Zúčastnil jsem se kurzu podnikání na úřadu práce. | Čeho se zúčastnil? | Tham gia gì? | kurzu podnikání | kurzu vaření; schůze | kurzu podnikání. | Tôi đã tham gia khóa học kinh doanh ở phòng lao động.
+Souhlasím s vámi, ale musím o tom ještě přemýšlet. | Co ještě musí udělat? | Còn phải làm gì? | přemýšlet o tom | podepsat to; zaplatit | přemýšlet. | Tôi đồng ý với anh, nhưng tôi phải suy nghĩ thêm.
 # table: Slovesa s pádem
 Sloveso + předložka | Pád | Příklad
 čekat na, těšit se na, myslet na | 4. | Čekám na tebe.
@@ -285,11 +285,11 @@ Bunda za 2 000 Kč, sleva 25 %. Cena? | Áo 2 000 Kč, giảm 25 %. Giá? | 1 50
 „RPSN“ u půjčky ukazuje… | „RPSN“ của khoản vay cho biết… | tổng chi phí vay hằng năm (%) | số kỳ trả; tên ngân hàng | RPSN = roční procentní sazba nákladů.
 „Splátka je 8 000 Kč měsíčně po dobu 20 let.“ Kolik splátek? | Bao nhiêu kỳ trả? | 240 | 20; 120 | 20 × 12.
 # listen
-Bydlíme ve čtyřech, s manželem a se dvěma dětmi. | Kolik je jich v bytě? | Nhà có mấy người? | čtyři | dva; tři | ve čtyřech.
-Od ledna se záloha na elektřinu zvyšuje o tři sta korun. | O kolik se zvyšuje záloha? | Tạm ứng điện tăng bao nhiêu? | o 300 Kč | na 300 Kč; o 3 000 Kč | o tři sta.
-Úrok u hypotéky je čtyři celé pět procenta ročně. | Jaký je úrok? | Lãi suất bao nhiêu? | 4,5 % ročně | 4,5 % měsíčně; 45 % ročně | čtyři celé pět.
-Ordinace je otevřená od sedmi do půl dvanácté. | Do kdy je ordinace otevřená? | Mở đến mấy giờ? | do 11:30 | do 12:30; do 11:00 | do půl dvanácté.
-Polovina zaměstnanců pracuje z domova. | Kolik zaměstnanců pracuje z domova? | Bao nhiêu nhân viên làm ở nhà? | polovina | čtvrtina; všichni | polovina = 50 %.
+Bydlíme ve čtyřech, s manželem a se dvěma dětmi. | Kolik je jich v bytě? | Nhà có mấy người? | čtyři | dva; tři | ve čtyřech. | Nhà tôi có bốn người: tôi, chồng và hai con.
+Od ledna se záloha na elektřinu zvyšuje o tři sta korun. | O kolik se zvyšuje záloha? | Tạm ứng điện tăng bao nhiêu? | o 300 Kč | na 300 Kč; o 3 000 Kč | o tři sta. | Từ tháng Một tiền ứng trước tiền điện tăng thêm ba trăm korun.
+Úrok u hypotéky je čtyři celé pět procenta ročně. | Jaký je úrok? | Lãi suất bao nhiêu? | 4,5 % ročně | 4,5 % měsíčně; 45 % ročně | čtyři celé pět. | Lãi suất vay mua nhà là bốn phẩy năm phần trăm một năm.
+Ordinace je otevřená od sedmi do půl dvanácté. | Do kdy je ordinace otevřená? | Mở đến mấy giờ? | do 11:30 | do 12:30; do 11:00 | do půl dvanácté. | Phòng khám mở cửa từ bảy giờ đến mười một giờ rưỡi.
+Polovina zaměstnanců pracuje z domova. | Kolik zaměstnanců pracuje z domova? | Bao nhiêu nhân viên làm ở nhà? | polovina | čtvrtina; všichni | polovina = 50 %. | Một nửa số nhân viên làm việc tại nhà.
 # table: Číslovky v pádech
 Pád | 2 | 3 | 4 | 5
 1. | dva / dvě | tři | čtyři | pět
@@ -390,11 +390,11 @@ Přímá řeč: Lékařka: „Berte to dvakrát denně.“ | Bác sĩ: „Uống
 Doplňte: Nevím, ___ mám ten formulář vyplnit. (jak) | Tôi không biết điền mẫu đơn thế nào. | jak | že; ať | jak.
 „Podle mluvčího policie nikdo nebyl zraněn.“ znamená… | Câu này nghĩa là… | theo người phát ngôn cảnh sát, không ai bị thương | cảnh sát bị thương; người phát ngôn bị thương | podle + 2.
 # listen
-Volala paní z banky, že kartu si můžete vyzvednout zítra. | Co vzkazuje banka? | Ngân hàng nhắn gì? | kartu si může vyzvednout zítra | karta je zablokovaná; má zaplatit poplatek | vyzvednout zítra.
-Syn říkal, že dnes přijde později, má trénink. | Proč přijde syn později? | Vì sao con về muộn? | má trénink | je nemocný; jde ke kamarádovi | trénink.
-Úředník se ptal, jestli máte doklad o ubytování. | Na co se ptal úředník? | Nhân viên hỏi gì? | jestli má doklad o ubytování | kde pracuje; kolik vydělává | doklad o ubytování.
-Paní doktorka říkala, ať přijdete na kontrolu za týden. | Kdy má přijít na kontrolu? | Khi nào tái khám? | za týden | zítra; za měsíc | za týden.
-Prý budou od září zdražovat jízdné. | Co se prý stane od září? | Nghe nói từ tháng 9 có gì? | podraží jízdné | zlevní jízdné; zruší autobusy | zdražovat = tăng giá.
+Volala paní z banky, že kartu si můžete vyzvednout zítra. | Co vzkazuje banka? | Ngân hàng nhắn gì? | kartu si může vyzvednout zítra | karta je zablokovaná; má zaplatit poplatek | vyzvednout zítra. | Chị ở ngân hàng gọi báo mai anh có thể đến lấy thẻ.
+Syn říkal, že dnes přijde později, má trénink. | Proč přijde syn později? | Vì sao con về muộn? | má trénink | je nemocný; jde ke kamarádovi | trénink. | Con trai nói hôm nay về muộn vì có buổi tập.
+Úředník se ptal, jestli máte doklad o ubytování. | Na co se ptal úředník? | Nhân viên hỏi gì? | jestli má doklad o ubytování | kde pracuje; kolik vydělává | doklad o ubytování. | Cán bộ hỏi anh có giấy xác nhận chỗ ở không.
+Paní doktorka říkala, ať přijdete na kontrolu za týden. | Kdy má přijít na kontrolu? | Khi nào tái khám? | za týden | zítra; za měsíc | za týden. | Bác sĩ dặn một tuần nữa đến tái khám.
+Prý budou od září zdražovat jízdné. | Co se prý stane od září? | Nghe nói từ tháng 9 có gì? | podraží jízdné | zlevní jízdné; zruší autobusy | zdražovat = tăng giá. | Nghe nói từ tháng Chín vé tàu xe sẽ tăng giá.
 # table: Přímá → nepřímá řeč
 Přímá řeč | Nepřímá řeč
 Řekl: „Jsem unavený.“ | Řekl, že je unavený.
@@ -496,11 +496,11 @@ Vyberte správně. | Chọn đúng. | Zítra pojedu do Brna vlakem. | Zítra jez
 „Výjezd z garáží – neparkovat!“ znamená… | Biển này nghĩa là… | lối ra ga-ra, cấm đỗ | lối vào ga-ra, được đỗ; bãi đỗ miễn phí | výjezd = lối xe ra.
 Doplňte: Než ___, zamkni dveře. (odejít, ty) | Trước khi đi, khóa cửa. | odejdeš | přijdeš; vejdeš | odejít.
 # listen
-Vlak do Českých Budějovic odjede z druhé koleje v šestnáct dvacet. | Odkud vlak odjede? | Tàu chạy từ đâu? | z druhé koleje | ze třetí koleje; z první koleje | druhé koleje.
-Zajdu ještě na poštu a pak přijdu domů. | Kam ještě zajde? | Ghé đâu trước? | na poštu | do banky; do obchodu | na poštu.
-Děti chodí do školy pěšky, ale v zimě je vozím autem. | Jak se děti dostanou do školy v zimě? | Mùa đông con đến trường bằng gì? | autem | pěšky; autobusem | v zimě je vozím autem.
-Přineste si s sebou pas a dvě fotografie. | Co si má přinést? | Mang theo gì? | pas a dvě fotky | jen pas; jednu fotku | pas a dvě fotografie.
-Při výjezdu z parkoviště zaplaťte u automatu. | Kde zaplatí? | Trả tiền ở đâu? | u automatu | u pokladny v obchodě; online předem | u automatu.
+Vlak do Českých Budějovic odjede z druhé koleje v šestnáct dvacet. | Odkud vlak odjede? | Tàu chạy từ đâu? | z druhé koleje | ze třetí koleje; z první koleje | druhé koleje. | Tàu đi České Budějovice khởi hành từ đường ray số hai lúc mười sáu giờ hai mươi.
+Zajdu ještě na poštu a pak přijdu domů. | Kam ještě zajde? | Ghé đâu trước? | na poštu | do banky; do obchodu | na poštu. | Tôi ghé bưu điện rồi về nhà.
+Děti chodí do školy pěšky, ale v zimě je vozím autem. | Jak se děti dostanou do školy v zimě? | Mùa đông con đến trường bằng gì? | autem | pěšky; autobusem | v zimě je vozím autem. | Các con đi bộ đến trường, nhưng mùa đông tôi chở bằng ô tô.
+Přineste si s sebou pas a dvě fotografie. | Co si má přinést? | Mang theo gì? | pas a dvě fotky | jen pas; jednu fotku | pas a dvě fotografie. | Mang theo hộ chiếu và hai ảnh.
+Při výjezdu z parkoviště zaplaťte u automatu. | Kde zaplatí? | Trả tiền ở đâu? | u automatu | u pokladny v obchodě; online předem | u automatu. | Khi ra khỏi bãi đỗ xe, trả tiền ở máy tự động.
 # table: Předpony a směr
 Předpona | Význam | jít | jet
 při- | đến | přijít | přijet
@@ -605,11 +605,11 @@ OSVČ má nárok na nemocenskou, jen když… | OSVČ được hưởng trợ c�
 „Lázeňská léčba“ je… | „Lázeňská léčba“ là… | điều trị tại khu nghỉ dưỡng suối khoáng | cấp cứu; khám định kỳ | lázně = spa.
 Kdo vyplácí starobní důchod? | Ai trả lương hưu? | Česká správa sociálního zabezpečení | zdravotní pojišťovna; úřad práce | ČSSZ.
 # listen
-Bez žádanky od praktického lékaře vás kardiolog nevyšetří. | Co potřebuje ke kardiologovi? | Cần gì để khám tim? | žádanku | recept; pojištění navíc | žádanku.
-Za první dva týdny nemoci vám platí náhradu zaměstnavatel, potom ČSSZ. | Kdo platí od třetího týdne? | Từ tuần thứ ba ai trả? | ČSSZ | zaměstnavatel; pojišťovna | potom ČSSZ.
-Preventivní prohlídku máte jednou za dva roky zdarma. | Jak často je prohlídka zdarma? | Khám miễn phí bao lâu một lần? | jednou za dva roky | každý rok; každý měsíc | za dva roky.
-Na operaci kolena je čekací doba asi čtyři měsíce. | Jak dlouho se čeká na operaci? | Chờ mổ bao lâu? | asi 4 měsíce | 4 týdny; rok | čtyři měsíce.
-Mateřská se vyplácí obvykle dvacet osm týdnů. | Jak dlouho se vyplácí mateřská? | Trợ cấp thai sản bao lâu? | 28 týdnů | 28 dní; 2 roky | dvacet osm týdnů.
+Bez žádanky od praktického lékaře vás kardiolog nevyšetří. | Co potřebuje ke kardiologovi? | Cần gì để khám tim? | žádanku | recept; pojištění navíc | žádanku. | Không có giấy giới thiệu của bác sĩ đa khoa, bác sĩ tim mạch sẽ không khám.
+Za první dva týdny nemoci vám platí náhradu zaměstnavatel, potom ČSSZ. | Kdo platí od třetího týdne? | Từ tuần thứ ba ai trả? | ČSSZ | zaměstnavatel; pojišťovna | potom ČSSZ. | Hai tuần ốm đầu tiên do chủ lao động trả, sau đó là ČSSZ (bảo hiểm xã hội).
+Preventivní prohlídku máte jednou za dva roky zdarma. | Jak často je prohlídka zdarma? | Khám miễn phí bao lâu một lần? | jednou za dva roky | každý rok; každý měsíc | za dva roky. | Khám dự phòng miễn phí hai năm một lần.
+Na operaci kolena je čekací doba asi čtyři měsíce. | Jak dlouho se čeká na operaci? | Chờ mổ bao lâu? | asi 4 měsíce | 4 týdny; rok | čtyři měsíce. | Mổ đầu gối phải chờ khoảng bốn tháng.
+Mateřská se vyplácí obvykle dvacet osm týdnů. | Jak dlouho se vyplácí mateřská? | Trợ cấp thai sản bao lâu? | 28 týdnů | 28 dní; 2 roky | dvacet osm týdnů. | Trợ cấp thai sản thường được trả trong hai mươi tám tuần.
 # table: Kdo co platí
 Situace | Kdo platí
 nemoc zaměstnance (1.–14. den) | zaměstnavatel (náhrada mzdy)
@@ -710,11 +710,11 @@ Prodávající: „Na zlevněné zboží reklamace neplatí.“ Je to pravda? | 
 „Smlouva na dobu neurčitou“ znamená… | Câu này nghĩa là… | hợp đồng không thời hạn | hợp đồng 1 năm; hợp đồng thử việc | neurčitá.
 „Zákonný zástupce“ dítěte je… | „Zákonný zástupce“ của trẻ là… | cha mẹ (hoặc người giám hộ) | giáo viên; luật sư | rodiče.
 # listen
-Reklamaci vyřídíme do třiceti dnů, o výsledku vás budeme informovat SMS. | Jak se dozví výsledek? | Biết kết quả bằng cách nào? | SMS | e-mailem; dopisem | SMS.
-Od smlouvy můžete odstoupit do čtrnácti dnů bez udání důvodu. | Musí uvést důvod? | Có phải nêu lý do không? | ne | ano; jen písemně | bez udání důvodu.
-Za parkování na místě pro invalidy dostal pokutu dva tisíce. | Proč dostal pokutu? | Vì sao bị phạt? | parkoval na místě pro invalidy | jel rychle; neměl známku | místo pro invalidy.
-Smlouva se automaticky prodlužuje o rok, pokud ji nevypovíte. | Co se stane, když smlouvu nevypoví? | Không hủy thì sao? | prodlouží se o rok | skončí; zdraží se | prodlužuje o rok.
-Ověřit podpis můžete na poště na Czech POINTu. | Kde ověří podpis? | Chứng thực chữ ký ở đâu? | na poště (Czech POINT) | v bance; na policii | Czech POINT.
+Reklamaci vyřídíme do třiceti dnů, o výsledku vás budeme informovat SMS. | Jak se dozví výsledek? | Biết kết quả bằng cách nào? | SMS | e-mailem; dopisem | SMS. | Khiếu nại sẽ được giải quyết trong ba mươi ngày, kết quả báo qua SMS.
+Od smlouvy můžete odstoupit do čtrnácti dnů bez udání důvodu. | Musí uvést důvod? | Có phải nêu lý do không? | ne | ano; jen písemně | bez udání důvodu. | Có thể rút khỏi hợp đồng trong mười bốn ngày mà không cần nêu lý do.
+Za parkování na místě pro invalidy dostal pokutu dva tisíce. | Proč dostal pokutu? | Vì sao bị phạt? | parkoval na místě pro invalidy | jel rychle; neměl známku | místo pro invalidy. | Đỗ xe vào chỗ dành cho người khuyết tật, anh ấy bị phạt hai nghìn.
+Smlouva se automaticky prodlužuje o rok, pokud ji nevypovíte. | Co se stane, když smlouvu nevypoví? | Không hủy thì sao? | prodlouží se o rok | skončí; zdraží se | prodlužuje o rok. | Hợp đồng tự động gia hạn thêm một năm nếu anh không báo chấm dứt.
+Ověřit podpis můžete na poště na Czech POINTu. | Kde ověří podpis? | Chứng thực chữ ký ở đâu? | na poště (Czech POINT) | v bance; na policii | Czech POINT. | Có thể chứng thực chữ ký ở bưu điện, tại điểm Czech POINT.
 # table: Práva spotřebitele
 Situace | Pravidlo
 nové zboží | záruka 24 měsíců
@@ -816,11 +816,11 @@ Inzerát: „Požadujeme ŘP sk. B.“ znamená… | „ŘP sk. B“ là… | b�
 Inzerát: „Nabízíme 5 týdnů dovolené.“ Je to víc než zákonné minimum? | Hơn mức tối thiểu luật định không? | ano, minimum jsou 4 týdny | ne, minimum je 6 týdnů; stejné | 4 tuần là tối thiểu.
 „Uchazeči budou kontaktováni do 14 dnů.“ znamená… | Câu này nghĩa là… | ứng viên sẽ được liên hệ trong 14 ngày | phải gọi lại sau 14 ngày; hạn nộp 14 ngày | kontaktováni.
 # listen
-Hledáme recepční s angličtinou a němčinou, nástup od května. | Od kdy je nástup? | Bắt đầu từ khi nào? | od května | od března; ihned | od května.
-Na pohovor si přineste životopis a doklad o vzdělání. | Co si má přinést? | Mang theo gì? | životopis a doklad o vzdělání | jen pas; fotografii | CV + bằng cấp.
-Mám osm let praxe jako kuchař, poslední tři roky jako šéfkuchař. | Jak dlouho je šéfkuchař? | Làm bếp trưởng bao lâu? | tři roky | osm let; pět let | poslední tři roky.
-Mezi benefity patří stravenky a pět týdnů dovolené. | Kolik týdnů dovolené? | Nghỉ phép mấy tuần? | pět | čtyři; šest | pět týdnů.
-Výsledek výběrového řízení vám oznámíme e-mailem do konce měsíce. | Jak se dozví výsledek? | Biết kết quả bằng gì? | e-mailem | telefonem; dopisem | e-mailem.
+Hledáme recepční s angličtinou a němčinou, nástup od května. | Od kdy je nástup? | Bắt đầu từ khi nào? | od května | od března; ihned | od května. | Chúng tôi tuyển lễ tân biết tiếng Anh và tiếng Đức, bắt đầu từ tháng Năm.
+Na pohovor si přineste životopis a doklad o vzdělání. | Co si má přinést? | Mang theo gì? | životopis a doklad o vzdělání | jen pas; fotografii | CV + bằng cấp. | Đi phỏng vấn mang theo sơ yếu lý lịch và bằng cấp.
+Mám osm let praxe jako kuchař, poslední tři roky jako šéfkuchař. | Jak dlouho je šéfkuchař? | Làm bếp trưởng bao lâu? | tři roky | osm let; pět let | poslední tři roky. | Tôi có tám năm kinh nghiệm làm đầu bếp, ba năm gần đây là bếp trưởng.
+Mezi benefity patří stravenky a pět týdnů dovolené. | Kolik týdnů dovolené? | Nghỉ phép mấy tuần? | pět | čtyři; šest | pět týdnů. | Phúc lợi gồm phiếu ăn và năm tuần nghỉ phép.
+Výsledek výběrového řízení vám oznámíme e-mailem do konce měsíce. | Jak se dozví výsledek? | Biết kết quả bằng gì? | e-mailem | telefonem; dopisem | e-mailem. | Kết quả tuyển chọn sẽ báo cho anh/chị qua email trước cuối tháng.
 # table: Struktura životopisu
 Část | Co napsat
 osobní údaje | jméno, kontakt, (datum narození)

@@ -11,7 +11,7 @@ import { DAILY_THEORY } from './daily'
 export type Cefr = 'A1' | 'A2' | 'B1' | 'B2'
 export const CEFRS: Cefr[] = ['A1', 'A2', 'B1', 'B2']
 export type AItem = [string, string, string, string[], string]
-export type AListen = [string, string, string, string, string[], string]
+export type AListen = [string, string, string, string, string[], string, string]
 export type AWord = [string, string, string?]
 export type ATable = { title: string; rows: string[][] } // hàng đầu = tiêu đề cột
 export type ADialog = { title: string; lines: { who: string; cs: string; vi: string }[] }
@@ -43,7 +43,7 @@ export const parseAdult = (text: string): AdultData => {
     const wrong = (s: string) => s.split(';').map((x) => x.trim()).filter(Boolean)
     const rd = d.readings[d.readings.length - 1]
     if (sec === 'words') d.words.push([p[0], p[1], p[2] || undefined])
-    else if (sec === 'listen') d.listen.push([p[0], p[1], p[2], p[3], wrong(p[4]), p[5] ?? ''])
+    else if (sec === 'listen') d.listen.push([p[0], p[1], p[2], p[3], wrong(p[4]), p[5] ?? '', p[6] ?? ''])
     else if (sec === 'table') d.tables[d.tables.length - 1].rows.push(p)
     else if (sec === 'dialog') { const i = p[0].indexOf(':'); d.dialogs[d.dialogs.length - 1].lines.push({ who: p[0].slice(0, i).trim(), cs: p[0].slice(i + 1).trim(), vi: p[1] ?? '' }) }
     else if (sec === 'read') rd.cs += (rd.cs ? ' ' : '') + line
@@ -81,13 +81,14 @@ export const adultLesson = (m: AdultMeta, text: string): Lesson & { cefr: Cefr; 
         kind: 'choice', skill: `${m.id}-vocab`, choices: shuffle(rnd, [w[0], ...others.map((o) => o[0])]), answer: w[0],
         visual: w[2] ? { type: 'emoji', char: w[2] } : undefined,
         prompt: { cs: `Jak se řekne česky: „${w[1]}“?`, vi: `„${w[1]}“ tiếng Séc là gì?` },
-        hint: HINT, explain: { cs: `${w[1]} = ${w[0]}`, vi: `${w[1]} = ${w[0]}` }, speak: { text: w[0], lang: 'cs' },
+        hint: HINT, explain: { cs: `${w[1]} = ${w[0]}`, vi: `${w[1]} = ${w[0]}` }, speak: { text: w[0], lang: 'cs' }, answerVi: w[1],
       }
     const ear = mode === 'ear'
     return {
       kind: 'choice', skill: `${m.id}-${ear ? 'listen' : 'vocab'}`, choices: shuffle(rnd, [w[1], ...others.map((o) => o[1])]), answer: w[1],
       prompt: ear ? { cs: '🎧 Poslechněte si slovo. Co znamená?', vi: '🎧 Bấm 🔊 nghe từ – nghĩa là gì?' } : { cs: `Co znamená „${w[0]}“?`, vi: `„${w[0]}“ nghĩa là gì?` },
       hint: HINT, explain: { cs: `${w[0]} = ${w[1]}`, vi: `${w[0]} = ${w[1]}` }, speak: { text: w[0], lang: 'cs' },
+      transcript: ear ? { cs: w[0], vi: w[1] } : undefined,
     }
   }
   const item = (rnd: () => number, level: Level): Exercise => {
@@ -99,12 +100,13 @@ export const adultLesson = (m: AdultMeta, text: string): Lesson & { cefr: Cefr; 
     }
   }
   const listen = (rnd: () => number): Exercise => {
-    const [audio, q, qv, a, wrong, ev] = pick(rnd, d.listen)
+    const [audio, q, qv, a, wrong, ev, avi] = pick(rnd, d.listen)
     return {
       kind: 'choice', skill: `${m.id}-listen`, choices: shuffle(rnd, [a, ...wrong]), answer: a,
       prompt: { cs: `🎧 ${q}`, vi: `🎧 Bấm 🔊 nghe, rồi trả lời: ${qv}` },
       hint: { cs: 'Poslechněte si to ještě jednou.', vi: 'Nghe lại lần nữa, chú ý từ khoá.' },
-      explain: { cs: `Nahrávka: „${audio}“`, vi: `Bài nghe: „${audio}“. ${ev}` }, speak: { text: audio, lang: 'cs' },
+      explain: { cs: `Nahrávka: „${audio}“`, vi: `Bài nghe: „${audio}“${avi ? ` – ${avi}` : ''}. ${ev}` }, speak: { text: audio, lang: 'cs' },
+      transcript: { cs: audio, vi: avi || '' },
     }
   }
   const reading = (rnd: () => number): Exercise => {
