@@ -1,0 +1,97 @@
+// Tiếng Séc cho người lớn (A1–B1). Mỗi bài viết gọn trong một khối chữ:
+//   # words   →  từ Séc | nghĩa tiếng Việt | hình (không bắt buộc)
+//   # easy / # medium / # hard  →  câu Séc | câu Việt | đáp án | sai 1; sai 2 | giải thích tiếng Việt
+//   # listen  →  câu được đọc | câu hỏi Séc | câu hỏi Việt | đáp án | sai 1; sai 2 | giải thích
+// Câu hỏi sinh ra: từ vựng (Séc → Việt, Việt → Séc, nghe → nghĩa), câu ngữ pháp theo mức, nghe hiểu.
+import type { Bi, Exercise, Lesson, Level } from '../../types'
+import { pick, shuffle } from '../../engine/util'
+
+export type Cefr = 'A1' | 'A2' | 'B1'
+export const CEFRS: Cefr[] = ['A1', 'A2', 'B1']
+export type AItem = [string, string, string, string[], string]
+export type AListen = [string, string, string, string, string[], string]
+export type AWord = [string, string, string?]
+export type AdultData = { words: AWord[]; items: [AItem[], AItem[], AItem[]]; listen: AListen[] }
+
+export const parseAdult = (text: string): AdultData => {
+  const d: AdultData = { words: [], items: [[], [], []], listen: [] }
+  let sec = 'easy'
+  for (const raw of text.split('\n')) {
+    const line = raw.trim()
+    if (!line || line.startsWith('//')) continue
+    if (line.startsWith('#')) { sec = line.slice(1).trim(); continue }
+    const p = line.split('|').map((x) => x.trim())
+    const wrong = (s: string) => s.split(';').map((x) => x.trim()).filter(Boolean)
+    if (sec === 'words') d.words.push([p[0], p[1], p[2] || undefined])
+    else if (sec === 'listen') d.listen.push([p[0], p[1], p[2], p[3], wrong(p[4]), p[5] ?? ''])
+    else d.items[sec === 'medium' ? 1 : sec === 'hard' ? 2 : 0].push([p[0], p[1], p[2], wrong(p[3]), p[4] ?? ''])
+  }
+  return d
+}
+
+export type AdultMeta = {
+  id: string
+  cefr: Cefr
+  icon: string
+  title: Bi
+  theory: Bi[] // giải thích: cs = ví dụ / quy tắc tiếng Séc (có 🔊), vi = giải thích tiếng Việt
+  phrases: Bi[] // mẫu câu dùng ngay
+  remember: Bi
+  tip: string // mẹo học (tiếng Việt)
+  mistakes?: string[]
+}
+
+const HINT: Bi = { cs: 'Vzpomeňte si na výklad a slovíčka.', vi: 'Nhớ lại phần lý thuyết và bảng từ.' }
+
+// số câu khác nhau có thể sinh ra (để kiểm tra mỗi bài đủ ≥ 100 câu)
+export const adultCount = (d: AdultData) => d.words.length * 3 + d.items.flat().length + d.listen.length
+
+export const adultLesson = (m: AdultMeta, text: string): Lesson & { cefr: Cefr; data: AdultData } => {
+  const d = parseAdult(text)
+  const vocab = (rnd: () => number, mode: 'cs' | 'vi' | 'ear'): Exercise => {
+    const w = pick(rnd, d.words)
+    const others = shuffle(rnd, d.words.filter((o) => o[0] !== w[0] && o[1] !== w[1])).slice(0, 3)
+    if (mode === 'vi')
+      return {
+        kind: 'choice', skill: `${m.id}-vocab`, choices: shuffle(rnd, [w[0], ...others.map((o) => o[0])]), answer: w[0],
+        visual: w[2] ? { type: 'emoji', char: w[2] } : undefined,
+        prompt: { cs: `Jak se řekne česky: „${w[1]}“?`, vi: `„${w[1]}“ tiếng Séc là gì?` },
+        hint: HINT, explain: { cs: `${w[1]} = ${w[0]}`, vi: `${w[1]} = ${w[0]}` }, speak: { text: w[0], lang: 'cs' },
+      }
+    const ear = mode === 'ear'
+    return {
+      kind: 'choice', skill: `${m.id}-${ear ? 'listen' : 'vocab'}`, choices: shuffle(rnd, [w[1], ...others.map((o) => o[1])]), answer: w[1],
+      prompt: ear ? { cs: '🎧 Poslechněte si slovo. Co znamená?', vi: '🎧 Bấm 🔊 nghe từ – nghĩa là gì?' } : { cs: `Co znamená „${w[0]}“?`, vi: `„${w[0]}“ nghĩa là gì?` },
+      hint: HINT, explain: { cs: `${w[0]} = ${w[1]}`, vi: `${w[0]} = ${w[1]}` }, speak: { text: w[0], lang: 'cs' },
+    }
+  }
+  const item = (rnd: () => number, level: Level): Exercise => {
+    const pool = d.items[level === 'easy' ? 0 : level === 'medium' ? 1 : 2]
+    const [q, qv, a, wrong, ev] = pick(rnd, pool.length ? pool : d.items.flat())
+    return {
+      kind: 'choice', skill: `${m.id}-${level}`, choices: shuffle(rnd, [a, ...wrong]), answer: a, prompt: { cs: q, vi: qv },
+      hint: HINT, explain: { cs: `Správně: ${a}`, vi: ev }, speak: { text: q.replace(/_{2,}|…/g, ' … '), lang: 'cs' },
+    }
+  }
+  const listen = (rnd: () => number): Exercise => {
+    const [audio, q, qv, a, wrong, ev] = pick(rnd, d.listen)
+    return {
+      kind: 'choice', skill: `${m.id}-listen`, choices: shuffle(rnd, [a, ...wrong]), answer: a,
+      prompt: { cs: `🎧 ${q}`, vi: `🎧 Bấm 🔊 nghe, rồi trả lời: ${qv}` },
+      hint: { cs: 'Poslechněte si to ještě jednou.', vi: 'Nghe lại lần nữa, chú ý từ khoá.' },
+      explain: { cs: `Nahrávka: „${audio}“`, vi: `Bài nghe: „${audio}“. ${ev}` }, speak: { text: audio, lang: 'cs' },
+    }
+  }
+  return {
+    id: m.id, grade: 0, subject: 'adult', cefr: m.cefr, data: d, icon: m.icon, title: m.title,
+    rvp: `CEFR ${m.cefr} – Referenční popis češtiny (zkouška pro trvalý pobyt / občanství)`,
+    theory: m.theory, examples: [], terms: d.words.slice(0, 12).map(([cs, vi]) => ({ cs, vi })), parentTip: m.tip,
+    remember: m.remember, phrases: m.phrases, mistakes: m.mistakes,
+    gen(level, rnd) {
+      const r = rnd()
+      if (level === 'easy') return r < 0.5 && d.words.length >= 4 ? vocab(rnd, 'cs') : item(rnd, 'easy')
+      if (level === 'medium') return r < 0.3 && d.words.length >= 4 ? vocab(rnd, 'vi') : r < 0.45 && d.listen.length ? listen(rnd) : item(rnd, 'medium')
+      return r < 0.15 && d.words.length >= 4 ? vocab(rnd, 'ear') : r < 0.4 && d.listen.length ? listen(rnd) : item(rnd, 'hard')
+    },
+  }
+}

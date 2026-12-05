@@ -7,15 +7,16 @@ import { useStore, type Attempt, type Student } from '../store/progress'
 import { Btn } from '../components/ui'
 import { StudentReport } from './Screens'
 
-const REQ: Record<string, string> = { student: 'thêm bé', exam: 'ôn thi', upper: 'lớp 6–9' }
+const REQ: Record<string, string> = { student: 'thêm bé', exam: 'ôn thi', upper: 'lớp 6–9', adult: 'tiếng Séc người lớn A2–B1' }
 
 function Access({ f, onSaved }: { f: FamilyOverview; onSaved: () => void }) {
   const [max, setMax] = useState(f.max_students)
   const [exam, setExam] = useState(f.allow_exam)
   const [upper, setUpper] = useState(f.allow_upper)
+  const [adult, setAdult] = useState(!!f.allow_adult)
   const [msg, setMsg] = useState('')
   const [busy, setBusy] = useState(false)
-  const changed = max !== f.max_students || exam !== f.allow_exam || upper !== f.allow_upper
+  const changed = max !== f.max_students || exam !== f.allow_exam || upper !== f.allow_upper || adult !== !!f.allow_adult
   const Toggle = ({ on, set, label }: { on: boolean; set: (v: boolean) => void; label: string }) => (
     <button onClick={() => set(!on)} className={`flex items-center justify-between rounded-2xl p-3 font-bold ${on ? 'bg-emerald-100' : 'bg-ink/5'}`}>
       <span>{label}</span><span className="text-xl">{on ? '✅ Mở' : '🔒 Khóa'}</span>
@@ -36,10 +37,11 @@ function Access({ f, onSaved }: { f: FamilyOverview; onSaved: () => void }) {
         </div>
         <Toggle on={exam} set={setExam} label="🎯 Ôn thi gymnázium / cấp 3" />
         <Toggle on={upper} set={setUpper} label="📚 Nội dung lớp 6–9" />
+        <Toggle on={adult} set={setAdult} label={`🇨🇿 Tiếng Séc người lớn A2–B1 + thi thử (đang có ${f.adults ?? 0} người lớn)`} />
       </div>
       <Btn className="mt-3 w-full" disabled={!changed || busy} onClick={async () => {
         setBusy(true); setMsg('')
-        try { await adminSetFamily(f.family_id, max, exam, upper); setMsg('✅ Đã lưu. Gia đình mở lại app là có hiệu lực.'); onSaved() } catch (e) { setMsg(viError(e)) } finally { setBusy(false) }
+        try { await adminSetFamily(f.family_id, max, exam, upper, adult); setMsg('✅ Đã lưu. Gia đình mở lại app là có hiệu lực.'); onSaved() } catch (e) { setMsg(viError(e)) } finally { setBusy(false) }
       }}>{busy ? 'Đang lưu…' : 'Lưu quyền'}</Btn>
       {msg && <p className="mt-2 font-bold">{msg}</p>}
     </div>
@@ -136,7 +138,7 @@ export function AdminView() {
         <p className="text-ink/70">{open.parents.join(' · ')}</p>
         <p className="text-sm text-ink/60">Variabilní symbol (đối chiếu chuyển khoản): <b className="tracking-wider">{familyVS(open.family_id)}</b></p>
         <p className="mt-1 text-sm text-ink/50">🔒 Điểm và hồ sơ của gia đình này chỉ xem, không sửa được. Sếp chỉ đổi được quyền sử dụng.</p>
-        <Access key={open.family_id + open.max_students + String(open.allow_exam) + String(open.allow_upper)} f={open} onSaved={() => adminOverview().then((l) => { setList(l); setOpen(l.find((x) => x.family_id === open.family_id) ?? null) }).catch(() => {})} />
+        <Access key={open.family_id + open.max_students + String(open.allow_exam) + String(open.allow_upper) + String(open.allow_adult)} f={open} onSaved={() => adminOverview().then((l) => { setList(l); setOpen(l.find((x) => x.family_id === open.family_id) ?? null) }).catch(() => {})} />
         {err && <p className="mt-3 font-bold text-rose-700">{err}</p>}
         {!data ? <p className="mt-6">Đang tải…</p> : data.students.length === 0 ? <p className="mt-6">Gia đình này chưa thêm bé nào.</p> : (
           <div className="mt-5 grid gap-5 lg:grid-cols-3">
@@ -179,7 +181,7 @@ export function AdminView() {
               <div className="text-sm text-ink/70">{f.parents.join(' · ')}</div>
               {f.open_requests.length > 0 && <div className="mt-1 rounded-xl bg-rose-50 px-2 py-1 text-sm font-black text-rose-700">📩 Chờ duyệt: {f.open_requests.map((k) => REQ[k] ?? k).join(', ')}</div>}
               <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm">
-                <span>👧 {f.students}/{f.max_students} bé</span>
+                <span>👧 {f.students}/{f.max_students} bé</span>{Number(f.adults) > 0 && <span>🧑 {f.adults} người lớn{f.allow_adult ? ' ✅' : ''}</span>}
                 <span>{f.allow_exam ? '🎯 ôn thi' : '🔒 ôn thi'}</span>
                 <span>{f.allow_upper ? '📚 lớp 6–9' : '🔒 lớp 6–9'}</span>
                 <span>✏️ {f.attempts} lượt học</span>

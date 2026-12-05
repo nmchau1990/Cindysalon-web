@@ -1,10 +1,19 @@
 # CZECH MATH KIDS – PROJECT_STATUS
 
-Cập nhật: 04/12/2026 · Project ID: EDU-001 (thuộc MASTER AI)
+Cập nhật: 05/12/2026 · Project ID: EDU-001 (thuộc MASTER AI)
 
 ## Trạng thái: Giai đoạn 1 (MVP) – ĐANG CHẠY THẬT
 
 Địa chỉ: https://cindysalon.at/hoc/ (thư mục /hoc trong repo nmchau1990/Cindysalon-web, GitHub Pages; Google được phép tìm thấy theo ý sếp)
+
+### Bản 2.6.0 (05/12/2026) – Tiếng Séc cho người lớn (A1–B1)
+- Màn hình chọn người học có khối „🇨🇿 Tiếng Séc cho người lớn“: thêm hồ sơ người lớn (bố, mẹ, ông bà; tối đa 4/gia đình, KHÔNG tính vào số bé). Trên máy chủ: grade = 0, trigger cmk_students_guard (limit_adults, adult_profile).
+- 3 trình độ, 28 bài, ~3 000 câu: A1 (10 bài, miễn phí), A2 – thi thường trú (10 bài: cách 4, cách 6, quá khứ, tương lai, muset/moct…, bác sĩ, cơ quan/OAMP, thuê nhà, công việc, trường của con), B1 – thi quốc tịch (7 bài ngữ pháp/viết thư/kinh doanh–thuế/xã hội + bài České reálie ~95 câu).
+- Mỗi bài: Học (ngữ pháp Séc–Việt, ghi nhớ, mẫu câu 🔊, bảng từ 🔊, mẹo, lỗi hay gặp) · Luyện (Dễ/TB/Khó, có câu nghe 🎧 tự đọc) · Kiểm tra (10 câu/10 phút, 20 câu/20 phút). Bài đạt ≥ 75 % được ✅.
+- Thi thử: A2 (30 câu/40 phút), B1 (35 câu/50 phút), Reálie (30 câu/30 phút), báo Đạt/Chưa đạt theo 60 %. Mã lượt: adexam:a2 / adexam:b1 / adexam:realie.
+- Khóa: A2, B1, thi thử cần quyền mới allow_adult (cột cmk_families.allow_adult, yêu cầu kind 'adult', chặn trên máy chủ ở cmk_attempts_guard với cza2-/czb1-/adexam:). Quản trị có nút bật/tắt + số người lớn. Gia đình của sếp đã mở.
+- Nội dung: src/content/adult/ (engine.ts, a1.ts, a2.ts, b1.ts, realie.ts, index.ts, adult.test.ts – mỗi bài ≥ 100 câu, không trùng nghĩa, đề thi đủ câu). Giao diện: src/screens/Adult.tsx. Khu người lớn ẩn khi giao diện tiếng Séc.
+- Chưa có: phần viết và nói (cần người chấm); câu bổ sung hằng ngày cho người lớn.
 
 ### Bản 2.5 (04/12/2026) – chuẩn bị thu phí
 - Quên mật khẩu: nút „Quên mật khẩu?“ gửi email đặt lại – ĐÃ CHẠY từ 04/12/2026 (SMTP Gmail cindysalonbeauty@gmail.com, mật khẩu ứng dụng Google; smtp.gmail.com:465; Supabase giới hạn 30 thư/giờ; mẫu thư song ngữ); sếp đặt mật khẩu tạm trong Quản trị → 🔑 Mật khẩu; phụ huynh tự đổi mật khẩu trong Cài đặt.

@@ -14,6 +14,7 @@ const COUNTS = new Set(['medium', 'hard', 'mix', 'expert']) // bài kiểm tra D
 export const startOfDay = (now = Date.now()) => { const d = new Date(now); d.setHours(0, 0, 0, 0); return d.getTime() }
 
 export const dailyPlan = (s: State, st: Student, now = Date.now()): Lesson[] => {
+  if (st.grade === 0) return [] // người lớn: không có kế hoạch ngày kiểu học sinh
   const t0 = startOfDay(now)
   const before = mine(s, st.id).filter((a) => a.at < t0 && a.mode === 'test' && !!a.minutes && a.total >= 10 && COUNTS.has(a.level))
   const best = (id: string) => Math.max(0, ...before.filter((a) => a.lessonId === id).map((a) => a.correct / a.total))

@@ -15,6 +15,7 @@ body { margin: 0; font-size: 1rem; -webkit-tap-highlight-color: transparent; ove
 @layer base { * { min-width: 0; } }
 
 /* Màu riêng cho từng lớp: --c chính, --cd đậm, --cl nhạt */
+.tone-0 { --c: #11457e; --cd: #0b2f57; --cl: #dde7f3; }
 .tone-1 { --c: #ff6a3d; --cd: #c4421c; --cl: #ffe6dc; }
 .tone-2 { --c: #e0457b; --cd: #a82a58; --cl: #fde1ec; }
 .tone-3 { --c: #2f7bff; --cd: #1b55c4; --cl: #dfeaff; }

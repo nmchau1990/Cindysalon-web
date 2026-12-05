@@ -2,7 +2,7 @@
 // Đề thi thử ghép từ bài tự sinh của app + câu kiểu đề thi + đọc hiểu đoạn văn. Chấm theo điểm /50 như đề thật.
 import type { Bi, Exercise, Grade, Lesson, Level } from '../types'
 import { bankLesson, type Item } from './bank'
-import { LESSONS } from './curriculum'
+import { LESSONS, lessonById } from './curriculum'
 import { shuffle } from '../engine/util'
 import { exKey } from '../engine/recent'
 
@@ -246,4 +246,4 @@ export const daysUntil = (iso: string, now = Date.now()) => Math.ceil((new Date(
 
 // Tìm bài theo mã, kể cả bài kiểu đề thi và đoạn văn đọc hiểu (không nằm trong LESSONS)
 export const findLesson = (id: string): Lesson | undefined =>
-  LESSONS.find((l) => l.id === id) ?? Object.values(POOLS).flatMap((p) => [p.mBank, ...p.read.map((r) => r.lesson)]).find((l) => l.id === id)
+  lessonById(id) ?? Object.values(POOLS).flatMap((p) => [p.mBank, ...p.read.map((r) => r.lesson)]).find((l) => l.id === id)

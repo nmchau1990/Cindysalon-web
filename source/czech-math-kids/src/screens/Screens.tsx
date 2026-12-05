@@ -8,7 +8,9 @@ import { Bar, Btn, Card, Keypad, LangSwitch, T, say } from '../components/ui'
 import { AVATARS, StudentForm } from './Account'
 import { checkFamilyPin, deleteMyAccount, deleteStudent, familyPinExists, resetCloudProgress, setFamilyPin, setPin, signOut, updateStudent, viError } from '../store/cloud'
 import { listCzechVoices, setPreferredVoice } from '../engine/speech'
-import { APP_VERSION, entitlements, studentLocked } from '../store/progress'
+import { APP_VERSION, entitlements, isAdult, kids, studentLocked } from '../store/progress'
+import { ADULT_LESSONS } from '../content/adult'
+import { AdultSection } from './Adult'
 import { LockCard } from './Lock'
 import { SubjectReview, TestHistory } from './History'
 import { useEffect } from 'react'
@@ -83,7 +85,7 @@ export function PickStudent({ onPick, onParent }: { onPick: (id: string) => void
         <T big bi={{ cs: 'Kdo se bude dnes učit?', vi: 'Hôm nay ai học nào?' }} className="mt-1" />
       </div>
       <div className="grid gap-4 sm:grid-cols-3">
-        {s.students.map((st) => {
+        {kids(s).map((st) => {
           const today = Math.round(dayProgress(s, st) * 100)
           const locked = studentLocked(s, st.id)
           return (
@@ -108,6 +110,7 @@ export function PickStudent({ onPick, onParent }: { onPick: (id: string) => void
           )
         })}
       </div>
+      <AdultSection onPick={onPick} />
       <button onClick={onParent} className="tone-p mt-8 flex w-full items-center gap-4 rounded-3xl bg-white p-5 text-left shadow">
         <span className="grid size-14 place-items-center rounded-2xl bg-[var(--cl)] text-3xl">👨‍👩‍👧</span>
         <span className="flex-1">
@@ -322,7 +325,7 @@ export function StudentReport({ st, src }: { st: Student; src?: State }) {
   const total = a.reduce((n, x) => n + x.total, 0)
   const correct = a.reduce((n, x) => n + x.correct, 0)
   const minutes = Math.round(a.reduce((n, x) => n + x.seconds, 0) / 60)
-  const lessons = LESSONS.filter((l) => l.grade === st.grade).map((l) => ({ l, st: lessonStats(s, st.id, l.id) }))
+  const lessons = (isAdult(st) ? ADULT_LESSONS : LESSONS.filter((l) => l.grade === st.grade)).map((l) => ({ l, st: lessonStats(s, st.id, l.id) }))
   const mastered = lessons.filter((x) => x.st.bestTest >= 0.8 || (x.st.total >= 16 && x.st.acc >= 0.85))
   const weak = lessons.filter((x) => x.st.total >= 6 && x.st.acc < 0.6)
   const errs = Object.entries(a.flatMap((x) => x.wrong).reduce<Record<string, number>>((m, k) => ((m[k] = (m[k] ?? 0) + 1), m), {}))
@@ -355,7 +358,7 @@ export function StudentReport({ st, src }: { st: Student; src?: State }) {
       <Card>
         <div className="flex items-center gap-3">
           <span className="grid size-14 place-items-center rounded-full bg-[var(--cl)] text-3xl">{st.avatar}</span>
-          <div><div className="text-xl font-black">{st.name}</div><div className="text-ink/60">{tx("Lớp {0}", st.grade)}</div></div>
+          <div><div className="text-xl font-black">{st.name}</div><div className="text-ink/60">{isAdult(st) ? tx('Người lớn · tiếng Séc') : tx("Lớp {0}", st.grade)}</div></div>
         </div>
         <div className="mt-4 grid grid-cols-3 gap-2 text-center">
           {[['⭐', stars(s, st.id), tx('sao')], ['✅', a.length, tx('lượt học')], ['⏱️', minutes, tx('phút')]].map(([i, v, l]) => (
@@ -403,13 +406,13 @@ export function Settings() {
         )}
         {s.students.map((st) => <StudentCard key={st.id} st={st} />)}
         <button onClick={() => setState((x) => ({ ...x, overlay: 'privacy' }))} className="text-left font-bold text-[var(--cd)] underline">{tx("🔐 Chính sách quyền riêng tư (GDPR)")}</button>
-        {s.mode === 'cloud' && s.students.length < entitlements(s).maxStudents && (
+        {s.mode === 'cloud' && kids(s).length < entitlements(s).maxStudents && (
           <Card>
             <div className="mb-3 text-lg font-black">{tx("➕ Thêm bé")}</div>
             <StudentForm />
           </Card>
         )}
-        {s.students.length >= entitlements(s).maxStudents && <LockCard kind="student" />}
+        {kids(s).length >= entitlements(s).maxStudents && <LockCard kind="student" />}
         {s.mode === 'cloud' && !entitlements(s).upper && <LockCard kind="upper" compact />}
         {s.mode === 'cloud' && !entitlements(s).exam && <LockCard kind="exam" compact />}
         <Card>
@@ -543,13 +546,13 @@ function StudentCard({ st }: { st: Student }) {
       <label className="block text-sm font-bold text-ink/60" htmlFor={`n-${st.id}`}>{tx("Tên hiển thị")}</label>
       <input id={`n-${st.id}`} value={name} maxLength={30} onChange={(e) => setName(e.target.value)} onBlur={() => name.trim() && name !== st.name && void upd({ name: name.trim() })}
         className="mt-1 h-12 w-full rounded-xl border-2 border-ink/15 px-3 text-base font-bold focus:border-[var(--c)] focus:outline-none" />
-      <div className="mt-3 text-sm font-bold text-ink/60">{tx("Lớp")}</div>
+      {!isAdult(st) && <><div className="mt-3 text-sm font-bold text-ink/60">{tx("Lớp")}</div>
       <div className="mt-1 grid grid-cols-5 gap-2">
         {GRADES.map((g) => (
           <button key={g} onClick={() => (g > 5 && !entitlements(s).upper ? setMsg(tx('Lớp 6–9 đang khóa – cần chủ app duyệt.')) : void upd({ grade: g }))}
             className={`h-11 flex-1 rounded-xl text-sm font-black ${st.grade === g ? 'bg-[var(--c)] text-white' : 'bg-[var(--cl)]'} ${g > 5 && !entitlements(s).upper ? 'opacity-50' : ''}`}>{g > 5 && !entitlements(s).upper ? '🔒 ' : ''}{tx('Lớp {0}', g)}</button>
         ))}
-      </div>
+      </div></>}
       <div className="mt-3 text-sm font-bold text-ink/60">{tx("Hình đại diện")}</div>
       <div className="mt-1 flex flex-wrap gap-1">
         {AVATARS.map((av) => (

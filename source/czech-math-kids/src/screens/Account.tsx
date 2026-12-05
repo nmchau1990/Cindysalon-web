@@ -5,7 +5,8 @@ import { entitlements, setState, useStore, type Student } from '../store/progres
 import { addStudent, checkPin, createFamily, importLocal, joinFamily, localHasData, requestPasswordReset, signIn, signUp, viError } from '../store/cloud'
 import { CONTACT } from '../config'
 import { Btn, Card, Keypad, LangSwitch } from '../components/ui'
-import { tx } from '../i18n'
+import { isCs, tx } from '../i18n'
+import { AdultForm } from './Adult'
 
 export const AVATARS = ['🦊', '🐼', '🐰', '🐯', '🦁', '🐸', '🐨', '🦄', '🐙', '🐳']
 
@@ -223,6 +224,7 @@ export function KidsSetup() {
       <Card className="mt-4">
         <StudentForm />
       </Card>
+      {!isCs() && <Card className="tone-0 mt-4"><p className="mb-3 text-ink/70">{tx('Chỉ muốn học tiếng Séc cho người lớn? Thêm hồ sơ người học ở đây:')}</p><AdultForm /></Card>}
     </Shell>
   )
 }

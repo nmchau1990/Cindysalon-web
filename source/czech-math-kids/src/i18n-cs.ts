@@ -339,4 +339,13 @@ export const CS: Record<string, string> = {
   "Bỏ PIN": "Odstranit PIN",
   "Chắc chắn xoá {0} và toàn bộ điểm?": "Opravdu smazat {0} i všechny výsledky?",
   "Xoá hồ sơ bé này": "Smazat profil dítěte",
+  "Chỉ muốn học tiếng Séc cho người lớn? Thêm hồ sơ người học ở đây:": "",
+  "Tiếng Séc người lớn A2–B1 đang khóa": "Čeština pro dospělé A2–B1 je zamčená",
+  "Mức A1 dùng miễn phí. Mức A2 (thi thường trú), B1 (thi quốc tịch) và các đề thi thử cần được chủ app mở cho gia đình bạn.": "Úroveň A1 je zdarma. Úrovně A2 (trvalý pobyt), B1 (občanství) a zkoušky nanečisto musí pro vaši rodinu odemknout správce aplikace.",
+  "🇨🇿 Tiếng Séc người lớn A2–B1 + thi thử": "🇨🇿 Čeština pro dospělé A2–B1 + zkoušky nanečisto",
+  "Mở tiếng Séc người lớn A2–B1": "Odemknout češtinu pro dospělé A2–B1",
+  "Người lớn · tiếng Séc": "Dospělý · čeština",
+  "Mỗi gia đình tối đa 4 người lớn học tiếng Séc.": "Každá rodina může mít nejvýše 4 dospělé studenty češtiny.",
+  "Tiếng Séc A2–B1 đang khóa. Liên hệ chủ app để được mở.": "Čeština A2–B1 je zamčená. Kontaktujte správce aplikace.",
+  "Hồ sơ người lớn không đổi sang hồ sơ bé được.": "Profil dospělého nelze změnit na profil dítěte.",
 }

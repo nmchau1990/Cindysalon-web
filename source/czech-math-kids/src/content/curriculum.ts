@@ -18,6 +18,7 @@ import { grade5 } from './grade5'
 import { BANKED } from './bank'
 import { EXTRA } from './bank-extra'
 import { pick, shuffle } from '../engine/util'
+import { ADULT_LESSONS, adultById } from './adult'
 
 // Bài tự sinh (Toán, Tiếng Séc…) có câu bổ sung → thỉnh thoảng ra câu bổ sung thay câu tự sinh
 const withExtra = (l: Lesson): Lesson => {
@@ -39,7 +40,7 @@ const withExtra = (l: Lesson): Lesson => {
 }
 
 export const LESSONS: Lesson[] = ([...grade1, ...grade1b, ...grade2, ...grade2b, ...grade3, ...grade3b, ...grade4, ...grade4b, ...grade5, ...grade5b, ...czech, ...czech2, ...prvouka, ...priroda, ...vlast, ...english, ...UPPER] as Lesson[]).map(withExtra)
-export const lessonById = (id: string) => LESSONS.find((l) => l.id === id)
+export const lessonById = (id: string): Lesson | undefined => LESSONS.find((l) => l.id === id) ?? adultById(id)
 
 // Môn học: hiện có Toán, các môn khác thêm sau (chỉ cần thêm nội dung, không sửa giao diện)
 export const SUBJECTS: { id: Subject; icon: string; cs: string; vi: string }[] = [
@@ -56,6 +57,7 @@ export const SUBJECTS: { id: Subject; icon: string; cs: string; vi: string }[] =
   { id: 'fyzika', icon: '⚡', cs: 'Fyzika', vi: 'Vật lý' },
   { id: 'chemie', icon: '⚗️', cs: 'Chemie', vi: 'Hóa học' },
   { id: 'obcanka', icon: '⚖️', cs: 'Výchova k občanství', vi: 'Giáo dục công dân' },
+  { id: 'adult', icon: '🇨🇿', cs: 'Čeština pro dospělé', vi: 'Tiếng Séc người lớn' },
 ]
 
 // Thứ tự bài theo lớp (khung RVP ZV; RVP chỉ quy định đầu ra cuối lớp 3 và cuối lớp 5,
@@ -104,7 +106,7 @@ export const subjectsFor = (g: Grade) => SUBJECTS.filter((s) => OUTLINE[s.id][g]
 import { SKILL_VI } from '../store/progress'
 const SKILL_LESSON: Record<string, string> = {}
 const SKILL_LESSON_CS: Record<string, string> = {}
-for (const l of LESSONS)
+for (const l of [...LESSONS, ...ADULT_LESSONS])
   for (const lv of ['easy', 'medium', 'hard'] as const)
     for (let i = 0; i < 25; i++) {
       const sk = l.gen(lv, Math.random).skill

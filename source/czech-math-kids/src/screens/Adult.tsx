@@ -1,0 +1,319 @@
+// Khu „Tiếng Séc cho người lớn“ (A1–B1): hồ sơ người lớn, trang chủ theo trình độ, bài học, thi thử.
+// Dành cho người Việt nên chữ giao diện viết thẳng tiếng Việt (khu này ẩn khi app chạy giao diện tiếng Séc).
+import { useState, type FormEvent } from 'react'
+import type { Level } from '../types'
+import { ADULT, ADULT_EXAMS, CEFRS, LEVEL_INFO, adultExamLessonId, adultFree, buildAdultExam, type AdultExamId, type AdultLessonT, type Cefr } from '../content/adult'
+import { MAX_ADULTS, adults, entitlements, lessonStats, mine, setState, stars, streak, useStore, type Student } from '../store/progress'
+import { addStudent, viError } from '../store/cloud'
+import { exKey, loadRecent, rememberQuestions } from '../engine/recent'
+import { Btn, Card, SpeakBtn, T } from '../components/ui'
+import { LockCard } from './Lock'
+import { TestRun } from './Test'
+import { isCs } from '../i18n'
+
+const ADULT_AVATARS = ['🧑', '👩', '👨', '👵', '👴', '🌸', '🌿', '⭐']
+
+// ---------- Màn hình chọn người học: khối người lớn ----------
+export function AdultSection({ onPick }: { onPick: (id: string) => void }) {
+  const s = useStore()
+  const [add, setAdd] = useState(false)
+  if (isCs()) return null
+  const list = adults(s)
+  return (
+    <div className="mt-8">
+      <div className="flex items-end justify-between gap-2">
+        <div>
+          <div className="text-xl font-black">🇨🇿 Tiếng Séc cho người lớn</div>
+          <div className="text-ink/70">A1 → A2 (thi thường trú) → B1 (thi quốc tịch)</div>
+        </div>
+      </div>
+      <div className="mt-3 grid gap-3 sm:grid-cols-3">
+        {list.map((st) => (
+          <button key={st.id} onClick={() => onPick(st.id)} className="tone-0 group text-left">
+            <div className="flex items-center gap-3 rounded-3xl bg-[var(--c)] p-4 text-white shadow-[0_5px_0_var(--cd)] transition group-active:translate-y-1 group-active:shadow-[0_2px_0_var(--cd)]">
+              <span className="grid size-14 place-items-center rounded-full bg-white/25 text-3xl">{st.avatar}</span>
+              <span className="min-w-0 flex-1">
+                <span className="block truncate text-xl font-black">{st.name}</span>
+                <span className="block text-sm font-bold opacity-90">⭐ {stars(s, st.id)} · 🔥 {streak(s, st.id)} · {levelOf(s, st)}</span>
+              </span>
+            </div>
+          </button>
+        ))}
+        {list.length < MAX_ADULTS && !add && (
+          <button onClick={() => setAdd(true)} className="tone-0 flex items-center gap-3 rounded-3xl border-4 border-dashed border-[var(--c)]/40 bg-white p-4 text-left">
+            <span className="grid size-14 place-items-center rounded-full bg-[var(--cl)] text-3xl">➕</span>
+            <span><span className="block text-lg font-black">Thêm người học</span><span className="block text-sm text-ink/70">Bố, mẹ, ông bà… mỗi người một hồ sơ</span></span>
+          </button>
+        )}
+      </div>
+      {add && <Card className="tone-0 mt-3"><AdultForm onDone={() => setAdd(false)} /></Card>}
+    </div>
+  )
+}
+
+const levelOf = (s: ReturnType<typeof useStore>, st: Student) => {
+  const done = (c: Cefr) => ADULT[c].filter((l) => lessonStats(s, st.id, l.id).bestTest >= 0.75).length
+  const cur = CEFRS.find((c) => done(c) < ADULT[c].length) ?? 'B1'
+  return `${cur} · ${done(cur)}/${ADULT[cur].length} bài`
+}
+
+export function AdultForm({ onDone }: { onDone?: () => void }) {
+  const s = useStore()
+  const [name, setName] = useState('')
+  const [avatar, setAvatar] = useState(ADULT_AVATARS[0])
+  const [pin, setPin] = useState('')
+  const [err, setErr] = useState('')
+  const [busy, setBusy] = useState(false)
+  const submit = async (e: FormEvent) => {
+    e.preventDefault(); setErr('')
+    if (!name.trim()) return
+    if (pin && !/^\d{4}$/.test(pin)) return setErr('Mã PIN phải gồm đúng 4 chữ số (hoặc để trống).')
+    if (s.mode !== 'cloud') {
+      setState((x) => ({ ...x, students: [...x.students, { id: `a${Date.now()}`, name: name.trim(), grade: 0, avatar }] }))
+      onDone?.(); return
+    }
+    setBusy(true)
+    try { await addStudent(name.trim(), 0, avatar, pin); onDone?.() } catch (x) { setErr(viError(x)) } finally { setBusy(false) }
+  }
+  return (
+    <form onSubmit={submit} className="grid gap-3">
+      <div className="text-lg font-black">🧑 Người học tiếng Séc</div>
+      <label className="grid gap-1">
+        <span className="text-sm font-bold text-ink/70">Tên gọi</span>
+        <input required maxLength={30} value={name} onChange={(e) => setName(e.target.value)} className="h-12 rounded-xl border-2 border-ink/15 px-3 text-base font-bold focus:border-[var(--c)] focus:outline-none" />
+      </label>
+      <div className="flex flex-wrap gap-1">
+        {ADULT_AVATARS.map((a) => <button type="button" key={a} onClick={() => setAvatar(a)} className={`size-11 rounded-xl text-2xl ${avatar === a ? 'bg-[var(--cl)] ring-2 ring-[var(--c)]' : ''}`}>{a}</button>)}
+      </div>
+      {s.mode === 'cloud' && (
+        <label className="grid gap-1">
+          <span className="text-sm font-bold text-ink/70">Mã PIN 4 số (để trống nếu không cần)</span>
+          <input inputMode="numeric" maxLength={4} value={pin} onChange={(e) => setPin(e.target.value.replace(/\D/g, ''))} className="h-12 w-32 rounded-xl border-2 border-ink/15 px-3 text-center text-base font-bold tracking-widest focus:border-[var(--c)] focus:outline-none" />
+        </label>
+      )}
+      <p className="text-sm text-ink/60">Hồ sơ người lớn không tính vào số bé của gia đình. Mức A1 dùng miễn phí; A2, B1 và thi thử cần chủ app mở.</p>
+      {err && <p className="font-bold text-rose-700">{err}</p>}
+      <div className="grid grid-cols-2 gap-2">
+        {onDone && <Btn tone="soft" onClick={onDone}>Huỷ</Btn>}
+        <Btn disabled={busy}>{busy ? 'Đang lưu…' : 'Thêm'}</Btn>
+      </div>
+    </form>
+  )
+}
+
+// ---------- Trang chủ người lớn ----------
+export function AdultHome({ student, onLesson, onExam }: { student: Student; onLesson: (lid: string) => void; onExam: () => void }) {
+  const s = useStore()
+  const open = entitlements(s).adult
+  const [lv, setLv] = useState<Cefr>(() => CEFRS.find((c) => ADULT[c].some((l) => lessonStats(s, student.id, l.id).bestTest < 0.75)) ?? 'A1')
+  const info = LEVEL_INFO[lv]
+  const locked = lv !== 'A1' && !open
+  return (
+    <div className="mx-auto max-w-3xl px-4 pb-14">
+      <T big bi={{ cs: `Ahoj, ${student.name}!`, vi: 'Hôm nay học gì?' }} className="pt-2" />
+      <button onClick={onExam} className="mt-4 flex w-full items-center gap-3 rounded-3xl bg-white p-4 text-left shadow">
+        <span className="grid size-12 place-items-center rounded-2xl bg-[var(--cl)] text-2xl">🎯</span>
+        <span className="flex-1"><span className="block text-lg font-black">Zkouška nanečisto</span><span className="block text-sm font-bold text-vi">Thi thử A2 (thường trú) · B1 (quốc tịch) · reálie{open ? '' : ' 🔒'}</span></span>
+        <span className="text-2xl">›</span>
+      </button>
+      <div className="mt-5 grid grid-cols-3 gap-2 rounded-2xl bg-white p-1 shadow" role="tablist">
+        {CEFRS.map((c) => (
+          <button key={c} role="tab" aria-selected={lv === c} onClick={() => setLv(c)} className={`rounded-xl px-2 py-2 text-center ${lv === c ? 'bg-[var(--c)] text-white' : ''}`}>
+            <span className="block text-2xl font-black">{LEVEL_INFO[c].icon} {c}</span>
+            <span className="block text-sm font-bold opacity-80">{LEVEL_INFO[c].vi}{c !== 'A1' && !open ? ' 🔒' : ''}</span>
+          </button>
+        ))}
+      </div>
+      <p className="mt-3 rounded-2xl bg-[var(--cl)] p-3 text-[17px]"><b>{lv} – {info.cs}.</b> {info.note}</p>
+      {locked && <div className="mt-3"><LockCard kind="adult" compact /></div>}
+      <div className="mt-4 grid gap-3">
+        {ADULT[lv].map((l, k) => {
+          const st = lessonStats(s, student.id, l.id)
+          const ok = st.bestTest >= 0.75
+          return (
+            <button key={l.id} onClick={() => onLesson(l.id)} className="flex items-center gap-3 rounded-3xl bg-white p-3 text-left shadow">
+              <span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-[var(--cl)] text-3xl">{l.icon}</span>
+              <span className="min-w-0 flex-1">
+                <span className="block text-sm font-bold text-ink/50">{lv} · Bài {k + 1}</span>
+                <span className="block text-lg font-black leading-tight">{l.title.cs}</span>
+                <span className="block text-[16px] leading-snug text-vi">{l.title.vi}</span>
+              </span>
+              <span className="shrink-0 text-right text-sm font-bold">
+                {locked ? '🔒' : ok ? '✅' : st.sessions ? `${Math.round(st.acc * 100)} %` : ''}
+              </span>
+            </button>
+          )
+        })}
+      </div>
+    </div>
+  )
+}
+
+// ---------- Một bài học ----------
+type Tab = 'learn' | 'practice' | 'test'
+export function AdultLesson({ lesson, student, onStart }: { lesson: AdultLessonT; student: Student; onStart: (level: Level) => void }) {
+  const s = useStore()
+  const [tab, setTab] = useState<Tab>('learn')
+  const [run, setRun] = useState<null | { qs: ReturnType<typeof testQs>; min: number }>(null)
+  if (!adultFree(lesson.id) && !entitlements(s).adult) return <div className="mx-auto max-w-3xl px-4 pt-4"><LockCard kind="adult" /></div>
+  if (run) return (
+    <div className="mx-auto max-w-3xl px-4 pb-14">
+      <TestRun qs={run.qs} min={run.min} scope="lesson" diff="mix" lesson={lesson} student={student} onNew={() => setRun(null)} />
+    </div>
+  )
+  const d = lesson.data
+  return (
+    <div className="mx-auto max-w-3xl px-4 pb-14">
+      <div className="flex items-center gap-4 pt-2">
+        <span className="grid size-16 shrink-0 place-items-center rounded-2xl bg-[var(--c)] text-4xl">{lesson.icon}</span>
+        <div><div className="text-sm font-black text-[var(--cd)]">{lesson.cefr}</div><T big bi={lesson.title} /></div>
+      </div>
+      <div className="mt-4 grid grid-cols-3 gap-1 rounded-2xl bg-white p-1 shadow" role="tablist">
+        {([['learn', '📖', 'Học'], ['practice', '✏️', 'Luyện'], ['test', '📝', 'Kiểm tra']] as const).map(([id, i, vi]) => (
+          <button key={id} role="tab" aria-selected={tab === id} onClick={() => setTab(id)} className={`min-h-14 rounded-xl py-2 font-black ${tab === id ? 'bg-[var(--c)] text-white' : 'text-ink/70'}`}>
+            <span className="block text-xl">{i}</span>{vi}
+          </button>
+        ))}
+      </div>
+      {tab === 'learn' && (
+        <div className="mt-5 grid gap-4">
+          <Card>
+            <div className="text-sm font-black uppercase tracking-wide text-[var(--cd)]">Ngữ pháp & cách dùng</div>
+            <div className="mt-3 grid gap-4">
+              {lesson.theory.map((b, k) => (
+                <div key={k} className="flex items-start gap-3">
+                  <div className="flex-1"><div className="text-lg font-black" lang="cs">{b.cs}</div><div className="text-[17px] text-ink/80">{b.vi}</div></div>
+                  <SpeakBtn text={b.cs} className="size-10! text-lg" />
+                </div>
+              ))}
+            </div>
+          </Card>
+          {lesson.remember && (
+            <div className="rounded-3xl border-4 border-amber-300 bg-amber-50 p-5">
+              <div className="font-black text-amber-700">⭐ Zapamatujte si · Ghi nhớ</div>
+              <div className="mt-2 text-xl font-extrabold" lang="cs">{lesson.remember.cs}</div>
+              <div className="mt-1 text-[17px]">{lesson.remember.vi}</div>
+            </div>
+          )}
+          {lesson.phrases && lesson.phrases.length > 0 && (
+            <Card>
+              <div className="text-sm font-black uppercase tracking-wide text-[var(--cd)]">🗣️ Mẫu câu dùng ngay</div>
+              <ul className="mt-2">{lesson.phrases.map((p, k) => (
+                <li key={k} className="flex items-center gap-3 border-t border-ink/10 py-3 first:border-0">
+                  <span className="flex-1"><span className="block text-lg font-bold" lang="cs">{p.cs}</span><span className="block text-[16px] text-ink/70">{p.vi}</span></span>
+                  <SpeakBtn text={p.cs} />
+                </li>
+              ))}</ul>
+            </Card>
+          )}
+          <Card>
+            <div className="text-sm font-black uppercase tracking-wide text-[var(--cd)]">📚 Từ vựng – bấm 🔊 để nghe</div>
+            <ul className="mt-2 grid gap-1 sm:grid-cols-2">
+              {d.words.map(([cs, vi, e]) => (
+                <li key={cs} className="flex items-center gap-3 rounded-2xl bg-[var(--cl)] p-2">
+                  {e && <span className="text-2xl">{e}</span>}
+                  <span className="min-w-0 flex-1"><span className="block text-lg font-black" lang="cs">{cs}</span><span className="block text-[15px]">{vi}</span></span>
+                  <SpeakBtn text={cs} className="size-10! bg-white! text-lg" />
+                </li>
+              ))}
+            </ul>
+          </Card>
+          <Card>
+            <div className="text-lg font-black">💡 Mẹo học</div>
+            <p className="mt-1">{lesson.parentTip}</p>
+            {lesson.mistakes && lesson.mistakes.length > 0 && (<>
+              <div className="mt-3 text-lg font-black">⚠️ Lỗi hay gặp</div>
+              <ul className="mt-1 grid list-disc gap-1 pl-5">{lesson.mistakes.map((m, k) => <li key={k}>{m}</li>)}</ul>
+            </>)}
+          </Card>
+          <Btn onClick={() => setTab('practice')} className="w-full">✏️ Luyện tập ngay</Btn>
+        </div>
+      )}
+      {tab === 'practice' && (
+        <div className="mt-5 grid gap-3">
+          <Card><p className="font-bold">Luyện từng câu, sai được làm lại, có gợi ý. Câu có 🎧 là bài nghe – máy tự đọc, bấm 🔊 để nghe lại.</p></Card>
+          {([['easy', '🟢 Dễ – từ vựng'], ['medium', '🟡 Trung bình – ngữ pháp + nghe'], ['hard', '🔴 Khó – như đề thi']] as const).map(([lv, label], k) => (
+            <Btn key={lv} tone={k === 0 ? 'main' : 'soft'} onClick={() => onStart(lv)}>{label}</Btn>
+          ))}
+        </div>
+      )}
+      {tab === 'test' && (
+        <div className="mt-5 grid gap-3">
+          <Card><p>Bài kiểm tra có giờ, làm xong mới chấm. Điểm theo thang Séc 1–5 (1 = giỏi nhất). Đạt từ 75 % thì bài được đánh dấu ✅.</p></Card>
+          {[[10, 10], [20, 20]].map(([n, min]) => (
+            <Btn key={n} tone={n === 10 ? 'main' : 'soft'} onClick={() => {
+              const qs = testQs(lesson, n, loadRecent(student.id))
+              rememberQuestions(student.id, qs.map((q) => q.ex))
+              setRun({ qs, min }); scrollTo(0, 0)
+            }}>📝 {n} câu · {min} phút</Btn>
+          ))}
+          <p className="text-sm text-ink/60">Đã làm: {mine(s, student.id).filter((a) => a.lessonId === lesson.id && a.mode === 'test').length} bài · tốt nhất {Math.round(lessonStats(s, student.id, lesson.id).bestTest * 100)} %</p>
+        </div>
+      )}
+    </div>
+  )
+}
+
+const testQs = (lesson: AdultLessonT, n: number, avoid: Set<string>) => {
+  const out: { ex: ReturnType<AdultLessonT['gen']>; lesson: AdultLessonT }[] = []
+  const seen = new Set<string>()
+  const lv: Level[] = ['easy', 'medium', 'medium', 'hard', 'hard']
+  for (const allow of [false, true]) {
+    let g = 0
+    while (out.length < n && g++ < 400) {
+      const ex = lesson.gen(lv[out.length % lv.length], Math.random)
+      const k = ex.prompt.cs + '|' + (ex.speak?.text ?? '')
+      if (seen.has(k) || (!allow && avoid.has(exKey(ex)))) continue
+      seen.add(k); out.push({ ex, lesson })
+    }
+  }
+  return out
+}
+
+// ---------- Thi thử ----------
+export function AdultExamPage({ student }: { student: Student }) {
+  const s = useStore()
+  const open = entitlements(s).adult
+  const [run, setRun] = useState<null | { id: AdultExamId; qs: ReturnType<typeof buildAdultExam> }>(null)
+  if (run) {
+    const e = ADULT_EXAMS.find((x) => x.id === run.id)!
+    return (
+      <div className="mx-auto max-w-3xl px-4 pb-14">
+        <TestRun key={run.qs.length} qs={run.qs} min={e.min} scope="lesson" diff="mix" lesson={run.qs[0].lesson} student={student}
+          exam={{ lessonId: adultExamLessonId(e.id), pass: e.pass }} onNew={() => setRun(null)} />
+      </div>
+    )
+  }
+  return (
+    <div className="mx-auto grid max-w-3xl gap-4 px-4 pb-14">
+      <div className="flex items-center gap-4 pt-2">
+        <span className="grid size-16 shrink-0 place-items-center rounded-2xl bg-[var(--c)] text-4xl">🎯</span>
+        <T big bi={{ cs: 'Zkouška nanečisto', vi: 'Thi thử' }} />
+      </div>
+      {!open && <LockCard kind="adult" />}
+      {ADULT_EXAMS.map((e) => {
+        const tries = mine(s, student.id).filter((a) => a.lessonId === adultExamLessonId(e.id))
+        const best = Math.max(0, ...tries.map((a) => Math.round((a.correct / a.total) * 100)))
+        return (
+          <Card key={e.id}>
+            <div className="flex items-start gap-3">
+              <span className="text-4xl">{e.icon}</span>
+              <div className="flex-1">
+                <div className="text-xl font-black leading-tight">{e.title.cs}</div>
+                <div className="font-bold text-vi">{e.title.vi}</div>
+                <p className="mt-1 text-[16px]">{e.desc}</p>
+                <p className="mt-1 text-sm font-bold">⏱ {e.min} phút · đạt ≥ {e.pass} %{tries.length ? ` · đã thi ${tries.length} lần, tốt nhất ${best} %` : ''}</p>
+              </div>
+            </div>
+            <Btn className="mt-3 w-full" disabled={!open} onClick={() => {
+              const qs = buildAdultExam(e.id, loadRecent(student.id))
+              rememberQuestions(student.id, qs.map((q) => q.ex))
+              setRun({ id: e.id, qs }); scrollTo(0, 0)
+            }}>{open ? '▶ Bắt đầu' : '🔒 Cần chủ app mở'}</Btn>
+          </Card>
+        )
+      })}
+      <p className="px-2 text-sm text-ink/60">Đề tự soạn theo định dạng bài thi (không phải đề thật). Bài thi A2 đổi định dạng từ 11/4/2026 – xem bài mẫu chính thức trên cestina-pro-cizince.cz. Câu hỏi reálie thật lấy từ ngân hàng công khai của NPI ČR.</p>
+    </div>
+  )
+}

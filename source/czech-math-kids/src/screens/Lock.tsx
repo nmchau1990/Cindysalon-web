@@ -7,11 +7,12 @@ import { requestUnlock, viError } from '../store/cloud'
 import { Btn, Card } from '../components/ui'
 import { tx } from '../i18n'
 
-type Kind = 'student' | 'exam' | 'upper'
+type Kind = 'student' | 'exam' | 'upper' | 'adult'
 const TEXT: Record<Kind, { icon: string; title: string; body: string }> = {
   student: { icon: '👧', title: tx('Thêm bé cần được duyệt'), body: tx('Mỗi tài khoản gia đình dùng được cho 1 bé. Muốn thêm bé, hãy gửi yêu cầu hoặc liên hệ chủ app.') },
   exam: { icon: '🎯', title: tx('Phần ôn thi gymnázium / cấp 3 đang khóa'), body: tx('Phần thi thử chấm điểm /50 cần được chủ app mở cho gia đình bạn.') },
   upper: { icon: '📚', title: tx('Lớp 6–9 đang khóa'), body: tx('Nội dung lớp 6–9 (13 môn) cần được chủ app mở cho gia đình bạn.') },
+  adult: { icon: '🇨🇿', title: tx('Tiếng Séc người lớn A2–B1 đang khóa'), body: tx('Mức A1 dùng miễn phí. Mức A2 (thi thường trú), B1 (thi quốc tịch) và các đề thi thử cần được chủ app mở cho gia đình bạn.') },
 }
 
 export function LockCard({ kind, compact }: { kind: Kind; compact?: boolean }) {
@@ -61,7 +62,7 @@ export function LockCard({ kind, compact }: { kind: Kind; compact?: boolean }) {
 }
 
 // Thông báo khi chủ app vừa duyệt yêu cầu của gia đình
-const GAINED: Record<string, string> = { student: tx('👧 Thêm bé'), exam: tx('🎯 Ôn thi gymnázium / cấp 3'), upper: tx('📚 Nội dung lớp 6–9') }
+const GAINED: Record<string, string> = { student: tx('👧 Thêm bé'), exam: tx('🎯 Ôn thi gymnázium / cấp 3'), upper: tx('📚 Nội dung lớp 6–9'), adult: tx('🇨🇿 Tiếng Séc người lớn A2–B1 + thi thử') }
 export function ApprovedPopup() {
   const s = useStore()
   const a = s.approved
@@ -89,7 +90,7 @@ export function ApprovedPopup() {
 }
 
 // Hộp thanh toán QR Platba: phụ huynh quét bằng app ngân hàng, rồi bấm „Gửi yêu cầu“
-const PAY_LABEL: Record<Kind, string> = { student: tx('Thêm 1 bé'), exam: tx('Mở ôn thi gymnázium / cấp 3'), upper: tx('Mở nội dung lớp 6–9') }
+const PAY_LABEL: Record<Kind, string> = { student: tx('Thêm 1 bé'), exam: tx('Mở ôn thi gymnázium / cấp 3'), upper: tx('Mở nội dung lớp 6–9'), adult: tx('Mở tiếng Séc người lớn A2–B1') }
 function PayBox({ kind, familyId }: { kind: Kind; familyId: string }) {
   const [img, setImg] = useState('')
   const vs = familyVS(familyId)

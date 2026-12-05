@@ -49,7 +49,7 @@ export function Practice({ student, lesson, mode, startLevel, onExit }: {
   useEffect(() => {
     setVals((ex.fields ?? [{ answer: '' }]).map(() => ''))
     setField(0); setPicked(null); setPhase('ask'); setSel(null); setMatched([]); setMiss(0); setHint(false); setTries(0); setBadPicks([])
-    if (store.speak && student.grade === 1) say(ex.speak?.text ?? ex.prompt.cs, true, ex.speak?.lang)
+    if (store.speak && (student.grade === 1 || (student.grade === 0 && ex.skill.endsWith('-listen')))) say(ex.speak?.text ?? ex.prompt.cs, true, ex.speak?.lang)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ex])
 
