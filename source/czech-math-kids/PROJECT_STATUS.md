@@ -1,10 +1,59 @@
 # CZECH MATH KIDS – PROJECT_STATUS
 
-Cập nhật: 04/12/2026 · Project ID: EDU-001 (thuộc MASTER AI)
+Cập nhật: 05/12/2026 · Project ID: EDU-001 (thuộc MASTER AI)
 
 ## Trạng thái: Giai đoạn 1 (MVP) – ĐANG CHẠY THẬT
 
 Địa chỉ: https://cindysalon.at/hoc/ (thư mục /hoc trong repo nmchau1990/Cindysalon-web, GitHub Pages; Google được phép tìm thấy theo ý sếp)
+
+### Bản 3.0.0 (05/12/2026) – Trình độ B2 + tính năng kiểu app ngoại ngữ lớn + kiểm thử toàn bộ
+- B2 (src/content/adult/b2.ts): 10 bài ≥ 100 câu (phân từ, điều kiện quá khứ, cấu tạo từ, từ nối, văn phong hành chính, thành ngữ, luật lao động, báo chí–chính trị–EU, môi trường–khoa học, kinh tế–tài chính), mỗi bài có bảng, hội thoại, bài đọc. Thi thử B2 40 câu/60 phút (adexam:b2). Viết B2 6 đề, nói B2 12 câu. Khóa theo allow_adult (guard máy chủ thêm czb2-, all:adult:b2, adwrite/adspeak b2).
+- Theo Duolingo/Busuu/Babbel: 🩹 Ôn lỗi sai (src/store/mistakes.ts – câu sai trong luyện/kiểm tra/thi thử tự vào sổ, đúng 2 lần liên tiếp thì ra), 🧭 Kiểm tra trình độ thích ứng (6 câu/mức, ≥ 4 đúng thì lên mức; lessonId adplace), 📘 Sổ tay ngữ pháp (mọi quy tắc + bảng, tìm kiếm), 👄 Luyện phát âm (đọc câu mẫu, nhận giọng nói, tô đỏ từ chưa đúng; adpron), 🤖 Thi nói với AI (giám khảo AI hỏi 4 câu theo chủ đề rồi chấm cả buổi; Edge Function mode 'chat', 1 buổi = 1 lượt AI, tối đa 8 lượt hội thoại/40 phút, hàm cmk_ai_turn chỉ service_role), 🏅 Chứng nhận in được khi đạt đề thi thử.
+- Trang chủ người lớn: lưới 7 ô (Viết, Nói, Lỗi sai, Trình độ, Ngữ pháp, Phát âm, Nói với AI); 4 tab A1–B2.
+- Kiểm thử: script /home/claude/scripts/e2e_full.py (chạy với npx vite, cờ localStorage cmk-e2e-open chỉ có ở bản dev). Đã chạy: 223 bài của bé lớp 1–9 (mở mọi tab, mỗi môn 1 bài kiểm tra nộp bài), 70 bài người lớn (mọi tab, luyện TB, kiểm tra), 5 đề thi thử, từ mới, 64 đề viết/nói, 5 công cụ mới, khu bố mẹ → 0 lỗi trang. Sửa: cảnh báo React trùng key ở màn luyện tập (Card key={i} và hộp „sai rồi“ key={retryN} cùng giá trị).
+- Scheduled task từ mới: 15 từ/mức × A1–B2 mỗi đêm.
+
+### Bản 2.9.1 (05/12/2026) – AI chấm là quyền riêng, phải xin mở
+- Cột mới cmk_families.allow_ai (mặc định khóa; gia đình của sếp đã mở). Yêu cầu loại 'ai' trong cmk_requests → hiện ở 🛡️ Quản trị („📩 Đang xin: 🤖 AI chấm bài viết/nói“), sếp bật nút „🤖 AI chấm bài viết/nói“ (kèm số lượt 30 ngày qua) rồi Lưu → gia đình nhận popup Đã được duyệt.
+- Trong app: chưa mở thì nút „🔒 AI chấm bài (cần mở khóa)“ → thẻ khóa có nút „📩 Gửi yêu cầu mở khóa“. Máy chủ: cmk_ai_take báo locked_ai nếu chưa mở (không phụ thuộc quyền A2–B1).
+
+### Bản 2.9.0 (05/12/2026) – Luyện viết, luyện nói, AI chấm (người lớn)
+- Trang người lớn có 2 nút ✍️ Psaní (luyện viết) và 🗣️ Mluvení (luyện nói). Nội dung: src/content/adult/produce.ts – 22 đề viết (A1 6, A2 8, B1 8: có các ý bắt buộc, độ dài, bài mẫu + dịch) và 36 câu nói (12/mức: câu hỏi giám khảo + tình huống, trả lời mẫu 🔊, mẹo). A1 miễn phí, A2–B1 theo quyền allow_adult (guard máy chủ khóa adwrite:/adspeak: mức a2|b1).
+- Viết: ô viết lưu nháp trên máy, đếm từ, tick ý đã viết, xem bài mẫu. Nói: nút 🎤 nhận giọng nói tiếng Séc của trình duyệt (cs-CZ), sửa được bằng tay.
+- 🤖 AI chấm (chỉ tài khoản gia đình): Edge Function cmk-ai-grade (Supabase) gọi Claude Haiku 4.5 bằng secret ANTHROPIC_API_KEY (sếp tự dán trong Supabase → Edge Functions → Secrets). Trả về điểm /100, đạt ≥ 60, ý đủ/thiếu, lỗi + giải thích tiếng Việt, bài đã sửa, mẹo. Chưa có khóa → app báo „chủ app chưa bật AI chấm“.
+- Giới hạn chi phí: hàm cmk_ai_take – 5 lượt/người/ngày, 300 lượt/ngày toàn hệ thống; bảng cmk_ai_uses ghi token mỗi lượt; AI lỗi thì trả lại lượt (cmk_ai_done chỉ service_role gọi được). Đã thử trong giao dịch rollback: lượt 6 bị chặn, người ngoài gia đình bị chặn, người dùng không tự trả lượt được.
+- Scheduled task từ mới hằng ngày: 60 từ/ngày (20/mức), dừng khi kho A1 ≥ 900, A2 ≥ 1 800, B1 ≥ 3 500.
+
+### Bản 2.8.1 (05/12/2026) – Thi thử A1
+- Đề `adexam:a1` miễn phí: 25 câu (5 từ vựng + 12 ngữ pháp/đọc + 8 nghe) chỉ lấy từ 15 bài A1, 30 phút, đạt ≥ 60 %.
+- Cuối danh sách A1 có thẻ „Thi qua A1“ → „Đã qua A1 ✅ 🏅“ khi đạt.
+- Supabase: migration `cmk_adult_exam_a1_free` – guard không khóa `adexam:a1`.
+
+### Bản 2.8.0 (05/12/2026) – Từ mới hằng ngày theo mô hình app học ngoại ngữ (người lớn)
+- Thẻ „Mục tiêu hôm nay“ trên trang người lớn: chọn 5/10/15/20 từ mới/ngày, thanh tiến độ, chuỗi ngày học 🔥, số từ đã thuộc.
+- „📚 Học từ mới“: thẻ lật (từ Séc + hình + 🔊 tự đọc → nghĩa + câu ví dụ có 🔊) → kiểm tra ngay 2 dạng (nghĩa; nghe chọn từ), câu sai quay lại cuối lượt.
+- „🔁 Ôn tập“: lịch Leitner – hộp 1–6, ôn lại sau 1, 2, 4, 7, 15, 30 ngày; đúng thì lên hộp, sai về hộp 1. Câu hỏi ôn: nghĩa / Việt→Séc / nghe.
+- Kho từ: bảng từ của 57 bài theo thứ tự giáo trình (~1 300 từ) + từ bổ sung hằng ngày src/content/adult/daily/w-YYYY-MM-DD.ts. Câu ví dụ tự tìm trong mẫu câu/hội thoại/bài nghe của bài. A2–B1 chỉ khi gia đình được mở.
+- Lý thuyết bổ sung hằng ngày: src/content/adult/daily/t-YYYY-MM-DD.ts ({ 'mã-bài': [{cs, vi}] }), tự nối vào phần „Ngữ pháp & cách dùng“. Ngày 05/12: +3 ý cho cả 15 bài A1.
+- Máy chủ: bảng cmk_words (student_id, word, box, due, seen_at, updated_at; RLS theo gia đình; có trong sao lưu cmk_backup_dump). Trên máy lưu localStorage cmk-words-<sid>, đồng bộ khi mở trang người lớn.
+- Lượt học từ ghi vào cmk_attempts với lesson_id 'words:new' / 'words:review' (tính chuỗi ngày, hiện trong báo cáo).
+- Scheduled task „Czech Kids – tiếng Séc người lớn: từ mới + lý thuyết hằng ngày“ (trig_0128owT5L9Zx5QP75hjoZcDf, 02:43 giờ Praha): mỗi ngày +10 từ A1/A2/B1 có câu ví dụ, +3 ý lý thuyết cho 3 bài ít nhất; ngừng thêm lý thuyết khi mọi bài ≥ 12 ý bổ sung.
+
+### Bản 2.7.0 (05/12/2026) – Tiếng Séc người lớn: đủ chương trình A1–B1
+- Bám khung chính thức: sylabus khóa chuẩn bị thi A2 của NPI ČR (17 khối chủ đề + ngữ pháp) và 30 chủ đề của Databanka testových úloh z českých reálií.
+- 57 bài (~6 000 câu): A1 15 bài, A2 20 bài (thêm: số nhiều, cách 2, cách 7 + kde/kam, số thứ tự – ngày tháng – cách 5, mệnh lệnh – dịch vụ, cách 2 số nhiều – mua sắm, so sánh – đi lại, cách 3, đại từ – cơ quan, ngày lễ – lời chúc), B1 15 bài (thêm: bị động, động từ + giới từ, số đếm biến cách, lời nói gián tiếp, động từ chuyển động, y tế – an sinh, pháp luật – người tiêu dùng, CV – phỏng vấn) + 7 bài reálie theo 30 chủ đề (thay bài reálie cũ czb1-realie).
+- Mỗi bài có thêm: bảng ngữ pháp (111 bảng), hội thoại mẫu có 🔊 từng câu và cả đoạn (57), bài đọc có bản dịch + câu hỏi tự chấm (57). Câu đọc hiểu cũng vào bài luyện, kiểm tra và đề thi thử.
+- Đề thi thử reálie lấy câu rải đều 7 bài (giống đề thật 1 câu/chủ đề).
+- File: src/content/adult/ a1b.ts, a2b.ts, a2c.ts, b1b.ts, realie.ts (7 bài), enrich-a1/a2/b1.ts (phần học thêm cho 28 bài cũ), engine.ts (định dạng # table / # dialog / # read / # readvi / # rq). Test adult.test.ts kiểm tra ≥ 100 câu/bài, bảng đủ cột, hội thoại, bài đọc.
+
+### Bản 2.6.0 (05/12/2026) – Tiếng Séc cho người lớn (A1–B1)
+- Màn hình chọn người học có khối „🇨🇿 Tiếng Séc cho người lớn“: thêm hồ sơ người lớn (bố, mẹ, ông bà; tối đa 4/gia đình, KHÔNG tính vào số bé). Trên máy chủ: grade = 0, trigger cmk_students_guard (limit_adults, adult_profile).
+- 3 trình độ, 28 bài, ~3 000 câu: A1 (10 bài, miễn phí), A2 – thi thường trú (10 bài: cách 4, cách 6, quá khứ, tương lai, muset/moct…, bác sĩ, cơ quan/OAMP, thuê nhà, công việc, trường của con), B1 – thi quốc tịch (7 bài ngữ pháp/viết thư/kinh doanh–thuế/xã hội + bài České reálie ~95 câu).
+- Mỗi bài: Học (ngữ pháp Séc–Việt, ghi nhớ, mẫu câu 🔊, bảng từ 🔊, mẹo, lỗi hay gặp) · Luyện (Dễ/TB/Khó, có câu nghe 🎧 tự đọc) · Kiểm tra (10 câu/10 phút, 20 câu/20 phút). Bài đạt ≥ 75 % được ✅.
+- Thi thử: A2 (30 câu/40 phút), B1 (35 câu/50 phút), Reálie (30 câu/30 phút), báo Đạt/Chưa đạt theo 60 %. Mã lượt: adexam:a2 / adexam:b1 / adexam:realie.
+- Khóa: A2, B1, thi thử cần quyền mới allow_adult (cột cmk_families.allow_adult, yêu cầu kind 'adult', chặn trên máy chủ ở cmk_attempts_guard với cza2-/czb1-/adexam:). Quản trị có nút bật/tắt + số người lớn. Gia đình của sếp đã mở.
+- Nội dung: src/content/adult/ (engine.ts, a1.ts, a2.ts, b1.ts, realie.ts, index.ts, adult.test.ts – mỗi bài ≥ 100 câu, không trùng nghĩa, đề thi đủ câu). Giao diện: src/screens/Adult.tsx. Khu người lớn ẩn khi giao diện tiếng Séc.
+- Chưa có: phần viết và nói (cần người chấm); câu bổ sung hằng ngày cho người lớn.
 
 ### Bản 2.5 (04/12/2026) – chuẩn bị thu phí
 - Quên mật khẩu: nút „Quên mật khẩu?“ gửi email đặt lại – ĐÃ CHẠY từ 04/12/2026 (SMTP Gmail cindysalonbeauty@gmail.com, mật khẩu ứng dụng Google; smtp.gmail.com:465; Supabase giới hạn 30 thư/giờ; mẫu thư song ngữ); sếp đặt mật khẩu tạm trong Quản trị → 🔑 Mật khẩu; phụ huynh tự đổi mật khẩu trong Cài đặt.

@@ -7,6 +7,16 @@ import { Home, ParentDashboard, ParentGate, PickStudent, Settings, TopBar } from
 import { Practice } from './screens/Practice'
 import { LessonPage } from './screens/Lesson'
 import { VoiceNotice } from './components/ui'
+import { inAppBrowser } from './engine/speech'
+
+const inApp = inAppBrowser()
+function InAppBanner() {
+  return (
+    <div className="bg-amber-100 px-4 py-2 text-center text-[15px] font-bold text-amber-950">
+      ⚠️ Đang mở trong Messenger/Facebook – giọng đọc 🔊 và micro 🎤 có thể không chạy. Bấm <b>⋯</b> → <b>Mở bằng trình duyệt</b> (Safari / Chrome).
+    </div>
+  )
+}
 import { setPreferredVoice } from './engine/speech'
 import { FamilySetup, KidPin, KidsSetup, Welcome } from './screens/Account'
 import { checkApproval, loadAll, onPasswordRecovery } from './store/cloud'
@@ -17,13 +27,23 @@ import { ExamPage } from './screens/Exam'
 import { loadActiveTest } from './engine/activeTest'
 import { findLesson } from './content/exam'
 import { TestRun } from './screens/Test'
+import { AdultExamPage, AdultHome, AdultLesson } from './screens/Adult'
+import { WordSession } from './screens/Words'
+import { ProducePage } from './screens/Produce'
+import { ChatPage, GrammarBook, MistakeSession, PlacementTest, PronPage, type ExtraView } from './screens/AdultExtra'
+import type { Cefr } from './content/adult'
+import { adultById } from './content/adult'
 
 type View =
   | { v: 'pick' }
   | { v: 'pin'; sid: string }
-  | { v: 'home'; sid: string }
+  | { v: 'home'; sid: string; lv?: Cefr }
+  | { v: 'extra'; sid: string; x: ExtraView }
   | { v: 'lesson'; sid: string; lid: string; back?: 'exam' }
   | { v: 'exam'; sid: string }
+  | { v: 'aexam'; sid: string }
+  | { v: 'produce'; sid: string; kind: 'write' | 'speak' }
+  | { v: 'words'; sid: string; mode: 'new' | 'review'; extra?: number }
   | { v: 'run'; sid: string; lid: string; mode: 'practice' | 'test'; level: Level }
   | { v: 'gate' }
   | { v: 'parent' }
@@ -86,6 +106,25 @@ export default function App() {
   else if (s.mode === 'cloud' && !s.family) body = <FamilySetup />
   else if (s.mode === 'cloud' && s.students.length === 0) body = <KidsSetup />
   else if (view.v === 'pin' && student) body = <KidPin student={student} onOk={() => go({ v: 'home', sid: student.id })} onCancel={() => go({ v: 'pick' })} />
+  else if (student?.grade === 0 && view.v === 'home')
+    body = <>{top(() => go({ v: 'pick' }))}<AdultHome key={view.v === 'home' ? view.lv ?? '' : ''} startLv={view.v === 'home' ? view.lv : undefined} onExtra={(x) => go({ v: 'extra', sid: student.id, x })} student={student} onLesson={(lid) => go({ v: 'lesson', sid: student.id, lid })} onExam={() => go({ v: 'aexam', sid: student.id })} onWords={(mode, extra) => go({ v: 'words', sid: student.id, mode, extra })} onProduce={(kind) => go({ v: 'produce', sid: student.id, kind })} /></>
+  else if (student?.grade === 0 && view.v === 'words')
+    body = <div className="pt-[env(safe-area-inset-top)]"><WordSession key={view.mode + (view.extra ?? '')} student={student} mode={view.mode} extra={view.extra} onExit={() => go({ v: 'home', sid: student.id })} /></div>
+  else if (student?.grade === 0 && view.v === 'extra') {
+    const home = () => go({ v: 'home', sid: student.id })
+    body = view.x === 'mistakes' ? <div className="pt-[env(safe-area-inset-top)]"><MistakeSession student={student} onExit={home} /></div>
+      : <>{top(home)}{view.x === 'place' ? <PlacementTest student={student} onGo={(lv) => go({ v: 'home', sid: student.id, lv })} />
+        : view.x === 'grammar' ? <GrammarBook student={student} onLesson={(lid) => go({ v: 'lesson', sid: student.id, lid })} />
+        : view.x === 'pron' ? <PronPage student={student} /> : <ChatPage student={student} />}</>
+  }
+  else if (student?.grade === 0 && view.v === 'produce')
+    body = <>{top(() => go({ v: 'home', sid: student.id }))}<ProducePage key={view.kind} student={student} kind={view.kind} /></>
+  else if (student?.grade === 0 && view.v === 'aexam')
+    body = <>{top(() => go({ v: 'home', sid: student.id }))}<AdultExamPage student={student} /></>
+  else if (student?.grade === 0 && view.v === 'lesson' && adultById(view.lid)) {
+    const l = adultById(view.lid)!
+    body = <>{top(() => go({ v: 'home', sid: student.id }))}<AdultLesson key={l.id} lesson={l} student={student} onStart={(level) => go({ v: 'run', sid: student.id, lid: l.id, mode: 'practice', level })} /></>
+  }
   else if (student && studentLocked(s, student.id)) body = <PickStudent onPick={pick} onParent={() => go({ v: 'gate' })} />
   else if ((view.v === 'lesson' || view.v === 'run') && student && lessonById(view.lid)!.grade > 5 && !entitlements(s).upper)
     body = <>{top(() => go({ v: 'home', sid: student.id }))}<div className="mx-auto max-w-3xl px-4 pt-4"><LockCard kind="upper" /></div></>
@@ -118,5 +157,5 @@ export default function App() {
   else if (view.v === 'settings') body = <><TopBar onHome={() => go({ v: 'parent' })} /><Settings /></>
   else body = <PickStudent onPick={pick} onParent={() => go({ v: 'gate' })} />
 
-  return <div className={`${tone} min-h-dvh pb-[env(safe-area-inset-bottom)]`}>{body}<VoiceNotice /><ApprovedPopup /><Overlays /></div>
+  return <div className={`${tone} min-h-dvh pb-[env(safe-area-inset-bottom)]`}>{inApp && <InAppBanner />}{body}<VoiceNotice /><ApprovedPopup /><Overlays /></div>
 }

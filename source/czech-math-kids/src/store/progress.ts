@@ -18,7 +18,7 @@ export type Attempt = {
   znamka?: number // điểm bài kiểm tra (thang 1–5 của Séc)
   minutes?: number // thời gian cho phép của bài kiểm tra
 }
-export type Family = { id: string; name: string; invite_code: string; max_students?: number; allow_exam?: boolean; allow_upper?: boolean }
+export type Family = { id: string; name: string; invite_code: string; max_students?: number; allow_exam?: boolean; allow_upper?: boolean; allow_adult?: boolean; allow_ai?: boolean }
 export type State = {
   mode: 'local' | 'cloud' | null // null = chưa chọn (màn hình chào)
   email?: string
@@ -95,17 +95,24 @@ export const recordAttempt = (a: Attempt) => {
 export const resetAll = () => setState((s) => ({ ...initial, mode: s.mode, pin: s.pin, family: s.family, email: s.email, students: s.mode === 'cloud' ? s.students : initial.students }))
 
 // ---- Số liệu thống kê ----
-export const APP_VERSION = '2.5.20 · 05.12.2026'
+export const APP_VERSION = '3.1.4 · 05.12.2026'
 // Quyền sử dụng: dùng thử (không tài khoản) = 1 bé, lớp 1–5, chưa có ôn thi.
 // Tài khoản gia đình: theo cấu hình do chủ app duyệt trên máy chủ (mặc định 1 bé, khóa ôn thi và lớp 6–9).
-export type Entitlements = { maxStudents: number; exam: boolean; upper: boolean }
+export type Entitlements = { maxStudents: number; exam: boolean; upper: boolean; adult: boolean; ai: boolean }
 export const entitlements = (s: State): Entitlements => {
-  if (s.mode === 'cloud' && s.isAdmin) return { maxStudents: 99, exam: true, upper: true }
-  if (s.mode === 'cloud' && s.family) return { maxStudents: s.family.max_students ?? 1, exam: !!s.family.allow_exam, upper: !!s.family.allow_upper }
-  return { maxStudents: 1, exam: false, upper: false }
+  // chỉ khi chạy thử trên máy lập trình (npm run dev) – bản build đưa lên mạng không có dòng này
+  if (import.meta.env.DEV && typeof localStorage !== 'undefined' && localStorage.getItem('cmk-e2e-open')) return { maxStudents: 99, exam: true, upper: true, adult: true, ai: true }
+  if (s.mode === 'cloud' && s.isAdmin) return { maxStudents: 99, exam: true, upper: true, adult: true, ai: true }
+  if (s.mode === 'cloud' && s.family) return { maxStudents: s.family.max_students ?? 1, exam: !!s.family.allow_exam, upper: !!s.family.allow_upper, adult: !!s.family.allow_adult, ai: !!s.family.allow_ai }
+  return { maxStudents: 1, exam: false, upper: false, adult: false, ai: false }
 }
-// bé thứ mấy vượt giới hạn thì bị khóa (dữ liệu cũ vẫn giữ)
-export const studentLocked = (s: State, sid: string) => s.students.findIndex((x) => x.id === sid) >= entitlements(s).maxStudents
+// người lớn (grade 0) học tiếng Séc: không tính vào số bé
+export const isAdult = (st: { grade: number }) => st.grade === 0
+export const kids = (s: State) => s.students.filter((x) => !isAdult(x))
+export const adults = (s: State) => s.students.filter(isAdult)
+export const MAX_ADULTS = 4
+// bé thứ mấy vượt giới hạn thì bị khóa (dữ liệu cũ vẫn giữ); người lớn không bị khóa (A1 miễn phí)
+export const studentLocked = (s: State, sid: string) => kids(s).findIndex((x) => x.id === sid) >= entitlements(s).maxStudents
 
 export const DAILY_GOAL = 15
 export const dayKey = (t: number) => {

@@ -1,6 +1,8 @@
 // Bài kiểm tra có giờ: làm hết → bấm Odeslat → chấm thang điểm 5 của Séc, giải thích câu sai.
 import { useEffect, useRef, useState } from 'react'
 import type { Exercise, Lesson, Level } from '../types'
+import { addMistake } from '../store/mistakes'
+import { AnswerReview } from '../components/AnswerReview'
 import { entitlements, recordAttempt, useStore, type State, type Student } from '../store/progress'
 import { findLesson } from '../content/exam'
 import { LESSONS } from '../content/curriculum'
@@ -9,7 +11,7 @@ import { exKey, loadRecent, rememberQuestions } from '../engine/recent'
 import { clearActiveTest, saveActiveTest } from '../engine/activeTest'
 import { GRADE_TABLE, TEST_LENGTHS, znamka } from '../engine/grade'
 import { ReportBtn } from './Report'
-import { Btn, CHOICE_CLS, Card, SpeakBtn, T, VisualView, choiceLen } from '../components/ui'
+import { Btn, CHOICE_CLS, Card, HideVi, SpeakBtn, T, VisualView, choiceLen } from '../components/ui'
 import { isCs, tx } from '../i18n'
 
 type Q = { ex: Exercise; lesson: Lesson; points?: number }
@@ -83,6 +85,7 @@ const isRight = (ex: Exercise, v: string[]) =>
 const answerText = (ex: Exercise) =>
   ex.kind === 'choice' ? ex.answer! : ex.fields!.map((f) => `${f.label ? f.label.cs + ' ' : ''}${f.answer}${f.suffix ? ' ' + f.suffix : ''}`).join(', ')
 const mmss = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`
+
 
 export function TestTab({ lesson, gradeLessons, student }: { lesson: Lesson; gradeLessons: Lesson[]; student: Student }) {
   const [minutes, setMinutes] = useState(15)
@@ -178,7 +181,7 @@ const timeColor = (left: number, total: number) => {
   return lowTime(left, total) ? '#be123c' : r <= 0.25 ? '#ea580c' : r <= 0.5 ? '#ca8a04' : '#15803d'
 }
 
-export function TestRun({ qs, min, scope, diff, lesson, student, onNew, exam, resume }: { qs: Q[]; min: number; scope: 'lesson' | 'grade'; diff: Diff; lesson: Lesson; student: Student; onNew: () => void; exam?: { lessonId: string }; resume?: { started: number; vals: string[][] } }) {
+export function TestRun({ qs, min, scope, diff, lesson, student, onNew, exam, resume }: { qs: Q[]; min: number; scope: 'lesson' | 'grade'; diff: Diff; lesson: Lesson; student: Student; onNew: () => void; exam?: { lessonId: string; pass?: number }; resume?: { started: number; vals: string[][] } }) {
   const [vals, setVals] = useState<string[][]>(() => resume?.vals ?? qs.map((q) => (q.ex.fields ?? [{}]).map(() => '')))
   const [left, setLeft] = useState(min * 60)
   const [done, setDone] = useState(false)
@@ -202,6 +205,7 @@ export function TestRun({ qs, min, scope, diff, lesson, student, onNew, exam, re
     setDone(true); setConfirm(false)
     doneRef.current = true
     clearActiveTest()
+    if (student.grade === 0) qs.forEach((q, k) => { if (!results[k]) addMistake(student.id, q.ex, q.lesson.id) })
     const seconds = Math.round((Date.now() - started.current) / 1000)
     recordAttempt(exam ? {
         sid: student.id, lessonId: exam.lessonId, mode: 'test', level: 'mix', correct: pts, total: maxPts, seconds, at: Date.now(), minutes: min,
@@ -234,6 +238,7 @@ export function TestRun({ qs, min, scope, diff, lesson, student, onNew, exam, re
   const set = (k: number, j: number, v: string) => !done && setVals((all) => all.map((row, i) => (i !== k ? row : row.map((x, jj) => (jj === j ? v : x)))))
 
   return (
+    <HideVi.Provider value={student.grade === 0 && !done}>
     <div ref={top} className={`grid gap-4 ${done ? '' : 'pb-24'}`}>
       {!done ? (
         <div className="fixed inset-x-3 bottom-[calc(env(safe-area-inset-bottom)+10px)] z-40 mx-auto flex max-w-3xl items-center gap-3 overflow-hidden rounded-2xl p-3 text-white shadow-2xl transition-colors duration-1000"
@@ -250,7 +255,10 @@ export function TestRun({ qs, min, scope, diff, lesson, student, onNew, exam, re
           <div className="mt-3 text-2xl font-black">{Math.round((pts / maxPts) * 100)} %</div>
           <div className="mt-1 font-bold">✅ {correct} / {qs.length} úloh · ⏱ {mmss(Math.round((Date.now() - started.current) / 1000))}</div>
           {left === 0 && <p className="mt-1 text-sm text-rose-600">{tx("Hết giờ – bài đã tự nộp · Čas vypršel")}</p>}
-          <p className="mt-2 text-sm text-ink/70">{tx("Mỗi trường có ngưỡng điểm riêng, phụ thuộc số thí sinh từng năm. Xem kết quả tuyển sinh năm trước trên web của trường.")}</p>
+          {exam.pass ? (
+            <T className={`mt-3 rounded-2xl p-3 text-lg font-black ${pts / maxPts * 100 >= exam.pass ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}`}
+              bi={pts / maxPts * 100 >= exam.pass ? { cs: '✅ Prospěl(a)', vi: `Đạt (cần ≥ ${exam.pass} %)` } : { cs: '❌ Neprospěl(a)', vi: `Chưa đạt – cần ≥ ${exam.pass} %. Xem lại câu sai bên dưới.` }} />
+          ) : <p className="mt-2 text-sm text-ink/70">{tx("Mỗi trường có ngưỡng điểm riêng, phụ thuộc số thí sinh từng năm. Xem kết quả tuyển sinh năm trước trên web của trường.")}</p>}
           <Btn className="mt-4 w-full" onClick={onNew}><T bi={{ cs: '🎯 Další zkouška nanečisto', vi: 'Làm đề thi thử khác' }} /></Btn>
         </Card>
       ) : (
@@ -292,7 +300,12 @@ export function TestRun({ qs, min, scope, diff, lesson, student, onNew, exam, re
                 </label>
               ))}
             </div>
-            {done && !r && (
+            {done && student.grade === 0 && ex.kind === 'choice' && (
+              <div className={`mt-3 rounded-2xl p-3 ${r ? 'bg-emerald-50' : 'bg-rose-50'}`}>
+                <AnswerReview ex={ex} lessonId={q.lesson.id} picked={vals[k][0]} right={r} />
+              </div>
+            )}
+            {done && !r && (student.grade !== 0 || ex.kind !== 'choice') && (
               <div className="mt-3 rounded-2xl bg-rose-50 p-3 text-[18px]">
                 <div className="font-black">{isCs() ? 'Správně:' : 'Správně · Đáp án đúng:'} {answerText(ex)}</div>
                 {!vals[k].every((x) => x) && <div className="text-rose-700">{tx("Nevyplněno · Con bỏ trống câu này")}</div>}
@@ -322,5 +335,6 @@ export function TestRun({ qs, min, scope, diff, lesson, student, onNew, exam, re
         </div>
       )}
     </div>
+    </HideVi.Provider>
   )
 }

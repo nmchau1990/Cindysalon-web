@@ -22,6 +22,9 @@ export const viError = (e: unknown): string => {
   if (/invalid_pin/.test(m)) return tx('Mã PIN phải gồm 4 chữ số.')
   if (/limit_students/.test(m)) return tx('Tài khoản đã đủ số bé được phép. Muốn thêm bé, hãy liên hệ chủ app để được duyệt.')
   if (/locked_upper/.test(m)) return tx('Lớp 6–9 đang khóa. Liên hệ chủ app để được mở.')
+  if (/limit_adults/.test(m)) return tx('Mỗi gia đình tối đa 4 người lớn học tiếng Séc.')
+  if (/locked_adult/.test(m)) return tx('Tiếng Séc A2–B2 đang khóa. Liên hệ chủ app để được mở.')
+  if (/adult_profile/.test(m)) return tx('Hồ sơ người lớn không đổi sang hồ sơ bé được.')
   if (/locked_exam/.test(m)) return tx('Phần ôn thi đang khóa. Liên hệ chủ app để được mở.')
   if (/one_family_only/.test(m)) return tx('Mỗi tài khoản chỉ tạo được 1 gia đình.')
   if (/duplicate key.*cmk_requests/.test(m)) return tx('Yêu cầu đã được gửi, đang chờ duyệt.')
@@ -73,9 +76,11 @@ const gained = (a: Family | null | undefined, b: Family | null) => {
   if ((b.max_students ?? 1) > (a.max_students ?? 1)) k.push('student')
   if (b.allow_exam && !a.allow_exam) k.push('exam')
   if (b.allow_upper && !a.allow_upper) k.push('upper')
+  if (b.allow_adult && !a.allow_adult) k.push('adult')
+  if (b.allow_ai && !a.allow_ai) k.push('ai')
   return k
 }
-const FAMILY_COLS = 'id,name,invite_code,max_students,allow_exam,allow_upper'
+const FAMILY_COLS = 'id,name,invite_code,max_students,allow_exam,allow_upper,allow_adult,allow_ai'
 
 // kiểm tra nhẹ (mỗi 30 giây / khi mở lại app): chủ app đã duyệt chưa?
 export const checkApproval = async () => {
@@ -211,7 +216,7 @@ export const importLocal = async () => {
 }
 
 // ---- xin mở khóa (phụ huynh) ----
-export const requestUnlock = async (kind: 'student' | 'exam' | 'upper', note = '') => {
+export const requestUnlock = async (kind: 'student' | 'exam' | 'upper' | 'adult' | 'ai', note = '') => {
   const fam = getState().family
   if (!fam) throw new Error('no_family')
   const { error } = await sb.from('cmk_requests').insert({ family_id: fam.id, kind, note: note.slice(0, 300) || null })
@@ -221,9 +226,9 @@ export const requestUnlock = async (kind: 'student' | 'exam' | 'upper', note = '
 
 // ---- quản trị viên: xem mọi gia đình, duyệt quyền ----
 export type FamilyOverview = { family_id: string; family_name: string; created_at: string; parents: string[]; students: number; attempts: number; last_activity: string | null
-  max_students: number; allow_exam: boolean; allow_upper: boolean; open_requests: string[] }
-export const adminSetFamily = async (familyId: string, max: number, exam: boolean, upper: boolean) => {
-  const { error } = await sb.rpc('cmk_admin_set_family', { p_family: familyId, p_max: max, p_exam: exam, p_upper: upper })
+  max_students: number; allow_exam: boolean; allow_upper: boolean; open_requests: string[]; allow_adult: boolean; adults: number; allow_ai: boolean; ai_uses: number }
+export const adminSetFamily = async (familyId: string, max: number, exam: boolean, upper: boolean, adult: boolean, ai: boolean) => {
+  const { error } = await sb.rpc('cmk_admin_set_family', { p_family: familyId, p_max: max, p_exam: exam, p_upper: upper, p_adult: adult, p_ai: ai })
   if (error) throw error
 }
 export const adminOverview = async () => {

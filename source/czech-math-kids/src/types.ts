@@ -1,9 +1,9 @@
 // Kiểu dữ liệu dùng chung. Mọi nội dung đều song ngữ: cs = tiếng Séc, vi = tiếng Việt.
 export type Bi = { cs: string; vi: string }
 
-export type Grade = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9
+export type Grade = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 // 0 = người lớn học tiếng Séc
 export const GRADES: Grade[] = [1, 2, 3, 4, 5, 6, 7, 8, 9]
-export type Subject = 'math' | 'czech' | 'prvouka' | 'priroda' | 'vlast' | 'english' | 'nemcina' | 'dejepis' | 'zemepis' | 'prirodopis' | 'fyzika' | 'chemie' | 'obcanka'
+export type Subject = 'math' | 'czech' | 'prvouka' | 'priroda' | 'vlast' | 'english' | 'nemcina' | 'dejepis' | 'zemepis' | 'prirodopis' | 'fyzika' | 'chemie' | 'obcanka' | 'adult'
 export type Lang = 'cs' | 'en' | 'de'
 export type Level = 'easy' | 'medium' | 'hard'
 
@@ -33,6 +33,8 @@ export type Exercise = {
   hint: Bi
   explain: Bi
   skill: string // mã kỹ năng, dùng để thống kê lỗi hay gặp
+  transcript?: Bi // nội dung bài nghe + dịch (hiện sau khi nộp bài)
+  answerVi?: string // nghĩa tiếng Việt của đáp án đúng
   speak?: { text: string; lang: Lang } // nút 🔊 đọc câu khác (vd. từ tiếng Anh bằng giọng Anh)
 }
 
