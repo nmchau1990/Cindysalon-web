@@ -1,6 +1,6 @@
 // Khu „Tiếng Séc cho người lớn“ (A1–B2): hồ sơ người lớn, trang chủ theo trình độ, bài học, thi thử.
 // Dành cho người Việt nên chữ giao diện viết thẳng tiếng Việt (khu này ẩn khi app chạy giao diện tiếng Séc).
-import { useEffect, useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
 import type { Level } from '../types'
 import { ADULT, ADULT_EXAMS, CEFRS, LEVEL_INFO, adultExamLessonId, adultFree, buildAdultExam, levelFree, isRealie, type AdultExamId, type AdultLessonT, type Cefr } from '../content/adult'
 import { MAX_ADULTS, adults, entitlements, lessonStats, mine, setState, stars, streak, useStore, type Student } from '../store/progress'
@@ -111,24 +111,25 @@ export function AdultHome({ student, onLesson, onExam, onWords, onProduce, onExt
   useEffect(() => { scrollTo(0, 0) }, [])
   const [lv, setLv] = useState<Cefr>(() => startLv ?? CEFRS.find((c) => ADULT[c].some((l) => lessonStats(s, student.id, l.id).bestTest < 0.75)) ?? 'A1')
   const info = LEVEL_INFO[lv]
+  const listRef = useRef<HTMLParagraphElement>(null)
   const locked = !levelFree(lv) && !open
   const a1 = mine(s, student.id).filter((a) => a.lessonId === adultExamLessonId('a1'))
   const a1best = Math.max(0, ...a1.map((a) => Math.round((a.correct / a.total) * 100)))
   const a1pass = a1best >= (ADULT_EXAMS.find((e) => e.id === 'a1')?.pass ?? 60)
   return (
     <div className="mx-auto max-w-3xl px-4 pb-14">
-      <AdultPlan student={student} onWords={(m) => onWords(m)} onLesson={onLesson} />
-      <WordsCard student={student} onStart={onWords} />
-      <ToolsGrid student={student} onOpen={onExtra} onProduce={onProduce} />
-      <div className="mt-5 grid grid-cols-4 gap-2 rounded-2xl bg-white p-1 shadow" role="tablist">
+      <div className="mt-2 grid grid-cols-4 gap-2 rounded-2xl bg-white p-1 shadow" role="tablist">
         {CEFRS.map((c) => (
-          <button key={c} role="tab" aria-selected={lv === c} onClick={() => setLv(c)} className={`rounded-xl px-1 py-2 text-center ${lv === c ? 'bg-[var(--c)] text-white' : ''}`}>
+          <button key={c} role="tab" aria-selected={lv === c} onClick={() => { setLv(c); setTimeout(() => listRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50) }} className={`rounded-xl px-1 py-2 text-center ${lv === c ? 'bg-[var(--c)] text-white' : ''}`}>
             <span className="block text-xl font-black">{LEVEL_INFO[c].icon} {c}</span>
             <span className="block text-xs font-bold leading-tight opacity-80">{LEVEL_INFO[c].vi}{!levelFree(c) && !open ? ' 🔒' : ''}</span>
           </button>
         ))}
       </div>
-      <p className="mt-3 rounded-2xl bg-[var(--cl)] p-3 text-[17px]"><b>{lv} – {info.cs}.</b> {info.note}</p>
+      <AdultPlan student={student} onWords={(m) => onWords(m)} onLesson={onLesson} />
+      <WordsCard student={student} onStart={onWords} />
+      <ToolsGrid student={student} onOpen={onExtra} onProduce={onProduce} />
+      <p ref={listRef} className="mt-5 scroll-mt-20 rounded-2xl bg-[var(--cl)] p-3 text-[17px]"><b>{LEVEL_INFO[lv].icon} {lv} – {info.cs}.</b> {info.note}</p>
       {locked && <div className="mt-3"><LockCard kind="adult" compact /></div>}
       <div className="mt-4 grid gap-3">
         {ADULT[lv].map((l, k) => {
