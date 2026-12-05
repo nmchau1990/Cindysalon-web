@@ -6,6 +6,13 @@ Cập nhật: 05/12/2026 · Project ID: EDU-001 (thuộc MASTER AI)
 
 Địa chỉ: https://cindysalon.at/hoc/ (thư mục /hoc trong repo nmchau1990/Cindysalon-web, GitHub Pages; Google được phép tìm thấy theo ý sếp)
 
+### Bản 3.0.0 (05/12/2026) – Trình độ B2 + tính năng kiểu app ngoại ngữ lớn + kiểm thử toàn bộ
+- B2 (src/content/adult/b2.ts): 10 bài ≥ 100 câu (phân từ, điều kiện quá khứ, cấu tạo từ, từ nối, văn phong hành chính, thành ngữ, luật lao động, báo chí–chính trị–EU, môi trường–khoa học, kinh tế–tài chính), mỗi bài có bảng, hội thoại, bài đọc. Thi thử B2 40 câu/60 phút (adexam:b2). Viết B2 6 đề, nói B2 12 câu. Khóa theo allow_adult (guard máy chủ thêm czb2-, all:adult:b2, adwrite/adspeak b2).
+- Theo Duolingo/Busuu/Babbel: 🩹 Ôn lỗi sai (src/store/mistakes.ts – câu sai trong luyện/kiểm tra/thi thử tự vào sổ, đúng 2 lần liên tiếp thì ra), 🧭 Kiểm tra trình độ thích ứng (6 câu/mức, ≥ 4 đúng thì lên mức; lessonId adplace), 📘 Sổ tay ngữ pháp (mọi quy tắc + bảng, tìm kiếm), 👄 Luyện phát âm (đọc câu mẫu, nhận giọng nói, tô đỏ từ chưa đúng; adpron), 🤖 Thi nói với AI (giám khảo AI hỏi 4 câu theo chủ đề rồi chấm cả buổi; Edge Function mode 'chat', 1 buổi = 1 lượt AI, tối đa 8 lượt hội thoại/40 phút, hàm cmk_ai_turn chỉ service_role), 🏅 Chứng nhận in được khi đạt đề thi thử.
+- Trang chủ người lớn: lưới 7 ô (Viết, Nói, Lỗi sai, Trình độ, Ngữ pháp, Phát âm, Nói với AI); 4 tab A1–B2.
+- Kiểm thử: script /home/claude/scripts/e2e_full.py (chạy với npx vite, cờ localStorage cmk-e2e-open chỉ có ở bản dev). Đã chạy: 223 bài của bé lớp 1–9 (mở mọi tab, mỗi môn 1 bài kiểm tra nộp bài), 70 bài người lớn (mọi tab, luyện TB, kiểm tra), 5 đề thi thử, từ mới, 64 đề viết/nói, 5 công cụ mới, khu bố mẹ → 0 lỗi trang. Sửa: cảnh báo React trùng key ở màn luyện tập (Card key={i} và hộp „sai rồi“ key={retryN} cùng giá trị).
+- Scheduled task từ mới: 15 từ/mức × A1–B2 mỗi đêm.
+
 ### Bản 2.9.1 (05/12/2026) – AI chấm là quyền riêng, phải xin mở
 - Cột mới cmk_families.allow_ai (mặc định khóa; gia đình của sếp đã mở). Yêu cầu loại 'ai' trong cmk_requests → hiện ở 🛡️ Quản trị („📩 Đang xin: 🤖 AI chấm bài viết/nói“), sếp bật nút „🤖 AI chấm bài viết/nói“ (kèm số lượt 30 ngày qua) rồi Lưu → gia đình nhận popup Đã được duyệt.
 - Trong app: chưa mở thì nút „🔒 AI chấm bài (cần mở khóa)“ → thẻ khóa có nút „📩 Gửi yêu cầu mở khóa“. Máy chủ: cmk_ai_take báo locked_ai nếu chưa mở (không phụ thuộc quyền A2–B1).

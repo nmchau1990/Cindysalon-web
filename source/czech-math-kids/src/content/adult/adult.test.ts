@@ -10,7 +10,7 @@ describe('Tiếng Séc người lớn', () => {
     for (const c of CEFRS) expect(ADULT[c].length).toBeGreaterThanOrEqual(7)
     const ids = ADULT_LESSONS.map((l) => l.id)
     expect(new Set(ids).size).toBe(ids.length)
-    for (const l of ADULT_LESSONS) expect(l.id).toMatch(l.cefr === 'A1' ? /^cza1-/ : l.cefr === 'A2' ? /^cza2-/ : /^czb1-/)
+    for (const l of ADULT_LESSONS) expect(l.id).toMatch(l.cefr === 'A1' ? /^cza1-/ : l.cefr === 'A2' ? /^cza2-/ : l.cefr === 'B1' ? /^czb1-/ : /^czb2-/)
   })
 
   for (const l of ADULT_LESSONS)
@@ -61,7 +61,7 @@ describe('Tiếng Séc người lớn', () => {
   })
 
   it('đề thi thử đủ câu, không trùng', () => {
-    for (const [id, n] of [['a1', 25], ['a2', 30], ['b1', 35], ['realie', 30]] as const) {
+    for (const [id, n] of [['a1', 25], ['a2', 30], ['b1', 35], ['b2', 40], ['realie', 30]] as const) {
       const qs = buildAdultExam(id)
       expect(qs.length).toBe(n)
       expect(new Set(qs.map((q) => q.ex.prompt.cs + (q.ex.speak?.text ?? ''))).size).toBe(n)
@@ -93,7 +93,7 @@ describe('luyện viết / nói', () => {
       expect(t.id.startsWith('w-' + t.level.toLowerCase())).toBe(true)
     }
     for (const t of SPEAK_TASKS) expect(t.id.startsWith('s-' + t.level.toLowerCase())).toBe(true)
-    for (const lv of ['A1', 'A2', 'B1']) {
+    for (const lv of ['A1', 'A2', 'B1', 'B2']) {
       expect(WRITE_TASKS.filter((t) => t.level === lv).length).toBeGreaterThanOrEqual(6)
       expect(SPEAK_TASKS.filter((t) => t.level === lv).length).toBeGreaterThanOrEqual(12)
     }

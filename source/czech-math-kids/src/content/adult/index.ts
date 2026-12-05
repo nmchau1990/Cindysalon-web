@@ -10,6 +10,7 @@ import { A2B } from './a2b'
 import { A2C } from './a2c'
 import { B1B } from './b1b'
 import { REALIE_LESSONS } from './realie'
+import { B2 } from './b2'
 import type { Cefr } from './engine'
 export { CEFRS, type Cefr, adultCount } from './engine'
 
@@ -19,8 +20,8 @@ const order = <T extends { id: string }>(all: T[], ids: string[]) => ids.map((id
 const A1ALL = order([...A1, ...A1B], ['cza1-hello', 'cza1-sounds', 'cza1-numbers', 'cza1-family', 'cza1-adj', 'cza1-time', 'cza1-day', 'cza1-verbs', 'cza1-shop', 'cza1-clothes', 'cza1-weather', 'cza1-home', 'cza1-city', 'cza1-free', 'cza1-forms'])
 const A2ALL = order([...A2, ...A2B, ...A2C], ['cza2-akuz', 'cza2-past', 'cza2-plural', 'cza2-future', 'cza2-genitiv', 'cza2-lokal', 'cza2-instr', 'cza2-dates', 'cza2-doctor', 'cza2-modal', 'cza2-services', 'cza2-shopping', 'cza2-travel', 'cza2-work', 'cza2-dativ', 'cza2-school', 'cza2-pronouns', 'cza2-office', 'cza2-housing', 'cza2-holidays'])
 const B1ALL = order([...B1, ...B1B], ['czb1-cases', 'czb1-aspect', 'czb1-verbsprep', 'czb1-cond', 'czb1-conj', 'czb1-speech', 'czb1-passive', 'czb1-numerals', 'czb1-motion', 'czb1-letter', 'czb1-career', 'czb1-business', 'czb1-health', 'czb1-law', 'czb1-society'])
-export const ADULT: Record<Cefr, AdultLessonT[]> = { A1: A1ALL, A2: A2ALL, B1: [...B1ALL, ...REALIE_LESSONS] }
-export const ADULT_LESSONS: AdultLessonT[] = [...A1ALL, ...A2ALL, ...B1ALL, ...REALIE_LESSONS]
+export const ADULT: Record<Cefr, AdultLessonT[]> = { A1: A1ALL, A2: A2ALL, B1: [...B1ALL, ...REALIE_LESSONS], B2 }
+export const ADULT_LESSONS: AdultLessonT[] = [...A1ALL, ...A2ALL, ...B1ALL, ...REALIE_LESSONS, ...B2]
 export const isRealie = (id: string) => id.startsWith('czb1-r-')
 export const adultById = (id: string) => ADULT_LESSONS.find((l) => l.id === id)
 
@@ -28,12 +29,13 @@ export const LEVEL_INFO: Record<Cefr, { icon: string; cs: string; vi: string; no
   A1: { icon: '🌱', cs: 'Začátečník', vi: 'Mới bắt đầu', note: 'Chào hỏi, số đếm, gia đình, mua sắm, điền đơn đơn giản.' },
   A2: { icon: '🏠', cs: 'Trvalý pobyt', vi: 'Thi thường trú', note: 'Mức bắt buộc để xin trú dài hạn (trvalý pobyt). Bác sĩ, cơ quan, thuê nhà, công việc, trường của con.' },
   B1: { icon: '🇨🇿', cs: 'Občanství', vi: 'Thi quốc tịch', note: 'Mức bắt buộc để xin quốc tịch Séc + bài thi kiến thức về Séc (reálie). Ngữ pháp nâng cao, viết thư, kinh doanh – thuế.' },
+  B2: { icon: '🎓', cs: 'Pokročilý', vi: 'Nâng cao', note: 'Mức cho học đại học, công việc chuyên môn và người muốn nói tiếng Séc thành thạo: phân từ, câu điều kiện quá khứ, văn phong trang trọng, thành ngữ, luật lao động, báo chí – chính trị, môi trường, tài chính.' },
 }
 
 // Mức A1 mở cho mọi người; A2, B1 và thi thử cần chủ app duyệt (quyền „adult“)
 export const adultFree = (lid: string) => lid.startsWith('cza1-')
 
-export type AdultExamId = 'a1' | 'a2' | 'b1' | 'realie'
+export type AdultExamId = 'a1' | 'a2' | 'b1' | 'b2' | 'realie'
 type Q = { ex: Exercise; lesson: Lesson; points?: number }
 export const ADULT_EXAMS: { id: AdultExamId; icon: string; title: { cs: string; vi: string }; min: number; pass: number; desc: string; free?: boolean }[] = [
   { id: 'a1', icon: '🌱', title: { cs: 'Zkouška A1 nanečisto', vi: 'Thi thử A1 – kiểm tra đã qua A1 chưa' }, min: 30, pass: 60, free: true,
@@ -42,6 +44,8 @@ export const ADULT_EXAMS: { id: AdultExamId; icon: string; title: { cs: string; 
     desc: 'Đọc hiểu + ngữ pháp + nghe (30 câu, 40 phút). Bài thi thật còn phần viết và nói – luyện thêm với người thật.' },
   { id: 'b1', icon: '🇨🇿', title: { cs: 'Zkouška B1 nanečisto', vi: 'Thi thử B1 – quốc tịch (tiếng Séc)' }, min: 50, pass: 60,
     desc: 'Đọc hiểu + ngữ pháp + nghe (35 câu, 50 phút). Bài thi thật còn phần viết (60 phút) và nói.' },
+  { id: 'b2', icon: '🎓', title: { cs: 'Zkouška B2 nanečisto', vi: 'Thi thử B2 – nâng cao' }, min: 60, pass: 60,
+    desc: 'Đọc hiểu + ngữ pháp + từ vựng + nghe (40 câu, 60 phút) lấy chủ yếu từ 10 bài B2, có câu B1 khó. Bài thi B2 thật còn phần viết và nói – luyện ở ✍️ Psaní và 🗣️ Mluvení.' },
   { id: 'realie', icon: '📜', title: { cs: 'Test z českých reálií', vi: 'Thi thử kiến thức về Séc (reálie)' }, min: 30, pass: 60,
     desc: '30 câu, 30 phút, mỗi câu 1 điểm – giống bài thi thật. Đạt khi đúng khoảng 60 % (18/30).' },
 ]
@@ -82,6 +86,11 @@ export const buildAdultExam = (id: AdultExamId, avoid: Set<string> = new Set()):
   if (id === 'a2') {
     const read = draw([...A2ALL, ...A2ALL, ...A1ALL], 20, (e) => !isListen(e), ['medium', 'hard'], avoid, seen)
     const hear = draw([...A2ALL, ...A1ALL], 10, isListen, ['medium', 'hard'], avoid, seen)
+    return [...shuffle(Math.random, read), ...hear]
+  }
+  if (id === 'b2') {
+    const read = draw([...B2, ...B2, ...B2, ...B1ALL], 30, (e) => !isListen(e), ['medium', 'hard', 'hard'], avoid, seen)
+    const hear = draw([...B2, ...B2, ...B1ALL], 10, isListen, ['medium', 'hard'], avoid, seen)
     return [...shuffle(Math.random, read), ...hear]
   }
   const read = draw([...B1ALL, ...B1ALL, ...A2ALL], 25, (e) => !isListen(e), ['medium', 'hard', 'hard'], avoid, seen)

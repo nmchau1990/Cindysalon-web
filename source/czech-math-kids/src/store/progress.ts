@@ -95,11 +95,13 @@ export const recordAttempt = (a: Attempt) => {
 export const resetAll = () => setState((s) => ({ ...initial, mode: s.mode, pin: s.pin, family: s.family, email: s.email, students: s.mode === 'cloud' ? s.students : initial.students }))
 
 // ---- Số liệu thống kê ----
-export const APP_VERSION = '2.9.1 · 05.12.2026'
+export const APP_VERSION = '3.0.0 · 05.12.2026'
 // Quyền sử dụng: dùng thử (không tài khoản) = 1 bé, lớp 1–5, chưa có ôn thi.
 // Tài khoản gia đình: theo cấu hình do chủ app duyệt trên máy chủ (mặc định 1 bé, khóa ôn thi và lớp 6–9).
 export type Entitlements = { maxStudents: number; exam: boolean; upper: boolean; adult: boolean; ai: boolean }
 export const entitlements = (s: State): Entitlements => {
+  // chỉ khi chạy thử trên máy lập trình (npm run dev) – bản build đưa lên mạng không có dòng này
+  if (import.meta.env.DEV && typeof localStorage !== 'undefined' && localStorage.getItem('cmk-e2e-open')) return { maxStudents: 99, exam: true, upper: true, adult: true, ai: true }
   if (s.mode === 'cloud' && s.isAdmin) return { maxStudents: 99, exam: true, upper: true, adult: true, ai: true }
   if (s.mode === 'cloud' && s.family) return { maxStudents: s.family.max_students ?? 1, exam: !!s.family.allow_exam, upper: !!s.family.allow_upper, adult: !!s.family.allow_adult, ai: !!s.family.allow_ai }
   return { maxStudents: 1, exam: false, upper: false, adult: false, ai: false }

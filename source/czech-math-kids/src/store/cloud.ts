@@ -23,7 +23,7 @@ export const viError = (e: unknown): string => {
   if (/limit_students/.test(m)) return tx('Tài khoản đã đủ số bé được phép. Muốn thêm bé, hãy liên hệ chủ app để được duyệt.')
   if (/locked_upper/.test(m)) return tx('Lớp 6–9 đang khóa. Liên hệ chủ app để được mở.')
   if (/limit_adults/.test(m)) return tx('Mỗi gia đình tối đa 4 người lớn học tiếng Séc.')
-  if (/locked_adult/.test(m)) return tx('Tiếng Séc A2–B1 đang khóa. Liên hệ chủ app để được mở.')
+  if (/locked_adult/.test(m)) return tx('Tiếng Séc A2–B2 đang khóa. Liên hệ chủ app để được mở.')
   if (/adult_profile/.test(m)) return tx('Hồ sơ người lớn không đổi sang hồ sơ bé được.')
   if (/locked_exam/.test(m)) return tx('Phần ôn thi đang khóa. Liên hệ chủ app để được mở.')
   if (/one_family_only/.test(m)) return tx('Mỗi tài khoản chỉ tạo được 1 gia đình.')

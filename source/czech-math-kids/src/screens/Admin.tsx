@@ -7,7 +7,7 @@ import { useStore, type Attempt, type Student } from '../store/progress'
 import { Btn } from '../components/ui'
 import { StudentReport } from './Screens'
 
-const REQ: Record<string, string> = { student: 'thêm bé', exam: 'ôn thi', upper: 'lớp 6–9', adult: 'tiếng Séc người lớn A2–B1', ai: '🤖 AI chấm bài viết/nói' }
+const REQ: Record<string, string> = { student: 'thêm bé', exam: 'ôn thi', upper: 'lớp 6–9', adult: 'tiếng Séc người lớn A2–B2', ai: '🤖 AI chấm bài viết/nói' }
 
 function Access({ f, onSaved }: { f: FamilyOverview; onSaved: () => void }) {
   const [max, setMax] = useState(f.max_students)
@@ -38,7 +38,7 @@ function Access({ f, onSaved }: { f: FamilyOverview; onSaved: () => void }) {
         </div>
         <Toggle on={exam} set={setExam} label="🎯 Ôn thi gymnázium / cấp 3" />
         <Toggle on={upper} set={setUpper} label="📚 Nội dung lớp 6–9" />
-        <Toggle on={adult} set={setAdult} label={`🇨🇿 Tiếng Séc người lớn A2–B1 + thi thử (đang có ${f.adults ?? 0} người lớn)`} />
+        <Toggle on={adult} set={setAdult} label={`🇨🇿 Tiếng Séc người lớn A2–B2 + thi thử (đang có ${f.adults ?? 0} người lớn)`} />
         <Toggle on={ai} set={setAi} label={`🤖 AI chấm bài viết/nói (30 ngày qua: ${f.ai_uses ?? 0} lượt)`} />
       </div>
       <Btn className="mt-3 w-full" disabled={!changed || busy} onClick={async () => {

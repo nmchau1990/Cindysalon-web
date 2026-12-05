@@ -1,4 +1,4 @@
-// Khu „Tiếng Séc cho người lớn“ (A1–B1): hồ sơ người lớn, trang chủ theo trình độ, bài học, thi thử.
+// Khu „Tiếng Séc cho người lớn“ (A1–B2): hồ sơ người lớn, trang chủ theo trình độ, bài học, thi thử.
 // Dành cho người Việt nên chữ giao diện viết thẳng tiếng Việt (khu này ẩn khi app chạy giao diện tiếng Séc).
 import { useEffect, useState, type FormEvent } from 'react'
 import type { Level } from '../types'
@@ -10,6 +10,7 @@ import { Btn, Card, SpeakBtn, T } from '../components/ui'
 import { LockCard } from './Lock'
 import { TestRun } from './Test'
 import { WordsCard } from './Words'
+import { ToolsGrid, printCertificate, type ExtraView } from './AdultExtra'
 import { isCs } from '../i18n'
 
 const ADULT_AVATARS = ['🧑', '👩', '👨', '👵', '👴', '🌸', '🌿', '⭐']
@@ -25,7 +26,7 @@ export function AdultSection({ onPick }: { onPick: (id: string) => void }) {
       <div className="flex items-end justify-between gap-2">
         <div>
           <div className="text-xl font-black">🇨🇿 Tiếng Séc cho người lớn</div>
-          <div className="text-ink/70">A1 → A2 (thi thường trú) → B1 (thi quốc tịch)</div>
+          <div className="text-ink/70">A1 → A2 (thường trú) → B1 (quốc tịch) → B2</div>
         </div>
       </div>
       <div className="mt-3 grid gap-3 sm:grid-cols-3">
@@ -103,11 +104,11 @@ export function AdultForm({ onDone }: { onDone?: () => void }) {
 }
 
 // ---------- Trang chủ người lớn ----------
-export function AdultHome({ student, onLesson, onExam, onWords, onProduce }: { student: Student; onLesson: (lid: string) => void; onExam: () => void; onWords: (mode: 'new' | 'review', extra?: number) => void; onProduce: (kind: 'write' | 'speak') => void }) {
+export function AdultHome({ student, onLesson, onExam, onWords, onProduce, onExtra, startLv }: { startLv?: Cefr; onExtra: (x: ExtraView) => void; student: Student; onLesson: (lid: string) => void; onExam: () => void; onWords: (mode: 'new' | 'review', extra?: number) => void; onProduce: (kind: 'write' | 'speak') => void }) {
   const s = useStore()
   const open = entitlements(s).adult
   useEffect(() => { scrollTo(0, 0) }, [])
-  const [lv, setLv] = useState<Cefr>(() => CEFRS.find((c) => ADULT[c].some((l) => lessonStats(s, student.id, l.id).bestTest < 0.75)) ?? 'A1')
+  const [lv, setLv] = useState<Cefr>(() => startLv ?? CEFRS.find((c) => ADULT[c].some((l) => lessonStats(s, student.id, l.id).bestTest < 0.75)) ?? 'A1')
   const info = LEVEL_INFO[lv]
   const locked = lv !== 'A1' && !open
   const a1 = mine(s, student.id).filter((a) => a.lessonId === adultExamLessonId('a1'))
@@ -119,24 +120,15 @@ export function AdultHome({ student, onLesson, onExam, onWords, onProduce }: { s
       <WordsCard student={student} onStart={onWords} />
       <button onClick={onExam} className="mt-4 flex w-full items-center gap-3 rounded-3xl bg-white p-4 text-left shadow">
         <span className="grid size-12 place-items-center rounded-2xl bg-[var(--cl)] text-2xl">🎯</span>
-        <span className="flex-1"><span className="block text-lg font-black">Zkouška nanečisto</span><span className="block text-sm font-bold text-vi">Thi A1 · A2 (thường trú) · B1 (quốc tịch) · reálie</span></span>
+        <span className="flex-1"><span className="block text-lg font-black">Zkouška nanečisto</span><span className="block text-sm font-bold text-vi">Thi A1 · A2 (thường trú) · B1 (quốc tịch) · B2 · reálie</span></span>
         <span className="text-2xl">›</span>
       </button>
-      <div className="mt-3 grid grid-cols-2 gap-3">
-        <button onClick={() => onProduce('write')} className="flex items-center gap-2 rounded-3xl bg-white p-3 text-left shadow">
-          <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-[var(--cl)] text-2xl">✍️</span>
-          <span><span className="block font-black">Psaní</span><span className="block text-sm font-bold text-vi">Luyện viết</span></span>
-        </button>
-        <button onClick={() => onProduce('speak')} className="flex items-center gap-2 rounded-3xl bg-white p-3 text-left shadow">
-          <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-[var(--cl)] text-2xl">🗣️</span>
-          <span><span className="block font-black">Mluvení</span><span className="block text-sm font-bold text-vi">Luyện nói</span></span>
-        </button>
-      </div>
-      <div className="mt-5 grid grid-cols-3 gap-2 rounded-2xl bg-white p-1 shadow" role="tablist">
+      <ToolsGrid student={student} onOpen={onExtra} onProduce={onProduce} />
+      <div className="mt-5 grid grid-cols-4 gap-2 rounded-2xl bg-white p-1 shadow" role="tablist">
         {CEFRS.map((c) => (
-          <button key={c} role="tab" aria-selected={lv === c} onClick={() => setLv(c)} className={`rounded-xl px-2 py-2 text-center ${lv === c ? 'bg-[var(--c)] text-white' : ''}`}>
-            <span className="block text-2xl font-black">{LEVEL_INFO[c].icon} {c}</span>
-            <span className="block text-sm font-bold opacity-80">{LEVEL_INFO[c].vi}{c !== 'A1' && !open ? ' 🔒' : ''}</span>
+          <button key={c} role="tab" aria-selected={lv === c} onClick={() => setLv(c)} className={`rounded-xl px-1 py-2 text-center ${lv === c ? 'bg-[var(--c)] text-white' : ''}`}>
+            <span className="block text-xl font-black">{LEVEL_INFO[c].icon} {c}</span>
+            <span className="block text-xs font-bold leading-tight opacity-80">{LEVEL_INFO[c].vi}{c !== 'A1' && !open ? ' 🔒' : ''}</span>
           </button>
         ))}
       </div>
@@ -405,6 +397,8 @@ export function AdultExamPage({ student }: { student: Student }) {
               rememberQuestions(student.id, qs.map((q) => q.ex))
               setRun({ id: e.id, qs }); scrollTo(0, 0)
             }}>{ok ? '▶ Bắt đầu' : '🔒 Cần chủ app mở'}</Btn>
+            {best >= e.pass && (() => { const top = tries.reduce((m, t) => (t.correct / t.total > m.correct / m.total ? t : m)); return (
+              <Btn tone="soft" className="mt-2 w-full" onClick={() => printCertificate(student.name, e.title.cs, best, top.at)}>🏅 Xem chứng nhận</Btn>) })()}
           </Card>
         )
       })}

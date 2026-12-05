@@ -20,12 +20,15 @@ import { TestRun } from './screens/Test'
 import { AdultExamPage, AdultHome, AdultLesson } from './screens/Adult'
 import { WordSession } from './screens/Words'
 import { ProducePage } from './screens/Produce'
+import { ChatPage, GrammarBook, MistakeSession, PlacementTest, PronPage, type ExtraView } from './screens/AdultExtra'
+import type { Cefr } from './content/adult'
 import { adultById } from './content/adult'
 
 type View =
   | { v: 'pick' }
   | { v: 'pin'; sid: string }
-  | { v: 'home'; sid: string }
+  | { v: 'home'; sid: string; lv?: Cefr }
+  | { v: 'extra'; sid: string; x: ExtraView }
   | { v: 'lesson'; sid: string; lid: string; back?: 'exam' }
   | { v: 'exam'; sid: string }
   | { v: 'aexam'; sid: string }
@@ -94,9 +97,16 @@ export default function App() {
   else if (s.mode === 'cloud' && s.students.length === 0) body = <KidsSetup />
   else if (view.v === 'pin' && student) body = <KidPin student={student} onOk={() => go({ v: 'home', sid: student.id })} onCancel={() => go({ v: 'pick' })} />
   else if (student?.grade === 0 && view.v === 'home')
-    body = <>{top(() => go({ v: 'pick' }))}<AdultHome student={student} onLesson={(lid) => go({ v: 'lesson', sid: student.id, lid })} onExam={() => go({ v: 'aexam', sid: student.id })} onWords={(mode, extra) => go({ v: 'words', sid: student.id, mode, extra })} onProduce={(kind) => go({ v: 'produce', sid: student.id, kind })} /></>
+    body = <>{top(() => go({ v: 'pick' }))}<AdultHome key={view.v === 'home' ? view.lv ?? '' : ''} startLv={view.v === 'home' ? view.lv : undefined} onExtra={(x) => go({ v: 'extra', sid: student.id, x })} student={student} onLesson={(lid) => go({ v: 'lesson', sid: student.id, lid })} onExam={() => go({ v: 'aexam', sid: student.id })} onWords={(mode, extra) => go({ v: 'words', sid: student.id, mode, extra })} onProduce={(kind) => go({ v: 'produce', sid: student.id, kind })} /></>
   else if (student?.grade === 0 && view.v === 'words')
     body = <div className="pt-[env(safe-area-inset-top)]"><WordSession key={view.mode + (view.extra ?? '')} student={student} mode={view.mode} extra={view.extra} onExit={() => go({ v: 'home', sid: student.id })} /></div>
+  else if (student?.grade === 0 && view.v === 'extra') {
+    const home = () => go({ v: 'home', sid: student.id })
+    body = view.x === 'mistakes' ? <div className="pt-[env(safe-area-inset-top)]"><MistakeSession student={student} onExit={home} /></div>
+      : <>{top(home)}{view.x === 'place' ? <PlacementTest student={student} onGo={(lv) => go({ v: 'home', sid: student.id, lv })} />
+        : view.x === 'grammar' ? <GrammarBook student={student} onLesson={(lid) => go({ v: 'lesson', sid: student.id, lid })} />
+        : view.x === 'pron' ? <PronPage student={student} /> : <ChatPage student={student} />}</>
+  }
   else if (student?.grade === 0 && view.v === 'produce')
     body = <>{top(() => go({ v: 'home', sid: student.id }))}<ProducePage key={view.kind} student={student} kind={view.kind} /></>
   else if (student?.grade === 0 && view.v === 'aexam')

@@ -1,4 +1,4 @@
-// Tiếng Séc cho người lớn (A1–B1). Mỗi bài viết gọn trong một khối chữ:
+// Tiếng Séc cho người lớn (A1–B2). Mỗi bài viết gọn trong một khối chữ:
 //   # words   →  từ Séc | nghĩa tiếng Việt | hình (không bắt buộc)
 //   # easy / # medium / # hard  →  câu Séc | câu Việt | đáp án | sai 1; sai 2 | giải thích tiếng Việt
 //   # listen  →  câu được đọc | câu hỏi Séc | câu hỏi Việt | đáp án | sai 1; sai 2 | giải thích
@@ -8,8 +8,8 @@ import { pick, shuffle } from '../../engine/util'
 import { ENRICH } from './enrich'
 import { DAILY_THEORY } from './daily'
 
-export type Cefr = 'A1' | 'A2' | 'B1'
-export const CEFRS: Cefr[] = ['A1', 'A2', 'B1']
+export type Cefr = 'A1' | 'A2' | 'B1' | 'B2'
+export const CEFRS: Cefr[] = ['A1', 'A2', 'B1', 'B2']
 export type AItem = [string, string, string, string[], string]
 export type AListen = [string, string, string, string, string[], string]
 export type AWord = [string, string, string?]

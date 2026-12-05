@@ -1,6 +1,7 @@
 // Bài kiểm tra có giờ: làm hết → bấm Odeslat → chấm thang điểm 5 của Séc, giải thích câu sai.
 import { useEffect, useRef, useState } from 'react'
 import type { Exercise, Lesson, Level } from '../types'
+import { addMistake } from '../store/mistakes'
 import { entitlements, recordAttempt, useStore, type State, type Student } from '../store/progress'
 import { findLesson } from '../content/exam'
 import { LESSONS } from '../content/curriculum'
@@ -202,6 +203,7 @@ export function TestRun({ qs, min, scope, diff, lesson, student, onNew, exam, re
     setDone(true); setConfirm(false)
     doneRef.current = true
     clearActiveTest()
+    if (student.grade === 0) qs.forEach((q, k) => { if (!results[k]) addMistake(student.id, q.ex, q.lesson.id) })
     const seconds = Math.round((Date.now() - started.current) / 1000)
     recordAttempt(exam ? {
         sid: student.id, lessonId: exam.lessonId, mode: 'test', level: 'mix', correct: pts, total: maxPts, seconds, at: Date.now(), minutes: min,

@@ -19,7 +19,7 @@ const build = (): BankWord[] => {
   const seen = new Set<string>()
   const out: BankWord[] = []
   const push = (w: BankWord) => { const k = norm(w.cs); if (seen.has(k)) return; seen.add(k); out.push(w) }
-  for (const level of ['A1', 'A2', 'B1'] as Cefr[]) {
+  for (const level of ['A1', 'A2', 'B1', 'B2'] as Cefr[]) {
     for (const l of ADULT[level]) {
       const d = l.data
       const sources: Bi[] = [...(l.phrases ?? []), ...d.dialogs.flatMap((g) => g.lines.map((x) => ({ cs: x.cs, vi: x.vi }))), ...d.listen.map((x) => ({ cs: x[0], vi: '' }))]

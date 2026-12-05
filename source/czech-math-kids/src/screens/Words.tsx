@@ -43,7 +43,7 @@ export function WordsCard({ student, onStart }: { student: Student; onStart: (mo
           <button key={n} onClick={() => setDailyGoal(student.id, n)} className={`rounded-full px-3 py-1 font-bold ${goal === n ? 'bg-[var(--c)] text-white' : 'bg-[var(--cl)]'}`}>{n} từ</button>
         ))}
       </div>
-      {!entitlements(s).adult && <p className="mt-2 text-xs text-ink/60">Đang dùng từ mức A1. Từ A2–B1 mở khi chủ app duyệt.</p>}
+      {!entitlements(s).adult && <p className="mt-2 text-xs text-ink/60">Đang dùng từ mức A1. Từ A2–B2 mở khi chủ app duyệt.</p>}
     </Card>
   )
 }

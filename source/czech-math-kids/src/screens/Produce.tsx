@@ -42,7 +42,7 @@ export function ProducePage({ student, kind }: { student: Student; kind: Produce
         {kind === 'write' ? 'Đọc đề → viết đủ các ý → bấm „Xem bài mẫu“ để tự so, hoặc „🤖 AI chấm“ để được sửa lỗi từng câu.' : 'Nghe câu hỏi 🔊 → bấm 🎤 và trả lời to (hoặc gõ) → so với câu trả lời mẫu, hoặc nhờ 🤖 AI chấm.'}
         {' '}Bài mẫu viết theo ngôi nữ; nam đổi: <b>byla → byl, ráda → rád, chtěla bych → chtěl bych</b>.
       </p>
-      <div className="grid grid-cols-3 gap-2 rounded-2xl bg-white p-1 shadow" role="tablist">
+      <div className="grid grid-cols-4 gap-2 rounded-2xl bg-white p-1 shadow" role="tablist">
         {CEFRS.map((c) => (
           <button key={c} role="tab" aria-selected={lv === c} onClick={() => setLv(c)} className={`rounded-xl py-2 text-lg font-black ${lv === c ? 'bg-[var(--c)] text-white' : ''}`}>{c}{c !== 'A1' && !open ? ' 🔒' : ''}</button>
         ))}
@@ -68,13 +68,13 @@ export function ProducePage({ student, kind }: { student: Student; kind: Produce
 }
 
 // ---------- AI chấm ----------
-function AiLock() {
+export function AiLock() {
   const [open, setOpen] = useState(false)
   return open ? <div className="sm:col-span-2"><LockCard kind="ai" /></div>
     : <Btn tone="soft" onClick={() => setOpen(true)}>🔒 AI chấm bài (cần mở khóa)</Btn>
 }
-type AiResult = { score: number; pass: boolean; points?: { point: string; ok: boolean }[]; errors?: { wrong: string; right: string; vi: string }[]; corrected?: string; feedback_vi?: string; tip?: string }
-const AI_ERR: Record<string, string> = {
+export type AiResult = { score: number; pass: boolean; points?: { point: string; ok: boolean }[]; errors?: { wrong: string; right: string; vi: string }[]; corrected?: string; feedback_vi?: string; tip?: string }
+export const AI_ERR: Record<string, string> = {
   no_key: 'Chủ app chưa bật AI chấm (chưa có khóa). Hiện bạn vẫn tự so với bài mẫu được.',
   ai_limit: 'Hôm nay bạn đã dùng hết 5 lượt AI chấm. Mai dùng tiếp nhé.',
   ai_busy: 'Hôm nay hệ thống AI đã đủ lượt. Mai thử lại nhé.',
@@ -82,6 +82,7 @@ const AI_ERR: Record<string, string> = {
   key_problem: 'Khóa AI có vấn đề (hết tiền nạp hoặc sai khóa). Báo chủ app kiểm tra Claude Console.',
   empty: 'Bạn chưa viết gì.', too_long: 'Bài quá dài (tối đa khoảng 400 từ).',
   ai_error: 'AI đang bận hoặc lỗi. Thử lại sau ít phút – lượt này không bị trừ.',
+  chat_over: 'Buổi nói chuyện đã hết lượt hoặc quá 40 phút. Bắt đầu buổi mới nhé.',
 }
 function useAi(student: Student) {
   const s = useStore()
@@ -105,7 +106,7 @@ function useAi(student: Student) {
   return { cloud, allowed, busy, res, err, left, run }
 }
 
-function AiBox({ r, left }: { r: AiResult; left: number | null }) {
+export function AiBox({ r, left }: { r: AiResult; left: number | null }) {
   const ok = r.score >= 60
   return (
     <Card className={ok ? 'ring-2 ring-green-500' : 'ring-2 ring-amber-500'}>
@@ -206,8 +207,8 @@ function WriteView({ t, student, onBack }: { t: WriteTask; student: Student; onB
 }
 
 // ---------- một câu nói ----------
-type Rec = { start: () => void; stop: () => void; lang: string; interimResults: boolean; continuous: boolean; onresult: (e: { results: ArrayLike<ArrayLike<{ transcript: string }> & { isFinal: boolean }> }) => void; onend: () => void; onerror: (e: { error: string }) => void }
-const recCtor = () => (window as unknown as { SpeechRecognition?: new () => Rec; webkitSpeechRecognition?: new () => Rec }).SpeechRecognition ?? (window as unknown as { webkitSpeechRecognition?: new () => Rec }).webkitSpeechRecognition
+export type Rec = { start: () => void; stop: () => void; lang: string; interimResults: boolean; continuous: boolean; onresult: (e: { results: ArrayLike<ArrayLike<{ transcript: string }> & { isFinal: boolean }> }) => void; onend: () => void; onerror: (e: { error: string }) => void }
+export const recCtor = () => (window as unknown as { SpeechRecognition?: new () => Rec; webkitSpeechRecognition?: new () => Rec }).SpeechRecognition ?? (window as unknown as { webkitSpeechRecognition?: new () => Rec }).webkitSpeechRecognition
 
 function SpeakView({ t, student, onBack }: { t: SpeakTask; student: Student; onBack: () => void }) {
   const [text, setText] = useState('')

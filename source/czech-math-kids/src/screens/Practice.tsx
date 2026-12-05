@@ -5,6 +5,7 @@ import { fieldOk, shuffle } from '../engine/util'
 import { ReportBtn } from './Report'
 import { Bar, Btn, Card, Keypad, SpeakBtn, T, VisualView, choiceLen, say } from '../components/ui'
 import { tx } from '../i18n'
+import { addMistake, markMistake } from '../store/mistakes'
 
 const ORDER: Level[] = ['easy', 'medium', 'hard']
 const LEVEL_NAME = { easy: { cs: 'Lehké', vi: 'Dễ' }, medium: { cs: 'Střední', vi: 'Trung bình' }, hard: { cs: 'Těžké', vi: 'Nâng cao' } }
@@ -16,11 +17,11 @@ const any = <T,>(a: T[]) => a[Math.floor(Math.random() * a.length)]
 
 type Phase = 'ask' | 'retry' | 'ok' | 'reveal'
 
-export function Practice({ student, lesson, mode, startLevel, onExit }: {
-  student: Student; lesson: Lesson; mode: 'practice' | 'test'; startLevel: Level; onExit: () => void
+export function Practice({ student, lesson, mode, startLevel, onExit, count }: {
+  student: Student; lesson: Lesson; mode: 'practice' | 'test'; startLevel: Level; onExit: () => void; count?: number
 }) {
   const store = useStore()
-  const N = mode === 'test' ? 10 : 8
+  const N = count ?? (mode === 'test' ? 10 : 8)
   const [i, setI] = useState(0)
   const [level, setLevel] = useState<Level>(mode === 'test' ? 'easy' : startLevel)
   const [ex, setEx] = useState<Exercise>(() => lesson.gen(mode === 'test' ? 'easy' : startLevel, Math.random))
@@ -75,6 +76,11 @@ export function Practice({ student, lesson, mode, startLevel, onExit }: {
 
   const result = (ok: boolean) => {
     const firstTry = tries === 0
+    // sổ lỗi sai (người lớn): câu sai lần đầu → lưu; đang ôn lỗi → cập nhật
+    if (student.grade === 0 && firstTry) {
+      if (lesson.id === 'mistakes') markMistake(student.id, ex, ok)
+      else if (!ok) addMistake(student.id, ex, lesson.id)
+    }
     if (ok) {
       setScore((s) => s + 1); setGood(any(GOOD)); setPhase('ok')
       if (mode === 'practice') {
@@ -189,7 +195,7 @@ export function Practice({ student, lesson, mode, startLevel, onExit }: {
       </div>
       {toast && <div className="pop mb-3 rounded-2xl bg-amber-100 px-4 py-2 font-bold text-amber-900"><T bi={toast} /></div>}
 
-      <Card className="pop" key={i}>
+      <Card className="pop" key={`q${i}`}>
         <div className="flex items-start gap-3">
           <T big bi={ex.prompt} className="flex-1" />
           <SpeakBtn text={ex.speak?.text ?? ex.prompt.cs} lang={ex.speak?.lang} />
@@ -242,7 +248,7 @@ export function Practice({ student, lesson, mode, startLevel, onExit }: {
         <div className="pop mt-4 rounded-3xl bg-amber-50 p-4 text-amber-950"><T bi={ex.hint} /></div>
       )}
       {phase === 'retry' && (
-        <div key={retryN} className="shake mt-4 rounded-3xl border-4 border-rose-300 bg-rose-50 p-4 text-rose-950" role="alert">
+        <div key={`r${retryN}`} className="shake mt-4 rounded-3xl border-4 border-rose-300 bg-rose-50 p-4 text-rose-950" role="alert">
           <T bi={ex.kind === 'choice'
             ? { cs: '✗ To není správně. Vyber znovu!', vi: 'Chưa đúng rồi, con chọn lại nhé!' }
             : { cs: '✗ To není správně. Zkus to znovu!', vi: 'Chưa đúng rồi, con làm lại nhé!' }} className="text-xl font-black" />
