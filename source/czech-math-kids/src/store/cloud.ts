@@ -77,9 +77,10 @@ const gained = (a: Family | null | undefined, b: Family | null) => {
   if (b.allow_exam && !a.allow_exam) k.push('exam')
   if (b.allow_upper && !a.allow_upper) k.push('upper')
   if (b.allow_adult && !a.allow_adult) k.push('adult')
+  if (b.allow_ai && !a.allow_ai) k.push('ai')
   return k
 }
-const FAMILY_COLS = 'id,name,invite_code,max_students,allow_exam,allow_upper,allow_adult'
+const FAMILY_COLS = 'id,name,invite_code,max_students,allow_exam,allow_upper,allow_adult,allow_ai'
 
 // kiểm tra nhẹ (mỗi 30 giây / khi mở lại app): chủ app đã duyệt chưa?
 export const checkApproval = async () => {
@@ -215,7 +216,7 @@ export const importLocal = async () => {
 }
 
 // ---- xin mở khóa (phụ huynh) ----
-export const requestUnlock = async (kind: 'student' | 'exam' | 'upper' | 'adult', note = '') => {
+export const requestUnlock = async (kind: 'student' | 'exam' | 'upper' | 'adult' | 'ai', note = '') => {
   const fam = getState().family
   if (!fam) throw new Error('no_family')
   const { error } = await sb.from('cmk_requests').insert({ family_id: fam.id, kind, note: note.slice(0, 300) || null })
@@ -225,9 +226,9 @@ export const requestUnlock = async (kind: 'student' | 'exam' | 'upper' | 'adult'
 
 // ---- quản trị viên: xem mọi gia đình, duyệt quyền ----
 export type FamilyOverview = { family_id: string; family_name: string; created_at: string; parents: string[]; students: number; attempts: number; last_activity: string | null
-  max_students: number; allow_exam: boolean; allow_upper: boolean; open_requests: string[]; allow_adult: boolean; adults: number }
-export const adminSetFamily = async (familyId: string, max: number, exam: boolean, upper: boolean, adult: boolean) => {
-  const { error } = await sb.rpc('cmk_admin_set_family', { p_family: familyId, p_max: max, p_exam: exam, p_upper: upper, p_adult: adult })
+  max_students: number; allow_exam: boolean; allow_upper: boolean; open_requests: string[]; allow_adult: boolean; adults: number; allow_ai: boolean; ai_uses: number }
+export const adminSetFamily = async (familyId: string, max: number, exam: boolean, upper: boolean, adult: boolean, ai: boolean) => {
+  const { error } = await sb.rpc('cmk_admin_set_family', { p_family: familyId, p_max: max, p_exam: exam, p_upper: upper, p_adult: adult, p_ai: ai })
   if (error) throw error
 }
 export const adminOverview = async () => {

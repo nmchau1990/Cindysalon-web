@@ -68,12 +68,17 @@ export function ProducePage({ student, kind }: { student: Student; kind: Produce
 }
 
 // ---------- AI chấm ----------
+function AiLock() {
+  const [open, setOpen] = useState(false)
+  return open ? <div className="sm:col-span-2"><LockCard kind="ai" /></div>
+    : <Btn tone="soft" onClick={() => setOpen(true)}>🔒 AI chấm bài (cần mở khóa)</Btn>
+}
 type AiResult = { score: number; pass: boolean; points?: { point: string; ok: boolean }[]; errors?: { wrong: string; right: string; vi: string }[]; corrected?: string; feedback_vi?: string; tip?: string }
 const AI_ERR: Record<string, string> = {
   no_key: 'Chủ app chưa bật AI chấm (chưa có khóa). Hiện bạn vẫn tự so với bài mẫu được.',
   ai_limit: 'Hôm nay bạn đã dùng hết 5 lượt AI chấm. Mai dùng tiếp nhé.',
   ai_busy: 'Hôm nay hệ thống AI đã đủ lượt. Mai thử lại nhé.',
-  locked_adult: 'AI chấm cần chủ app mở quyền tiếng Séc A2–B1 cho gia đình.',
+  locked_ai: 'AI chấm đang khóa – gửi yêu cầu để chủ app mở.',
   key_problem: 'Khóa AI có vấn đề (hết tiền nạp hoặc sai khóa). Báo chủ app kiểm tra Claude Console.',
   empty: 'Bạn chưa viết gì.', too_long: 'Bài quá dài (tối đa khoảng 400 từ).',
   ai_error: 'AI đang bận hoặc lỗi. Thử lại sau ít phút – lượt này không bị trừ.',
@@ -81,6 +86,7 @@ const AI_ERR: Record<string, string> = {
 function useAi(student: Student) {
   const s = useStore()
   const cloud = s.mode === 'cloud'
+  const allowed = entitlements(s).ai
   const [busy, setBusy] = useState(false)
   const [res, setRes] = useState<AiResult | null>(null)
   const [err, setErr] = useState('')
@@ -96,7 +102,7 @@ function useAi(student: Student) {
     } catch { setErr('Không kết nối được máy chủ. Kiểm tra mạng rồi thử lại.') }
     finally { setBusy(false) }
   }
-  return { cloud, busy, res, err, left, run }
+  return { cloud, allowed, busy, res, err, left, run }
 }
 
 function AiBox({ r, left }: { r: AiResult; left: number | null }) {
@@ -177,7 +183,7 @@ function WriteView({ t, student, onBack }: { t: WriteTask; student: Student; onB
       <div className={`text-right text-sm font-bold ${n < lo ? 'text-amber-700' : n > hi ? 'text-red-700' : 'text-green-700'}`}>{n} từ {n < lo ? `· cần thêm ${lo - n}` : n > hi ? '· hơi dài' : '· vừa đủ ✓'}</div>
       <div className="grid gap-2 sm:grid-cols-2">
         <Btn tone="soft" onClick={() => { setModel((m) => !m); if (!saved && n >= 3) { record(checked.filter(Boolean).length, t.points.length); setSaved(true) } }}>{model ? 'Ẩn bài mẫu' : '📝 Xem bài mẫu'}</Btn>
-        {ai.cloud ? (
+        {ai.cloud && !ai.allowed ? <AiLock /> : ai.cloud ? (
           <Btn disabled={ai.busy || n < 3} onClick={async () => {
             const r = await ai.run({ kind: 'write', task_id: t.id, level: t.level, task: t.task.cs, points: t.points.map((p) => p.cs), text })
             if (r && !saved) { record(Math.round(Math.max(0, Math.min(100, r.score)) / 10), 10); setSaved(true) }
@@ -250,7 +256,7 @@ function SpeakView({ t, student, onBack }: { t: SpeakTask; student: Student; onB
         className="w-full rounded-3xl border-2 border-ink/10 bg-white p-4 text-[18px] outline-none focus:border-[var(--c)]" />
       <div className="grid gap-2 sm:grid-cols-2">
         <Btn tone="soft" onClick={() => { setModel((m) => !m); if (!saved && text.trim()) { record(1, 1); setSaved(true) } }}>{model ? 'Ẩn trả lời mẫu' : '💬 Xem trả lời mẫu'}</Btn>
-        {ai.cloud ? (
+        {ai.cloud && !ai.allowed ? <AiLock /> : ai.cloud ? (
           <Btn disabled={ai.busy || countWords(text) < 2} onClick={async () => {
             const r = await ai.run({ kind: 'speak', task_id: t.id, level: t.level, task: t.q.cs, text })
             if (r && !saved) { record(Math.round(Math.max(0, Math.min(100, r.score)) / 10), 10); setSaved(true) }

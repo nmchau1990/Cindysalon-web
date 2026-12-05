@@ -348,4 +348,8 @@ export const CS: Record<string, string> = {
   "Mỗi gia đình tối đa 4 người lớn học tiếng Séc.": "Každá rodina může mít nejvýše 4 dospělé studenty češtiny.",
   "Tiếng Séc A2–B1 đang khóa. Liên hệ chủ app để được mở.": "Čeština A2–B1 je zamčená. Kontaktujte správce aplikace.",
   "Hồ sơ người lớn không đổi sang hồ sơ bé được.": "Profil dospělého nelze změnit na profil dítěte.",
+  "AI chấm bài đang khóa": "AI hodnocení je zamčené",
+  "Bạn vẫn tự so với bài mẫu miễn phí. Muốn AI chấm và sửa lỗi bài viết, bài nói, hãy gửi yêu cầu để chủ app mở cho gia đình bạn.": "Se vzorovým řešením se můžete porovnat zdarma. Pro hodnocení a opravy textů pomocí AI pošlete žádost správci aplikace.",
+  "🤖 AI chấm bài viết/nói": "🤖 AI hodnocení psaní a mluvení",
+  "Mở AI chấm bài": "Odemknout AI hodnocení",
 }

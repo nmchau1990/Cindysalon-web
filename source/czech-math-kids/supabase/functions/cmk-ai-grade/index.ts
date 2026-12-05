@@ -45,7 +45,7 @@ Deno.serve(async (req) => {
   try { use = await rpc('cmk_ai_take', { p_student: b.student_id, p_kind: kind, p_task: b.task_id }, auth, ANON) }
   catch (e) {
     const m = String((e as Error).message)
-    const code = ['ai_limit', 'ai_busy', 'locked_adult', 'not_member', 'adult_only'].find((c) => m.includes(c)) ?? 'auth'
+    const code = ['ai_limit', 'ai_busy', 'locked_ai', 'not_member', 'adult_only'].find((c) => m.includes(c)) ?? 'auth'
     return json({ error: code })
   }
 

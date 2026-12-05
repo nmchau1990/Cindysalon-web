@@ -6,6 +6,10 @@ Cập nhật: 05/12/2026 · Project ID: EDU-001 (thuộc MASTER AI)
 
 Địa chỉ: https://cindysalon.at/hoc/ (thư mục /hoc trong repo nmchau1990/Cindysalon-web, GitHub Pages; Google được phép tìm thấy theo ý sếp)
 
+### Bản 2.9.1 (05/12/2026) – AI chấm là quyền riêng, phải xin mở
+- Cột mới cmk_families.allow_ai (mặc định khóa; gia đình của sếp đã mở). Yêu cầu loại 'ai' trong cmk_requests → hiện ở 🛡️ Quản trị („📩 Đang xin: 🤖 AI chấm bài viết/nói“), sếp bật nút „🤖 AI chấm bài viết/nói“ (kèm số lượt 30 ngày qua) rồi Lưu → gia đình nhận popup Đã được duyệt.
+- Trong app: chưa mở thì nút „🔒 AI chấm bài (cần mở khóa)“ → thẻ khóa có nút „📩 Gửi yêu cầu mở khóa“. Máy chủ: cmk_ai_take báo locked_ai nếu chưa mở (không phụ thuộc quyền A2–B1).
+
 ### Bản 2.9.0 (05/12/2026) – Luyện viết, luyện nói, AI chấm (người lớn)
 - Trang người lớn có 2 nút ✍️ Psaní (luyện viết) và 🗣️ Mluvení (luyện nói). Nội dung: src/content/adult/produce.ts – 22 đề viết (A1 6, A2 8, B1 8: có các ý bắt buộc, độ dài, bài mẫu + dịch) và 36 câu nói (12/mức: câu hỏi giám khảo + tình huống, trả lời mẫu 🔊, mẹo). A1 miễn phí, A2–B1 theo quyền allow_adult (guard máy chủ khóa adwrite:/adspeak: mức a2|b1).
 - Viết: ô viết lưu nháp trên máy, đếm từ, tick ý đã viết, xem bài mẫu. Nói: nút 🎤 nhận giọng nói tiếng Séc của trình duyệt (cs-CZ), sửa được bằng tay.
