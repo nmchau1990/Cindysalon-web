@@ -7,6 +7,16 @@ import { Home, ParentDashboard, ParentGate, PickStudent, Settings, TopBar } from
 import { Practice } from './screens/Practice'
 import { LessonPage } from './screens/Lesson'
 import { VoiceNotice } from './components/ui'
+import { inAppBrowser } from './engine/speech'
+
+const inApp = inAppBrowser()
+function InAppBanner() {
+  return (
+    <div className="bg-amber-100 px-4 py-2 text-center text-[15px] font-bold text-amber-950">
+      ⚠️ Đang mở trong Messenger/Facebook – giọng đọc 🔊 và micro 🎤 có thể không chạy. Bấm <b>⋯</b> → <b>Mở bằng trình duyệt</b> (Safari / Chrome).
+    </div>
+  )
+}
 import { setPreferredVoice } from './engine/speech'
 import { FamilySetup, KidPin, KidsSetup, Welcome } from './screens/Account'
 import { checkApproval, loadAll, onPasswordRecovery } from './store/cloud'
@@ -147,5 +157,5 @@ export default function App() {
   else if (view.v === 'settings') body = <><TopBar onHome={() => go({ v: 'parent' })} /><Settings /></>
   else body = <PickStudent onPick={pick} onParent={() => go({ v: 'gate' })} />
 
-  return <div className={`${tone} min-h-dvh pb-[env(safe-area-inset-bottom)]`}>{body}<VoiceNotice /><ApprovedPopup /><Overlays /></div>
+  return <div className={`${tone} min-h-dvh pb-[env(safe-area-inset-bottom)]`}>{inApp && <InAppBanner />}{body}<VoiceNotice /><ApprovedPopup /><Overlays /></div>
 }
