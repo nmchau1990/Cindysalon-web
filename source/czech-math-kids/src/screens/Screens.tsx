@@ -468,11 +468,20 @@ function VoiceSettings() {
       ) : (
         <div className="mt-2">
           <p className="font-bold text-rose-700">{tx("Máy này chưa có giọng tiếng Séc nên app sẽ không đọc (để tránh đọc bằng giọng Việt).")}</p>
+          {/Android|HarmonyOS|HUAWEI|HONOR/i.test(navigator.userAgent) ? (
+          <ol className="mt-2 list-decimal space-y-1 pl-5">
+            <li>{tx("Tải app đọc giọng miễn phí RHVoice:")} <a className="font-bold text-[var(--c)] underline" href="https://f-droid.org/packages/com.github.olga_yakovleva.rhvoice.android/" target="_blank" rel="noreferrer">f-droid.org → RHVoice</a> {tx("(bấm „Tải APK“, mở file, cho phép cài).")}</li>
+            <li>{tx("Mở RHVoice → chọn")} <b>Čeština</b> {tx("→ tải giọng tiếng Séc.")}</li>
+            <li>{tx("Vào")} <b>{tx("Cài đặt")}</b> → <b>{tx("Hỗ trợ tiếp cận")}</b> → <b>{tx("Chuyển văn bản thành giọng nói")}</b> {tx("→ chọn công cụ")} <b>RHVoice</b>.</li>
+            <li>{tx("Đóng hẳn Chrome rồi mở lại trang.")}</li>
+          </ol>
+          ) : (
           <ol className="mt-2 list-decimal space-y-1 pl-5">
             <li>{tx("Mở")} <b>{tx("Cài đặt")}</b> {tx("của iPhone →")} <b>{tx("Trợ năng")}</b> → <b>{tx("Nội dung được đọc")}</b> → <b>{tx("Giọng nói")}</b>.</li>
             <li>{tx("Chọn")} <b>{tx("Tiếng Séc")}</b> {tx("→ tải giọng")} <b>Zuzana</b>.</li>
             <li>{tx("Tắt hẳn Safari (vuốt lên đóng app) rồi mở lại trang.")}</li>
           </ol>
+          )}
           <Btn tone="soft" className="mt-3 w-full" onClick={() => setList(listCzechVoices())}>{tx("🔄 Kiểm tra lại")}</Btn>
         </div>
       )}
