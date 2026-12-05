@@ -6,6 +6,11 @@ Cập nhật: 05/12/2026 · Project ID: EDU-001 (thuộc MASTER AI)
 
 Địa chỉ: https://cindysalon.at/hoc/ (thư mục /hoc trong repo nmchau1990/Cindysalon-web, GitHub Pages; Google được phép tìm thấy theo ý sếp)
 
+### Bản 2.8.1 (05/12/2026) – Thi thử A1
+- Đề `adexam:a1` miễn phí: 25 câu (5 từ vựng + 12 ngữ pháp/đọc + 8 nghe) chỉ lấy từ 15 bài A1, 30 phút, đạt ≥ 60 %.
+- Cuối danh sách A1 có thẻ „Thi qua A1“ → „Đã qua A1 ✅ 🏅“ khi đạt.
+- Supabase: migration `cmk_adult_exam_a1_free` – guard không khóa `adexam:a1`.
+
 ### Bản 2.8.0 (05/12/2026) – Từ mới hằng ngày theo mô hình app học ngoại ngữ (người lớn)
 - Thẻ „Mục tiêu hôm nay“ trên trang người lớn: chọn 5/10/15/20 từ mới/ngày, thanh tiến độ, chuỗi ngày học 🔥, số từ đã thuộc.
 - „📚 Học từ mới“: thẻ lật (từ Séc + hình + 🔊 tự đọc → nghĩa + câu ví dụ có 🔊) → kiểm tra ngay 2 dạng (nghĩa; nghe chọn từ), câu sai quay lại cuối lượt.
