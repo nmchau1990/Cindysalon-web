@@ -37,7 +37,7 @@ export function LessonPage({ lesson, student, onStart, startTab }: { lesson: Les
       </div>
       <div className="mt-5">
         {tab === 'learn' && <Learn lesson={lesson} onPractice={() => setTab('practice')} />}
-        {tab === 'practice' && <><Worksheet lesson={lesson} student={student} /><div className="mt-8"><Play onStart={onStart} /></div></>}
+        {tab === 'practice' && <PracticeTab lesson={lesson} student={student} onStart={onStart} />}
         {tab === 'test' && <TestTab lesson={lesson} student={student} gradeLessons={LESSONS.filter((l) => l.grade === lesson.grade && (l.subject ?? 'math') === (lesson.subject ?? 'math'))} />}
         {tab === 'teach' && <TeachGuide lesson={lesson} />}
       </div>
@@ -129,11 +129,45 @@ function WorkedCard({ w, n }: { w: Worked; n: number }) {
 
 // ---------- ✏️ Luyện tập (trang bài tập như sách) ----------
 const SECTIONS: { level: Level; n: number; cs: string; vi: string }[] = [
-  { level: 'easy', n: 6, cs: 'Cvičení 1 – lehké', vi: 'Bài 1 – dễ' },
-  { level: 'medium', n: 6, cs: 'Cvičení 2 – střední', vi: 'Bài 2 – trung bình' },
-  { level: 'hard', n: 4, cs: 'Cvičení 3 – těžší', vi: 'Bài 3 – nâng cao' },
+  { level: 'easy', n: 10, cs: 'Cvičení – lehké', vi: 'Bài tập – dễ' },
+  { level: 'medium', n: 10, cs: 'Cvičení – střední', vi: 'Bài tập – trung bình' },
+  { level: 'hard', n: 10, cs: 'Cvičení – těžší', vi: 'Bài tập – nâng cao' },
 ]
-const LETTERS = 'abcdefgh'
+const PRACTICE_LEVELS: { id: Level; icon: string; cs: string; vi: string }[] = [
+  { id: 'easy', icon: '🌱', cs: 'Lehký', vi: 'Dễ' },
+  { id: 'medium', icon: '⭐', cs: 'Střední', vi: 'Trung bình' },
+  { id: 'hard', icon: '🚀', cs: 'Těžký', vi: 'Khó' },
+]
+
+// Tab Luyện tập: chọn độ khó trên đầu (giống bài kiểm tra), rồi làm 1 trang 10 câu đúng mức đó; trò chơi cũng theo mức đã chọn
+function PracticeTab({ lesson, student, onStart }: { lesson: Lesson; student: Student; onStart: (mode: 'practice' | 'test', level: Level) => void }) {
+  const [level, setLevel] = useState<Level>('medium')
+  const sec = SECTIONS.find((x) => x.level === level)!
+  return (
+    <div className="grid gap-6">
+      <div>
+        <T bi={{ cs: 'Obtížnost', vi: 'Độ khó' }} className="mb-2 font-black" />
+        <div className="grid grid-cols-3 gap-2">
+          {PRACTICE_LEVELS.map((d) => (
+            <button key={d.id} onClick={() => setLevel(d.id)} aria-pressed={level === d.id}
+              className={`rounded-2xl p-3 text-center ${level === d.id ? 'bg-[var(--c)] text-white' : 'bg-white'}`}>
+              <span className="block text-2xl">{d.icon}</span>
+              <span className="block font-black">{d.cs}</span>
+              <span className="vi-only block text-sm font-bold opacity-80">{d.vi}</span>
+            </button>
+          ))}
+        </div>
+        {level === 'easy' && <T bi={{ cs: 'Pozor: do dnešního plánu se počítá jen Střední a Těžký.', vi: 'Lưu ý: kế hoạch hôm nay chỉ tính bài mức Trung bình và Khó.' }} className="mt-2 rounded-2xl bg-amber-50 p-3 text-sm font-bold" />}
+      </div>
+      <div className="rounded-2xl bg-white/70 p-4 text-[18px]">
+        <T bi={{ cs: 'Vypočítej příklady. Pak klepni na „Zkontrolovat“.', vi: 'Con làm hết các câu, rồi bấm „Zkontrolovat“ (Kiểm tra) để chấm cả bài.' }} />
+      </div>
+      <Section key={level} lesson={lesson} student={student} sec={sec} />
+      <Play level={level} onStart={onStart} />
+    </div>
+  )
+}
+const LETTERS = 'abcdefghijklmnop'
 
 const genSheet = (lesson: Lesson, level: Level, n: number) => {
   const out: Exercise[] = []
@@ -148,16 +182,6 @@ const genSheet = (lesson: Lesson, level: Level, n: number) => {
   return out
 }
 
-function Worksheet({ lesson, student }: { lesson: Lesson; student: Student }) {
-  return (
-    <div className="grid gap-6">
-      <div className="rounded-2xl bg-white/70 p-4 text-[18px]">
-        <T bi={{ cs: 'Vypočítej příklady. Pak klepni na „Zkontrolovat“.', vi: 'Con làm hết các câu, rồi bấm „Zkontrolovat“ (Kiểm tra) để chấm cả bài.' }} />
-      </div>
-      {SECTIONS.map((s) => <Section key={s.level} lesson={lesson} student={student} sec={s} />)}
-    </div>
-  )
-}
 
 function Section({ lesson, student, sec }: { lesson: Lesson; student: Student; sec: (typeof SECTIONS)[number] }) {
   const [items, setItems] = useState(() => genSheet(lesson, sec.level, sec.n))
@@ -338,18 +362,17 @@ function TeachGuide({ lesson }: { lesson: Lesson }) {
 }
 
 // ---------- 🎮 Trò chơi và kiểm tra ----------
-function Play({ onStart }: { onStart: (mode: 'practice' | 'test', level: Level) => void }) {
+function Play({ level, onStart }: { level: Level; onStart: (mode: 'practice' | 'test', level: Level) => void }) {
   const s = useStore()
+  const name = PRACTICE_LEVELS.find((x) => x.id === level)!
   return (
     <div className="grid gap-3">
       <Card>
         <T bi={{ cs: '🎮 Hra: jeden příklad po druhém, sbírej hvězdy ⭐', vi: 'Trò chơi: luyện từng câu, có gợi ý, tự đổi độ khó, nhận sao ⭐' }} className="font-bold" />
       </Card>
-      {(['easy', 'medium', 'hard'] as Level[]).map((lv, k) => (
-        <Btn key={lv} tone={k === 0 ? 'main' : 'soft'} onClick={() => onStart('practice', lv)}>
-          <T bi={[{ cs: '🟢 Lehké', vi: 'Dễ' }, { cs: '🟡 Střední', vi: 'Trung bình' }, { cs: '🔴 Těžké', vi: 'Nâng cao' }][k]} />
-        </Btn>
-      ))}
+      <Btn onClick={() => onStart('practice', level)}>
+        <T bi={{ cs: `▶ Hrát – ${name.cs}`, vi: `Chơi – mức ${name.vi}` }} />
+      </Btn>
       {!s.showVi && <p className="text-center text-sm text-ink/60">{tx("Bấm CZ ở góc trên để hiện tiếng Việt.")}</p>}
     </div>
   )
