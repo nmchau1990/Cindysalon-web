@@ -7,6 +7,7 @@ import { mine, type State, type Student } from '../store/progress'
 
 export const PRACTICE_GOAL = 10 // số câu luyện tập đúng mỗi bài
 export const PASS = 0.75
+export const MASTER = 0.9 // kiểm tra ≥ 90 % = đã nắm bài, không cần luyện thêm
 export const MAX_TRIES = 2 // chỉ 2 lần kiểm tra đầu tiên trong ngày được tính // bài kiểm tra đạt từ 75 % (điểm 2- trở lên)
 const DAILY_SUBJECTS: Subject[] = ['math', 'czech']
 const COUNTS = new Set(['medium', 'hard', 'mix', 'expert']) // bài kiểm tra Dễ không tính là đã nắm bài
@@ -37,8 +38,10 @@ export const lessonToday = (s: State, sid: string, lid: string, now = Date.now()
   const practice = a.filter((x) => x.mode === 'practice' && (x.level === 'medium' || x.level === 'hard')).reduce((n, x) => n + x.correct, 0)
   const tests = a.filter((x) => x.mode === 'test' && x.minutes && x.total >= 10 && COUNTS.has(x.level)).sort((x, y) => x.at - y.at).slice(0, MAX_TRIES)
   const test = Math.max(0, ...tests.map((x) => x.correct / x.total))
-  const p = 0.5 * Math.min(1, practice / PRACTICE_GOAL) + 0.5 * Math.min(1, test / PASS)
-  return { practice, test, tries: tests.length, p, done: practice >= PRACTICE_GOAL && test >= PASS }
+  // kiểm tra đạt ≥ 90 % (điểm 1/1-) chứng tỏ đã nắm bài → không bắt luyện tập thêm
+  const mastered = test >= MASTER
+  const p = mastered ? 1 : 0.5 * Math.min(1, practice / PRACTICE_GOAL) + 0.5 * Math.min(1, test / PASS)
+  return { practice, test, tries: tests.length, p, mastered, done: mastered || (practice >= PRACTICE_GOAL && test >= PASS) }
 }
 
 export const dayProgress = (s: State, st: Student, now = Date.now()) => {

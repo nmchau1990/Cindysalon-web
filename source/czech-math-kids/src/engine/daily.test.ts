@@ -40,4 +40,10 @@ describe('kế hoạch hôm nay', () => {
     const t = lessonToday(s, 'a', m.id, now)
     expect(t.practice).toBe(0); expect(t.test).toBeCloseTo(0.6); expect(t.done).toBe(false)
   })
+  it('kiểm tra ≥ 90 % thì bài tính đủ, không cần luyện', () => {
+    const [m] = dailyPlan(base, st, now)
+    const s = { ...base, attempts: [at(m.id, 'test', 10, 10, 'medium', now - 1)] }
+    const t = lessonToday(s, 'a', m.id, now)
+    expect(t.done).toBe(true); expect(t.p).toBe(1)
+  })
 })

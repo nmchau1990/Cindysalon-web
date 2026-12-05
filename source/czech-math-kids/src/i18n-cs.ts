@@ -193,6 +193,8 @@ export const CS: Record<string, string> = {
   "Các lần kiểm tra": "Testy",
   "{0}/{1} đúng": "{0}/{1} správně",
   "phút": "min",
+  "giỏi, miễn luyện": "výborně, bez procvičování",
+  "Kiểm tra đạt từ {0} % (điểm 1-) thì bài đó tính đủ luôn, không cần luyện tập thêm.": "Test aspoň na {0} % (známka 1-) se počítá jako splněná lekce i bez procvičování.",
   "Tải app đọc giọng miễn phí RHVoice:": "Stáhněte si zdarma hlasovou aplikaci RHVoice:",
   "(bấm „Tải APK“, mở file, cho phép cài).": "(klepněte na „Stáhnout APK“, otevřete soubor a povolte instalaci).",
   "Mở RHVoice → chọn": "Otevřete RHVoice → vyberte",
