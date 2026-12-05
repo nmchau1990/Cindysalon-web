@@ -11,7 +11,7 @@ describe('bản dịch tiếng Séc', () => {
     const missing: string[] = []
     for (const f of files(join(__dirname))) {
       const src = readFileSync(f, 'utf8')
-      for (const m of src.matchAll(/\btx\(\s*('(?:[^'\\]|\\.)*'|"(?:[^"\\]|\\.)*")/g)) {
+      for (const m of src.matchAll(/\b(?:tx|both)\(\s*('(?:[^'\\]|\\.)*'|"(?:[^"\\]|\\.)*")/g)) {
         const k = m[1].slice(1, -1).replace(/\\'/g, "'").replace(/\\"/g, '"')
         if (k !== 'chuỗi tiếng Việt' && !(k in CS)) missing.push(`${f}: ${k}`)
       }

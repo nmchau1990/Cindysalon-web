@@ -17,8 +17,8 @@ const TABS: { id: Tab; icon: string; cs: string; vi: string }[] = [
   { id: 'teach', icon: '👩‍🏫', cs: 'Pro rodiče', vi: 'Mẹ dạy con' },
 ]
 
-export function LessonPage({ lesson, student, onStart }: { lesson: Lesson; student: Student; onStart: (mode: 'practice' | 'test', level: Level) => void }) {
-  const [tab, setTab] = useState<Tab>('learn')
+export function LessonPage({ lesson, student, onStart, startTab }: { lesson: Lesson; student: Student; onStart: (mode: 'practice' | 'test', level: Level) => void; startTab?: Tab }) {
+  const [tab, setTab] = useState<Tab>(startTab ?? 'learn')
   return (
     <div className="mx-auto max-w-3xl px-4 pb-14">
       <div className="flex items-center gap-4 pt-2">

@@ -14,7 +14,7 @@ import { AdultSection } from './Adult'
 import { LockCard } from './Lock'
 import { SubjectReview, TestHistory } from './History'
 import { useEffect } from 'react'
-import { isCs, pick, tx, uiLang } from '../i18n'
+import { both, isCs, pick, tx, uiLang } from '../i18n'
 import { MASTER, MAX_TRIES, PASS, PRACTICE_GOAL, dailyPlan, dayProgress, lessonToday } from '../engine/daily'
 
 
@@ -129,17 +129,13 @@ export function PickStudent({ onPick, onParent }: { onPick: (id: string) => void
 }
 
 // ---------- Kế hoạch hôm nay ----------
-// Gợi ý bước tiếp theo cho từng bài trong kế hoạch, để bé biết phải làm gì cho đủ 100 %
-export const nextStep = (t: ReturnType<typeof lessonToday>): string => {
-  if (t.done) return ''
-  const left = Math.max(0, PRACTICE_GOAL - t.practice)
-  if (t.tries >= MAX_TRIES && t.test >= PASS) return tx('Đã làm 2 bài kiểm tra. Muốn đủ 100 %: vào Luyện tập, làm đúng thêm {0} câu mức Trung bình/Khó.', left)
-  if (t.tries >= MAX_TRIES) return left ? tx('Đã hết 2 lượt kiểm tra hôm nay. Vào Luyện tập làm đúng thêm {0} câu mức Trung bình/Khó; mai kiểm tra lại.', left) : tx('Đã hết 2 lượt kiểm tra hôm nay, mai kiểm tra lại.')
-  if (t.test >= PASS) return tx('Vào Luyện tập làm đúng thêm {0} câu mức Trung bình/Khó – hoặc kiểm tra lại đạt từ {1} %.', left, MASTER * 100)
-  if (t.tries === 0) return t.practice >= PRACTICE_GOAL ? tx('Làm bài kiểm tra „Bài này“ mức Trung bình trở lên.') : tx('Luyện tập rồi làm bài kiểm tra „Bài này“ mức Trung bình trở lên.')
-  return tx('Kiểm tra chưa đạt {0} % – ôn lại rồi làm thêm 1 lần (còn {1} lượt).', PASS * 100, MAX_TRIES - t.tries)
+// Dòng chữ song ngữ nhỏ: tiếng Séc trước, tiếng Việt nhỏ bên dưới (khi bật CZ+VI)
+function Bi2({ b, className = '' }: { b: { cs: string; vi: string }; className?: string }) {
+  const showVi = useStore().showVi && !isCs()
+  return <span className={`block ${className}`}>{b.cs}{showVi && b.vi !== b.cs && <span lang="vi" className="text-vi block text-[0.85em] font-semibold opacity-80" style={{ color: "inherit" }}>{b.vi}</span>}</span>
 }
-function DailyPlan({ student, onLesson }: { student: Student; onLesson: (id: string) => void }) {
+
+function DailyPlan({ student, onLesson }: { student: Student; onLesson: (id: string, tab?: 'practice' | 'test') => void }) {
   const s = useStore()
   const plan = dailyPlan(s, student)
   const pct = Math.round(dayProgress(s, student) * 100)
@@ -152,19 +148,39 @@ function DailyPlan({ student, onLesson }: { student: Student; onLesson: (id: str
         <span className="whitespace-nowrap text-xl font-black tabular-nums">{pct >= 100 ? '✅ ' : ''}{pct} %</span>
       </div>
       <div className="mt-2 h-4 overflow-hidden rounded-full bg-white/30"><div className="h-full rounded-full bg-amber-300 transition-all" style={{ width: `${pct}%` }} /></div>
-      <div className="mt-3 grid gap-2">
+      <Bi2 className="mt-2 text-sm font-bold" b={pct >= 100 ? both('Giỏi lắm! Hôm nay con đã học xong hết. 🎉') : both('Muốn được 100 %: làm xong cả {0} bài dưới đây. Mỗi bài có 2 bước – bấm vào bước để làm.', plan.length)} />
+      <div className="mt-2 grid gap-2">
         {plan.map((l) => {
           const t = lessonToday(s, student.id, l.id)
+          const practiceOk = t.mastered || t.practice >= PRACTICE_GOAL
+          const testOk = t.test >= PASS
+          const triesLeft = Math.max(0, MAX_TRIES - t.tries)
+          const step = 'flex w-full items-start gap-2 rounded-xl px-2 py-1.5 text-left text-sm font-bold active:scale-[.98]'
           return (
-            <button key={l.id} onClick={() => onLesson(l.id)} className="flex items-center gap-3 rounded-2xl bg-white/15 p-2 text-left active:scale-[.98]">
-              <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-white/25 text-2xl">{t.done ? '✅' : l.icon}</span>
-              <span className="min-w-0 flex-1 leading-tight">
-                <span className="block truncate font-extrabold">{pick(l.title)}</span>
-                <span className="block text-sm font-bold opacity-90">{t.mastered ? `⭐ ${tx('giỏi, miễn luyện')}` : `✏️ ${Math.min(t.practice, PRACTICE_GOAL)}/${PRACTICE_GOAL}`} · 📝 {t.test >= PASS ? `✓ ${Math.round(t.test * 100)} %` : t.tries >= MAX_TRIES ? tx('hết lượt, mai thử lại') : t.test > 0 ? `${Math.round(t.test * 100)} % → ${PASS * 100} %` : tx('test chưa làm')}</span>
-                {(() => { const h = nextStep(t); return h ? <span className="mt-1 block rounded-lg bg-amber-300/90 px-2 py-0.5 text-sm font-extrabold text-ink">👉 {h}</span> : null })()}
-              </span>
-              <span className="text-xl">›</span>
-            </button>
+            <div key={l.id} className="rounded-2xl bg-white/15 p-2">
+              <button onClick={() => onLesson(l.id)} className="flex w-full items-center gap-3 text-left">
+                <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-white/25 text-2xl">{t.done ? '✅' : l.icon}</span>
+                <Bi2 className="min-w-0 flex-1 font-extrabold leading-tight" b={l.title} />
+                <span className="text-sm font-black tabular-nums">{Math.round(t.p * 100)} %</span>
+              </button>
+              {t.done ? (
+                <Bi2 className="mt-1 px-2 text-sm font-bold" b={t.mastered ? both('⭐ Kiểm tra đạt {0} % – xong bài này!', Math.round(t.test * 100)) : both('✅ Xong bài này!')} />
+              ) : (
+                <div className="mt-1 grid gap-1">
+                  <button onClick={() => onLesson(l.id, 'practice')} className={`${step} ${practiceOk ? 'bg-white/10 opacity-80' : 'bg-amber-300 text-ink'}`}>
+                    <span>{practiceOk ? '✅' : '①'}</span>
+                    <span className="flex-1"><Bi2 b={both('✏️ Luyện tập: làm đúng {0} câu mức Trung bình hoặc Khó ({1}/{0})', PRACTICE_GOAL, Math.min(t.practice, PRACTICE_GOAL))} /></span>
+                  </button>
+                  <button onClick={() => onLesson(l.id, 'test')} className={`${step} ${testOk ? 'bg-white/10 opacity-80' : practiceOk || t.practice > 0 ? 'bg-amber-300 text-ink' : 'bg-white/20'}`}>
+                    <span>{testOk ? '✅' : '②'}</span>
+                    <span className="flex-1"><Bi2 b={both('📝 Kiểm tra „Bài này“ mức Trung bình trở lên, đạt từ {0} %', PASS * 100)} />
+                      <Bi2 className="text-xs opacity-90" b={testOk ? both('Đã đạt {0} %', Math.round(t.test * 100)) : triesLeft ? (t.test > 0 ? both('Còn {0} lượt hôm nay · lần trước {1} %', triesLeft, Math.round(t.test * 100)) : both('Còn {0} lượt hôm nay', triesLeft)) : both('Hết lượt hôm nay – mai kiểm tra lại')} />
+                    </span>
+                  </button>
+                  {!t.mastered && triesLeft > 0 && <Bi2 className="px-2 text-xs font-bold opacity-90" b={both('⭐ Mẹo: kiểm tra đạt từ {0} % là xong luôn, không cần luyện tập.', MASTER * 100)} />}
+                </div>
+              )}
+            </div>
           )
         })}
       </div>
@@ -175,7 +191,7 @@ function DailyPlan({ student, onLesson }: { student: Student; onLesson: (id: str
 }
 
 // ---------- Trang chủ của bé ----------
-export function Home({ student, onLesson, onExam }: { student: Student; onLesson: (id: string) => void; onExam?: () => void }) {
+export function Home({ student, onLesson, onExam }: { student: Student; onLesson: (id: string, tab?: 'practice' | 'test') => void; onExam?: () => void }) {
   const s = useStore()
   const [picked, setSubject] = useState<Subject>('math')
   const subject: Subject = OUTLINE[picked][student.grade].length ? picked : 'math'

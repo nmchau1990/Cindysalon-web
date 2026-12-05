@@ -21,6 +21,11 @@ export const tx = (vi: string, ...args: (string | number)[]) => {
   args.forEach((a, i) => { s = s.split(`{${i}}`).join(String(a)) })
   return s
 }
+// Câu song ngữ cho trẻ: luôn có tiếng Séc (bé đọc được), kèm tiếng Việt khi bật CZ+VI
+export const both = (vi: string, ...args: (string | number)[]) => {
+  const f = (t: string) => { let r = t; args.forEach((a, i) => { r = r.split(`{${i}}`).join(String(a)) }); return r }
+  return { cs: f(CS[vi] ?? vi), vi: f(vi) }
+}
 // chọn trường song ngữ theo ngôn ngữ giao diện
 export const pick = (b: { cs: string; vi: string }) => (LANG === 'cs' ? b.cs : b.vi)
 
