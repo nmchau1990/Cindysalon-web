@@ -4,7 +4,8 @@ import { BADGES, recordAttempt, useStore, type Student } from '../store/progress
 import { fieldOk, shuffle } from '../engine/util'
 import { ReportBtn } from './Report'
 import { Bar, Btn, Card, ForceVi, Keypad, SpeakBtn, T, VisualView, choiceLen, say } from '../components/ui'
-import { answerVi, wordVi } from '../content/adult/answerVi'
+import { wordVi } from '../content/adult/answerVi'
+import { AnswerReview } from '../components/AnswerReview'
 import { tx } from '../i18n'
 import { addMistake, markMistake } from '../store/mistakes'
 
@@ -184,7 +185,6 @@ export function Practice({ student, lesson, mode, startLevel, onExit, count }: {
   const answerText = ex.kind === 'choice' ? ex.answer : ex.kind === 'match' ? '' : ex.fields!.map((f) => `${f.label ? f.label.cs + ': ' : ''}${f.answer}${f.suffix ? ' ' + f.suffix : ''}`).join(', ')
 
   const adult = student.grade === 0
-  const avi = adult ? answerVi(ex) : ''
   return (
     <ForceVi.Provider value={adult}>
     <div className="mx-auto max-w-2xl px-4 pb-10">
@@ -264,20 +264,13 @@ export function Practice({ student, lesson, mode, startLevel, onExit, count }: {
         <div className="pop mt-4 rounded-3xl bg-emerald-100 p-4 text-emerald-950">
           <T bi={{ cs: `${good.cs} ⭐`, vi: good.vi }} className="text-xl font-black" />
           {ex.kind === 'match' && <T bi={ex.explain} className="mt-1" />}
-          {adult && ex.kind === 'choice' && (
-            <div className="mt-2 grid gap-1 text-[17px]">
-              <div><b>Đáp án:</b> {ex.answer}{avi && <span className="text-vi"> – {avi}</span>}</div>
-              {ex.transcript && <div>🎧 {ex.transcript.cs}{ex.transcript.vi && <span className="block text-vi">{ex.transcript.vi}</span>}</div>}
-              {!ex.transcript && ex.explain.vi && ex.explain.vi !== ex.explain.cs && <div className="text-ink/80">💡 {ex.explain.vi}</div>}
-            </div>
-          )}
+          {adult && ex.kind === 'choice' && <div className="mt-2 text-ink"><AnswerReview ex={ex} lessonId={lesson.id === 'mistakes' ? ex.skill.replace(/-(easy|medium|hard|listen|vocab|read)$/, '') : lesson.id} right /></div>}
         </div>
       )}
       {phase === 'reveal' && (
         <div className="pop mt-4 rounded-3xl bg-sky-100 p-4 text-sky-950">
           <T bi={{ cs: ex.kind === 'match' ? 'Hotovo! Příště to půjde bez chybičky.' : `Nevadí, učíme se. Správně je: ${answerText}`, vi: ex.kind === 'match' ? tx('Xong rồi! Lần sau sẽ không sai câu nào.') : `Không sao, mình đang học mà. Đáp án đúng: ${answerText}` }} className="font-extrabold" />
-          {adult && avi && <div className="mt-1 text-[17px] text-vi">{ex.answer} – {avi}</div>}
-          <T bi={ex.explain} className="mt-1" />
+          {adult && ex.kind === 'choice' ? <div className="mt-2 text-ink"><AnswerReview ex={ex} lessonId={lesson.id === 'mistakes' ? ex.skill.replace(/-(easy|medium|hard|listen|vocab|read)$/, '') : lesson.id} picked={badPicks[badPicks.length - 1]} right={false} /></div> : <T bi={ex.explain} className="mt-1" />}
         </div>
       )}
 

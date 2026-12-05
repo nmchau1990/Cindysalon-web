@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from 'react'
 import type { Exercise, Lesson, Level } from '../types'
 import { addMistake } from '../store/mistakes'
-import { answerVi, wordVi } from '../content/adult/answerVi'
+import { AnswerReview } from '../components/AnswerReview'
 import { entitlements, recordAttempt, useStore, type State, type Student } from '../store/progress'
 import { findLesson } from '../content/exam'
 import { LESSONS } from '../content/curriculum'
@@ -300,20 +300,12 @@ export function TestRun({ qs, min, scope, diff, lesson, student, onNew, exam, re
                 </label>
               ))}
             </div>
-            {done && student.grade === 0 && (
-              <div className={`mt-3 grid gap-2 rounded-2xl p-3 text-[17px] ${r ? 'bg-emerald-50' : 'bg-rose-50'}`}>
-                {ex.transcript && (
-                  <div className="rounded-xl bg-white/70 p-2">
-                    <div className="flex items-start gap-2"><div className="flex-1"><b>🎧 Bài nghe:</b> {ex.transcript.cs}</div><SpeakBtn text={ex.transcript.cs} className="size-9 text-base" /></div>
-                    {ex.transcript.vi && <div className="text-vi">{ex.transcript.vi}</div>}
-                  </div>
-                )}
-                <div><b>{r ? '✅ Đáp án đúng:' : '❌ Đáp án đúng:'}</b> {answerText(ex)}{answerVi(ex) && <span className="text-vi"> – {answerVi(ex)}</span>}</div>
-                {!r && vals[k][0] && <div className="text-rose-700">Bạn chọn: {vals[k][0]}{wordVi(vals[k][0]) && <span> – {wordVi(vals[k][0])}</span>}</div>}
-                {!ex.transcript && ex.explain.vi && ex.explain.vi !== ex.explain.cs && <div className="text-ink/80">💡 {ex.explain.vi}</div>}
+            {done && student.grade === 0 && ex.kind === 'choice' && (
+              <div className={`mt-3 rounded-2xl p-3 ${r ? 'bg-emerald-50' : 'bg-rose-50'}`}>
+                <AnswerReview ex={ex} lessonId={q.lesson.id} picked={vals[k][0]} right={r} />
               </div>
             )}
-            {done && !r && student.grade !== 0 && (
+            {done && !r && (student.grade !== 0 || ex.kind !== 'choice') && (
               <div className="mt-3 rounded-2xl bg-rose-50 p-3 text-[18px]">
                 <div className="font-black">{isCs() ? 'Správně:' : 'Správně · Đáp án đúng:'} {answerText(ex)}</div>
                 {!vals[k].every((x) => x) && <div className="text-rose-700">{tx("Nevyplněno · Con bỏ trống câu này")}</div>}

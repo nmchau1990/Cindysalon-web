@@ -410,7 +410,7 @@ Kolik je hodin? (1:00) | Mấy giờ? (1:00) | Je jedna. | Jsou jedna.; Je jeden
 „Půl deváté“ je… | „Půl deváté“ là… | 8:30 | 9:30; 9:00 | půl deváté = 8:30.
 „Půl třetí“ je… | „Půl třetí“ là… | 2:30 | 3:30; 3:00 | půl třetí = 2:30.
 Přijdu ___ pondělí. | Tôi đến ___ thứ Hai. | v | ve; na | v pondělí.
-Přijdu ___ středu. | Tôi đến ___ thứ Tư. | ve | v; na | ve středu (dễ đọc hơn).
+Přijdu ___ středu. | Tôi đến ___ thứ Tư. | ve | v; na | Vào thứ mấy dùng v + cách 4: v pondělí, v sobotu. Nhưng „v“ đứng trước từ bắt đầu bằng v/f hoặc cụm phụ âm khó đọc (st-, čt-) thì thêm „e“ → ve středu, ve čtvrtek.
 Sedmý měsíc je ___. | Tháng thứ 7 là ___. | červenec | červen; srpen | červenec = 7.
 Šestý měsíc je ___. | Tháng thứ 6 là ___. | červen | červenec; květen | červen = 6.
 „Po–Pá“ znamená… | „Po–Pá“ nghĩa là… | pondělí až pátek | pondělí a pátek; pouze pátek | Po = pondělí, Pá = pátek.
