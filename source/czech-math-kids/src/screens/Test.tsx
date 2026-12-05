@@ -5,6 +5,7 @@ import { addMistake } from '../store/mistakes'
 import { AnswerReview } from '../components/AnswerReview'
 import { entitlements, recordAttempt, useStore, type State, type Student } from '../store/progress'
 import { findLesson } from '../content/exam'
+import { MAX_TRIES, PRACTICE_GOAL, dailyPlan, lessonToday } from '../engine/daily'
 import { LESSONS } from '../content/curriculum'
 import { fieldOk, shuffle } from '../engine/util'
 import { exKey, loadRecent, rememberQuestions } from '../engine/recent'
@@ -114,6 +115,13 @@ export function TestTab({ lesson, gradeLessons, student }: { lesson: Lesson; gra
         </div>
         {diff === 'expert' && <T bi={{ cs: 'Jen těžké úlohy a k tomu asi 40 % úloh navíc: úlohy jako u přijímaček na gymnázium nebo těžké úlohy z vyššího ročníku.', vi: 'Chỉ câu Khó, thêm khoảng 40 % câu thử thách: bài kiểu đề thi gymnázium (Toán lớp 4–9) hoặc câu Khó của lớp trên. Dành cho bé học giỏi.' }} className="mt-2 rounded-2xl bg-amber-50 p-3 text-sm" />}
       </div>
+
+      {(() => {
+        if (!dailyPlan(store, student).some((l) => l.id === lesson.id)) return null
+        const t = lessonToday(store, student.id, lesson.id)
+        if (t.done || t.tries < MAX_TRIES) return null
+        return <T bi={{ cs: `Dnes už jsi napsal(a) ${MAX_TRIES} testy z této lekce – další se do dnešního plánu nepočítají. Pro 100 % jdi do Procvičování a odpověz správně na ${Math.max(0, PRACTICE_GOAL - t.practice)} úloh (Střední/Těžký).`, vi: `Hôm nay con đã làm ${MAX_TRIES} bài kiểm tra bài này – làm thêm không cộng % nữa. Muốn đủ 100 %: vào Luyện tập, làm đúng thêm ${Math.max(0, PRACTICE_GOAL - t.practice)} câu mức Trung bình/Khó.` }} className="rounded-2xl border-2 border-amber-300 bg-amber-50 p-3 font-bold" />
+      })()}
 
       <Card>
         <T bi={{ cs: 'Písemná práce', vi: 'Bài kiểm tra' }} className="text-xl font-black" />

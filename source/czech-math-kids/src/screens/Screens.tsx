@@ -129,6 +129,16 @@ export function PickStudent({ onPick, onParent }: { onPick: (id: string) => void
 }
 
 // ---------- Kế hoạch hôm nay ----------
+// Gợi ý bước tiếp theo cho từng bài trong kế hoạch, để bé biết phải làm gì cho đủ 100 %
+export const nextStep = (t: ReturnType<typeof lessonToday>): string => {
+  if (t.done) return ''
+  const left = Math.max(0, PRACTICE_GOAL - t.practice)
+  if (t.tries >= MAX_TRIES && t.test >= PASS) return tx('Đã làm 2 bài kiểm tra. Muốn đủ 100 %: vào Luyện tập, làm đúng thêm {0} câu mức Trung bình/Khó.', left)
+  if (t.tries >= MAX_TRIES) return left ? tx('Đã hết 2 lượt kiểm tra hôm nay. Vào Luyện tập làm đúng thêm {0} câu mức Trung bình/Khó; mai kiểm tra lại.', left) : tx('Đã hết 2 lượt kiểm tra hôm nay, mai kiểm tra lại.')
+  if (t.test >= PASS) return tx('Vào Luyện tập làm đúng thêm {0} câu mức Trung bình/Khó – hoặc kiểm tra lại đạt từ {1} %.', left, MASTER * 100)
+  if (t.tries === 0) return t.practice >= PRACTICE_GOAL ? tx('Làm bài kiểm tra „Bài này“ mức Trung bình trở lên.') : tx('Luyện tập rồi làm bài kiểm tra „Bài này“ mức Trung bình trở lên.')
+  return tx('Kiểm tra chưa đạt {0} % – ôn lại rồi làm thêm 1 lần (còn {1} lượt).', PASS * 100, MAX_TRIES - t.tries)
+}
 function DailyPlan({ student, onLesson }: { student: Student; onLesson: (id: string) => void }) {
   const s = useStore()
   const plan = dailyPlan(s, student)
@@ -151,6 +161,7 @@ function DailyPlan({ student, onLesson }: { student: Student; onLesson: (id: str
               <span className="min-w-0 flex-1 leading-tight">
                 <span className="block truncate font-extrabold">{pick(l.title)}</span>
                 <span className="block text-sm font-bold opacity-90">{t.mastered ? `⭐ ${tx('giỏi, miễn luyện')}` : `✏️ ${Math.min(t.practice, PRACTICE_GOAL)}/${PRACTICE_GOAL}`} · 📝 {t.test >= PASS ? `✓ ${Math.round(t.test * 100)} %` : t.tries >= MAX_TRIES ? tx('hết lượt, mai thử lại') : t.test > 0 ? `${Math.round(t.test * 100)} % → ${PASS * 100} %` : tx('test chưa làm')}</span>
+                {(() => { const h = nextStep(t); return h ? <span className="mt-1 block rounded-lg bg-amber-300/90 px-2 py-0.5 text-sm font-extrabold text-ink">👉 {h}</span> : null })()}
               </span>
               <span className="text-xl">›</span>
             </button>
