@@ -482,6 +482,7 @@ function VoiceSettings() {
             <li>{tx("Tắt hẳn Safari (vuốt lên đóng app) rồi mở lại trang.")}</li>
           </ol>
           )}
+          {/Android|HarmonyOS|HUAWEI|HONOR/i.test(navigator.userAgent) && <Btn className="mt-3 w-full" onClick={() => say('Ahoj! Šest krát sedm je čtyřicet dva.')}>{tx("▶ Thử giọng")}</Btn>}
           <Btn tone="soft" className="mt-3 w-full" onClick={() => setList(listCzechVoices())}>{tx("🔄 Kiểm tra lại")}</Btn>
         </div>
       )}

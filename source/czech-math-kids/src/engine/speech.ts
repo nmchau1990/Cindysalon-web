@@ -91,7 +91,10 @@ try {
 let preferredURI = ''
 export const setPreferredVoice = (uri: string) => { preferredURI = uri }
 
-const isCzech = (v: SpeechSynthesisVoice) => v.lang.toLowerCase().replace('_', '-').startsWith('cs')
+// Android/Huawei có máy báo mã 3 chữ (ces, cze) hoặc chỉ ghi tên giọng
+const isCzech = (v: SpeechSynthesisVoice) => /^(cs|ces|cze)\b/i.test(v.lang.replace('_', '-')) || /čeština|czech|zdenek|zdeněk|radek|zuzana|iveta/i.test(v.name)
+// Android (kể cả Huawei/HarmonyOS): Chrome đọc bằng công cụ mặc định của máy, có khi không liệt kê giọng Séc
+export const isAndroid = () => typeof navigator !== 'undefined' && /Android|HarmonyOS|HUAWEI|HONOR/i.test(navigator.userAgent)
 
 // Chỉ trả về giọng tiếng Séc. Không bao giờ dùng giọng mặc định của máy (thường là tiếng Việt).
 export const listCzechVoices = () => {
@@ -126,7 +129,7 @@ export const speakCs = (text: string, lang: 'cs' | 'en' | 'de' = 'cs', onSilent?
   if (typeof speechSynthesis === 'undefined') return inAppBrowser() ? 'inapp' : 'unsupported'
   const voice = lang === 'en' ? englishVoice() : lang === 'de' ? germanVoice() : czechVoice()
   // máy không liệt kê giọng nào (hay gặp trong trình duyệt của app khác) → vẫn thử đọc theo mã ngôn ngữ
-  if (!voice && voices.length > 0) return inAppBrowser() ? 'inapp' : 'novoice'
+  if (!voice && voices.length > 0 && !(lang === 'cs' && isAndroid())) return inAppBrowser() ? 'inapp' : 'novoice'
   const u = new SpeechSynthesisUtterance(lang !== 'cs' ? text.replace(/\u00a0/g, ' ') : toSpoken(text))
   if (voice) { u.voice = voice; u.lang = voice.lang } else u.lang = lang === 'en' ? 'en-GB' : lang === 'de' ? 'de-DE' : 'cs-CZ'
   u.rate = 0.85
