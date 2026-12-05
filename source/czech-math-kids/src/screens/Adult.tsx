@@ -119,11 +119,6 @@ export function AdultHome({ student, onLesson, onExam, onWords, onProduce, onExt
     <div className="mx-auto max-w-3xl px-4 pb-14">
       <AdultPlan student={student} onWords={(m) => onWords(m)} onLesson={onLesson} />
       <WordsCard student={student} onStart={onWords} />
-      <button onClick={onExam} className="mt-4 flex w-full items-center gap-3 rounded-3xl bg-white p-4 text-left shadow">
-        <span className="grid size-12 place-items-center rounded-2xl bg-[var(--cl)] text-2xl">🎯</span>
-        <span className="flex-1"><span className="block text-lg font-black">Zkouška nanečisto</span><span className="block text-sm font-bold text-vi">Thi A1 · A2 (thường trú) · B1 (quốc tịch) · B2 · reálie</span></span>
-        <span className="text-2xl">›</span>
-      </button>
       <ToolsGrid student={student} onOpen={onExtra} onProduce={onProduce} />
       <div className="mt-5 grid grid-cols-4 gap-2 rounded-2xl bg-white p-1 shadow" role="tablist">
         {CEFRS.map((c) => (
@@ -167,6 +162,11 @@ export function AdultHome({ student, onLesson, onExam, onWords, onProduce, onExt
           </button>
         )}
       </div>
+      <button onClick={onExam} className="mt-6 flex w-full items-center gap-3 rounded-3xl bg-white p-4 text-left shadow">
+        <span className="grid size-12 place-items-center rounded-2xl bg-[var(--cl)] text-2xl">🎯</span>
+        <span className="flex-1"><span className="block text-lg font-black">Zkouška nanečisto</span><span className="block text-sm font-bold text-vi">Thi A1 · A2 (thường trú) · B1 (quốc tịch) · B2 · reálie</span></span>
+        <span className="text-2xl">›</span>
+      </button>
     </div>
   )
 }
