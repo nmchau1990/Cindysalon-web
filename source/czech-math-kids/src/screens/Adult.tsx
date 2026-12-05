@@ -110,13 +110,16 @@ export function AdultHome({ student, onLesson, onExam, onWords }: { student: Stu
   const [lv, setLv] = useState<Cefr>(() => CEFRS.find((c) => ADULT[c].some((l) => lessonStats(s, student.id, l.id).bestTest < 0.75)) ?? 'A1')
   const info = LEVEL_INFO[lv]
   const locked = lv !== 'A1' && !open
+  const a1 = mine(s, student.id).filter((a) => a.lessonId === adultExamLessonId('a1'))
+  const a1best = Math.max(0, ...a1.map((a) => Math.round((a.correct / a.total) * 100)))
+  const a1pass = a1best >= (ADULT_EXAMS.find((e) => e.id === 'a1')?.pass ?? 60)
   return (
     <div className="mx-auto max-w-3xl px-4 pb-14">
       <T big bi={{ cs: `Ahoj, ${student.name}!`, vi: 'Hôm nay học gì?' }} className="pt-2" />
       <WordsCard student={student} onStart={onWords} />
       <button onClick={onExam} className="mt-4 flex w-full items-center gap-3 rounded-3xl bg-white p-4 text-left shadow">
         <span className="grid size-12 place-items-center rounded-2xl bg-[var(--cl)] text-2xl">🎯</span>
-        <span className="flex-1"><span className="block text-lg font-black">Zkouška nanečisto</span><span className="block text-sm font-bold text-vi">Thi thử A2 (thường trú) · B1 (quốc tịch) · reálie{open ? '' : ' 🔒'}</span></span>
+        <span className="flex-1"><span className="block text-lg font-black">Zkouška nanečisto</span><span className="block text-sm font-bold text-vi">Thi A1 · A2 (thường trú) · B1 (quốc tịch) · reálie</span></span>
         <span className="text-2xl">›</span>
       </button>
       <div className="mt-5 grid grid-cols-3 gap-2 rounded-2xl bg-white p-1 shadow" role="tablist">
@@ -149,6 +152,17 @@ export function AdultHome({ student, onLesson, onExam, onWords }: { student: Stu
             </button>
           </div>)
         })}
+        {lv === 'A1' && (
+          <button onClick={onExam} className={`flex items-center gap-3 rounded-3xl p-4 text-left shadow ${a1pass ? 'bg-green-100' : 'bg-white ring-2 ring-[var(--c)]'}`}>
+            <span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-[var(--cl)] text-3xl">{a1pass ? '🏅' : '🎓'}</span>
+            <span className="min-w-0 flex-1">
+              <span className="block text-sm font-bold text-ink/50">Bài thi cuối A1</span>
+              <span className="block text-lg font-black leading-tight">{a1pass ? 'Đã qua A1 ✅' : 'Thi qua A1'}</span>
+              <span className="block text-[16px] leading-snug text-vi">{a1pass ? `Điểm tốt nhất ${a1best} % – có thể học tiếp A2.` : a1.length ? `Tốt nhất ${a1best} % – cần ≥ 60 % để qua.` : '25 câu, 30 phút, đạt ≥ 60 %. Làm khi đã học xong 15 bài.'}</span>
+            </span>
+            <span className="text-2xl">›</span>
+          </button>
+        )}
       </div>
     </div>
   )
@@ -361,8 +375,8 @@ export function AdultExamPage({ student }: { student: Student }) {
         <span className="grid size-16 shrink-0 place-items-center rounded-2xl bg-[var(--c)] text-4xl">🎯</span>
         <T big bi={{ cs: 'Zkouška nanečisto', vi: 'Thi thử' }} />
       </div>
-      {!open && <LockCard kind="adult" />}
       {ADULT_EXAMS.map((e) => {
+        const ok = open || !!e.free
         const tries = mine(s, student.id).filter((a) => a.lessonId === adultExamLessonId(e.id))
         const best = Math.max(0, ...tries.map((a) => Math.round((a.correct / a.total) * 100)))
         return (
@@ -376,14 +390,15 @@ export function AdultExamPage({ student }: { student: Student }) {
                 <p className="mt-1 text-sm font-bold">⏱ {e.min} phút · đạt ≥ {e.pass} %{tries.length ? ` · đã thi ${tries.length} lần, tốt nhất ${best} %` : ''}</p>
               </div>
             </div>
-            <Btn className="mt-3 w-full" disabled={!open} onClick={() => {
+            <Btn className="mt-3 w-full" disabled={!ok} onClick={() => {
               const qs = buildAdultExam(e.id, loadRecent(student.id))
               rememberQuestions(student.id, qs.map((q) => q.ex))
               setRun({ id: e.id, qs }); scrollTo(0, 0)
-            }}>{open ? '▶ Bắt đầu' : '🔒 Cần chủ app mở'}</Btn>
+            }}>{ok ? '▶ Bắt đầu' : '🔒 Cần chủ app mở'}</Btn>
           </Card>
         )
       })}
+      {!open && <LockCard kind="adult" />}
       <p className="px-2 text-sm text-ink/60">Đề tự soạn theo định dạng bài thi (không phải đề thật). Bài thi A2 đổi định dạng từ 11/4/2026 – xem bài mẫu chính thức trên cestina-pro-cizince.cz. Câu hỏi reálie thật lấy từ ngân hàng công khai của NPI ČR.</p>
     </div>
   )

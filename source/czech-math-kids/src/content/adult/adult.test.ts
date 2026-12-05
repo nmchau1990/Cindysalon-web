@@ -61,11 +61,12 @@ describe('Tiếng Séc người lớn', () => {
   })
 
   it('đề thi thử đủ câu, không trùng', () => {
-    for (const [id, n] of [['a2', 30], ['b1', 35], ['realie', 30]] as const) {
+    for (const [id, n] of [['a1', 25], ['a2', 30], ['b1', 35], ['realie', 30]] as const) {
       const qs = buildAdultExam(id)
       expect(qs.length).toBe(n)
       expect(new Set(qs.map((q) => q.ex.prompt.cs + (q.ex.speak?.text ?? ''))).size).toBe(n)
     }
+    expect(buildAdultExam('a1').every((q) => q.lesson.id.startsWith('cza1-'))).toBe(true)
     expect(buildAdultExam('realie').every((q) => !q.ex.skill.endsWith('-vocab') && !q.ex.skill.endsWith('-listen'))).toBe(true)
   })
 
