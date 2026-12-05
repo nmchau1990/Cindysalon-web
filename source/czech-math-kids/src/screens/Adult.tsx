@@ -10,6 +10,7 @@ import { Btn, Card, SpeakBtn, T } from '../components/ui'
 import { LockCard } from './Lock'
 import { TestRun } from './Test'
 import { WordsCard } from './Words'
+import { AdultPlan } from './AdultPlan'
 import { ToolsGrid, printCertificate, type ExtraView } from './AdultExtra'
 import { isCs } from '../i18n'
 
@@ -116,7 +117,7 @@ export function AdultHome({ student, onLesson, onExam, onWords, onProduce, onExt
   const a1pass = a1best >= (ADULT_EXAMS.find((e) => e.id === 'a1')?.pass ?? 60)
   return (
     <div className="mx-auto max-w-3xl px-4 pb-14">
-      <T big bi={{ cs: `Ahoj, ${student.name}!`, vi: 'Hôm nay học gì?' }} className="pt-2" />
+      <AdultPlan student={student} onWords={(m) => onWords(m)} onLesson={onLesson} />
       <WordsCard student={student} onStart={onWords} />
       <button onClick={onExam} className="mt-4 flex w-full items-center gap-3 rounded-3xl bg-white p-4 text-left shadow">
         <span className="grid size-12 place-items-center rounded-2xl bg-[var(--cl)] text-2xl">🎯</span>
