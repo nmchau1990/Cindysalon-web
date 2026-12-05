@@ -6,6 +6,15 @@ Cập nhật: 05/12/2026 · Project ID: EDU-001 (thuộc MASTER AI)
 
 Địa chỉ: https://cindysalon.at/hoc/ (thư mục /hoc trong repo nmchau1990/Cindysalon-web, GitHub Pages; Google được phép tìm thấy theo ý sếp)
 
+### Bản 2.8.0 (05/12/2026) – Từ mới hằng ngày theo mô hình app học ngoại ngữ (người lớn)
+- Thẻ „Mục tiêu hôm nay“ trên trang người lớn: chọn 5/10/15/20 từ mới/ngày, thanh tiến độ, chuỗi ngày học 🔥, số từ đã thuộc.
+- „📚 Học từ mới“: thẻ lật (từ Séc + hình + 🔊 tự đọc → nghĩa + câu ví dụ có 🔊) → kiểm tra ngay 2 dạng (nghĩa; nghe chọn từ), câu sai quay lại cuối lượt.
+- „🔁 Ôn tập“: lịch Leitner – hộp 1–6, ôn lại sau 1, 2, 4, 7, 15, 30 ngày; đúng thì lên hộp, sai về hộp 1. Câu hỏi ôn: nghĩa / Việt→Séc / nghe.
+- Kho từ: bảng từ của 57 bài theo thứ tự giáo trình (~1 300 từ) + từ bổ sung hằng ngày src/content/adult/daily/w-YYYY-MM-DD.ts. Câu ví dụ tự tìm trong mẫu câu/hội thoại/bài nghe của bài. A2–B1 chỉ khi gia đình được mở.
+- Lý thuyết bổ sung hằng ngày: src/content/adult/daily/t-YYYY-MM-DD.ts ({ 'mã-bài': [{cs, vi}] }), tự nối vào phần „Ngữ pháp & cách dùng“. Ngày 05/12: +3 ý cho cả 15 bài A1.
+- Máy chủ: bảng cmk_words (student_id, word, box, due, seen_at, updated_at; RLS theo gia đình; có trong sao lưu cmk_backup_dump). Trên máy lưu localStorage cmk-words-<sid>, đồng bộ khi mở trang người lớn.
+- Lượt học từ ghi vào cmk_attempts với lesson_id 'words:new' / 'words:review' (tính chuỗi ngày, hiện trong báo cáo).
+
 ### Bản 2.7.0 (05/12/2026) – Tiếng Séc người lớn: đủ chương trình A1–B1
 - Bám khung chính thức: sylabus khóa chuẩn bị thi A2 của NPI ČR (17 khối chủ đề + ngữ pháp) và 30 chủ đề của Databanka testových úloh z českých reálií.
 - 57 bài (~6 000 câu): A1 15 bài, A2 20 bài (thêm: số nhiều, cách 2, cách 7 + kde/kam, số thứ tự – ngày tháng – cách 5, mệnh lệnh – dịch vụ, cách 2 số nhiều – mua sắm, so sánh – đi lại, cách 3, đại từ – cơ quan, ngày lễ – lời chúc), B1 15 bài (thêm: bị động, động từ + giới từ, số đếm biến cách, lời nói gián tiếp, động từ chuyển động, y tế – an sinh, pháp luật – người tiêu dùng, CV – phỏng vấn) + 7 bài reálie theo 30 chủ đề (thay bài reálie cũ czb1-realie).

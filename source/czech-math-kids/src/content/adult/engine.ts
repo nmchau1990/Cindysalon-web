@@ -6,6 +6,7 @@
 import type { Bi, Exercise, Lesson, Level } from '../../types'
 import { pick, shuffle } from '../../engine/util'
 import { ENRICH } from './enrich'
+import { DAILY_THEORY } from './daily'
 
 export type Cefr = 'A1' | 'A2' | 'B1'
 export const CEFRS: Cefr[] = ['A1', 'A2', 'B1']
@@ -119,7 +120,7 @@ export const adultLesson = (m: AdultMeta, text: string): Lesson & { cefr: Cefr; 
   return {
     id: m.id, grade: 0, subject: 'adult', cefr: m.cefr, data: d, icon: m.icon, title: m.title,
     rvp: `CEFR ${m.cefr} – Referenční popis češtiny (zkouška pro trvalý pobyt / občanství)`,
-    theory: m.theory, examples: [], terms: d.words.slice(0, 12).map(([cs, vi]) => ({ cs, vi })), parentTip: m.tip,
+    theory: [...m.theory, ...(DAILY_THEORY[m.id] ?? [])], examples: [], terms: d.words.slice(0, 12).map(([cs, vi]) => ({ cs, vi })), parentTip: m.tip,
     remember: m.remember, phrases: m.phrases, mistakes: m.mistakes,
     gen(level, rnd) {
       const r = rnd()

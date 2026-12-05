@@ -1,6 +1,6 @@
 // Khu „Tiếng Séc cho người lớn“ (A1–B1): hồ sơ người lớn, trang chủ theo trình độ, bài học, thi thử.
 // Dành cho người Việt nên chữ giao diện viết thẳng tiếng Việt (khu này ẩn khi app chạy giao diện tiếng Séc).
-import { useState, type FormEvent } from 'react'
+import { useEffect, useState, type FormEvent } from 'react'
 import type { Level } from '../types'
 import { ADULT, ADULT_EXAMS, CEFRS, LEVEL_INFO, adultExamLessonId, adultFree, buildAdultExam, isRealie, type AdultExamId, type AdultLessonT, type Cefr } from '../content/adult'
 import { MAX_ADULTS, adults, entitlements, lessonStats, mine, setState, stars, streak, useStore, type Student } from '../store/progress'
@@ -9,6 +9,7 @@ import { exKey, loadRecent, rememberQuestions } from '../engine/recent'
 import { Btn, Card, SpeakBtn, T } from '../components/ui'
 import { LockCard } from './Lock'
 import { TestRun } from './Test'
+import { WordsCard } from './Words'
 import { isCs } from '../i18n'
 
 const ADULT_AVATARS = ['🧑', '👩', '👨', '👵', '👴', '🌸', '🌿', '⭐']
@@ -102,15 +103,17 @@ export function AdultForm({ onDone }: { onDone?: () => void }) {
 }
 
 // ---------- Trang chủ người lớn ----------
-export function AdultHome({ student, onLesson, onExam }: { student: Student; onLesson: (lid: string) => void; onExam: () => void }) {
+export function AdultHome({ student, onLesson, onExam, onWords }: { student: Student; onLesson: (lid: string) => void; onExam: () => void; onWords: (mode: 'new' | 'review', extra?: number) => void }) {
   const s = useStore()
   const open = entitlements(s).adult
+  useEffect(() => { scrollTo(0, 0) }, [])
   const [lv, setLv] = useState<Cefr>(() => CEFRS.find((c) => ADULT[c].some((l) => lessonStats(s, student.id, l.id).bestTest < 0.75)) ?? 'A1')
   const info = LEVEL_INFO[lv]
   const locked = lv !== 'A1' && !open
   return (
     <div className="mx-auto max-w-3xl px-4 pb-14">
       <T big bi={{ cs: `Ahoj, ${student.name}!`, vi: 'Hôm nay học gì?' }} className="pt-2" />
+      <WordsCard student={student} onStart={onWords} />
       <button onClick={onExam} className="mt-4 flex w-full items-center gap-3 rounded-3xl bg-white p-4 text-left shadow">
         <span className="grid size-12 place-items-center rounded-2xl bg-[var(--cl)] text-2xl">🎯</span>
         <span className="flex-1"><span className="block text-lg font-black">Zkouška nanečisto</span><span className="block text-sm font-bold text-vi">Thi thử A2 (thường trú) · B1 (quốc tịch) · reálie{open ? '' : ' 🔒'}</span></span>

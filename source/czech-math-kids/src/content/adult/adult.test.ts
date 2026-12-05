@@ -2,6 +2,8 @@
 import { describe, expect, it } from 'vitest'
 import { ADULT, ADULT_LESSONS, adultCount, buildAdultExam, CEFRS } from './index'
 import { seeded } from '../../engine/util'
+import { WORD_BANK } from './words'
+import { DAILY_WORDS, DAILY_THEORY } from './daily'
 
 describe('Tiếng Séc người lớn', () => {
   it('có đủ 3 trình độ, id không trùng, đúng tiền tố', () => {
@@ -65,5 +67,14 @@ describe('Tiếng Séc người lớn', () => {
       expect(new Set(qs.map((q) => q.ex.prompt.cs + (q.ex.speak?.text ?? ''))).size).toBe(n)
     }
     expect(buildAdultExam('realie').every((q) => !q.ex.skill.endsWith('-vocab') && !q.ex.skill.endsWith('-listen'))).toBe(true)
+  })
+
+  it('kho từ mới hằng ngày: không trùng, đủ nghĩa, bài lý thuyết bổ sung có thật', () => {
+    expect(WORD_BANK.length).toBeGreaterThan(1000)
+    expect(new Set(WORD_BANK.map((w) => w.cs.toLowerCase())).size).toBe(WORD_BANK.length)
+    for (const w of WORD_BANK) expect(w.cs && w.vi, w.cs).toBeTruthy()
+    for (const ws of Object.values(DAILY_WORDS)) for (const w of ws) { expect(w.cs && w.vi, w.cs).toBeTruthy(); if (w.ex) expect(w.ex.cs && w.ex.vi, w.cs).toBeTruthy() }
+    const ids = new Set(ADULT_LESSONS.map((l) => l.id))
+    for (const [id, bs] of Object.entries(DAILY_THEORY)) { expect(ids.has(id), id).toBe(true); for (const b of bs) expect(b.cs && b.vi, id).toBeTruthy() }
   })
 })
