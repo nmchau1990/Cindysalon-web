@@ -1,7 +1,7 @@
 // Luyện viết + luyện nói (người lớn). Tự so với bài mẫu (miễn phí) hoặc nhờ AI chấm
 // (Edge Function cmk-ai-grade, giữ khóa trên máy chủ, giới hạn 5 lượt/người/ngày).
 import { useEffect, useRef, useState } from 'react'
-import { CEFRS, type Cefr } from '../content/adult'
+import { CEFRS, levelFree, type Cefr } from '../content/adult'
 import { SPEAK_TASKS, WRITE_TASKS, countWords, writeLocked, type SpeakTask, type WriteTask } from '../content/adult/produce'
 import { entitlements, mine, recordAttempt, useStore, type Student } from '../store/progress'
 import { sb } from '../store/cloud'
@@ -44,10 +44,10 @@ export function ProducePage({ student, kind }: { student: Student; kind: Produce
       </p>
       <div className="grid grid-cols-4 gap-2 rounded-2xl bg-white p-1 shadow" role="tablist">
         {CEFRS.map((c) => (
-          <button key={c} role="tab" aria-selected={lv === c} onClick={() => setLv(c)} className={`rounded-xl py-2 text-lg font-black ${lv === c ? 'bg-[var(--c)] text-white' : ''}`}>{c}{c !== 'A1' && !open ? ' 🔒' : ''}</button>
+          <button key={c} role="tab" aria-selected={lv === c} onClick={() => setLv(c)} className={`rounded-xl py-2 text-lg font-black ${lv === c ? 'bg-[var(--c)] text-white' : ''}`}>{c}{!levelFree(c) && !open ? ' 🔒' : ''}</button>
         ))}
       </div>
-      {lv !== 'A1' && !open && <LockCard kind="adult" compact />}
+      {!levelFree(lv) && !open && <LockCard kind="adult" compact />}
       {list.map((t, i) => {
         const title = 'title' in t ? t.title : { cs: t.q.cs, vi: t.q.vi }
         const icon = 'icon' in t ? t.icon : t.kind === 'sit' ? '🎭' : '❓'
@@ -59,7 +59,7 @@ export function ProducePage({ student, kind }: { student: Student; kind: Produce
               <span className="block text-lg font-black leading-tight">{title.cs}</span>
               <span className="block text-[15px] leading-snug text-vi">{title.vi}</span>
             </span>
-            <span className="text-sm font-bold">{lv !== 'A1' && !open ? '🔒' : done.has(attemptId(kind, t.id)) ? '✅' : ''}</span>
+            <span className="text-sm font-bold">{!levelFree(lv) && !open ? '🔒' : done.has(attemptId(kind, t.id)) ? '✅' : ''}</span>
           </button>
         )
       })}

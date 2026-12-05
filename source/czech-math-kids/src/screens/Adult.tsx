@@ -2,7 +2,7 @@
 // Dành cho người Việt nên chữ giao diện viết thẳng tiếng Việt (khu này ẩn khi app chạy giao diện tiếng Séc).
 import { useEffect, useState, type FormEvent } from 'react'
 import type { Level } from '../types'
-import { ADULT, ADULT_EXAMS, CEFRS, LEVEL_INFO, adultExamLessonId, adultFree, buildAdultExam, isRealie, type AdultExamId, type AdultLessonT, type Cefr } from '../content/adult'
+import { ADULT, ADULT_EXAMS, CEFRS, LEVEL_INFO, adultExamLessonId, adultFree, buildAdultExam, levelFree, isRealie, type AdultExamId, type AdultLessonT, type Cefr } from '../content/adult'
 import { MAX_ADULTS, adults, entitlements, lessonStats, mine, setState, stars, streak, useStore, type Student } from '../store/progress'
 import { addStudent, viError } from '../store/cloud'
 import { exKey, loadRecent, rememberQuestions } from '../engine/recent'
@@ -94,7 +94,7 @@ export function AdultForm({ onDone }: { onDone?: () => void }) {
           <input inputMode="numeric" maxLength={4} value={pin} onChange={(e) => setPin(e.target.value.replace(/\D/g, ''))} className="h-12 w-32 rounded-xl border-2 border-ink/15 px-3 text-center text-base font-bold tracking-widest focus:border-[var(--c)] focus:outline-none" />
         </label>
       )}
-      <p className="text-sm text-ink/60">Hồ sơ người lớn không tính vào số bé của gia đình. Mức A1 dùng miễn phí; A2, B1 và thi thử cần chủ app mở.</p>
+      <p className="text-sm text-ink/60">Hồ sơ người lớn không tính vào số bé của gia đình. Bài học A1 và A2 miễn phí; B1, B2 và thi thử A2–B2 cần chủ app mở.</p>
       {err && <p className="font-bold text-rose-700">{err}</p>}
       <div className="grid grid-cols-2 gap-2">
         {onDone && <Btn tone="soft" onClick={onDone}>Huỷ</Btn>}
@@ -111,7 +111,7 @@ export function AdultHome({ student, onLesson, onExam, onWords, onProduce, onExt
   useEffect(() => { scrollTo(0, 0) }, [])
   const [lv, setLv] = useState<Cefr>(() => startLv ?? CEFRS.find((c) => ADULT[c].some((l) => lessonStats(s, student.id, l.id).bestTest < 0.75)) ?? 'A1')
   const info = LEVEL_INFO[lv]
-  const locked = lv !== 'A1' && !open
+  const locked = !levelFree(lv) && !open
   const a1 = mine(s, student.id).filter((a) => a.lessonId === adultExamLessonId('a1'))
   const a1best = Math.max(0, ...a1.map((a) => Math.round((a.correct / a.total) * 100)))
   const a1pass = a1best >= (ADULT_EXAMS.find((e) => e.id === 'a1')?.pass ?? 60)
@@ -129,7 +129,7 @@ export function AdultHome({ student, onLesson, onExam, onWords, onProduce, onExt
         {CEFRS.map((c) => (
           <button key={c} role="tab" aria-selected={lv === c} onClick={() => setLv(c)} className={`rounded-xl px-1 py-2 text-center ${lv === c ? 'bg-[var(--c)] text-white' : ''}`}>
             <span className="block text-xl font-black">{LEVEL_INFO[c].icon} {c}</span>
-            <span className="block text-xs font-bold leading-tight opacity-80">{LEVEL_INFO[c].vi}{c !== 'A1' && !open ? ' 🔒' : ''}</span>
+            <span className="block text-xs font-bold leading-tight opacity-80">{LEVEL_INFO[c].vi}{!levelFree(c) && !open ? ' 🔒' : ''}</span>
           </button>
         ))}
       </div>

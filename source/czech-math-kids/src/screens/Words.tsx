@@ -1,13 +1,14 @@
 // „Từ mới hôm nay“ và „Ôn tập“ theo mô hình các app học ngoại ngữ: thẻ lật có giọng đọc →
 // kiểm tra ngay (nghĩa, nghe chọn từ) → từ sai quay lại cuối lượt → ôn theo lịch Leitner.
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { levelFree } from '../content/adult'
 import { WORD_BANK, bankWord, type BankWord } from '../content/adult/words'
 import { entitlements, recordAttempt, streak, useStore, type Student } from '../store/progress'
 import { book, dailyGoal, dueWords, learnWords, newToday, reviewWords, setDailyGoal, syncWords, useWords } from '../store/words'
 import { Btn, Card, SpeakBtn, say } from '../components/ui'
 import { shuffle } from '../engine/util'
 
-const allowed = (adult: boolean) => WORD_BANK.filter((w) => w.level === 'A1' || adult)
+const allowed = (adult: boolean) => WORD_BANK.filter((w) => levelFree(w.level) || adult)
 
 // ---------- Thẻ trên trang chủ người lớn ----------
 export function WordsCard({ student, onStart }: { student: Student; onStart: (mode: 'new' | 'review', extra?: number) => void }) {

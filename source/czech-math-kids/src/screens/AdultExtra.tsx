@@ -2,7 +2,7 @@
 // ôn lỗi sai, kiểm tra trình độ, sổ tay ngữ pháp, luyện phát âm, thi nói với AI, chứng nhận.
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { Exercise, Lesson } from '../types'
-import { ADULT, CEFRS, LEVEL_INFO, isRealie, type Cefr } from '../content/adult'
+import { ADULT, CEFRS, LEVEL_INFO, isRealie, levelFree, type Cefr } from '../content/adult'
 import { entitlements, recordAttempt, useStore, type Student } from '../store/progress'
 import { loadMistakes, type Mistake } from '../store/mistakes'
 import { sb } from '../store/cloud'
@@ -13,7 +13,7 @@ import { AI_ERR, AiBox, AiLock, recCtor, type AiResult, type Rec } from './Produ
 import { LockCard } from './Lock'
 
 export type ExtraView = 'mistakes' | 'place' | 'grammar' | 'pron' | 'chat'
-const levelOpen = (c: Cefr, open: boolean) => c === 'A1' || open
+const levelOpen = (c: Cefr, open: boolean) => levelFree(c) || open
 
 // ---------- ô công cụ trên trang chủ người lớn ----------
 export function useMistakeCount(sid: string) {

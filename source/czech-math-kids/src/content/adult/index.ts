@@ -33,7 +33,10 @@ export const LEVEL_INFO: Record<Cefr, { icon: string; cs: string; vi: string; no
 }
 
 // Mức A1 mở cho mọi người; A2, B1 và thi thử cần chủ app duyệt (quyền „adult“)
-export const adultFree = (lid: string) => lid.startsWith('cza1-')
+// Mức học miễn phí cho mọi gia đình (05/12/2026: mở thêm A2 để học; thi thử A2–B2 vẫn cần chủ app mở)
+export const FREE_LEVELS: Cefr[] = ['A1', 'A2']
+export const levelFree = (c: Cefr) => FREE_LEVELS.includes(c)
+export const adultFree = (lid: string) => /^cza[12]-/.test(lid)
 
 export type AdultExamId = 'a1' | 'a2' | 'b1' | 'b2' | 'realie'
 type Q = { ex: Exercise; lesson: Lesson; points?: number }

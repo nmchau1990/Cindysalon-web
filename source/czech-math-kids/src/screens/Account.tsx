@@ -63,7 +63,7 @@ export function Welcome() {
           <li>{tx("Điểm số đồng bộ giữa điện thoại, iPad và máy tính.")}</li>
           <li>{tx("Mỗi gia đình chỉ thấy dữ liệu của nhà mình.")}</li>
           <li>{tx("Mỗi tài khoản gia đình dùng cho 1 bé, lớp 1–5. Thêm bé, mở lớp 6–9 và phần ôn thi gymnázium cần chủ app duyệt (gửi yêu cầu ngay trong app).")}</li>
-          {!isCs() && <li>Tiếng Séc người lớn: mỗi gia đình tối đa 4 người lớn, mức A1 miễn phí; A2–B2, đề thi thử và AI chấm cần chủ app mở.</li>}
+          {!isCs() && <li>Tiếng Séc người lớn: mỗi gia đình tối đa 4 người lớn, bài học A1 và A2 miễn phí (thi thử A1 cũng miễn phí); B1–B2, đề thi thử A2–B2 và AI chấm cần chủ app mở.</li>}
           <li>{tx("Người quản lý app có thể xem số liệu học tập (tên gọi, lớp, điểm) để hỗ trợ và cải thiện bài học – không sửa, không chia sẻ cho ai.")}</li>
         </ul>
         <button onClick={() => setState((x) => ({ ...x, overlay: 'privacy' }))} className="mt-3 font-bold text-[var(--cd)] underline">{tx("🔐 Chính sách quyền riêng tư · Ochrana osobních údajů")}</button>

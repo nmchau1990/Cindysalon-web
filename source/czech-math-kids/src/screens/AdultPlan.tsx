@@ -2,7 +2,7 @@
 // 1) từ mới đủ mục tiêu, 2) ôn hết từ đến hạn, 3) bài học hôm nay: luyện 10 câu đúng (TB/Khó) + kiểm tra ≥ 75 %.
 // Bài hôm nay = bài tiếp theo chưa vững (chọn theo kết quả TRƯỚC hôm nay, không đổi giữa ngày).
 import { useState } from 'react'
-import { ADULT, CEFRS, isRealie, type Cefr } from '../content/adult'
+import { ADULT, CEFRS, isRealie, levelFree, type Cefr } from '../content/adult'
 import { entitlements, mine, useStore, type Student } from '../store/progress'
 import { book, dailyGoal, dueWords, newToday, today, useWords } from '../store/words'
 import { MAX_TRIES, PASS, PRACTICE_GOAL, lessonToday, startOfDay } from '../engine/daily'
@@ -12,7 +12,7 @@ export const adultTodayLesson = (s: ReturnType<typeof useStore>, st: Student) =>
   const open = entitlements(s).adult
   const before = mine(s, st.id).filter((a) => a.at < t0 && a.mode === 'test' && a.total >= 10)
   const best = (id: string) => Math.max(0, ...before.filter((a) => a.lessonId === id).map((a) => a.correct / a.total))
-  const levels: Cefr[] = CEFRS.filter((c) => c === 'A1' || open)
+  const levels: Cefr[] = CEFRS.filter((c) => levelFree(c) || open)
   for (const c of levels) { const l = ADULT[c].filter((x) => !isRealie(x.id)).find((x) => best(x.id) < PASS); if (l) return l }
   return ADULT[levels[levels.length - 1]][0]
 }
