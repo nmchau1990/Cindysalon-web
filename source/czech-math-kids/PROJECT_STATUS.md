@@ -14,6 +14,7 @@ Cập nhật: 05/12/2026 · Project ID: EDU-001 (thuộc MASTER AI)
 - Lý thuyết bổ sung hằng ngày: src/content/adult/daily/t-YYYY-MM-DD.ts ({ 'mã-bài': [{cs, vi}] }), tự nối vào phần „Ngữ pháp & cách dùng“. Ngày 05/12: +3 ý cho cả 15 bài A1.
 - Máy chủ: bảng cmk_words (student_id, word, box, due, seen_at, updated_at; RLS theo gia đình; có trong sao lưu cmk_backup_dump). Trên máy lưu localStorage cmk-words-<sid>, đồng bộ khi mở trang người lớn.
 - Lượt học từ ghi vào cmk_attempts với lesson_id 'words:new' / 'words:review' (tính chuỗi ngày, hiện trong báo cáo).
+- Scheduled task „Czech Kids – tiếng Séc người lớn: từ mới + lý thuyết hằng ngày“ (trig_0128owT5L9Zx5QP75hjoZcDf, 02:43 giờ Praha): mỗi ngày +10 từ A1/A2/B1 có câu ví dụ, +3 ý lý thuyết cho 3 bài ít nhất; ngừng thêm lý thuyết khi mọi bài ≥ 12 ý bổ sung.
 
 ### Bản 2.7.0 (05/12/2026) – Tiếng Séc người lớn: đủ chương trình A1–B1
 - Bám khung chính thức: sylabus khóa chuẩn bị thi A2 của NPI ČR (17 khối chủ đề + ngữ pháp) và 30 chủ đề của Databanka testových úloh z českých reálií.
