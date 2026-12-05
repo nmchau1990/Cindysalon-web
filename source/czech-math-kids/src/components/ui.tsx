@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from 'react'
+import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
 import { speakCs } from '../engine/speech'
 import type { Bi, Visual } from '../types'
 import { useStore } from '../store/progress'
@@ -43,8 +43,11 @@ export function VoiceNotice() {
 }
 
 // Chữ song ngữ: tiếng Séc to, tiếng Việt nhỏ bên dưới (bật/tắt trong cài đặt)
+// Ẩn tiếng Việt tạm thời (bài kiểm tra / thi thử tiếng Séc của người lớn khi chưa nộp)
+export const HideVi = createContext(false)
+
 export function T({ bi, big, className = '' }: { bi: Bi; big?: boolean; className?: string }) {
-  const { showVi } = useStore()
+  const showVi = useStore().showVi && !useContext(HideVi)
   return (
     <span className={`block ${className}`}>
       <span className={`block whitespace-pre-line ${big ? 'text-2xl sm:text-3xl font-extrabold leading-tight' : ''}`}>{bi.cs}</span>
@@ -226,7 +229,7 @@ export const CHOICE_CLS = {
 
 // Đoạn văn đọc hiểu: chữ Séc to, bấm 🔊 để nghe, bản dịch tiếng Việt hiện khi bật CZ+VI
 function Passage({ v }: { v: Extract<Visual, { type: 'text' }> }) {
-  const { showVi } = useStore()
+  const showVi = useStore().showVi && !useContext(HideVi)
   return (
     <div className="rounded-2xl border-2 border-[var(--c)] bg-[var(--cl)] p-4 text-left">
       <div className="flex items-center gap-2">

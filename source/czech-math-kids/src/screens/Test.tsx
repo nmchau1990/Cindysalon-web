@@ -10,7 +10,7 @@ import { exKey, loadRecent, rememberQuestions } from '../engine/recent'
 import { clearActiveTest, saveActiveTest } from '../engine/activeTest'
 import { GRADE_TABLE, TEST_LENGTHS, znamka } from '../engine/grade'
 import { ReportBtn } from './Report'
-import { Btn, CHOICE_CLS, Card, SpeakBtn, T, VisualView, choiceLen } from '../components/ui'
+import { Btn, CHOICE_CLS, Card, HideVi, SpeakBtn, T, VisualView, choiceLen } from '../components/ui'
 import { isCs, tx } from '../i18n'
 
 type Q = { ex: Exercise; lesson: Lesson; points?: number }
@@ -236,6 +236,7 @@ export function TestRun({ qs, min, scope, diff, lesson, student, onNew, exam, re
   const set = (k: number, j: number, v: string) => !done && setVals((all) => all.map((row, i) => (i !== k ? row : row.map((x, jj) => (jj === j ? v : x)))))
 
   return (
+    <HideVi.Provider value={student.grade === 0 && !done}>
     <div ref={top} className={`grid gap-4 ${done ? '' : 'pb-24'}`}>
       {!done ? (
         <div className="fixed inset-x-3 bottom-[calc(env(safe-area-inset-bottom)+10px)] z-40 mx-auto flex max-w-3xl items-center gap-3 overflow-hidden rounded-2xl p-3 text-white shadow-2xl transition-colors duration-1000"
@@ -327,5 +328,6 @@ export function TestRun({ qs, min, scope, diff, lesson, student, onNew, exam, re
         </div>
       )}
     </div>
+    </HideVi.Provider>
   )
 }

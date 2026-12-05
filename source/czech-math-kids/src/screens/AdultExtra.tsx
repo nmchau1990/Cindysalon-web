@@ -7,7 +7,7 @@ import { entitlements, recordAttempt, useStore, type Student } from '../store/pr
 import { loadMistakes, type Mistake } from '../store/mistakes'
 import { sb } from '../store/cloud'
 import { shuffle } from '../engine/util'
-import { Btn, Card, SpeakBtn, VisualView, say } from '../components/ui'
+import { Btn, Card, HideVi, SpeakBtn, VisualView, say } from '../components/ui'
 import { Practice } from './Practice'
 import { AI_ERR, AiBox, AiLock, recCtor, type AiResult, type Rec } from './Produce'
 import { LockCard } from './Lock'
@@ -140,10 +140,10 @@ export function PlacementTest({ student, onGo }: { student: Student; onGo: (lv: 
       <div className="flex gap-1">{CEFRS.map((c, k) => <div key={c} className={`h-2 flex-1 rounded-full ${k < lvI ? 'bg-green-500' : k === lvI ? 'bg-[var(--c)]' : 'bg-ink/10'}`} />)}</div>
       <Card>
         <div className="flex items-start gap-2">
-          <div className="flex-1 text-xl font-black leading-snug">{q.ex.prompt.cs}<span className="mt-1 block text-[16px] font-bold text-vi">{q.ex.prompt.vi}</span></div>
+          <div className="flex-1 text-xl font-black leading-snug">{q.ex.prompt.cs}</div>
           {q.ex.speak && <SpeakBtn text={q.ex.speak.text} />}
         </div>
-        {q.ex.visual && <div className="mt-3"><VisualView v={q.ex.visual} /></div>}
+        {q.ex.visual && <div className="mt-3"><HideVi.Provider value><VisualView v={q.ex.visual} /></HideVi.Provider></div>}
         <div className="mt-4 grid gap-2">
           {q.ex.choices!.map((c) => (
             <button key={c} onClick={() => setPick(c)} className={`min-h-12 rounded-2xl border-2 p-3 text-left text-[18px] font-bold ${pick === c ? 'border-[var(--c)] bg-[var(--cl)]' : 'border-ink/10 bg-white'}`}>{c}</button>
