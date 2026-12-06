@@ -22,6 +22,16 @@ Cập nhật: 05/12/2026 · Project ID: EDU-001 (thuộc MASTER AI)
 - AI chấm: Edge Function cmk-ai-grade v5 nhận thêm `lang` ('en'/'de'), tiếng Séc giữ nguyên.
 - Kiểm thử: 836 test đạt (lang.test.ts mới), e2e /home/claude/scripts/e2e_lang.py: mọi bài Anh/Đức mở đủ tab, kiểm tra, 7 công cụ, từ mới, 4 đề thi thử → 0 lỗi trang.
 
+### Bản 3.0.1 – 3.1.4 (05/12/2026) – hoàn thiện phần người lớn
+- Trang chào: giới thiệu thêm phần ôn thi tiếng Séc cho bố mẹ (A1–B2, thường trú A2, quốc tịch B1 + reálie, AI chấm).
+- Bài kiểm tra/thi thử người lớn: ẩn tiếng Việt tới khi nộp bài (context HideVi trong ui.tsx). Luyện tập: ẩn tiếng Việt khi đang làm, hiện sau khi trả lời (ForceVi + HideVi theo phase).
+- Bài nghe: dòng `# listen` có 7 cột (thêm bản dịch bài nghe); Exercise có transcript/answerVi.
+- Ô đáp án kiểu British Council (src/components/AnswerReview.tsx): ❓ câu hỏi + dịch, câu đã điền đáp án ✔/✘ + dịch, 🎧 bài nghe + dịch, nghĩa đáp án/đáp án đã chọn, quy tắc ngữ pháp liên quan (không gắn quy tắc cho câu nghe/đọc hiểu).
+- Loa im: trình duyệt trong Messenger/Zalo/Facebook → banner hướng dẫn mở bằng Chrome/Safari; báo khi máy không phát tiếng (src/engine/speech.ts).
+- Thanh thử thách hằng ngày cho người lớn (src/screens/AdultPlan.tsx): từ mới + ôn tập + bài hôm nay.
+- Bài học A2 miễn phí cho mọi gia đình (FREE_LEVELS A1, A2); thi thử A2–B2 vẫn khóa (guard máy chủ cmk_guard_a2_free).
+- Bố cục trang người lớn: ô chọn A1–B2 trên cùng (bấm thì cuộn tới danh sách bài) → thử thách hôm nay → từ mới → công cụ → bài học → thi thử.
+
 ### Bản 3.0.0 (05/12/2026) – Trình độ B2 + tính năng kiểu app ngoại ngữ lớn + kiểm thử toàn bộ
 - B2 (src/content/adult/b2.ts): 10 bài ≥ 100 câu (phân từ, điều kiện quá khứ, cấu tạo từ, từ nối, văn phong hành chính, thành ngữ, luật lao động, báo chí–chính trị–EU, môi trường–khoa học, kinh tế–tài chính), mỗi bài có bảng, hội thoại, bài đọc. Thi thử B2 40 câu/60 phút (adexam:b2). Viết B2 6 đề, nói B2 12 câu. Khóa theo allow_adult (guard máy chủ thêm czb2-, all:adult:b2, adwrite/adspeak b2).
 - Theo Duolingo/Busuu/Babbel: 🩹 Ôn lỗi sai (src/store/mistakes.ts – câu sai trong luyện/kiểm tra/thi thử tự vào sổ, đúng 2 lần liên tiếp thì ra), 🧭 Kiểm tra trình độ thích ứng (6 câu/mức, ≥ 4 đúng thì lên mức; lessonId adplace), 📘 Sổ tay ngữ pháp (mọi quy tắc + bảng, tìm kiếm), 👄 Luyện phát âm (đọc câu mẫu, nhận giọng nói, tô đỏ từ chưa đúng; adpron), 🤖 Thi nói với AI (giám khảo AI hỏi 4 câu theo chủ đề rồi chấm cả buổi; Edge Function mode 'chat', 1 buổi = 1 lượt AI, tối đa 8 lượt hội thoại/40 phút, hàm cmk_ai_turn chỉ service_role), 🏅 Chứng nhận in được khi đạt đề thi thử.
