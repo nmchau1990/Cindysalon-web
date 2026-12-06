@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import { schedule, starsFor, TempoSession, topMistakes, WaitSession } from './scoring'
-import { seq, BEGINNER, SONGS } from '../content/beginner'
+import { seq } from '../content/beginner'
+import { COURSES } from '../content/courses'
+import { SONGS } from '../content/songs'
+import { CHORD_TONES } from '../audio/backing'
 import { HIGHEST, LOWEST } from '../audio/notes'
 
 describe('WaitSession', () => {
@@ -68,6 +71,41 @@ describe('TempoSession', () => {
   })
 })
 
+describe('hợp âm', () => {
+  const C = { midi: 60, beats: 2, chord: [60, 64, 67] }
+  it('chờ: bấm đủ 3 nốt (mọi quãng tám) trong 1,2 giây → đúng', () => {
+    const s = new WaitSession([C, C])
+    expect(s.push(60, 0)).toBe('partial')
+    expect(s.push(76, 100)).toBe('partial') // E5 cũng được
+    expect(s.push(55, 200)).toBe('correct') // G3
+    expect(s.push(60, 1000)).toBe('partial')
+    expect(s.push(64, 3000)).toBe('partial') // C đã quá hạn
+    expect(s.push(67, 3100)).toBe('partial')
+    expect(s.push(60, 3200)).toBe('correct')
+    expect(s.result().accuracy).toBe(100)
+  })
+  it('chờ: nốt ngoài hợp âm → sai; micro báo cả hợp âm → đúng', () => {
+    const s = new WaitSession([C])
+    expect(s.push(62, 0)).toBe('wrong')
+    expect(s.pushChord()).toBe('correct')
+    expect(s.result().wrong).toBe(1)
+  })
+  it('theo nhịp: hợp âm tính giờ theo nốt đầu tiên', () => {
+    const s = new TempoSession([C, { midi: 62, beats: 1 }], 60)
+    expect(s.push(60, 20).partial).toBe(true)
+    expect(s.push(64, 60).partial).toBe(true)
+    const r = s.push(67, 90)
+    expect(r.hit).toBe('perfect')
+    expect(r.offset).toBe(20)
+    expect(s.pushChord([0, 4, 7], 2000).hit).toBeNull()
+  })
+  it('theo nhịp: micro báo hợp âm', () => {
+    const s = new TempoSession([C], 60)
+    expect(s.pushChord([7, 0, 4], 100).hit).toBe('perfect')
+    expect(s.result().accuracy).toBe(100)
+  })
+})
+
 describe('tiện ích', () => {
   it('sao theo %', () => {
     expect([95, 90, 80, 75, 60, 50, 49].map(starsFor)).toEqual([3, 3, 2, 2, 1, 1, 0])
@@ -77,28 +115,44 @@ describe('tiện ích', () => {
   })
 })
 
-describe('nội dung khóa học', () => {
-  it('mỗi bài có id riêng, có bước chơi, nốt nằm trong 88 phím, đủ 4 ngôn ngữ', () => {
+describe('nội dung', () => {
+  const steps = [...COURSES.flatMap(c => c.lessons.flatMap(l => l.steps)), ...SONGS.flatMap(s => [s.right, ...(s.left ? [s.left] : [])])]
+  it('id bài không trùng, mỗi bài có bước luyện, đủ tiếng Việt + Séc', () => {
     const ids = new Set<string>()
-    for (const l of BEGINNER.lessons) {
-      expect(ids.has(l.id)).toBe(false)
+    for (const c of COURSES) for (const l of c.lessons) {
+      expect(ids.has(l.id), l.id).toBe(false)
       ids.add(l.id)
-      expect(l.steps.some(s => s.kind === 'play')).toBe(true)
-      for (const s of l.steps) {
-        for (const k of ['vi', 'en', 'de', 'cs'] as const) expect(s.title[k].length).toBeGreaterThan(0)
-        if (s.kind === 'play') {
-          expect(s.notes.length).toBeGreaterThan(0)
-          s.notes.forEach(n => { expect(n.midi).toBeGreaterThanOrEqual(LOWEST); expect(n.midi).toBeLessThanOrEqual(HIGHEST); expect(n.beats).toBeGreaterThan(0) })
-          if (s.tempoOnly) expect(s.bpm).toBeGreaterThan(0)
-        }
-      }
+      expect(l.steps.some(s => s.kind !== 'info')).toBe(true)
+      for (const k of ['vi', 'cs'] as const) { expect(l.title[k].length).toBeGreaterThan(0); for (const s of l.steps) expect(s.title[k].length, l.id).toBeGreaterThan(0) }
     }
   })
-  it('bài hát: tổng phách hợp lý (bội của nửa phách)', () => {
-    for (const s of SONGS) {
-      const total = s.right.notes.reduce((a, n) => a + n.beats, 0)
-      expect(total * 2).toBe(Math.round(total * 2))
-      expect(s.right.bpm).toBeGreaterThan(0)
+  it('nốt nằm trong 88 phím; hợp âm hợp lệ', () => {
+    for (const s of steps) if (s.kind === 'play') s.notes.forEach(n => {
+      expect(n.midi).toBeGreaterThanOrEqual(LOWEST); expect(n.midi).toBeLessThanOrEqual(HIGHEST); expect(n.beats).toBeGreaterThan(0)
+      if (n.chord) { expect(n.chord.length).toBeGreaterThanOrEqual(3); expect(n.chord).toContain(n.midi) }
+    })
+  })
+  it('nhạc đệm dài đúng bằng giai điệu, tên hợp âm có trong bảng', () => {
+    for (const s of steps) if (s.kind === 'play' && s.backing) {
+      const a = s.notes.reduce((x, n) => x + n.beats, 0), b = s.backing.reduce((x, c) => x + c.beats, 0)
+      expect(b, s.title.vi).toBeCloseTo(a, 5)
+      s.backing.forEach(c => expect(c.name === '-' || c.name in CHORD_TONES, c.name).toBe(true))
     }
+  })
+  it('bài hát: tổng phách chia hết cho nhịp (cho phép 1 phách đảo)', () => {
+    for (const s of SONGS) {
+      const total = s.right.notes.reduce((x, n) => x + n.beats, 0)
+      const m = s.right.meter ?? 4
+      expect([0, 1].includes(Math.round(total * 4) / 4 % m), `${s.id} ${total}`).toBe(true)
+    }
+  })
+  it('chia đoạn tăng dần và trong phạm vi', () => {
+    for (const s of steps) if (s.kind === 'play' && s.sections) {
+      let prev = 0
+      for (const i of s.sections) { expect(i).toBeGreaterThan(prev); expect(i).toBeLessThan(s.notes.length); prev = i }
+    }
+  })
+  it('câu đố có đáp án hợp lệ', () => {
+    for (const s of steps) if (s.kind === 'quiz') for (const q of s.questions) { expect(q.answer).toBeGreaterThanOrEqual(0); expect(q.answer).toBeLessThan(q.options.length) }
   })
 })

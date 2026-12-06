@@ -2,6 +2,7 @@
 import { memo, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { HIGHEST, isBlack, LOWEST, noteName, type NoteNaming } from '../audio/notes'
 import { emitNote, onNote, playTone } from '../audio/engine'
+import { noteColor } from './kid'
 
 export type KeyMark = 'target' | 'hint'
 export type KeyFlash = 'good' | 'bad'
@@ -21,12 +22,14 @@ interface Props {
   visibleWhites?: number
   /** phản hồi từ bên ngoài: nốt → màu (tự tắt sau 450 ms) */
   flash?: { midi: number; kind: KeyFlash; id: number } | null
+  /** tô phím cần đánh theo màu nốt (chế độ trẻ em) */
+  colorize?: boolean
 }
 
 const WHITE_COUNT = (() => { let n = 0; for (let m = LOWEST; m <= HIGHEST; m++) if (!isBlack(m)) n++; return n })()
 const whiteIndex = (midi: number) => { let n = 0; for (let m = LOWEST; m < midi; m++) if (!isBlack(m)) n++; return n }
 
-export const Piano = memo(function Piano({ focus = [48, 84], marks, fingers, showNames = true, naming = 'letter', interactive = true, height = 150, visibleWhites, flash }: Props) {
+export const Piano = memo(function Piano({ focus = [48, 84], marks, fingers, showNames = true, naming = 'letter', interactive = true, height = 150, visibleWhites, flash, colorize = false }: Props) {
   const wrap = useRef<HTMLDivElement>(null)
   const [width, setWidth] = useState(360)
   const [pressed, setPressed] = useState<Set<number>>(new Set())
@@ -88,7 +91,7 @@ export const Piano = memo(function Piano({ focus = [48, 84], marks, fingers, sho
     const finger = fingers?.get(m)
     const left = black ? whiteIndex(m) * ww - bw / 2 : whiteIndex(m) * ww
     const bg = fl === 'good' ? '#22c55e' : fl === 'bad' ? '#ef4444'
-      : mark === 'target' ? (black ? '#6d4aff' : '#b9a8ff') : mark === 'hint' ? (black ? '#8b74ff' : '#e4dcff')
+      : mark === 'target' ? (colorize ? noteColor(m) : black ? '#6d4aff' : '#b9a8ff') : mark === 'hint' ? (black ? '#8b74ff' : '#e4dcff')
       : black ? (isPressed ? '#3b3561' : '#1d1b2e') : (isPressed ? '#e9e6f5' : '#ffffff')
     const label = showNames && !black && (ww >= 30 || m % 12 === 0)
     keys.push(

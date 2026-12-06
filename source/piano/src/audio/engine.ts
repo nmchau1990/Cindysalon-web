@@ -1,6 +1,7 @@
 // Động cơ âm thanh: micro → NoteDetector, Web MIDI, tiếng đàn tổng hợp, và "bus" nốt chung.
 // Mọi nguồn (chuột/cảm ứng, bàn phím máy tính, MIDI, micro) đều đi qua emitNote().
-import { DEFAULT_DETECTOR, NoteDetector } from './pitch'
+import { DEFAULT_DETECTOR, NoteDetector, rms } from './pitch'
+import { ChordWatcher } from './chord'
 import { midiToFreq } from './notes'
 
 export type NoteSource = 'screen' | 'keyboard' | 'midi' | 'mic'
@@ -8,6 +9,12 @@ export interface NoteEvent { midi: number; source: NoteSource; time: number }
 type Listener = (e: NoteEvent) => void
 
 const listeners = new Set<Listener>()
+// Hợp âm nhận qua micro (chỉ chạy khi bài đang chờ hợp âm)
+const chordWatcher = new ChordWatcher()
+const chordListeners = new Set<(pcs: number[]) => void>()
+let chordTarget: number[] | null = null
+export function setChordTarget(pcs: number[] | null) { chordTarget = pcs; chordWatcher.setTarget(pcs) }
+export function onChord(fn: (pcs: number[]) => void) { chordListeners.add(fn); return () => { chordListeners.delete(fn) } }
 export function onNote(fn: Listener) { listeners.add(fn); return () => { listeners.delete(fn) } }
 export function emitNote(midi: number, source: NoteSource) {
   const e = { midi, source, time: performance.now() }
@@ -26,9 +33,9 @@ export function audioCtx(): AudioContext {
 let master: GainNode | null = null
 // Nốt app vừa tự phát ra → micro bỏ qua (tránh tự nghe tiếng loa của chính mình)
 const selfPlayed = new Map<number, number>()
-export function playTone(midi: number, duration = 0.9, velocity = 0.8) {
+export function playTone(midi: number, duration = 0.9, velocity = 0.8, exactOnly = false) {
   const ac = audioCtx()
-  selfPlayed.set(midi, performance.now() + (duration + 0.6) * 1000)
+  selfPlayed.set(exactOnly ? -1000 - midi : midi, performance.now() + (duration + 0.6) * 1000)
   if (!master) { master = ac.createGain(); master.gain.value = 0.35; master.connect(ac.destination) }
   const t = ac.currentTime
   const f = midiToFreq(midi)
@@ -62,11 +69,13 @@ let micStream: MediaStream | null = null
 let micTimer: number | null = null
 let detector = new NoteDetector()
 let micLevelCb: ((rms: number) => void) | null = null
+let minRms = DEFAULT_DETECTOR.minRms
 export function onMicLevel(cb: ((rms: number) => void) | null) { micLevelCb = cb }
 export function setMicSensitivity(level: number) {
   // level 1 (ít nhạy) … 5 (rất nhạy) → ngưỡng âm lượng
   const map = [0.04, 0.025, 0.012, 0.007, 0.004]
-  detector.setSensitivity(map[Math.max(0, Math.min(4, level - 1))] ?? DEFAULT_DETECTOR.minRms)
+  minRms = map[Math.max(0, Math.min(4, level - 1))] ?? DEFAULT_DETECTOR.minRms
+  detector.setSensitivity(minRms)
 }
 
 export async function startMic(): Promise<MicState> {
@@ -85,8 +94,13 @@ export async function startMic(): Promise<MicState> {
   const an = ac.createAnalyser()
   an.fftSize = 2048
   src.connect(an)
+  const big = ac.createAnalyser()
+  big.fftSize = 8192
+  src.connect(big)
   const buf = new Float32Array(an.fftSize)
+  const bigBuf = new Float32Array(big.fftSize)
   detector = new NoteDetector()
+  detector.setSensitivity(minRms)
   // ~43 khung/giây (mỗi 23 ms), cửa sổ 2048 mẫu chồng lên nhau
   micTimer = window.setInterval(() => {
     an.getFloatTimeDomainData(buf)
@@ -95,9 +109,13 @@ export async function startMic(): Promise<MicState> {
       for (let i = 0; i < buf.length; i += 4) s += buf[i] * buf[i]
       micLevelCb(Math.sqrt(s / (buf.length / 4)))
     }
+    if (chordTarget) {
+      big.getFloatTimeDomainData(bigBuf)
+      if (chordWatcher.push(bigBuf, ac.sampleRate, rms(buf), minRms)) { const pcs = chordTarget; chordListeners.forEach(l => l(pcs)) }
+    }
     const midi = detector.push(buf, ac.sampleRate)
     if (midi !== null) {
-      const until = Math.max(selfPlayed.get(midi) ?? 0, selfPlayed.get(midi - 12) ?? 0, selfPlayed.get(midi + 12) ?? 0)
+      const until = Math.max(selfPlayed.get(midi) ?? 0, selfPlayed.get(midi - 12) ?? 0, selfPlayed.get(midi + 12) ?? 0, selfPlayed.get(-1000 - midi) ?? 0)
       if (performance.now() > until) emitNote(midi, 'mic')
     }
   }, 23)

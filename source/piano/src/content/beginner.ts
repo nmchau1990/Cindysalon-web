@@ -1,14 +1,14 @@
 // Khóa "Piano từ số 0" – nội dung tự soạn. Giai điệu dùng đều là nhạc dân gian / cổ điển thuộc phạm vi công cộng.
 import { T4 as t } from '../i18n'
 import { parseNote } from '../audio/notes'
-import type { Course, NoteItem, PlayStep, Song } from './types'
+import type { Course, NoteItem, PlayStep } from './types'
 
 /** 'E4:1 D4:1 C4:2' → danh sách nốt. Có thể ghi ngón: 'C4:1/1' (nốt:phách/ngón) */
 export function seq(s: string, hand: 'R' | 'L' = 'R'): NoteItem[] {
   return s.trim().split(/\s+/).map(tok => {
     const [note, rest = '1'] = tok.split(':')
     const [beats, finger] = rest.split('/')
-    return { midi: parseNote(note), beats: Number(beats), hand, finger: finger ? Number(finger) : undefined }
+    return { midi: parseNote(note), beats: Number(beats), hand, finger: finger ? Number(finger) : undefined, ...(/^[A-G]b/.test(note) ? { flat: true } : {}) }
   })
 }
 const C = (oct: number) => parseNote('C' + oct)
@@ -25,7 +25,7 @@ const LH_FRERE = seq('C3:1 D3:1 E3:1 C3:1 C3:1 D3:1 E3:1 C3:1 E3:1 F3:1 G3:2 E3:
 const play = (title: ReturnType<typeof t>, notes: NoteItem[], extra: Partial<PlayStep> = {}): PlayStep => ({ kind: 'play', title, notes, ...extra })
 
 export const BEGINNER: Course = {
-  id: 'beginner',
+  id: 'beginner', icon: '🌱', color: '#6d4aff',
   title: t('Piano từ số 0', 'Piano from zero', 'Klavier ab null', 'Klavír od nuly'),
   summary: t('11 bài: tìm phím, 5 ngón tay, đọc nốt, nhịp, tay trái, bài hát đầu tiên.', '11 lessons: finding keys, five fingers, reading notes, rhythm, left hand, first songs.', '11 Lektionen: Tasten finden, fünf Finger, Noten lesen, Rhythmus, linke Hand, erste Lieder.', '11 lekcí: hledání kláves, pět prstů, čtení not, rytmus, levá ruka, první písně.'),
   lessons: [
@@ -174,21 +174,5 @@ export const BEGINNER: Course = {
   ],
 }
 
-// ---------- Thư viện bài hát (bản miễn phí) ----------
-const song = (id: string, title: ReturnType<typeof t>, composer: ReturnType<typeof t>, difficulty: Song['difficulty'], minutes: number, category: Song['category'], notes: NoteItem[], bpm: number, left?: NoteItem[]): Song => ({
-  id, title, composer, difficulty, minutes, category,
-  right: play(title, notes, { bpm, showStaff: true }),
-  left: left ? play(title, left, { bpm, showStaff: true, clef: 'bass' }) : undefined,
-})
-const PD = (vi: string, en: string, de: string, cs: string) => t(vi, en, de, cs)
-export const SONGS: Song[] = [
-  song('hot-cross-buns', t('Hot Cross Buns', 'Hot Cross Buns', 'Hot Cross Buns', 'Hot Cross Buns'), PD('Dân ca Anh', 'English folk', 'Englisches Volkslied', 'Anglická lidová'), 1, 5, 'beginner', HOT_CROSS_BUNS, 80),
-  song('mary', t('Mary Had a Little Lamb', 'Mary Had a Little Lamb', 'Mary Had a Little Lamb', 'Mary Had a Little Lamb'), PD('Dân ca Mỹ', 'American folk', 'Amerikanisches Volkslied', 'Americká lidová'), 1, 10, 'children', MARY, 90),
-  song('frere-jacques', t('Frère Jacques', 'Frère Jacques', 'Bruder Jakob', 'Bratře Kubo'), PD('Dân ca Pháp', 'French folk', 'Französisches Volkslied', 'Francouzská lidová'), 1, 10, 'children', FRERE, 90, LH_FRERE),
-  song('ode-to-joy', t('Ode to Joy', 'Ode to Joy', 'Ode an die Freude', 'Óda na radost'), PD('L. v. Beethoven (1824)', 'L. v. Beethoven (1824)', 'L. v. Beethoven (1824)', 'L. v. Beethoven (1824)'), 2, 15, 'classical', ODE, 90),
-  song('twinkle', t('Twinkle Twinkle Little Star', 'Twinkle Twinkle Little Star', 'Morgen kommt der Weihnachtsmann', 'Twinkle Twinkle Little Star'), PD('Dân ca Pháp thế kỷ 18', '18th-century French folk', 'Französisches Volkslied, 18. Jh.', 'Francouzská lidová, 18. stol.'), 2, 15, 'children', TWINKLE, 90),
-]
-
-export const COURSES: Course[] = [BEGINNER]
-export const ALL_LESSONS = BEGINNER.lessons
-export { C }
+export const MELODIES = { HOT_CROSS_BUNS, MARY, ODE, TWINKLE, FRERE, LH_FRERE }
+export { play, C }

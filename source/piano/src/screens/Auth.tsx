@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { LANGS, setLang, tr, UI, useLang, T4 as t } from '../i18n'
+import { LANGS, setLang, tr, UI, useLang, V, T4 as t } from '../i18n'
 import { niceError, resetPassword, signIn, signUp, startGuest } from '../store/cloud'
 import { Piano } from '../components/Piano'
 import { APP_NAME } from '../config'
@@ -17,6 +17,8 @@ export function LangPicker() {
 }
 
 const FEATURES = [
+  { icon: '🧒', title: V('Làm cho trẻ em', 'Pro děti'), body: V('Bản đồ phiêu lưu, nốt màu, linh vật mèo Klavi, sticker, nhiệm vụ hằng ngày. Mỗi bé một hồ sơ riêng.', 'Mapa dobrodružství, barevné noty, kočka Klavi, samolepky, denní úkoly. Každé dítě má svůj profil.') },
+  { icon: '🤖', title: V('Thầy AI', 'AI učitel'), body: V('Xem lỗi bé hay mắc, giải thích và giao bài luyện riêng.', 'Najde časté chyby, vysvětlí je a dá cvičení na míru.') },
   { icon: '🎤', title: t('Nghe đàn thật', 'Listens to your real piano', 'Hört dein echtes Klavier', 'Poslouchá skutečný klavír'), body: t('Micro nhận nốt bạn đánh trên piano cơ, piano điện hay organ.', 'The mic recognises notes on acoustic, digital pianos and keyboards.', 'Das Mikro erkennt Töne auf Akustik-, Digitalpiano und Keyboard.', 'Mikrofon pozná tóny na akustickém i digitálním klavíru a klávesách.') },
   { icon: '✅', title: t('Sửa lỗi ngay', 'Instant feedback', 'Sofortiges Feedback', 'Okamžitá zpětná vazba'), body: t('Đúng/sai từng nốt, chấm nhịp, sao và % chính xác.', 'Right/wrong per note, timing, stars and accuracy.', 'Richtig/falsch pro Ton, Timing, Sterne und Genauigkeit.', 'Správně/špatně u každého tónu, rytmus, hvězdy a přesnost.') },
   { icon: '🎹', title: t('Đàn MIDI', 'MIDI keyboards', 'MIDI-Keyboards', 'MIDI klávesy'), body: t('Cắm đàn MIDI để nhận nốt chính xác tuyệt đối (Chrome/Edge).', 'Plug in a MIDI keyboard for perfect accuracy (Chrome/Edge).', 'MIDI-Keyboard anschließen für perfekte Erkennung (Chrome/Edge).', 'Připojte MIDI klávesy pro dokonalou přesnost (Chrome/Edge).') },
@@ -50,11 +52,7 @@ export function Landing({ onAuth }: { onAuth: (m: 'login' | 'signup') => void })
           </div>
         ))}
       </section>
-      <section className="mt-8 rounded-3xl bg-[#1d1b3a] p-5 text-white">
-        <div className="font-black">{tr(UI.plansTitle)}</div>
-        <p className="mt-1 text-sm font-semibold text-white/80">✓ {tr(UI.planFree)}</p>
-        <p className="text-sm font-semibold text-white/60">⏳ {tr(UI.planPremium)}</p>
-      </section>
+      <p className="mt-8 text-center text-xs font-bold text-[#8a86a3]">{tr(V('Tài khoản dành cho bố mẹ. Trong một tài khoản tạo được nhiều hồ sơ cho các bé.', 'Účet je pro rodiče. V jednom účtu můžete mít více dětí.'))}</p>
     </div>
   )
 }
@@ -64,7 +62,6 @@ export function AuthScreen({ initial, onBack }: { initial: 'login' | 'signup'; o
   const [mode, setMode] = useState<'login' | 'signup' | 'forgot'>(initial)
   const [email, setEmail] = useState('')
   const [pw, setPw] = useState('')
-  const [name, setName] = useState('')
   const [busy, setBusy] = useState(false)
   const [err, setErr] = useState<string | null>(null)
   const [info, setInfo] = useState<string | null>(null)
@@ -76,7 +73,7 @@ export function AuthScreen({ initial, onBack }: { initial: 'login' | 'signup'; o
       if (mode === 'login') await signIn(email.trim(), pw)
       else if (mode === 'signup') {
         if (pw.length < 8) throw new Error('Password should be at least 8')
-        const r = await signUp(email.trim(), pw, name.trim())
+        const r = await signUp(email.trim(), pw)
         if (r.needsConfirm) setInfo(tr(t('Đã gửi email xác nhận. Mở email rồi bấm link để kích hoạt tài khoản.', 'Confirmation email sent. Open it and click the link to activate your account.', 'Bestätigungs-E-Mail gesendet. Öffne sie und klicke auf den Link.', 'Potvrzovací e-mail odeslán. Otevřete jej a klikněte na odkaz.')))
       } else { await resetPassword(email.trim()); setInfo(tr(UI.resetSent)) }
     } catch (x) { setErr(niceError(x)) } finally { setBusy(false) }
@@ -90,14 +87,12 @@ export function AuthScreen({ initial, onBack }: { initial: 'login' | 'signup'; o
       </div>
       <h1 className="mt-6 text-2xl font-black">{mode === 'signup' ? tr(UI.signup) : mode === 'login' ? tr(UI.login) : tr(UI.forgot)}</h1>
       <form onSubmit={submit} className="mt-4 space-y-3">
-        {mode === 'signup' && <input className="field" placeholder={tr(UI.name)} value={name} onChange={e => setName(e.target.value)} maxLength={60} />}
         <input className="field" type="email" required autoComplete="email" placeholder={tr(UI.email)} value={email} onChange={e => setEmail(e.target.value)} />
         {mode !== 'forgot' && <input className="field" type="password" required minLength={mode === 'signup' ? 8 : 1} autoComplete={mode === 'signup' ? 'new-password' : 'current-password'} placeholder={tr(UI.password)} value={pw} onChange={e => setPw(e.target.value)} />}
         {err && <p className="text-sm font-bold text-red-600">{err}</p>}
         {info && <p className="text-sm font-bold text-emerald-700">{info}</p>}
         <button type="submit" disabled={busy} className="btn-primary w-full">{busy ? '…' : mode === 'signup' ? tr(UI.signup) : mode === 'login' ? tr(UI.login) : tr(UI.next)}</button>
       </form>
-      <button type="button" disabled className="mt-3 w-full cursor-not-allowed rounded-2xl bg-white px-4 py-3 text-sm font-bold text-[#8a86a3] ring-1 ring-black/10">G&nbsp; {tr(UI.google)}</button>
       <div className="mt-4 space-y-2 text-center text-sm font-bold text-[#6d4aff]">
         {mode !== 'login' && <button type="button" className="block w-full" onClick={() => setMode('login')}>{tr(UI.haveAccount)}</button>}
         {mode !== 'signup' && <button type="button" className="block w-full" onClick={() => setMode('signup')}>{tr(UI.noAccount)}</button>}

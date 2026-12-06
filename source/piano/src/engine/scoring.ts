@@ -18,6 +18,10 @@ export interface StepResult {
 export const starsFor = (acc: number): 0 | 1 | 2 | 3 => (acc >= 90 ? 3 : acc >= 75 ? 2 : acc >= 50 ? 1 : 0)
 export const matches = (expected: number, played: number, anyOctave = false) =>
   anyOctave ? pc(expected) === pc(played) : expected === played
+/** các cao độ (0–11) của hợp âm */
+export const chordPcs = (n: NoteItem) => [...new Set((n.chord ?? []).map(pc))]
+/** khoảng thời gian tối đa giữa các nốt của 1 hợp âm khi bấm từng phím (màn hình/MIDI) */
+export const CHORD_WINDOW_MS = 1200
 
 // ---------- Chế độ Chờ nốt đúng ----------
 export class WaitSession {
@@ -29,14 +33,34 @@ export class WaitSession {
   constructor(notes: NoteItem[], anyOctave = false) { this.notes = notes; this.anyOctave = anyOctave }
   get done() { return this.index >= this.notes.length }
   get expected() { return this.notes[this.index]?.midi }
-  /** trả 'correct' | 'wrong' | 'ignored' (đã xong) */
-  push(midi: number): 'correct' | 'wrong' | 'ignored' {
+  private got = new Map<number, number>() // cao độ → thời điểm (cho hợp âm)
+  /** trả 'correct' | 'partial' (đúng 1 nốt của hợp âm) | 'wrong' | 'ignored' (đã xong) */
+  push(midi: number, t = 0): 'correct' | 'partial' | 'wrong' | 'ignored' {
     if (this.done) return 'ignored'
-    const exp = this.notes[this.index].midi
+    const item = this.notes[this.index]
+    const exp = item.midi
+    if (item.chord) {
+      const pcs = chordPcs(item)
+      if (pcs.includes(pc(midi))) {
+        for (const [k, at] of this.got) if (t - at > CHORD_WINDOW_MS) this.got.delete(k)
+        this.got.set(pc(midi), t)
+        if (pcs.every(p => this.got.has(p))) { this.got.clear(); this.index++; return 'correct' }
+        return 'partial'
+      }
+      this.got.clear()
+      this.wrong++
+      this.mistakes.push({ expected: exp, played: midi, index: this.index, kind: 'wrong' })
+      return 'wrong'
+    }
     if (matches(exp, midi, this.anyOctave)) { this.index++; return 'correct' }
     this.wrong++
     this.mistakes.push({ expected: exp, played: midi, index: this.index, kind: 'wrong' })
     return 'wrong'
+  }
+  /** micro nhận cả hợp âm đang chờ */
+  pushChord(): 'correct' | 'ignored' {
+    if (this.done || !this.notes[this.index].chord) return 'ignored'
+    this.got.clear(); this.index++; return 'correct'
   }
   result(): StepResult {
     const n = this.notes.length
@@ -74,14 +98,28 @@ export class TempoSession {
     this.hits = notes.map(() => null)
     this.offsets = notes.map(() => null)
   }
-  /** t = ms kể từ phách 1 (đã trừ độ trễ micro) */
-  push(midi: number, t: number): { index: number; hit: Hit | null; offset: number } {
+  private partial = new Map<number, { pcs: Set<number>; first: number }>()
+  private fits(i: number, midi: number) {
+    const n = this.timed[i]
+    return n.chord ? chordPcs(n).includes(pc(midi)) : matches(n.midi, midi, this.anyOctave)
+  }
+  /** t = ms kể từ phách 1 (đã trừ độ trễ micro). partial = đúng 1 nốt của hợp âm, chờ đủ */
+  push(midi: number, t: number): { index: number; hit: Hit | null; offset: number; partial?: boolean } {
     // tìm nốt chưa đánh gần nhất trong cửa sổ GOOD
     let best = -1, bestD = Infinity
     for (let i = 0; i < this.timed.length; i++) {
       if (this.hits[i]) continue
       const d = t - this.timed[i].at
-      if (Math.abs(d) <= GOOD_MS && Math.abs(d) < Math.abs(bestD) && matches(this.timed[i].midi, midi, this.anyOctave)) { best = i; bestD = d }
+      const win = this.timed[i].chord ? GOOD_MS + 150 : GOOD_MS
+      if (Math.abs(d) <= win && Math.abs(d) < Math.abs(bestD) && this.fits(i, midi)) { best = i; bestD = d }
+    }
+    if (best >= 0 && this.timed[best].chord) {
+      const pcs = chordPcs(this.timed[best])
+      const p = this.partial.get(best) ?? { pcs: new Set<number>(), first: bestD }
+      p.pcs.add(pc(midi))
+      this.partial.set(best, p)
+      if (!pcs.every(x => p.pcs.has(x))) return { index: best, hit: null, offset: 0, partial: true }
+      bestD = p.first
     }
     if (best >= 0) {
       const hit: Hit = Math.abs(bestD) <= PERFECT_MS ? 'perfect' : 'good'
@@ -94,6 +132,22 @@ export class TempoSession {
     const near = this.nearestIndex(t)
     this.mistakes.push({ expected: this.timed[near]?.midi ?? -1, played: midi, index: near, kind: 'wrong' })
     return { index: near, hit: null, offset: 0 }
+  }
+  /** micro nhận đủ hợp âm (pcs) tại thời điểm t */
+  pushChord(pcs: number[], t: number): { index: number; hit: Hit | null; offset: number } {
+    for (let i = 0; i < this.timed.length; i++) {
+      const n = this.timed[i]
+      if (this.hits[i] || !n.chord) continue
+      const d = t - n.at
+      const want = chordPcs(n)
+      if (Math.abs(d) <= GOOD_MS + 150 && want.length === pcs.length && want.every(x => pcs.includes(x))) {
+        const hit: Hit = Math.abs(d) <= PERFECT_MS + 60 ? 'perfect' : 'good'
+        this.hits[i] = hit
+        this.offsets[i] = Math.round(d)
+        return { index: i, hit, offset: Math.round(d) }
+      }
+    }
+    return { index: -1, hit: null, offset: 0 }
   }
   nearestIndex(t: number) {
     let best = 0, bestD = Infinity

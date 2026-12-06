@@ -1,12 +1,10 @@
-// 4 ngôn ngữ: Việt, Anh, Đức, Séc. Văn bản nội dung dùng kiểu T = {vi, en, de, cs}.
+// 2 ngôn ngữ: Việt và Séc (app cho các bé học ở Séc + bố mẹ người Việt). Văn bản dùng kiểu T = {vi, cs}.
 import { useSyncExternalStore } from 'react'
 
-export type Lang = 'vi' | 'en' | 'de' | 'cs'
+export type Lang = 'vi' | 'cs'
 export type T = Record<Lang, string>
 export const LANGS: { id: Lang; label: string; flag: string }[] = [
   { id: 'vi', label: 'Tiếng Việt', flag: '🇻🇳' },
-  { id: 'en', label: 'English', flag: '🇬🇧' },
-  { id: 'de', label: 'Deutsch', flag: '🇩🇪' },
   { id: 'cs', label: 'Čeština', flag: '🇨🇿' },
 ]
 
@@ -14,11 +12,10 @@ const KEY = 'pno-lang'
 function initial(): Lang {
   try {
     const s = localStorage.getItem(KEY) as Lang | null
-    if (s && LANGS.some(l => l.id === s)) return s
-    const nav = (navigator.language || 'en').slice(0, 2)
-    if (nav === 'vi' || nav === 'de' || nav === 'cs') return nav
+    if (s === 'vi' || s === 'cs') return s
+    if ((navigator.language || '').startsWith('cs')) return 'cs'
   } catch { /* trình duyệt chặn bộ nhớ */ }
-  return 'en'
+  return 'vi'
 }
 let lang: Lang = typeof window === 'undefined' ? 'vi' : initial()
 const subs = new Set<() => void>()
@@ -35,11 +32,13 @@ export function useLang(): Lang {
 
 /** Lấy chữ theo ngôn ngữ hiện tại; {0} {1} được thay bằng tham số */
 export function tr(t: T, ...args: (string | number)[]): string {
-  let s = t[lang] || t.en
+  let s = t[lang] || t.vi
   args.forEach((a, i) => { s = s.replace(`{${i}}`, String(a)) })
   return s
 }
-const t = (vi: string, en: string, de: string, cs: string): T => ({ vi, en, de, cs })
+// t(vi, en, de, cs): dạng cũ, chỉ giữ vi + cs. V(vi, cs): dạng mới.
+const t = (vi: string, _en: string, _de: string, cs: string): T => ({ vi, cs })
+export const V = (vi: string, cs: string): T => ({ vi, cs })
 export { t as T4 }
 
 // ---------- Chữ giao diện ----------

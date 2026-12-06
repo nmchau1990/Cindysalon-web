@@ -45,7 +45,7 @@ export function Staff({ notes, clef = 'treble', states = [], cursorBeat = null, 
     if (el && focusX) el.scrollTo({ left: Math.max(0, focusX - el.clientWidth / 3), behavior: cursorBeat != null ? 'auto' : 'smooth' })
   }, [focusX, cursorBeat])
 
-  const yOf = (midi: number) => bottomY - (diatonic(midi) - BOTTOM[clef]) * (SP / 2)
+  const yOf = (midi: number, flat = false) => bottomY - (diatonic(midi) + (flat && isBlack(midi) ? 1 : 0) - BOTTOM[clef]) * (SP / 2)
   const H = 112
 
   return (
@@ -55,7 +55,7 @@ export function Staff({ notes, clef = 'treble', states = [], cursorBeat = null, 
         <text x={12} y={clef === 'treble' ? bottomY + 6 : top + 22} fontSize={clef === 'treble' ? 52 : 34} fill="#1d1b3a" fontFamily="'Noto Music','Apple Symbols','Segoe UI Symbol',serif">{clef === 'treble' ? '𝄞' : '𝄢'}</text>
         {cursorBeat != null && <line x1={beatX(cursorBeat)} x2={beatX(cursorBeat)} y1={8} y2={H - 8} stroke="#6d4aff" strokeWidth={3} strokeLinecap="round" opacity={0.75} />}
         {notes.map((n, i) => {
-          const y = yOf(n.midi)
+          const y = yOf(n.midi, n.flat)
           const cx = xs[i]
           const st = states[i]
           const color = st === 'ok' ? '#16a34a' : st === 'bad' ? '#ef4444' : st === 'current' ? '#6d4aff' : '#1d1b3a'
@@ -70,8 +70,14 @@ export function Staff({ notes, clef = 'treble', states = [], cursorBeat = null, 
             <g key={i}>
               {st === 'current' && <rect x={cx - 13} y={6} width={26} height={H - 12} rx={8} fill="#6d4aff" opacity={0.08} />}
               {ledgers.map(ly => <line key={ly} x1={cx - 11} x2={cx + 11} y1={ly} y2={ly} stroke="#9a96b3" />)}
-              {isBlack(n.midi) && <text x={cx - 20} y={y + 5} fontSize={15} fill={color}>♯</text>}
-              <ellipse cx={cx} cy={y} rx={6.6} ry={4.8} transform={`rotate(-20 ${cx} ${y})`} fill={hollow ? '#fff' : color} stroke={color} strokeWidth={hollow ? 2 : 1} />
+              {isBlack(n.midi) && <text x={cx - 20} y={y + 5} fontSize={15} fill={color}>{n.flat ? '♭' : '♯'}</text>}
+              {(n.chord ?? [n.midi]).map(cm => { const yy = yOf(cm, n.flat && cm === n.midi); const lg: number[] = []; for (let ly = bottomY + SP; ly <= yy + 0.1; ly += SP) lg.push(ly); for (let ly = top - SP; ly >= yy - 0.1; ly -= SP) lg.push(ly); return (
+                <g key={cm}>
+                  {cm !== n.midi && lg.map(ly => <line key={ly} x1={cx - 11} x2={cx + 11} y1={ly} y2={ly} stroke="#9a96b3" />)}
+                  {cm !== n.midi && isBlack(cm) && <text x={cx - 20} y={yy + 5} fontSize={15} fill={color}>♯</text>}
+                  <ellipse cx={cx} cy={yy} rx={6.6} ry={4.8} transform={`rotate(-20 ${cx} ${yy})`} fill={hollow ? '#fff' : color} stroke={color} strokeWidth={hollow ? 2 : 1} />
+                </g>) })}
+              {n.label && <text x={cx} y={14} fontSize={12} fontWeight={900} textAnchor="middle" fill={color}>{n.label}</text>}
               {stem && <line x1={up ? cx + 6 : cx - 6} x2={up ? cx + 6 : cx - 6} y1={y} y2={up ? y - 32 : y + 32} stroke={color} strokeWidth={1.6} />}
               {n.beats === 0.5 && <path d={up ? `M${cx + 6},${y - 32} q 9,8 7,20` : `M${cx - 6},${y + 32} q 9,-8 7,-20`} fill="none" stroke={color} strokeWidth={2} />}
               {dotted && <circle cx={cx + 11} cy={y - (Math.round((y - top) / (SP / 2)) % 2 === 0 ? 4 : 0)} r={2} fill={color} />}
