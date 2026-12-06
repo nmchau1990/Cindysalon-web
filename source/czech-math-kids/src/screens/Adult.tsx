@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react'
 import type { Level } from '../types'
 import { CEFRS, COURSES, COURSE_IDS, adultExamLessonId, adultFree, courseOf, levelFree, isRealie, type AdultExamId, type AdultLessonT, type Cefr, type CourseId, type Q } from '../content/adult'
 import { useCourse } from './courseCtx'
-import { getCourseId, setCourseId } from '../store/course'
+import { getCourseId, getStartLv, setCourseId, useCourseVer } from '../store/course'
 import { MAX_ADULTS, adults, entitlements, lessonStats, mine, setState, stars, streak, useStore, type Student } from '../store/progress'
 import { addStudent, viError } from '../store/cloud'
 import { exKey, loadRecent, rememberQuestions } from '../engine/recent'
@@ -113,7 +113,12 @@ export function AdultHome({ student, onLesson, onExam, onWords, onProduce, onExt
   const co = useCourse(), ADULT = co.levels, LEVEL_INFO = co.info
   const open = entitlements(s).adult
   useEffect(() => { scrollTo(0, 0) }, [])
-  const [lv, setLv] = useState<Cefr>(() => startLv ?? CEFRS.find((c) => ADULT[c].some((l) => lessonStats(s, student.id, l.id).bestTest < 0.75)) ?? 'A1')
+  const [lv, setLv] = useState<Cefr>(() => startLv ?? CEFRS.slice(CEFRS.indexOf(getStartLv(student.id, co.id))).find((c) => ADULT[c].some((l) => lessonStats(s, student.id, l.id).bestTest < 0.75)) ?? getStartLv(student.id, co.id))
+  // đổi „Học từ mức“ trên thẻ thử thách → danh sách bài nhảy theo
+  useCourseVer()
+  const chosen = getStartLv(student.id, co.id)
+  const [seen, setSeen] = useState(chosen)
+  if (seen !== chosen) { setSeen(chosen); setLv(chosen) }
   const info = LEVEL_INFO[lv]
   const listRef = useRef<HTMLParagraphElement>(null)
   const locked = !levelFree(lv) && !open

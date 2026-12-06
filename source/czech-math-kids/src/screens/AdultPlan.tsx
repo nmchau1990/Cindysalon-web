@@ -4,6 +4,7 @@
 import { useState } from 'react'
 import { CEFRS, COURSES, isRealie, levelFree, type Cefr, type Course } from '../content/adult'
 import { useCourse } from './courseCtx'
+import { getStartLv, setStartLv, useCourseVer } from '../store/course'
 import { entitlements, mine, useStore, type Student } from '../store/progress'
 import { cbook, dailyGoal, dueWords, newToday, today, useWords } from '../store/words'
 import { MAX_TRIES, PASS, PRACTICE_GOAL, lessonToday, startOfDay } from '../engine/daily'
@@ -14,7 +15,10 @@ export const adultTodayLesson = (s: ReturnType<typeof useStore>, st: Student, co
   const open = entitlements(s).adult
   const before = mine(s, st.id).filter((a) => a.at < t0 && a.mode === 'test' && a.total >= 10)
   const best = (id: string) => Math.max(0, ...before.filter((a) => a.lessonId === id).map((a) => a.correct / a.total))
-  const levels: Cefr[] = CEFRS.filter((c) => levelFree(c) || open)
+  // bắt đầu từ mức người học đã chọn (bỏ qua các mức thấp hơn)
+  const from = CEFRS.indexOf(getStartLv(st.id, co.id))
+  const avail: Cefr[] = CEFRS.filter((c) => levelFree(c) || open)
+  const levels: Cefr[] = avail.filter((c) => CEFRS.indexOf(c) >= from).length ? avail.filter((c) => CEFRS.indexOf(c) >= from) : avail
   for (const c of levels) { const l = ADULT[c].filter((x) => !isRealie(x.id)).find((x) => best(x.id) < PASS); if (l) return l }
   return ADULT[levels[levels.length - 1]][0]
 }
@@ -23,7 +27,10 @@ export function AdultPlan({ student, onWords, onLesson }: { student: Student; on
   const s = useStore()
   const co = useCourse()
   useWords()
+  useCourseVer()
   const [info, setInfo] = useState(false)
+  const startLv = getStartLv(student.id, co.id)
+  const open = entitlements(s).adult
   const t0 = startOfDay()
   const goal = dailyGoal(student.id)
   const learned = newToday(student.id, co.id)
@@ -57,9 +64,19 @@ export function AdultPlan({ student, onWords, onLesson }: { student: Student; on
           </button>
         ))}
       </div>
+      <div className="mt-3 flex items-center gap-2 text-sm font-bold">
+        <span className="shrink-0">Học từ mức:</span>
+        <div className="grid flex-1 grid-cols-4 gap-1" role="tablist" aria-label="Mức bắt đầu">
+          {CEFRS.map((c) => {
+            const lock = !levelFree(c) && !open
+            return <button key={c} role="tab" aria-selected={startLv === c} disabled={lock} onClick={() => setStartLv(student.id, co.id, c)}
+              className={`rounded-xl py-1.5 font-black ${startLv === c ? 'bg-white text-[var(--cd)]' : 'bg-white/15'} ${lock ? 'opacity-50' : ''}`}>{c}{lock ? ' 🔒' : ''}</button>
+          })}
+        </div>
+      </div>
       {pct >= 100 && <div className="mt-3 rounded-2xl bg-white/20 p-2 text-center font-black">🎉 Hoàn thành thử thách hôm nay! Giữ chuỗi ngày học nhé.</div>}
       <button onClick={() => setInfo(!info)} className="mt-2 text-sm font-bold underline underline-offset-4 opacity-90">Cách tính %?</button>
-      {info && <p className="mt-1 text-sm opacity-95">App tự chọn bài hôm nay: bài tiếp theo bạn chưa vững (kiểm tra chưa đạt {PASS * 100} %), theo kết quả đến hết hôm qua. Thử thách gồm: học đủ số từ mới mục tiêu; ôn hết từ đến hạn (nếu có); bài hôm nay = 50 % làm đúng {PRACTICE_GOAL} câu luyện mức Trung bình/Khó + 50 % bài kiểm tra 10 hoặc 20 câu đạt ≥ {PASS * 100} % (chỉ 2 lần kiểm tra đầu tiên trong ngày được tính). Mỗi phần chia đều thành 100 %.</p>}
+      {info && <p className="mt-1 text-sm opacity-95">App tự chọn bài hôm nay: bài tiếp theo bạn chưa vững, tính từ mức bạn chọn ở „Học từ mức“ (đã học A1 rồi thì chọn A2 hoặc B1 – từ mới cũng bắt đầu từ mức đó) (kiểm tra chưa đạt {PASS * 100} %), theo kết quả đến hết hôm qua. Thử thách gồm: học đủ số từ mới mục tiêu; ôn hết từ đến hạn (nếu có); bài hôm nay = 50 % làm đúng {PRACTICE_GOAL} câu luyện mức Trung bình/Khó + 50 % bài kiểm tra 10 hoặc 20 câu đạt ≥ {PASS * 100} % (chỉ 2 lần kiểm tra đầu tiên trong ngày được tính). Mỗi phần chia đều thành 100 %.</p>}
     </div>
   )
 }

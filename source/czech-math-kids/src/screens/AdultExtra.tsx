@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import type { Exercise, Lesson } from '../types'
 import { CEFRS, courseOf, isRealie, levelFree, type Cefr } from '../content/adult'
 import { useCourse } from './courseCtx'
+import { setStartLv } from '../store/course'
 import { entitlements, recordAttempt, useStore, type Student } from '../store/progress'
 import { loadMistakes, type Mistake } from '../store/mistakes'
 import { sb } from '../store/cloud'
@@ -134,7 +135,8 @@ export function PlacementTest({ student, onGo }: { student: Student; onGo: (lv: 
             : `Bạn đã vững mức ${end}. Nên học tiếp mức ${start} – ${LEVEL_INFO[start].vi.toLowerCase()}.`}
         </p>
         <p className="mt-2 text-sm text-ink/60">Kết quả chỉ là ước lượng nhanh (mỗi mức {PER} câu, đúng từ {PASS} câu là qua). Muốn chắc chắn, làm đề thi thử của mức đó.</p>
-        <Btn className="mt-6 w-full" onClick={() => onGo(start)}>▶ Học mức {start}</Btn>
+        <Btn className="mt-6 w-full" onClick={() => { setStartLv(student.id, co.id, start); onGo(start) }}>▶ Học mức {start}</Btn>
+        <p className="mt-2 text-sm text-ink/60">Bấm nút này: thử thách hôm nay và từ mới sẽ bắt đầu từ mức {start} (đổi lại được ở „Học từ mức“ trên thẻ thử thách).</p>
       </div>
     )
   }

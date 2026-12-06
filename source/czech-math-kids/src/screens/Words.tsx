@@ -5,12 +5,19 @@ import { levelFree } from '../content/adult'
 import { WORD_BANKS, bankWord, type BankWord } from '../content/adult/words'
 import type { CourseId } from '../content/adult'
 import { useCourse } from './courseCtx'
+import { getStartLv } from '../store/course'
 import { entitlements, recordAttempt, streak, useStore, type Student } from '../store/progress'
 import { cbook, dailyGoal, dueWords, learnWords, newToday, reviewWords, setDailyGoal, syncWords, useWords } from '../store/words'
 import { Btn, Card, SpeakBtn, say } from '../components/ui'
 import { shuffle } from '../engine/util'
 
-const allowed = (adult: boolean, c: CourseId) => WORD_BANKS[c].filter((w) => levelFree(w.level) || adult)
+const LVS = ['A1', 'A2', 'B1', 'B2']
+// từ được học; từ mức bắt đầu trở lên xếp trước, mức thấp hơn để sau cùng
+const allowed = (adult: boolean, c: CourseId, start = 'A1') => {
+  const ok = WORD_BANKS[c].filter((w) => levelFree(w.level) || adult)
+  const s = LVS.indexOf(start)
+  return [...ok.filter((w) => LVS.indexOf(w.level) >= s), ...ok.filter((w) => LVS.indexOf(w.level) < s)]
+}
 
 // ---------- Thẻ trên trang chủ người lớn ----------
 export function WordsCard({ student, onStart }: { student: Student; onStart: (mode: 'new' | 'review', extra?: number) => void }) {
@@ -64,7 +71,7 @@ export function WordSession({ student, mode, extra, onExit }: { student: Student
     if (mode === 'review') return shuffle(Math.random, dueWords(student.id, co.id)).slice(0, 30).map((c) => bankWord(c, co.id)).filter((w): w is BankWord => !!w)
     const n = extra ?? Math.max(0, dailyGoal(student.id) - newToday(student.id, co.id))
     const b = cbook(student.id, co.id)
-    return allowed(entitlements(s).adult, co.id).filter((w) => !b[w.cs]).slice(0, n)
+    return allowed(entitlements(s).adult, co.id, getStartLv(student.id, co.id)).filter((w) => !b[w.cs]).slice(0, n)
   }, []) // eslint-disable-line react-hooks/exhaustive-deps
   const [phase, setPhase] = useState<'learn' | 'quiz' | 'done'>(mode === 'new' ? 'learn' : 'quiz')
   const [i, setI] = useState(0)
