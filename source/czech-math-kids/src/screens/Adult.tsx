@@ -11,6 +11,7 @@ import { exKey, loadRecent, rememberQuestions } from '../engine/recent'
 import { Btn, Card, SpeakBtn, T } from '../components/ui'
 import { LockCard } from './Lock'
 import { TheoryList } from '../components/TheoryList'
+import { OralExam } from './Produce'
 import { TestRun } from './Test'
 import { WordsCard } from './Words'
 import { AdultPlan } from './AdultPlan'
@@ -365,6 +366,9 @@ const testQs = (lesson: AdultLessonT, n: number, avoid: Set<string>) => {
 }
 
 // ---------- Thi thử ----------
+// thi thử A2 / B1 có thêm phần nói (AI chấm) sau phần đọc–nghe
+const oralLevel = (id: string): Cefr | null => (/(^|-)a2$/.test(id) ? 'A2' : /(^|-)b1$/.test(id) ? 'B1' : null)
+
 export function AdultExamPage({ student }: { student: Student }) {
   const s = useStore()
   const co = useCourse()
@@ -375,7 +379,8 @@ export function AdultExamPage({ student }: { student: Student }) {
     return (
       <div className="mx-auto max-w-3xl px-4 pb-14">
         <TestRun key={run.qs.length} qs={run.qs} min={e.min} scope="lesson" diff="mix" lesson={run.qs[0].lesson} student={student}
-          exam={{ lessonId: adultExamLessonId(e.id), pass: e.pass }} onNew={() => setRun(null)} />
+          exam={{ lessonId: adultExamLessonId(e.id), pass: e.pass }} onNew={() => setRun(null)}
+          after={oralLevel(e.id) ? (pct) => <OralExam level={oralLevel(e.id)!} examId={e.id} student={student} writtenPct={pct} pass={e.pass} /> : undefined} />
       </div>
     )
   }
@@ -397,6 +402,7 @@ export function AdultExamPage({ student }: { student: Student }) {
                 <div className="text-xl font-black leading-tight">{e.title.cs}</div>
                 <div className="font-bold text-vi">{e.title.vi}</div>
                 <p className="mt-1 text-[16px]">{e.desc}</p>
+                {oralLevel(e.id) && <p className="mt-1 text-[16px] font-bold">＋ 🗣️ Phần thi nói 3 câu (AI chấm) ngay sau khi nộp – phải đạt cả 2 phần như thi thật.</p>}
                 <p className="mt-1 text-sm font-bold">⏱ {e.min} phút · đạt ≥ {e.pass} %{tries.length ? ` · đã thi ${tries.length} lần, tốt nhất ${best} %` : ''}</p>
               </div>
             </div>

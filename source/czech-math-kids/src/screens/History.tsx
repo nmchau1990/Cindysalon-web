@@ -11,7 +11,7 @@ const LV_VI: Record<string, string> = { easy: tx('dễ'), medium: tx('trung bìn
 const pct = (t: Attempt) => (t.total ? Math.round((t.correct / t.total) * 100) : 0)
 const date = (at: number) => new Date(at).toLocaleDateString(uiLang() === 'cs' ? 'cs-CZ' : 'vi-VN', { day: 'numeric', month: 'numeric' })
 const dateY = (at: number) => new Date(at).toLocaleDateString(uiLang() === 'cs' ? 'cs-CZ' : 'vi-VN', { day: 'numeric', month: 'numeric', year: '2-digit' })
-const subjOf = (t: Attempt) => (/^(adexam|words|adwrite|adspeak|adchat|adplace|adpron):|^(mistakes|adplace|adpron)$/.test(t.lessonId) ? 'adult' : t.lessonId.startsWith('all:') ? t.lessonId.split(':')[1] : lessonById(t.lessonId)?.subject ?? 'math')
+const subjOf = (t: Attempt) => (/^(adexam|words|adwrite|adspeak|adchat|adoral|adplace|adpron):|^(mistakes|adplace|adpron)$/.test(t.lessonId) ? 'adult' : t.lessonId.startsWith('all:') ? t.lessonId.split(':')[1] : lessonById(t.lessonId)?.subject ?? 'math')
 const nameOf = (t: Attempt) => {
   if (t.lessonId.startsWith('all:')) return tx('Tổng hợp {0}', SUBJECTS.find((x) => x.id === t.lessonId.split(':')[1])?.[isCs() ? 'cs' : 'vi'] ?? '')
   const fl = ({ en: ' 🇬🇧', de: ' 🇩🇪' } as Record<string, string>)[courseOfAttempt(t.lessonId)] ?? ''
@@ -19,6 +19,7 @@ const nameOf = (t: Attempt) => {
   if (t.lessonId === 'mistakes') return 'Ôn lỗi sai'
   if (t.lessonId.startsWith('adplace')) return 'Kiểm tra trình độ' + fl
   if (t.lessonId.startsWith('adpron')) return 'Luyện phát âm' + fl
+  if (t.lessonId.startsWith('adoral:')) return `Thi thử – phần nói (${t.lessonId.slice(7).replace(/^(en|de)-/, '').toUpperCase()})${fl}`
   if (t.lessonId.startsWith('adchat:')) return `Thi nói với AI (${t.lessonId.slice(7).replace(/^(en|de)-/, '').toUpperCase()})${fl}`
   if (/^ad(write|speak):/.test(t.lessonId)) {
     const id = t.lessonId.split(':')[1]

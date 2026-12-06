@@ -285,3 +285,113 @@ function SpeakView({ t, student, onBack }: { t: SpeakTask; student: Student; onB
     </div>
   )
 }
+
+// ---------- phần THI NÓI cuối đề thi thử A2 / B1 ----------
+// 3 câu (2 câu hỏi giám khảo + 1 tình huống) cùng trình độ; trả lời bằng micro hoặc gõ; AI chấm cả 3 câu trong 1 lượt.
+// Đậu cả đề khi phần đọc–nghe–ngữ pháp ≥ ngưỡng VÀ phần nói ≥ 60 (như thi thật: mỗi phần phải đạt riêng).
+const pick3 = (all: SpeakTask[], lv: Cefr) => {
+  const sh = <T,>(a: T[]) => a.map((x) => [Math.random(), x] as const).sort((a, b) => a[0] - b[0]).map((x) => x[1])
+  const qs = sh(all.filter((t) => t.level === lv && t.kind === 'q')), sit = sh(all.filter((t) => t.level === lv && t.kind === 'sit'))
+  return [...qs.slice(0, sit.length ? 2 : 3), ...sit.slice(0, 1)]
+}
+
+export function OralExam({ level, examId, student, writtenPct, pass }: { level: Cefr; examId: string; student: Student; writtenPct: number; pass: number }) {
+  const co = useCourse()
+  const [tasks] = useState(() => pick3(PRODUCE[co.id].speak, level))
+  const [ans, setAns] = useState<string[]>(() => tasks.map(() => ''))
+  const [i, setI] = useState(0)
+  const [live, setLive] = useState('')
+  const [rec, setRec] = useState<Rec | null>(null)
+  const [micErr, setMicErr] = useState('')
+  const [started, setStarted] = useState(false)
+  const [saved, setSaved] = useState(false)
+  const ai = useAi(student)
+  const t0 = useRef(Date.now())
+  const Ctor = recCtor()
+  useEffect(() => () => rec?.stop(), [rec])
+  if (!tasks.length) return null
+  const wOk = writtenPct >= pass
+  const t = tasks[i]
+  const setA = (v: string | ((x: string) => string)) => setAns((a) => a.map((x, k) => (k === i ? (typeof v === 'function' ? v(x) : v) : x)))
+  const mic = () => {
+    if (rec) { rec.stop(); return }
+    if (!Ctor) return
+    setMicErr('')
+    const r = new Ctor()
+    r.lang = co.rec; r.interimResults = true; r.continuous = false
+    r.onresult = (e) => {
+      let fin = '', tmp = ''
+      for (let k = 0; k < e.results.length; k++) { const x = e.results[k]; if (x.isFinal) fin += x[0].transcript; else tmp += x[0].transcript }
+      if (fin) setA((v) => (v ? v + ' ' : '') + fin.trim())
+      setLive(tmp)
+    }
+    r.onerror = (e) => setMicErr(e.error === 'not-allowed' ? 'Chưa cho phép micro. Vào Cài đặt điện thoại → Safari/Chrome → Micro → Cho phép.' : 'Không nghe rõ, thử lại hoặc gõ câu trả lời.')
+    r.onend = () => { setRec(null); setLive('') }
+    try { r.start(); setRec(r) } catch { setMicErr('Không bật được micro.') }
+  }
+  const submit = async () => {
+    rec?.stop()
+    const r = await ai.run({
+      kind: 'speak', task_id: `oral-${examId}`, level,
+      task: (co.id === 'cs' ? `Ústní část zkoušky ${level} – 3 úlohy: ` : `Speaking part of a ${level} exam – 3 tasks: `) + tasks.map((x, k) => `${k + 1}) ${x.q.cs}`).join(' '),
+      points: tasks.map((x, k) => `${k + 1}) ${x.q.cs}`),
+      text: tasks.map((_, k) => `${k + 1}) ${ans[k].trim() || '—'}`).join('\n'),
+    })
+    if (r && !saved) {
+      recordAttempt({ sid: student.id, lessonId: `adoral:${examId}`, mode: 'test', level: 'mix', correct: Math.round(Math.max(0, Math.min(100, r.score))), total: 100,
+        seconds: Math.round((Date.now() - t0.current) / 1000), at: Date.now(), wrong: r.score < 60 ? ['adult-speak'] : [] })
+      setSaved(true)
+    }
+  }
+  const oral = ai.res ? Math.round(ai.res.score) : null
+  return (
+    <Card className="mt-4 text-left">
+      <div className="text-xl font-black">🗣️ Phần 2: Thi nói</div>
+      <p className="mt-1 text-[16px]">Thi thật có phần nói riêng, phải đạt riêng. Ở đây giám khảo hỏi <b>{tasks.length} câu</b> trình độ {level}. Bấm 🎤 trả lời to bằng {co.vi} (2–4 câu mỗi lần), hoặc gõ. Xong cả {tasks.length} câu thì bấm nộp, AI chấm một lượt.</p>
+      {!started ? (
+        ai.cloud && !ai.allowed ? <div className="mt-3"><AiLock /></div>
+          : !ai.cloud ? <p className="mt-3 text-sm text-ink/60">Phần thi nói (AI chấm) chỉ có khi đăng nhập tài khoản gia đình.</p>
+          : <Btn className="mt-3 w-full" onClick={() => { setStarted(true); t0.current = Date.now() }}>▶ Bắt đầu thi nói</Btn>
+      ) : oral === null ? (
+        <div className="mt-3 grid gap-3">
+          <div className="flex gap-2">{tasks.map((_, k) => (
+            <button key={k} onClick={() => { rec?.stop(); setI(k) }} className={`h-10 flex-1 rounded-xl font-black ${k === i ? 'bg-[var(--c)] text-white' : ans[k].trim() ? 'bg-green-100 text-green-800' : 'bg-ink/5'}`}>{k + 1}{ans[k].trim() ? ' ✓' : ''}</button>
+          ))}</div>
+          <div className="rounded-2xl bg-[var(--cl)] p-3">
+            <div className="text-sm font-bold text-ink/50">Câu {i + 1}/{tasks.length} · {t.kind === 'sit' ? 'Tình huống' : 'Giám khảo hỏi'}</div>
+            <div className="mt-1 flex items-start gap-2"><p className="flex-1 text-xl font-black leading-tight" lang={co.lang}>{t.q.cs}</p><SpeakBtn text={t.q.cs} /></div>
+            <details className="mt-1 text-[15px] text-vi"><summary className="cursor-pointer font-bold">Không hiểu câu hỏi? Xem nghĩa</summary>{t.q.vi}</details>
+          </div>
+          <div className="grid justify-items-center gap-1">
+            {Ctor ? <button onClick={mic} className={`grid size-20 place-items-center rounded-full text-4xl shadow-lg ${rec ? 'animate-pulse bg-red-500 text-white' : 'bg-[var(--c)] text-white'}`} aria-label="Nói">{rec ? '⏹' : '🎤'}</button>
+              : <p className="text-center text-sm text-ink/60">Trình duyệt này không nghe được giọng nói – hãy gõ (hoặc dùng nút 🎤 trên bàn phím).</p>}
+            {micErr && <p className="text-center font-bold text-amber-800">{micErr}</p>}
+          </div>
+          <textarea value={ans[i] + (live ? (ans[i] ? ' ' : '') + live : '')} onChange={(e) => setA(e.target.value)} rows={3} lang={co.lang} spellCheck={false} placeholder="Câu trả lời hiện ở đây (sửa được)…"
+            className="w-full rounded-2xl border-2 border-ink/10 bg-white p-3 text-[18px] outline-none focus:border-[var(--c)]" />
+          {i < tasks.length - 1
+            ? <Btn onClick={() => { rec?.stop(); setI(i + 1) }}>Câu tiếp →</Btn>
+            : <Btn disabled={ai.busy || ans.filter((a) => countWords(a) >= 2).length === 0} onClick={submit}>{ai.busy ? '⏳ AI đang chấm…' : '📨 Nộp phần nói'}</Btn>}
+          {ai.err && <p className="rounded-2xl bg-amber-50 p-3 font-bold text-amber-800">{ai.err}</p>}
+        </div>
+      ) : (
+        <div className="mt-3 grid gap-3">
+          <div className="grid grid-cols-2 gap-2 text-center">
+            <div className={`rounded-2xl p-3 ${wOk ? 'bg-emerald-100' : 'bg-rose-100'}`}><div className="text-sm font-bold">Đọc · nghe · ngữ pháp</div><div className="text-2xl font-black">{writtenPct} %</div><div className="text-sm">{wOk ? '✅ đạt' : `❌ cần ≥ ${pass} %`}</div></div>
+            <div className={`rounded-2xl p-3 ${oral >= 60 ? 'bg-emerald-100' : 'bg-rose-100'}`}><div className="text-sm font-bold">Nói</div><div className="text-2xl font-black">{oral} %</div><div className="text-sm">{oral >= 60 ? '✅ đạt' : '❌ cần ≥ 60 %'}</div></div>
+          </div>
+          <div className={`rounded-2xl p-3 text-center text-lg font-black ${wOk && oral >= 60 ? 'bg-emerald-600 text-white' : 'bg-rose-600 text-white'}`}>
+            {wOk && oral >= 60 ? `🎉 ĐẬU cả đề thi thử ${level}` : `Chưa đậu cả đề – ${!wOk && oral < 60 ? 'cả 2 phần' : !wOk ? 'phần đọc–nghe' : 'phần nói'} cần cố thêm`}
+          </div>
+          <AiBox r={ai.res!} left={ai.left} />
+          <details className="rounded-2xl bg-ink/5 p-3"><summary className="cursor-pointer font-black">Trả lời mẫu {tasks.length} câu</summary>
+            {tasks.map((x, k) => (
+              <div key={k} className="mt-3"><div className="font-bold">{k + 1}) {x.q.cs}</div><div className="text-[15px] text-vi">{x.q.vi}</div>
+                <div className="mt-1 flex items-start gap-2"><p className="flex-1 text-[17px]">{x.model.cs}</p><SpeakBtn text={x.model.cs} /></div><div className="text-[15px] text-vi">{x.model.vi}</div></div>
+            ))}
+          </details>
+        </div>
+      )}
+    </Card>
+  )
+}

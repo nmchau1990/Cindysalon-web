@@ -1,5 +1,5 @@
 // Bài kiểm tra có giờ: làm hết → bấm Odeslat → chấm thang điểm 5 của Séc, giải thích câu sai.
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import type { Exercise, Lesson, Level } from '../types'
 import { addMistake } from '../store/mistakes'
 import { AnswerReview } from '../components/AnswerReview'
@@ -189,7 +189,7 @@ const timeColor = (left: number, total: number) => {
   return lowTime(left, total) ? '#be123c' : r <= 0.25 ? '#ea580c' : r <= 0.5 ? '#ca8a04' : '#15803d'
 }
 
-export function TestRun({ qs, min, scope, diff, lesson, student, onNew, exam, resume }: { qs: Q[]; min: number; scope: 'lesson' | 'grade'; diff: Diff; lesson: Lesson; student: Student; onNew: () => void; exam?: { lessonId: string; pass?: number }; resume?: { started: number; vals: string[][] } }) {
+export function TestRun({ qs, min, scope, diff, lesson, student, onNew, exam, resume, after }: { qs: Q[]; min: number; scope: 'lesson' | 'grade'; diff: Diff; lesson: Lesson; student: Student; onNew: () => void; exam?: { lessonId: string; pass?: number }; resume?: { started: number; vals: string[][] }; after?: (pct: number) => ReactNode }) {
   const [vals, setVals] = useState<string[][]>(() => resume?.vals ?? qs.map((q) => (q.ex.fields ?? [{}]).map(() => '')))
   const [left, setLeft] = useState(min * 60)
   const [done, setDone] = useState(false)
@@ -267,6 +267,7 @@ export function TestRun({ qs, min, scope, diff, lesson, student, onNew, exam, re
             <T className={`mt-3 rounded-2xl p-3 text-lg font-black ${pts / maxPts * 100 >= exam.pass ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}`}
               bi={pts / maxPts * 100 >= exam.pass ? { cs: '✅ Prospěl(a)', vi: `Đạt (cần ≥ ${exam.pass} %)` } : { cs: '❌ Neprospěl(a)', vi: `Chưa đạt – cần ≥ ${exam.pass} %. Xem lại câu sai bên dưới.` }} />
           ) : <p className="mt-2 text-sm text-ink/70">{tx("Mỗi trường có ngưỡng điểm riêng, phụ thuộc số thí sinh từng năm. Xem kết quả tuyển sinh năm trước trên web của trường.")}</p>}
+          {after?.(Math.round((pts / maxPts) * 100))}
           <Btn className="mt-4 w-full" onClick={onNew}><T bi={{ cs: '🎯 Další zkouška nanečisto', vi: 'Làm đề thi thử khác' }} /></Btn>
         </Card>
       ) : (
