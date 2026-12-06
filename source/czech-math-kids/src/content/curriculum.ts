@@ -18,7 +18,7 @@ import { grade5 } from './grade5'
 import { BANKED } from './bank'
 import { EXTRA } from './bank-extra'
 import { pick, shuffle } from '../engine/util'
-import { ADULT_LESSONS, adultById } from './adult'
+import { ALL_ADULT_LESSONS as ADULT_LESSONS, adultById } from './adult'
 
 // Bài tự sinh (Toán, Tiếng Séc…) có câu bổ sung → thỉnh thoảng ra câu bổ sung thay câu tự sinh
 const withExtra = (l: Lesson): Lesson => {
@@ -57,7 +57,7 @@ export const SUBJECTS: { id: Subject; icon: string; cs: string; vi: string }[] =
   { id: 'fyzika', icon: '⚡', cs: 'Fyzika', vi: 'Vật lý' },
   { id: 'chemie', icon: '⚗️', cs: 'Chemie', vi: 'Hóa học' },
   { id: 'obcanka', icon: '⚖️', cs: 'Výchova k občanství', vi: 'Giáo dục công dân' },
-  { id: 'adult', icon: '🇨🇿', cs: 'Čeština pro dospělé', vi: 'Tiếng Séc người lớn' },
+  { id: 'adult', icon: '🌍', cs: 'Jazyky pro dospělé', vi: 'Ngoại ngữ người lớn' },
 ]
 
 // Thứ tự bài theo lớp (khung RVP ZV; RVP chỉ quy định đầu ra cuối lớp 3 và cuối lớp 5,

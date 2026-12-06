@@ -62,7 +62,7 @@ export function AnswerReview({ ex, lessonId, picked, right }: { ex: Exercise; le
       )}
       {ex.transcript && (
         <div className="rounded-xl bg-white/80 p-2">
-          <div className="flex items-start gap-2"><div className="flex-1"><b>🎧 Bài nghe:</b> {ex.transcript.cs}</div><SpeakBtn text={ex.transcript.cs} className="size-9 text-base" /></div>
+          <div className="flex items-start gap-2"><div className="flex-1"><b>🎧 Bài nghe:</b> {ex.transcript.cs}</div><SpeakBtn text={ex.transcript.cs} lang={ex.speak?.lang} className="size-9 text-base" /></div>
           {ex.transcript.vi && <div className="text-vi">{ex.transcript.vi}</div>}
         </div>
       )}

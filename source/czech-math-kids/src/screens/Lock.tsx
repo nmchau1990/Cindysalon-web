@@ -12,7 +12,7 @@ const TEXT: Record<Kind, { icon: string; title: string; body: string }> = {
   student: { icon: '👧', title: tx('Thêm bé cần được duyệt'), body: tx('Mỗi tài khoản gia đình dùng được cho 1 bé. Muốn thêm bé, hãy gửi yêu cầu hoặc liên hệ chủ app.') },
   exam: { icon: '🎯', title: tx('Phần ôn thi gymnázium / cấp 3 đang khóa'), body: tx('Phần thi thử chấm điểm /50 cần được chủ app mở cho gia đình bạn.') },
   upper: { icon: '📚', title: tx('Lớp 6–9 đang khóa'), body: tx('Nội dung lớp 6–9 (13 môn) cần được chủ app mở cho gia đình bạn.') },
-  adult: { icon: '🇨🇿', title: tx('Tiếng Séc người lớn B1–B2 và thi thử đang khóa'), body: tx('Bài học A1 và A2 dùng miễn phí. Mức B1 (thi quốc tịch), B2 (nâng cao) và các đề thi thử A2–B2 cần được chủ app mở cho gia đình bạn.') },
+  adult: { icon: '🌍', title: tx('Ngoại ngữ người lớn B1–B2 và thi thử đang khóa'), body: tx('Bài học A1 và A2 (tiếng Séc, Anh, Đức) dùng miễn phí. Mức B1, B2 và các đề thi thử A2–B2 cần được chủ app mở cho gia đình bạn.') },
   ai: { icon: '🤖', title: tx('AI chấm bài đang khóa'), body: tx('Bạn vẫn tự so với bài mẫu miễn phí. Muốn AI chấm và sửa lỗi bài viết, bài nói, hãy gửi yêu cầu để chủ app mở cho gia đình bạn.') },
 }
 
@@ -63,7 +63,7 @@ export function LockCard({ kind, compact }: { kind: Kind; compact?: boolean }) {
 }
 
 // Thông báo khi chủ app vừa duyệt yêu cầu của gia đình
-const GAINED: Record<string, string> = { student: tx('👧 Thêm bé'), exam: tx('🎯 Ôn thi gymnázium / cấp 3'), upper: tx('📚 Nội dung lớp 6–9'), adult: tx('🇨🇿 Tiếng Séc người lớn A2–B2 + thi thử'), ai: tx('🤖 AI chấm bài viết/nói') }
+const GAINED: Record<string, string> = { student: tx('👧 Thêm bé'), exam: tx('🎯 Ôn thi gymnázium / cấp 3'), upper: tx('📚 Nội dung lớp 6–9'), adult: tx('🌍 Ngoại ngữ người lớn (Séc, Anh, Đức) B1–B2 + thi thử'), ai: tx('🤖 AI chấm bài viết/nói') }
 export function ApprovedPopup() {
   const s = useStore()
   const a = s.approved

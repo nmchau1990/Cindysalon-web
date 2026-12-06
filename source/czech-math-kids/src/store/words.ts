@@ -30,25 +30,34 @@ const save = (sid: string) => { write(KEY(sid), book(sid)); emit() }
 export const dailyGoal = (sid: string) => read<number>(GOAL_KEY(sid), 10)
 export const setDailyGoal = (sid: string, n: number) => { write(GOAL_KEY(sid), n); emit() }
 
+// Một sổ từ cho mọi thứ tiếng: từ Séc lưu nguyên, từ Anh/Đức lưu có tiền tố „en:“ / „de:“
+export type WordCourse = 'cs' | 'en' | 'de'
+const wk = (c: WordCourse, w: string) => (c === 'cs' ? w : `${c}:${w}`)
+const inC = (c: WordCourse, k: string) => (c === 'cs' ? !/^(en|de):/.test(k) : k.startsWith(c + ':'))
+const unk = (c: WordCourse, k: string) => (c === 'cs' ? k : k.slice(3))
+export const cbook = (sid: string, c: WordCourse = 'cs'): Book => Object.fromEntries(Object.entries(book(sid)).filter(([k]) => inC(c, k)).map(([k, v]) => [unk(c, k), v]))
+
 // số từ mới đã học hôm nay, số từ đến hạn ôn
-export const newToday = (sid: string) => Object.values(book(sid)).filter((w) => w.seen === today()).length
-export const dueWords = (sid: string) => Object.entries(book(sid)).filter(([, w]) => w.due <= today() && w.seen !== today()).map(([k]) => k)
+export const newToday = (sid: string, c: WordCourse = 'cs') => Object.values(cbook(sid, c)).filter((w) => w.seen === today()).length
+export const dueWords = (sid: string, c: WordCourse = 'cs') => Object.entries(cbook(sid, c)).filter(([, w]) => w.due <= today() && w.seen !== today()).map(([k]) => k)
 
 // học xong một từ mới (đã qua thẻ và trả lời đúng) → hộp 1, ôn ngày mai
-export const learnWords = (sid: string, words: string[]) => {
-  const b = book(sid), t = Date.now()
-  for (const w of words) if (!b[w]) b[w] = { box: 1, due: addDays(BOX_DAYS[1]), seen: today(), at: t }
-  save(sid); void push(sid, words)
+export const learnWords = (sid: string, words: string[], c: WordCourse = 'cs') => {
+  const b = book(sid), t = Date.now(), keys = words.map((w) => wk(c, w))
+  for (const w of keys) if (!b[w]) b[w] = { box: 1, due: addDays(BOX_DAYS[1]), seen: today(), at: t }
+  save(sid); void push(sid, keys)
 }
 // kết quả ôn: đúng → lên hộp; sai → về hộp 1
-export const reviewWords = (sid: string, results: Record<string, boolean>) => {
+export const reviewWords = (sid: string, results: Record<string, boolean>, c: WordCourse = 'cs') => {
   const b = book(sid), t = Date.now()
-  for (const [w, ok] of Object.entries(results)) {
+  const keys: string[] = []
+  for (const [w0, ok] of Object.entries(results)) {
+    const w = wk(c, w0); keys.push(w)
     const cur = b[w] ?? { box: 1, due: today(), seen: today(), at: t }
     const box = ok ? Math.min(MAX_BOX, cur.box + 1) : 1
     b[w] = { ...cur, box, due: addDays(BOX_DAYS[box]), at: t }
   }
-  save(sid); void push(sid, Object.keys(results))
+  save(sid); void push(sid, keys)
 }
 
 // ---- đồng bộ máy chủ ----

@@ -214,5 +214,5 @@ export const SPEAK_TASKS: SpeakTask[] = [
   S('s-b2-12', 'B2', 'sit', ['Prezentujte krátce svou firmu nebo práci potenciálnímu partnerovi.', 'Giới thiệu ngắn về doanh nghiệp/công việc của bạn với đối tác tiềm năng.'], ['Dovolte mi krátce představit náš salon. Působíme v centru města osm let, máme tři zaměstnankyně a stálou klientelu. Specializujeme se na barvení vlasů a péči o nehty. Hledáme partnera, se kterým bychom mohli nabízet společné balíčky služeb.', 'Cho phép tôi giới thiệu ngắn về tiệm. Chúng tôi hoạt động ở trung tâm tám năm, có ba nhân viên và khách quen ổn định. Chúng tôi chuyên nhuộm tóc và chăm sóc móng. Chúng tôi tìm đối tác để cùng cung cấp các gói dịch vụ.']),
 ]
 
-export const writeLocked = (id: string) => !/^[ws]-a[12]-/.test(id)
+export const writeLocked = (id: string) => !/^[ws]-((en|de)-)?a[12]-/.test(id)
 export const countWords = (s: string) => (s.trim().match(/[\p{L}\p{N}]+/gu) ?? []).length

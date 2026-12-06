@@ -11,7 +11,11 @@ export const say = (text: string, quiet = false, lang: 'cs' | 'en' | 'de' = 'cs'
   return r
 }
 
-export function SpeakBtn({ text, className = '', lang = 'cs' }: { text: string; className?: string; lang?: 'cs' | 'en' | 'de' }) {
+// giọng mặc định của nút 🔊 trong một khu (khu người lớn học tiếng Anh/Đức đặt 'en'/'de')
+export const SpeakLang = createContext<'cs' | 'en' | 'de'>('cs')
+export function SpeakBtn({ text, className = '', lang: l }: { text: string; className?: string; lang?: 'cs' | 'en' | 'de' }) {
+  const ctx = useContext(SpeakLang)
+  const lang = l ?? ctx
   return (
     <button onClick={() => say(text, false, lang)} className={`grid size-11 shrink-0 place-items-center rounded-full bg-[var(--cl)] text-xl ${className}`} aria-label="Přečíst nahlas">🔊</button>
   )

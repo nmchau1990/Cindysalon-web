@@ -1,0 +1,50 @@
+// Kiểm tra nội dung tiếng Anh / tiếng Đức người lớn (cùng chuẩn với phần tiếng Séc)
+import { describe, expect, it } from 'vitest'
+import { CEFRS, COURSES } from './index'
+import { checkLesson } from './checkLesson'
+import { WORD_BANKS } from './words'
+import { PRODUCE } from './produceAll'
+import { countWords } from './produce'
+
+
+for (const cid of ['en', 'de'] as const) {
+  const co = COURSES[cid]
+  describe(`Người lớn – ${co.vi}`, () => {
+    it('đủ 4 trình độ, mã bài đúng tiền tố, không trùng', () => {
+      const all = CEFRS.flatMap((c) => co.levels[c])
+      expect(new Set(all.map((l) => l.id)).size).toBe(all.length)
+      for (const c of CEFRS) {
+        expect(co.levels[c].length, c).toBeGreaterThanOrEqual(5)
+        for (const l of co.levels[c]) { expect(l.id.startsWith(cid + c.toLowerCase() + '-'), l.id).toBe(true); expect(l.cefr).toBe(c); expect(l.lang).toBe(cid) }
+      }
+    })
+    for (const c of CEFRS) for (const l of co.levels[c]) it(`${l.id}: ≥ 100 câu, dữ liệu hợp lệ`, () => checkLesson(l))
+    it('đề thi thử đủ câu, không trùng, đúng thứ tiếng', () => {
+      for (const [lv, n] of [['a1', 25], ['a2', 30], ['b1', 35], ['b2', 40]] as const) {
+        const qs = co.build(`${cid}-${lv}`)
+        expect(qs.length, lv).toBe(n)
+        expect(new Set(qs.map((q) => q.ex.prompt.cs + (q.ex.speak?.text ?? '') + q.ex.answer)).size, lv).toBe(n)
+        expect(qs.every((q) => q.lesson.id.startsWith(cid)), lv).toBe(true)
+      }
+      expect(co.exams[0].free).toBe(true)
+    })
+    it('kho từ: không trùng, có nghĩa', () => {
+      const b = WORD_BANKS[cid]
+      expect(b.length).toBeGreaterThanOrEqual(400)
+      expect(new Set(b.map((w) => w.cs.toLowerCase())).size).toBe(b.length)
+    })
+    it('đề viết / nói: mã đúng, bài mẫu đúng độ dài', () => {
+      const { write, speak } = PRODUCE[cid]
+      const ids = [...write, ...speak].map((t) => t.id)
+      expect(new Set(ids).size).toBe(ids.length)
+      for (const t of write) {
+        expect(t.id.startsWith(`w-${cid}-${t.level.toLowerCase()}-`), t.id).toBe(true)
+        const n = countWords(t.model.cs)
+        expect(n, t.id + ' ' + n).toBeGreaterThanOrEqual(t.words[0]); expect(n, t.id + ' ' + n).toBeLessThanOrEqual(t.words[1])
+        expect(t.points.length).toBeGreaterThanOrEqual(3)
+      }
+      for (const t of speak) expect(t.id.startsWith(`s-${cid}-${t.level.toLowerCase()}-`), t.id).toBe(true)
+      for (const lv of CEFRS) { expect(write.filter((t) => t.level === lv).length, lv).toBeGreaterThanOrEqual(3); expect(speak.filter((t) => t.level === lv).length, lv).toBeGreaterThanOrEqual(4) }
+    })
+  })
+}

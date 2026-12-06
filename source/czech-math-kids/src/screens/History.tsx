@@ -1,8 +1,8 @@
 // Lịch sử bài kiểm tra & thi thử của một bé: biểu đồ % đúng theo thời gian, xu hướng, tiến bộ từng bài.
 import { useState } from 'react'
 import { LESSONS, SUBJECTS, lessonById } from '../content/curriculum'
-import { ADULT_EXAMS, ADULT_LESSONS, adultExamLessonId } from '../content/adult'
-import { SPEAK_TASKS, WRITE_TASKS } from '../content/adult/produce'
+import { ALL_EXAMS as ADULT_EXAMS, ALL_ADULT_LESSONS as ADULT_LESSONS, adultExamLessonId, courseOfAttempt } from '../content/adult'
+import { ALL_SPEAK as SPEAK_TASKS, ALL_WRITE as WRITE_TASKS } from '../content/adult/produceAll'
 import type { Attempt } from '../store/progress'
 import { znamka } from '../engine/grade'
 import { isCs, pick, tx, uiLang } from '../i18n'
@@ -11,14 +11,15 @@ const LV_VI: Record<string, string> = { easy: tx('dễ'), medium: tx('trung bìn
 const pct = (t: Attempt) => (t.total ? Math.round((t.correct / t.total) * 100) : 0)
 const date = (at: number) => new Date(at).toLocaleDateString(uiLang() === 'cs' ? 'cs-CZ' : 'vi-VN', { day: 'numeric', month: 'numeric' })
 const dateY = (at: number) => new Date(at).toLocaleDateString(uiLang() === 'cs' ? 'cs-CZ' : 'vi-VN', { day: 'numeric', month: 'numeric', year: '2-digit' })
-const subjOf = (t: Attempt) => (/^(adexam|words|adwrite|adspeak|adchat):|^(mistakes|adplace|adpron)$/.test(t.lessonId) ? 'adult' : t.lessonId.startsWith('all:') ? t.lessonId.split(':')[1] : lessonById(t.lessonId)?.subject ?? 'math')
+const subjOf = (t: Attempt) => (/^(adexam|words|adwrite|adspeak|adchat|adplace|adpron):|^(mistakes|adplace|adpron)$/.test(t.lessonId) ? 'adult' : t.lessonId.startsWith('all:') ? t.lessonId.split(':')[1] : lessonById(t.lessonId)?.subject ?? 'math')
 const nameOf = (t: Attempt) => {
   if (t.lessonId.startsWith('all:')) return tx('Tổng hợp {0}', SUBJECTS.find((x) => x.id === t.lessonId.split(':')[1])?.[isCs() ? 'cs' : 'vi'] ?? '')
-  if (t.lessonId.startsWith('words:')) return t.lessonId === 'words:new' ? 'Từ mới hôm nay' : 'Ôn từ vựng'
+  const fl = ({ en: ' 🇬🇧', de: ' 🇩🇪' } as Record<string, string>)[courseOfAttempt(t.lessonId)] ?? ''
+  if (t.lessonId.startsWith('words:')) return (t.lessonId.startsWith('words:new') ? 'Từ mới hôm nay' : 'Ôn từ vựng') + fl
   if (t.lessonId === 'mistakes') return 'Ôn lỗi sai'
-  if (t.lessonId === 'adplace') return 'Kiểm tra trình độ'
-  if (t.lessonId === 'adpron') return 'Luyện phát âm'
-  if (t.lessonId.startsWith('adchat:')) return `Thi nói với AI (${t.lessonId.slice(7).toUpperCase()})`
+  if (t.lessonId.startsWith('adplace')) return 'Kiểm tra trình độ' + fl
+  if (t.lessonId.startsWith('adpron')) return 'Luyện phát âm' + fl
+  if (t.lessonId.startsWith('adchat:')) return `Thi nói với AI (${t.lessonId.slice(7).replace(/^(en|de)-/, '').toUpperCase()})${fl}`
   if (/^ad(write|speak):/.test(t.lessonId)) {
     const id = t.lessonId.split(':')[1]
     const w = WRITE_TASKS.find((x) => x.id === id), sp = SPEAK_TASKS.find((x) => x.id === id)

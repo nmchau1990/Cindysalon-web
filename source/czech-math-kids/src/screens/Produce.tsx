@@ -2,7 +2,9 @@
 // (Edge Function cmk-ai-grade, giữ khóa trên máy chủ, giới hạn 5 lượt/người/ngày).
 import { useEffect, useRef, useState } from 'react'
 import { CEFRS, levelFree, type Cefr } from '../content/adult'
-import { SPEAK_TASKS, WRITE_TASKS, countWords, writeLocked, type SpeakTask, type WriteTask } from '../content/adult/produce'
+import { countWords, writeLocked, type SpeakTask, type WriteTask } from '../content/adult/produce'
+import { PRODUCE } from '../content/adult/produceAll'
+import { useCourse } from './courseCtx'
 import { entitlements, mine, recordAttempt, useStore, type Student } from '../store/progress'
 import { sb } from '../store/cloud'
 import { Btn, Card, SpeakBtn } from '../components/ui'
@@ -18,6 +20,8 @@ const saveDraft = (sid: string, id: string, t: string) => { try { localStorage.s
 export function ProducePage({ student, kind }: { student: Student; kind: ProduceKind }) {
   const s = useStore()
   const open = entitlements(s).adult
+  const co = useCourse()
+  const { write: WRITE_TASKS, speak: SPEAK_TASKS } = PRODUCE[co.id]
   const [lv, setLv] = useState<Cefr>('A1')
   const [cur, setCur] = useState<string | null>(null)
   useEffect(() => { scrollTo(0, 0) }, [cur])
@@ -34,13 +38,13 @@ export function ProducePage({ student, kind }: { student: Student; kind: Produce
       <div className="flex items-center gap-4 pt-2">
         <span className="grid size-16 shrink-0 place-items-center rounded-2xl bg-[var(--c)] text-4xl">{kind === 'write' ? '✍️' : '🗣️'}</span>
         <div>
-          <div className="text-2xl font-black">{kind === 'write' ? 'Psaní' : 'Mluvení'}</div>
+          <div className="text-2xl font-black">{kind === 'write' ? co.t.write : co.t.speak} {co.flag}</div>
           <div className="font-bold text-vi">{kind === 'write' ? 'Luyện viết – theo dạng phần viết của bài thi' : 'Luyện nói – câu hỏi và tình huống giám khảo hay hỏi'}</div>
         </div>
       </div>
       <p className="rounded-2xl bg-[var(--cl)] p-3 text-[16px]">
         {kind === 'write' ? 'Đọc đề → viết đủ các ý → bấm „Xem bài mẫu“ để tự so, hoặc „🤖 AI chấm“ để được sửa lỗi từng câu.' : 'Nghe câu hỏi 🔊 → bấm 🎤 và trả lời to (hoặc gõ) → so với câu trả lời mẫu, hoặc nhờ 🤖 AI chấm.'}
-        {' '}Bài mẫu viết theo ngôi nữ; nam đổi: <b>byla → byl, ráda → rád, chtěla bych → chtěl bych</b>.
+        {co.t.modelNote ? ' ' + co.t.modelNote : ''}
       </p>
       <div className="grid grid-cols-4 gap-2 rounded-2xl bg-white p-1 shadow" role="tablist">
         {CEFRS.map((c) => (
@@ -92,10 +96,11 @@ function useAi(student: Student) {
   const [res, setRes] = useState<AiResult | null>(null)
   const [err, setErr] = useState('')
   const [left, setLeft] = useState<number | null>(null)
+  const co = useCourse()
   const run = async (body: { kind: ProduceKind; task_id: string; level: Cefr; task: string; points?: string[]; text: string }) => {
     setBusy(true); setErr(''); setRes(null)
     try {
-      const { data, error } = await sb.functions.invoke('cmk-ai-grade', { body: { ...body, student_id: student.id } })
+      const { data, error } = await sb.functions.invoke('cmk-ai-grade', { body: { ...body, lang: co.id, student_id: student.id } })
       if (error) throw error
       if (data?.error) setErr(AI_ERR[data.error] ?? 'Không chấm được, thử lại sau.')
       else { setRes(data.result as AiResult); setLeft(data.left) }
@@ -146,6 +151,7 @@ export function AiBox({ r, left }: { r: AiResult; left: number | null }) {
 
 // ---------- một đề viết ----------
 function WriteView({ t, student, onBack }: { t: WriteTask; student: Student; onBack: () => void }) {
+  const co = useCourse()
   const [text, setText] = useState(() => loadDraft(student.id, t.id))
   const [model, setModel] = useState(false)
   const [vi, setVi] = useState(false)
@@ -179,7 +185,7 @@ function WriteView({ t, student, onBack }: { t: WriteTask; student: Student; onB
         </ul>
         <p className="mt-2 text-sm text-ink/60">Độ dài: {lo}–{hi} từ. Viết xong thì tự tick các ý đã có.</p>
       </Card>
-      <textarea value={text} onChange={(e) => onText(e.target.value)} rows={8} lang="cs" spellCheck={false} placeholder="Pište česky…"
+      <textarea value={text} onChange={(e) => onText(e.target.value)} rows={8} lang={co.lang} spellCheck={false} placeholder={co.t.writeHere}
         className="w-full rounded-3xl border-2 border-ink/10 bg-white p-4 text-[18px] leading-relaxed outline-none focus:border-[var(--c)]" />
       <div className={`text-right text-sm font-bold ${n < lo ? 'text-amber-700' : n > hi ? 'text-red-700' : 'text-green-700'}`}>{n} từ {n < lo ? `· cần thêm ${lo - n}` : n > hi ? '· hơi dài' : '· vừa đủ ✓'}</div>
       <div className="grid gap-2 sm:grid-cols-2">
@@ -211,6 +217,7 @@ export type Rec = { start: () => void; stop: () => void; lang: string; interimRe
 export const recCtor = () => (window as unknown as { SpeechRecognition?: new () => Rec; webkitSpeechRecognition?: new () => Rec }).SpeechRecognition ?? (window as unknown as { webkitSpeechRecognition?: new () => Rec }).webkitSpeechRecognition
 
 function SpeakView({ t, student, onBack }: { t: SpeakTask; student: Student; onBack: () => void }) {
+  const co = useCourse()
   const [text, setText] = useState('')
   const [live, setLive] = useState('')
   const [rec, setRec] = useState<Rec | null>(null)
@@ -228,7 +235,7 @@ function SpeakView({ t, student, onBack }: { t: SpeakTask; student: Student; onB
     if (!Ctor) return
     setMicErr('')
     const r = new Ctor()
-    r.lang = 'cs-CZ'; r.interimResults = true; r.continuous = false
+    r.lang = co.rec; r.interimResults = true; r.continuous = false
     r.onresult = (e) => {
       let fin = '', tmp = ''
       for (let i = 0; i < e.results.length; i++) { const x = e.results[i]; if (x.isFinal) fin += x[0].transcript; else tmp += x[0].transcript }
@@ -250,10 +257,10 @@ function SpeakView({ t, student, onBack }: { t: SpeakTask; student: Student; onB
         {Ctor ? (
           <button onClick={mic} className={`grid size-24 place-items-center rounded-full text-5xl shadow-lg ${rec ? 'animate-pulse bg-red-500 text-white' : 'bg-[var(--c)] text-white'}`} aria-label="Nói">{rec ? '⏹' : '🎤'}</button>
         ) : <p className="text-center text-sm text-ink/60">Trình duyệt này không nghe được giọng nói – hãy gõ câu trả lời (hoặc dùng nút 🎤 trên bàn phím điện thoại).</p>}
-        {Ctor && <div className="text-sm font-bold text-ink/60">{rec ? 'Đang nghe… nói tiếng Séc rồi bấm ⏹' : 'Bấm 🎤 rồi trả lời to bằng tiếng Séc'}</div>}
+        {Ctor && <div className="text-sm font-bold text-ink/60">{rec ? `Đang nghe… nói ${co.vi} rồi bấm ⏹` : `Bấm 🎤 rồi trả lời to bằng ${co.vi}`}</div>}
         {micErr && <p className="text-center font-bold text-amber-800">{micErr}</p>}
       </div>
-      <textarea value={text + (live ? (text ? ' ' : '') + live : '')} onChange={(e) => setText(e.target.value)} rows={4} lang="cs" spellCheck={false} placeholder="Câu trả lời của bạn hiện ở đây (sửa được)…"
+      <textarea value={text + (live ? (text ? ' ' : '') + live : '')} onChange={(e) => setText(e.target.value)} rows={4} lang={co.lang} spellCheck={false} placeholder="Câu trả lời của bạn hiện ở đây (sửa được)…"
         className="w-full rounded-3xl border-2 border-ink/10 bg-white p-4 text-[18px] outline-none focus:border-[var(--c)]" />
       <div className="grid gap-2 sm:grid-cols-2">
         <Btn tone="soft" onClick={() => { setModel((m) => !m); if (!saved && text.trim()) { record(1, 1); setSaved(true) } }}>{model ? 'Ẩn trả lời mẫu' : '💬 Xem trả lời mẫu'}</Btn>
