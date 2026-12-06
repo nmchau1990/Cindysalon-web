@@ -1,6 +1,6 @@
 -- 06/12/2026: thêm tiếng Anh (en…) và tiếng Đức (de…) cho người lớn, cùng quy tắc khóa như tiếng Séc:
 -- bài A1–A2 và thi thử A1 miễn phí; bài B1–B2, thi thử A2–B2, viết/nói B1–B2 cần allow_adult.
--- CHƯA CHẠY trên Supabase – chờ sếp duyệt.
+-- Đã chạy trên Supabase 06/12/2026 (sếp duyệt), kiểm tra rollback: 13 trường hợp đúng.
 CREATE OR REPLACE FUNCTION public.cmk_attempts_guard()
  RETURNS trigger
  LANGUAGE plpgsql
