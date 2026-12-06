@@ -59,3 +59,19 @@ describe('Từ mới tiếng Đức – chuẩn chất lượng', () => {
     }
   })
 })
+
+// Phần thi nói của đề thi thử: đủ 3 phần mỗi mức, mỗi thứ tiếng, có bài mẫu
+import { EXAM_SPEAK, buildSpeakExam, examLevel } from './examSpeak'
+describe('Thi nói trong đề thi thử', () => {
+  it('mỗi thứ tiếng × mức có 3 phần, đề + bài mẫu đầy đủ', () => {
+    for (const c of ['cs', 'en', 'de'] as const) for (const lv of CEFRS) {
+      const parts = EXAM_SPEAK[c][lv]
+      expect(parts.length, c + lv).toBe(3)
+      for (const p of parts) { expect(p.pool.length, `${c} ${lv} ${p.title.cs}`).toBeGreaterThan(0); for (const x of p.pool) expect(x.q.cs && x.q.vi && x.model.cs && x.model.vi, x.q.cs).toBeTruthy() }
+      expect(buildSpeakExam(c, lv).length).toBe(3)
+    }
+  })
+  it('mã đề → mức (reálie không có phần nói)', () => {
+    expect(examLevel('de-b1')).toBe('B1'); expect(examLevel('a2')).toBe('A2'); expect(examLevel('en-a1')).toBe('A1'); expect(examLevel('realie')).toBeNull()
+  })
+})

@@ -48,11 +48,11 @@ export const ADULT_EXAMS: { id: AdultExamId; icon: string; title: { cs: string; 
   { id: 'a1', icon: '🌱', title: { cs: 'Zkouška A1 nanečisto', vi: 'Thi thử A1 – kiểm tra đã qua A1 chưa' }, min: 30, pass: 60, free: true,
     desc: 'Từ vựng + ngữ pháp + đọc + nghe (25 câu, 30 phút) lấy từ cả 15 bài A1. Đạt ≥ 60 % là đã nắm A1, có thể chuyển sang A2.' },
   { id: 'a2', icon: '🏠', title: { cs: 'Zkouška A2 nanečisto', vi: 'Thi thử A2 – thường trú' }, min: 40, pass: 60,
-    desc: 'Đọc hiểu + ngữ pháp + nghe (30 câu, 40 phút). Bài thi thật còn phần viết và nói – luyện thêm với người thật.' },
+    desc: 'Đọc hiểu + ngữ pháp + nghe (30 câu, 40 phút). Phần viết luyện ở ✍️ Psaní.' },
   { id: 'b1', icon: '🇨🇿', title: { cs: 'Zkouška B1 nanečisto', vi: 'Thi thử B1 – quốc tịch (tiếng Séc)' }, min: 50, pass: 60,
-    desc: 'Đọc hiểu + ngữ pháp + nghe (35 câu, 50 phút). Bài thi thật còn phần viết (60 phút) và nói.' },
+    desc: 'Đọc hiểu + ngữ pháp + nghe (35 câu, 50 phút). Phần viết (60 phút) luyện ở ✍️ Psaní.' },
   { id: 'b2', icon: '🎓', title: { cs: 'Zkouška B2 nanečisto', vi: 'Thi thử B2 – nâng cao' }, min: 60, pass: 60,
-    desc: 'Đọc hiểu + ngữ pháp + từ vựng + nghe (40 câu, 60 phút) lấy chủ yếu từ 10 bài B2, có câu B1 khó. Bài thi B2 thật còn phần viết và nói – luyện ở ✍️ Psaní và 🗣️ Mluvení.' },
+    desc: 'Đọc hiểu + ngữ pháp + từ vựng + nghe (40 câu, 60 phút) lấy chủ yếu từ 10 bài B2, có câu B1 khó. Phần viết luyện ở ✍️ Psaní.' },
   { id: 'realie', icon: '📜', title: { cs: 'Test z českých reálií', vi: 'Thi thử kiến thức về Séc (reálie)' }, min: 30, pass: 60,
     desc: '30 câu, 30 phút, mỗi câu 1 điểm – giống bài thi thật. Đạt khi đúng khoảng 60 % (18/30).' },
 ]
@@ -119,7 +119,7 @@ const examDefs = (c: 'en' | 'de'): ExamDef[] => {
   return [
     { id: `${c}-a1`, icon: '🌱', title: { cs: `${T[1]}`, vi: `Thi thử A1 ${n} – kiểm tra đã qua A1 chưa` }, min: 30, pass: 60, free: true, desc: 'Từ vựng + ngữ pháp + đọc + nghe (25 câu, 30 phút) lấy từ các bài A1. Đạt ≥ 60 % là đã nắm A1.' },
     { id: `${c}-a2`, icon: '🏠', title: { cs: `${T[0]} A2`, vi: `Thi thử A2 ${n}` }, min: 40, pass: 60, desc: c === 'en' ? 'Đọc + ngữ pháp + nghe (30 câu, 40 phút), dạng giống Cambridge A2 Key.' : 'Đọc + ngữ pháp + nghe (30 câu, 40 phút), dạng giống Goethe/ÖSD A2.' },
-    { id: `${c}-b1`, icon: '🎒', title: { cs: `${T[0]} B1`, vi: `Thi thử B1 ${n}` }, min: 50, pass: 60, desc: c === 'en' ? 'Đọc + ngữ pháp + nghe (35 câu, 50 phút), dạng giống Cambridge B1 Preliminary. Phần viết và nói luyện ở ✍️ và 🗣️.' : 'Đọc + ngữ pháp + nghe (35 câu, 50 phút), dạng giống Goethe/ÖSD B1 (mức thường cần cho định cư, quốc tịch ở Đức/Áo). Viết và nói luyện ở ✍️ và 🗣️.' },
+    { id: `${c}-b1`, icon: '🎒', title: { cs: `${T[0]} B1`, vi: `Thi thử B1 ${n}` }, min: 50, pass: 60, desc: c === 'en' ? 'Đọc + ngữ pháp + nghe (35 câu, 50 phút), dạng giống Cambridge B1 Preliminary. Phần viết luyện ở ✍️.' : 'Đọc + ngữ pháp + nghe (35 câu, 50 phút), dạng giống Goethe/ÖSD B1 (mức thường cần cho định cư, quốc tịch ở Đức/Áo). Phần viết luyện ở ✍️.' },
     { id: `${c}-b2`, icon: '🎓', title: { cs: `${T[0]} B2`, vi: `Thi thử B2 ${n}` }, min: 60, pass: 60, desc: c === 'en' ? 'Đọc + ngữ pháp + từ vựng + nghe (40 câu, 60 phút), dạng giống Cambridge B2 First / IELTS 5.5–6.5.' : 'Đọc + ngữ pháp + từ vựng + nghe (40 câu, 60 phút), dạng giống Goethe B2.' },
   ]
 }

@@ -6,6 +6,12 @@ Cập nhật: 05/12/2026 · Project ID: EDU-001 (thuộc MASTER AI)
 
 Địa chỉ: https://cindysalon.at/hoc/ (thư mục /hoc trong repo nmchau1990/Cindysalon-web, GitHub Pages; Google được phép tìm thấy theo ý sếp)
 
+### Bản 3.4.3 (06/12/2026) – Thi nói A1–B2 theo dạng đề thật
+- Phần thi nói (OralExam) mở rộng cho mọi đề thi thử A1–B2 (Séc, Anh, Đức; reálie không có), dùng đề 3 phần dạng đề thật ở src/content/adult/examSpeak.ts: Đức theo Goethe/ÖSD (A1 vorstellen · Fragen · Bitten; A2 Fragen zur Person · erzählen · planen; B1 planen · präsentieren · Fragen; B2 Vortrag · Diskussion · Fragen), Anh theo Cambridge, Séc lấy từ kho Mluvení. Mỗi phần có tên phần, gợi ý từ khóa, đồng hồ gợi ý, bài mẫu. Vẫn 1 lượt AI, lưu adoral:<đề>.
+- Thêm nút „🗣️ Chỉ thi nói“ trên từng đề (mở OralExam không kèm phần đọc–nghe), hiện điểm nói tốt nhất.
+- „Học từ mức“ A1–B2 trên thẻ thử thách (store/course.ts getStartLv): bài hôm nay, từ mới, danh sách bài bắt đầu từ mức đã chọn; bài kiểm tra trình độ tự đặt mức.
+- Từ mới có cột dạng từ (g): số nhiều, Perfekt, biến thể Áo… hiện trên thẻ; test chặn từ Đức thiếu ví dụ/số nhiều.
+
 ### Bản 3.4.2 (06/12/2026) – Thi thử A2 / B1 có phần thi nói
 - Sau khi nộp đề thi thử A2 hoặc B1 (Séc, Anh, Đức) hiện „🗣️ Phần 2: Thi nói“: 3 câu (2 câu hỏi giám khảo + 1 tình huống, lấy ngẫu nhiên từ SPEAK_TASKS cùng trình độ), trả lời bằng micro hoặc gõ, AI chấm cả 3 câu trong 1 lượt (Edge Function cmk-ai-grade kind 'speak', task_id oral-<đề>). Kết quả: 2 ô điểm (đọc–nghe–ngữ pháp / nói), ĐẬU cả đề khi phần 1 ≥ ngưỡng và phần nói ≥ 60 %; xem lỗi, bài sửa, trả lời mẫu.
 - Lượt lưu cmk_attempts lesson_id adoral:<đề> (điểm /100). Cần đăng nhập gia đình + quyền allow_ai (dùng lại cmk_ai_take, 5 lượt/người/ngày). Code: OralExam trong src/screens/Produce.tsx, TestRun có prop after.

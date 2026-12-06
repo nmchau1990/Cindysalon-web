@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react'
 import type { Level } from '../types'
 import { CEFRS, COURSES, COURSE_IDS, adultExamLessonId, adultFree, courseOf, levelFree, isRealie, type AdultExamId, type AdultLessonT, type Cefr, type CourseId, type Q } from '../content/adult'
 import { useCourse } from './courseCtx'
+import { examLevel } from '../content/adult/examSpeak'
 import { getCourseId, getStartLv, setCourseId, useCourseVer } from '../store/course'
 import { MAX_ADULTS, adults, entitlements, lessonStats, mine, setState, stars, streak, useStore, type Student } from '../store/progress'
 import { addStudent, viError } from '../store/cloud'
@@ -366,14 +367,24 @@ const testQs = (lesson: AdultLessonT, n: number, avoid: Set<string>) => {
 }
 
 // ---------- Thi thử ----------
-// thi thử A2 / B1 có thêm phần nói (AI chấm) sau phần đọc–nghe
-const oralLevel = (id: string): Cefr | null => (/(^|-)a2$/.test(id) ? 'A2' : /(^|-)b1$/.test(id) ? 'B1' : null)
+// thi thử A1–B2 có thêm phần nói 3 phần (AI chấm) sau phần đọc–nghe; reálie không có
+const oralLevel = examLevel
 
 export function AdultExamPage({ student }: { student: Student }) {
   const s = useStore()
   const co = useCourse()
   const open = entitlements(s).adult
   const [run, setRun] = useState<null | { id: AdultExamId; qs: Q[] }>(null)
+  const [oralOnly, setOralOnly] = useState<AdultExamId | null>(null)
+  if (oralOnly) {
+    const e = co.exams.find((x) => x.id === oralOnly)!
+    return (
+      <div className="mx-auto max-w-3xl px-4 pb-14">
+        <OralExam level={oralLevel(e.id)!} examId={e.id} student={student} pass={e.pass} />
+        <Btn tone="soft" className="mt-4 w-full" onClick={() => { setOralOnly(null); scrollTo(0, 0) }}>← Về đề thi thử</Btn>
+      </div>
+    )
+  }
   if (run) {
     const e = co.exams.find((x) => x.id === run.id)!
     return (
@@ -394,6 +405,9 @@ export function AdultExamPage({ student }: { student: Student }) {
         const ok = open || !!e.free
         const tries = mine(s, student.id).filter((a) => a.lessonId === adultExamLessonId(e.id))
         const best = Math.max(0, ...tries.map((a) => Math.round((a.correct / a.total) * 100)))
+        const slv = oralLevel(e.id)
+        const sTries = slv ? mine(s, student.id).filter((a) => a.lessonId === `adoral:${e.id}`) : []
+        const sBest = Math.max(0, ...sTries.map((a) => Math.round((a.correct / a.total) * 100)))
         return (
           <Card key={e.id}>
             <div className="flex items-start gap-3">
@@ -402,7 +416,7 @@ export function AdultExamPage({ student }: { student: Student }) {
                 <div className="text-xl font-black leading-tight">{e.title.cs}</div>
                 <div className="font-bold text-vi">{e.title.vi}</div>
                 <p className="mt-1 text-[16px]">{e.desc}</p>
-                {oralLevel(e.id) && <p className="mt-1 text-[16px] font-bold">＋ 🗣️ Phần thi nói 3 câu (AI chấm) ngay sau khi nộp – phải đạt cả 2 phần như thi thật.</p>}
+                {slv && <p className="mt-1 text-[16px] font-bold">＋ 🗣️ Phần thi nói 3 phần như đề thật (AI chấm) ngay sau khi nộp – phải đạt cả 2 phần như thi thật.</p>}
                 <p className="mt-1 text-sm font-bold">⏱ {e.min} phút · đạt ≥ {e.pass} %{tries.length ? ` · đã thi ${tries.length} lần, tốt nhất ${best} %` : ''}</p>
               </div>
             </div>
@@ -410,7 +424,8 @@ export function AdultExamPage({ student }: { student: Student }) {
               const qs = co.build(e.id, loadRecent(student.id))
               rememberQuestions(student.id, qs.map((q) => q.ex))
               setRun({ id: e.id, qs }); scrollTo(0, 0)
-            }}>{ok ? '▶ Bắt đầu' : '🔒 Cần chủ app mở'}</Btn>
+            }}>{ok ? (slv ? '📝 Đọc – Nghe – Ngữ pháp' : '▶ Bắt đầu') : '🔒 Cần chủ app mở'}</Btn>
+            {slv && ok && <Btn tone="soft" className="mt-2 w-full" onClick={() => { setOralOnly(e.id); scrollTo(0, 0) }}>🗣️ Chỉ thi nói{sTries.length ? ` · tốt nhất ${sBest}/100` : ''}</Btn>}
             {best >= e.pass && (() => { const top = tries.reduce((m, t) => (t.correct / t.total > m.correct / m.total ? t : m)); return (
               <Btn tone="soft" className="mt-2 w-full" onClick={() => printCertificate(student.name, co.id === 'cs' ? e.title.cs : `${e.title.cs} – ${co.native}`, best, top.at)}>🏅 Xem chứng nhận</Btn>) })()}
           </Card>

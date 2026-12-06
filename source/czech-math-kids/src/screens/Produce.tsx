@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import { CEFRS, levelFree, type Cefr } from '../content/adult'
 import { countWords, writeLocked, type SpeakTask, type WriteTask } from '../content/adult/produce'
 import { PRODUCE } from '../content/adult/produceAll'
+import { buildSpeakExam } from '../content/adult/examSpeak'
 import { useCourse } from './courseCtx'
 import { entitlements, mine, recordAttempt, useStore, type Student } from '../store/progress'
 import { sb } from '../store/cloud'
@@ -88,7 +89,7 @@ export const AI_ERR: Record<string, string> = {
   ai_error: 'AI đang bận hoặc lỗi. Thử lại sau ít phút – lượt này không bị trừ.',
   chat_over: 'Buổi nói chuyện đã hết lượt hoặc quá 40 phút. Bắt đầu buổi mới nhé.',
 }
-function useAi(student: Student) {
+export function useAi(student: Student) {
   const s = useStore()
   const cloud = s.mode === 'cloud'
   const allowed = entitlements(s).ai
@@ -286,18 +287,15 @@ function SpeakView({ t, student, onBack }: { t: SpeakTask; student: Student; onB
   )
 }
 
-// ---------- phần THI NÓI cuối đề thi thử A2 / B1 ----------
-// 3 câu (2 câu hỏi giám khảo + 1 tình huống) cùng trình độ; trả lời bằng micro hoặc gõ; AI chấm cả 3 câu trong 1 lượt.
-// Đậu cả đề khi phần đọc–nghe–ngữ pháp ≥ ngưỡng VÀ phần nói ≥ 60 (như thi thật: mỗi phần phải đạt riêng).
-const pick3 = (all: SpeakTask[], lv: Cefr) => {
-  const sh = <T,>(a: T[]) => a.map((x) => [Math.random(), x] as const).sort((a, b) => a[0] - b[0]).map((x) => x[1])
-  const qs = sh(all.filter((t) => t.level === lv && t.kind === 'q')), sit = sh(all.filter((t) => t.level === lv && t.kind === 'sit'))
-  return [...qs.slice(0, sit.length ? 2 : 3), ...sit.slice(0, 1)]
-}
+// ---------- phần THI NÓI của đề thi thử A1–B2 ----------
+// 3 phần theo dạng đề thật (src/content/adult/examSpeak.ts: Goethe/ÖSD, Cambridge, kho Mluvení tiếng Séc);
+// trả lời bằng micro hoặc gõ; AI chấm cả 3 phần trong 1 lượt. Hiện ngay sau khi nộp phần đọc–nghe
+// (đậu cả đề khi phần 1 ≥ ngưỡng VÀ phần nói ≥ 60), hoặc mở riêng bằng nút „Chỉ thi nói“ (writtenPct bỏ trống).
+const mmss = (x: number) => `${Math.floor(x / 60)}:${String(x % 60).padStart(2, '0')}`
 
-export function OralExam({ level, examId, student, writtenPct, pass }: { level: Cefr; examId: string; student: Student; writtenPct: number; pass: number }) {
+export function OralExam({ level, examId, student, writtenPct, pass }: { level: Cefr; examId: string; student: Student; writtenPct?: number; pass: number }) {
   const co = useCourse()
-  const [tasks] = useState(() => pick3(PRODUCE[co.id].speak, level))
+  const [tasks] = useState(() => buildSpeakExam(co.id, level))
   const [ans, setAns] = useState<string[]>(() => tasks.map(() => ''))
   const [i, setI] = useState(0)
   const [live, setLive] = useState('')
@@ -308,9 +306,17 @@ export function OralExam({ level, examId, student, writtenPct, pass }: { level: 
   const ai = useAi(student)
   const t0 = useRef(Date.now())
   const Ctor = recCtor()
+  const [left, setLeft] = useState(() => tasks[0]?.sec ?? 60)
   useEffect(() => () => rec?.stop(), [rec])
+  // đồng hồ gợi ý thời gian nói từng phần (hết giờ chỉ nhắc, không khóa)
+  useEffect(() => {
+    if (!started) return
+    const id = setInterval(() => setLeft((x) => Math.max(0, x - 1)), 1000)
+    return () => clearInterval(id)
+  }, [started, i])
   if (!tasks.length) return null
-  const wOk = writtenPct >= pass
+  const go = (k: number) => { rec?.stop(); setI(k); setLeft(tasks[k].sec) }
+  const wOk = writtenPct === undefined || writtenPct >= pass
   const t = tasks[i]
   const setA = (v: string | ((x: string) => string)) => setAns((a) => a.map((x, k) => (k === i ? (typeof v === 'function' ? v(x) : v) : x)))
   const mic = () => {
@@ -333,9 +339,9 @@ export function OralExam({ level, examId, student, writtenPct, pass }: { level: 
     rec?.stop()
     const r = await ai.run({
       kind: 'speak', task_id: `oral-${examId}`, level,
-      task: (co.id === 'cs' ? `Ústní část zkoušky ${level} – 3 úlohy: ` : `Speaking part of a ${level} exam – 3 tasks: `) + tasks.map((x, k) => `${k + 1}) ${x.q.cs}`).join(' '),
-      points: tasks.map((x, k) => `${k + 1}) ${x.q.cs}`),
-      text: tasks.map((_, k) => `${k + 1}) ${ans[k].trim() || '—'}`).join('\n'),
+      task: ((co.id === 'cs' ? `Ústní část zkoušky ${level} – ${tasks.length} části: ` : `Speaking part of a ${level} exam – ${tasks.length} parts: `) + tasks.map((x, k) => `${k + 1}) ${x.title.cs}: ${x.q.cs}`).join(' ')).slice(0, 600),
+      points: tasks.map((x, k) => `${k + 1}) ${x.title.cs}: ${x.q.cs}`.slice(0, 120)),
+      text: tasks.map((x, k) => `${k + 1}) [${x.title.cs}] ${ans[k].trim() || '—'}`).join('\n'),
     })
     if (r && !saved) {
       recordAttempt({ sid: student.id, lessonId: `adoral:${examId}`, mode: 'test', level: 'mix', correct: Math.round(Math.max(0, Math.min(100, r.score))), total: 100,
@@ -346,8 +352,9 @@ export function OralExam({ level, examId, student, writtenPct, pass }: { level: 
   const oral = ai.res ? Math.round(ai.res.score) : null
   return (
     <Card className="mt-4 text-left">
-      <div className="text-xl font-black">🗣️ Phần 2: Thi nói</div>
-      <p className="mt-1 text-[16px]">Thi thật có phần nói riêng, phải đạt riêng. Ở đây giám khảo hỏi <b>{tasks.length} câu</b> trình độ {level}. Bấm 🎤 trả lời to bằng {co.vi} (2–4 câu mỗi lần), hoặc gõ. Xong cả {tasks.length} câu thì bấm nộp, AI chấm một lượt.</p>
+      <div className="text-xl font-black">🗣️ {writtenPct === undefined ? `Thi nói ${level}` : 'Phần 2: Thi nói'}</div>
+      <p className="mt-1 text-[16px]">Thi thật có phần nói riêng, phải đạt riêng. Ở đây có <b>{tasks.length} phần</b> giống đề thật trình độ {level}. Bấm 🎤 trả lời to bằng {co.vi}, nói thành câu đầy đủ, hoặc gõ. Xong cả {tasks.length} phần thì bấm nộp, AI chấm một lượt.</p>
+      <ul className="mt-2 grid gap-1 text-[15px]">{tasks.map((x, k) => <li key={k}>• <b lang={co.lang}>{x.title.cs}</b> – {x.title.vi} (~{mmss(x.sec)})</li>)}</ul>
       {!started ? (
         ai.cloud && !ai.allowed ? <div className="mt-3"><AiLock /></div>
           : !ai.cloud ? <p className="mt-3 text-sm text-ink/60">Phần thi nói (AI chấm) chỉ có khi đăng nhập tài khoản gia đình.</p>
@@ -355,12 +362,17 @@ export function OralExam({ level, examId, student, writtenPct, pass }: { level: 
       ) : oral === null ? (
         <div className="mt-3 grid gap-3">
           <div className="flex gap-2">{tasks.map((_, k) => (
-            <button key={k} onClick={() => { rec?.stop(); setI(k) }} className={`h-10 flex-1 rounded-xl font-black ${k === i ? 'bg-[var(--c)] text-white' : ans[k].trim() ? 'bg-green-100 text-green-800' : 'bg-ink/5'}`}>{k + 1}{ans[k].trim() ? ' ✓' : ''}</button>
+            <button key={k} onClick={() => go(k)} className={`h-10 flex-1 rounded-xl font-black ${k === i ? 'bg-[var(--c)] text-white' : ans[k].trim() ? 'bg-green-100 text-green-800' : 'bg-ink/5'}`}>{k + 1}{ans[k].trim() ? ' ✓' : ''}</button>
           ))}</div>
           <div className="rounded-2xl bg-[var(--cl)] p-3">
-            <div className="text-sm font-bold text-ink/50">Câu {i + 1}/{tasks.length} · {t.kind === 'sit' ? 'Tình huống' : 'Giám khảo hỏi'}</div>
-            <div className="mt-1 flex items-start gap-2"><p className="flex-1 text-xl font-black leading-tight" lang={co.lang}>{t.q.cs}</p><SpeakBtn text={t.q.cs} /></div>
-            <details className="mt-1 text-[15px] text-vi"><summary className="cursor-pointer font-bold">Không hiểu câu hỏi? Xem nghĩa</summary>{t.q.vi}</details>
+            <div className="flex items-start justify-between gap-2">
+              <div><div className="text-sm font-black text-[var(--cd)]" lang={co.lang}>{t.title.cs}</div><div className="text-sm font-bold text-vi">{t.title.vi}</div></div>
+              <div className={`shrink-0 rounded-xl px-2 py-1 font-black tabular-nums ${left === 0 ? 'bg-amber-100 text-amber-800' : 'bg-white'}`}>⏱ {mmss(left)}</div>
+            </div>
+            <div className="mt-2 flex items-start gap-2"><p className="flex-1 text-xl font-black leading-tight" lang={co.lang}>{t.q.cs}</p><SpeakBtn text={t.q.cs} /></div>
+            <details className="mt-1 text-[15px] text-vi"><summary className="cursor-pointer font-bold">Không hiểu đề? Xem nghĩa</summary>{t.q.vi}</details>
+            {!!t.hints?.length && <div className="mt-2 flex flex-wrap gap-1">{t.hints.map((h) => <span key={h} lang={co.lang} className="rounded-full bg-white px-3 py-1 text-sm font-bold">{h}</span>)}</div>}
+            {left === 0 && <p className="mt-2 text-sm font-bold text-amber-800">Hết thời gian gợi ý – nói nốt rồi sang phần sau.</p>}
           </div>
           <div className="grid justify-items-center gap-1">
             {Ctor ? <button onClick={mic} className={`grid size-20 place-items-center rounded-full text-4xl shadow-lg ${rec ? 'animate-pulse bg-red-500 text-white' : 'bg-[var(--c)] text-white'}`} aria-label="Nói">{rec ? '⏹' : '🎤'}</button>
@@ -370,23 +382,24 @@ export function OralExam({ level, examId, student, writtenPct, pass }: { level: 
           <textarea value={ans[i] + (live ? (ans[i] ? ' ' : '') + live : '')} onChange={(e) => setA(e.target.value)} rows={3} lang={co.lang} spellCheck={false} placeholder="Câu trả lời hiện ở đây (sửa được)…"
             className="w-full rounded-2xl border-2 border-ink/10 bg-white p-3 text-[18px] outline-none focus:border-[var(--c)]" />
           {i < tasks.length - 1
-            ? <Btn onClick={() => { rec?.stop(); setI(i + 1) }}>Câu tiếp →</Btn>
+            ? <Btn onClick={() => go(i + 1)}>Phần tiếp →</Btn>
             : <Btn disabled={ai.busy || ans.filter((a) => countWords(a) >= 2).length === 0} onClick={submit}>{ai.busy ? '⏳ AI đang chấm…' : '📨 Nộp phần nói'}</Btn>}
           {ai.err && <p className="rounded-2xl bg-amber-50 p-3 font-bold text-amber-800">{ai.err}</p>}
         </div>
       ) : (
         <div className="mt-3 grid gap-3">
-          <div className="grid grid-cols-2 gap-2 text-center">
-            <div className={`rounded-2xl p-3 ${wOk ? 'bg-emerald-100' : 'bg-rose-100'}`}><div className="text-sm font-bold">Đọc · nghe · ngữ pháp</div><div className="text-2xl font-black">{writtenPct} %</div><div className="text-sm">{wOk ? '✅ đạt' : `❌ cần ≥ ${pass} %`}</div></div>
+          <div className={`grid gap-2 text-center ${writtenPct === undefined ? '' : 'grid-cols-2'}`}>
+            {writtenPct !== undefined && <div className={`rounded-2xl p-3 ${wOk ? 'bg-emerald-100' : 'bg-rose-100'}`}><div className="text-sm font-bold">Đọc · nghe · ngữ pháp</div><div className="text-2xl font-black">{writtenPct} %</div><div className="text-sm">{wOk ? '✅ đạt' : `❌ cần ≥ ${pass} %`}</div></div>}
             <div className={`rounded-2xl p-3 ${oral >= 60 ? 'bg-emerald-100' : 'bg-rose-100'}`}><div className="text-sm font-bold">Nói</div><div className="text-2xl font-black">{oral} %</div><div className="text-sm">{oral >= 60 ? '✅ đạt' : '❌ cần ≥ 60 %'}</div></div>
           </div>
           <div className={`rounded-2xl p-3 text-center text-lg font-black ${wOk && oral >= 60 ? 'bg-emerald-600 text-white' : 'bg-rose-600 text-white'}`}>
-            {wOk && oral >= 60 ? `🎉 ĐẬU cả đề thi thử ${level}` : `Chưa đậu cả đề – ${!wOk && oral < 60 ? 'cả 2 phần' : !wOk ? 'phần đọc–nghe' : 'phần nói'} cần cố thêm`}
+            {writtenPct === undefined ? (oral >= 60 ? `🎉 ĐẠT phần thi nói ${level}` : `Phần thi nói ${level} chưa đạt – cần ≥ 60`)
+              : wOk && oral >= 60 ? `🎉 ĐẬU cả đề thi thử ${level}` : `Chưa đậu cả đề – ${!wOk && oral < 60 ? 'cả 2 phần' : !wOk ? 'phần đọc–nghe' : 'phần nói'} cần cố thêm`}
           </div>
           <AiBox r={ai.res!} left={ai.left} />
-          <details className="rounded-2xl bg-ink/5 p-3"><summary className="cursor-pointer font-black">Trả lời mẫu {tasks.length} câu</summary>
+          <details className="rounded-2xl bg-ink/5 p-3"><summary className="cursor-pointer font-black">Bài mẫu {tasks.length} phần</summary>
             {tasks.map((x, k) => (
-              <div key={k} className="mt-3"><div className="font-bold">{k + 1}) {x.q.cs}</div><div className="text-[15px] text-vi">{x.q.vi}</div>
+              <div key={k} className="mt-3"><div className="text-sm font-black text-[var(--cd)]">{x.title.cs}</div><div className="font-bold">{x.q.cs}</div><div className="text-[15px] text-vi">{x.q.vi}</div>
                 <div className="mt-1 flex items-start gap-2"><p className="flex-1 text-[17px]">{x.model.cs}</p><SpeakBtn text={x.model.cs} /></div><div className="text-[15px] text-vi">{x.model.vi}</div></div>
             ))}
           </details>
