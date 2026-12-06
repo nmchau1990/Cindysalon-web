@@ -6,6 +6,15 @@ Cập nhật: 05/12/2026 · Project ID: EDU-001 (thuộc MASTER AI)
 
 Địa chỉ: https://cindysalon.at/hoc/ (thư mục /hoc trong repo nmchau1990/Cindysalon-web, GitHub Pages; Google được phép tìm thấy theo ý sếp)
 
+### Bản 3.3.0 (06/12/2026) – Tiếng Anh + tiếng Đức cho người lớn (A1–B2)
+- Cùng engine và giao diện phần tiếng Séc, không làm hệ thống riêng. Trang người lớn có 3 nút chọn thứ tiếng 🇨🇿 Séc · 🇬🇧 Anh · 🇩🇪 Đức (nhớ theo hồ sơ, localStorage cmk-course-<sid>). Một hồ sơ người lớn học được cả 3 thứ tiếng.
+- Nội dung (giải thích tiếng Việt, ví dụ gắn với tiệm và khách Áo): tiếng Anh 22 bài (A1 6, A2 6, B1 5, B2 5) – src/content/adult/en/; tiếng Đức 22 bài – src/content/adult/de/ (có cách nói kiểu Áo: Grüß Gott, Jänner, e-card, aufsperren…). Mỗi bài ≥ 100 câu, bảng ngữ pháp, hội thoại, bài đọc, 6 câu nghe có dịch. Mã bài: ena1-…/enb2-…, dea1-…/deb2-….
+- Thi thử mỗi thứ tiếng: A1 25 câu (miễn phí), A2 30, B1 35, B2 40 câu (adexam:en-a1…, adexam:de-b2). Kho từ mới hằng ngày ~440 từ/thứ tiếng, sổ từ chung (từ Anh/Đức lưu tiền tố en:/de: trong cmk_words); hỗ trợ file từ bổ sung daily/w-en-YYYY-MM-DD.ts, w-de-….
+- Viết 12 đề + nói 16 câu mỗi thứ tiếng (w-en-…, s-de-…), ôn lỗi sai / trình độ / sổ ngữ pháp / phát âm / nói với AI chạy theo thứ tiếng đang chọn (giọng đọc và micro en-GB / de-DE).
+- Khóa giống tiếng Séc: bài A1–A2 + thi thử A1 miễn phí; B1–B2, thi thử A2–B2, viết/nói B1–B2 theo allow_adult. Migration cmk_adult_guard_en_de đã chạy (kiểm tra rollback 13 trường hợp đúng).
+- AI chấm: Edge Function cmk-ai-grade v5 nhận thêm `lang` ('en'/'de'), tiếng Séc giữ nguyên.
+- Kiểm thử: 836 test đạt (lang.test.ts mới), e2e /home/claude/scripts/e2e_lang.py: mọi bài Anh/Đức mở đủ tab, kiểm tra, 7 công cụ, từ mới, 4 đề thi thử → 0 lỗi trang.
+
 ### Bản 3.0.0 (05/12/2026) – Trình độ B2 + tính năng kiểu app ngoại ngữ lớn + kiểm thử toàn bộ
 - B2 (src/content/adult/b2.ts): 10 bài ≥ 100 câu (phân từ, điều kiện quá khứ, cấu tạo từ, từ nối, văn phong hành chính, thành ngữ, luật lao động, báo chí–chính trị–EU, môi trường–khoa học, kinh tế–tài chính), mỗi bài có bảng, hội thoại, bài đọc. Thi thử B2 40 câu/60 phút (adexam:b2). Viết B2 6 đề, nói B2 12 câu. Khóa theo allow_adult (guard máy chủ thêm czb2-, all:adult:b2, adwrite/adspeak b2).
 - Theo Duolingo/Busuu/Babbel: 🩹 Ôn lỗi sai (src/store/mistakes.ts – câu sai trong luyện/kiểm tra/thi thử tự vào sổ, đúng 2 lần liên tiếp thì ra), 🧭 Kiểm tra trình độ thích ứng (6 câu/mức, ≥ 4 đúng thì lên mức; lessonId adplace), 📘 Sổ tay ngữ pháp (mọi quy tắc + bảng, tìm kiếm), 👄 Luyện phát âm (đọc câu mẫu, nhận giọng nói, tô đỏ từ chưa đúng; adpron), 🤖 Thi nói với AI (giám khảo AI hỏi 4 câu theo chủ đề rồi chấm cả buổi; Edge Function mode 'chat', 1 buổi = 1 lượt AI, tối đa 8 lượt hội thoại/40 phút, hàm cmk_ai_turn chỉ service_role), 🏅 Chứng nhận in được khi đạt đề thi thử.
