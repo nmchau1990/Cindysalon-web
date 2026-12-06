@@ -6,10 +6,13 @@ import { go, useRoute } from './components/ui'
 import { AuthScreen, Landing } from './screens/Auth'
 import { AiTeacher, CourseMap, Courses, FreePlay, Home, KidSettings, KidTopBar, LessonScreen, SongScreen, Songs, StickerBook, useComputerKeyboard, WeakPractice } from './screens/Kid'
 import { ParentArea, ProfilePicker } from './screens/Parent'
+import { Setup } from './screens/Setup'
+import { useDevice } from './store/device'
 
 export default function App() {
   const { mode } = useAuth()
   const { pid } = useProfiles()
+  const dev = useDevice()
   const route = useRoute()
   useLang()
   const [authView, setAuthView] = useState<null | 'login' | 'signup'>(null)
@@ -27,6 +30,7 @@ export default function App() {
 
   const [r0, r1] = route
   const page =
+    !dev.setupAt || r0 === 'setup' ? <Setup /> :
     r0 === 'learn' ? <Courses /> :
     r0 === 'course' && r1 ? <CourseMap id={r1} /> :
     r0 === 'lesson' && r1 ? <LessonScreen id={r1} /> :

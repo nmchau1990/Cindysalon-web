@@ -16,6 +16,8 @@ import { InputBar } from '../components/InputBar'
 import { Confetti, Mascot, STICKERS } from '../components/kid'
 import { bindComputerKeyboard, onNote, playTone, setMicSensitivity } from '../audio/engine'
 import { HIGHEST, LOWEST, noteName } from '../audio/notes'
+import { setDevice, useDevice } from '../store/device'
+import { toggleMic, useInputs } from '../components/InputBar'
 
 // ---------- quy tắc mở khóa (giống bản đồ Simply Piano: học lần lượt) ----------
 const beginnerDone = (s: State) => BEGINNER.lessons.filter(l => s.lessons[l.id]?.completed).length
@@ -50,13 +52,16 @@ export function KidTopBar() {
   const s = useStore()
   const { profiles, pid } = useProfiles()
   const p = profiles.find(x => x.id === pid)
+  const dev = useDevice()
+  const { mic } = useInputs()
   return (
     <div className="flex items-center gap-2">
       <button type="button" onClick={() => { void openProfile(null) }} className="flex items-center gap-2 rounded-full bg-white py-1 pl-1 pr-3 ring-1 ring-black/5" aria-label={tr(V('Đổi bé', 'Změnit profil'))}>
         <span className="grid h-9 w-9 place-items-center rounded-full bg-[#ffe7b3] text-xl">{p?.avatar}</span>
         <span className="max-w-24 truncate text-sm font-black">{p?.name}</span>
       </button>
-      <span className="ml-auto rounded-full bg-white px-3 py-1.5 text-sm font-black ring-1 ring-black/5">🔥 {liveStreak(s)}</span>
+      {dev.input === 'mic' && <button type="button" onClick={() => { void toggleMic() }} className={`ml-auto rounded-full px-3 py-1.5 text-sm font-black ring-1 ring-black/5 ${mic === 'on' ? 'bg-emerald-500 text-white' : 'bg-white text-[#8a86a3]'}`} aria-label="mic">🎤{mic === 'on' ? '' : ' ✕'}</button>}
+      <span className={`${dev.input === 'mic' ? '' : 'ml-auto '}rounded-full bg-white px-3 py-1.5 text-sm font-black ring-1 ring-black/5`}>🔥 {liveStreak(s)}</span>
       <span className="rounded-full bg-white px-3 py-1.5 text-sm font-black ring-1 ring-black/5">⭐ {s.xp}</span>
     </div>
   )
@@ -504,10 +509,11 @@ export function KidSettings() {
       </Card>
       <Card>
         <div className="font-black">{tr(UI.input)}</div>
-        <Row label={`${tr(UI.sensitivity)}: ${s.settings.sensitivity}`}><input type="range" min={1} max={5} value={s.settings.sensitivity} onChange={e => { const v = Number(e.target.value); set({ sensitivity: v }); setMicSensitivity(v) }} /></Row>
+        <Row label={`${tr(UI.sensitivity)}: ${s.settings.sensitivity}`}><input type="range" min={1} max={5} value={s.settings.sensitivity} onChange={e => { const v = Number(e.target.value); set({ sensitivity: v }); setMicSensitivity(v); setDevice({ threshold: [0.04, 0.025, 0.012, 0.007, 0.004][v - 1] }) }} /></Row>
         <Row label={`${tr(UI.latency)}: ${s.settings.latency}`}><input type="range" min={0} max={250} step={10} value={s.settings.latency} onChange={e => set({ latency: Number(e.target.value) })} /></Row>
         <InputBar compact />
       </Card>
+      <button type="button" className="btn-ghost w-full" onClick={() => go('setup')}>🎹 {tr(V('Cài đặt đàn lại (loại đàn, độ ồn, lệch tông)', 'Znovu nastavit klavír'))}</button>
       <button type="button" className="btn-ghost w-full" onClick={() => go('parent')}>👨‍👩‍👧 {tr(V('Khu bố mẹ', 'Pro rodiče'))}</button>
     </div>
   )

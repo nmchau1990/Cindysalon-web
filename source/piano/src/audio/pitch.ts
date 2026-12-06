@@ -65,6 +65,8 @@ export interface DetectorOptions {
   stableFrames: number
   /** âm lượng tăng bao nhiêu lần so với khung trước thì coi là gõ phím mới (nhấn lại cùng nốt) */
   onsetRatio: number
+  /** đàn nhà lệch tông bao nhiêu cent (+ = cao hơn chuẩn A4 = 440 Hz) – app tự bù */
+  tuneCents?: number
 }
 
 export const DEFAULT_DETECTOR: DetectorOptions = { minRms: 0.01, stableFrames: 2, onsetRatio: 1.6 }
@@ -84,6 +86,9 @@ export class NoteDetector {
   constructor(opt: DetectorOptions = DEFAULT_DETECTOR) { this.opt = opt }
 
   setSensitivity(minRms: number) { this.opt = { ...this.opt, minRms } }
+  setTuning(cents: number) { this.opt = { ...this.opt, tuneCents: cents } }
+  /** cao độ thô của khung gần nhất (để đo độ lệch tông) */
+  lastMidiFloat: number | null = null
 
   /** Trả về số MIDI nếu khung này sinh ra 1 nốt mới, ngược lại null. */
   push(frame: Float32Array, sampleRate: number): number | null {
@@ -93,8 +98,9 @@ export class NoteDetector {
     if (level < this.opt.minRms) { this.reset(); return null }
     if (onset) { this.armedOnset = true; this.count = 0 }
     const p = detectPitch(frame, sampleRate)
-    if (!p || p.clarity < 0.8) { this.count = 0; return null }
-    const mf = freqToMidiFloat(p.freq)
+    if (!p || p.clarity < 0.8) { this.count = 0; this.lastMidiFloat = null; return null }
+    const mf = freqToMidiFloat(p.freq) - (this.opt.tuneCents ?? 0) / 100
+    this.lastMidiFloat = mf + (this.opt.tuneCents ?? 0) / 100
     const midi = Math.round(mf)
     if (Math.abs(mf - midi) > 0.4) return null // lệch quá xa nốt chuẩn
     if (midi === this.candidate) this.count++

@@ -71,6 +71,13 @@ let detector = new NoteDetector()
 let micLevelCb: ((rms: number) => void) | null = null
 let minRms = DEFAULT_DETECTOR.minRms
 export function onMicLevel(cb: ((rms: number) => void) | null) { micLevelCb = cb }
+let tuneCents = 0
+export function setTuning(cents: number) { tuneCents = Math.max(-80, Math.min(80, cents)); detector.setTuning(tuneCents) }
+/** cao độ thô từng khung (dùng cho bước dò lệch tông) */
+let rawPitchCb: ((midiFloat: number | null, rms: number) => void) | null = null
+export function onRawPitch(cb: typeof rawPitchCb) { rawPitchCb = cb }
+/** đặt thẳng ngưỡng âm lượng (từ bước đo tiếng ồn phòng) */
+export function setMicThreshold(v: number) { minRms = Math.max(0.003, Math.min(0.05, v)); detector.setSensitivity(minRms) }
 export function setMicSensitivity(level: number) {
   // level 1 (ít nhạy) … 5 (rất nhạy) → ngưỡng âm lượng
   const map = [0.04, 0.025, 0.012, 0.007, 0.004]
@@ -101,6 +108,7 @@ export async function startMic(): Promise<MicState> {
   const bigBuf = new Float32Array(big.fftSize)
   detector = new NoteDetector()
   detector.setSensitivity(minRms)
+  detector.setTuning(tuneCents)
   // ~43 khung/giây (mỗi 23 ms), cửa sổ 2048 mẫu chồng lên nhau
   micTimer = window.setInterval(() => {
     an.getFloatTimeDomainData(buf)
@@ -114,6 +122,7 @@ export async function startMic(): Promise<MicState> {
       if (chordWatcher.push(bigBuf, ac.sampleRate, rms(buf), minRms)) { const pcs = chordTarget; chordListeners.forEach(l => l(pcs)) }
     }
     const midi = detector.push(buf, ac.sampleRate)
+    if (rawPitchCb) rawPitchCb(detector.lastMidiFloat, rms(buf))
     if (midi !== null) {
       const until = Math.max(selfPlayed.get(midi) ?? 0, selfPlayed.get(midi - 12) ?? 0, selfPlayed.get(midi + 12) ?? 0, selfPlayed.get(-1000 - midi) ?? 0)
       if (performance.now() > until) emitNote(midi, 'mic')

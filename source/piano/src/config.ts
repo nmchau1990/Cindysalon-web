@@ -1,4 +1,4 @@
 // Tên thương hiệu – đổi tại đây là đổi toàn app.
 export const APP_NAME = 'Klavi'
-export const VERSION = '1.0.0'
+export const VERSION = '1.1.0'
 export const CONTACT_EMAIL = 'cindysalonbeauty@gmail.com'

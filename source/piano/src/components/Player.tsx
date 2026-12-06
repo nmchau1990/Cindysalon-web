@@ -16,6 +16,8 @@ import { NoteHighway } from './NoteHighway'
 import { InputBar, useInputs } from './InputBar'
 import { Stars } from './ui'
 import { Mascot, noteColor } from './kid'
+import { connectMidi, toggleMic } from './InputBar'
+import { getDevice } from '../store/device'
 
 type Phase = 'ready' | 'countin' | 'play' | 'result'
 interface Props {
@@ -90,6 +92,13 @@ export function Player({ step: fullStep, itemId, lessonId, stepIndex, onNext, ne
 
   useEffect(() => { reset(mode) }, [step]) // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => () => { tempo.current = null; setChordTarget(null) }, [])
+  // đàn thật: tự bật micro / MIDI khi vào bài (không cần bấm)
+  const { midi: midiState } = useInputs()
+  useEffect(() => {
+    const d = getDevice()
+    if (d.input === 'mic' && mic === 'off') void toggleMic()
+    if (d.input === 'midi' && midiState.state === 'off') void connectMidi()
+  }, []) // eslint-disable-line react-hooks/exhaustive-deps
 
   const startTempo = useCallback(() => {
     tempo.current = new TempoSession(step.notes, bpm, step.anyOctave)

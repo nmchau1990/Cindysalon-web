@@ -2,8 +2,9 @@
 import { useEffect, useState, useSyncExternalStore } from 'react'
 import { onMicLevel, onNote, setMicSensitivity, startMic, startMidi, stopMic, type MicState, type MidiState, type NoteSource } from '../audio/engine'
 import { noteName } from '../audio/notes'
-import { tr, UI } from '../i18n'
+import { tr, UI, V } from '../i18n'
 import { getState } from '../store/progress'
+import { applyDevice, getDevice } from '../store/device'
 
 let mic: MicState = 'off' as MicState
 let midi: { state: MidiState | 'off'; names: string[] } = { state: 'off', names: [] }
@@ -17,7 +18,7 @@ onNote(e => { if (e.source !== lastSource) { lastSource = e.source; notify() } }
 export async function toggleMic() {
   if (mic === 'on') { stopMic(); mic = 'off'; notify(); return }
   mic = 'starting'; notify()
-  setMicSensitivity(getState().settings.sensitivity)
+  if (getDevice().threshold != null) applyDevice(); else setMicSensitivity(getState().settings.sensitivity)
   mic = await startMic()
   notify()
 }
@@ -68,7 +69,7 @@ export function InputBar({ compact = false }: { compact?: boolean }) {
       {(mic === 'unsupported' || mic === 'error') && <p className="mt-2 text-sm font-semibold text-red-600">{tr(UI.micUnsupported)}</p>}
       {(midi.state === 'unsupported' || midi.state === 'denied') && <p className="mt-2 text-sm font-semibold text-amber-700">{tr(UI.midiUnsupported)}</p>}
       {midi.state === 'no-device' && <p className="mt-2 text-sm font-semibold text-amber-700">{tr(UI.midiNone)}</p>}
-      {!compact && <p className="mt-2 text-xs font-semibold text-[#8a86a3]">{mic === 'on' ? tr(UI.micTip) : tr(UI.screenKeys)}</p>}
+      {!compact && <p className="mt-2 text-xs font-semibold text-[#8a86a3]">{mic === 'on' ? '🎹 ' + tr(V('Đánh trên đàn thật – app đang nghe. ', 'Hraj na skutečný klavír – aplikace poslouchá. ')) + tr(UI.micTip) : tr(UI.screenKeys)}</p>}
     </div>
   )
 }
