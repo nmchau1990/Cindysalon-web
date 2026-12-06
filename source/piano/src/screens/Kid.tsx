@@ -274,33 +274,52 @@ export function Songs() {
   useLang()
   const s = useStore()
   const [cat, setCat] = useState<string>('all')
+  const [lvl, setLvl] = useState<'all' | 'easy' | 'mid' | 'hard'>('all')
   const [q, setQ] = useState('')
-  const list = SONGS.filter(x => (cat === 'all' || x.category === cat) && (!q || (x.title.vi + x.title.cs + x.composer.vi).toLowerCase().includes(q.toLowerCase())))
+  const fav = s.favorites ?? []
+  const toggleFav = (id: string) => setState(st => ({ favorites: (st.favorites ?? []).includes(id) ? st.favorites.filter(x => x !== id) : [...(st.favorites ?? []), id], dirty: true }))
+  const list = SONGS
+    .filter(x => cat === 'all' || (cat === 'fav' ? fav.includes(x.id) : x.category === cat || (x.tags ?? []).includes(cat as never)))
+    .filter(x => lvl === 'all' || (lvl === 'easy' ? x.difficulty <= 1 : lvl === 'mid' ? x.difficulty === 2 : x.difficulty >= 3))
+    .filter(x => !q || (x.title.vi + ' ' + x.title.cs + ' ' + x.composer.vi + ' ' + x.composer.cs).toLowerCase().includes(q.toLowerCase()))
+    .sort((a, b) => a.difficulty - b.difficulty)
+  const pill = (on: boolean) => `shrink-0 rounded-full px-3 py-1.5 text-sm font-extrabold ${on ? 'bg-[#1d1b3a] text-white' : 'bg-white ring-1 ring-black/10'}`
   return (
     <div className="space-y-3">
-      <h1 className="text-2xl font-black">{tr(UI.navSongs)}</h1>
-      <input className="field" placeholder={'🔍 ' + tr(V('Tìm bài hát', 'Hledat píseň'))} value={q} onChange={e => setQ(e.target.value)} />
+      <h1 className="text-2xl font-black">{tr(UI.navSongs)} <span className="text-base text-[#8a86a3]">({SONGS.length})</span></h1>
+      <input className="field" placeholder={'🔍 ' + tr(V('Tìm bài hát, tác giả', 'Hledat píseň, autora'))} value={q} onChange={e => setQ(e.target.value)} />
       <div className="flex gap-1.5 overflow-x-auto pb-1">
-        <button type="button" onClick={() => setCat('all')} className={`shrink-0 rounded-full px-3 py-1.5 text-sm font-extrabold ${cat === 'all' ? 'bg-[#1d1b3a] text-white' : 'bg-white ring-1 ring-black/10'}`}>{tr(V('Tất cả', 'Vše'))}</button>
-        {SONG_CATS.map(c => <button key={c.id} type="button" onClick={() => setCat(c.id)} className={`shrink-0 rounded-full px-3 py-1.5 text-sm font-extrabold ${cat === c.id ? 'bg-[#1d1b3a] text-white' : 'bg-white ring-1 ring-black/10'}`}>{c.icon} {tr(c.title)}</button>)}
+        <button type="button" onClick={() => setCat('all')} className={pill(cat === 'all')}>{tr(V('Tất cả', 'Vše'))}</button>
+        <button type="button" onClick={() => setCat('fav')} className={pill(cat === 'fav')}>❤️ {tr(V('Yêu thích', 'Oblíbené'))}</button>
+        {SONG_CATS.map(c => <button key={c.id} type="button" onClick={() => setCat(c.id)} className={pill(cat === c.id)}>{c.icon} {tr(c.title)}</button>)}
       </div>
+      <div className="flex gap-1.5 overflow-x-auto pb-1">
+        {([['all', V('Mọi mức', 'Vše')], ['easy', V('★ Dễ', '★ Snadné')], ['mid', V('★★ Vừa', '★★ Střední')], ['hard', V('★★★ Khó', '★★★ Těžší')]] as const).map(([k, l]) => <button key={k} type="button" onClick={() => setLvl(k)} className={pill(lvl === k)}>{tr(l)}</button>)}
+      </div>
+      {list.length === 0 && <Mascot text={cat === 'fav' ? tr(V('Chưa có bài yêu thích. Bấm ❤️ ở bài bạn thích nhé!', 'Zatím nic oblíbeného. Klepni na ❤️ u písničky!')) : tr(V('Không tìm thấy bài nào.', 'Nic nenalezeno.'))} />}
       {list.map(song => {
-        const best = s.lessons['song:' + song.id]?.best
+        const p = s.lessons['song:' + song.id]
+        const isFav = fav.includes(song.id)
         return (
-          <Card key={song.id} onClick={() => go('song/' + song.id)}>
-            <div className="flex items-center gap-3">
-              <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-[#efeaff] text-2xl">{SONG_CATS.find(c => c.id === song.category)?.icon ?? '🎵'}</span>
-              <div className="min-w-0">
-                <div className="truncate font-black">{tr(song.title)}</div>
-                <div className="truncate text-sm font-semibold text-[#8a86a3]">{tr(song.composer)} · {tr(UI.estTime, song.minutes)}</div>
-                <div className="text-xs font-bold text-[#6d4aff]">{'★'.repeat(song.difficulty)}{'☆'.repeat(5 - song.difficulty)}{song.right.backing ? ' · 🎸' : ''}{song.left ? ` · ${tr(UI.leftHand)}` : ''}</div>
+          <div key={song.id} className="flex items-center gap-2">
+            <Card onClick={() => go('song/' + song.id)} className="flex-1">
+              <div className="flex items-center gap-3">
+                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-[#efeaff] text-2xl">{SONG_CATS.find(c => c.id === song.category)?.icon ?? '🎵'}</span>
+                <div className="min-w-0">
+                  <div className="truncate font-black">{tr(song.title)}</div>
+                  <div className="truncate text-sm font-semibold text-[#8a86a3]">{tr(song.composer)} · {tr(UI.estTime, song.minutes)}</div>
+                  <div className="text-xs font-bold text-[#6d4aff]">{'★'.repeat(song.difficulty)}{'☆'.repeat(5 - song.difficulty)}{song.right.backing ? ' · 🎸' : ''}{song.left ? ` · ${tr(UI.leftHand)}` : ''}{song.right.sections ? ` · ${song.right.sections.length + 1} ${tr(V('đoạn', 'části'))}` : ''}</div>
+                </div>
+                <div className="ml-auto text-right">
+                  {p ? <><Stars n={p.best >= 90 ? 3 : p.best >= 75 ? 2 : p.best >= 50 ? 1 : 0} size={14} /><div className="text-xs font-black text-emerald-600">{p.best}%</div></> : <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-black uppercase text-amber-700">{tr(V('Mới', 'Nové'))}</span>}
+                </div>
               </div>
-              {best !== undefined && <span className="ml-auto text-sm font-black text-emerald-600">{best}%</span>}
-            </div>
-          </Card>
+            </Card>
+            <button type="button" onClick={() => toggleFav(song.id)} className="text-2xl" aria-label="favorite">{isFav ? '❤️' : '🤍'}</button>
+          </div>
         )
       })}
-      <p className="px-2 text-center text-xs font-semibold text-[#8a86a3]">{tr(V('Chỉ dùng giai điệu dân ca, cổ điển và Giáng sinh thuộc phạm vi công cộng.', 'Jen melodie lidových, klasických a vánočních písní, které jsou volným dílem.'))}</p>
+      <p className="px-2 text-center text-xs font-semibold text-[#8a86a3]">{tr(V('Chỉ dùng giai điệu dân ca, cổ điển và Giáng sinh thuộc phạm vi công cộng (không vi phạm bản quyền).', 'Jen melodie lidových, klasických a vánočních písní, které jsou volným dílem.'))}</p>
     </div>
   )
 }

@@ -87,7 +87,7 @@ export interface Course {
   lessons: Lesson[]
 }
 
-export type SongCategory = 'beginner' | 'children' | 'classical' | 'christmas' | 'folk'
+export type SongCategory = 'beginner' | 'children' | 'classical' | 'christmas' | 'folk' | 'czech'
 export interface Song {
   id: string
   title: T
@@ -95,6 +95,8 @@ export interface Song {
   difficulty: 1 | 2 | 3 | 4 | 5
   minutes: number
   category: SongCategory
+  /** nhóm phụ (một bài có thể ở nhiều nhóm) */
+  tags?: SongCategory[]
   right: PlayStep
   left?: PlayStep
 }

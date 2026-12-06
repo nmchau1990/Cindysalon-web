@@ -119,6 +119,7 @@ export function Setup() {
 
       {(step === 'try' || step === 'midi') && <>
         <Mascot text={step === 'midi' && midi.state !== 'connected' ? tr(V('Cắm đàn vào máy rồi bấm "Kết nối".', 'Připoj klavír a stiskni „Připojit“.')) : tr(V('Đánh thử vài nốt bất kỳ – app sẽ hiện tên nốt bên dưới.', 'Zahraj pár tónů – uvidíš jejich jména.'))} />
+        {step === 'midi' && midi.state === 'connected' && <p className="rounded-2xl bg-emerald-50 p-3 font-bold text-emerald-800">✅ {tr(V('Đã nối: {0}', 'Připojeno: {0}'), midi.names.join(', '))}</p>}
         {step === 'midi' && midi.state !== 'connected' && <button type="button" className="btn-ghost w-full" onClick={() => { void connectMidi() }}>🔌 {tr(V('Kết nối', 'Připojit'))}</button>}
         {(midi.state === 'unsupported' || midi.state === 'denied') && step === 'midi' && <p className="text-sm font-bold text-amber-700">{tr(V('Trình duyệt này không có MIDI. Quay lại chọn "Đàn piano ở nhà (micro)".', 'Tento prohlížeč MIDI nemá. Vyber „Klavír doma (mikrofon)“.'))}</p>}
         <div className="flex min-h-16 flex-wrap justify-center gap-1.5 rounded-2xl bg-white p-3 ring-1 ring-black/5">

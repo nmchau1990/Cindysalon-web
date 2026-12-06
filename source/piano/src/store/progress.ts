@@ -22,6 +22,7 @@ export interface State {
   history: SessionLog[]
   quest: Quest
   coach: { at: string; result: CoachResult } | null
+  favorites: string[]
   pending: PendingSession[]
   dirty: boolean
 }
@@ -30,7 +31,7 @@ export interface Profile { id: string; name: string; avatar: string; lang: Lang;
 export const DEFAULT_SETTINGS: Settings = { naming: 'letter', showNames: true, sensitivity: 3, latency: 80, kbShift: 0, colors: true, accompaniment: true, view: 'falling', unlockAll: false }
 export const dayKey = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
 const freshQuest = (): Quest => ({ day: dayKey(), steps: 0, tempoGood: 0, songs: 0 })
-export const fresh = (): State => ({ xp: 0, streak: 0, lastDay: null, goalMin: 10, lessons: {}, days: {}, settings: { ...DEFAULT_SETTINGS }, recentMistakes: [], history: [], quest: freshQuest(), coach: null, pending: [], dirty: false })
+export const fresh = (): State => ({ xp: 0, streak: 0, lastDay: null, goalMin: 10, lessons: {}, days: {}, settings: { ...DEFAULT_SETTINGS }, recentMistakes: [], history: [], quest: freshQuest(), coach: null, favorites: [], pending: [], dirty: false })
 
 // ---------- bộ nhớ ----------
 const ls = {
@@ -238,5 +239,6 @@ export function mergeStates(a: State, b: State): State {
     pending: [...a.pending, ...b.pending].slice(-200),
     recentMistakes: a.recentMistakes.length >= b.recentMistakes.length ? a.recentMistakes : b.recentMistakes,
     coach: a.coach ?? b.coach,
+    favorites: [...new Set([...(a.favorites ?? []), ...(b.favorites ?? [])])],
   }
 }
