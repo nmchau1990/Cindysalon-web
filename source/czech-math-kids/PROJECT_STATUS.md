@@ -6,6 +6,10 @@ Cập nhật: 05/12/2026 · Project ID: EDU-001 (thuộc MASTER AI)
 
 Địa chỉ: https://cindysalon.at/hoc/ (thư mục /hoc trong repo nmchau1990/Cindysalon-web, GitHub Pages; Google được phép tìm thấy theo ý sếp)
 
+### Bản 3.4.1 (06/12/2026) – Phần „Ngữ pháp & cách dùng“ dễ hiểu hơn
+- Mỗi ý: câu ví dụ (🔊) → „= bản dịch tiếng Việt“ → ô 💡 quy tắc (src/components/TheoryList.tsx). Bản dịch cho 680 câu Séc/Anh/Đức ở src/content/adult/theoryTr.ts; ý bổ sung hằng ngày ghi trường tr trong daily/t-*.ts (test theoryTr.test.ts bắt buộc có; 2 scheduled task lý thuyết đã cập nhật).
+- Ô „📖 Từ khó trong bài“ (bấm mở): giải thích bằng lời thường các thuật ngữ có trong bài (cách 1–7, tân ngữ, giống, thể hoàn thành, Akkusativ/Dativ…). Sổ tay ngữ pháp cũng hiện bản dịch.
+
 ### Bản 3.4.0 (06/12/2026) – Đối chiếu chương trình hội nhập Đức/Áo/Anh + bổ sung kho từ, câu hỏi
 - Đối chiếu: Đức BAMF Integrationskurs (600 UE A1–B1 + 100 UE Orientierungskurs, 12 Handlungsfelder), Áo ÖIF Rahmencurricula A1–B2 (Werte- und Orientierungswissen), Anh Adult ESOL Entry 1–Level 1 + Life in the UK. Bản đầu thiếu: cơ quan/đơn từ, con cái–trường học, ngân hàng–bảo hiểm–hợp đồng, tìm việc–học nghề, điện thoại–internet–tin tức, kiến thức xã hội.
 - Thêm 6 bài mỗi thứ tiếng: de/extra.ts (dea2-behoerden, dea2-kinder, deb1-bank, deb1-arbeitssuche, deb1-medien, deb1-orientierung), en/extra.ts (ena2-council, ena2-school, enb1-money, enb1-jobs, enb1-digital, enb1-uklife). Mỗi thứ tiếng giờ 28 bài (A1 6, A2 8, B1 9, B2 5).

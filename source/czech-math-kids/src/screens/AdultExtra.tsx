@@ -1,5 +1,6 @@
 // Các tính năng học thêm theo mô hình app ngoại ngữ lớn (Duolingo, Busuu, Babbel):
 // ôn lỗi sai, kiểm tra trình độ, sổ tay ngữ pháp, luyện phát âm, thi nói với AI, chứng nhận.
+import { theoryTr } from '../components/TheoryList'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { Exercise, Lesson } from '../types'
 import { CEFRS, courseOf, isRealie, levelFree, type Cefr } from '../content/adult'
@@ -199,7 +200,7 @@ export function GrammarBook({ student, onLesson }: { student: Student; onLesson:
             {locked ? <p className="mt-3 text-sm font-bold text-amber-800">🔒 Mức {c} cần chủ app mở.</p> : (
               <div className="mt-3 grid gap-3">
                 {l.theory.slice(0, 8).map((t, k) => (
-                  <div key={k} className="flex items-start gap-2"><div className="flex-1"><div className="font-bold">{t.cs}</div><div className="text-[15px] text-vi">{t.vi}</div></div><SpeakBtn text={t.cs} className="size-9 text-base" /></div>
+                  <div key={k} className="flex items-start gap-2"><div className="flex-1"><div className="font-bold">{t.cs}</div>{theoryTr(t) && <div className="text-[15px] font-semibold text-sky-800">= {theoryTr(t)}</div>}<div className="text-[15px] text-ink/80">💡 {t.vi}</div></div><SpeakBtn text={t.cs} className="size-9 text-base" /></div>
                 ))}
                 {l.data.tables.map((t) => (
                   <div key={t.title} className="overflow-x-auto">

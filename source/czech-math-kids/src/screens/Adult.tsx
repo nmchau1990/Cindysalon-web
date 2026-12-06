@@ -10,6 +10,7 @@ import { addStudent, viError } from '../store/cloud'
 import { exKey, loadRecent, rememberQuestions } from '../engine/recent'
 import { Btn, Card, SpeakBtn, T } from '../components/ui'
 import { LockCard } from './Lock'
+import { TheoryList } from '../components/TheoryList'
 import { TestRun } from './Test'
 import { WordsCard } from './Words'
 import { AdultPlan } from './AdultPlan'
@@ -213,14 +214,7 @@ export function AdultLesson({ lesson, student, onStart }: { lesson: AdultLessonT
         <div className="mt-5 grid gap-4">
           <Card>
             <div className="text-sm font-black uppercase tracking-wide text-[var(--cd)]">Ngữ pháp & cách dùng</div>
-            <div className="mt-3 grid gap-4">
-              {lesson.theory.map((b, k) => (
-                <div key={k} className="flex items-start gap-3">
-                  <div className="flex-1"><div className="text-lg font-black" lang={lesson.lang}>{b.cs}</div><div className="text-[17px] text-ink/80">{b.vi}</div></div>
-                  <SpeakBtn text={b.cs} className="size-10! text-lg" />
-                </div>
-              ))}
-            </div>
+            <div className="mt-3"><TheoryList items={lesson.theory} lang={lesson.lang ?? 'cs'} /></div>
           </Card>
           {d.tables.map((t, k) => (
             <Card key={`t${k}`}>
