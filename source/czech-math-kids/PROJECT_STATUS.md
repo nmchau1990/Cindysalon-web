@@ -6,6 +6,13 @@ Cập nhật: 05/12/2026 · Project ID: EDU-001 (thuộc MASTER AI)
 
 Địa chỉ: https://cindysalon.at/hoc/ (thư mục /hoc trong repo nmchau1990/Cindysalon-web, GitHub Pages; Google được phép tìm thấy theo ý sếp)
 
+### Bản 3.4.0 (06/12/2026) – Đối chiếu chương trình hội nhập Đức/Áo/Anh + bổ sung kho từ, câu hỏi
+- Đối chiếu: Đức BAMF Integrationskurs (600 UE A1–B1 + 100 UE Orientierungskurs, 12 Handlungsfelder), Áo ÖIF Rahmencurricula A1–B2 (Werte- und Orientierungswissen), Anh Adult ESOL Entry 1–Level 1 + Life in the UK. Bản đầu thiếu: cơ quan/đơn từ, con cái–trường học, ngân hàng–bảo hiểm–hợp đồng, tìm việc–học nghề, điện thoại–internet–tin tức, kiến thức xã hội.
+- Thêm 6 bài mỗi thứ tiếng: de/extra.ts (dea2-behoerden, dea2-kinder, deb1-bank, deb1-arbeitssuche, deb1-medien, deb1-orientierung), en/extra.ts (ena2-council, ena2-school, enb1-money, enb1-jobs, enb1-digital, enb1-uklife). Mỗi thứ tiếng giờ 28 bài (A1 6, A2 8, B1 9, B2 5).
+- Kho từ: w-en-2026-12-06.ts, w-de-2026-12-06.ts (≈250 từ/thứ tiếng, theo Cambridge A2/B1 và Goethe-Wortliste) → EN 690 từ, DE 716 từ (đích dài hạn ≈ Goethe A1 650 / A2 1.300 / B1 2.400). Định dạng gọn: daily/_parse.ts `words(\`từ | nghĩa | emoji\`)`.
+- Câu hỏi bổ sung hằng ngày cho mọi thứ tiếng: daily/q-YYYY-MM-DD.ts → { 'mã-bài': '# easy …' } nối vào ENRICH (enrich.ts). Đợt đầu: 7 câu × 24 bài A1–A2 Anh/Đức (gồm mẫu câu lớp học – Handlungsfeld „Unterricht“).
+- Kiểm thử: 848 test đạt, e2e 0 lỗi.
+
 ### Bản 3.3.0 (06/12/2026) – Tiếng Anh + tiếng Đức cho người lớn (A1–B2)
 - Cùng engine và giao diện phần tiếng Séc, không làm hệ thống riêng. Trang người lớn có 3 nút chọn thứ tiếng 🇨🇿 Séc · 🇬🇧 Anh · 🇩🇪 Đức (nhớ theo hồ sơ, localStorage cmk-course-<sid>). Một hồ sơ người lớn học được cả 3 thứ tiếng.
 - Nội dung (giải thích tiếng Việt, ví dụ gắn với tiệm và khách Áo): tiếng Anh 22 bài (A1 6, A2 6, B1 5, B2 5) – src/content/adult/en/; tiếng Đức 22 bài – src/content/adult/de/ (có cách nói kiểu Áo: Grüß Gott, Jänner, e-card, aufsperren…). Mỗi bài ≥ 100 câu, bảng ngữ pháp, hội thoại, bài đọc, 6 câu nghe có dịch. Mã bài: ena1-…/enb2-…, dea1-…/deb2-….
