@@ -134,6 +134,7 @@ export function WordSession({ student, mode, extra, onExit }: { student: Student
           <button onClick={() => setFlip(!flip)} className="pop min-h-72 rounded-[2rem] bg-white p-6 text-center shadow-lg">
             {card.e && <div className="text-6xl">{card.e}</div>}
             <div className="mt-2 text-4xl font-black" lang={L}>{card.cs}</div>
+            {card.g && <div className="mt-1 text-base font-bold text-ink/60" lang={L}>{card.g}</div>}
             {!flip ? <div className="mt-6 text-ink/50">Chạm để xem nghĩa</div> : (
               <div className="mt-4">
                 <div className="text-2xl font-bold text-[var(--cd)]">{card.vi}</div>
@@ -169,6 +170,7 @@ export function WordSession({ student, mode, extra, onExit }: { student: Student
             <div className={`rounded-2xl p-3 ${pick === answer ? 'bg-emerald-100' : 'bg-rose-100'}`}>
               <div className="font-black">{pick === answer ? '✅ Đúng rồi!' : '❌ Chưa đúng – từ này sẽ hỏi lại'}</div>
               <div className="mt-1"><b lang={L}>{task.w.cs}</b> = {task.w.vi}</div>
+              {task.w.g && <div className="text-sm text-ink/70" lang={L}>{task.w.g}</div>}
               <Btn className="mt-3 w-full" onClick={next}>Tiếp ▶</Btn>
             </div>
           )}

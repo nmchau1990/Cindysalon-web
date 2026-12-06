@@ -12,7 +12,8 @@ export type Cefr = 'A1' | 'A2' | 'B1' | 'B2'
 export const CEFRS: Cefr[] = ['A1', 'A2', 'B1', 'B2']
 export type AItem = [string, string, string, string[], string]
 export type AListen = [string, string, string, string, string[], string, string]
-export type AWord = [string, string, string?]
+// từ | nghĩa | emoji? | dạng từ? (số nhiều, quá khứ, giống, biến thể Áo)
+export type AWord = [string, string, string?, string?]
 export type ATable = { title: string; rows: string[][] } // hàng đầu = tiêu đề cột
 export type ADialog = { title: string; lines: { who: string; cs: string; vi: string }[] }
 export type AReading = { title: string; cs: string; vi: string; qs: AItem[] }
@@ -42,7 +43,7 @@ export const parseAdult = (text: string): AdultData => {
     const p = line.split('|').map((x) => x.trim())
     const wrong = (s: string) => s.split(';').map((x) => x.trim()).filter(Boolean)
     const rd = d.readings[d.readings.length - 1]
-    if (sec === 'words') d.words.push([p[0], p[1], p[2] || undefined])
+    if (sec === 'words') d.words.push(p[3] ? [p[0], p[1], p[2] || undefined, p[3]] : [p[0], p[1], p[2] || undefined])
     else if (sec === 'listen') d.listen.push([p[0], p[1], p[2], p[3], wrong(p[4]), p[5] ?? '', p[6] ?? ''])
     else if (sec === 'table') d.tables[d.tables.length - 1].rows.push(p)
     else if (sec === 'dialog') { const i = p[0].indexOf(':'); d.dialogs[d.dialogs.length - 1].lines.push({ who: p[0].slice(0, i).trim(), cs: p[0].slice(i + 1).trim(), vi: p[1] ?? '' }) }

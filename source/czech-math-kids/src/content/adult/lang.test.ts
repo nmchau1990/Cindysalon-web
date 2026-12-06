@@ -48,3 +48,14 @@ for (const cid of ['en', 'de'] as const) {
     })
   })
 }
+
+// Chuẩn từ mới tiếng Đức (sếp tự học): mọi từ có câu ví dụ + dịch; danh từ có số nhiều/ghi chú dạng từ
+import { DAILY_WORDS_BY } from './daily'
+describe('Từ mới tiếng Đức – chuẩn chất lượng', () => {
+  it('có ví dụ, danh từ có dạng số nhiều', () => {
+    for (const ws of Object.values(DAILY_WORDS_BY.de)) for (const w of ws) {
+      expect(w.ex?.cs && w.ex?.vi, w.cs).toBeTruthy()
+      if (/^(der|die|das) /.test(w.cs)) expect(w.g, w.cs).toBeTruthy()
+    }
+  })
+})

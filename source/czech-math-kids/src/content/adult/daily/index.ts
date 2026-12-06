@@ -4,7 +4,7 @@
 //   w-en-YYYY-MM-DD.ts / w-de-YYYY-MM-DD.ts → từ mới tiếng Anh / tiếng Đức (trường cs = từ tiếng Anh/Đức)
 import type { Bi } from '../../../types'
 
-export type DailyWord = { cs: string; vi: string; e?: string; ex?: Bi }
+export type DailyWord = { cs: string; vi: string; e?: string; g?: string; ex?: Bi }
 type Level = 'A1' | 'A2' | 'B1' | 'B2'
 
 type WMods = Record<string, { default: Partial<Record<Level, DailyWord[]>> }>

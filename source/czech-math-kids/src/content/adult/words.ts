@@ -4,7 +4,8 @@ import type { Bi } from '../../types'
 import { COURSES, type Cefr, type CourseId } from './index'
 import { DAILY_WORDS_BY } from './daily'
 
-export type BankWord = { cs: string; vi: string; e?: string; ex?: Bi; level: Cefr; lesson?: string }
+// g = dạng từ (số nhiều, quá khứ, giống, biến thể Áo…) hiện dưới từ trên thẻ
+export type BankWord = { cs: string; vi: string; e?: string; g?: string; ex?: Bi; level: Cefr; lesson?: string }
 
 const norm = (s: string) => s.toLowerCase().normalize('NFC')
 // câu ví dụ: tìm trong mẫu câu, hội thoại, bài đọc của bài có chứa từ (từ đầu tiên của cụm)
@@ -24,7 +25,7 @@ const build = (cid: CourseId): BankWord[] => {
     for (const l of ADULT[level]) {
       const d = l.data
       const sources: Bi[] = [...(l.phrases ?? []), ...d.dialogs.flatMap((g) => g.lines.map((x) => ({ cs: x.cs, vi: x.vi }))), ...d.listen.map((x) => ({ cs: x[0], vi: x[6] }))]
-      for (const [cs, vi, e] of d.words) push({ cs, vi, e, ex: findExample(cs, sources), level, lesson: l.id })
+      for (const [cs, vi, e, g] of d.words) push({ cs, vi, e, ...(g ? { g } : {}), ex: findExample(cs, sources), level, lesson: l.id })
     }
     for (const w of DAILY_WORDS_BY[cid][level] ?? []) push({ ...w, level })
   }
