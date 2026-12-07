@@ -34,17 +34,17 @@ prosím | làm ơn / không có gì
 promiňte | xin lỗi (lịch sự)
 ano | vâng / có | ✅
 ne | không | ❌
-jméno | tên
-příjmení | họ
-muž | đàn ông | 👨
-žena | phụ nữ | 👩
-paní | bà / cô / chị (gọi lịch sự)
-pan | ông / anh (gọi lịch sự)
-Vietnam | Việt Nam | 🇻🇳
-Česko | nước Séc | 🇨🇿
-bydlet | sống, ở
-mluvit | nói
-rozumět | hiểu
+jméno | tên |  | s. · jména
+příjmení | họ |  | s. · příjmení
+muž | đàn ông | 👨 | m. · muži
+žena | phụ nữ | 👩 | ž. · ženy
+paní | bà / cô / chị (gọi lịch sự) |  | ž. · paní (không đổi đuôi)
+pan | ông / anh (gọi lịch sự) |  | m. · páni/pánové
+Vietnam | Việt Nam | 🇻🇳 | m. · cách 2 Vietnamu
+Česko | nước Séc | 🇨🇿 | s. · cách 2 Česka
+bydlet | sống, ở |  | nedok. · bydlím
+mluvit | nói |  | nedok. · mluvím
+rozumět | hiểu |  | nedok. · rozumím · dok. porozumět
 dobře | tốt, khỏe | 👍
 špatně | tệ, không khỏe | 👎
 Těší mě | rất vui được làm quen | 🤝
