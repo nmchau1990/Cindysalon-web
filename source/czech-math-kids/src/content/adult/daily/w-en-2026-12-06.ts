@@ -3,66 +3,66 @@ import { words } from './_parse'
 
 export default {
   A1: words(`
-apple | quả táo | 🍎
-banana | quả chuối | 🍌
-bread | bánh mì | 🍞
-butter | bơ | 🧈
-cheese | phô mai | 🧀
-egg | quả trứng | 🥚
-milk | sữa | 🥛
-water | nước | 💧
-juice | nước ép | 🧃
-tea | trà | 🍵
-coffee | cà phê | ☕
-rice | gạo, cơm | 🍚
-chicken | thịt gà | 🍗
-fish | cá | 🐟
-potato | khoai tây | 🥔
-tomato | cà chua | 🍅
-onion | hành tây | 🧅
-sugar | đường
-salt | muối | 🧂
-breakfast | bữa sáng
-lunch | bữa trưa
-dinner | bữa tối | 🍽️
-kitchen | nhà bếp
-bathroom | phòng tắm | 🛁
-bedroom | phòng ngủ | 🛏️
-living room | phòng khách | 🛋️
-window | cửa sổ | 🪟
-door | cửa ra vào | 🚪
-table | cái bàn
-chair | cái ghế | 🪑
-bed | giường
-floor | sàn nhà
-wall | bức tường
-key | chìa khóa | 🔑
-bag | túi | 👜
-shoes | giày | 👟
-coat | áo khoác | 🧥
-shirt | áo sơ mi | 👔
-trousers | quần dài | 👖
-dress | váy liền | 👗
-hat | mũ | 🧢
-red | màu đỏ | 🟥
-blue | màu xanh dương | 🟦
-green | màu xanh lá | 🟩
-yellow | màu vàng | 🟨
-black | màu đen | ⬛
-white | màu trắng | ⬜
-big | to
-small | nhỏ
-new | mới
-old | cũ, già
-hot | nóng | 🔥
-cold | lạnh | 🥶
-happy | vui | 😊
-tired | mệt | 😩
-hungry | đói
-thirsty | khát
-Monday | thứ Hai
-Tuesday | thứ Ba
-Wednesday | thứ Tư
+apple | quả táo | 🍎 | apples | I eat an apple every day. | Mỗi ngày tôi ăn một quả táo.
+banana | quả chuối | 🍌 | bananas | Bananas are on offer today. | Hôm nay chuối đang khuyến mãi.
+bread | bánh mì | 🍞 | không đếm được · a loaf of bread | We buy bread at the bakery. | Chúng tôi mua bánh mì ở tiệm bánh.
+butter | bơ | 🧈 | không đếm được | Is there any butter in the fridge? | Trong tủ lạnh còn bơ không?
+cheese | phô mai | 🧀 | không đếm được (thường) | I'd like 200 grams of cheese, please. | Cho tôi 200 gram phô mai.
+egg | quả trứng | 🥚 | eggs | I need six eggs for the cake. | Tôi cần sáu quả trứng để làm bánh.
+milk | sữa | 🥛 | không đếm được | Do you take milk in your coffee? | Bạn có cho sữa vào cà phê không?
+water | nước | 💧 | không đếm được | A glass of water, please. | Cho tôi một ly nước.
+juice | nước ép | 🧃 | không đếm được (thường) | The children like apple juice. | Bọn trẻ thích nước táo.
+tea | trà | 🍵 | không đếm được · a cup of tea | I drink a cup of tea in the evening. | Buổi tối tôi uống một tách trà.
+coffee | cà phê | ☕ | không đếm được · a coffee = một ly | Would you like a coffee? | Ông/bà có muốn một ly cà phê không?
+rice | gạo, cơm | 🍚 | không đếm được | We eat rice almost every day. | Chúng tôi ăn cơm gần như mỗi ngày.
+chicken | thịt gà | 🍗 | không đếm được (thịt) · chickens (con gà) | Today we have chicken with rice. | Hôm nay có gà với cơm.
+fish | cá | 🐟 | fish (số nhiều giống số ít) | Do you like fish? | Bạn có thích ăn cá không?
+potato | khoai tây | 🥔 | potatoes | The potatoes cost two pounds. | Khoai tây giá hai bảng.
+tomato | cà chua | 🍅 | tomatoes | I'm making a salad with tomatoes. | Tôi đang làm salad cà chua.
+onion | hành tây | 🧅 | onions | Can you cut the onion, please? | Bạn thái giúp củ hành nhé?
+sugar | đường | | không đếm được | Do you take sugar? | Ông/bà có dùng đường không?
+salt | muối | 🧂 | không đếm được | The soup needs more salt. | Món súp cần thêm muối.
+breakfast | bữa sáng | | breakfasts · have breakfast | Breakfast is at seven o'clock. | Bữa sáng lúc bảy giờ.
+lunch | bữa trưa | | lunches · have lunch | What's for lunch today? | Trưa nay ăn gì?
+dinner | bữa tối | 🍽️ | dinners · have dinner | We have dinner at six. | Chúng tôi ăn tối lúc sáu giờ.
+kitchen | nhà bếp | | kitchens | The kitchen is small but modern. | Nhà bếp nhỏ nhưng hiện đại.
+bathroom | phòng tắm | 🛁 | bathrooms · 🇺🇸 cũng = nhà vệ sinh | The bathroom has a window. | Phòng tắm có cửa sổ.
+bedroom | phòng ngủ | 🛏️ | bedrooms | The flat has two bedrooms. | Căn hộ có hai phòng ngủ.
+living room | phòng khách | 🛋️ | living rooms · 🇬🇧 cũng: lounge, sitting room | We sit in the living room in the evening. | Buổi tối chúng tôi ngồi ở phòng khách.
+window | cửa sổ | 🪟 | windows | Please close the window. | Làm ơn đóng cửa sổ.
+door | cửa ra vào | 🚪 | doors | The door is open. | Cửa đang mở.
+table | cái bàn | | tables | The food is on the table. | Đồ ăn ở trên bàn.
+chair | cái ghế | 🪑 | chairs | Please take a chair. | Mời ông/bà lấy ghế ngồi.
+bed | giường | | beds · go to bed = đi ngủ | The baby is already in bed. | Em bé đã lên giường rồi.
+floor | sàn nhà | | floors · 🇬🇧 ground floor = 🇺🇸 first floor | The bag is on the floor. | Cái túi nằm trên sàn.
+wall | bức tường | | walls | There is a picture on the wall. | Trên tường có một bức tranh.
+key | chìa khóa | 🔑 | keys | I can't find my keys. | Tôi không tìm thấy chìa khóa.
+bag | túi | 👜 | bags | Can I put my bag here? | Tôi để túi ở đây được không?
+shoes | giày | 👟 | số ít: shoe · a pair of shoes | These shoes are very comfortable. | Đôi giày này rất êm.
+coat | áo khoác | 🧥 | coats | Can I take your coat? | Để tôi cầm áo khoác cho ông/bà nhé?
+shirt | áo sơ mi | 👔 | shirts | He wears a white shirt to work. | Anh ấy mặc áo sơ mi trắng đi làm.
+trousers | quần dài | 👖 | chỉ số nhiều · a pair of trousers · 🇺🇸 pants | These trousers are too long. | Cái quần này dài quá.
+dress | váy liền | 👗 | dresses | She is wearing a red dress. | Cô ấy đang mặc váy liền màu đỏ.
+hat | mũ | 🧢 | hats | Put on your hat, it's cold. | Đội mũ vào, trời lạnh đấy.
+red | màu đỏ | 🟥 | | She wants red nails. | Cô ấy muốn móng màu đỏ.
+blue | màu xanh dương | 🟦 | | My car is blue. | Xe của tôi màu xanh dương.
+green | màu xanh lá | 🟩 | | The traffic light is green now. | Đèn giao thông bây giờ xanh rồi.
+yellow | màu vàng | 🟨 | | The bus is yellow. | Xe buýt màu vàng.
+black | màu đen | ⬛ | | She has long black hair. | Cô ấy có mái tóc dài màu đen.
+white | màu trắng | ⬜ | | The towels are white. | Khăn tắm màu trắng.
+big | to | | bigger · the biggest | The salon is big and bright. | Tiệm rộng và sáng.
+small | nhỏ | | smaller · the smallest | Our flat is small. | Căn hộ của chúng tôi nhỏ.
+new | mới | | newer · the newest | I have a new phone. | Tôi có điện thoại mới.
+old | cũ, già | | older · the oldest · (anh chị em: elder, eldest) | My grandmother is very old. | Bà tôi rất già rồi.
+hot | nóng | 🔥 | hotter · the hottest | The water is too hot. | Nước nóng quá.
+cold | lạnh | 🥶 | colder · the coldest | It's cold today. | Hôm nay trời lạnh.
+happy | vui | 😊 | happier · the happiest | The customer is very happy. | Khách rất vui.
+tired | mệt | 😩 | more tired · the most tired | I'm tired after work. | Tôi mệt sau giờ làm.
+hungry | đói | | hungrier · the hungriest | Are you hungry? | Bạn có đói không?
+thirsty | khát | | thirstier · the thirstiest | I'm thirsty. Can I have some water? | Tôi khát. Cho tôi xin ít nước được không?
+Monday | thứ Hai | | on Monday · on Mondays = mỗi thứ Hai | Many museums are closed on Monday. | Nhiều bảo tàng đóng cửa vào thứ Hai.
+Tuesday | thứ Ba | | on Tuesday | I have an appointment on Tuesday. | Tôi có lịch hẹn vào thứ Ba.
+Wednesday | thứ Tư | | on Wednesday | We meet on Wednesday at ten. | Chúng ta gặp nhau thứ Tư lúc mười giờ.
 Thursday | thứ Năm
 Friday | thứ Sáu
 Saturday | thứ Bảy

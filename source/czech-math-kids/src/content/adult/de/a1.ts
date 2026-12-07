@@ -35,14 +35,14 @@ danke | cảm ơn
 Entschuldigung | xin lỗi
 ja | vâng / có | ✅
 nein | không | ❌
-der Name | tên
-der Vorname | tên gọi
-der Nachname | họ
-der Mann | người đàn ông | 👨
-die Frau | người phụ nữ | 👩
+der Name | tên | | die Namen
+der Vorname | tên gọi | | die Vornamen
+der Nachname | họ | | die Nachnamen · 🇦🇹 trên đơn hay ghi: der Familienname / der Zuname
+der Mann | người đàn ông | 👨 | die Männer
+die Frau | người phụ nữ | 👩 | die Frauen
 Österreich | nước Áo
 Vietnam | Việt Nam | 🇻🇳
-das Land | đất nước | 🗺️
+das Land | đất nước | 🗺️ | die Länder
 
 # easy
 Ich ___ Lan. | Tôi là Lan. | bin | ist; sind | ich → bin.
