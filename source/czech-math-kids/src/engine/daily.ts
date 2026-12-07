@@ -1,5 +1,6 @@
 // Kế hoạch học mỗi ngày: 100 % = hôm nay bé đã học xong và kiểm tra đạt các bài trong kế hoạch.
-// Kế hoạch = bài tiếp theo chưa vững của Toán, Tiếng Séc và 1 môn khác xoay vòng theo ngày.
+// Kế hoạch = bài tiếp theo chưa vững của Toán, Tiếng Séc và 1 môn khác xoay vòng theo ngày,
+// chỉ trong phạm vi bài theo tiến độ năm học ở trường (lessonReach).
 // Chọn theo kết quả TRƯỚC hôm nay, nên kế hoạch không đổi giữa ngày.
 import type { Lesson, Subject } from '../types'
 import { OUTLINE, lessonById, subjectsFor } from '../content/curriculum'
@@ -11,6 +12,17 @@ export const MASTER = 0.9 // kiểm tra ≥ 90 % = đã nắm bài, không cần
 export const MAX_TRIES = 2 // chỉ 2 lần kiểm tra đầu tiên trong ngày được tính // bài kiểm tra đạt từ 75 % (điểm 2- trở lên)
 const DAILY_SUBJECTS: Subject[] = ['math', 'czech']
 const COUNTS = new Set(['medium', 'hard', 'mix', 'expert']) // bài kiểm tra Dễ không tính là đã nắm bài
+
+// Tiến độ năm học ở trường Séc: 1/9 → 30/6. Hè (7–8) coi như đã học hết năm (ôn tập).
+export const schoolYearProgress = (now = Date.now()) => {
+  const d = new Date(now)
+  const y = d.getMonth() >= 8 ? d.getFullYear() : d.getFullYear() - 1
+  const start = new Date(y, 8, 1).getTime(), end = new Date(y + 1, 5, 30).getTime()
+  if (now >= end) return 1
+  return Math.min(1, Math.max(0, (now - start) / (end - start)))
+}
+// Số bài đầu tiên (theo thứ tự chương trình) được phép vào kế hoạch: theo tiến độ năm học + 1 bài đi trước
+export const lessonReach = (n: number, now = Date.now()) => Math.min(n, Math.max(1, Math.ceil(schoolYearProgress(now) * n) + 1))
 
 export const startOfDay = (now = Date.now()) => { const d = new Date(now); d.setHours(0, 0, 0, 0); return d.getTime() }
 
@@ -26,7 +38,10 @@ export const dailyPlan = (s: State, st: Student, now = Date.now()): Lesson[] => 
   return subs.flatMap((sub) => {
     const ls = OUTLINE[sub][st.grade].map((t) => (t.lessonId ? lessonById(t.lessonId) : undefined)).filter((l): l is Lesson => !!l)
     if (!ls.length) return []
-    return [ls.find((l) => best(l.id) < PASS) ?? [...ls].sort((a, b) => best(a.id) - best(b.id))[0]]
+    // chỉ chọn trong các bài trường đã/đang dạy tới thời điểm này (không học trước quá xa);
+    // vững hết rồi thì ôn bài yếu nhất trong số đó
+    const reach = ls.slice(0, lessonReach(ls.length, now))
+    return [reach.find((l) => best(l.id) < PASS) ?? [...reach].sort((a, b) => best(a.id) - best(b.id))[0]]
   })
 }
 

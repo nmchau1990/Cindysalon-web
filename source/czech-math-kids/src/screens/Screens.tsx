@@ -15,7 +15,7 @@ import { LockCard } from './Lock'
 import { SubjectReview, TestHistory } from './History'
 import { useEffect } from 'react'
 import { both, isCs, pick, tx, uiLang } from '../i18n'
-import { MASTER, MAX_TRIES, PASS, PRACTICE_GOAL, dailyPlan, dayProgress, lessonToday } from '../engine/daily'
+import { MASTER, MAX_TRIES, PASS, PRACTICE_GOAL, schoolYearProgress, dailyPlan, dayProgress, lessonToday } from '../engine/daily'
 
 
 const GRADE_CS = (g: Grade) => `${g}. třída`
@@ -156,6 +156,7 @@ function DailyPlan({ student, onLesson }: { student: Student; onLesson: (id: str
       </div>
       <div className="mt-2 h-4 overflow-hidden rounded-full bg-white/30"><div className="h-full rounded-full bg-amber-300 transition-all" style={{ width: `${pct}%` }} /></div>
       <Bi2 className="mt-2 text-sm font-bold" b={pct >= 100 ? both('Giỏi lắm! Hôm nay con đã học xong hết. 🎉') : both('Muốn được 100 %: làm xong cả {0} bài dưới đây. Mỗi bài có 2 bước – bấm vào bước để làm.', plan.length)} />
+      <Bi2 className="mt-1 text-xs font-bold opacity-80" b={both('📅 Bài được chọn theo tiến độ năm học ở trường (khoảng {0} % chương trình lớp), không học trước quá xa.', Math.round(schoolYearProgress() * 100))} />
       <div className="mt-2 grid gap-2">
         {plan.map((l) => {
           const t = lessonToday(s, student.id, l.id)

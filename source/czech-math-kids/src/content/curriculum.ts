@@ -113,6 +113,8 @@ for (const l of [...LESSONS, ...ADULT_LESSONS])
       SKILL_LESSON[sk] ??= l.title.vi
       SKILL_LESSON_CS[sk] ??= l.title.cs
     }
+// câu bổ sung (withExtra) có skill '<mã-bài>-extra' – hiếm khi lấy mẫu trúng, nên ghi tên sẵn
+for (const l of LESSONS) { SKILL_LESSON[`${l.id}-extra`] ??= l.title.vi; SKILL_LESSON_CS[`${l.id}-extra`] ??= l.title.cs }
 const PREFIX_CS: Record<string, string> = {}
 const prefix = (sk: string) => sk.split('-').slice(0, 2).join('-')
 const SKILL_PREFIX: Record<string, string> = {}

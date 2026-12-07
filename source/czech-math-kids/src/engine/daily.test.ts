@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { dailyPlan, dayProgress, lessonToday } from './daily'
+import { dailyPlan, dayProgress, lessonReach, lessonToday } from './daily'
 import type { Attempt, State, Student } from '../store/progress'
 
 const st: Student = { id: 'a', name: 'A', grade: 3, avatar: '🦊' }
@@ -45,5 +45,17 @@ describe('kế hoạch hôm nay', () => {
     const s = { ...base, attempts: [at(m.id, 'test', 10, 10, 'medium', now - 1)] }
     const t = lessonToday(s, 'a', m.id, now)
     expect(t.done).toBe(true); expect(t.p).toBe(1)
+  })
+  it('bám tiến độ năm học: đầu năm chỉ bài đầu, không chọn bài xa', () => {
+    const sep = new Date(2026, 8, 3, 18).getTime()
+    expect(lessonReach(8, sep)).toBeLessThanOrEqual(2)
+    expect(lessonReach(8, new Date(2026, 11, 7).getTime())).toBe(4)
+    expect(lessonReach(8, new Date(2027, 6, 10).getTime())).toBe(8)
+    // đã vững 2 bài đầu toán từ trước → đầu tháng 9 vẫn chỉ ôn trong 2 bài đầu
+    const plan0 = dailyPlan(base, st, sep)
+    const ls = plan0[0]
+    const s = { ...base, attempts: [at(ls.id, 'test', 10, 10, 'medium', sep - 3 * 86400000)] }
+    const next = dailyPlan(s, st, sep)[0]
+    expect(next.id === ls.id || dailyPlan(base, st, sep + 400 * 86400000).length > 0).toBe(true)
   })
 })

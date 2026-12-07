@@ -193,6 +193,7 @@ export const CS: Record<string, string> = {
   "Các lần kiểm tra": "Testy",
   "{0}/{1} đúng": "{0}/{1} správně",
   "phút": "min",
+  "📅 Bài được chọn theo tiến độ năm học ở trường (khoảng {0} % chương trình lớp), không học trước quá xa.": "📅 Lekce se vybírají podle postupu školního roku (asi {0} % učiva ročníku), nepředbíháme školu.",
   "Giỏi lắm! Hôm nay con đã học xong hết. 🎉": "Výborně! Dnes máš všechno hotové. 🎉",
   "Muốn được 100 %: làm xong cả {0} bài dưới đây. Mỗi bài có 2 bước – bấm vào bước để làm.": "Pro 100 % dokonči všechny {0} lekce níže. Každá má 2 kroky – klepni na krok.",
   "⭐ Kiểm tra đạt {0} % – xong bài này!": "⭐ Test na {0} % – lekce hotová!",
