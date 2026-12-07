@@ -15,6 +15,7 @@
 <meta property="og:image" content="https://cindysalon.at/img/og.jpg">
 <meta property="og:locale" content="de_AT">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BeautySalon","name":"CindySalon BeautyCare","foundingDate":"2008","knowsLanguage":["de","en"],"url":"https://cindysalon.at/","image":"https://cindysalon.at/img/og.jpg","logo":"https://cindysalon.at/img/logo.png","telephone":"+420732578888","priceRange":"€","description":"Nagelstudio, Pediküre, Wimpern, Friseur, Massage, HeadSpa und Laser-Haarentfernung in Vyšší Brod an der österreichischen Grenze – ohne Termin, täglich geöffnet.","areaServed":["Vyšší Brod","Rohrbach-Berg","Aigen-Schlägl","Bad Leonfelden","Freistadt","Linz","Mühlviertel"],"address":{"@type":"PostalAddress","streetAddress":"Studánecká 438","postalCode":"382 73","addressLocality":"Vyšší Brod","addressCountry":"CZ"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"08:30","closes":"20:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Saturday","Sunday"],"opens":"08:00","closes":"20:00"}],"sameAs":["https://www.facebook.com/1864233053890874","https://maps.google.com/maps?cid=13545039482746925497"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Brauche ich einen Termin?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Bei uns können Sie ohne Termin vorbeikommen – täglich, auch am Wochenende. Wer lieber zu einer festen Uhrzeit kommen möchte, schickt uns über das Terminformular eine Anfrage per WhatsApp oder SMS. Ab 19:00 Uhr empfehlen wir einen Termin."}}, {"@type": "Question", "name": "Wann haben Sie geöffnet?", "acceptedAnswer": {"@type": "Answer", "text": "Montag bis Freitag 8:30 – 20:00 Uhr, Samstag und Sonntag 8:00 – 20:00 Uhr – auch an Feiertagen. 24.12. und 31.12.: 8:30 – 16:00 Uhr. 25.12. und 1.1.: 11:00 – 18:00 Uhr."}}, {"@type": "Question", "name": "Was kostet eine Maniküre oder Gel-Nägel?", "acceptedAnswer": {"@type": "Answer", "text": "Basic Maniküre 8 €, Maniküre mit Lackieren 13 €. Gel-Nägel Neumodellage 27 €, Auffüllen 25 €. Alle Preise finden Sie in unserer Preisliste."}}, {"@type": "Question", "name": "Kann ich in Euro und mit Karte bezahlen?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Alle Preise sind in Euro angegeben. Sie können bar oder mit Karte bezahlen (Visa, Mastercard und weitere Karten, auch kontaktlos mit dem Handy)."}}, {"@type": "Question", "name": "Wo finde ich den Salon und gibt es Parkplätze?", "acceptedAnswer": {"@type": "Answer", "text": "Studánecká 438, 382 73 Vyšší Brod – nur wenige Minuten hinter der Grenze. Mit dem Auto ca. 20 Min. von Bad Leonfelden, 45 Min. von Rohrbach und Freistadt, 60 Min. von Linz. Kostenlose Parkplätze direkt vor dem Eingang – achten Sie auf die großen grünen Schilder „Cindy Salon“."}}, {"@type": "Question", "name": "An Feiertagen einen Termin buchen?", "acceptedAnswer": {"@type": "Answer", "text": "An österreichischen Feiertagen sowie am 24.12. und 31.12. nehmen wir keine Terminanfragen an. Kommen Sie an diesen Tagen einfach ohne Termin vorbei."}}, {"@type": "Question", "name": "Kann ich einen Gutschein kaufen?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Den Betrag wählen Sie frei, einlösbar für alle Leistungen. Gutscheine erhalten Sie direkt im Salon – bar oder mit Karte."}}, {"@type": "Question", "name": "Wie kann ich einen Termin absagen oder verschieben?", "acceptedAnswer": {"@type": "Answer", "text": "Schreiben Sie uns einfach per WhatsApp oder rufen Sie an: +420 774 181 963 oder +420 732 578 888."}}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
@@ -172,6 +173,31 @@ h3{font-size:22px}
 @media(max-width:600px){.menu,.visit .grid{grid-template-columns:minmax(0,1fr)}.visit .grid>div:last-child{grid-column:auto}.svc span{font-size:19px;padding:30px 12px 10px}
 .svc a.wide{aspect-ratio:8/3}}
 .aussen{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}.aussen img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;display:block}@media(max-width:760px){.aussen{grid-template-columns:1fr 1fr}.aussen img:first-child{grid-column:1/-1}}
+.faq{display:grid;gap:10px;max-width:860px}
+.faq details{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:4px 18px}
+.faq summary{cursor:pointer;list-style:none;font-weight:600;padding:12px 28px 12px 0;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:0;top:8px;font-size:24px;color:var(--berry2)}
+.faq details[open] summary::after{content:"–"}
+.faq details p{margin:0 0 14px;color:var(--soft)}
+.chb{position:fixed;right:18px;bottom:18px;z-index:60;border:0;border-radius:999px;background:var(--berry);color:#fff;font:600 15px "Jost",sans-serif;padding:13px 18px;box-shadow:0 10px 24px -10px rgba(29,44,68,.6);cursor:pointer;display:flex;gap:8px;align-items:center}
+.chb svg{width:20px;height:20px}
+.chw{position:fixed;right:18px;bottom:80px;z-index:61;width:min(380px,calc(100vw - 24px));height:min(540px,calc(100vh - 120px));background:var(--paper);border-radius:20px;box-shadow:0 20px 50px -15px rgba(29,44,68,.55);display:none;flex-direction:column;overflow:hidden;border:1px solid var(--line)}
+.chw.on{display:flex}
+.chh{background:var(--berry);color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center}
+.chh b{font:400 20px "Marcellus",serif}.chh small{display:block;opacity:.8;font-size:13px}
+.chh button{background:none;border:0;color:#fff;font-size:26px;cursor:pointer;line-height:1}
+.chl{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:10px;background:var(--bg)}
+.chm{max-width:86%;padding:10px 13px;border-radius:16px;font-size:15px;line-height:1.45;white-space:pre-line}
+.chm.b{background:var(--paper);border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:4px}
+.chm.u{background:var(--berry2);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.chm a{color:var(--berry2);font-weight:600}
+.chq{display:flex;flex-wrap:wrap;gap:6px}
+.chq button{border:1px solid var(--berry2);background:#fff;color:var(--berry2);border-radius:999px;padding:6px 11px;font:500 13px "Jost",sans-serif;cursor:pointer}
+.chf{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}
+.chf input{flex:1;border:1px solid var(--line);border-radius:999px;padding:10px 14px;font:16px "Jost",sans-serif}
+.chf button{border:0;border-radius:999px;background:var(--berry2);color:#fff;padding:0 16px;font:600 15px "Jost",sans-serif;cursor:pointer}
+@media(max-width:720px){.chb{bottom:calc(84px + env(safe-area-inset-bottom));right:12px;padding:12px}.chb span{display:none}.chw{right:12px;bottom:calc(142px + env(safe-area-inset-bottom));height:min(480px,calc(100vh - 170px))}}
 .mbar{display:none}
 @media(max-width:720px){.mbar{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:50;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line);box-shadow:0 -6px 20px -12px rgba(29,44,68,.35)}
 .mbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;border-radius:14px;text-decoration:none;font:600 13px "Jost",sans-serif;color:var(--ink);background:var(--blush)}
@@ -191,6 +217,7 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 <a class="l" href="#gutschein">Gutschein</a>
 <a class="l" href="#termin">Termin</a>
 <a class="l" href="#bewertungen">Bewertungen</a>
+<a class="l" href="#faq">FAQ</a>
 <a class="l" href="#besuch">Anfahrt & Zeiten</a></div>
 <a class="btn gold" href="tel:+420732578888">Anrufen</a>
 </div></nav>
@@ -375,6 +402,20 @@ if(el&&p[0]!=="img/hero.webp"){el.src=p[0];el.alt=p[1];}
 </div>
 </div></section>
 
+<section class="band" id="faq"><div class="wrap">
+<div class="head"><h2>Häufige Fragen</h2><p>Schnelle Antworten – oder fragen Sie unten rechts unseren Assistenten.</p></div>
+<div class="faq">
+<details><summary>Brauche ich einen Termin?</summary><p>Nein. Bei uns können Sie ohne Termin vorbeikommen – täglich, auch am Wochenende. Wer lieber zu einer festen Uhrzeit kommen möchte, schickt uns über das Terminformular eine Anfrage per WhatsApp oder SMS. Ab 19:00 Uhr empfehlen wir einen Termin.</p></details>
+<details><summary>Wann haben Sie geöffnet?</summary><p>Montag bis Freitag 8:30 – 20:00 Uhr, Samstag und Sonntag 8:00 – 20:00 Uhr – auch an Feiertagen. 24.12. und 31.12.: 8:30 – 16:00 Uhr. 25.12. und 1.1.: 11:00 – 18:00 Uhr.</p></details>
+<details><summary>Was kostet eine Maniküre oder Gel-Nägel?</summary><p>Basic Maniküre 8 €, Maniküre mit Lackieren 13 €. Gel-Nägel Neumodellage 27 €, Auffüllen 25 €. Alle Preise finden Sie in unserer Preisliste.</p></details>
+<details><summary>Kann ich in Euro und mit Karte bezahlen?</summary><p>Ja. Alle Preise sind in Euro angegeben. Sie können bar oder mit Karte bezahlen (Visa, Mastercard und weitere Karten, auch kontaktlos mit dem Handy).</p></details>
+<details><summary>Wo finde ich den Salon und gibt es Parkplätze?</summary><p>Studánecká 438, 382 73 Vyšší Brod – nur wenige Minuten hinter der Grenze. Mit dem Auto ca. 20 Min. von Bad Leonfelden, 45 Min. von Rohrbach und Freistadt, 60 Min. von Linz. Kostenlose Parkplätze direkt vor dem Eingang – achten Sie auf die großen grünen Schilder „Cindy Salon“.</p></details>
+<details><summary>An Feiertagen einen Termin buchen?</summary><p>An österreichischen Feiertagen sowie am 24.12. und 31.12. nehmen wir keine Terminanfragen an. Kommen Sie an diesen Tagen einfach ohne Termin vorbei.</p></details>
+<details><summary>Kann ich einen Gutschein kaufen?</summary><p>Ja. Den Betrag wählen Sie frei, einlösbar für alle Leistungen. Gutscheine erhalten Sie direkt im Salon – bar oder mit Karte.</p></details>
+<details><summary>Wie kann ich einen Termin absagen oder verschieben?</summary><p>Schreiben Sie uns einfach per WhatsApp oder rufen Sie an: +420 774 181 963 oder +420 732 578 888.</p></details>
+</div>
+</div></section>
+
 <section class="band visit" id="besuch"><div class="wrap">
 <h2>Besuchen Sie uns</h2>
 <div class="grid">
@@ -494,5 +535,54 @@ document.getElementById("yr").textContent=now.getFullYear();
 </div>
 <script>(()=>{if(!matchMedia('(max-width:720px)').matches)return;const g=[...document.querySelectorAll('#menu .grp')];g.forEach((x,i)=>{if(i>0)x.classList.add('cl');const h=x.querySelector('h3');if(h){h.setAttribute('role','button');h.tabIndex=0;h.addEventListener('click',()=>x.classList.toggle('cl'));h.addEventListener('keydown',e=>{if(e.key==='Enter')x.classList.toggle('cl')})}});const open=()=>{const t=location.hash&&document.querySelector(location.hash);if(t&&t.classList.contains('grp'))t.classList.remove('cl')};addEventListener('hashchange',open);document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="#p-"]');if(a){const t=document.querySelector(a.getAttribute('href'));if(t)t.classList.remove('cl')}});open()})()</script>
 <script>(()=>{const v=document.getElementById('salonVid');if(!v)return;const c=navigator.connection;if((c&&c.saveData)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){v.play().catch(()=>{})}else v.pause()})},{threshold:.25});io.observe(v)})()</script>
+<button class="chb" id="chb" aria-label="Fragen? Assistent öffnen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 21 12z"/></svg><span>Fragen?</span></button>
+<div class="chw" id="chw" role="dialog" aria-label="CindySalon Assistent"><div class="chh"><div><b>CindySalon Assistent</b><small>Antwortet sofort · Preise, Zeiten, Anfahrt</small></div><button id="chx" aria-label="Schließen">×</button></div><div class="chl" id="chl" aria-live="polite"></div><form class="chf" id="chf"><input id="chi" placeholder="Ihre Frage, z. B. Preis Pediküre" autocomplete="off" enterkeyhint="send"><button>Senden</button></form></div>
+<script>(()=>{
+const FAQ=[["Brauche ich einen Termin?", "Nein. Bei uns können Sie ohne Termin vorbeikommen – täglich, auch am Wochenende. Wer lieber zu einer festen Uhrzeit kommen möchte, schickt uns über das Terminformular eine Anfrage per WhatsApp oder SMS. Ab 19:00 Uhr empfehlen wir einen Termin."], ["Wann haben Sie geöffnet?", "Montag bis Freitag 8:30 – 20:00 Uhr, Samstag und Sonntag 8:00 – 20:00 Uhr – auch an Feiertagen. 24.12. und 31.12.: 8:30 – 16:00 Uhr. 25.12. und 1.1.: 11:00 – 18:00 Uhr."], ["Was kostet eine Maniküre oder Gel-Nägel?", "Basic Maniküre 8 €, Maniküre mit Lackieren 13 €. Gel-Nägel Neumodellage 27 €, Auffüllen 25 €. Alle Preise finden Sie in unserer Preisliste."], ["Kann ich in Euro und mit Karte bezahlen?", "Ja. Alle Preise sind in Euro angegeben. Sie können bar oder mit Karte bezahlen (Visa, Mastercard und weitere Karten, auch kontaktlos mit dem Handy)."], ["Wo finde ich den Salon und gibt es Parkplätze?", "Studánecká 438, 382 73 Vyšší Brod – nur wenige Minuten hinter der Grenze. Mit dem Auto ca. 20 Min. von Bad Leonfelden, 45 Min. von Rohrbach und Freistadt, 60 Min. von Linz. Kostenlose Parkplätze direkt vor dem Eingang – achten Sie auf die großen grünen Schilder „Cindy Salon“."], ["An Feiertagen einen Termin buchen?", "An österreichischen Feiertagen sowie am 24.12. und 31.12. nehmen wir keine Terminanfragen an. Kommen Sie an diesen Tagen einfach ohne Termin vorbei."], ["Kann ich einen Gutschein kaufen?", "Ja. Den Betrag wählen Sie frei, einlösbar für alle Leistungen. Gutscheine erhalten Sie direkt im Salon – bar oder mit Karte."], ["Wie kann ich einen Termin absagen oder verschieben?", "Schreiben Sie uns einfach per WhatsApp oder rufen Sie an: +420 774 181 963 oder +420 732 578 888."]];
+const $=i=>document.getElementById(i),L=$('chl'),W=$('chw');
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const norm=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ß/g,'ss').replace(/[^a-z0-9 ]/g,' ');
+const track=e=>{try{navigator.sendBeacon('https://oormotgmpuzmmgggsyxk.supabase.co/functions/v1/track',new Blob([JSON.stringify({e,p:location.pathname,r:document.referrer,l:navigator.language})],{type:'text/plain'}))}catch(x){}};
+const contact='\n\n<a href="https://wa.me/420774181963" target="_blank" rel="noopener">WhatsApp schreiben</a> · <a href="tel:+420732578888">Anrufen</a>';
+// Preisliste aus der Seite lesen
+const prices=[...document.querySelectorAll('#menu .grp')].flatMap(g=>{const cat=g.querySelector('h3').textContent;return [...g.querySelectorAll('li')].map(li=>({cat,name:li.querySelector('.n').firstChild.textContent,sub:(li.querySelector('.n small')||{}).textContent||'',p:li.querySelector('.p').textContent}))});
+const topics=[
+[/termin|anmeld|ohne termin|reservier|buchen|absag|verschieb|stornier/,[0,7]],
+[/offn|offen|geoffnet|uhrzeit|wann|zeiten|sonntag|samstag|wochenende|abend|heute/,[1]],
+[/feiertag|weihnacht|silvester|neujahr|24 12|31 12|ostern/,[5,1]],
+[/bezahl|karte|bar |bargeld|euro|krone|kc|visa|mastercard|zahlen/,[3]],
+[/wo |adresse|anfahrt|park|weg|entfernung|grenze|linz|rohrbach|freistadt|leonfelden|navi|finden/,[4]],
+[/gutschein|geschenk/,[6]],
+];
+const syn={nagel:'nagel nagel gel manikure',nail:'nagel gel',gel:'gel',wimper:'wimpern',lash:'wimpern',fuss:'pedikure fusspflege',pedi:'pedikure',haar:'haarschnitt friseur',friseur:'haarschnitt',schneid:'haarschnitt',farb:'farbe',strahn:'strahnen',massag:'massage',kopf:'headspa',head:'headspa',gesicht:'gesichtsbehandlung',kosmetik:'gesichtsbehandlung',laser:'achseln beine body',enthaar:'achseln beine body',augenbrau:'augenbrauen',lippe:'lippen',microblad:'microblading',bart:'bart',herren:'herren',damen:'damen',keratin:'keratin'};
+function answer(q){const n=' '+norm(q)+' ';
+const isPrice=/preis|kost|wie viel|wieviel|euro|teuer|price|was kostet/.test(n);
+// Preise suchen
+let words=n.split(' ').filter(w=>w.length>2);let hits=[];
+for(const it of prices){const hay=norm(it.cat+' '+it.name+' '+it.sub);let sc=0;
+for(const w of words){if(['was','kostet','preis','preise','wie','viel','der','die','das','ein','eine','und','mit','fur','bei','ich','ist','sind','euch','ihr','sie','machen','habt','haben','gibt','bitte','kann','konnen'].includes(w))continue;
+const ex=Object.keys(syn).find(k=>w.startsWith(k));const tok=(ex?syn[ex]:w).split(' ');
+const hw=hay.split(' ');if(tok.some(t=>hw.some(x=>x.startsWith(t))||(t.length>5&&hay.includes(t))))sc++;}
+if(sc)hits.push([sc,it]);}
+hits.sort((a,b)=>b[0]-a[0]);
+const top=hits.filter(h=>h[0]===(hits[0]||[0])[0]).slice(0,8).map(h=>h[1]);
+const tp=topics.find(([re])=>re.test(n));
+if(top.length&&(isPrice||!tp)){const c=top[0].cat;
+return 'Unsere Preise – '+esc(c)+':\n'+top.map(i=>'• '+esc(i.name)+(i.sub?' ('+esc(i.sub)+')':'')+': '+esc(i.p)).join('\n')+'\n\nKommen Sie gerne ohne Termin vorbei! <a href="#preise">Alle Preise ansehen</a>';}
+if(tp)return tp[1].map(i=>esc(FAQ[i][1])).join('\n\n')+(tp[1].includes(4)?'\n\n<a href="https://maps.google.com/maps?cid=13545039482746925497" target="_blank" rel="noopener">Route in Google Maps</a>':'')+(tp[1].includes(0)?'\n\n<a href="#termin">Zum Terminformular</a>':'');
+if(isPrice)return 'Unsere komplette Preisliste finden Sie hier: <a href="#preise">Preise ansehen</a>'+contact;
+if(/^ *(hallo|hi|servus|gruss|guten)/.test(n))return 'Hallo! 😊 Wie kann ich helfen? Fragen Sie z. B. nach Preisen, Öffnungszeiten oder der Anfahrt.';
+if(/danke/.test(n))return 'Gerne! Wir freuen uns auf Ihren Besuch. 💅';
+track('chat_miss');
+return 'Das kann ich leider nicht sicher beantworten. Unser Team hilft Ihnen gerne persönlich weiter:'+contact;}
+function add(t,who,raw){const d=document.createElement('div');d.className='chm '+who;d.innerHTML=raw?t:esc(t);L.appendChild(d);L.scrollTop=L.scrollHeight;return d}
+function chips(){const d=document.createElement('div');d.className='chq';['Brauche ich einen Termin?','Öffnungszeiten','Preis Gel-Nägel','Preis Pediküre','Wimpern Preise','Anfahrt & Parken','Kartenzahlung?'].forEach(q=>{const b=document.createElement('button');b.type='button';b.textContent=q;b.onclick=()=>ask(q);d.appendChild(b)});L.appendChild(d)}
+function ask(q){q=q.trim();if(!q)return;add(q,'u');setTimeout(()=>{add(answer(q),'b',1)},250);track('chat')}
+let started=0;
+$('chb').onclick=()=>{W.classList.toggle('on');if(W.classList.contains('on')){if(!started){started=1;add('Hallo! 👋 Ich bin der Assistent von CindySalon. Was möchten Sie wissen?','b');chips();track('chat_open')}setTimeout(()=>$('chi').focus(),50)}};
+$('chx').onclick=()=>W.classList.remove('on');
+L.addEventListener('click',e=>{const a=e.target.closest('a');if(a&&a.getAttribute('href').startsWith('#'))W.classList.remove('on')});
+$('chf').onsubmit=e=>{e.preventDefault();const i=$('chi');ask(i.value);i.value=''};
+})()</script>
 </body>
 </html>
