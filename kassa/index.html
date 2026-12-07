@@ -293,7 +293,7 @@ details summary{cursor:pointer;min-height:32px}
         <label>File chứng chỉ (.p12)<input class="f" id="eFile" type="file" accept=".p12,.pfx" required></label>
         <label>Mật khẩu chứng chỉ<input class="f" id="ePass" type="password" autocomplete="off"></label>
         <label>Số evidenční jednotka (DIS+)<input class="f" id="eUnit" inputmode="numeric" required placeholder="vd. 11"></label>
-        <label>Môi trường<select class="f" id="eEnv"><option value="production">Thật (Finanční správa)</option><option value="playground">Thử (Playground)</option></select></label>
+        <label class="noW">Môi trường<select class="f" id="eEnv"><option value="production">Thật (Finanční správa)</option><option value="playground">Thử (Playground)</option></select></label>
         <button class="btn" type="submit">Cài EET</button>
       </form>
       <p class="note">App tự gửi bill tiền mặt (và bill thẻ không qua SumUp) lên EET mỗi 5 phút, chỉ với bill từ ngày 1/1/2027. Khi cài, app gửi một tin "kiểm tra" (không ghi doanh thu) để thử chứng chỉ. Chứng chỉ chỉ lưu trên server.</p>
@@ -639,14 +639,15 @@ async function checkCerts(){try{const {data}=await sb.from('eet_config').select(
   const soon=(data||[]).filter(c=>c.cert_valid_to&&new Date(c.cert_valid_to)-now<30*864e5).map(c=>{const w=Wid(c.worker_id),d=Math.ceil((new Date(c.cert_valid_to)-now)/864e5);return `${w?w.name:c.worker_id}: ${d<0?'ĐÃ HẾT HẠN':'còn '+d+' ngày'} (hết hạn ${new Date(c.cert_valid_to).toLocaleDateString('cs-CZ')})`});
   const b=$('#certWarn');b.hidden=!soon.length;b.textContent=soon.length?'🔐 Chứng chỉ EET sắp hết hạn — '+soon.join(' · ')+'. Tạo chứng chỉ mới trong DIS+ rồi nạp lại ở Cài đặt → EET 2.0.':''}catch(e){}}
 async function fnEet(body){const {data,error}=await sb.functions.invoke('eet',{body});if(error){let m=error.message;try{m=(await error.context.json()).error||m}catch(_){}throw new Error(m)}return data}
-const eetMsg=t=>{try{const o=JSON.parse(t);return o.ok?(o.status==='verification_ok'?'✓ Kiểm tra OK':'✓ OK'):('✗ '+(o.code!=null?'mã '+o.code+': ':'')+(o.message||o.status||''))}catch(e){return t||''}};
-async function renderEet(){$('#eW').innerHTML=W.filter(w=>w.active).map(w=>`<option value="${esc(w.id)}">${esc(w.name)}</option>`).join('');
+const eetMsg=t=>{try{const o=JSON.parse(t);if(!o.ok&&/request failed/i.test(o.message||'')&&Date.now()<Date.parse('2027-01-01'))return '✓ Chứng chỉ đúng · chờ EET mở 01.01.2027';return o.ok?(o.status==='verification_ok'?'✓ Kiểm tra OK':'✓ OK'):('✗ '+(o.code!=null?'mã '+o.code+': ':'')+(o.message||o.status||''))}catch(e){return t||''}};
+async function renderEet(){$('#eW').innerHTML=W.filter(w=>w.active&&(ROLE!=='worker'||w.id===MYW)).map(w=>`<option value="${esc(w.id)}">${esc(w.name)}</option>`).join('');
   const {data}=await sb.from('eet_config').select('worker_id,eic,unit_id,env,cert_valid_to,last_test');
   $('#eetBody').innerHTML=(data||[]).length?data.map(c=>{const w=Wid(c.worker_id);return`<tr data-id="${esc(c.worker_id)}"><td>${esc(w?w.name:c.worker_id)}</td><td>${esc(String(c.eic).slice(0,4)+'…'+String(c.eic).slice(-2))}</td><td>${esc(c.unit_id)}</td><td>${c.env==='production'?'Thật':'Thử'}</td><td>${c.cert_valid_to?new Date(c.cert_valid_to).toLocaleDateString('cs-CZ'):''}</td><td>${esc(eetMsg(c.last_test))}</td><td><button class="btn g" data-ev>Kiểm tra lại</button>${ROLE==='owner'?' <button class="btn g" data-er>Gỡ</button>':''}</td></tr>`}).join(''):'<tr><td colspan="7" class="empty">Chưa thợ nào cài EET</td></tr>'}
 $('#fEet').addEventListener('submit',async e=>{e.preventDefault();const f=$('#eFile').files[0];if(!f)return;const btn=e.target.querySelector('button');btn.disabled=true;
   try{const buf=new Uint8Array(await f.arrayBuffer());let bin='';for(const x of buf)bin+=String.fromCharCode(x);
     const r=await fnEet({action:'setup',worker_id:$('#eW').value,p12_b64:btoa(bin),passphrase:$('#ePass').value,unit_id:$('#eUnit').value,env:$('#eEnv').value});
-    await ask(`Đã cài EET. EIČ ${r.eic_masked}, chứng chỉ hết hạn ${new Date(r.valid_to).toLocaleDateString('cs-CZ')}. Kết quả kiểm tra với Finanční správa: ${r.test.ok?'OK ✓':'LỖI ✗ '+(r.test.code!=null?'mã '+r.test.code+' ':'')+(r.test.message||'')}`);
+    const pre=!r.test.ok&&/request failed|fetch|network|timeout/i.test(r.test.message||'')&&Date.now()<Date.parse('2027-01-01');
+    await ask(`Đã cài EET ✓ EIČ ${r.eic_masked}, chứng chỉ hết hạn ${new Date(r.valid_to).toLocaleDateString('cs-CZ')}. `+(r.test.ok?'Kiểm tra với Finanční správa: OK ✓':pre?'File và mật khẩu đúng. Máy chủ EET thật mở từ 01.01.2027 nên hôm nay chưa kiểm tra kết nối được — không cần làm gì thêm.':'Kiểm tra với Finanční správa: LỖI ✗ '+(r.test.code!=null?'mã '+r.test.code+' ':'')+(r.test.message||'')+'. Kiểm tra lại số evidenční jednotka.'));
     e.target.reset();renderEet()}catch(err){toast(err.message)}finally{btn.disabled=false}});
 $('#eetBody').addEventListener('click',async e=>{const tr=e.target.closest('tr');if(!tr)return;const id=tr.dataset.id;
   try{if(e.target.closest('[data-ev]')){e.target.textContent='Đang kiểm tra…';const r=await fnEet({action:'verify',worker_id:id});toast(r.ok?'Kiểm tra EET OK ✓':'Lỗi: '+(r.code!=null?'mã '+r.code+' ':'')+(r.message||''));renderEet()}
