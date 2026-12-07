@@ -9,7 +9,7 @@ Cập nhật: 07/12/2026 · Project ID: EDU-001 (thuộc MASTER AI)
 ### Bản 3.4.4 (07/12/2026) – Dùng thử đầy đủ 10 ngày
 - Cột cmk_families.trial_until (mặc định now() + 10 ngày cho gia đình mới; 07/12 đặt lại cho mọi gia đình hiện có → hết hạn 17/12/2026). Trong thời gian dùng thử mở hết: ôn thi, lớp 6–9, ngoại ngữ người lớn B1–B2 + thi thử, AI chấm, tối đa 5 bé.
 - Máy chủ: hàm cmk_in_trial; cmk_attempts_guard, cmk_students_guard, cmk_ai_take cho qua khi đang dùng thử. Đã thử (rollback): hết hạn → locked_upper/limit_students/locked_exam; đang dùng thử → cho phép.
-- App: entitlements() mở hết khi trialDaysLeft > 0; màn chọn bé có khung 🎁 song ngữ „còn N ngày (đến dd.mm)“. Hết hạn thì tự về quyền sếp đã duyệt (allow_*). Gia hạn cho 1 gia đình: update cmk_families set trial_until = … (chưa có nút trong Quản trị).
+- App: entitlements() mở hết khi trialDaysLeft > 0; màn chọn bé có khung 🎁 song ngữ „còn N ngày (đến dd.mm)“. Hết hạn thì tự về quyền sếp đã duyệt (allow_*). Gia hạn: 3.4.5 – 🛡️ Quản trị → mở gia đình → khung 🎁 Dùng thử: +7 / +10 / +30 ngày (cộng từ hạn hiện tại hoặc từ hôm nay) hoặc ⏹ Kết thúc ngay (hàm cmk_admin_set_trial, chỉ admin; cmk_admin_overview trả thêm trial_until; danh sách gia đình có nhãn „🎁 Dùng thử còn N ngày“).
 
 ### Bản 3.4.3 (06/12/2026) – Thi nói A1–B2 theo dạng đề thật
 - Phần thi nói (OralExam) mở rộng cho mọi đề thi thử A1–B2 (Séc, Anh, Đức; reálie không có), dùng đề 3 phần dạng đề thật ở src/content/adult/examSpeak.ts: Đức theo Goethe/ÖSD (A1 vorstellen · Fragen · Bitten; A2 Fragen zur Person · erzählen · planen; B1 planen · präsentieren · Fragen; B2 Vortrag · Diskussion · Fragen), Anh theo Cambridge, Séc lấy từ kho Mluvení. Mỗi phần có tên phần, gợi ý từ khóa, đồng hồ gợi ý, bài mẫu. Vẫn 1 lượt AI, lưu adoral:<đề>.
