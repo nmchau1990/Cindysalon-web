@@ -1,6 +1,6 @@
 // Màn hình quản trị (chỉ tài khoản gốc): xem mọi gia đình (chỉ đọc) và duyệt quyền: số bé, ôn thi, lớp 6–9
 import { useEffect, useState } from 'react'
-import { adminFamily, adminOverview, adminReportStatus, adminReports, adminResetPassword, adminSetFamily, viError, type FamilyOverview, type Report } from '../store/cloud'
+import { adminFamily, adminOverview, adminReportStatus, adminReports, adminResetPassword, adminSetFamily, adminSetTrial, viError, type FamilyOverview, type Report } from '../store/cloud'
 import { lessonById } from '../content/curriculum'
 import { familyVS } from '../config'
 import { useStore, type Attempt, type Student } from '../store/progress'
@@ -45,6 +45,34 @@ function Access({ f, onSaved }: { f: FamilyOverview; onSaved: () => void }) {
         setBusy(true); setMsg('')
         try { await adminSetFamily(f.family_id, max, exam, upper, adult, ai); setMsg('✅ Đã lưu. Gia đình mở lại app là có hiệu lực.'); onSaved() } catch (e) { setMsg(viError(e)) } finally { setBusy(false) }
       }}>{busy ? 'Đang lưu…' : 'Lưu quyền'}</Btn>
+      {msg && <p className="mt-2 font-bold">{msg}</p>}
+      <Trial f={f} onSaved={onSaved} />
+    </div>
+  )
+}
+
+// 🎁 Dùng thử đầy đủ: xem hạn, gia hạn hoặc kết thúc
+const trialLeft = (t: string | null) => { const ms = t ? Date.parse(t) - Date.now() : 0; return ms > 0 ? Math.ceil(ms / 86400000) : 0 }
+function Trial({ f, onSaved }: { f: FamilyOverview; onSaved: () => void }) {
+  const [busy, setBusy] = useState(false)
+  const [msg, setMsg] = useState('')
+  const left = trialLeft(f.trial_until)
+  const run = async (days: number) => {
+    setBusy(true); setMsg('')
+    try {
+      const t = await adminSetTrial(f.family_id, days)
+      setMsg(days > 0 ? `✅ Đã gia hạn tới ${new Date(t).toLocaleDateString('vi-VN')}. Gia đình mở lại app là có hiệu lực.` : '✅ Đã kết thúc dùng thử.')
+      onSaved()
+    } catch (e) { setMsg(viError(e)) } finally { setBusy(false) }
+  }
+  return (
+    <div className="mt-4 rounded-2xl bg-amber-50 p-3">
+      <div className="font-black">🎁 Dùng thử đầy đủ (mở mọi phần, tối đa 5 bé)</div>
+      <p className="mt-1 font-bold">{left ? `Còn ${left} ngày – đến ${new Date(Date.parse(f.trial_until!)).toLocaleDateString('vi-VN')}` : 'Đã hết hạn / chưa dùng thử'}</p>
+      <div className="mt-2 grid grid-cols-3 gap-2">
+        {[7, 10, 30].map((d) => <Btn key={d} tone="soft" disabled={busy} onClick={() => run(d)}>+{d} ngày</Btn>)}
+      </div>
+      {left > 0 && <Btn tone="soft" className="mt-2 w-full" disabled={busy} onClick={() => run(0)}>⏹ Kết thúc dùng thử ngay</Btn>}
       {msg && <p className="mt-2 font-bold">{msg}</p>}
     </div>
   )
@@ -140,7 +168,7 @@ export function AdminView() {
         <p className="text-ink/70">{open.parents.join(' · ')}</p>
         <p className="text-sm text-ink/60">Variabilní symbol (đối chiếu chuyển khoản): <b className="tracking-wider">{familyVS(open.family_id)}</b></p>
         <p className="mt-1 text-sm text-ink/50">🔒 Điểm và hồ sơ của gia đình này chỉ xem, không sửa được. Sếp chỉ đổi được quyền sử dụng.</p>
-        <Access key={open.family_id + open.max_students + String(open.allow_exam) + String(open.allow_upper) + String(open.allow_adult) + String(open.allow_ai)} f={open} onSaved={() => adminOverview().then((l) => { setList(l); setOpen(l.find((x) => x.family_id === open.family_id) ?? null) }).catch(() => {})} />
+        <Access key={open.family_id + (open.trial_until ?? '') + open.max_students + String(open.allow_exam) + String(open.allow_upper) + String(open.allow_adult) + String(open.allow_ai)} f={open} onSaved={() => adminOverview().then((l) => { setList(l); setOpen(l.find((x) => x.family_id === open.family_id) ?? null) }).catch(() => {})} />
         {err && <p className="mt-3 font-bold text-rose-700">{err}</p>}
         {!data ? <p className="mt-6">Đang tải…</p> : data.students.length === 0 ? <p className="mt-6">Gia đình này chưa thêm bé nào.</p> : (
           <div className="mt-5 grid gap-5 lg:grid-cols-3">
@@ -181,6 +209,7 @@ export function AdminView() {
                 <span className="text-2xl">›</span>
               </div>
               <div className="text-sm text-ink/70">{f.parents.join(' · ')}</div>
+              {trialLeft(f.trial_until) > 0 && <div className="mt-1 inline-block rounded-xl bg-amber-50 px-2 py-0.5 text-sm font-black text-amber-800">🎁 Dùng thử còn {trialLeft(f.trial_until)} ngày</div>}
               {f.open_requests.length > 0 && <div className="mt-1 rounded-xl bg-rose-50 px-2 py-1 text-sm font-black text-rose-700">📩 Chờ duyệt: {f.open_requests.map((k) => REQ[k] ?? k).join(', ')}</div>}
               <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm">
                 <span>👧 {f.students}/{f.max_students} bé</span>{Number(f.adults) > 0 && <span>🧑 {f.adults} người lớn{f.allow_adult ? ' ✅' : ''}</span>}

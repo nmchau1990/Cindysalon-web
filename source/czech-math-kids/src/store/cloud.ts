@@ -226,10 +226,16 @@ export const requestUnlock = async (kind: 'student' | 'exam' | 'upper' | 'adult'
 
 // ---- quản trị viên: xem mọi gia đình, duyệt quyền ----
 export type FamilyOverview = { family_id: string; family_name: string; created_at: string; parents: string[]; students: number; attempts: number; last_activity: string | null
-  max_students: number; allow_exam: boolean; allow_upper: boolean; open_requests: string[]; allow_adult: boolean; adults: number; allow_ai: boolean; ai_uses: number }
+  max_students: number; allow_exam: boolean; allow_upper: boolean; open_requests: string[]; allow_adult: boolean; adults: number; allow_ai: boolean; ai_uses: number; trial_until: string | null }
 export const adminSetFamily = async (familyId: string, max: number, exam: boolean, upper: boolean, adult: boolean, ai: boolean) => {
   const { error } = await sb.rpc('cmk_admin_set_family', { p_family: familyId, p_max: max, p_exam: exam, p_upper: upper, p_adult: adult, p_ai: ai })
   if (error) throw error
+}
+// gia hạn dùng thử: days > 0 cộng thêm (từ hạn hiện tại hoặc hôm nay), days = 0 kết thúc ngay
+export const adminSetTrial = async (familyId: string, days: number) => {
+  const { data, error } = await sb.rpc('cmk_admin_set_trial', { p_family: familyId, p_days: days })
+  if (error) throw error
+  return data as string
 }
 export const adminOverview = async () => {
   const { data, error } = await sb.rpc('cmk_admin_overview')
