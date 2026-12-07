@@ -18,7 +18,7 @@ export type Attempt = {
   znamka?: number // điểm bài kiểm tra (thang 1–5 của Séc)
   minutes?: number // thời gian cho phép của bài kiểm tra
 }
-export type Family = { id: string; name: string; invite_code: string; max_students?: number; allow_exam?: boolean; allow_upper?: boolean; allow_adult?: boolean; allow_ai?: boolean }
+export type Family = { id: string; name: string; invite_code: string; max_students?: number; allow_exam?: boolean; allow_upper?: boolean; allow_adult?: boolean; allow_ai?: boolean; trial_until?: string | null }
 export type State = {
   mode: 'local' | 'cloud' | null // null = chưa chọn (màn hình chào)
   email?: string
@@ -95,7 +95,7 @@ export const recordAttempt = (a: Attempt) => {
 export const resetAll = () => setState((s) => ({ ...initial, mode: s.mode, pin: s.pin, family: s.family, email: s.email, students: s.mode === 'cloud' ? s.students : initial.students }))
 
 // ---- Số liệu thống kê ----
-export const APP_VERSION = '3.4.3 · 06.12.2026'
+export const APP_VERSION = '3.4.4 · 07.12.2026'
 // Quyền sử dụng: dùng thử (không tài khoản) = 1 bé, lớp 1–5, chưa có ôn thi.
 // Tài khoản gia đình: theo cấu hình do chủ app duyệt trên máy chủ (mặc định 1 bé, khóa ôn thi và lớp 6–9).
 export type Entitlements = { maxStudents: number; exam: boolean; upper: boolean; adult: boolean; ai: boolean }
@@ -103,8 +103,15 @@ export const entitlements = (s: State): Entitlements => {
   // chỉ khi chạy thử trên máy lập trình (npm run dev) – bản build đưa lên mạng không có dòng này
   if (import.meta.env.DEV && typeof localStorage !== 'undefined' && localStorage.getItem('cmk-e2e-open')) return { maxStudents: 99, exam: true, upper: true, adult: true, ai: true }
   if (s.mode === 'cloud' && s.isAdmin) return { maxStudents: 99, exam: true, upper: true, adult: true, ai: true }
+  // dùng thử đầy đủ 10 ngày (trial_until trên máy chủ): mở mọi module, tối đa 5 bé
+  if (s.mode === 'cloud' && s.family && trialDaysLeft(s) > 0) return { maxStudents: Math.max(5, s.family.max_students ?? 1), exam: true, upper: true, adult: true, ai: true }
   if (s.mode === 'cloud' && s.family) return { maxStudents: s.family.max_students ?? 1, exam: !!s.family.allow_exam, upper: !!s.family.allow_upper, adult: !!s.family.allow_adult, ai: !!s.family.allow_ai }
   return { maxStudents: 1, exam: false, upper: false, adult: false, ai: false }
+}
+// số ngày dùng thử đầy đủ còn lại (0 = hết / không có)
+export const trialDaysLeft = (s: State, now = Date.now()) => {
+  const t = s.mode === 'cloud' && s.family?.trial_until ? Date.parse(s.family.trial_until) : NaN
+  return Number.isFinite(t) && t > now ? Math.ceil((t - now) / 86400000) : 0
 }
 // người lớn (grade 0) học tiếng Séc: không tính vào số bé
 export const isAdult = (st: { grade: number }) => st.grade === 0

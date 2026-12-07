@@ -8,7 +8,7 @@ import { Bar, Btn, Card, Keypad, LangSwitch, T, say } from '../components/ui'
 import { AVATARS, StudentForm } from './Account'
 import { checkFamilyPin, deleteMyAccount, deleteStudent, familyPinExists, resetCloudProgress, setFamilyPin, setPin, signOut, updateStudent, viError } from '../store/cloud'
 import { listCzechVoices, setPreferredVoice } from '../engine/speech'
-import { APP_VERSION, entitlements, isAdult, kids, studentLocked } from '../store/progress'
+import { APP_VERSION, entitlements, isAdult, kids, studentLocked, trialDaysLeft } from '../store/progress'
 import { ALL_ADULT_LESSONS as ADULT_LESSONS } from '../content/adult'
 import { AdultSection } from './Adult'
 import { LockCard } from './Lock'
@@ -84,6 +84,13 @@ export function PickStudent({ onPick, onParent }: { onPick: (id: string) => void
         </div>
         <T big bi={{ cs: 'Kdo se bude dnes učit?', vi: 'Hôm nay ai học nào?' }} className="mt-1" />
       </div>
+      {(() => {
+        const d = trialDaysLeft(s)
+        if (!d || s.isAdmin) return null
+        const end = new Date(Date.parse(s.family!.trial_until!)).toLocaleDateString(uiLang() === 'cs' ? 'cs-CZ' : 'vi-VN')
+        return <T className="mb-4 rounded-2xl border-2 border-amber-300 bg-amber-50 p-3 font-bold"
+          bi={{ cs: `🎁 Zkušební verze: vše odemčeno ještě ${d} ${d === 1 ? 'den' : d < 5 ? 'dny' : 'dní'} (do ${end}) – přijímačky, 6.–9. třída, jazyky pro dospělé i AI.`, vi: `🎁 Dùng thử đầy đủ: mở hết mọi phần còn ${d} ngày (đến ${end}) – ôn thi, lớp 6–9, ngoại ngữ người lớn và AI. Sau đó bố mẹ gửi yêu cầu mở khóa cho chủ app.` }} />
+      })()}
       <div className="grid gap-4 sm:grid-cols-3">
         {kids(s).map((st) => {
           const today = Math.round(dayProgress(s, st) * 100)

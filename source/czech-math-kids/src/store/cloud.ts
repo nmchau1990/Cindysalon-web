@@ -80,7 +80,7 @@ const gained = (a: Family | null | undefined, b: Family | null) => {
   if (b.allow_ai && !a.allow_ai) k.push('ai')
   return k
 }
-const FAMILY_COLS = 'id,name,invite_code,max_students,allow_exam,allow_upper,allow_adult,allow_ai'
+const FAMILY_COLS = 'id,name,invite_code,max_students,allow_exam,allow_upper,allow_adult,allow_ai,trial_until'
 
 // kiểm tra nhẹ (mỗi 30 giây / khi mở lại app): chủ app đã duyệt chưa?
 export const checkApproval = async () => {
