@@ -110,30 +110,30 @@ const sounds = adultLesson({
   mistakes: ['Đọc „c“ thành „k“: „cena“ phải đọc „tse-na“.', 'Bỏ qua độ dài: „byt“ (căn hộ) khác „být“ (là, thì).'],
 }, `
 # words
-řeka | con sông | 🏞️
+řeka | con sông | 🏞️ | ž. · řeky
 tři | số ba | 3️⃣
-chléb | bánh mì | 🍞
-cena | giá | 🏷️
-ulice | đường phố | 🛣️
-děti | trẻ em | 👧
-město | thành phố | 🏙️
-čaj | trà | 🍵
-šála | khăn quàng | 🧣
-žena | phụ nữ, vợ | 👩
-kůň | con ngựa | 🐎
-dům | ngôi nhà | 🏠
-den | ngày | 📅
-noc | đêm | 🌙
-ryba | con cá | 🐟
-pivo | bia | 🍺
-voda | nước | 💧
-káva | cà phê | ☕
-mléko | sữa | 🥛
+chléb | bánh mì | 🍞 | m. · cách 2 chleba · chleby
+cena | giá | 🏷️ | ž. · ceny
+ulice | đường phố | 🛣️ | ž. · ulice
+děti | trẻ em | 👧 | số nhiều của dítě (s.) · cách 2 dětí
+město | thành phố | 🏙️ | s. · města
+čaj | trà | 🍵 | m. · čaje
+šála | khăn quàng | 🧣 | ž. · šály
+žena | phụ nữ, vợ | 👩 | ž. · ženy
+kůň | con ngựa | 🐎 | m. · cách 2 koně · koně
+dům | ngôi nhà | 🏠 | m. · cách 2 domu · domy
+den | ngày | 📅 | m. · cách 2 dne · dny
+noc | đêm | 🌙 | ž. · noci
+ryba | con cá | 🐟 | ž. · ryby
+pivo | bia | 🍺 | s. · piva
+voda | nước | 💧 | ž. · vody
+káva | cà phê | ☕ | ž. · kávy
+mléko | sữa | 🥛 | s. · mléka
 čtyři | số bốn | 4️⃣
-kuchyně | nhà bếp | 🍳
+kuchyně | nhà bếp | 🍳 | ž. · kuchyně
 pět | số năm | 5️⃣
-byt | căn hộ | 🏢
-být | là, thì, ở
+byt | căn hộ | 🏢 | m. · byty
+být | là, thì, ở |  | nedok. · jsem · quá khứ byl
 Dvořák | Dvořák (nhà soạn nhạc) | 🎻
 # easy
 Kolik písmen má slovo „chléb“? (ch = 1 písmeno) | Từ „chléb“ có mấy chữ cái? (ch tính 1 chữ) | 4 | 5; 6 | ch-l-é-b = 4 chữ cái.
