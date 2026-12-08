@@ -63,68 +63,68 @@ thirsty | khát | | thirstier · the thirstiest | I'm thirsty. Can I have some w
 Monday | thứ Hai | | on Monday · on Mondays = mỗi thứ Hai | Many museums are closed on Monday. | Nhiều bảo tàng đóng cửa vào thứ Hai.
 Tuesday | thứ Ba | | on Tuesday | I have an appointment on Tuesday. | Tôi có lịch hẹn vào thứ Ba.
 Wednesday | thứ Tư | | on Wednesday | We meet on Wednesday at ten. | Chúng ta gặp nhau thứ Tư lúc mười giờ.
-Thursday | thứ Năm
-Friday | thứ Sáu
-Saturday | thứ Bảy
-Sunday | Chủ nhật
-morning | buổi sáng | 🌅
-afternoon | buổi chiều
-evening | buổi tối | 🌆
-night | ban đêm | 🌙
-today | hôm nay
-tomorrow | ngày mai
-yesterday | hôm qua
-week | tuần
-month | tháng
-year | năm
-spring | mùa xuân | 🌸
-summer | mùa hè | ☀️
-autumn | mùa thu | 🍂
-winter | mùa đông | ❄️
-weather | thời tiết
-rain | mưa | 🌧️
-snow | tuyết | 🌨️
-sun | mặt trời | ☀️
-bus | xe buýt | 🚌
-train | tàu hỏa | 🚆
-car | ô tô | 🚗
-bike | xe đạp | 🚲
-station | nhà ga | 🚉
-street | đường phố
-shop | cửa hàng | 🏪
-supermarket | siêu thị | 🛒
-pharmacy | hiệu thuốc | 💊
-post office | bưu điện | 📮
-park | công viên | 🌳
-hospital | bệnh viện | 🏥
-school | trường học | 🏫
-friend | bạn bè
-name | tên
-age | tuổi
-phone number | số điện thoại | ☎️
-email address | địa chỉ email | 📧
-open | mở
-close | đóng
-buy | mua
-pay | trả tiền | 💳
-eat | ăn
-drink | uống
-sleep | ngủ | 😴
-work | làm việc
-live | sống
-speak | nói
-read | đọc | 📖
-write | viết | ✍️
-listen | nghe | 👂
-learn | học
-cheap | rẻ
-expensive | đắt
+Thursday | thứ Năm | | on Thursday · on Thursdays = mỗi thứ Năm | The salon is closed on Thursday afternoon. | Tiệm đóng cửa chiều thứ Năm.
+Friday | thứ Sáu | | on Friday | I work late on Fridays. | Tôi làm muộn vào các ngày thứ Sáu.
+Saturday | thứ Bảy | | on Saturday | Saturday is our busiest day. | Thứ Bảy là ngày bận nhất của chúng tôi.
+Sunday | Chủ nhật | | on Sunday | On Sunday we visit my parents. | Chủ nhật chúng tôi đến thăm bố mẹ tôi.
+morning | buổi sáng | 🌅 | mornings · in the morning | I drink coffee in the morning. | Tôi uống cà phê vào buổi sáng.
+afternoon | buổi chiều | | afternoons · in the afternoon | Can I come in the afternoon? | Tôi đến vào buổi chiều được không?
+evening | buổi tối | 🌆 | evenings · in the evening | In the evening I watch TV. | Buổi tối tôi xem ti vi.
+night | ban đêm | 🌙 | nights · at night (không nói in the night) | I can't sleep at night. | Tôi không ngủ được vào ban đêm.
+today | hôm nay | | trạng từ | Today we are open until six. | Hôm nay chúng tôi mở cửa đến sáu giờ.
+tomorrow | ngày mai | | trạng từ · tomorrow morning = sáng mai | Can you come tomorrow at ten? | Ngày mai bạn đến lúc mười giờ được không?
+yesterday | hôm qua | | trạng từ · đi với thì quá khứ | Yesterday I worked until eight. | Hôm qua tôi làm đến tám giờ.
+week | tuần | | weeks · next week, last week | I work six days a week. | Tôi làm sáu ngày một tuần.
+month | tháng | | months · once a month | I pay the rent every month. | Tôi trả tiền thuê nhà hằng tháng.
+year | năm | | years · last year, next year | We opened the salon two years ago. | Chúng tôi mở tiệm cách đây hai năm.
+spring | mùa xuân | 🌸 | in spring / in the spring | In spring we have a lot of weddings. | Mùa xuân chúng tôi có nhiều đám cưới.
+summer | mùa hè | ☀️ | in summer / in the summer | In summer the shop opens at eight. | Mùa hè cửa hàng mở cửa lúc tám giờ.
+autumn | mùa thu | 🍂 | in autumn · 🇺🇸 Mỹ: fall | We usually go on holiday in autumn. | Chúng tôi thường đi nghỉ vào mùa thu.
+winter | mùa đông | ❄️ | in winter / in the winter | It is very cold here in winter. | Ở đây mùa đông rất lạnh.
+weather | thời tiết | | không đếm được (không nói a weather) | What's the weather like today? | Hôm nay thời tiết thế nào?
+rain | mưa | 🌧️ | không đếm được · động từ: it rains · rained | Take an umbrella, it's going to rain. | Mang ô theo đi, trời sắp mưa.
+snow | tuyết | 🌨️ | không đếm được · động từ: it snows · snowed | There is a lot of snow in the mountains. | Trên núi có nhiều tuyết.
+sun | mặt trời | ☀️ | the sun · tính từ: sunny | The sun is shining today. | Hôm nay mặt trời chiếu sáng.
+bus | xe buýt | 🚌 | buses · by bus | I go to work by bus. | Tôi đi làm bằng xe buýt.
+train | tàu hỏa | 🚆 | trains · by train | The train to Linz leaves at nine. | Tàu đi Linz khởi hành lúc chín giờ.
+car | ô tô | 🚗 | cars · by car | We go to Austria by car. | Chúng tôi đi Áo bằng ô tô.
+bike | xe đạp | 🚲 | bikes · = bicycle · ride a bike | My son rides his bike to school. | Con trai tôi đạp xe đến trường.
+station | nhà ga | 🚉 | stations | How do I get to the station? | Đến nhà ga thì đi thế nào?
+street | đường phố | | streets · on the street | The salon is on the main street. | Tiệm nằm trên phố chính.
+shop | cửa hàng | 🏪 | shops · 🇺🇸 Mỹ: store | The shop opens at nine. | Cửa hàng mở cửa lúc chín giờ.
+supermarket | siêu thị | 🛒 | supermarkets | I buy milk at the supermarket. | Tôi mua sữa ở siêu thị.
+pharmacy | hiệu thuốc | 💊 | pharmacies · 🇬🇧 Anh hay nói: chemist's · 🇺🇸 Mỹ: drugstore | Is there a pharmacy near here? | Gần đây có hiệu thuốc không?
+post office | bưu điện | 📮 | post offices | I'm going to the post office to send a parcel. | Tôi ra bưu điện gửi bưu kiện.
+park | công viên | 🌳 | parks | The children play in the park. | Bọn trẻ chơi ở công viên.
+hospital | bệnh viện | 🏥 | hospitals · in hospital (🇺🇸 Mỹ: in the hospital) | My mother is in hospital. | Mẹ tôi đang nằm viện.
+school | trường học | 🏫 | schools · go to school (không có the) | My daughter goes to school by bus. | Con gái tôi đi học bằng xe buýt.
+friend | bạn bè | | friends · make friends = kết bạn | She is my best friend. | Cô ấy là bạn thân nhất của tôi.
+name | tên | | names · first name = tên, surname = họ | What's your name? | Bạn tên là gì?
+age | tuổi | | ages | Please write your name and age on the form. | Vui lòng ghi tên và tuổi vào mẫu đơn.
+phone number | số điện thoại | ☎️ | phone numbers | Can I have your phone number? | Cho tôi xin số điện thoại của bạn được không?
+email address | địa chỉ email | 📧 | email addresses | Please write your email address here. | Vui lòng viết địa chỉ email của bạn ở đây.
+open | mở | | opened · opened · tính từ: open | We open at nine o'clock. | Chúng tôi mở cửa lúc chín giờ.
+close | đóng | | closed · closed · 🇬🇧 cũng nói: shut | We close at six on Saturdays. | Thứ Bảy chúng tôi đóng cửa lúc sáu giờ.
+buy | mua | | bought · bought | I bought new shoes yesterday. | Hôm qua tôi đã mua giày mới.
+pay | trả tiền | 💳 | paid · paid · pay for + vật | Can I pay by card? | Tôi trả bằng thẻ được không?
+eat | ăn | | ate · eaten | We eat rice every day. | Chúng tôi ăn cơm mỗi ngày.
+drink | uống | | drank · drunk | Would you like something to drink? | Bạn có muốn uống gì không?
+sleep | ngủ | 😴 | slept · slept | Be quiet, the baby is sleeping. | Nói khẽ thôi, em bé đang ngủ.
+work | làm việc | | worked · worked · danh từ work không đếm được | I work in a nail salon. | Tôi làm ở một tiệm nail.
+live | sống | | lived · lived · live in + nơi | We live in a small town near Austria. | Chúng tôi sống ở một thị trấn nhỏ gần Áo.
+speak | nói | | spoke · spoken | Do you speak English? | Bạn có nói tiếng Anh không?
+read | đọc | 📖 | read · read (quá khứ đọc là /red/) | I read the news on my phone. | Tôi đọc tin tức trên điện thoại.
+write | viết | ✍️ | wrote · written | Can you write it down, please? | Bạn viết ra giúp tôi được không?
+listen | nghe | 👂 | listened · listened · listen to + người/vật | I listen to music at work. | Tôi nghe nhạc khi làm việc.
+learn | học | | learned · learned (🇬🇧 cũng: learnt) | I am learning English. | Tôi đang học tiếng Anh.
+cheap | rẻ | | cheaper · the cheapest | This shampoo is cheap but good. | Loại dầu gội này rẻ mà tốt.
+expensive | đắt | | more expensive · the most expensive | The flat is too expensive for us. | Căn hộ này quá đắt đối với chúng tôi.
 `),
   A2: words(`
-appointment | cuộc hẹn | 📅
-receipt | biên lai, hóa đơn mua hàng | 🧾
-discount | giảm giá | 🏷️
-size | cỡ, kích thước
+appointment | cuộc hẹn | 📅 | appointments · make / book an appointment | I'd like to book an appointment for Friday. | Tôi muốn đặt lịch hẹn vào thứ Sáu.
+receipt | biên lai, hóa đơn mua hàng | 🧾 | receipts · chữ p không đọc | Can I have a receipt, please? | Cho tôi xin hóa đơn được không?
+discount | giảm giá | 🏷️ | discounts · a 10 % discount | Students get a ten percent discount. | Học sinh, sinh viên được giảm giá mười phần trăm.
+size | cỡ, kích thước | | sizes | Do you have this in a smaller size? | Cái này có cỡ nhỏ hơn không?
 fitting room | phòng thử đồ
 refund | hoàn tiền
 queue | hàng (người xếp hàng)

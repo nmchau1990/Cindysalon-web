@@ -146,18 +146,18 @@ sechzehn | mười sáu
 zwanzig | hai mươi
 dreißig | ba mươi
 hundert | một trăm | 💯
-die Uhr | đồng hồ / giờ | 🕐
-die Stunde | giờ đồng hồ (60 phút) | ⏳
-die Minute | phút
-der Montag | thứ Hai
-der Mittwoch | thứ Tư
-der Freitag | thứ Sáu
-der Sonntag | Chủ nhật
-das Wochenende | cuối tuần | 🏖️
+die Uhr | đồng hồ / giờ | 🕐 | die Uhren
+die Stunde | giờ đồng hồ (60 phút) | ⏳ | die Stunden
+die Minute | phút | | die Minuten
+der Montag | thứ Hai | | die Montage
+der Mittwoch | thứ Tư | | die Mittwoche
+der Freitag | thứ Sáu | | die Freitage
+der Sonntag | Chủ nhật | | die Sonntage
+das Wochenende | cuối tuần | 🏖️ | die Wochenenden
 heute | hôm nay | 📅
 morgen | ngày mai
 halb | rưỡi (tính tới giờ sau)
-der Termin | lịch hẹn | 🗓️
+der Termin | lịch hẹn | 🗓️ | die Termine
 
 # easy
 Es ist drei ___ . | Bây giờ là 3 giờ. | Uhr | Stunde; Zeit | drei Uhr.
