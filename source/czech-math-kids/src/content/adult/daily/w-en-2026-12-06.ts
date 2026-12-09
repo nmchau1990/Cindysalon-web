@@ -125,68 +125,68 @@ appointment | cuộc hẹn | 📅 | appointments · make / book an appointment |
 receipt | biên lai, hóa đơn mua hàng | 🧾 | receipts · chữ p không đọc | Can I have a receipt, please? | Cho tôi xin hóa đơn được không?
 discount | giảm giá | 🏷️ | discounts · a 10 % discount | Students get a ten percent discount. | Học sinh, sinh viên được giảm giá mười phần trăm.
 size | cỡ, kích thước | | sizes | Do you have this in a smaller size? | Cái này có cỡ nhỏ hơn không?
-fitting room | phòng thử đồ
-refund | hoàn tiền
-queue | hàng (người xếp hàng)
-neighbour | hàng xóm | 🏘️
-landlord | chủ nhà cho thuê
-rent | tiền thuê nhà
-flat | căn hộ | 🏢
-heating | hệ thống sưởi
-washing machine | máy giặt
-fridge | tủ lạnh
-cooker | bếp nấu
-furniture | đồ nội thất
-rubbish | rác | 🗑️
-recycling | tái chế | ♻️
-headache | đau đầu | 🤕
-cough | ho
-cold (illness) | cảm lạnh | 🤧
-fever | sốt | 🌡️
-medicine | thuốc
-prescription | đơn thuốc | 📋
-dentist | nha sĩ | 🦷
-ambulance | xe cứu thương | 🚑
-injury | chấn thương
-journey | chuyến đi
-ticket office | quầy bán vé | 🎫
-platform | sân ga
-delay | sự chậm trễ
-return ticket | vé khứ hồi
-single ticket | vé một chiều
-timetable | lịch chạy tàu xe
-luggage | hành lý | 🧳
-passport | hộ chiếu | 🛂
-customer | khách hàng
-colleague | đồng nghiệp
-boss | sếp
-shift | ca làm việc
-overtime | làm thêm giờ
-day off | ngày nghỉ
-holiday | kỳ nghỉ | 🏖️
-weekend | cuối tuần
-birthday | sinh nhật | 🎂
-wedding | đám cưới | 💍
-invitation | lời mời | 💌
-celebrate | ăn mừng | 🎉
-borrow | mượn
-lend | cho mượn
-forget | quên
-remember | nhớ
-decide | quyết định
-explain | giải thích
-repair | sửa chữa | 🔧
-deliver | giao hàng | 📦
-order | đặt hàng
-complain | phàn nàn
-recommend | giới thiệu, gợi ý
-already | đã ... rồi
-yet | chưa (câu hỏi/phủ định)
+fitting room | phòng thử đồ |  | fitting rooms · 🇺🇸 dressing room | Where are the fitting rooms? | Phòng thử đồ ở đâu?
+refund | hoàn tiền |  | refunds · cũng là động từ: refund | Can I get a refund, please? | Tôi được hoàn tiền không?
+queue | hàng (người xếp hàng) |  | queues · động từ: queue (up) · 🇺🇸 line | Please join the queue. | Xin hãy xếp hàng.
+neighbour | hàng xóm | 🏘️ | neighbours · 🇺🇸 neighbor | Our neighbour is very friendly. | Hàng xóm của chúng tôi rất thân thiện.
+landlord | chủ nhà cho thuê |  | landlords · nữ: landlady | The landlord wants to increase the rent. | Chủ nhà muốn tăng tiền thuê.
+rent | tiền thuê nhà |  | rents · động từ: rent a flat | The rent is due on the first of the month. | Tiền thuê nhà phải trả vào ngày đầu tháng.
+flat | căn hộ | 🏢 | flats · 🇺🇸 apartment | We live in a flat above the salon. | Chúng tôi sống trong căn hộ phía trên tiệm.
+heating | hệ thống sưởi |  | không đếm được · central heating = sưởi trung tâm | The heating is not working. | Hệ thống sưởi không hoạt động.
+washing machine | máy giặt |  | washing machines | The towels are in the washing machine. | Khăn đang ở trong máy giặt.
+fridge | tủ lạnh |  | fridges · 🇺🇸 refrigerator | Put the milk in the fridge, please. | Cho sữa vào tủ lạnh nhé.
+cooker | bếp nấu |  | cookers · 🇺🇸 stove · chú ý: cook = đầu bếp | The cooker in our kitchen is new. | Cái bếp trong nhà bếp của chúng tôi còn mới.
+furniture | đồ nội thất |  | không đếm được · a piece of furniture | We need new furniture for the salon. | Chúng tôi cần đồ nội thất mới cho tiệm.
+rubbish | rác | 🗑️ | không đếm được · 🇺🇸 trash, garbage | Please take the rubbish out. | Làm ơn đem rác ra ngoài.
+recycling | tái chế | ♻️ | không đếm được · động từ: recycle | The recycling is collected on Tuesdays. | Rác tái chế được thu gom vào thứ Ba.
+headache | đau đầu | 🤕 | headaches · have a headache | I have a terrible headache. | Tôi đau đầu kinh khủng.
+cough | ho |  | coughs · cũng là động từ: cough | My son has a bad cough. | Con trai tôi bị ho nặng.
+cold (illness) | cảm lạnh | 🤧 | colds · have a cold, catch a cold | I think I am catching a cold. | Tôi nghĩ mình sắp bị cảm.
+fever | sốt | 🌡️ | fevers · 🇬🇧 hay nói: have a temperature | The baby has a fever. | Em bé bị sốt.
+medicine | thuốc |  | thường không đếm được · medicines = các loại thuốc | Take this medicine three times a day. | Uống thuốc này ngày ba lần.
+prescription | đơn thuốc | 📋 | prescriptions | The doctor gave me a prescription. | Bác sĩ đã kê đơn thuốc cho tôi.
+dentist | nha sĩ | 🦷 | dentists · at the dentist’s = ở phòng nha | I have an appointment at the dentist’s. | Tôi có hẹn ở phòng nha.
+ambulance | xe cứu thương | 🚑 | ambulances · 🇬🇧 gọi số 999 | Call an ambulance, quickly! | Gọi xe cứu thương, nhanh lên!
+injury | chấn thương |  | injuries | It is only a small injury. | Chỉ là chấn thương nhẹ thôi.
+journey | chuyến đi |  | journeys | How was your journey? | Chuyến đi của bạn thế nào?
+ticket office | quầy bán vé | 🎫 | ticket offices | The ticket office opens at six. | Quầy bán vé mở cửa lúc sáu giờ.
+platform | sân ga |  | platforms · 🇺🇸 track | The train leaves from platform three. | Tàu chạy từ sân ga số ba.
+delay | sự chậm trễ |  | delays · cũng là động từ: delay | There is a twenty-minute delay. | Tàu xe bị trễ hai mươi phút.
+return ticket | vé khứ hồi |  | return tickets · 🇺🇸 round-trip ticket | A return ticket to London, please. | Cho tôi một vé khứ hồi đi London.
+single ticket | vé một chiều |  | single tickets · 🇺🇸 one-way ticket | A single ticket costs five pounds. | Vé một chiều giá năm bảng.
+timetable | lịch chạy tàu xe |  | timetables · 🇺🇸 schedule | Let’s check the bus timetable. | Mình xem lịch xe buýt đi.
+luggage | hành lý | 🧳 | không đếm được · a piece of luggage · 🇺🇸 baggage | Do not leave your luggage unattended. | Đừng để hành lý không người trông.
+passport | hộ chiếu | 🛂 | passports | My passport expires next year. | Hộ chiếu của tôi hết hạn vào năm sau.
+customer | khách hàng |  | customers | The customer wants a short haircut. | Khách muốn cắt tóc ngắn.
+colleague | đồng nghiệp |  | colleagues | My colleague is ill today. | Hôm nay đồng nghiệp của tôi bị ốm.
+boss | sếp |  | bosses | I need to ask my boss first. | Tôi phải hỏi sếp trước đã.
+shift | ca làm việc |  | shifts · work the early/late shift | I work the late shift on Fridays. | Thứ Sáu tôi làm ca muộn.
+overtime | làm thêm giờ |  | không đếm được · work overtime | I worked overtime last week. | Tuần trước tôi làm thêm giờ.
+day off | ngày nghỉ |  | days off | Monday is my day off. | Thứ Hai là ngày nghỉ của tôi.
+holiday | kỳ nghỉ | 🏖️ | holidays · on holiday · 🇺🇸 vacation | We are going on holiday in August. | Tháng Tám chúng tôi đi nghỉ.
+weekend | cuối tuần |  | weekends · 🇬🇧 at the weekend · 🇺🇸 on the weekend | What are you doing at the weekend? | Cuối tuần bạn làm gì?
+birthday | sinh nhật | 🎂 | birthdays | Happy birthday, Anna! | Chúc mừng sinh nhật Anna!
+wedding | đám cưới | 💍 | weddings | We do hair and make-up for weddings. | Chúng tôi làm tóc và trang điểm cho đám cưới.
+invitation | lời mời | 💌 | invitations | Thank you for the invitation. | Cảm ơn lời mời của bạn.
+celebrate | ăn mừng | 🎉 | celebrated · celebrated | We celebrated our tenth anniversary. | Chúng tôi đã kỷ niệm mười năm thành lập.
+borrow | mượn |  | borrowed · borrowed · borrow sth FROM sb | Can I borrow your pen? | Tôi mượn bút của bạn được không?
+lend | cho mượn |  | lent · lent · lend sth TO sb | Can you lend me ten pounds? | Bạn cho tôi mượn mười bảng được không?
+forget | quên |  | forgot · forgotten | Do not forget your umbrella! | Đừng quên ô nhé!
+remember | nhớ |  | remembered · remembered | I cannot remember her name. | Tôi không nhớ tên cô ấy.
+decide | quyết định |  | decided · decided · decide to do sth | We decided to open a second salon. | Chúng tôi quyết định mở tiệm thứ hai.
+explain | giải thích |  | explained · explained · explain sth TO sb (không nói explain me) | Can you explain this letter to me? | Bạn giải thích lá thư này cho tôi được không?
+repair | sửa chữa | 🔧 | repaired · repaired · danh từ: repairs | The landlord must repair the heating. | Chủ nhà phải sửa hệ thống sưởi.
+deliver | giao hàng | 📦 | delivered · delivered | The parcel will be delivered tomorrow. | Bưu kiện sẽ được giao vào ngày mai.
+order | đặt hàng |  | ordered · ordered · danh từ: an order | I ordered new nail polish online. | Tôi đã đặt sơn móng mới trên mạng.
+complain | phàn nàn |  | complained · complained · complain about sth | The customer complained about the price. | Khách phàn nàn về giá.
+recommend | giới thiệu, gợi ý |  | recommended · recommended | Can you recommend a good dentist? | Bạn giới thiệu cho tôi một nha sĩ giỏi được không?
+already | đã ... rồi |  | trạng từ · hay đi với thì hiện tại hoàn thành | I have already paid. | Tôi đã trả tiền rồi.
+yet | chưa (câu hỏi/phủ định) |  | trạng từ · đứng cuối câu hỏi/phủ định | Have you finished yet? | Bạn xong chưa?
 `),
   B1: words(`
-accommodation | chỗ ở
-deposit | tiền đặt cọc
-tenancy agreement | hợp đồng thuê nhà
+accommodation | chỗ ở |  | 🇬🇧 không đếm được · 🇺🇸 accommodations | It is hard to find cheap accommodation in London. | Ở London khó tìm được chỗ ở rẻ.
+deposit | tiền đặt cọc |  | deposits · pay a deposit | We paid a deposit of one month’s rent. | Chúng tôi đã đặt cọc một tháng tiền thuê.
+tenancy agreement | hợp đồng thuê nhà |  | tenancy agreements · 🇺🇸 lease | Read the tenancy agreement carefully. | Hãy đọc kỹ hợp đồng thuê nhà.
 utility bills | hóa đơn điện nước | 🧾
 council tax | thuế địa phương (Anh)
 benefits | trợ cấp xã hội

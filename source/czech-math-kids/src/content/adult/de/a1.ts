@@ -250,26 +250,26 @@ const familie = adultLesson({
   mistakes: ['„Ich habe zwei Kind“ → đúng: „zwei Kinder“.', '„mein Frau“ → đúng: „meine Frau“.', '„Ich habe nicht Auto“ → đúng: „Ich habe kein Auto“.'],
 }, `
 # words
-die Mutter | mẹ | 👩
-der Vater | bố | 👨
-die Eltern | bố mẹ
-der Sohn | con trai | 👦
-die Tochter | con gái | 👧
-das Kind | đứa trẻ / con
-der Bruder | anh / em trai
-die Schwester | chị / em gái
-der Mann | chồng / người đàn ông
-die Frau | vợ / người phụ nữ
-die Großmutter (Oma) | bà | 👵
-der Großvater (Opa) | ông | 👴
-das Baby | em bé | 👶
+die Mutter | mẹ | 👩 | die Mütter
+der Vater | bố | 👨 | die Väter
+die Eltern | bố mẹ | | chỉ số nhiều
+der Sohn | con trai | 👦 | die Söhne
+die Tochter | con gái | 👧 | die Töchter
+das Kind | đứa trẻ / con | | die Kinder
+der Bruder | anh / em trai | | die Brüder
+die Schwester | chị / em gái | | die Schwestern
+der Mann | chồng / người đàn ông | | die Männer · mein Mann = chồng tôi
+die Frau | vợ / người phụ nữ | | die Frauen · meine Frau = vợ tôi
+die Großmutter (Oma) | bà | 👵 | die Großmütter · die Omas
+der Großvater (Opa) | ông | 👴 | die Großväter · die Opas
+das Baby | em bé | 👶 | die Babys
 verheiratet | đã kết hôn | 💍
 ledig | độc thân
-die Familie | gia đình | 👨‍👩‍👧
-jung | trẻ
-alt | già / cũ
-der Onkel | chú / bác / cậu
-die Tante | cô / dì
+die Familie | gia đình | 👨‍👩‍👧 | die Familien
+jung | trẻ | | jünger · am jüngsten
+alt | già / cũ | | älter · am ältesten
+der Onkel | chú / bác / cậu | | die Onkel
+die Tante | cô / dì | | die Tanten
 
 # easy
 Ich ___ zwei Kinder. | Tôi có hai con. | habe | hat; haben | ich → habe.
