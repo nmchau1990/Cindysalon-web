@@ -484,7 +484,16 @@ const reviews=[
 ["Ich war heute zum ersten Mal im Cindy Salon und bin begeistert von der Arbeit … Er hat mein Wunschmotiv gut umgesetzt und für 28 Euro eine Neumodellage, die mir gefällt, ist das ein gutes Preis-Leistungs Verhältnis. … Ich komme gerne wieder.","Sandra S.","Nägel & Pediküre"],
 ["Wirklich unglaublich liebe Mitarbeiterin, die mir geholfen hat. Ordentlich an 3 Nägeln eine Verlängerung gemacht und das Design, das ich wollte. Ich hatte meine Nägel noch nie so schön. Und das für 27 Euro.","Marloes W.","Nägel · aus dem Niederländischen übersetzt"]
 ];
-document.getElementById("quotes").innerHTML=reviews.map(([t,n,x])=>`<blockquote><span class="stars" aria-hidden="true">★★★★★</span><span class="sr">5 von 5 Sternen</span><br>„${esc(t)}“<cite>– ${esc(n)}, Google${x?` · ${esc(x)}`:""}</cite></blockquote>`).join("");
+function showRev(reviews){document.getElementById("quotes").innerHTML=reviews.map(([t,n,x,st])=>`<blockquote><span class="stars" aria-hidden="true">${"★".repeat(st||5)}${"☆".repeat(5-(st||5))}</span><span class="sr">${st||5} von 5 Sternen</span><br>„${esc(t)}“<cite>– ${esc(n)}, Google${x?` · ${esc(x)}`:""}</cite></blockquote>`).join("");}
+showRev(reviews);
+// Neueste Google-Bewertungen (wöchentlich aktualisiert) aus Supabase; bei Fehler bleiben die obigen stehen
+(function(){var B="https://oormotgmpuzmmgggsyxk.supabase.co/rest/v1/",H={apikey:"sb_publishable_Uv11r318m9CG8JLqkH0B1A_ttldqwAe"};
+fetch(B+"site_reviews?select=author,stars,text_de,note,created&order=created.desc&limit=6",{headers:H}).then(function(r){return r.ok?r.json():[]}).then(function(d){if(d&&d.length)showRev(d.map(function(x){return [x.text_de,x.author,x.note,x.stars]}))}).catch(function(){});
+fetch(B+"site_stats?select=key,value",{headers:H}).then(function(r){return r.ok?r.json():[]}).then(function(d){var m={};(d||[]).forEach(function(x){m[x.key]=x.value});
+ var sc=document.querySelector("#bewertungen .score");if(!sc)return;
+ if(m.google_rating){sc.querySelector(".num").textContent=m.google_rating;var v=parseFloat(m.google_rating.replace(",",".")),f=Math.round(v);sc.querySelector(".stars").textContent="★".repeat(f)+"☆".repeat(5-f)}
+ if(m.google_count)sc.querySelector("p").textContent="aus "+m.google_count+" Google-Bewertungen";}).catch(function(){});
+})();
 // Terminanfrage: an österreichischen Feiertagen (+24.12./31.12.) keine Reservierung – zu viel los.
 (function(){
 var d=document.getElementById("fDate");if(!d)return;
