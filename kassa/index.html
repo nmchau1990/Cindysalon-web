@@ -310,13 +310,13 @@ details summary{cursor:pointer;min-height:32px}
     </div>
     <div class="card noW" style="margin-bottom:14px">
       <h2>🎟 Mã giảm giá (tiệm chịu)</h2>
-      <div class="scroll"><table class="stack"><thead><tr><th>Mã</th><th>Giảm</th><th>Kênh</th><th>Hạn dùng</th><th class="n">Đã dùng</th><th class="n">Tiệm đã bù</th><th></th></tr></thead><tbody id="pcBody"></tbody></table></div>
+      <div class="scroll"><table class="stack"><thead><tr><th>Mã</th><th>Giảm</th><th>Thời gian dùng</th><th class="n">Đã dùng</th><th class="n">Tiệm đã bù</th><th></th></tr></thead><tbody id="pcBody"></tbody></table></div>
       <form id="fPc" class="bar" style="margin-top:10px">
         <label>Mã (chữ in hoa + số)<input class="f" id="pcCode" required pattern="[A-Za-z0-9]{3,20}" placeholder="vd. WINTER10" style="text-transform:uppercase"></label>
         <label>Kiểu<select class="f" id="pcKind"><option value="pct">Giảm %</option><option value="eur">Giảm số tiền €</option></select></label>
         <label>Mức giảm<input class="f" id="pcVal" type="number" min="1" step="any" required placeholder="vd. 10"></label>
-        <label>Kênh (để đo quảng cáo)<select class="f" id="pcCh"><option>Google</option><option>Facebook</option><option>Instagram</option><option>Website</option><option>Phiếu in tại tiệm</option><option>Khác</option></select></label>
-        <label>Hết hạn (trống = không hạn)<input class="f" id="pcTo" type="date"></label>
+        <label>Ngày bắt đầu (trống = dùng ngay)<input class="f" id="pcFrom" type="date"></label>
+        <label>Ngày kết thúc (trống = không hạn)<input class="f" id="pcTo" type="date"></label>
         <label>Số lượt tối đa (trống = không giới hạn)<input class="f" id="pcMax" type="number" min="1"></label>
         <label><input type="checkbox" id="pcWd"> Chỉ thứ Hai – thứ Năm</label>
         <label><input type="checkbox" id="pcVip"> Không áp dụng thẻ VIP</label>
@@ -741,10 +741,11 @@ $('#mkCsv').addEventListener('click',()=>{const q=v=>'"'+String(v??'').replace(/
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='khach-khuyen-mai-'+new Date().toISOString().slice(0,10)+'.csv';a.click()});
 async function renderPc(){const [{data:codes},{data:used}]=await Promise.all([sb.from('promo_codes').select('*').order('created_at',{ascending:false}),sb.from('transactions').select('promo_code,discount').not('promo_code','is',null).eq('storno',false).is('reversed_by',null)]);
   const sum={};(used||[]).forEach(t=>sum[t.promo_code]=(sum[t.promo_code]||0)+ +t.discount);
-  $('#pcBody').innerHTML=(codes||[]).length?codes.map(c=>`<tr class="${c.active?'':'st'}" data-pc="${esc(c.code)}"><td><b>${esc(c.code)}</b></td><td>${c.kind==='pct'?(+c.value)+' %':(+c.value)+' €'}</td><td>${esc(c.channel||'')}</td><td>${c.valid_to?new Date(c.valid_to).toLocaleDateString('cs-CZ'):'không hạn'}</td><td class="n">${c.used}${c.max_uses?' / '+c.max_uses:''}</td><td class="n">${fmt(sum[c.code]||0)}</td><td><button class="btn g" data-pct>${c.active?'Tắt':'Bật lại'}</button></td></tr>`).join(''):'<tr><td colspan="7" class="empty">Chưa có mã nào</td></tr>'}
+  $('#pcBody').innerHTML=(codes||[]).length?codes.map(c=>`<tr class="${c.active?'':'st'}" data-pc="${esc(c.code)}"><td><b>${esc(c.code)}</b></td><td>${c.kind==='pct'?(+c.value)+' %':(+c.value)+' €'}</td><td>${(d=>c.valid_from&&c.valid_to?d(c.valid_from)+' – '+d(c.valid_to):c.valid_from?'từ '+d(c.valid_from):c.valid_to?'đến '+d(c.valid_to):'không hạn')(x=>new Date(x).toLocaleDateString('cs-CZ'))}</td><td class="n">${c.used}${c.max_uses?' / '+c.max_uses:''}</td><td class="n">${fmt(sum[c.code]||0)}</td><td><button class="btn g" data-pct>${c.active?'Tắt':'Bật lại'}</button></td></tr>`).join(''):'<tr><td colspan="6" class="empty">Chưa có mã nào</td></tr>'}
 $('#fPc').addEventListener('submit',async e=>{e.preventDefault();const code=$('#pcCode').value.trim().toUpperCase();
-  const row={code,kind:$('#pcKind').value,value:+$('#pcVal').value,channel:$('#pcCh').value,valid_to:$('#pcTo').value||null,max_uses:+$('#pcMax').value||null,weekdays_only:$('#pcWd').checked,no_vip:$('#pcVip').checked};
+  const row={code,kind:$('#pcKind').value,value:+$('#pcVal').value,valid_from:$('#pcFrom').value||null,valid_to:$('#pcTo').value||null,max_uses:+$('#pcMax').value||null,weekdays_only:$('#pcWd').checked,no_vip:$('#pcVip').checked};
   if(row.kind==='pct'&&row.value>=100){toast('Giảm % phải nhỏ hơn 100');return}
+  if(row.valid_from&&row.valid_to&&row.valid_to<row.valid_from){toast('Ngày kết thúc phải sau ngày bắt đầu');return}
   const {error}=await sb.from('promo_codes').insert(row);if(error){toast(/duplicate|unique/i.test(error.message)?'Mã này đã có':(/check/i.test(error.message)?'Mã chỉ gồm chữ và số, 3–20 ký tự':error.message));return}
   toast('Đã tạo mã '+code+' ✓');e.target.reset();renderPc()});
 $('#pcBody').addEventListener('click',async e=>{const b=e.target.closest('[data-pct]');if(!b)return;const code=b.closest('tr').dataset.pc;const on=b.textContent!=='Tắt';
