@@ -168,6 +168,7 @@ details summary{cursor:pointer;min-height:32px}
     <button data-v="pos" class="on">Thu ngân</button>
     <button data-v="his">Lịch sử</button>
     <button data-v="rep" class="own">Báo cáo</button>
+    <button data-v="km" class="own">Khuyến mãi</button>
     <button data-v="set" class="own wk">Cài đặt</button>
     <button data-v="acc" class="own">Tài khoản</button>
     <button id="logout">Thoát</button>
@@ -289,6 +290,19 @@ details summary{cursor:pointer;min-height:32px}
       <p class="note">App tự lấy giao dịch thẻ từ tài khoản SumUp của từng thợ mỗi 30 phút và ghi vào lịch sử (loại Thẻ). Không bấm nút Thẻ trong app cho thợ đã nối. Nhiều thợ dùng chung 1 máy cũng được: khách quẹt lúc tài khoản ai đăng nhập thì tính cho người đó. Khóa chỉ lưu trên server.</p>
     </div>
     <div class="card noW" style="margin-bottom:14px">
+      <h2>Tỷ giá</h2>
+      <div class="bar"><label>1 € = ? Kč<input type="number" step="0.01" id="rate"></label><label>Hạn mức thẻ mỗi thợ / tháng (Kč, 0 = không giới hạn)<input type="number" step="1000" min="0" id="climit"></label><label>Giới hạn tổng mỗi thợ / tháng (mặt + thẻ, Kč)<input type="number" step="1000" min="0" id="mlimit"></label><label>Giới hạn doanh thu năm (DPH, Kč)<input type="number" step="10000" min="0" id="dlimit"></label></div>
+    </div>
+    <div class="card noW">
+      <h2>Sao lưu</h2>
+      <p class="note" style="margin-top:0">Dữ liệu nằm trên server riêng của tiệm (Supabase, Frankfurt). Mỗi máy thu ngân còn giữ bản sao các bill mình nhập 90 ngày gần nhất. Nên tải file sao lưu về điện thoại mỗi tuần.</p>
+      <p class="note" id="lastBk"></p>
+      <div class="bar"><button class="btn" id="dlJ">Tải file sao lưu (toàn bộ)</button><button class="btn g" id="dlC">Tải file Excel (CSV)</button></div>
+    </div>
+  </section>
+
+  <section class="view" id="km">
+    <div class="card noW" style="margin-bottom:14px">
       <h2>🎁 Gutschein bán online</h2>
       <div class="bar"><label>Lọc<select class="f" id="gsF"><option value="pending">Chờ chuyển khoản</option><option value="paid">Đã kích hoạt</option><option value="">Tất cả</option></select></label></div>
       <div class="scroll"><table class="stack"><thead><tr><th>Mã</th><th>Khách</th><th class="n">Chuyển khoản</th><th class="n">Giá trị</th><th class="n">Còn lại</th><th>Ngày đặt</th><th></th></tr></thead><tbody id="gsBody"></tbody></table></div>
@@ -337,18 +351,7 @@ details summary{cursor:pointer;min-height:32px}
       <div class="bar" style="margin-top:10px"><button class="btn g" id="mkCsv" type="button">Tải danh sách (CSV)</button></div>
       <p class="note">Chỉ gồm khách tự tích ô đồng ý trên web (đăng ký mã −10 % hoặc mua Gutschein). Khách bấm "Abbestellen" sẽ tự biến mất khỏi danh sách. Gửi khuyến mãi: nhờ MASTER AI gửi email hàng loạt; WhatsApp bấm nút từng khách hoặc dùng danh sách phát (Broadcast) trong WhatsApp Business.</p>
     </div>
-    <div class="card noW" style="margin-bottom:14px">
-      <h2>Tỷ giá</h2>
-      <div class="bar"><label>1 € = ? Kč<input type="number" step="0.01" id="rate"></label><label>Hạn mức thẻ mỗi thợ / tháng (Kč, 0 = không giới hạn)<input type="number" step="1000" min="0" id="climit"></label><label>Giới hạn tổng mỗi thợ / tháng (mặt + thẻ, Kč)<input type="number" step="1000" min="0" id="mlimit"></label><label>Giới hạn doanh thu năm (DPH, Kč)<input type="number" step="10000" min="0" id="dlimit"></label></div>
-    </div>
-    <div class="card noW">
-      <h2>Sao lưu</h2>
-      <p class="note" style="margin-top:0">Dữ liệu nằm trên server riêng của tiệm (Supabase, Frankfurt). Mỗi máy thu ngân còn giữ bản sao các bill mình nhập 90 ngày gần nhất. Nên tải file sao lưu về điện thoại mỗi tuần.</p>
-      <p class="note" id="lastBk"></p>
-      <div class="bar"><button class="btn" id="dlJ">Tải file sao lưu (toàn bộ)</button><button class="btn g" id="dlC">Tải file Excel (CSV)</button></div>
-    </div>
   </section>
-
   <section class="view" id="acc">
     <div class="card scroll" style="margin-bottom:14px">
       <h2>Tài khoản đăng nhập</h2>
@@ -417,7 +420,7 @@ $('#signup').addEventListener('click',async()=>{const email=$('#lUser').value.tr
 $('#logout').addEventListener('click',async()=>{if(QUEUE.length&&!(await ask(`Còn ${QUEUE.length} bill chưa lên server. Thoát thì các bill này vẫn nằm trên máy và sẽ tự gửi khi đăng nhập lại. Vẫn thoát?`)))return;await sb.auth.signOut();location.reload()});
 
 function show(v){{const b=document.querySelector(`#nav button[data-v="${v}"]`);if(b)$('#vName').textContent=b.textContent}document.body.classList.toggle('posv',v==='pos');$('#mini').hidden=v!=='pos';document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id===v));document.querySelectorAll('#nav button[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
-  if(v==='his')renderHis();if(v==='rep')renderRep();if(v==='set')renderSet();if(v==='acc')renderAcc()}
+  if(v==='his')renderHis();if(v==='rep')renderRep();if(v==='set')renderSet();if(v==='km'){renderGs();renderPc();renderW10();renderMk()}if(v==='acc')renderAcc()}
 document.querySelectorAll('#nav button[data-v]').forEach(b=>b.addEventListener('click',()=>{show(b.dataset.v);$('#nav').classList.remove('open')}));
 $('#menuBtn').addEventListener('click',e=>{e.stopPropagation();$('#nav').classList.toggle('open')});
 document.addEventListener('click',e=>{if(!e.target.closest('#nav')&&!e.target.closest('#menuBtn'))$('#nav').classList.remove('open')});
@@ -695,7 +698,7 @@ $('#rFrom').addEventListener('change',renderRep);$('#rTo').addEventListener('cha
 function renderSet(){if(ROLE==='worker'){renderEet();reloadSA();return}
   const G=grpList();$('#sW').innerHTML=W.map(w=>`<tr data-id="${esc(w.id)}" class="${w.active?'':'st'}"><td><input class="f" data-f="name" value="${esc(w.name)}"></td><td>${w.type==='co'?'':`<select class="f" data-f="grp"><option value="">– chọn –</option>${G.map(g=>`<option${w.grp===g?' selected':''}>${esc(g)}</option>`).join('')}</select>`}</td><td><input class="f" data-f="ico" inputmode="numeric" maxlength="8" placeholder="8 số" value="${esc(w.ico)}"${w.ico&&!icoOk(w.ico)?' style="border-color:#c62828;color:#c62828"':''}></td><td><input class="f" data-f="email" type="email" autocomplete="off" placeholder="email@..." value="${esc(w.email)}"></td><td>${w.type==='co'?'':`<input class="f" data-f="opening_turnover" type="number" min="0" step="1000" value="${+w.opening_turnover||0}" style="text-align:right">`}</td><td><input class="f" data-f="card_limit" type="number" min="0" step="1000" placeholder="${fmt(LIMIT)}" value="${w.card_limit!=null?+w.card_limit:''}" style="text-align:right"></td><td><input class="f" data-f="month_limit" type="number" min="0" step="1000" placeholder="${fmt(MLIM)}" value="${w.month_limit!=null?+w.month_limit:''}" style="text-align:right"></td>${w.type==='co'?'<td></td>':`<td><input class="f" data-f="dph_limit" type="number" min="0" step="1000" placeholder="${fmt(DPH)}" value="${w.dph_limit!=null?+w.dph_limit:''}" style="text-align:right"></td>`}<td><select class="f" data-f="type"><option value="osvc"${w.type==='osvc'?' selected':''}>Thợ živnost</option><option value="co"${w.type==='co'?' selected':''}>Công ty</option></select></td><td><input type="checkbox" data-f="sumup"${w.sumup?' checked':''} class="cb"></td><td><input type="checkbox" data-f="eet_off"${w.eet_off?' checked':''} class="cb"></td><td>${w.id==='co'?'':`<button class="btn g" data-act="${esc(w.id)}">${w.active?'Nghỉ':'Đi làm lại'}</button>`}</td></tr>`).join('');
   $('#sS').innerHTML=SV.filter(s=>s.active).map(s=>`<tr data-id="${esc(s.id)}"><td><input class="f" data-f="name" value="${esc(s.name)}"></td><td><input type="color" data-f="color" value="${/^#[0-9a-f]{6}$/i.test(s.color)?s.color:'#eeeeee'}" class="col"></td><td class="n"><input class="f" type="number" min="0" data-f="price" value="${+s.price||0}" style="max-width:140px;text-align:right"></td><td><button class="btn g" data-rm="${esc(s.id)}">Xóa</button></td></tr>`).join('');
-  renderSu();renderEet();renderPc();renderGs();renderMk();renderW10();
+  renderSu();renderEet();
   $('#rate').value=RATE;$('#climit').value=LIMIT;$('#dlimit').value=DPH;$('#mlimit').value=MLIM;const lb=ls.get('kasse-lastbk',0);$('#lastBk').textContent=lb?'Lần tải file sao lưu gần nhất trên máy này: '+new Date(lb).toLocaleString('cs-CZ'):'Chưa tải file sao lưu lần nào trên máy này.'}
 function renderSu(){
   const ws=W.filter(w=>w.active&&(ROLE!=='worker'||w.id===MYW)),sel=$('#suW'),keep=sel.value;sel.innerHTML=(ROLE==='worker'?'':'<option value="">– Bấm để chọn thợ –</option>')+ws.map(w=>`<option value="${esc(w.id)}">${esc(w.name)}${SA[w.id]?' ✓ đã nối':''}</option>`).join('');if(keep&&ws.some(w=>w.id===keep))sel.value=keep;
