@@ -194,8 +194,8 @@ const numbers = adultLesson({
   mistakes: ['Nói „pět koruny“ – đúng là „pět korun“.', 'Nhầm „dvanáct“ (12) với „dvacet“ (20).'],
 }, `
 # words
-jedna | một | 1️⃣
-dva | hai | 2️⃣
+jedna | một | 1️⃣ | m. jeden · ž. jedna · s. jedno
+dva | hai | 2️⃣ | m. dva · ž./s. dvě
 tři | ba | 3️⃣
 čtyři | bốn | 4️⃣
 pět | năm | 5️⃣
@@ -210,16 +210,16 @@ patnáct | mười lăm
 dvacet | hai mươi
 třicet | ba mươi
 padesát | năm mươi
-sto | một trăm | 💯
-tisíc | một nghìn
-koruna | đồng curon | 💰
-cena | giá
-levný | rẻ
-drahý | đắt | 💎
-platit | trả tiền | 💳
+sto | một trăm | 💯 | s. · 200 dvě stě · 300 tři sta · 500 pět set
+tisíc | một nghìn |  | m. · tisíce · 5+ tisíc
+koruna | đồng curon | 💰 | ž. · koruny · 5+ korun
+cena | giá |  | ž. · ceny
+levný | rẻ |  | levnější · nejlevnější
+drahý | đắt | 💎 | dražší · nejdražší
+platit | trả tiền | 💳 | nedok. · platím · dok. zaplatit
 hotově | tiền mặt | 💵
 kartou | bằng thẻ | 💳
-číslo | số
+číslo | số |  | s. · čísla · cách 2 số nhiều čísel
 # easy
 3 + 4 = ? | 3 + 4 = ? | sedm | šest; osm | sedm = 7.
 Jak se řekne 10? | 10 đọc thế nào? | deset | devět; dvacet | deset = 10.
