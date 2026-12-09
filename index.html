@@ -222,6 +222,19 @@ h3{font-size:22px}
 .akt a.r .k,.akt a.r .n{color:#4f8a35}.akt a.r .go{background:#6fa152}
 @media(max-width:860px){.akt{grid-template-columns:1fr}}
 @media(max-width:560px){.promo-bar .l{display:none}.promo-bar .s{display:inline}.akt a{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}.akt .t{padding:14px 16px}.akt h3{font-size:20px}}
+.tag{position:absolute;top:100%;left:22px;z-index:19;text-decoration:none;transform-origin:50% 0;animation:sw 3.2s ease-in-out infinite;display:flex;flex-direction:column;align-items:center}
+.tag .str{width:2px;height:18px;background:#b9905a}
+.tag .card{position:relative;display:flex;flex-direction:column;align-items:center;width:118px;padding:16px 6px 12px;background:linear-gradient(160deg,#e07a99,#c9476d);color:#fff;border-radius:14px;box-shadow:0 10px 22px rgba(160,40,80,.35);border:2px dashed rgba(255,255,255,.6);font-family:"Jost",sans-serif;line-height:1.05;text-align:center}
+.tag .card:before{content:"";position:absolute;top:-7px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#fff;border:2px solid #b9905a}
+.tag small{font-size:10px;letter-spacing:.12em;text-transform:uppercase;opacity:.95;margin-bottom:4px}
+.tag .card b{font-size:24px;font-weight:700;color:#fff}.tag .card b.g{color:#fff3c4}.tag .card em,.tag .card small{color:#fff}
+.tag em{font-style:normal;font-size:12px;font-weight:600}
+.tag .ln{width:60%;height:1px;background:rgba(255,255,255,.55);margin:6px 0}
+.tag .x{position:absolute;top:-10px;right:-10px;width:22px;height:22px;border-radius:50%;background:#fff;color:#c9476d;font:700 15px/22px sans-serif;box-shadow:0 2px 6px rgba(0,0,0,.2);cursor:pointer}
+.tag:hover{animation-play-state:paused}
+@keyframes sw{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+@media(max-width:560px){.tag{left:14px}.tag .card{width:88px;padding:12px 4px 8px}.tag .card b{font-size:20px}.tag .str{height:12px}}
+@media(prefers-reduced-motion:reduce){.tag{animation:none}}
 .mbar{display:none}
 @media(max-width:720px){.mbar{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:50;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line);box-shadow:0 -6px 20px -12px rgba(29,44,68,.35)}
 .mbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;border-radius:14px;text-decoration:none;font:600 13px "Jost",sans-serif;color:var(--ink);background:var(--blush)}
@@ -232,7 +245,6 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 </style>
 </head>
 <body>
-<a class="promo-bar" id="promoBar" href="#aktionen"><span class="l">🎁 Winter-Aktion: Gutschein mit <u>+15 %</u> Guthaben · ❄️ Jänner & Februar <u>−10 %</u> Mo–Do</span><span class="s">🎁 Gutschein +15 % · ❄️ −10 % Mo–Do</span><b>Ansehen</b></a>
 <nav class="nav"><div class="wrap">
 <a class="logo" href="#top"><img src="img/icon.png" alt="" width="24" height="40"><span>CindySalon<small>BeautyCare</small></span></a>
 <div class="links"><a class="l" href="#aktionen" style="color:var(--berry2);font-weight:600">Aktionen</a>
@@ -246,6 +258,7 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 <a class="l" href="#faq">FAQ</a>
 <a class="l" href="#besuch">Anfahrt & Zeiten</a></div>
 <a class="btn gold" href="tel:+420732578888">Anrufen</a>
+<a class="tag" id="promoTag" href="#aktionen" aria-label="Winter-Aktionen ansehen"><i class="str"></i><span class="card"><span class="x" id="tagX" role="button" aria-label="Schließen">×</span><small>Winter-Aktion</small><b>+15 %</b><em>Gutschein</em><span class="ln"></span><b class="g">−10 %</b><em>Mo–Do</em></span></a>
 </div></nav>
 
 <header class="hero" id="top">
@@ -303,7 +316,8 @@ if(el&&p[0]!=="img/hero.webp"){el.src=p[0];el.alt=p[1];}
 <a class="r" href="rabatt.html"><img src="img/ad-rabatt.jpg" alt="−10 % Montag bis Donnerstag im Jänner und Februar" loading="eager" width="1080" height="1350"><div class="t"><span class="k">JÄNNER &amp; FEBRUAR ❄️</span><span class="n">−10 %</span><h3>Montag bis Donnerstag auf alle Leistungen</h3><p>Kostenlos persönlichen Rabattcode holen und beim Bezahlen nennen. Nicht mit VIP-Karte kombinierbar.</p><span class="go">Code holen →</span></div></a>
 </div>
 </div></section>
-<script>(function(){if(new Date()>new Date("2027-03-01T00:00:00+01:00")){var a=document.getElementById("aktionen"),b=document.getElementById("promoBar");if(a)a.remove();if(b)b.remove();document.querySelectorAll('a[href="#aktionen"]').forEach(function(x){x.remove()})}})();</script>
+<script>(function(){var t=document.getElementById("promoTag"),x=document.getElementById("tagX");if(!t)return;try{if(sessionStorage.getItem("tagOff"))t.remove()}catch(e){}if(x)x.addEventListener("click",function(e){e.preventDefault();e.stopPropagation();t.remove();try{sessionStorage.setItem("tagOff","1")}catch(e){}})})();</script>
+<script>(function(){if(new Date()>new Date("2027-03-01T00:00:00+01:00")){var a=document.getElementById("aktionen"),b=document.getElementById("promoTag");if(a)a.remove();if(b)b.remove();document.querySelectorAll('a[href="#aktionen"]').forEach(function(x){x.remove()})}})();</script>
 
 <section class="band" id="ueber-uns"><div class="wrap about">
 <div>
