@@ -6,6 +6,9 @@ Cập nhật: 07/12/2026 · Project ID: EDU-001 (thuộc MASTER AI)
 
 Địa chỉ: https://cindysalon.at/hoc/ (thư mục /hoc trong repo nmchau1990/Cindysalon-web, GitHub Pages; Google được phép tìm thấy theo ý sếp)
 
+### Bản 3.4.7 (09/12/2026) – Bảng bài học người lớn có tiếng Việt
+- Mọi bảng trong bài người lớn (Séc, Đức, Anh) có nghĩa tiếng Việt nhỏ dưới tiêu đề, tiêu đề cột và từng ô (~2 080 ô). Dữ liệu: src/content/adult/table-vi.ts (key = văn bản gốc), hàm tvi(). Hiển thị ở tab Học của bài và Sổ tay ngữ pháp. Test: mọi tiêu đề bảng phải có nghĩa tiếng Việt. Khi thêm bảng mới phải thêm bản dịch vào table-vi.ts.
+
 ### Bản 3.4.4 (07/12/2026) – Dùng thử đầy đủ 10 ngày
 - Cột cmk_families.trial_until (mặc định now() + 10 ngày cho gia đình mới; 07/12 đặt lại cho mọi gia đình hiện có → hết hạn 17/12/2026). Trong thời gian dùng thử mở hết: ôn thi, lớp 6–9, ngoại ngữ người lớn B1–B2 + thi thử, AI chấm, tối đa 5 bé.
 - Máy chủ: hàm cmk_in_trial; cmk_attempts_guard, cmk_students_guard, cmk_ai_take cho qua khi đang dùng thử. Đã thử (rollback): hết hạn → locked_upper/limit_students/locked_exam; đang dùng thử → cho phép.

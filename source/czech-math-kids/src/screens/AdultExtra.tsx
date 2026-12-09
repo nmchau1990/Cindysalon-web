@@ -14,6 +14,7 @@ import { Btn, Card, HideVi, SpeakBtn, VisualView, say } from '../components/ui'
 import { Practice } from './Practice'
 import { AI_ERR, AiBox, AiLock, recCtor, type AiResult, type Rec } from './Produce'
 import { LockCard } from './Lock'
+import { tvi } from '../content/adult/table-vi'
 
 export type ExtraView = 'mistakes' | 'place' | 'grammar' | 'pron' | 'chat'
 const levelOpen = (c: Cefr, open: boolean) => levelFree(c) || open
@@ -204,10 +205,10 @@ export function GrammarBook({ student, onLesson }: { student: Student; onLesson:
                 ))}
                 {l.data.tables.map((t) => (
                   <div key={t.title} className="overflow-x-auto">
-                    <div className="mb-1 font-black">{t.title}</div>
+                    <div className="mb-1 font-black">{t.title}{tvi(t.title) && <span lang="vi" className="block text-[15px] font-semibold text-vi">{tvi(t.title)}</span>}</div>
                     <table className={`w-full border-collapse text-[15px] ${t.rows[0].length > 4 ? 'min-w-max' : ''}`}>
-                      <thead><tr>{t.rows[0].map((h, k) => <th key={k} className="border border-ink/10 bg-[var(--cl)] p-2 text-left">{h}</th>)}</tr></thead>
-                      <tbody>{t.rows.slice(1).map((r, k) => <tr key={k}>{r.map((x, j) => <td key={j} className="border border-ink/10 p-2">{x}</td>)}</tr>)}</tbody>
+                      <thead><tr>{t.rows[0].map((h, k) => <th key={k} className="border border-ink/10 bg-[var(--cl)] p-2 text-left">{h}{tvi(h) && <span lang="vi" className="block text-[0.8em] font-semibold text-vi">{tvi(h)}</span>}</th>)}</tr></thead>
+                      <tbody>{t.rows.slice(1).map((r, k) => <tr key={k}>{r.map((x, j) => <td key={j} className="border border-ink/10 p-2">{x}{tvi(x) && <span lang="vi" className="block text-[0.8em] text-vi">{tvi(x)}</span>}</td>)}</tr>)}</tbody>
                     </table>
                   </div>
                 ))}

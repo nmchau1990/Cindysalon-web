@@ -18,6 +18,7 @@ import { WordsCard } from './Words'
 import { AdultPlan } from './AdultPlan'
 import { ToolsGrid, printCertificate, type ExtraView } from './AdultExtra'
 import { isCs } from '../i18n'
+import { tvi } from '../content/adult/table-vi'
 
 const ADULT_AVATARS = ['🧑', '👩', '👨', '👵', '👴', '🌸', '🌿', '⭐']
 
@@ -220,12 +221,12 @@ export function AdultLesson({ lesson, student, onStart }: { lesson: AdultLessonT
           </Card>
           {d.tables.map((t, k) => (
             <Card key={`t${k}`}>
-              <div className="text-sm font-black uppercase tracking-wide text-[var(--cd)]">📊 {t.title}</div>
+              <div className="text-sm font-black uppercase tracking-wide text-[var(--cd)]">📊 {t.title}{tvi(t.title) && <span lang="vi" className="block normal-case tracking-normal text-vi">{tvi(t.title)}</span>}</div>
               <div className="-mx-2 mt-2 overflow-x-auto px-2">
                 <table className={`w-full border-collapse text-left text-[16px] ${t.rows[0].length > 4 ? 'min-w-max' : ''}`} lang={lesson.lang}>
-                  <thead><tr>{t.rows[0].map((c, j) => <th key={j} className="border-b-2 border-[var(--c)] px-2 py-1.5 font-black">{c}</th>)}</tr></thead>
+                  <thead><tr>{t.rows[0].map((c, j) => <th key={j} className="border-b-2 border-[var(--c)] px-2 py-1.5 font-black">{c}{tvi(c) && <span lang="vi" className="block text-[0.8em] font-semibold text-vi">{tvi(c)}</span>}</th>)}</tr></thead>
                   <tbody>{t.rows.slice(1).map((r, i) => (
-                    <tr key={i} className="odd:bg-[var(--cl)]/60">{r.map((c, j) => <td key={j} className={`px-2 py-1.5 align-top ${j === 0 ? 'font-bold' : ''}`}>{c}</td>)}</tr>
+                    <tr key={i} className="odd:bg-[var(--cl)]/60">{r.map((c, j) => <td key={j} className={`px-2 py-1.5 align-top ${j === 0 ? 'font-bold' : ''}`}>{c}{tvi(c) && <span lang="vi" className="block text-[0.8em] font-normal text-vi">{tvi(c)}</span>}</td>)}</tr>
                   ))}</tbody>
                 </table>
               </div>
