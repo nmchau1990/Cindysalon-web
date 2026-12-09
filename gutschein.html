@@ -60,10 +60,10 @@ input,select{display:block;width:100%;margin-top:6px;font:inherit;padding:12px 1
 <body>
 <header><a href="/">CINDYSALON</a><small>Vyšší Brod · +420 732 578 888</small></header>
 <main id="app"><p class="small">Wird geladen …</p></main>
-<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+<script src="js/qrcode.js"></script>
 <script>
 // Bankverbindung für die Überweisung (Cindy Salon s.r.o.)
-var BANK={name:"Cindy Salon s.r.o.",iban:"",bic:""};
+var BANK={name:"CINDY SALON S.R.O.",iban:"CZ29 0100 0001 1546 7605 0217",bic:"KOMBCZPPXXX"};
 var API="https://oormotgmpuzmmgggsyxk.supabase.co/rest/v1/rpc/",KEY="sb_publishable_Uv11r318m9CG8JLqkH0B1A_ttldqwAe";
 var $=function(id){return document.getElementById(id)},app=$("app");
 function esc(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
