@@ -205,6 +205,23 @@ h3{font-size:22px}
 .chf input{flex:1;border:1px solid var(--line);border-radius:999px;padding:10px 14px;font:16px "Jost",sans-serif}
 .chf button{border:0;border-radius:999px;background:var(--berry2);color:#fff;padding:0 16px;font:600 15px "Jost",sans-serif;cursor:pointer}
 @media(max-width:720px){.chb{bottom:calc(84px + env(safe-area-inset-bottom));right:12px;padding:8px 16px 8px 8px;font-size:15px}.cht{right:12px;bottom:calc(150px + env(safe-area-inset-bottom))}.chw{right:12px;bottom:calc(142px + env(safe-area-inset-bottom));height:min(480px,calc(100vh - 170px))}}
+.promo-bar{display:block;background:linear-gradient(90deg,#d9688a,#c9476d);color:#fff;text-align:center;padding:10px 14px;font:600 15px "Jost",sans-serif;text-decoration:none;position:relative;z-index:60}
+.promo-bar b{background:#fff;color:#c9476d;border-radius:999px;padding:3px 12px;margin-left:8px;white-space:nowrap}
+.promo-bar .s{display:none}
+#aktionen{padding-top:34px;padding-bottom:34px;background:linear-gradient(180deg,var(--blush),var(--bg))}
+.akt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.akt a{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);background:var(--paper);border-radius:22px;overflow:hidden;text-decoration:none;color:var(--ink);box-shadow:0 24px 44px -26px rgba(29,44,68,.55);border:2px solid transparent;transition:transform .2s,border-color .2s}
+.akt a:hover{transform:translateY(-3px);border-color:var(--berry2)}
+.akt img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/5}
+.akt .t{padding:20px 22px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.akt .k{font:700 13px "Jost",sans-serif;letter-spacing:.16em;color:var(--berry2)}
+.akt .n{font:400 clamp(40px,5vw,56px)/1 "Marcellus",serif;color:var(--berry2)}
+.akt h3{margin:0;font:400 24px/1.2 "Marcellus",serif}
+.akt p{margin:0;color:var(--soft);font-size:15px}
+.akt .go{align-self:flex-start;margin-top:6px;background:var(--berry2);color:#fff;border-radius:999px;padding:10px 18px;font-weight:600;font-size:15px}
+.akt a.r .k,.akt a.r .n{color:#4f8a35}.akt a.r .go{background:#6fa152}
+@media(max-width:860px){.akt{grid-template-columns:1fr}}
+@media(max-width:560px){.promo-bar .l{display:none}.promo-bar .s{display:inline}.akt a{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}.akt .t{padding:14px 16px}.akt h3{font-size:20px}}
 .mbar{display:none}
 @media(max-width:720px){.mbar{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:50;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line);box-shadow:0 -6px 20px -12px rgba(29,44,68,.35)}
 .mbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;border-radius:14px;text-decoration:none;font:600 13px "Jost",sans-serif;color:var(--ink);background:var(--blush)}
@@ -215,9 +232,11 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 </style>
 </head>
 <body>
+<a class="promo-bar" id="promoBar" href="#aktionen"><span class="l">🎁 Winter-Aktion: Gutschein mit <u>+15 %</u> Guthaben · ❄️ Jänner & Februar <u>−10 %</u> Mo–Do</span><span class="s">🎁 Gutschein +15 % · ❄️ −10 % Mo–Do</span><b>Ansehen</b></a>
 <nav class="nav"><div class="wrap">
 <a class="logo" href="#top"><img src="img/icon.png" alt="" width="24" height="40"><span>CindySalon<small>BeautyCare</small></span></a>
-<div class="links"><a class="l" href="#ueber-uns">Über uns</a>
+<div class="links"><a class="l" href="#aktionen" style="color:var(--berry2);font-weight:600">Aktionen</a>
+<a class="l" href="#ueber-uns">Über uns</a>
 <a class="l" href="#leistungen">Leistungen</a>
 <a class="l" href="#galerie">Galerie</a>
 <a class="l" href="#preise">Preise</a>
@@ -277,6 +296,14 @@ if(el&&p[0]!=="img/hero.webp"){el.src=p[0];el.alt=p[1];}
 </div>
 </div>
 </header>
+
+<section class="band" id="aktionen"><div class="wrap">
+<div class="akt">
+<a href="gutschein.html"><img src="img/ad-gutschein.jpg" alt="Winter-Gutschein: +15 % Guthaben geschenkt" loading="eager" width="1080" height="1350"><div class="t"><span class="k">WINTER-AKTION 🎁</span><span class="n">+15 %</span><h3>Gutschein schenken – Guthaben geschenkt</h3><p>Ab 30 € online kaufen, einlösbar 01.01.–28.02.2027 für alle Leistungen. Für Weihnachten bis 18.12. bestellen.</p><span class="go">Gutschein kaufen →</span></div></a>
+<a class="r" href="rabatt.html"><img src="img/ad-rabatt.jpg" alt="−10 % Montag bis Donnerstag im Jänner und Februar" loading="eager" width="1080" height="1350"><div class="t"><span class="k">JÄNNER &amp; FEBRUAR ❄️</span><span class="n">−10 %</span><h3>Montag bis Donnerstag auf alle Leistungen</h3><p>Kostenlos persönlichen Rabattcode holen und beim Bezahlen nennen. Nicht mit VIP-Karte kombinierbar.</p><span class="go">Code holen →</span></div></a>
+</div>
+</div></section>
+<script>(function(){if(new Date()>new Date("2027-03-01T00:00:00+01:00")){var a=document.getElementById("aktionen"),b=document.getElementById("promoBar");if(a)a.remove();if(b)b.remove();document.querySelectorAll('a[href="#aktionen"]').forEach(function(x){x.remove()})}})();</script>
 
 <section class="band" id="ueber-uns"><div class="wrap about">
 <div>
