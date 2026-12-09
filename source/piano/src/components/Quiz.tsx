@@ -9,6 +9,7 @@ import { tr, UI, V, type T } from '../i18n'
 import { Staff } from './Staff'
 import { Piano } from './Piano'
 import { ResultCard } from './Player'
+import { BiText } from './kid'
 
 const shuffle = <X,>(a: X[]) => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]] } return b }
 
@@ -58,7 +59,7 @@ export function Quiz({ step, itemId, lessonId, stepIndex, onNext, nextLabel }: {
         <span className="text-sm font-black text-[#8a86a3]">{i + 1}/{qs.length} · ✅ {right}</span>
       </div>
       <div className="rounded-3xl bg-white p-4 text-center ring-1 ring-black/5" key={i + ':' + round}>
-        <p className="text-lg font-black">{tr(q.prompt)}</p>
+        <p className="text-lg font-black"><BiText text={tr(q.prompt)} /></p>
         {q.listen && <button type="button" className="btn-primary mt-3" onClick={listen}>🔊 {tr(V('Nghe', 'Poslech'))}</button>}
         {q.staff && !q.listen && <div className="mx-auto mt-3 max-w-xs"><Staff notes={q.staff} clef={q.clef} compact /></div>}
         {q.staff && q.listen && picked !== null && <div className="mx-auto mt-3 max-w-xs"><Staff notes={q.staff} clef={q.clef} compact /></div>}
@@ -73,7 +74,7 @@ export function Quiz({ step, itemId, lessonId, stepIndex, onNext, nextLabel }: {
       {picked !== null && (
         <div className="space-y-2 text-center">
           <p className={`font-black ${picked === q.answer ? 'text-emerald-600' : 'text-red-600'}`}>{picked === q.answer ? tr(UI.correct) : tr(V('Chưa đúng – đáp án: ', 'Ne – správně je: ')) + label(q.options[q.answer])}</p>
-          {q.explain && <p className="text-sm font-semibold text-[#5b5775]">{tr(q.explain)}</p>}
+          {q.explain && <p className="text-sm font-semibold text-[#5b5775]"><BiText text={tr(q.explain)} /></p>}
           <button type="button" className="btn-primary" onClick={next}>{tr(UI.next)} →</button>
         </div>
       )}

@@ -13,7 +13,7 @@ import { Staff } from '../components/Staff'
 import { Player } from '../components/Player'
 import { Quiz } from '../components/Quiz'
 import { InputBar } from '../components/InputBar'
-import { Confetti, Mascot, STICKERS } from '../components/kid'
+import { BiText, Confetti, Mascot, STICKERS } from '../components/kid'
 import { bindComputerKeyboard, onNote, playTone, setMicSensitivity } from '../audio/engine'
 import { HIGHEST, LOWEST, noteName } from '../audio/notes'
 import { setDevice, useDevice } from '../store/device'
@@ -246,8 +246,8 @@ export function LessonScreen({ id }: { id: string }) {
         <div className="space-y-3">
           <div className="animate-[pop_.25s_ease-out] rounded-3xl bg-white p-5 ring-1 ring-black/5" key={stepI}>
             <div className="text-4xl">{lesson.icon}</div>
-            <h2 className="mt-1 text-xl font-black">{tr(step.title)}</h2>
-            <p className="mt-2 text-[1.05rem] font-semibold leading-relaxed text-[#3c3857]">{tr(step.body)}</p>
+            <h2 className="mt-1 text-xl font-black"><BiText text={tr(step.title)} /></h2>
+            <p className="mt-2 text-[1.05rem] font-semibold leading-relaxed text-[#3c3857]"><BiText text={tr(step.body)} /></p>
             {step.demo && (
               <button type="button" className="chip mt-3" onClick={() => {
                 let tt = 0
@@ -454,24 +454,24 @@ export function AiTeacher() {
       {err && <p className="text-sm font-bold text-red-600">{err}</p>}
       {coach && (
         <Card>
-          <p className="font-black text-emerald-700">👏 {coach.praise}</p>
+          <p className="font-black text-emerald-700">👏 <BiText text={coach.praise} /></p>
           {coach.problems?.map((p, i) => (
             <div key={i} className="mt-3 rounded-2xl bg-[#faf8ff] p-3">
-              <div className="font-black">⚠️ {p.issue}</div>
-              <div className="text-sm font-semibold text-[#5b5775]">{p.why}</div>
-              <div className="text-sm font-bold text-[#4b2fd6]">💡 {p.fix}</div>
+              <div className="font-black">⚠️ <BiText text={p.issue} /></div>
+              <div className="text-sm font-semibold text-[#5b5775]"><BiText text={p.why} /></div>
+              <div className="text-sm font-bold text-[#4b2fd6]">💡 <BiText text={p.fix} /></div>
             </div>
           ))}
-          {coach.plan?.length > 0 && <div className="mt-3"><div className="font-black">📋 {tr(V('Kế hoạch luyện', 'Plán cvičení'))}</div>{coach.plan.map((p, i) => <div key={i} className="text-sm font-semibold">• {p.task} ({p.minutes}′)</div>)}</div>}
+          {coach.plan?.length > 0 && <div className="mt-3"><div className="font-black">📋 {tr(V('Kế hoạch luyện', 'Plán cvičení'))}</div>{coach.plan.map((p, i) => <div key={i} className="text-sm font-semibold">• <BiText text={p.task} /> ({p.minutes}′)</div>)}</div>}
           {drillStep && <button type="button" className="btn-primary mt-3 w-full" onClick={() => setDrill(true)}>🎹 {tr(V('Luyện bài thầy giao', 'Zahrát cvičení od učitele'))}</button>}
-          <p className="mt-2 text-sm font-black text-[#6d4aff]">{coach.cheer}</p>
+          <p className="mt-2 text-sm font-black text-[#6d4aff]"><BiText text={coach.cheer} /></p>
           <p className="mt-1 text-[11px] font-bold text-[#8a86a3]">{new Date(s.coach!.at).toLocaleString()}</p>
         </Card>
       )}
       <Card>
         <div className="font-black">💬 {tr(V('Hỏi thầy về nhạc', 'Zeptej se na hudbu'))}</div>
         <div className="mt-2 space-y-2">
-          {chat.map((m, i) => <div key={i} className={`rounded-2xl px-3 py-2 text-sm font-semibold ${m.r === 'me' ? 'ml-8 bg-[#6d4aff] text-white' : 'mr-8 bg-[#f4f2fb]'}`}>{m.t}</div>)}
+          {chat.map((m, i) => <div key={i} className={`rounded-2xl px-3 py-2 text-sm font-semibold ${m.r === 'me' ? 'ml-8 bg-[#6d4aff] text-white' : 'mr-8 bg-[#f4f2fb]'}`}>{m.r === 'ai' ? <BiText text={m.t} /> : m.t}</div>)}
         </div>
         <div className="mt-2 flex gap-2">
           <input className="field" maxLength={300} disabled={mode !== 'user'} placeholder={tr(V('Ví dụ: Nốt đen dài bao lâu?', 'Např.: Jak dlouho trvá čtvrťová nota?'))} value={q} onChange={e => setQ(e.target.value)} onKeyDown={e => { if (e.key === 'Enter') void send() }} />
@@ -517,6 +517,7 @@ export function KidSettings() {
     <div className="space-y-3">
       <h1 className="text-2xl font-black">{tr(UI.navSettings)}</h1>
       <Card>
+        <Row label={tr(V('Song ngữ (Séc + Việt) – để bố mẹ dạy cùng', 'Dvojjazyčně (čeština + vietnamština)'))}><input type="checkbox" className="h-6 w-6" checked={s.settings.bilingual} onChange={e => set({ bilingual: e.target.checked })} /></Row>
         <Row label={tr(UI.language)}><div className="flex gap-1">{LANGS.map(l => <button key={l.id} type="button" onClick={() => setProfileLang(l.id)} className={pill(lang === l.id)}>{l.flag} {l.label}</button>)}</div></Row>
         <Row label={tr(UI.noteNames)}>
           <div className="flex flex-wrap gap-1">{([['german', 'C D E … H'], ['solfege', 'Đô Rê Mi'], ['letter', 'C D E … B']] as const).map(([k, l]) => <button key={k} type="button" onClick={() => set({ naming: k })} className={pill(s.settings.naming === k)}>{l}</button>)}</div>

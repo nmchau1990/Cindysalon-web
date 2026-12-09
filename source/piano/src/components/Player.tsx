@@ -15,7 +15,7 @@ import { Staff, type NoteState } from './Staff'
 import { NoteHighway } from './NoteHighway'
 import { InputBar, useInputs } from './InputBar'
 import { Stars } from './ui'
-import { Mascot, noteColor } from './kid'
+import { BiText, Mascot, noteColor } from './kid'
 import { connectMidi, toggleMic } from './InputBar'
 import { getDevice } from '../store/device'
 
@@ -247,17 +247,17 @@ export function Player({ step: fullStep, itemId, lessonId, stepIndex, onNext, ne
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap items-center gap-2">
-        <h2 className="mr-auto text-xl font-black">{tr(fullStep.title)}</h2>
+        <h2 className="mr-auto text-xl font-black"><BiText text={tr(fullStep.title)} /></h2>
         {!step.hideKeys && <button type="button" onClick={playDemo} className="chip">🔊 {tr(UI.listen)}</button>}
         {!step.hideKeys && <button type="button" onClick={() => setState(s => ({ settings: { ...s.settings, view: s.settings.view === 'falling' ? 'sheet' : 'falling' } }))} className="chip">{view === 'falling' ? '🎼 ' + tr(V('Khuông nhạc', 'Noty')) : '🌈 ' + tr(V('Nốt chạy', 'Barevné noty'))}</button>}
       </div>
-      {step.hint && <p className="text-sm font-semibold text-[#5b5775]">💡 {tr(step.hint)}</p>}
+      {step.hint && <p className="text-sm font-semibold text-[#5b5775]">💡 <BiText text={tr(step.hint)} /></p>}
 
       {nSections > 0 && phase !== 'countin' && (
         <div className="flex flex-wrap gap-1.5">
           <span className="self-center text-xs font-extrabold text-[#8a86a3]">{tr(V('Luyện từng đoạn:', 'Cvič po částech:'))}</span>
           {Array.from({ length: nSections }, (_, i) => (
-            <button key={i} type="button" onClick={() => setSection(i)} className={`rounded-full px-3 py-1 text-sm font-extrabold ${section === i ? 'bg-[#1d1b3a] text-white' : 'bg-white ring-1 ring-black/10'}`}>{tr(V('Đoạn', 'Část'))} {i + 1}</button>
+            <button key={i} type="button" onClick={() => setSection(i)} className={`rounded-full px-3 py-1 text-sm font-extrabold ${section === i ? 'bg-[#1d1b3a] text-white' : 'bg-white ring-1 ring-black/10'}`}>{tr(V('Đoạn {0}', 'Část {0}'), i + 1)}</button>
           ))}
           <button type="button" onClick={() => setSection(-1)} className={`rounded-full px-3 py-1 text-sm font-extrabold ${section < 0 ? 'bg-[#1d1b3a] text-white' : 'bg-white ring-1 ring-black/10'}`}>{tr(V('Cả bài', 'Celá skladba'))}</button>
         </div>

@@ -23,19 +23,32 @@ export const getLang = () => lang
 export function setLang(l: Lang) {
   lang = l
   try { localStorage.setItem(KEY, l) } catch { /* bỏ qua */ }
-  document.documentElement.lang = l
+  if (typeof document !== 'undefined') document.documentElement.lang = l
   subs.forEach(f => f())
 }
+// Song ngữ: hiện ngôn ngữ chính (của bé) + dòng dưới là ngôn ngữ kia (để bố mẹ giảng lại).
+let bi = false
+export const isBilingual = () => bi
+export function setBilingual(b: boolean) { if (b !== bi) { bi = b; subs.forEach(f => f()) } }
+const snap = () => lang + (bi ? '+' : '')
 export function useLang(): Lang {
-  return useSyncExternalStore(f => { subs.add(f); return () => { subs.delete(f) } }, () => lang, () => lang)
+  useSyncExternalStore(f => { subs.add(f); return () => { subs.delete(f) } }, snap, snap)
+  return lang
 }
+const fill = (s: string, args: (string | number)[]) => { args.forEach((a, i) => { s = s.split(`{${i}}`).join(String(a)) }); return s }
 
-/** Lấy chữ theo ngôn ngữ hiện tại; {0} {1} được thay bằng tham số */
+/** Lấy chữ theo ngôn ngữ hiện tại; {0} {1} được thay bằng tham số.
+ *  Song ngữ: chữ ngắn → "Séc / Việt", chữ dài → 2 dòng (dòng 2 = ngôn ngữ kia). */
 export function tr(t: T, ...args: (string | number)[]): string {
-  let s = t[lang] || t.vi
-  args.forEach((a, i) => { s = s.replace(`{${i}}`, String(a)) })
-  return s
+  const a = fill(t[lang] || t.vi, args)
+  if (!bi) return a
+  const other: Lang = lang === 'cs' ? 'vi' : 'cs'
+  const b = fill(t[other] || '', args)
+  if (!b || b === a) return a
+  return a.length + b.length <= 34 ? `${a} / ${b}` : `${a}\n${b}`
 }
+/** chỉ ngôn ngữ chính (chỗ chật: thanh điều hướng) */
+export function tr1(t: T, ...args: (string | number)[]): string { return fill(t[lang] || t.vi, args) }
 // t(vi, en, de, cs): dạng cũ, chỉ giữ vi + cs. V(vi, cs): dạng mới.
 const t = (vi: string, _en: string, _de: string, cs: string): T => ({ vi, cs })
 export const V = (vi: string, cs: string): T => ({ vi, cs })

@@ -7,7 +7,7 @@ import {
   selectProfile, setProfiles, setState, subscribe, switchAccount, takeGuestProfiles, upsertProfile, writeState,
   type CoachResult, type Profile, type SessionLog, type State,
 } from './progress'
-import { getLang, setLang, T4 as t, tr, type Lang } from '../i18n'
+import { getLang, isBilingual, setLang, T4 as t, tr, type Lang } from '../i18n'
 
 const URL = 'https://bwzmkotsvojchhcaxzub.supabase.co'
 const KEY = 'sb_publishable_YHmPvQRyPwEmc0JbgUaZLQ_izZ1tQqO'
@@ -281,7 +281,7 @@ export async function aiCoach(data: unknown): Promise<{ ok: true; result: CoachR
   const p = activeProfile()
   if (mode !== 'user' || !p?.cloud) return { ok: false, error: 'need_account' }
   try {
-    const { data: d, error } = await sb.functions.invoke('pno-ai-coach', { body: { mode: 'coach', student_id: p.id, lang: getLang(), name: p.name, data } })
+    const { data: d, error } = await sb.functions.invoke('pno-ai-coach', { body: { mode: 'coach', student_id: p.id, lang: getLang(), both: isBilingual(), name: p.name, data } })
     if (error) throw error
     if (d?.error) return { ok: false, error: d.error }
     return { ok: true, result: d.result as CoachResult, left: d.left }
@@ -291,7 +291,7 @@ export async function aiAsk(question: string, history: { r: 'me' | 'ai'; t: stri
   const p = activeProfile()
   if (mode !== 'user' || !p?.cloud) return { ok: false, error: 'need_account' }
   try {
-    const { data: d, error } = await sb.functions.invoke('pno-ai-coach', { body: { mode: 'ask', student_id: p.id, lang: getLang(), name: p.name, question, history } })
+    const { data: d, error } = await sb.functions.invoke('pno-ai-coach', { body: { mode: 'ask', student_id: p.id, lang: getLang(), both: isBilingual(), name: p.name, question, history } })
     if (error) throw error
     if (d?.error) return { ok: false, error: d.error }
     return { ok: true, reply: String(d.reply), left: d.left }

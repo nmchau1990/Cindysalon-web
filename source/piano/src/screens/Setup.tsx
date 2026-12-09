@@ -106,8 +106,7 @@ export function Setup() {
         {typeof tune === 'number' && (
           <div className={`rounded-2xl p-4 font-bold ${Math.abs(tune) < 10 ? 'bg-emerald-50 text-emerald-800' : Math.abs(tune) < 50 ? 'bg-amber-50 text-amber-800' : 'bg-red-50 text-red-800'}`}>
             {Math.abs(tune) < 10 ? tr(V('✅ Đàn chuẩn tông. Tuyệt!', '✅ Klavír je naladěný. Super!'))
-              : tr(V('Đàn đang lệch {0} cent ({1} chuẩn). App đã tự bù để nghe đúng. ', 'Klavír je rozladěný o {0} centů ({1}). Aplikace to vyrovná. '), Math.abs(tune), tune > 0 ? tr(V('cao hơn', 'výš')) : tr(V('thấp hơn', 'níž')))
-                + (Math.abs(tune) >= 30 ? tr(V('Nên gọi thợ lên dây đàn để bé tập tai cho chuẩn.', 'Doporučujeme ladiče, aby si dítě zvykalo na správné tóny.')) : '')}
+              : tr(V('Đàn đang lệch {0} cent ({1} chuẩn). App đã tự bù để nghe đúng.' + (Math.abs(tune) >= 30 ? ' Nên gọi thợ lên dây đàn để bé tập tai cho chuẩn.' : ''), 'Klavír je rozladěný o {0} centů ({2}). Aplikace to vyrovná.' + (Math.abs(tune) >= 30 ? ' Doporučujeme ladiče, aby si dítě zvykalo na správné tóny.' : '')), Math.abs(tune), tune > 0 ? 'cao hơn' : 'thấp hơn', tune > 0 ? 'výš' : 'níž')}
           </div>
         )}
         {tune === 'fail' && <p className="font-bold text-amber-700">{tr(V('Chưa nghe rõ Đô giữa. Đặt máy gần đàn hơn rồi thử lại, hoặc bỏ qua.', 'Střední C jsem neslyšel. Dej zařízení blíž a zkus znovu, nebo přeskoč.'))}</p>}

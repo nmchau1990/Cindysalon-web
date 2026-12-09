@@ -3,6 +3,12 @@ import { useMemo } from 'react'
 import { pc } from '../audio/notes'
 import { tr, V, type T } from '../i18n'
 
+/** Hiện chữ song ngữ: dòng 1 (ngôn ngữ của bé) đậm, dòng 2 (ngôn ngữ kia) nhỏ, nghiêng, màu tím nhạt */
+export function BiText({ text, className = '' }: { text: string; className?: string }) {
+  const [a, ...rest] = text.split('\n')
+  return <span className={className}>{a}{rest.length > 0 && <span className="mt-1 block text-[0.88em] font-semibold italic text-[#7c6bd6]">{rest.join(' ')}</span>}</span>
+}
+
 /** Màu theo tên nốt (giống bộ ống/chuông màu ở lớp nhạc): Đô đỏ, Rê cam, Mi vàng, Fa xanh lá, Sol xanh ngọc, La xanh dương, Si tím */
 const PC_COLORS = ['#ef4444', '#ef4444', '#f97316', '#f97316', '#eab308', '#22c55e', '#22c55e', '#06b6d4', '#06b6d4', '#3b82f6', '#3b82f6', '#a855f7']
 export const noteColor = (midi: number) => PC_COLORS[pc(midi)]
@@ -21,7 +27,7 @@ export function Mascot({ mood = 'hello', text, size = 56 }: { mood?: Mood; text?
   return (
     <div className="flex items-end gap-2">
       <div className="grid shrink-0 place-items-center rounded-full bg-[#ffe7b3] shadow-inner" style={{ width: size, height: size, fontSize: size * 0.6 }} aria-hidden>🐱</div>
-      <div className="relative rounded-2xl rounded-bl-sm bg-white px-3 py-2 text-sm font-bold text-[#3c3857] shadow-sm ring-1 ring-black/5">{text ?? tr(line)}</div>
+      <div className="relative rounded-2xl rounded-bl-sm bg-white px-3 py-2 text-sm font-bold text-[#3c3857] shadow-sm ring-1 ring-black/5"><BiText text={text ?? tr(line)} /></div>
     </div>
   )
 }

@@ -5,7 +5,7 @@
 }
 :root { color-scheme: light; }
 html, body { background: #faf8ff; color: #1d1b3a; }
-body { margin: 0; -webkit-tap-highlight-color: transparent; overflow-x: clip; }
+body { white-space: pre-line; margin: 0; -webkit-tap-highlight-color: transparent; overflow-x: clip; }
 @layer base { * { min-width: 0; } }
 @layer components {
   .btn-primary { @apply rounded-2xl bg-[#6d4aff] px-5 py-3 font-black text-white shadow-[0_4px_0_#4b2fd6] transition active:translate-y-[3px] active:shadow-none disabled:opacity-50; }

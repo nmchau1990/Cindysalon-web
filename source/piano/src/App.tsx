@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { initAuth, useAuth } from './store/cloud'
-import { useProfiles } from './store/progress'
-import { tr, UI, useLang, V } from './i18n'
+import { useProfiles, useStore } from './store/progress'
+import { setBilingual, tr1 as tr, UI, useLang, V } from './i18n'
 import { go, useRoute } from './components/ui'
 import { AuthScreen, Landing } from './screens/Auth'
 import { AiTeacher, CourseMap, Courses, FreePlay, Home, KidSettings, KidTopBar, LessonScreen, SongScreen, Songs, StickerBook, useComputerKeyboard, WeakPractice } from './screens/Kid'
@@ -13,7 +13,10 @@ export default function App() {
   const { mode } = useAuth()
   const { pid } = useProfiles()
   const dev = useDevice()
+  const st = useStore()
   const route = useRoute()
+  // song ngữ theo cài đặt của bé đang học (khu bố mẹ / chọn bé: tiếng Việt thuần)
+  useEffect(() => { setBilingual(!!pid && st.settings.bilingual && route[0] !== 'parent') }, [pid, st.settings.bilingual, route[0]]) // eslint-disable-line react-hooks/exhaustive-deps
   useLang()
   const [authView, setAuthView] = useState<null | 'login' | 'signup'>(null)
   useEffect(() => { void initAuth() }, [])
@@ -42,7 +45,7 @@ export default function App() {
     r0 === 'ai' ? <AiTeacher /> :
     r0 === 'settings' ? <KidSettings /> :
     <Home />
-  const focusMode = r0 === 'lesson'
+  const focusMode = r0 === 'lesson' || r0 === 'song' || r0 === 'weak'
   const nav: [string, string, string][] = [['', '🏠', tr(UI.navHome)], ['learn', '🗺️', tr(UI.navLearn)], ['songs', '🎵', tr(UI.navSongs)], ['stickers', '🦄', tr(V('Sticker', 'Samolepky'))], ['piano', '🎹', tr(UI.navPiano)]]
   const active = r0 === 'lesson' || r0 === 'course' ? 'learn' : r0 === 'song' ? 'songs' : r0 ?? ''
   return (
