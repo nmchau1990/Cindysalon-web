@@ -467,7 +467,7 @@ window.addEventListener('online',flush);setInterval(flush,60000);
 /* ---------- POS ---------- */
 let cur={w:null,lines:[]},inp='',ccy='€';
 let PROMO=null,GS=null;const gsCzk=g=>!GS||!(g>0)?0:Math.min(g,Math.round(GS.eur*RATE*100)/100);const discOf=g=>!PROMO||!(g>0)?0:Math.min(g,Math.round(PROMO.kind==='pct'?g*PROMO.value/100:PROMO.value*RATE));
-const PREASON={unknown:'Mã không tồn tại',inactive:'Mã đã bị tắt',not_yet:'Mã chưa đến ngày dùng',expired:'Mã đã hết hạn',used_up:'Mã đã hết lượt dùng'};
+const PREASON={unknown:'Mã không tồn tại',inactive:'Mã đã bị tắt',not_yet:'Mã chưa đến ngày dùng',expired:'Mã đã hết hạn',used_up:'Mã đã hết lượt dùng',used_today:'Mã này hôm nay đã dùng rồi (mỗi ngày 1 lần)'};
 const actW=()=>W.filter(w=>w.active);
 const Wid=id=>W.find(w=>w.id===id);
 const grpList=()=>{const g=SV.filter(x=>x.active).map(x=>x.name);if(!g.includes('Khác'))g.push('Khác');return g};
@@ -554,7 +554,9 @@ $('#pGs').addEventListener('click',async()=>{const c=await ask('Nhập mã Gutsc
   GS={code:d.code,eur:Math.round(use*100)/100,balance:+d.balance};renderSlip();toast(`✓ Gutschein ${d.code}: trừ ${String(GS.eur).replace('.',',')} € (tiệm trả cho thợ)`)});
 $('#pPromo').addEventListener('click',async()=>{const c=await ask('Nhập mã giảm giá khách đưa:',true);if(!c)return;
   const {data,error}=await sb.rpc('promo_check',{p_code:c});if(error){toast('Cần mạng để kiểm tra mã');return}
-  if(!data||!data.ok){toast('✗ '+(PREASON[data&&data.reason]||'Mã không dùng được'));return}
+  const fd=x=>{const p=String(x).split('-');return p[2]+'.'+p[1]};const who=data&&data.personal!=null?`Mã của: ${data.personal||'(không tên)'} · đã dùng ${data.uses||0} lần`+((data.dates||[]).length?' ('+data.dates.map(fd).join(', ')+')':''):'';
+  if(!data||!data.ok){toast('✗ '+(PREASON[data&&data.reason]||'Mã không dùng được')+(who?' – '+who:''));return}
+  if(who){$('#mYes').textContent='Đúng khách này';$('#mNo').textContent='Không phải';const okc=await ask(who+'\n\nHỏi tên khách: có đúng người này không?');$('#mYes').textContent='Đồng ý';$('#mNo').textContent='Thôi';if(!okc){toast('Đã hủy – mã của người khác');return}}
   if(data.weekdays_only){const wd=new Date().getDay();if(wd<1||wd>4){toast('✗ Mã '+data.code+' chỉ dùng thứ Hai – thứ Năm');return}}
   if(data.no_vip&&await askVip()){toast('✗ Khách có thẻ VIP: không áp dụng mã '+data.code);return}
   PROMO={code:data.code,kind:data.kind,value:+data.value};renderSlip();toast(`✓ Mã ${data.code}: giảm ${data.kind==='pct'?data.value+'%':data.value+' €'} (tiệm chịu)`)});
