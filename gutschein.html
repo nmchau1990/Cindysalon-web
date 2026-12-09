@@ -70,7 +70,7 @@ function esc(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return
 function eur(n){return(+n).toFixed(2).replace(".",",").replace(",00","")+" €"}
 function rpc(fn,body){return fetch(API+fn,{method:"POST",headers:{"Content-Type":"application/json",apikey:KEY},body:JSON.stringify(body)}).then(function(r){return r.json()})}
 function track(e){try{navigator.sendBeacon("https://oormotgmpuzmmgggsyxk.supabase.co/functions/v1/track",new Blob([JSON.stringify({e:e,p:"/gutschein.html",r:document.referrer,l:navigator.language,tz:(function(){try{return Intl.DateTimeFormat().resolvedOptions().timeZone}catch(x){return""}})()})],{type:"text/plain"}))}catch(x){}}
-var TERMS='<ul class="terms"><li>Einlösbar vom <b>01.01. bis 28.02.2027</b> für alle Leistungen bei CindySalon in Vyšší Brod, auch in mehreren Besuchen.</li><li>Nicht mit der VIP-Karte kombinierbar. Keine Barauszahlung.</li><li>Der Gutschein wird nach Eingang der Überweisung aktiviert (meist 1–2 Werktage). Sie erhalten eine Bestätigung per E-Mail.</li></ul>';
+var TERMS='<ul class="terms"><li>Einlösbar vom <b>01.01. bis 28.02.2027</b> für alle Leistungen bei CindySalon in Vyšší Brod, auch in mehreren Besuchen.</li><li>Nicht mit der VIP-Karte kombinierbar. Keine Barauszahlung.</li><li>Banküberweisungen brauchen in der Regel <b>2–3 Werktage</b>. Sobald das Geld bei uns ist, wird der Gutschein aktiviert und Sie erhalten eine Bestätigung per E-Mail. Als Weihnachtsgeschenk: bitte bis spätestens 19.12. bestellen und überweisen – oder die Vorschau unten ausdrucken und schenken.</li></ul>';
 
 function orderForm(){
   document.title="Winter-Gutschein online kaufen – CindySalon";
@@ -109,11 +109,11 @@ function showVoucher(c){
       '<div class="val">'+eur(d.value)+'</div><span class="code">'+esc(d.code)+'</span><p>Einlösbar '+from+' – '+to+' · alle Leistungen · nicht mit VIP-Karte kombinierbar</p>'+
       (d.status==="paid"&&+d.balance<+d.value?'<p>Restguthaben: <b>'+eur(d.balance)+'</b></p>':'')+'</div>';
     if(d.status==="pending"){
-      app.innerHTML='<h1>Fast geschafft!</h1><p class="lead">Ihre Bestellung <b>'+esc(d.code)+'</b> ist eingegangen. Bitte überweisen Sie jetzt <b>'+eur(d.pay)+'</b>. Nach Zahlungseingang wird der Gutschein aktiviert und Sie bekommen eine E-Mail.</p>'+
+      app.innerHTML='<h1>Fast geschafft!</h1><p class="lead">Ihre Bestellung <b>'+esc(d.code)+'</b> ist eingegangen. Bitte überweisen Sie jetzt <b>'+eur(d.pay)+'</b>. Nach Zahlungseingang (in der Regel 2–3 Werktage) wird der Gutschein aktiviert und Sie bekommen eine E-Mail.</p>'+
       '<div class="card"><span class="badge b-pend">Zahlung ausstehend</span><h2 style="margin-top:12px">Überweisung</h2>'+
       (BANK.iban?'<div class="pay"><div id="qr"></div><div><p class="small" style="margin:0 0 6px">QR-Code mit Ihrer Banking-App scannen („Zahlen mit Code“) – alle Daten sind schon ausgefüllt.</p><dl class="bank"><dt>Empfänger</dt><dd>'+esc(BANK.name)+'</dd><dt>IBAN</dt><dd>'+esc(BANK.iban)+'</dd>'+(BANK.bic?'<dt>BIC</dt><dd>'+esc(BANK.bic)+'</dd>':'')+'<dt>Betrag</dt><dd>'+eur(d.pay)+'</dd><dt>Verwendungszweck</dt><dd>'+esc(d.code)+'</dd></dl></div></div>'
       :'<p>Die Bankdaten erhalten Sie in Kürze per E-Mail. Fragen? +420 732 578 888</p>')+'</div>'+
-      '<p class="small">Vorschau Ihres Gutscheins:</p>'+v+TERMS;
+      '<p class="small">Vorschau Ihres Gutscheins (zum Ausdrucken/Verschenken – gültig ab Zahlungseingang):</p>'+v+'<p class="noprint" style="margin-top:14px"><button class="btn ghost" onclick="print()">Vorschau drucken</button></p>'+TERMS;
       if(BANK.iban&&window.qrcode){var q=qrcode(0,"M");q.addData(epc(d.pay,d.code));q.make();$("qr").innerHTML=q.createImgTag(5,0)}
     }else if(d.status==="paid"){
       app.innerHTML='<p class="noprint"><span class="badge b-ok">Aktiv</span></p>'+v+'<div class="noprint" style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn" onclick="print()">Drucken / als PDF speichern</button><a class="btn ghost" href="/#termin">Termin anfragen</a></div>'+TERMS;
