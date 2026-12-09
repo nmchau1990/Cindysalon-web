@@ -324,6 +324,13 @@ details summary{cursor:pointer;min-height:32px}
       <p class="note">App tự gửi bill tiền mặt (và bill thẻ không qua SumUp) lên EET mỗi 5 phút, chỉ với bill từ ngày 1/1/2027. Khi cài, app gửi một tin "kiểm tra" (không ghi doanh thu) để thử chứng chỉ. Chứng chỉ chỉ lưu trên server.</p>
     </div>
     <div class="card noW" style="margin-bottom:14px">
+      <h2>🎟 Tất cả mã W10 (−10 % tháng 1–2)</h2>
+      <p class="note" style="margin-top:0" id="w10Sum">Đang tải…</p>
+      <div class="bar"><input id="w10Q" placeholder="Tìm mã, tên, email, SĐT…" style="flex:1"></div>
+      <div class="scroll"><table class="stack"><thead><tr><th>Mã</th><th>Tên</th><th>Email</th><th>Điện thoại</th><th>Ngày lấy mã</th><th>Đã dùng</th><th>Lần cuối</th><th>Đã giảm</th><th>Nhận KM</th></tr></thead><tbody id="w10Body"></tbody></table></div>
+      <div class="bar" style="margin-top:10px"><button class="btn g" id="w10Csv" type="button">Tải danh sách mã (CSV)</button></div>
+    </div>
+    <div class="card noW" style="margin-bottom:14px">
       <h2>📇 Khách đồng ý nhận khuyến mãi</h2>
       <p class="note" style="margin-top:0" id="mkSum">Đang tải…</p>
       <div class="scroll"><table class="stack"><thead><tr><th>Tên</th><th>Email</th><th>Điện thoại</th><th>Nguồn</th><th>Ngày đồng ý</th><th></th></tr></thead><tbody id="mkBody"></tbody></table></div>
@@ -688,7 +695,7 @@ $('#rFrom').addEventListener('change',renderRep);$('#rTo').addEventListener('cha
 function renderSet(){if(ROLE==='worker'){renderEet();reloadSA();return}
   const G=grpList();$('#sW').innerHTML=W.map(w=>`<tr data-id="${esc(w.id)}" class="${w.active?'':'st'}"><td><input class="f" data-f="name" value="${esc(w.name)}"></td><td>${w.type==='co'?'':`<select class="f" data-f="grp"><option value="">– chọn –</option>${G.map(g=>`<option${w.grp===g?' selected':''}>${esc(g)}</option>`).join('')}</select>`}</td><td><input class="f" data-f="ico" inputmode="numeric" maxlength="8" placeholder="8 số" value="${esc(w.ico)}"${w.ico&&!icoOk(w.ico)?' style="border-color:#c62828;color:#c62828"':''}></td><td><input class="f" data-f="email" type="email" autocomplete="off" placeholder="email@..." value="${esc(w.email)}"></td><td>${w.type==='co'?'':`<input class="f" data-f="opening_turnover" type="number" min="0" step="1000" value="${+w.opening_turnover||0}" style="text-align:right">`}</td><td><input class="f" data-f="card_limit" type="number" min="0" step="1000" placeholder="${fmt(LIMIT)}" value="${w.card_limit!=null?+w.card_limit:''}" style="text-align:right"></td><td><input class="f" data-f="month_limit" type="number" min="0" step="1000" placeholder="${fmt(MLIM)}" value="${w.month_limit!=null?+w.month_limit:''}" style="text-align:right"></td>${w.type==='co'?'<td></td>':`<td><input class="f" data-f="dph_limit" type="number" min="0" step="1000" placeholder="${fmt(DPH)}" value="${w.dph_limit!=null?+w.dph_limit:''}" style="text-align:right"></td>`}<td><select class="f" data-f="type"><option value="osvc"${w.type==='osvc'?' selected':''}>Thợ živnost</option><option value="co"${w.type==='co'?' selected':''}>Công ty</option></select></td><td><input type="checkbox" data-f="sumup"${w.sumup?' checked':''} class="cb"></td><td><input type="checkbox" data-f="eet_off"${w.eet_off?' checked':''} class="cb"></td><td>${w.id==='co'?'':`<button class="btn g" data-act="${esc(w.id)}">${w.active?'Nghỉ':'Đi làm lại'}</button>`}</td></tr>`).join('');
   $('#sS').innerHTML=SV.filter(s=>s.active).map(s=>`<tr data-id="${esc(s.id)}"><td><input class="f" data-f="name" value="${esc(s.name)}"></td><td><input type="color" data-f="color" value="${/^#[0-9a-f]{6}$/i.test(s.color)?s.color:'#eeeeee'}" class="col"></td><td class="n"><input class="f" type="number" min="0" data-f="price" value="${+s.price||0}" style="max-width:140px;text-align:right"></td><td><button class="btn g" data-rm="${esc(s.id)}">Xóa</button></td></tr>`).join('');
-  renderSu();renderEet();renderPc();renderGs();renderMk();
+  renderSu();renderEet();renderPc();renderGs();renderMk();renderW10();
   $('#rate').value=RATE;$('#climit').value=LIMIT;$('#dlimit').value=DPH;$('#mlimit').value=MLIM;const lb=ls.get('kasse-lastbk',0);$('#lastBk').textContent=lb?'Lần tải file sao lưu gần nhất trên máy này: '+new Date(lb).toLocaleString('cs-CZ'):'Chưa tải file sao lưu lần nào trên máy này.'}
 function renderSu(){
   const ws=W.filter(w=>w.active&&(ROLE!=='worker'||w.id===MYW)),sel=$('#suW'),keep=sel.value;sel.innerHTML=(ROLE==='worker'?'':'<option value="">– Bấm để chọn thợ –</option>')+ws.map(w=>`<option value="${esc(w.id)}">${esc(w.name)}${SA[w.id]?' ✓ đã nối':''}</option>`).join('');if(keep&&ws.some(w=>w.id===keep))sel.value=keep;
@@ -713,6 +720,16 @@ $('#gsF').addEventListener('change',renderGs);
 $('#gsBody').addEventListener('click',async e=>{const tr=e.target.closest('tr');if(!tr)return;const c=tr.dataset.gs;
   if(e.target.closest('[data-gpaid]')){if(!(await ask(`Xác nhận tài khoản công ty ĐÃ NHẬN tiền cho Gutschein ${c}? Khách sẽ nhận email Gutschein đã kích hoạt.`)))return;const {data,error}=await sb.rpc('gutschein_paid',{p_code:c});toast(error?error.message:(data&&data.ok?'Đã kích hoạt '+c+' ✓':'Không đổi được'));renderGs()}
   else if(e.target.closest('[data-gcan]')){if(!(await ask(`Hủy đơn Gutschein ${c} (khách chưa chuyển tiền)?`)))return;const {error}=await sb.from('gutscheine').update({status:'cancelled'}).eq('code',c).eq('status','pending');toast(error?error.message:'Đã hủy '+c);renderGs()}});
+let W10=[];
+const w10Row=r=>`<tr><td><b>${esc(r.code)}</b></td><td>${esc(r.name||'')}</td><td>${esc(r.email||'')}</td><td>${esc(r.phone||'')}</td><td>${new Date(r.created_at).toLocaleDateString('cs-CZ')}</td><td>${r.uses} lần</td><td>${r.last_used?new Date(r.last_used).toLocaleDateString('cs-CZ'):'–'}</td><td>${Math.round(+r.saved_czk||0).toLocaleString('cs-CZ')} Kč</td><td>${r.marketing?'✓':'–'}</td></tr>`;
+function drawW10(){const q=($('#w10Q').value||'').trim().toLowerCase();const L=q?W10.filter(r=>[r.code,r.name,r.email,r.phone].some(v=>String(v||'').toLowerCase().includes(q))):W10;
+  $('#w10Body').innerHTML=L.length?L.map(w10Row).join(''):'<tr><td colspan="9" class="empty">Chưa có mã nào</td></tr>'}
+async function renderW10(){if(ROLE!=='owner')return;const {data,error}=await sb.rpc('w10_list');if(error){$('#w10Sum').textContent=error.message;return}W10=data||[];
+  const used=W10.filter(r=>+r.uses>0).length,tot=W10.reduce((a,r)=>a+(+r.saved_czk||0),0);
+  $('#w10Sum').textContent=`${W10.length} mã đã phát · ${used} khách đã dùng · tiệm đã bù ${Math.round(tot).toLocaleString('cs-CZ')} Kč`;drawW10()}
+$('#w10Q').addEventListener('input',drawW10);
+$('#w10Csv').addEventListener('click',()=>{const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';const csv='\ufeff'+['Code;Name;Email;Telefon;Angemeldet;Verwendet;Zuletzt;Rabatt Kc;Aktionen OK'].concat(W10.map(r=>[r.code,r.name,r.email,r.phone,String(r.created_at).slice(0,10),r.uses,r.last_used||'',Math.round(+r.saved_czk||0),r.marketing?'ja':'nein'].map(q).join(';'))).join('\r\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='ma-W10-'+new Date().toISOString().slice(0,10)+'.csv';a.click()});
 let MK=[];
 async function renderMk(){if(ROLE!=='owner')return;const {data,error}=await sb.rpc('marketing_list');if(error){$('#mkSum').textContent=error.message;return}MK=data||[];
   const ne=MK.filter(r=>r.email).length,np=MK.filter(r=>r.phone).length;$('#mkSum').textContent=`${MK.length} khách · ${ne} có email · ${np} có WhatsApp/SĐT`;
