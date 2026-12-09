@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aktionen abbestellen – CindySalon</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="favicon.png">
+<style>
+body{margin:0;background:#faf5ef;color:#1d2c44;font:17px/1.55 system-ui,sans-serif}
+main{max-width:520px;margin:0 auto;padding:40px 20px;text-align:center}
+.card{background:#fff;border:1px solid #eadfd6;border-radius:18px;padding:28px}
+h1{font:400 28px Georgia,serif;margin:0 0 10px}
+.btn{display:inline-block;border:0;border-radius:999px;background:#d9688a;color:#fff;font:600 17px system-ui,sans-serif;padding:14px 26px;cursor:pointer;text-decoration:none;margin-top:10px}
+input{font:inherit;padding:12px 14px;border:1px solid #eadfd6;border-radius:12px;width:100%;box-sizing:border-box;text-transform:uppercase;margin:10px 0}
+.small{font-size:14px;color:#5d6878}
+</style>
+</head>
+<body>
+<main><div class="card" id="box">
+<h1>Aktionen abbestellen</h1>
+<p>Sie erhalten dann keine Aktionen und Rabatte mehr von CindySalon per E-Mail oder WhatsApp.</p>
+<label class="small">Ihr Code (z. B. W10-ABCDE oder Gutschein-Code)<input id="c" maxlength="20" autocomplete="off"></label>
+<button class="btn" id="go">Abbestellen</button>
+<p id="msg" class="small" aria-live="polite"></p>
+</div>
+<p class="small"><a href="./">cindysalon.at</a></p>
+</main>
+<script>
+(function(){
+  var API="https://oormotgmpuzmmgggsyxk.supabase.co/rest/v1/rpc/",KEY="sb_publishable_Uv11r318m9CG8JLqkH0B1A_ttldqwAe";
+  var q=new URLSearchParams(location.search).get("c")||"";var inp=document.getElementById("c"),msg=document.getElementById("msg");inp.value=q;
+  document.getElementById("go").addEventListener("click",function(){
+    var c=inp.value.trim().toUpperCase();if(!c){msg.textContent="Bitte Code eingeben.";return}
+    msg.textContent="…";
+    fetch(API+"marketing_optout",{method:"POST",headers:{"Content-Type":"application/json",apikey:KEY},body:JSON.stringify({p_code:c})})
+      .then(function(r){return r.json()}).then(function(d){
+        if(d&&d.ok){document.getElementById("box").innerHTML='<h1>Erledigt ✓</h1><p>Sie wurden abgemeldet und erhalten keine Aktionen mehr. Ihr Rabattcode bzw. Gutschein bleibt gültig.</p>'}
+        else msg.textContent="Code nicht gefunden. Bitte prüfen oder uns per WhatsApp schreiben: +420 774 181 963.";
+      }).catch(function(){msg.textContent="Keine Verbindung – bitte später erneut versuchen."});
+  });
+})();
+</script>
+</body>
+</html>

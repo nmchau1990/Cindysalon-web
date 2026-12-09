@@ -82,6 +82,7 @@ function orderForm(){
   '<h2>2. Ihre Daten</h2><label>Ihr Name<input id="nm" autocomplete="name" required></label>'+
   '<label>Ihre E-Mail (für Zahlungsdaten und Gutschein)<input id="em" type="email" autocomplete="email" required></label>'+
   '<label>Für wen ist der Gutschein? <span class="small">(optional, steht auf dem Gutschein)</span><input id="rc" maxlength="80" placeholder="z. B. Für Mama"></label>'+
+  '<label style="display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:15px;color:var(--soft)"><input type="checkbox" id="mk" style="width:auto;margin-top:4px"> Ja, informieren Sie mich über künftige Aktionen und exklusive Rabatte von CindySalon per E-Mail (freiwillig, jederzeit abbestellbar).</label>'+
   '<p id="msg" class="err" aria-live="polite"></p><button class="btn" id="go">Gutschein bestellen</button>'+TERMS+'</form>';
   var A=[30,50,80,100,150];$("amts").innerHTML=A.map(function(a){return'<button type="button" data-a="'+a+'">'+a+' €</button>'}).join("");
   function upd(){var a=Math.round(+$("amt").value||0);document.querySelectorAll("#amts button").forEach(function(b){b.classList.toggle("on",+b.dataset.a===a)});
@@ -93,7 +94,7 @@ function orderForm(){
     if($("nm").value.trim().length<2){m.textContent="Bitte Ihren Namen angeben.";return}
     if(!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test($("em").value.trim())){m.textContent="Bitte eine gültige E-Mail-Adresse angeben.";return}
     var g=$("go");g.disabled=true;g.textContent="Wird bestellt …";
-    rpc("gutschein_order",{p_amount:a,p_name:$("nm").value.trim(),p_email:$("em").value.trim(),p_recipient:$("rc").value.trim()}).then(function(d){
+    rpc("gutschein_order",{p_amount:a,p_name:$("nm").value.trim(),p_email:$("em").value.trim(),p_recipient:$("rc").value.trim(),p_marketing:$("mk").checked}).then(function(d){
       if(d&&d.ok){track("gs_order");location.href="gutschein.html?c="+encodeURIComponent(d.code)}
       else{g.disabled=false;g.textContent="Gutschein bestellen";m.textContent={closed:"Der Verkauf ist beendet.",amount:"Bitte einen Betrag zwischen 30 € und 500 € wählen.",name:"Bitte Ihren Namen angeben.",email:"Bitte eine gültige E-Mail-Adresse angeben.",too_many:"Zu viele offene Bestellungen – bitte zuerst überweisen oder anrufen."}[d&&d.reason]||"Das hat leider nicht geklappt. Bitte rufen Sie uns an: +420 732 578 888."}
     }).catch(function(){g.disabled=false;g.textContent="Gutschein bestellen";m.textContent="Keine Verbindung. Bitte später erneut versuchen."})});
