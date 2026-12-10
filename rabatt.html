@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>−10 % Rabattcode holen – CindySalon BeautyCare</title>
-<meta name="description" content="Jänner & Februar bei CindySalon in Vyšší Brod: Montag bis Donnerstag −10 % auf alle Leistungen. Jetzt kostenlos persönlichen Rabattcode holen.">
+<meta name="description" content="Jänner & Februar bei CindySalon in Vyšší Brod: Montag bis Donnerstag −10 % auf alle Leistungen (außer Feiertage). Jetzt kostenlos persönlichen Rabattcode holen.">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="canonical" href="https://cindysalon.at/rabatt.html">
@@ -64,7 +64,7 @@ input,select{display:block;width:100%;margin-top:6px;font:inherit;padding:12px 1
 <header><a href="/">CINDYSALON</a><small>Vyšší Brod · +420 732 578 888</small></header>
 <main id="app">
 <h1>−10 % von Montag bis Donnerstag</h1>
-<p class="lead">Im <b>Jänner und Februar 2027</b> bekommen Sie bei CindySalon von Montag bis Donnerstag <b>10 % Rabatt auf alle Leistungen</b>. Holen Sie sich jetzt kostenlos Ihren persönlichen Code – per E-Mail oder WhatsApp.</p>
+<p class="lead">Im <b>Jänner und Februar 2027</b> bekommen Sie bei CindySalon von Montag bis Donnerstag <b>10 % Rabatt auf alle Leistungen</b> (nicht an Feiertagen). Holen Sie sich jetzt kostenlos Ihren persönlichen Code – per E-Mail oder WhatsApp.</p>
 <div class="deal"><div><b>−10 %</b><span>alle Leistungen</span></div><div><b>Mo–Do</b><span>ohne Termin</span></div><div><b>1.1.–28.2.</b><span>2027</span></div></div>
 <form class="card" id="f" novalidate>
 <h2>Code anfordern</h2>
@@ -74,7 +74,7 @@ input,select{display:block;width:100%;margin-top:6px;font:inherit;padding:12px 1
 <label class="chk"><input type="checkbox" id="mk"> Ja, schicken Sie mir künftige Aktionen und exklusive Rabatte von CindySalon per E-Mail bzw. WhatsApp (freiwillig, jederzeit abbestellbar).</label>
 <p id="msg" class="err" aria-live="polite"></p>
 <button class="btn" id="go">Rabattcode holen</button>
-<ul class="terms"><li>Gültig 01.01.–28.02.2027, Montag bis Donnerstag, für alle Leistungen. Den Code beim Bezahlen an der Kasse nennen.</li><li>Nicht mit der VIP-Karte kombinierbar. Ein Code pro Person.</li><li>Wir verwenden Ihre Angaben nur für diesen Rabattcode (und für Aktionen, falls Sie das angekreuzt haben).</li></ul>
+<ul class="terms"><li>Gültig 01.01.–28.02.2027, Montag bis Donnerstag (außer an Feiertagen), für alle Leistungen. Den Code beim Bezahlen an der Kasse vorzeigen.</li><li>Nicht mit der VIP-Karte kombinierbar. Ein Code pro Person.</li><li>Wir verwenden Ihre Angaben nur für diesen Rabattcode (und für Aktionen, falls Sie das angekreuzt haben).</li></ul>
 </form>
 </main>
 <script>
@@ -92,10 +92,10 @@ $("f").addEventListener("submit",function(e){e.preventDefault();var m=$("msg");m
   fetch(API+"winter_signup",{method:"POST",headers:{"Content-Type":"application/json",apikey:KEY},body:JSON.stringify({p_name:nm,p_email:em||null,p_phone:ph||null,p_marketing:$("mk").checked})}).then(function(r){return r.json()}).then(function(d){
     if(!d||!d.ok){g.disabled=false;g.textContent="Rabattcode holen";m.textContent={closed:"Die Aktion ist beendet.",name:"Bitte Ihren Namen angeben.",contact:"Bitte E-Mail oder Handynummer angeben.",email:"Bitte eine gültige E-Mail-Adresse angeben.",phone:"Bitte eine gültige Handynummer angeben.",busy:"Gerade sehr viele Anfragen – bitte in ein paar Minuten nochmal."}[d&&d.reason]||"Das hat leider nicht geklappt. Bitte rufen Sie uns an: +420 732 578 888.";return}
     track("winter_signup");
-    var t=encodeURIComponent("Hallo CindySalon, mein persönlicher Rabattcode für −10 % (Mo–Do, 01.01.–28.02.2027): "+d.code+" – Name: "+nm);
+    var t=encodeURIComponent("Hallo CindySalon, mein persönlicher Rabattcode für −10 % (Mo–Do außer Feiertage, 01.01.–28.02.2027): "+d.code+" – Name: "+nm);
     $("app").innerHTML='<h1>'+(d.existing?"Ihr Code":"Geschafft!")+'</h1><p class="lead">'+(d.existing?"Sie sind schon angemeldet – hier ist Ihr persönlicher Code:":"Ihr persönlicher Rabattcode:")+'</p>'+
-      '<div class="voucher"><h2>−10 % Mo–Do</h2><p>CindySalon BeautyCare · Vyšší Brod</p><div class="codebox">'+esc(d.code)+'</div><p>Gültig 01.01.–28.02.2027 · Montag bis Donnerstag · alle Leistungen · nicht mit VIP-Karte kombinierbar</p></div>'+
-      '<p class="lead" style="margin-top:18px">'+(em?"Wir haben Ihnen den Code auch per E-Mail geschickt. ":"")+'Speichern Sie den Code am besten in WhatsApp – dann haben Sie ihn beim Bezahlen immer dabei. Nennen Sie den Code einfach an der Kasse.</p>'+
+      '<div class="voucher"><h2>−10 % Mo–Do</h2><p>CindySalon BeautyCare · Vyšší Brod</p><div class="codebox">'+esc(d.code)+'</div><p>Gültig 01.01.–28.02.2027 · Montag bis Donnerstag · nicht an Feiertagen · alle Leistungen · nicht mit VIP-Karte kombinierbar</p></div>'+
+      '<p class="lead" style="margin-top:18px">'+(em?"Wir haben Ihnen den Code auch per E-Mail geschickt. ":"")+'Speichern Sie den Code am besten in WhatsApp – dann haben Sie ihn beim Bezahlen immer dabei. Zeigen Sie den Code einfach beim Bezahlen an der Kasse vor.</p>'+
       '<div class="btns noprint"><a class="btn wa" href="https://wa.me/420774181963?text='+t+'">Code per WhatsApp speichern</a><a class="btn ghost" href="sms:+420774181963?&body='+t+'">Per SMS</a><button class="btn ghost" onclick="print()">Drucken</button></div>'+
       '<p class="small" style="margin-top:18px">Kein Termin nötig – einfach vorbeikommen. <a href="/#besuch">Anfahrt & Öffnungszeiten</a></p>';
   }).catch(function(){g.disabled=false;g.textContent="Rabattcode holen";m.textContent="Keine Verbindung. Bitte später erneut versuchen."})});

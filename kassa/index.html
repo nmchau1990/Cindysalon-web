@@ -484,6 +484,12 @@ window.addEventListener('online',flush);setInterval(flush,60000);
 /* ---------- POS ---------- */
 let cur={w:null,lines:[]},inp='',ccy='€';
 let PROMO=null,GS=null;const gsCzk=g=>!GS||!(g>0)?0:Math.min(g,Math.round(GS.eur*RATE*100)/100);const discOf=g=>!PROMO||!(g>0)?0:Math.min(g,Math.round(PROMO.kind==='pct'?g*PROMO.value/100:PROMO.value*RATE));
+// Ngày lễ (Áo + Séc, thêm 24.12/31.12): không nhận mã giảm giá
+function holidayName(dt){const y=dt.getFullYear(),p=n=>String(n).padStart(2,'0'),iso=x=>x.getFullYear()+'-'+p(x.getMonth()+1)+'-'+p(x.getDate());
+  const a=y%19,b=Math.floor(y/100),c=y%100,e=Math.floor(b/4),f=b%4,g=Math.floor((b+8)/25),hh=Math.floor((b-g+1)/3),i=(19*a+b-e-hh+15)%30,k=Math.floor(c/4),l=c%4,m=(32+2*f+2*k-i-l)%7,n=Math.floor((a+11*i+22*m)/451),mo=Math.floor((i+m-7*n+114)/31),da=((i+m-7*n+114)%31)+1;
+  const E=new Date(y,mo-1,da),add=d=>{const x=new Date(E);x.setDate(x.getDate()+d);return iso(x)};
+  const H={[y+'-01-01']:'Năm mới',[y+'-01-06']:'Lễ Ba Vua (Áo)',[add(-2)]:'Thứ Sáu Tuần Thánh (Séc)',[add(1)]:'Thứ Hai Phục Sinh',[y+'-05-01']:'1/5',[y+'-05-08']:'8/5 (Séc)',[add(39)]:'Thăng Thiên (Áo)',[add(50)]:'Thứ Hai Hiện Xuống (Áo)',[add(60)]:'Mình Máu Thánh (Áo)',[y+'-07-05']:'5/7 (Séc)',[y+'-07-06']:'6/7 (Séc)',[y+'-08-15']:'15/8 (Áo)',[y+'-09-28']:'28/9 (Séc)',[y+'-10-26']:'Quốc khánh Áo',[y+'-10-28']:'28/10 (Séc)',[y+'-11-01']:'Lễ Các Thánh (Áo)',[y+'-11-17']:'17/11 (Séc)',[y+'-12-08']:'8/12 (Áo)',[y+'-12-24']:'Đêm Giáng Sinh',[y+'-12-25']:'Giáng Sinh',[y+'-12-26']:'26/12',[y+'-12-31']:'Giao thừa'};
+  return H[iso(dt)]||''}
 const PREASON={unknown:'Mã không tồn tại',inactive:'Mã đã bị tắt',not_yet:'Mã chưa đến ngày dùng',expired:'Mã đã hết hạn',used_up:'Mã đã hết lượt dùng',used_today:'Mã này hôm nay đã dùng rồi (mỗi ngày 1 lần)'};
 const actW=()=>W.filter(w=>w.active);
 const Wid=id=>W.find(w=>w.id===id);
@@ -574,6 +580,7 @@ $('#pPromo').addEventListener('click',async()=>{const c=await ask('Nhập mã gi
   const fd=x=>{const p=String(x).split('-');return p[2]+'.'+p[1]};const who=data&&data.personal!=null?`Mã của: ${data.personal||'(không tên)'} · đã dùng ${data.uses||0} lần`+((data.dates||[]).length?' ('+data.dates.map(fd).join(', ')+')':''):'';
   if(!data||!data.ok){toast('✗ '+(PREASON[data&&data.reason]||'Mã không dùng được')+(who?' – '+who:''));return}
   if(who){$('#mYes').textContent='Đúng khách này';$('#mNo').textContent='Không phải';const okc=await ask(who+'\n\nHỏi tên khách: có đúng người này không?');$('#mYes').textContent='Đồng ý';$('#mNo').textContent='Thôi';if(!okc){toast('Đã hủy – mã của người khác');return}}
+  {const h=holidayName(new Date());if(h){toast('✗ Hôm nay là ngày lễ ('+h+'): không áp dụng mã giảm giá');return}}
   if(data.weekdays_only){const wd=new Date().getDay();if(wd<1||wd>4){toast('✗ Mã '+data.code+' chỉ dùng thứ Hai – thứ Năm');return}}
   if(data.no_vip&&await askVip()){toast('✗ Khách có thẻ VIP: không áp dụng mã '+data.code);return}
   PROMO={code:data.code,kind:data.kind,value:+data.value};renderSlip();toast(`✓ Mã ${data.code}: giảm ${data.kind==='pct'?data.value+'%':data.value+' €'} (tiệm chịu)`)});
