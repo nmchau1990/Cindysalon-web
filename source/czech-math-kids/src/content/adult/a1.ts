@@ -279,31 +279,31 @@ const family = adultLesson({
   mistakes: ['Nói „já je“ – đúng là „já jsem“.', 'Viết tách „ne mám“ – đúng là „nemám“.'],
 }, `
 # words
-rodina | gia đình | 👨‍👩‍👧
-manžel | chồng | 🤵
-manželka | vợ | 👰
-syn | con trai | 👦
-dcera | con gái | 👧
-dítě | đứa trẻ, đứa con | 🧒
-děti | các con, trẻ em
-otec | bố | 👨
-matka | mẹ | 👩
-rodiče | bố mẹ
-bratr | anh/em trai
-sestra | chị/em gái
-dědeček | ông | 👴
-babička | bà | 👵
-vnuk | cháu trai (của ông bà)
-strýc | chú, bác (nam)
-teta | cô, dì, bác gái
+rodina | gia đình | 👨‍👩‍👧 | ž. · rodiny
+manžel | chồng | 🤵 | m. · manželé
+manželka | vợ | 👰 | ž. · manželky
+syn | con trai | 👦 | m. · synové
+dcera | con gái | 👧 | ž. · dcery
+dítě | đứa trẻ, đứa con | 🧒 | s. · số nhiều děti
+děti | các con, trẻ em | | số nhiều của dítě · cách 2 dětí
+otec | bố | 👨 | m. · cách 2 otce · otcové
+matka | mẹ | 👩 | ž. · matky
+rodiče | bố mẹ | | chỉ số nhiều · cách 2 rodičů
+bratr | anh/em trai | | m. · bratři
+sestra | chị/em gái | | ž. · sestry
+dědeček | ông | 👴 | m. · cách 2 dědečka · dědečkové
+babička | bà | 👵 | ž. · babičky
+vnuk | cháu trai (của ông bà) | | m. · vnuci
+strýc | chú, bác (nam) | | m. · strýcové
+teta | cô, dì, bác gái | | ž. · tety
 ženatý | (nam) đã có vợ | 💍
 vdaná | (nữ) đã có chồng
 svobodný | độc thân
 rozvedený | đã ly hôn
-starý | già, cũ | 🧓
-mladý | trẻ
-malý | nhỏ
-velký | lớn
+starý | già, cũ | 🧓 | starší · nejstarší
+mladý | trẻ | | mladší · nejmladší
+malý | nhỏ | | menší · nejmenší
+velký | lớn | | větší · největší
 # easy
 Já ___ z Vietnamu. | Tôi ___ từ Việt Nam. | jsem | je; jste | já jsem.
 Ona ___ učitelka. | Cô ấy ___ giáo viên. | je | jsem; jsou | ona je.
