@@ -484,11 +484,11 @@ window.addEventListener('online',flush);setInterval(flush,60000);
 /* ---------- POS ---------- */
 let cur={w:null,lines:[]},inp='',ccy='€';
 let PROMO=null,GS=null;const gsCzk=g=>!GS||!(g>0)?0:Math.min(g,Math.round(GS.eur*RATE*100)/100);const discOf=g=>!PROMO||!(g>0)?0:Math.min(g,Math.round(PROMO.kind==='pct'?g*PROMO.value/100:PROMO.value*RATE));
-// Ngày lễ (Áo + Séc, thêm 24.12/31.12): không nhận mã giảm giá
+// Ngày lễ Áo (thêm 24.12/31.12, giống web): không nhận mã giảm giá
 function holidayName(dt){const y=dt.getFullYear(),p=n=>String(n).padStart(2,'0'),iso=x=>x.getFullYear()+'-'+p(x.getMonth()+1)+'-'+p(x.getDate());
   const a=y%19,b=Math.floor(y/100),c=y%100,e=Math.floor(b/4),f=b%4,g=Math.floor((b+8)/25),hh=Math.floor((b-g+1)/3),i=(19*a+b-e-hh+15)%30,k=Math.floor(c/4),l=c%4,m=(32+2*f+2*k-i-l)%7,n=Math.floor((a+11*i+22*m)/451),mo=Math.floor((i+m-7*n+114)/31),da=((i+m-7*n+114)%31)+1;
   const E=new Date(y,mo-1,da),add=d=>{const x=new Date(E);x.setDate(x.getDate()+d);return iso(x)};
-  const H={[y+'-01-01']:'Năm mới',[y+'-01-06']:'Lễ Ba Vua (Áo)',[add(-2)]:'Thứ Sáu Tuần Thánh (Séc)',[add(1)]:'Thứ Hai Phục Sinh',[y+'-05-01']:'1/5',[y+'-05-08']:'8/5 (Séc)',[add(39)]:'Thăng Thiên (Áo)',[add(50)]:'Thứ Hai Hiện Xuống (Áo)',[add(60)]:'Mình Máu Thánh (Áo)',[y+'-07-05']:'5/7 (Séc)',[y+'-07-06']:'6/7 (Séc)',[y+'-08-15']:'15/8 (Áo)',[y+'-09-28']:'28/9 (Séc)',[y+'-10-26']:'Quốc khánh Áo',[y+'-10-28']:'28/10 (Séc)',[y+'-11-01']:'Lễ Các Thánh (Áo)',[y+'-11-17']:'17/11 (Séc)',[y+'-12-08']:'8/12 (Áo)',[y+'-12-24']:'Đêm Giáng Sinh',[y+'-12-25']:'Giáng Sinh',[y+'-12-26']:'26/12',[y+'-12-31']:'Giao thừa'};
+  const H={[y+'-01-01']:'Năm mới',[y+'-01-06']:'Lễ Ba Vua',[add(1)]:'Thứ Hai Phục Sinh',[y+'-05-01']:'1/5',[add(39)]:'Thăng Thiên',[add(50)]:'Thứ Hai Hiện Xuống',[add(60)]:'Mình Máu Thánh',[y+'-08-15']:'15/8',[y+'-10-26']:'Quốc khánh Áo',[y+'-11-01']:'Lễ Các Thánh',[y+'-12-08']:'8/12',[y+'-12-24']:'Đêm Giáng Sinh',[y+'-12-25']:'Giáng Sinh',[y+'-12-26']:'26/12',[y+'-12-31']:'Giao thừa'};
   return H[iso(dt)]||''}
 const PREASON={unknown:'Mã không tồn tại',inactive:'Mã đã bị tắt',not_yet:'Mã chưa đến ngày dùng',expired:'Mã đã hết hạn',used_up:'Mã đã hết lượt dùng',used_today:'Mã này hôm nay đã dùng rồi (mỗi ngày 1 lần)'};
 const actW=()=>W.filter(w=>w.active);
