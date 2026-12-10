@@ -187,68 +187,68 @@ yet | chưa (câu hỏi/phủ định) |  | trạng từ · đứng cuối câu 
 accommodation | chỗ ở |  | 🇬🇧 không đếm được · 🇺🇸 accommodations | It is hard to find cheap accommodation in London. | Ở London khó tìm được chỗ ở rẻ.
 deposit | tiền đặt cọc |  | deposits · pay a deposit | We paid a deposit of one month’s rent. | Chúng tôi đã đặt cọc một tháng tiền thuê.
 tenancy agreement | hợp đồng thuê nhà |  | tenancy agreements · 🇺🇸 lease | Read the tenancy agreement carefully. | Hãy đọc kỹ hợp đồng thuê nhà.
-utility bills | hóa đơn điện nước | 🧾
-council tax | thuế địa phương (Anh)
-benefits | trợ cấp xã hội
-National Insurance number | mã số bảo hiểm quốc gia
-tax return | tờ khai thuế
-income | thu nhập
-expenses | chi phí
-self-employed | tự làm chủ
-customer service | dịch vụ khách hàng
-complaint | lời phàn nàn
-guarantee | bảo hành
-faulty | bị lỗi
-replacement | sự thay thế
-reliable | đáng tin cậy
-convenient | tiện lợi
-environment | môi trường | 🌍
-pollution | ô nhiễm
-public transport | giao thông công cộng
-commute | đi làm hằng ngày
-traffic jam | tắc đường | 🚦
-neighbourhood | khu phố
-community | cộng đồng
-volunteer work | công việc tình nguyện
-skills | kỹ năng
-confidence | sự tự tin
-improve | cải thiện
-achieve | đạt được
-afford | đủ tiền (mua)
-avoid | tránh
-manage | xoay xở, quản lý
-suggest | đề nghị
-mention | nhắc đến
-replace | thay thế
-require | yêu cầu
-although | mặc dù
-however | tuy nhiên
-instead of | thay vì
+utility bills | hóa đơn điện nước | 🧾 | thường dùng số nhiều · 🇺🇸 utilities | Utility bills are included in the rent. | Hóa đơn điện nước đã gồm trong tiền thuê nhà.
+council tax | thuế địa phương (Anh) |  | không đếm được · 🇬🇧 chỉ có ở Anh | We pay council tax every month. | Chúng tôi trả thuế địa phương hằng tháng.
+benefits | trợ cấp xã hội |  | số ít: benefit · claim benefits = nhận trợ cấp · 🇺🇸 hay nói: welfare | She claims benefits while she looks for work. | Cô ấy nhận trợ cấp trong lúc tìm việc.
+National Insurance number | mã số bảo hiểm quốc gia |  | National Insurance numbers · viết tắt: NI number · 🇺🇸 tương tự: Social Security number | You need a National Insurance number to work. | Bạn cần mã số bảo hiểm quốc gia để đi làm.
+tax return | tờ khai thuế |  | tax returns · submit a tax return = nộp tờ khai thuế | I submit my tax return online every year. | Năm nào tôi cũng nộp tờ khai thuế trực tuyến.
+income | thu nhập |  | thường không đếm được · incomes (ít dùng) | Our income is higher in December. | Thu nhập của chúng tôi cao hơn vào tháng Mười Hai.
+expenses | chi phí |  | số ít: expense · business expenses = chi phí kinh doanh | I keep all receipts for my business expenses. | Tôi giữ mọi hóa đơn cho chi phí kinh doanh.
+self-employed | tự làm chủ |  | tính từ · the self-employed = những người tự làm chủ | I have been self-employed since 2018. | Tôi tự làm chủ từ năm 2018.
+customer service | dịch vụ khách hàng |  | không đếm được | Good customer service brings customers back. | Dịch vụ khách hàng tốt khiến khách quay lại.
+complaint | lời phàn nàn |  | complaints · make a complaint about sth = phàn nàn về | A customer made a complaint about the waiting time. | Một khách đã phàn nàn về thời gian chờ.
+guarantee | bảo hành |  | guarantees · 🇺🇸 hay nói: warranty | The hairdryer has a two-year guarantee. | Máy sấy tóc được bảo hành hai năm.
+faulty | bị lỗi |  | tính từ | The machine is faulty, so I want a refund. | Máy bị lỗi nên tôi muốn được hoàn tiền.
+replacement | sự thay thế |  | replacements | The shop sent me a replacement for the broken lamp. | Cửa hàng đã gửi cho tôi cái khác thay chiếc đèn hỏng.
+reliable | đáng tin cậy |  | more reliable · most reliable | We need a reliable person for Saturdays. | Chúng tôi cần một người đáng tin cậy cho các ngày thứ Bảy.
+convenient | tiện lợi |  | more convenient · most convenient | Is ten o'clock convenient for you? | Mười giờ có tiện cho bạn không?
+environment | môi trường | 🌍 | không đếm được · the environment = môi trường tự nhiên | We use products that are better for the environment. | Chúng tôi dùng sản phẩm tốt hơn cho môi trường.
+pollution | ô nhiễm |  | không đếm được | Air pollution is a problem in big cities. | Ô nhiễm không khí là vấn đề ở các thành phố lớn.
+public transport | giao thông công cộng |  | không đếm được · 🇺🇸 public transportation | I go to work by public transport. | Tôi đi làm bằng phương tiện công cộng.
+commute | đi làm hằng ngày |  | commuted · commuted · danh từ: a long commute | I commute to Linz by bus. | Tôi đi xe buýt đến Linz làm việc hằng ngày.
+traffic jam | tắc đường | 🚦 | traffic jams | We were stuck in a traffic jam for an hour. | Chúng tôi bị kẹt xe một tiếng.
+neighbourhood | khu phố |  | neighbourhoods · 🇺🇸 neighborhood | It is a quiet neighbourhood with good schools. | Đây là khu phố yên tĩnh có trường tốt.
+community | cộng đồng |  | communities | The Vietnamese community here is very friendly. | Cộng đồng người Việt ở đây rất thân thiện.
+volunteer work | công việc tình nguyện |  | không đếm được | She does volunteer work at the school. | Cô ấy làm tình nguyện ở trường.
+skills | kỹ năng |  | số ít: skill | Good communication skills are important in a salon. | Kỹ năng giao tiếp tốt rất quan trọng ở tiệm.
+confidence | sự tự tin |  | không đếm được | Speaking every day gives you more confidence. | Nói mỗi ngày giúp bạn tự tin hơn.
+improve | cải thiện |  | improved · improved | I want to improve my English this year. | Năm nay tôi muốn cải thiện tiếng Anh.
+achieve | đạt được |  | achieved · achieved | She achieved her goal and opened a salon. | Cô ấy đạt được mục tiêu và mở tiệm.
+afford | đủ tiền (mua) |  | afforded · afforded · thường đi với can / can't | We can't afford a new car this year. | Năm nay chúng tôi không đủ tiền mua xe mới.
+avoid | tránh |  | avoided · avoided · avoid + V-ing | Avoid washing your hair for two days after colouring. | Tránh gội đầu trong hai ngày sau khi nhuộm.
+manage | xoay xở, quản lý |  | managed · managed · manage to + động từ = xoay xở làm được | She manages a small nail salon. | Cô ấy quản lý một tiệm nail nhỏ.
+suggest | đề nghị |  | suggested · suggested · suggest + V-ing (không nói suggest sb to) | I suggest booking an appointment early. | Tôi đề nghị đặt lịch hẹn sớm.
+mention | nhắc đến |  | mentioned · mentioned | Did she mention her allergy? | Cô ấy có nhắc đến chuyện dị ứng không?
+replace | thay thế |  | replaced · replaced · replace A with B = thay A bằng B | We need to replace the old chairs. | Chúng tôi cần thay những chiếc ghế cũ.
+require | yêu cầu |  | required · required · trang trọng hơn need | This job requires good English. | Công việc này yêu cầu tiếng Anh tốt.
+although | mặc dù |  | liên từ · không dùng cùng but trong một câu | Although it was raining, many customers came. | Mặc dù trời mưa, nhiều khách vẫn đến.
+however | tuy nhiên |  | trạng từ nối · đứng đầu câu có dấu phẩy | The course is expensive. However, it is very good. | Khóa học đắt. Tuy nhiên, nó rất tốt.
+instead of | thay vì |  | giới từ · instead of + V-ing / danh từ | I took the bus instead of driving. | Tôi đi xe buýt thay vì lái xe.
 `),
   B2: words(`
-negotiate | đàm phán
-revenue | doanh thu | 📈
-profit margin | biên lợi nhuận
-turnover | doanh số
-cash flow | dòng tiền
-invoice | hóa đơn (gửi khách) | 🧾
-deadline | hạn chót | ⏰
-stakeholder | bên liên quan
-outsource | thuê ngoài
-feasible | khả thi
-sustainable | bền vững | ♻️
-competitive | cạnh tranh
-consistent | nhất quán
-crucial | then chốt
-significant | đáng kể
-temporary contract | hợp đồng tạm thời
-redundancy | bị cắt giảm biên chế
-appraisal | đánh giá năng lực định kỳ
-promotion | sự thăng chức
-workload | khối lượng công việc
-burnout | kiệt sức vì công việc
-take into account | tính đến
-carry out | thực hiện
+negotiate | đàm phán |  | negotiated · negotiated · negotiate with sb | We negotiated a lower rent with the landlord. | Chúng tôi đã thương lượng được tiền thuê thấp hơn với chủ nhà.
+revenue | doanh thu | 📈 | thường không đếm được | Our revenue grew by ten percent this year. | Doanh thu của chúng tôi năm nay tăng mười phần trăm.
+profit margin | biên lợi nhuận |  | profit margins | Gel nails have a good profit margin. | Móng gel có biên lợi nhuận tốt.
+turnover | doanh số |  | không đếm được (nghĩa doanh số) · staff turnover = tỉ lệ nhân viên nghỉ việc | The salon has an annual turnover of 80,000 euros. | Tiệm có doanh số hằng năm 80.000 euro.
+cash flow | dòng tiền |  | không đếm được | Cash flow is often difficult in January. | Tháng Một dòng tiền thường khó khăn.
+invoice | hóa đơn (gửi khách) | 🧾 | invoices · động từ: invoice sb = gửi hóa đơn cho ai | Please send the invoice by email. | Vui lòng gửi hóa đơn qua email.
+deadline | hạn chót | ⏰ | deadlines · meet a deadline = kịp hạn | The deadline for the tax return is next week. | Hạn chót nộp tờ khai thuế là tuần sau.
+stakeholder | bên liên quan |  | stakeholders | We discussed the plan with all stakeholders. | Chúng tôi đã bàn kế hoạch với mọi bên liên quan.
+outsource | thuê ngoài |  | outsourced · outsourced | We outsource our bookkeeping to an accountant. | Chúng tôi thuê một kế toán bên ngoài làm sổ sách.
+feasible | khả thi |  | more feasible · most feasible | Opening a second salon is not feasible yet. | Mở tiệm thứ hai hiện chưa khả thi.
+sustainable | bền vững | ♻️ | more sustainable · most sustainable | We want a sustainable business, not quick money. | Chúng tôi muốn kinh doanh bền vững, không phải kiếm tiền nhanh.
+competitive | cạnh tranh |  | more competitive · most competitive · competitive prices = giá cạnh tranh | Our prices are very competitive. | Giá của chúng tôi rất cạnh tranh.
+consistent | nhất quán |  | more consistent · most consistent | Customers expect consistent quality. | Khách mong chất lượng lúc nào cũng như nhau.
+crucial | then chốt |  | crucial for sth = then chốt cho | Hygiene is crucial in a nail salon. | Vệ sinh là yếu tố then chốt ở tiệm nail.
+significant | đáng kể |  | more significant · most significant | There was a significant increase in energy costs. | Chi phí năng lượng đã tăng đáng kể.
+temporary contract | hợp đồng tạm thời |  | temporary contracts · ngược lại: permanent contract | She is on a temporary contract until June. | Cô ấy làm hợp đồng tạm thời đến tháng Sáu.
+redundancy | bị cắt giảm biên chế |  | redundancies · be made redundant = bị cắt giảm · 🇺🇸 hay nói: layoff | Many workers lost their jobs through redundancy. | Nhiều công nhân mất việc vì bị cắt giảm biên chế.
+appraisal | đánh giá năng lực định kỳ |  | appraisals · 🇺🇸 hay nói: performance review | I have my annual appraisal next week. | Tuần sau tôi có buổi đánh giá năng lực hằng năm.
+promotion | sự thăng chức |  | promotions · cũng nghĩa: chương trình khuyến mãi | After two years she got a promotion. | Sau hai năm cô ấy được thăng chức.
+workload | khối lượng công việc |  | thường không đếm được | Before Christmas our workload doubles. | Trước Giáng sinh khối lượng công việc của chúng tôi tăng gấp đôi.
+burnout | kiệt sức vì công việc |  | không đếm được | Too much overtime can lead to burnout. | Làm thêm giờ quá nhiều có thể dẫn đến kiệt sức.
+take into account | tính đến |  | took · taken · take sth into account | Please take the travel time into account. | Hãy tính đến thời gian đi lại.
+carry out | thực hiện |  | carried out · carried out · cụm động từ | The inspector carried out a hygiene check. | Thanh tra đã tiến hành kiểm tra vệ sinh.
 put off | hoãn lại
 come up with | nghĩ ra (ý tưởng)
 look into | xem xét

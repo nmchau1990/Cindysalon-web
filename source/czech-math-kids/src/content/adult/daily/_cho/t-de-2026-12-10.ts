@@ -1,0 +1,13 @@
+// CHỜ BẬT: lý thuyết tiếng Đức 2026-12-10 (A2). Test cũ adult.test.ts chỉ chấp nhận mã bài tiếng Séc trong t-*.ts → khi test dùng ALL_ADULT_LESSONS thì chuyển file này ra daily/t-de-2026-12-10.ts
+export default {
+  'dea2-perfekt': [
+    { cs: 'Ich bin zwei Stunden beim Arzt gesessen.', tr: 'Tôi đã ngồi chờ ở chỗ bác sĩ hai tiếng.', vi: 'Ở Áo (và miền Nam Đức) ba động từ sitzen (ngồi), stehen (đứng), liegen (nằm) đi với „sein“: ich bin gesessen, ich bin gestanden, ich bin gelegen. Ở miền Bắc Đức lại nói „ich habe gesessen“. Cả hai đều đúng – khách Áo sẽ nói kiểu „bin gesessen“.' },
+    { cs: 'Gestern war ich krank und hatte keine Zeit.', tr: 'Hôm qua tôi bị ốm và không có thời gian.', vi: 'Với „sein“ (là, ở) và „haben“ (có), khi kể chuyện người ta hay dùng dạng ngắn: war (đã là/ở), hatte (đã có) thay cho „bin gewesen“, „habe gehabt“. Các động từ khuyết thiếu cũng vậy: musste (đã phải), konnte (đã có thể), wollte (đã muốn). Bài thi viết A2 dùng dạng này cho gọn.' },
+    { cs: 'Letzte Woche habe ich meine Mutter in Vietnam angerufen.', tr: 'Tuần trước tôi đã gọi điện cho mẹ tôi ở Việt Nam.', vi: 'Khi câu bắt đầu bằng từ chỉ thời gian (Gestern, Letzte Woche, Am Montag), „haben/sein“ vẫn phải đứng ở vị trí thứ 2, ngay sau từ chỉ thời gian, rồi mới đến người làm: „Gestern habe ich …“. Người Việt hay nói sai „Gestern ich habe …“.' },
+  ],
+  'dea2-dativ': [
+    { cs: 'Die kurzen Haare stehen Ihnen sehr gut.', tr: 'Tóc ngắn rất hợp với ông/bà.', vi: 'Một số động từ luôn đi với Dativ (người nhận, người được hưởng) dù tiếng Việt không có chữ „cho“: passen (vừa, hợp), stehen (hợp với – nói về kiểu tóc, quần áo), schmecken (ngon với ai), gehören (thuộc về), danken (cảm ơn). Vì vậy nói „Das passt mir“, „Das schmeckt mir“, không nói „mich“.' },
+    { cs: 'Die Tasche liegt auf dem Stuhl. – Ich lege die Tasche auf den Stuhl.', tr: 'Cái túi nằm trên ghế. – Tôi đặt cái túi lên ghế.', vi: 'Các giới từ chỉ vị trí in, an, auf, neben, vor, hinter, über, unter, zwischen: hỏi „ở đâu?“ (Wo?, đứng yên) thì dùng Dativ – dem/der; hỏi „đi/đặt vào đâu?“ (Wohin?, có chuyển động tới) thì dùng Akkusativ (người/vật bị tác động) – den/die/das.' },
+    { cs: 'Ich war vor einer Woche beim Zahnarzt. Im Jänner habe ich wieder einen Termin.', tr: 'Cách đây một tuần tôi đã đi nha sĩ. Tháng Một tôi lại có lịch hẹn.', vi: '„vor“ + Dativ đứng trước khoảng thời gian nghĩa là „cách đây“: vor einer Woche, vor zwei Tagen, vor drei Jahren (số nhiều Dativ thêm -n). Tháng đi với „im“ (= in dem): im Mai, im Dezember. Người Áo nói „im Jänner“ thay cho „im Januar“, trên giấy tờ Áo cũng viết Jänner.' },
+  ],
+}

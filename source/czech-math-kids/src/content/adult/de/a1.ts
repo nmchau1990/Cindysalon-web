@@ -360,17 +360,17 @@ const alltag = adultLesson({
   mistakes: ['„Um 6 Uhr ich stehe auf“ → đúng: „Um 6 Uhr stehe ich auf“.', '„Ich aufstehe“ → đúng: „Ich stehe auf“.', '„Er fahrt“ → đúng: „Er fährt“.'],
 }, `
 # words
-aufstehen | thức dậy | ⏰
-frühstücken | ăn sáng | 🥐
-das Mittagessen | bữa trưa | 🍜
-das Abendessen | bữa tối | 🍽️
-arbeiten | làm việc | 💼
-anfangen | bắt đầu
-aufhören | kết thúc / dừng
-kochen | nấu ăn | 🍳
-fernsehen | xem tivi | 📺
-schlafen | ngủ | 🛏️
-duschen | tắm vòi sen | 🚿
+aufstehen | thức dậy | ⏰ | er steht auf · ist aufgestanden · động từ tách
+frühstücken | ăn sáng | 🥐 | er frühstückt · hat gefrühstückt
+das Mittagessen | bữa trưa | 🍜 | die Mittagessen
+das Abendessen | bữa tối | 🍽️ | die Abendessen
+arbeiten | làm việc | 💼 | er arbeitet · hat gearbeitet
+anfangen | bắt đầu |  | er fängt an · hat angefangen · động từ tách
+aufhören | kết thúc / dừng |  | er hört auf · hat aufgehört · động từ tách
+kochen | nấu ăn | 🍳 | er kocht · hat gekocht
+fernsehen | xem tivi | 📺 | er sieht fern · hat ferngesehen · động từ tách
+schlafen | ngủ | 🛏️ | er schläft · hat geschlafen
+duschen | tắm vòi sen | 🚿 | er duscht · hat geduscht
 immer | luôn luôn
 oft | thường
 manchmal | thỉnh thoảng
@@ -378,8 +378,8 @@ nie | không bao giờ
 früh | sớm
 spät | muộn
 jeden Tag | mỗi ngày
-fahren | đi (bằng xe) / lái | 🚗
-einkaufen | đi mua sắm | 🛒
+fahren | đi (bằng xe) / lái | 🚗 | er fährt · ist gefahren
+einkaufen | đi mua sắm | 🛒 | er kauft ein · hat eingekauft · động từ tách
 
 # easy
 Ich ___ in einem Salon. | Tôi làm ở một tiệm. | arbeite | arbeitet; arbeiten | ich → -e.
