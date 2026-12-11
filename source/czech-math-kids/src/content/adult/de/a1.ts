@@ -473,26 +473,26 @@ const einkaufen = adultLesson({
   mistakes: ['„Ich möchte ein Kaffee“ → đúng: „einen Kaffee“.', '„Was kostet die Äpfel?“ → đúng: „Was kosten die Äpfel?“.', '„ein Kilo von Äpfel“ → đúng: „ein Kilo Äpfel“.'],
 }, `
 # words
-das Brot | bánh mì | 🍞
-die Milch | sữa | 🥛
-das Ei | trứng | 🥚
-der Apfel | quả táo | 🍎
-das Wasser | nước | 💧
-das Fleisch | thịt | 🥩
-der Fisch | cá | 🐟
-der Reis | gạo / cơm | 🍚
-das Gemüse | rau củ | 🥦
-der Käse | phô mai | 🧀
-die Flasche | cái chai | 🍾
-der Preis | giá
+das Brot | bánh mì | 🍞 | die Brote
+die Milch | sữa | 🥛 | không có số nhiều
+das Ei | trứng | 🥚 | die Eier
+der Apfel | quả táo | 🍎 | die Äpfel
+das Wasser | nước | 💧 | thường không dùng số nhiều
+das Fleisch | thịt | 🥩 | không có số nhiều
+der Fisch | cá | 🐟 | die Fische
+der Reis | gạo / cơm | 🍚 | thường không dùng số nhiều
+das Gemüse | rau củ | 🥦 | thường không dùng số nhiều
+der Käse | phô mai | 🧀 | die Käse
+die Flasche | cái chai | 🍾 | die Flaschen
+der Preis | giá |  | die Preise
 billig | rẻ
 teuer | đắt | 💰
-zahlen | trả tiền | 💳
+zahlen | trả tiền | 💳 | er zahlt · hat gezahlt
 bar | tiền mặt | 💵
-die Rechnung | hóa đơn | 🧾
-die Tasche | túi | 🛍️
-der Supermarkt | siêu thị | 🏪
-die Speisekarte | thực đơn | 📋
+die Rechnung | hóa đơn | 🧾 | die Rechnungen · ở quán gọi tính tiền: Zahlen, bitte!
+die Tasche | túi | 🛍️ | die Taschen · 🇦🇹 túi nilon, túi giấy: das Sackerl
+der Supermarkt | siêu thị | 🏪 | die Supermärkte
+die Speisekarte | thực đơn | 📋 | die Speisekarten
 
 # easy
 Ich ___ einen Kaffee, bitte. | Cho tôi một cà phê. | möchte | möchtest; möchten | ich → möchte.

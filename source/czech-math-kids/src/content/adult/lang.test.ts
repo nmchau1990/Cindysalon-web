@@ -75,3 +75,10 @@ describe('Thi nói trong đề thi thử', () => {
     expect(examLevel('de-b1')).toBe('B1'); expect(examLevel('a2')).toBe('A2'); expect(examLevel('en-a1')).toBe('A1'); expect(examLevel('realie')).toBeNull()
   })
 })
+
+// Chuẩn từ mới tiếng Anh: mọi từ có câu ví dụ + dịch (đã bổ sung xong 2026-12-11)
+describe('Từ mới tiếng Anh – chuẩn chất lượng', () => {
+  it('mọi từ có ví dụ', () => {
+    for (const ws of Object.values(DAILY_WORDS_BY.en)) for (const w of ws) expect(w.ex?.cs && w.ex?.vi, w.cs).toBeTruthy()
+  })
+})

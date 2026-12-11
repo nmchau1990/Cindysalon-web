@@ -249,12 +249,12 @@ workload | khối lượng công việc |  | thường không đếm được | 
 burnout | kiệt sức vì công việc |  | không đếm được | Too much overtime can lead to burnout. | Làm thêm giờ quá nhiều có thể dẫn đến kiệt sức.
 take into account | tính đến |  | took · taken · take sth into account | Please take the travel time into account. | Hãy tính đến thời gian đi lại.
 carry out | thực hiện |  | carried out · carried out · cụm động từ | The inspector carried out a hygiene check. | Thanh tra đã tiến hành kiểm tra vệ sinh.
-put off | hoãn lại
-come up with | nghĩ ra (ý tưởng)
-look into | xem xét
-point out | chỉ ra
-nevertheless | tuy vậy
-whereas | trong khi (đối lập)
-furthermore | hơn nữa
+put off | hoãn lại | ⏳ | put · put · cụm động từ: put sth off, put off doing sth | Don't put off your dentist appointment again. | Đừng hoãn lịch hẹn nha sĩ thêm lần nữa.
+come up with | nghĩ ra (ý tưởng) | 💡 | came up with · come up with · cụm động từ | She came up with a great name for the salon. | Cô ấy đã nghĩ ra một cái tên tuyệt vời cho tiệm.
+look into | xem xét | 🔍 | looked into · looked into · cụm động từ | The bank will look into the problem. | Ngân hàng sẽ xem xét vấn đề này.
+point out | chỉ ra | 👉 | pointed out · pointed out · cụm động từ · point out that … | The inspector pointed out two small problems. | Thanh tra đã chỉ ra hai vấn đề nhỏ.
+nevertheless | tuy vậy | ↔️ | trạng từ, thường đứng đầu câu | The rent is high. Nevertheless, the location is perfect. | Tiền thuê cao. Tuy vậy, vị trí thì tuyệt vời.
+whereas | trong khi (đối lập) | ⚖️ | liên từ nối hai vế đối lập | Gel lasts three weeks, whereas normal polish lasts one. | Sơn gel giữ được ba tuần, trong khi sơn thường chỉ giữ một tuần.
+furthermore | hơn nữa | ➕ | trạng từ, trang trọng · thường đứng đầu câu | The flat is cheap. Furthermore, it is close to the school. | Căn hộ rẻ. Hơn nữa, nó gần trường học.
 `),
 }
