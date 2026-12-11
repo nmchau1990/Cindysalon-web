@@ -19,29 +19,29 @@ const adj = adultLesson({
   mistakes: ['„Nový auto“ → đúng „nové auto“ (auto là giống trung).', '„Ten kniha“ → đúng „ta kniha“.'],
 }, `
 # words
-nový | mới
-starý | cũ, già
-velký | to, lớn
-malý | nhỏ
-hezký | đẹp
-ošklivý | xấu
-drahý | đắt
-levný | rẻ
-dobrý | tốt, ngon
-špatný | tồi, xấu
-dlouhý | dài
-krátký | ngắn
-teplý | ấm
-studený | lạnh
-čistý | sạch
-špinavý | bẩn
-rychlý | nhanh
-pomalý | chậm
-moderní | hiện đại
-těžký | nặng, khó
-lehký | nhẹ, dễ
-plný | đầy
-prázdný | trống, rỗng
+nový | mới | | novější · nejnovější
+starý | cũ, già | | starší · nejstarší
+velký | to, lớn | | větší · největší
+malý | nhỏ | | menší · nejmenší
+hezký | đẹp | | hezčí · nejhezčí
+ošklivý | xấu | | ošklivější · nejošklivější
+drahý | đắt | | dražší · nejdražší
+levný | rẻ | | levnější · nejlevnější
+dobrý | tốt, ngon | | lepší · nejlepší
+špatný | tồi, xấu | | horší · nejhorší
+dlouhý | dài | | delší · nejdelší
+krátký | ngắn | | kratší · nejkratší
+teplý | ấm | | teplejší · nejteplejší
+studený | lạnh | | studenější · nejstudenější
+čistý | sạch | | čistší · nejčistší
+špinavý | bẩn | | špinavější · nejšpinavější
+rychlý | nhanh | | rychlejší · nejrychlejší
+pomalý | chậm | | pomalejší · nejpomalejší
+moderní | hiện đại | | modernější · nejmodernější
+těžký | nặng, khó | | těžší · nejtěžší
+lehký | nhẹ, dễ | | lehčí · nejlehčí
+plný | đầy | | plnější · nejplnější
+prázdný | trống, rỗng | | prázdnější · nejprázdnější
 # easy
 ___ muž | (người) đàn ông | ten | ta; to | muž – giống đực.
 ___ žena | (người) phụ nữ | ta | ten; to | žena – giống cái.
