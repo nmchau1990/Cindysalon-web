@@ -363,33 +363,33 @@ const time = adultLesson({
   mistakes: ['Hiểu „půl osmé“ là 8:30 – thực ra là 7:30.', 'Nhầm „červen“ (tháng 6) và „červenec“ (tháng 7).'],
 }, `
 # words
-pondělí | thứ Hai
-úterý | thứ Ba
-středa | thứ Tư
-čtvrtek | thứ Năm
-pátek | thứ Sáu
-sobota | thứ Bảy
-neděle | Chủ nhật
-leden | tháng 1 | ❄️
-únor | tháng 2
-březen | tháng 3
-duben | tháng 4
-květen | tháng 5 | 🌸
-červen | tháng 6
-červenec | tháng 7 | ☀️
-srpen | tháng 8
-září | tháng 9 | 🍂
-říjen | tháng 10
-listopad | tháng 11
-prosinec | tháng 12 | 🎄
+pondělí | thứ Hai | | s. · v pondělí
+úterý | thứ Ba | | s. · v úterý
+středa | thứ Tư | | ž. · středy · ve středu
+čtvrtek | thứ Năm | | m. · cách 2 čtvrtka · čtvrtky · ve čtvrtek
+pátek | thứ Sáu | | m. · cách 2 pátku · pátky · v pátek
+sobota | thứ Bảy | | ž. · soboty · v sobotu
+neděle | Chủ nhật | | ž. · neděle · v neděli
+leden | tháng 1 | ❄️ | m. · cách 2 ledna · v lednu
+únor | tháng 2 | | m. · cách 2 února · v únoru
+březen | tháng 3 | | m. · cách 2 března · v březnu
+duben | tháng 4 | | m. · cách 2 dubna · v dubnu
+květen | tháng 5 | 🌸 | m. · cách 2 května · v květnu
+červen | tháng 6 | | m. · cách 2 června · v červnu
+červenec | tháng 7 | ☀️ | m. · cách 2 července · v červenci
+srpen | tháng 8 | | m. · cách 2 srpna · v srpnu
+září | tháng 9 | 🍂 | s. · v září
+říjen | tháng 10 | | m. · cách 2 října · v říjnu
+listopad | tháng 11 | | m. · cách 2 listopadu · v listopadu
+prosinec | tháng 12 | 🎄 | m. · cách 2 prosince · v prosinci
 dnes | hôm nay
 zítra | ngày mai
 včera | hôm qua
-ráno | buổi sáng | 🌅
-odpoledne | buổi chiều
-večer | buổi tối | 🌆
-týden | tuần
-hodina | giờ, tiếng | ⏰
+ráno | buổi sáng | 🌅 | s. · rána
+odpoledne | buổi chiều | | s. · odpoledne
+večer | buổi tối | 🌆 | m. · cách 2 večera · večery
+týden | tuần | | m. · cách 2 týdne · týdny
+hodina | giờ, tiếng | ⏰ | ž. · hodiny
 otevřeno | mở cửa | 🟢
 zavřeno | đóng cửa | 🔴
 # easy
