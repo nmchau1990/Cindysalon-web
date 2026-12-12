@@ -584,21 +584,21 @@ const wohnen = adultLesson({
   mistakes: ['„Es gibt ein Park“ → đúng: „einen Park“ (Akkusativ).', '„Es sind zwei Zimmer“ để nói „có“ → dùng „Es gibt zwei Zimmer“.'],
 }, `
 # words
-das Haus | ngôi nhà | 🏠
-die Wohnung | căn hộ | 🏢
-die Küche | nhà bếp | 🍳
-das Schlafzimmer | phòng ngủ | 🛏️
-das Bad | phòng tắm | 🛁
-das Wohnzimmer | phòng khách | 🛋️
-der Tisch | cái bàn
-der Stuhl | cái ghế | 🪑
-das Fenster | cửa sổ | 🪟
-die Tür | cửa ra vào | 🚪
-der Garten | vườn | 🌳
-die Straße | đường phố
-die Bank | ngân hàng | 🏦
-die Apotheke | hiệu thuốc | 💊
-der Bahnhof | nhà ga | 🚉
+das Haus | ngôi nhà | 🏠 | die Häuser
+die Wohnung | căn hộ | 🏢 | die Wohnungen
+die Küche | nhà bếp | 🍳 | die Küchen
+das Schlafzimmer | phòng ngủ | 🛏️ | die Schlafzimmer
+das Bad | phòng tắm | 🛁 | die Bäder
+das Wohnzimmer | phòng khách | 🛋️ | die Wohnzimmer
+der Tisch | cái bàn |  | die Tische
+der Stuhl | cái ghế | 🪑 | die Stühle · 🇦🇹 ghế tựa thường gọi: der Sessel
+das Fenster | cửa sổ | 🪟 | die Fenster
+die Tür | cửa ra vào | 🚪 | die Türen
+der Garten | vườn | 🌳 | die Gärten
+die Straße | đường phố |  | die Straßen
+die Bank | ngân hàng | 🏦 | die Banken · (die Bänke = những ghế băng dài)
+die Apotheke | hiệu thuốc | 💊 | die Apotheken
+der Bahnhof | nhà ga | 🚉 | die Bahnhöfe
 links | bên trái | ⬅️
 rechts | bên phải | ➡️
 geradeaus | thẳng
