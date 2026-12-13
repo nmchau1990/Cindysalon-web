@@ -24,23 +24,23 @@ const perfekt = adultLesson({
 gestern | hôm qua
 letzte Woche | tuần trước
 vor (zwei Jahren) | cách đây (hai năm)
-gemacht | đã làm
-gegessen | đã ăn
-gekauft | đã mua
-gesehen | đã xem / đã thấy
-gefahren | đã đi (xe)
-gekommen | đã đến
-getrunken | đã uống
-besuchen | thăm | 🧳
-der Urlaub | kỳ nghỉ | 🏖️
-der Ausflug | chuyến dã ngoại | 🚆
+gemacht | đã làm |  | machen · hat gemacht
+gegessen | đã ăn |  | essen · hat gegessen
+gekauft | đã mua |  | kaufen · hat gekauft
+gesehen | đã xem / đã thấy |  | sehen · hat gesehen
+gefahren | đã đi (xe) |  | fahren · ist gefahren (đi bằng xe) · hat gefahren (lái xe, chở)
+gekommen | đã đến |  | kommen · ist gekommen
+getrunken | đã uống |  | trinken · hat getrunken
+besuchen | thăm | 🧳 | er besucht · hat besucht
+der Urlaub | kỳ nghỉ | 🏖️ | die Urlaube · Urlaub machen = đi nghỉ
+der Ausflug | chuyến dã ngoại | 🚆 | die Ausflüge
 müde | mệt | 😴
-geboren | được sinh ra | 👶
-umziehen | chuyển nhà | 📦
-das Wetter | thời tiết | 🌤️
-der See | hồ | 🏞️
-die Berge | núi non | ⛰️
-passieren | xảy ra
+geboren | được sinh ra | 👶 | Ich bin 1990 geboren. (người còn sống dùng „bin“)
+umziehen | chuyển nhà | 📦 | er zieht um · ist umgezogen · động từ tách · 🇦🇹 cũng nói: übersiedeln
+das Wetter | thời tiết | 🌤️ | không có số nhiều
+der See | hồ | 🏞️ | die Seen · (die See = biển)
+die Berge | núi non | ⛰️ | số ít: der Berg
+passieren | xảy ra |  | es passiert · ist passiert
 
 # easy
 Ich ___ gestern lange gearbeitet. | Hôm qua tôi làm việc lâu. | habe | bin; hat | arbeiten → haben.
