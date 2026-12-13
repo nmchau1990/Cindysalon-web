@@ -331,28 +331,28 @@ const day = adultLesson({
   mistakes: ['„Já myju“ khi muốn nói „tôi tắm rửa“ → phải có „se“: „Já se myju“.', '„Nikdy snídám“ → đúng „Nikdy nesnídám“.'],
 }, `
 # words
-vstávat | thức dậy | ⏰
-mýt se | tắm rửa
-sprchovat se | tắm vòi sen | 🚿
-čistit si zuby | đánh răng | 🪥
-oblékat se | mặc quần áo
-snídat | ăn sáng | 🥐
-obědvat | ăn trưa
-večeřet | ăn tối
-odpočívat | nghỉ ngơi | 🛋️
-dívat se | xem | 📺
-učit se | học | 📚
-chodit spát | đi ngủ | 😴
-vařit | nấu ăn
-uklízet | dọn dẹp | 🧹
-nakupovat | mua sắm | 🛒
+vstávat | thức dậy | ⏰ | nedok. · vstávám · dok. vstát (vstanu)
+mýt se | tắm rửa | | nedok. · myju se/myji se · dok. umýt se
+sprchovat se | tắm vòi sen | 🚿 | nedok. · sprchuju se/sprchuji se · dok. osprchovat se
+čistit si zuby | đánh răng | 🪥 | nedok. · čistím si · dok. vyčistit si
+oblékat se | mặc quần áo | | nedok. · oblékám se · dok. obléknout se (obléknu se)
+snídat | ăn sáng | 🥐 | nedok. · snídám · dok. nasnídat se
+obědvat | ăn trưa | | nedok. · obědvám · dok. naobědvat se
+večeřet | ăn tối | | nedok. · večeřím · dok. navečeřet se
+odpočívat | nghỉ ngơi | 🛋️ | nedok. · odpočívám · dok. odpočinout si
+dívat se | xem | 📺 | nedok. · dívám se · dok. podívat se
+učit se | học | 📚 | nedok. · učím se · dok. naučit se
+chodit spát | đi ngủ | 😴 | nedok. · chodím spát (thường xuyên) · một lần: jít spát
+vařit | nấu ăn | | nedok. · vařím · dok. uvařit
+uklízet | dọn dẹp | 🧹 | nedok. · uklízím · dok. uklidit
+nakupovat | mua sắm | 🛒 | nedok. · nakupuju/nakupuji · dok. nakoupit
 obvykle | thường thường
 vždycky | luôn luôn
 často | hay, thường xuyên
 někdy | đôi khi
 nikdy | không bao giờ
-pauza | giờ nghỉ
-ráno | buổi sáng
+pauza | giờ nghỉ | | ž. · pauzy
+ráno | buổi sáng | | s. · rána · cách 2 rána
 # easy
 Ráno ___ v šest. | Sáng tôi ___ lúc 6 giờ. | vstávám | spím; večeřím | vstávat = dậy.
 Ráno ___ kávu a rohlík. | Sáng tôi ___ cà phê và bánh mì. | snídám | večeřím; obědvám | snídat.
