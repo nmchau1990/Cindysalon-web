@@ -33,20 +33,44 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = Path(os.environ.get("STOCK_OUT", ROOT / "web" / "data"))
 
 
-def evaluate_history(hist: list[dict], closes: dict[str, pd.Series]) -> dict:
-    """Chấm điểm các tín hiệu đã phát ở quá khứ sau FWD phiên (đo tỷ lệ đúng thực tế)."""
+def evaluate_history(hist: list[dict], bars: dict[str, pd.DataFrame], crypto: bool = False) -> dict:
+    """Chấm các khuyến nghị ĐÃ GHI (giá, cắt lỗ, mục tiêu cố định lúc ra khuyến nghị, không tính lại).
+    Lệnh mua: theo dõi từ phiên T+2 (coin: phiên kế tiếp), chạm cắt lỗ / mục tiêu / hết FWD phiên.
+    Ngoài ra giữ thước đo cũ: giá sau FWD phiên so với giá khuyến nghị."""
     done = []
+    first = 1 if crypto else 2
+    cost = S.COST_CRYPTO if crypto else S.COST_VN
     for h in hist:
-        s = closes.get(h["symbol"])
-        if s is None:
+        b = bars.get(h["symbol"])
+        if b is None or h.get("closed"):
+            if "ok" in h:
+                done.append(h)
             continue
-        after = s[s.index > pd.Timestamp(h["date"])]
-        if len(after) >= S.FWD:
-            px = float(after.iloc[S.FWD - 1])
+        after = b[b.index > pd.Timestamp(h["date"])]
+        bullish = "MUA" in h["action"] and "TRÁNH" not in h["action"]
+        if bullish and h.get("stop") and h.get("target"):
+            res = None
+            for k in range(first - 1, min(len(after), S.FWD)):
+                lo, hi, op = float(after.low.iloc[k]), float(after.high.iloc[k]), float(after.open.iloc[k])
+                if lo <= h["stop"]:
+                    res = (min(op, h["stop"]), "cắt lỗ", after.index[k]); break
+                if hi >= h["target"]:
+                    res = (max(op, h["target"]), "chốt lời", after.index[k]); break
+            if res is None and len(after) >= S.FWD:
+                res = (float(after.close.iloc[S.FWD - 1]), f"hết {S.FWD} phiên", after.index[S.FWD - 1])
+            if res:
+                h["exit"], h["why"], h["exit_date"] = round(res[0], 6), res[1], res[2].strftime("%Y-%m-%d")
+                h["result"] = round((res[0] / h["price"] - 1 - cost) * 100, 2)
+                h["ok"] = h["result"] > 0
+                h["closed"] = True
+            else:
+                h["now"] = round((float(after.close.iloc[-1]) / h["price"] - 1) * 100, 2) if len(after) else 0.0
+        elif len(after) >= S.FWD:
+            px = float(after.close.iloc[S.FWD - 1])
             ret = px / h["price"] - 1
             h["result"] = round(ret * 100, 2)
-            bullish = "MUA" in h["action"] and "TRÁNH" not in h["action"]
             h["ok"] = bool(ret > 0) if bullish else bool(ret < 0)
+            h["closed"] = True
         if "ok" in h:
             done.append(h)
     by = {}
@@ -100,9 +124,10 @@ def main():
         d = S.decide(s, df, stats, dv, today)
         d.update(exchange=ex, tv=f"{ex}:{s}", watch=s in WATCH, core=s in core_set)
         cp = S.chart_payload(df)
-        cp["info"] = {k: d[k] for k in ("reasons", "levels", "dividends")}
+        cp["info"] = {k: d[k] for k in ("reasons", "levels", "dividends", "trades")}
+        d.pop("trades", None)
         (OUT / "ohlc" / f"{s}.json").write_text(S.jdumps(cp, separators=(",", ":")), encoding="utf-8")
-        closes[s] = df.set_index("time").close.tail(80)
+        closes[s] = df.set_index("time")[["open", "high", "low", "close"]].tail(80)
         d["reasons"] = []  # bài phân tích đầy đủ nằm trong ohlc/{mã}.json cho file danh sách nhẹ
         d["dividends"] = d["dividends"][:1]
         rows.append(d)
@@ -152,8 +177,10 @@ def main():
     for r in rows:
         if r["action"] in ("MUA", "MUA THĂM DÒ", "MUA KHI ĐIỀU CHỈNH", "THEO DÕI MUA", "BÁN / TRÁNH MUA", "CHỐT LỜI MỘT PHẦN") and (r["symbol"], r["date"]) not in seen \
                 and recent.get((r["symbol"], r["action"]), "") < cutoff:
+            L = r.get("levels") or {}
             hist.append({"symbol": r["symbol"], "date": r["date"], "price": r["price"], "action": r["action"],
-                         "patterns": [p["k"] for p in r["patterns"]]})
+                         "patterns": [p["k"] for p in r["patterns"]],
+                         "stop": L.get("stop"), "target": L.get("target"), "logged": dt.datetime.now().strftime("%Y-%m-%d %H:%M")})
     live = evaluate_history(hist, closes)
     hp.write_text(S.jdumps(hist, indent=0), encoding="utf-8")
 

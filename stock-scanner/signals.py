@@ -461,7 +461,8 @@ def decide(sym: str, df: pd.DataFrame, stats: dict, divs: list[dict], today, mar
             "date": last.time.strftime("%Y-%m-%d"), "trend": trend, "rsi": round(r, 1), "volRatio": round(vr, 2),
             "value20": round(val20, 1), "ret63": round(ret63 * 100, 1), "action": action, "score": score,
             "patterns": [{"k": k, "name": PATTERNS[k][0], "dir": PATTERNS[k][1], "valid": bool(stats.get(k, {}).get("valid")), "cand": bool(stats.get(k, {}).get("candidate"))} for k in fresh],
-            "reversal5": rev5, "reasons": reasons, "levels": levels, "dividends": upcoming, "cats": cats}
+            "reversal5": rev5, "reasons": reasons, "levels": levels, "dividends": upcoming, "cats": cats,
+            "trades": trades}
 
 
 def chart_payload(df: pd.DataFrame, bars: int = 200) -> dict:

@@ -100,7 +100,8 @@ def main():
         d = S.decide(s.replace("USDT", ""), df, stats, [], today, market="crypto")
         d.update(symbol=s.replace("USDT", ""), pair=s, exchange="BINANCE", tv=f"BINANCE:{s}", watch=s in ("BTCUSDT", "ETHUSDT"), core=s in core)
         cp = S.chart_payload(df)
-        cp["info"] = {k: d[k] for k in ("reasons", "levels", "dividends")}
+        cp["info"] = {k: d[k] for k in ("reasons", "levels", "dividends", "trades")}
+        d.pop("trades", None)
         (OUT / "ohlc" / f"{d['symbol']}.json").write_text(S.jdumps(cp, separators=(",", ":")), encoding="utf-8")
         d["reasons"] = []
         rows.append(d)
@@ -120,9 +121,11 @@ def main():
         if r["action"] in ("MUA", "MUA THĂM DÒ", "MUA KHI ĐIỀU CHỈNH", "THEO DÕI MUA", "BÁN KHỐNG", "THEO DÕI BÁN", "CHỐT LỜI MỘT PHẦN") \
                 and recent.get((r["symbol"], r["action"]), "") < cutoff:
             hist.append({"symbol": r["symbol"], "date": r["date"], "price": r["price"], "action": r["action"],
-                         "patterns": [p["k"] for p in r["patterns"]]})
-    closes = {s.replace("USDT", ""): frames[s].set_index("time").close.tail(80) for s in frames}
-    live = evaluate_history(hist, closes)
+                         "patterns": [p["k"] for p in r["patterns"]],
+                         "stop": (r.get("levels") or {}).get("stop"), "target": (r.get("levels") or {}).get("target"),
+                         "logged": dt.datetime.now().strftime("%Y-%m-%d %H:%M")})
+    closes = {s.replace("USDT", ""): frames[s].set_index("time")[["open", "high", "low", "close"]].tail(80) for s in frames}
+    live = evaluate_history(hist, closes, crypto=True)
     hp.write_text(S.jdumps(hist, indent=0), encoding="utf-8")
 
     meta = {"generated": dt.datetime.now().strftime("%Y-%m-%d %H:%M"), "demo": False, "fwd": S.FWD, "market": "crypto",
