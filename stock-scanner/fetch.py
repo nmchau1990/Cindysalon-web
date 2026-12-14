@@ -54,6 +54,20 @@ def _ohlc_dnse(symbol: str, days: int) -> pd.DataFrame:
     return df
 
 
+def get_h1(symbol: str, bars: int = 600) -> dict:
+    """Nến 1 giờ gần nhất (~120 phiên) từ Vietcap, để vẽ chart H1/H4. Giá nghìn đồng, thời gian = giờ VN (unix giả UTC).
+    Lưu ý: nến giờ không điều chỉnh cổ tức như nến ngày, chỉ dùng để xem."""
+    to = int(time.time()) + 3600
+    body = {"timeFrame": "ONE_HOUR", "symbols": [symbol], "to": to, "countBack": bars}
+    hd = dict(UA, Referer="https://trading.vietcap.com.vn/", Origin="https://trading.vietcap.com.vn")
+    r = _S.post(VCI_URL, json=body, headers=hd, timeout=20)
+    r.raise_for_status()
+    d = r.json()[0]
+    t = [int(x) + 7 * 3600 for x in d["t"]]
+    f = lambda a: [round(float(x) / 1000.0, 3) for x in a]
+    return {"t": t, "o": f(d["o"]), "h": f(d["h"]), "l": f(d["l"]), "c": f(d["c"]), "v": [int(float(x)) for x in d["v"]]}
+
+
 def _clean(df: pd.DataFrame) -> pd.DataFrame:
     """Làm sạch chuỗi giá (giá Vietcap đã được điều chỉnh cổ tức/chia tách, không cần điều chỉnh thêm):
     - bỏ nến giá <= 0 (lỗi dữ liệu, gây lợi nhuận -100%/vô cực);

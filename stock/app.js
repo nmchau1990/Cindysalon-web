@@ -137,7 +137,7 @@
         <div class="legend"><span><i style="background:#f0b90b"></i>EMA20</span><span><i style="background:#4c8dff"></i>EMA50</span><span><i style="background:#c084fc"></i>EMA200</span></div>
       </div>
       <div id="chart" ${useTV() ? 'hidden' : ''}></div><div id="tvchart" ${useTV() ? '' : 'hidden'}></div>
-      <p class="muted" style="font-size:11px;margin:4px 0 0">${TVONLY() ? `Khung ${tf} lấy từ TradingView. Tín hiệu và kiểm định của app tính trên nến ngày (D1); trên ${tf} chỉ để canh điểm vào.` : `Tín hiệu và kiểm định của app tính trên nến ngày (D1). Vùng xanh = mục tiêu, vùng đỏ = cắt lỗ, từ ngày mua tới ngày thoát; ✓/✗ = kết quả sau phí. "KN mua" = khuyến nghị app đã ghi lúc ra (cố định, không tính lại), "Mua" = áp quy tắc app lên dữ liệu quá khứ.${tf === 'W' ? ' Nến tuần tổng hợp từ ~200 phiên gần nhất; mũi tên = ngày có tín hiệu.' : ''}`}</p>
+      <p class="muted" style="font-size:11px;margin:4px 0 0">${INTRA() ? `Nến ${tf} giờ Việt Nam, ~120 phiên gần nhất (H4: phiên sáng 9:00 và phiên chiều 13:00). Nến giờ không điều chỉnh cổ tức. Tín hiệu và kiểm định của app tính trên nến ngày; ${tf} chỉ để canh điểm vào. Đường đỏ/xanh = cắt lỗ/mục tiêu nếu có khuyến nghị.` : TVONLY() ? `Khung ${tf} lấy từ TradingView. Tín hiệu và kiểm định của app tính trên nến ngày (D1); trên ${tf} chỉ để canh điểm vào.` : `Tín hiệu và kiểm định của app tính trên nến ngày (D1). Vùng xanh = mục tiêu, vùng đỏ = cắt lỗ, từ ngày mua tới ngày thoát; ✓/✗ = kết quả sau phí. "KN mua" = khuyến nghị app đã ghi lúc ra (cố định, không tính lại), "Mua" = áp quy tắc app lên dữ liệu quá khứ.${tf === 'W' ? ' Nến tuần tổng hợp từ ~200 phiên gần nhất; mũi tên = ngày có tín hiệu.' : ''}`}</p>
       <h3 class="sec">Phân tích &amp; lý do</h3>
       <ul class="reasons" id="rs"><li>Đang tải bài phân tích…</li></ul>
       ${buy ? `<div class="levels">
@@ -161,7 +161,11 @@
         <div class="tscroll"><table><thead><tr><th>Mô hình</th><th>Số lần ở mã này</th><th>Đúng hướng (mã)</th><th>Lãi TB 20p (mã)</th><th>Toàn thị trường</th><th>Ước lượng gộp</th></tr></thead><tbody>
         ${ph.map(x => `<tr class="${x.n < 5 ? 'weak' : ''}"><td>${x.valid ? '✅ ' : x.cand ? '◐ ' : ''}${x.name.split(' (')[0]} ${x.dir > 0 ? '↑' : '↓'}</td><td>${x.n}</td><td>${String(x.win).replace('.', ',')}%</td><td class="${x.mean >= 0 ? 'up' : 'down'}">${pct(x.mean, 1)}</td><td>${String(x.win_all).replace('.', ',')}% · ${pct(x.mean_all, 1)}</td><td><b>${String(x.win_mix).replace('.', ',')}% · ${pct(x.mean_mix, 1)}</b></td></tr>`).join('')}
         </tbody></table></div><p class="muted" style="font-size:11px">Mỗi mã chỉ có ít lần xuất hiện mỗi mô hình nên số liệu riêng rất nhiễu. Cột "ước lượng gộp" trộn số liệu của mã với toàn thị trường, trọng số theo số mẫu (mã có n lần thì toàn thị trường được tính như 20 lần): mẫu càng ít thì càng dựa vào toàn thị trường. "Lãi TB 20p" tính theo hướng mô hình (mô hình giảm: giá giảm là đúng), chưa trừ phí.</p>`);
-      if (!useTV()) drawChart(sym, tf === 'W' ? weekly(d) : d);
+      if (!useTV()) {
+        if (INTRA()) getJSON(`h1/${sym}.json`).then(x => { if (sel === sym && INTRA()) drawIntra(sym, tf === 'H4' ? h4of(x) : x); })
+          .catch(() => { const el = $('#chart'); if (el) el.innerHTML = '<p class="muted" style="padding:20px">Chưa có dữ liệu nến giờ cho mã này (cập nhật sau lần quét tới). Bấm TradingView hoặc "Mở ↗" để xem.</p>'; });
+        else drawChart(sym, tf === 'W' ? weekly(d) : d);
+      }
     }).catch(e => { $('#rs').innerHTML = `<li class="warn">Không tải được dữ liệu mã này (${e.message}).</li>`; });
     if (MOBILE() && !keep) { const c = document.querySelector(`.card[data-s="${sym}"]`) || det; setTimeout(() => c.scrollIntoView({ behavior: 'smooth', block: 'start' }), 30); }
   }
@@ -251,8 +255,46 @@
       if (f.dir === 0) cs.createPriceLine({ price: f.trigger_dn, color: '#f0b90b', lineStyle: 1, lineWidth: 1, title: 'Kích hoạt ↓' });
     });
   }
-  function TVONLY() { return tf === 'H1' || tf === 'H4'; }
+  function TVONLY() { return COIN && (tf === 'H1' || tf === 'H4'); }
+  function INTRA() { return !COIN && (tf === 'H1' || tf === 'H4'); }
   function useTV() { return chartMode === 'tv' || TVONLY(); }
+  function h4of(x) {
+    const o = { t: [], o: [], h: [], l: [], c: [], v: [] };
+    x.t.forEach((t, i) => {
+      const dt = new Date(t * 1000), hr = dt.getUTCHours(), k = Math.floor(t / 86400) * 86400 + (hr < 12 ? 9 : 13) * 3600, n = o.t.length - 1;
+      if (n < 0 || o.t[n] !== k) { o.t.push(k); o.o.push(x.o[i]); o.h.push(x.h[i]); o.l.push(x.l[i]); o.c.push(x.c[i]); o.v.push(x.v[i]); }
+      else { o.h[n] = Math.max(o.h[n], x.h[i]); o.l[n] = Math.min(o.l[n], x.l[i]); o.c[n] = x.c[i]; o.v[n] += x.v[i]; }
+    });
+    return o;
+  }
+  function drawIntra(sym, d) {
+    const el = $('#chart'); if (!el) return;
+    if (chart) { chart.remove(); chart = null; }
+    chart = LightweightCharts.createChart(el, {
+      layout: { background: { color: '#181a20' }, textColor: '#848e9c', fontFamily: 'ui-monospace,Menlo,Consolas,monospace', fontSize: 11 },
+      grid: { vertLines: { color: '#1f242b' }, horzLines: { color: '#1f242b' } },
+      rightPriceScale: { borderColor: '#2b3139' }, timeScale: { borderColor: '#2b3139', timeVisible: true, secondsVisible: false },
+      crosshair: { mode: 0 }, autoSize: true, localization: { priceFormatter: p => fmtPx(p) },
+    });
+    const cs = chart.addCandlestickSeries({ upColor: '#0ecb81', downColor: '#f6465d', borderVisible: false, wickUpColor: '#0ecb81', wickDownColor: '#f6465d' });
+    cs.setData(d.t.map((t, i) => ({ time: t, open: d.o[i], high: d.h[i], low: d.l[i], close: d.c[i] })));
+    const vs = chart.addHistogramSeries({ priceScaleId: 'vol', priceFormat: { type: 'volume' }, lastValueVisible: false, priceLineVisible: false });
+    chart.priceScale('vol').applyOptions({ scaleMargins: { top: 0.82, bottom: 0 } });
+    vs.setData(d.t.map((t, i) => ({ time: t, value: d.v[i], color: d.c[i] >= d.o[i] ? 'rgba(14,203,129,.4)' : 'rgba(246,70,93,.4)' })));
+    [[20, '#f0b90b'], [50, '#4c8dff'], [200, '#c084fc']].forEach(([n, col]) => {
+      if (d.c.length < n) return;
+      const k = 2 / (n + 1); let e = d.c[0]; const pts = [];
+      d.c.forEach((c, i) => { e = i ? c * k + e * (1 - k) : c; if (i >= n - 1) pts.push({ time: d.t[i], value: e }); });
+      chart.addLineSeries({ color: col, lineWidth: 2, lastValueVisible: false, priceLineVisible: false, crosshairMarkerVisible: false }).setData(pts);
+    });
+    const r = DATA.rows.find(x => x.symbol === sym), L = r && r.levels;
+    if (L && (r.action.startsWith('MUA') || r.action === 'THEO DÕI MUA' || L.open_trade)) {
+      cs.createPriceLine({ price: L.stop, color: '#f6465d', lineStyle: 2, lineWidth: 1, title: 'Cắt lỗ' });
+      cs.createPriceLine({ price: L.target, color: '#0ecb81', lineStyle: 2, lineWidth: 1, title: 'Mục tiêu' });
+      if (L.open_trade) cs.createPriceLine({ price: L.entry, color: '#f0b90b', lineStyle: 1, lineWidth: 1, title: 'Giá mua' });
+    }
+    chart.timeScale().setVisibleLogicalRange({ from: Math.max(0, d.t.length - (tf === 'H4' ? 120 : 200)), to: d.t.length + 3 });
+  }
   function weekly(d) {
     const out = { t: [], o: [], h: [], l: [], c: [], v: [], ema20: [], ema50: [], ema200: [], markers: [] };
     const wk = t => { const x = new Date(t + 'T00:00:00Z'); const k = new Date(x - ((x.getUTCDay() + 6) % 7) * 864e5); return k.toISOString().slice(0, 10); };

@@ -130,6 +130,12 @@ def main():
         for k_ in ("trades", "phist", "forming"):
             d.pop(k_, None)
         (OUT / "ohlc" / f"{s}.json").write_text(S.jdumps(cp, separators=(",", ":")), encoding="utf-8")
+        if not a.demo:
+            try:
+                (OUT / "h1").mkdir(exist_ok=True)
+                (OUT / "h1" / f"{s}.json").write_text(json.dumps(fetch.get_h1(s), separators=(",", ":")), encoding="utf-8")
+            except Exception as e:
+                print(f"{s} H1 lỗi: {e}")
         closes[s] = df.set_index("time")[["open", "high", "low", "close"]].tail(80)
         d["reasons"] = []  # bài phân tích đầy đủ nằm trong ohlc/{mã}.json cho file danh sách nhẹ
         d["dividends"] = d["dividends"][:1]

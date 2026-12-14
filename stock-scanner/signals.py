@@ -486,7 +486,8 @@ def decide(sym: str, df: pd.DataFrame, stats: dict, divs: list[dict], today, mar
                    else "Tín hiệu tăng đã kiểm định nhưng giá còn dưới EMA20 trong xu hướng giảm. Chờ xác nhận.")
         else:
             action = "MUA" if ext < 2.5 else "MUA KHI ĐIỀU CHỈNH"
-            why = "Tín hiệu tăng đã kiểm định, không ngược xu hướng." + (" Giá đã cách EMA20 hơn 2,5 ATR, chờ lùi về gần EMA20 để giảm rủi ro." if ext >= 2.5 else "")
+            why = ("Tín hiệu tăng đã kiểm định, không ngược xu hướng." if trend != -1 else
+                   "Tín hiệu tăng đã kiểm định nhưng giá đang trong XU HƯỚNG GIẢM (dưới các đường EMA): rủi ro bắt dao rơi, chỉ vào tỷ trọng nhỏ và tuân thủ cắt lỗ.") + (" Giá đã cách EMA20 hơn 2,5 ATR, chờ lùi về gần EMA20 để giảm rủi ro." if ext >= 2.5 else "")
     elif crypto and [k for k in bear if stats.get(k, {}).get("candidate")]:
         action = "THEO DÕI BÁN"
         why = ("Có tín hiệu giảm thuộc nhóm ứng viên: edge dương ổn định ở cả hai giai đoạn lịch sử nhưng còn mỏng. "
