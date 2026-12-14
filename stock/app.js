@@ -12,7 +12,7 @@
   const TREND = { 1: ['Tăng', 'up'], '-1': ['Giảm', 'down'], 0: ['Đi ngang', 'muted'] };
   const actCls = a => a.startsWith('MUA') ? 'a-buy' : a === 'THEO DÕI MUA' ? 'a-hold' : a === 'NẮM GIỮ' ? 'a-hold' : a.startsWith('BÁN') || a === 'TRÁNH MUA' ? 'a-sell' : a === 'THEO DÕI BÁN' ? 'a-tp' : a.startsWith('CHỐT') ? 'a-tp' : 'a-wait';
   const ORDER = ['MUA', 'MUA THĂM DÒ', 'MUA KHI ĐIỀU CHỈNH', 'THEO DÕI MUA', 'NẮM GIỮ', 'THEO DÕI', 'CHỐT LỜI MỘT PHẦN', 'BÁN KHỐNG', 'THEO DÕI BÁN', 'BÁN / TRÁNH MUA', 'TRÁNH MUA', 'ĐỨNG NGOÀI'];
-  let DATA, tab = 'all', sel = null, chart = null, chartMode = 'lw', tf = 'D1', allMk = false;
+  let DATA, tab = 'all', sel = null, chart = null, chartMode = 'lw', tf = 'D1', allMk = false, HIST = null;
   const TVI = { H1: '60', H4: '240', D1: 'D', W: 'W' };
 
   const getJSON = async f => {
@@ -137,7 +137,7 @@
         <div class="legend"><span><i style="background:#f0b90b"></i>EMA20</span><span><i style="background:#4c8dff"></i>EMA50</span><span><i style="background:#c084fc"></i>EMA200</span></div>
       </div>
       <div id="chart" ${useTV() ? 'hidden' : ''}></div><div id="tvchart" ${useTV() ? '' : 'hidden'}></div>
-      <p class="muted" style="font-size:11px;margin:4px 0 0">${TVONLY() ? `Khung ${tf} lấy từ TradingView. Tín hiệu và kiểm định của app tính trên nến ngày (D1); trên ${tf} chỉ để canh điểm vào.` : `Tín hiệu và kiểm định của app tính trên nến ngày (D1).${tf === 'W' ? ' Nến tuần tổng hợp từ ~200 phiên gần nhất; mũi tên = ngày có tín hiệu.' : ''}`}</p>
+      <p class="muted" style="font-size:11px;margin:4px 0 0">${TVONLY() ? `Khung ${tf} lấy từ TradingView. Tín hiệu và kiểm định của app tính trên nến ngày (D1); trên ${tf} chỉ để canh điểm vào.` : `Tín hiệu và kiểm định của app tính trên nến ngày (D1). Vùng xanh = mục tiêu, vùng đỏ = cắt lỗ, từ ngày mua tới ngày thoát; ✓/✗ = kết quả sau phí. "KN mua" = khuyến nghị app đã ghi lúc ra (cố định, không tính lại), "Mua" = áp quy tắc app lên dữ liệu quá khứ.${tf === 'W' ? ' Nến tuần tổng hợp từ ~200 phiên gần nhất; mũi tên = ngày có tín hiệu.' : ''}`}</p>
       <h3 class="sec">Phân tích &amp; lý do</h3>
       <ul class="reasons" id="rs"><li>Đang tải bài phân tích…</li></ul>
       ${buy ? `<div class="levels">
@@ -153,7 +153,7 @@
     if ($('#bMk')) $('#bMk').onclick = () => { allMk = !allMk; show(sym, true); };
     document.querySelectorAll('.tf').forEach(b => b.onclick = () => { tf = b.dataset.tf; show(sym, true); });
     if (useTV()) drawTV(r.tv);
-    getJSON(`ohlc/${sym}.json`).then(d => {
+    Promise.all([getJSON(`ohlc/${sym}.json`), HIST ? HIST : getJSON('history.json').catch(() => []).then(h => (HIST = h))]).then(([d]) => {
       if (sel !== sym) return;
       $('#rs').innerHTML = (d.info ? d.info.reasons : []).map(x => `<li class="${x.t}">${x.txt}</li>`).join('');
       if (!useTV()) drawChart(sym, tf === 'W' ? weekly(d) : d);
@@ -182,16 +182,45 @@
         s.setData(d.t.map((t, i) => ({ time: t, value: d[k][i] })));
       });
       const ST = DATA.meta.stats || {}, good = m => ST[m.k] && (ST[m.k].valid || ST[m.k].candidate);
-      cs.setMarkers(d.markers.filter(m => allMk || good(m)).map(m => ({ time: m.time, position: m.dir > 0 ? 'belowBar' : 'aboveBar', color: m.dir > 0 ? '#0ecb81' : '#f6465d', shape: m.dir > 0 ? 'arrowUp' : 'arrowDown', text: m.short || m.name })));
+      const mk = d.markers.filter(m => allMk || good(m)).map(m => ({ time: m.time, position: m.dir > 0 ? 'belowBar' : 'aboveBar', color: m.dir > 0 ? '#0ecb81' : '#f6465d', shape: m.dir > 0 ? 'arrowUp' : 'arrowDown', text: m.short || m.name }));
+      if (d.weekly) cs.setMarkers(mk);
       const r = DATA.rows.find(x => x.symbol === sym);
       if (r.action.startsWith('MUA') || r.action === 'THEO DÕI MUA' || r.levels.open_trade) {
         cs.createPriceLine({ price: r.levels.stop, color: '#f6465d', lineStyle: 2, lineWidth: 1, title: 'Cắt lỗ' });
         cs.createPriceLine({ price: r.levels.target, color: '#0ecb81', lineStyle: 2, lineWidth: 1, title: 'Mục tiêu' });
       }
+      if (!d.weekly) drawZones(cs, d, sym, mk);
       chart.timeScale().setVisibleLogicalRange({ from: d.weekly ? 0 : d.t.length - 130, to: d.t.length + 3 });
     }
   }
 
+  // khoanh vùng từng khuyến nghị: vào lệnh, cắt lỗ (đỏ), mục tiêu (xanh), từ ngày vào tới ngày thoát
+  function drawZones(cs, d, sym, mk) {
+    const iso = x => x.includes('/') ? x.split('/').reverse().join('-') : x;
+    const last = d.t[d.t.length - 1], first = d.t[0];
+    const z = [];
+    (HIST || []).filter(h => h.symbol === sym && h.stop && h.target && /MUA/.test(h.action) && !/TRÁNH/.test(h.action))
+      .forEach(h => z.push({ a: h.date, b: h.exit_date || last, e: h.price, s: h.stop, t: h.target, ret: h.closed ? h.result : h.now, open: !h.closed, src: 'KN' }));
+    const logged = new Set(z.map(x => x.a));
+    ((d.info && d.info.trades) || []).forEach(t => { const a = iso(t.date); if (!logged.has(a)) z.push({ a, b: iso(t.exit_date), e: t.entry, s: t.stop, t: t.target, ret: t.ret, open: t.open, src: 'mô phỏng' }); });
+    z.filter(x => x.b >= first).forEach(x => {
+      const ts = d.t.filter(t => t >= x.a && t <= x.b);
+      if (!ts.length) return;
+      const win = x.ret > 0, hot = x.open ? .16 : win ? .3 : .12, cold = x.open ? .16 : win ? .12 : .3;
+      const opt = { baseValue: { type: 'price', price: x.e }, lineWidth: 1, lastValueVisible: false, priceLineVisible: false, crosshairMarkerVisible: false };
+      const g = chart.addBaselineSeries({ ...opt, topLineColor: 'rgba(14,203,129,.9)', topFillColor1: `rgba(14,203,129,${hot})`, topFillColor2: `rgba(14,203,129,${hot})`, bottomLineColor: 'transparent', bottomFillColor1: 'transparent', bottomFillColor2: 'transparent' });
+      g.setData(ts.map(t => ({ time: t, value: x.t })));
+      const r = chart.addBaselineSeries({ ...opt, bottomLineColor: 'rgba(246,70,93,.9)', bottomFillColor1: `rgba(246,70,93,${cold})`, bottomFillColor2: `rgba(246,70,93,${cold})`, topLineColor: 'transparent', topFillColor1: 'transparent', topFillColor2: 'transparent' });
+      r.setData(ts.map(t => ({ time: t, value: x.s })));
+      const en = chart.addLineSeries({ color: '#eaecef', lineWidth: 1, lineStyle: 2, lastValueVisible: false, priceLineVisible: false, crosshairMarkerVisible: false });
+      en.setData(ts.map(t => ({ time: t, value: x.e })));
+      mk.push({ time: ts[0], position: 'belowBar', color: '#f0b90b', shape: 'arrowUp', text: x.src === 'KN' ? 'KN mua' : 'Mua' });
+      mk.push({ time: ts[ts.length - 1], position: 'aboveBar', color: x.open ? '#f0b90b' : win ? '#0ecb81' : '#f6465d', shape: 'circle',
+        text: (x.open ? 'đang giữ ' : win ? '✓ ' : '✗ ') + (x.ret > 0 ? '+' : '') + String(x.ret).replace('.', ',') + '%' });
+    });
+    mk.sort((p, q) => p.time < q.time ? -1 : p.time > q.time ? 1 : 0);
+    cs.setMarkers(mk);
+  }
   function TVONLY() { return tf === 'H1' || tf === 'H4'; }
   function useTV() { return chartMode === 'tv' || TVONLY(); }
   function weekly(d) {
