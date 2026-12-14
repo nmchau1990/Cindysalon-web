@@ -7,6 +7,7 @@ Kết quả ghi vào ../web/data/
 from __future__ import annotations
 
 import argparse
+from concurrent.futures import ThreadPoolExecutor, as_completed
 import datetime as dt
 import json
 import os
@@ -65,33 +66,80 @@ def main():
     a = ap.parse_args()
     (OUT / "ohlc").mkdir(parents=True, exist_ok=True)
 
-    syms = [(s, ex) for ex, lst in UNIVERSE.items() for s in lst]
+    core = [(s, ex) for ex, lst in UNIVERSE.items() for s in lst]
     if a.limit:
-        syms = syms[: a.limit] + [(s, "UPCOM" if s != "SCS" else "HOSE") for s in WATCH if s not in [x for x, _ in syms[: a.limit]]]
-    frames, divs, errors = {}, {}, []
-    for i, (s, ex) in enumerate(syms):
-        try:
-            df = fetch.demo_ohlc(s) if a.demo else fetch.get_ohlc(s)
-            frames[s] = (S.enrich(df), ex)
-            divs[s] = fetch.demo_dividends(s) if a.demo else fetch.get_dividends(s)
-            print(f"[{i+1}/{len(syms)}] {s} ok ({len(df)} phiên, {len(divs[s])} sự kiện cổ tức)")
-        except Exception as e:
-            errors.append(f"{s}: {e}")
-            print(f"[{i+1}/{len(syms)}] {s} LỖI {e}")
-        if not a.demo:
-            time.sleep(1.2)  # tránh bị chặn vì gọi quá nhanh
+        core = core[: a.limit]
+    core_set = {s for s, _ in core}
+    errors = []
 
+    def load(s, days):
+        df = fetch.demo_ohlc(s) if a.demo else fetch.get_ohlc(s, days=days)
+        dv = fetch.demo_dividends(s) if a.demo else fetch.get_dividends(s)
+        if not a.demo:
+            time.sleep(0.3)
+        return S.enrich(df), dv
+
+    # 1) rổ lõi thanh khoản cao, ~12 năm: dùng để kiểm định thống kê
+    frames, divs = {}, {}
+    with ThreadPoolExecutor(max_workers=1 if a.demo else 4) as ex_:
+        futs = {ex_.submit(load, s, 4200): (s, ex) for s, ex in core}
+        for f in as_completed(futs):
+            s, ex = futs[f]
+            try:
+                frames[s], divs[s] = f.result()[0], f.result()[1]
+            except Exception as e:
+                errors.append(f"{s}: {e}")
+    frames = {s: (frames[s], ex) for s, ex in core if s in frames}
+    print(f"Rổ lõi: {len(frames)}/{len(core)} mã")
     stats = S.pattern_stats([f for f, _ in frames.values()])
     today = dt.date.today()
     rows = []
-    for s, (df, ex) in frames.items():
-        d = S.decide(s, df, stats, divs.get(s, []), today)
-        d["exchange"] = ex
-        d["tv"] = f"{ex}:{s}"
-        d["watch"] = s in WATCH
+    closes = {}
+
+    def finish(s, ex, df, dv):
+        d = S.decide(s, df, stats, dv, today)
+        d.update(exchange=ex, tv=f"{ex}:{s}", watch=s in WATCH, core=s in core_set)
+        cp = S.chart_payload(df)
+        cp["info"] = {k: d[k] for k in ("reasons", "levels", "dividends")}
+        (OUT / "ohlc" / f"{s}.json").write_text(json.dumps(cp, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        closes[s] = df.set_index("time").close.tail(80)
+        d["reasons"] = []  # bài phân tích đầy đủ nằm trong ohlc/{mã}.json cho file danh sách nhẹ
+        d["dividends"] = d["dividends"][:1]
         rows.append(d)
-        (OUT / "ohlc" / f"{s}.json").write_text(json.dumps(S.chart_payload(df)), encoding="utf-8")
+
+    core_from = min(df.time.iloc[0] for df, _ in frames.values()).strftime("%Y-%m-%d") if frames else None
+    core_years = round(float(pd.Series([(df.time.iloc[-1] - df.time.iloc[0]).days / 365.25 for df, _ in frames.values()]).median()), 1) if frames else 0
+    core_ok = len(frames)
+    for s, (df, ex) in frames.items():
+        finish(s, ex, df, divs.get(s, []))
+    frames.clear()
+
+    # 2) toàn bộ thị trường, ~18 tháng: chỉ để ra phân tích hôm nay
+    if not a.demo and not a.limit:
+        try:
+            listing = fetch.get_listing()
+        except Exception as e:
+            listing = []
+            errors.append(f"listing: {e}")
+        rest = [(s, ex) for s, ex in listing if s not in core_set]
+        print(f"Toàn thị trường: thêm {len(rest)} mã")
+        with ThreadPoolExecutor(max_workers=4) as ex_:
+            futs = {ex_.submit(load, s, 560): (s, ex) for s, ex in rest}
+            for i, f in enumerate(as_completed(futs)):
+                s, ex = futs[f]
+                try:
+                    df, dv = f.result()
+                    finish(s, ex, df, dv)
+                except Exception as e:
+                    errors.append(f"{s}: {e}")
+                if i % 100 == 0:
+                    print(f"  {i}/{len(rest)}")
+    syms = core + ([] if a.demo or a.limit else rest)
     rows.sort(key=lambda r: r["score"], reverse=True)
+    keep = {r["symbol"] for r in rows}
+    for p in (OUT / "ohlc").glob("*.json"):
+        if p.stem not in keep and not a.limit:
+            p.unlink()
 
     # nhật ký tín hiệu để đo tỷ lệ đúng thực tế theo thời gian
     hp = OUT / "history.json"
@@ -106,15 +154,14 @@ def main():
                 and recent.get((r["symbol"], r["action"]), "") < cutoff:
             hist.append({"symbol": r["symbol"], "date": r["date"], "price": r["price"], "action": r["action"],
                          "patterns": [p["k"] for p in r["patterns"]]})
-    live = evaluate_history(hist, {s: df.set_index("time").close for s, (df, _) in frames.items()})
+    live = evaluate_history(hist, closes)
     hp.write_text(json.dumps(hist, ensure_ascii=False, indent=0), encoding="utf-8")
 
     meta = {"generated": dt.datetime.now().strftime("%Y-%m-%d %H:%M"), "demo": a.demo, "fwd": S.FWD,
-            "universe": len(syms), "ok": len(frames), "errors": errors[:30],
-            "from": min(df.time.iloc[0] for df, _ in frames.values()).strftime("%Y-%m-%d") if frames else None,
-            "years_median": round(float(pd.Series([(df.time.iloc[-1] - df.time.iloc[0]).days / 365.25 for df, _ in frames.values()]).median()), 1) if frames else 0,
+            "universe": len(syms), "ok": len(rows), "core": core_ok, "n_errors": len(errors), "errors": errors[:30],
+            "from": core_from, "years_median": core_years,
             "stats": stats, "live": live, "journal": len(hist)}
-    (OUT / "signals.json").write_text(json.dumps({"meta": meta, "rows": rows}, ensure_ascii=False), encoding="utf-8")
+    (OUT / "signals.json").write_text(json.dumps({"meta": meta, "rows": rows}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"Xong: {len(rows)} mã, {len(errors)} lỗi → {OUT / 'signals.json'}")
 
 

@@ -5,7 +5,7 @@ on:
     - cron: "0 9 * * 1-5"   # 09:00 UTC = 10:00 giờ Séc (mùa đông), sau khi sàn VN đóng cửa
   workflow_dispatch:
   push:
-    branches: [stock-app]
+    branches: [stock-all]
     paths: ["stock-scanner/**", ".github/workflows/stock-scan.yml"]
 
 permissions:
@@ -18,7 +18,7 @@ concurrency:
 jobs:
   scan:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

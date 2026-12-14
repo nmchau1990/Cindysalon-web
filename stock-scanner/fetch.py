@@ -88,6 +88,22 @@ def get_ohlc(symbol: str, days: int = 4200) -> pd.DataFrame:
     raise RuntimeError(f"{symbol}: không lấy được giá ({last_err})")
 
 
+VND_STOCKS = "https://api-finfo.vndirect.com.vn/v4/stocks"
+
+
+def get_listing() -> list[tuple[str, str]]:
+    """Toàn bộ cổ phiếu đang niêm yết/đăng ký giao dịch: [(mã, sàn)] với sàn HOSE/HNX/UPCOM."""
+    r = _S.get(VND_STOCKS, params={"q": "type:STOCK~status:LISTED", "size": 4000,
+                                    "fields": "code,floor,type,status"}, headers=UA, timeout=30)
+    r.raise_for_status()
+    out = []
+    for x in r.json().get("data", []):
+        code, floor = str(x.get("code", "")).upper(), str(x.get("floor", "")).upper()
+        if len(code) == 3 and code.isalnum() and floor in ("HOSE", "HNX", "UPCOM"):
+            out.append((code, floor))
+    return sorted(set(out))
+
+
 def raw_events(symbol: str, size: int = 30) -> pd.DataFrame:
     q = f"code:{symbol}~type:DIVIDEND,STOCKDIV~locale:VN"
     r = _S.get(VND_EVENTS, params={"q": q, "sort": "effectiveDate:desc", "size": size}, headers=UA, timeout=20)

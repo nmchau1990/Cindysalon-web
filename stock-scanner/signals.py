@@ -271,6 +271,11 @@ def decide(sym: str, df: pd.DataFrame, stats: dict, divs: list[dict], today) -> 
         action = "ĐỨNG NGOÀI"
         why = "Chưa có tín hiệu đã kiểm định. Không có lý do thống kê để hành động." if not trend_ok else "Không xu hướng, không tín hiệu đáng tin. Không có lý do để hành động."
     why += note + tnote
+    if val20 < 1 and action not in ("ĐỨNG NGOÀI", "TRÁNH MUA", "BÁN / TRÁNH MUA"):
+        action = "ĐỨNG NGOÀI"
+        why = f"Thanh khoản chỉ ~{val20:.2f} tỷ/phiên: tín hiệu kỹ thuật ở mã này không đáng tin (dễ bị làm giá, khó thoát hàng), app không khuyên mua."
+    if len(df) < 220:
+        reasons.append({"t": "warn", "txt": f"Mã mới có {len(df)} phiên dữ liệu: EMA200 và các mô hình dài hạn chưa đủ tin cậy."})
     reasons.insert(0, {"t": "act", "txt": why})
 
     swing_lo = float(df.low.tail(10).min())
@@ -309,7 +314,7 @@ def decide(sym: str, df: pd.DataFrame, stats: dict, divs: list[dict], today) -> 
             "reversal5": rev5, "reasons": reasons, "levels": levels, "dividends": upcoming, "cats": cats}
 
 
-def chart_payload(df: pd.DataFrame, bars: int = 300) -> dict:
+def chart_payload(df: pd.DataFrame, bars: int = 200) -> dict:
     t = df.tail(bars)
     ts = t.time.dt.strftime("%Y-%m-%d").tolist()
     markers = []

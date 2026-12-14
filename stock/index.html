@@ -15,12 +15,13 @@
 <div id="demo" class="banner warn" hidden>Đang chạy DỮ LIỆU GIẢ (demo) để thử giao diện. Không dùng để giao dịch.</div>
 <div class="banner">Công cụ tham khảo, không phải lời khuyên đầu tư. Mô hình nến đứng một mình có tỷ lệ đúng thấp; xem tab <b>Thống kê</b> để biết tín hiệu nào thực sự có edge trên dữ liệu.</div>
 
+<div id="top" class="top"></div>
 <nav id="tabs">
   <button data-tab="tiem_nang" class="on">Tiềm năng</button>
   <button data-tab="dao_chieu">Đảo chiều</button>
   <button data-tab="co_tuc">Sắp chia cổ tức</button>
   <button data-tab="watch">Theo dõi</button>
-  <button data-tab="all">Tất cả</button>
+  <button data-tab="all">Tất cả mã</button>
   <button data-tab="stats">Thống kê</button>
   <button data-tab="method">Phương pháp</button>
 </nav>
@@ -29,6 +30,7 @@
   <section id="listWrap">
     <div class="filters">
       <input id="q" placeholder="Tìm mã…" autocomplete="off">
+      <select id="exch"><option value="">Mọi sàn</option><option>HOSE</option><option>HNX</option><option>UPCOM</option></select>
       <select id="act">
         <option value="">Mọi khuyến nghị</option>
         <option>MUA</option><option>MUA KHI ĐIỀU CHỈNH</option><option>MUA THĂM DÒ</option><option>THEO DÕI MUA</option><option>NẮM GIỮ</option>
