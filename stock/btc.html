@@ -8,7 +8,7 @@
 <meta name="robots" content="noindex,nofollow">
 <link rel="stylesheet" href="style.css">
 <style>
-.wrap{max-width:1000px;margin:14px auto;padding:0 18px 30px;display:grid;gap:14px}
+.wrap{max-width:1000px;margin:14px auto;padding:0 18px 30px;display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
 .box{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px}
 .verdict{border-left:3px solid var(--warn)}
 .verdict h2{margin:0 0 6px;font:700 20px var(--mono);color:var(--warn)}
@@ -31,27 +31,45 @@
 </header>
 <div class="wrap">
   <div class="box verdict">
-    <h2>KHUYẾN NGHỊ HÔM NAY: ĐỨNG NGOÀI</h2>
-    <p style="margin:0">Chưa có hệ đánh BTC trong ngày (H1-H4, đóng lệnh trước 23:00 UTC, SL 200-300 USD, TP 1R/2R hoặc 500-1000 USD) nào có lãi sau phí trên dữ liệu 2021-2026. App sẽ không đưa điểm vào lệnh khi chưa có mô hình qua kiểm định. Không có tín hiệu cũng là một tín hiệu.</p>
+    <h2>ĐÁNH BTC TRONG NGÀY: KHÔNG NÊN</h2>
+    <p style="margin:0 0 8px">Em đã thử 11 kiểu vào lệnh, mỗi kiểu 14 cách đặt cắt lỗ/chốt lời (tổng 154 cách), trên dữ liệu BTC từng phút 2021-2026. <b>Cách nào cũng lỗ</b>, kết quả ngang với vào lệnh bừa.</p>
+    <p style="margin:0">Lý do chính: mỗi lệnh mất khoảng 0,14% tiền phí và trượt giá, trong khi lợi thế của các kiểu vào lệnh chỉ khoảng 0-0,07%. Phí ăn hết lãi. App sẽ không báo điểm vào lệnh cho tới khi tìm được cách có lãi thật.</p>
+  </div>
+
+  <div class="box" id="tbox">
+    <h3 class="sec" style="margin-top:0">LỆNH TEST (lệnh thử, không phải khuyến nghị)</h3>
+    <p class="note" style="color:var(--text);margin-top:0">App tự vào lệnh thử theo kiểu "phá đỉnh/đáy hôm qua, đúng xu hướng ngày", cắt lỗ 250 USD, chốt lời 1.000 USD, chưa chạm thì đóng 23:00 UTC (0:00 giờ Séc). Kiểu này <b>lỗ trong kiểm định</b>, chỉ ghi lại để sếp xem thực tế. Có lệnh mới hay kết thúc sẽ báo điện thoại (nhãn TEST).</p>
+    <div id="tnow" style="font-size:15px;margin:8px 0"></div>
+    <div class="tscroll"><table><thead><tr><th>Ngày</th><th>Lệnh</th><th>Giờ vào</th><th>Giá vào</th><th>Cắt lỗ</th><th>Chốt lời</th><th>Giờ ra</th><th>Giá ra</th><th>Kết quả*</th></tr></thead><tbody id="tj"></tbody></table></div>
+    <p class="note" id="tsum"></p><p class="note" style="margin:0">*Lãi/lỗ USD cho 1 BTC, đã trừ phí. Giờ theo UTC.</p>
+    <details class="more"><summary>Xem 3 tháng gần nhất nếu đánh đúng kiểu này</summary>
+      <p class="note" id="rsum"></p>
+      <div class="tscroll"><table><thead><tr><th>Ngày</th><th>Lệnh</th><th>Giờ vào</th><th>Giá vào</th><th>Cắt lỗ</th><th>Chốt lời</th><th>Giờ ra</th><th>Giá ra</th><th>Kết quả</th></tr></thead><tbody id="tr"></tbody></table></div>
+      <p class="note">Giờ ghi theo UTC (giờ Séc = UTC + 1). Giá Binance BTCUSDT. Chấm bằng nến 1 giờ: nếu một nến chạm cả cắt lỗ lẫn chốt lời thì tính là thua. Phí + trượt giá tính 0,14% giá trị lệnh.</p>
+    </details>
   </div>
 
   <div class="box">
-    <h3 class="sec" style="margin-top:0">Kết quả kiểm định (BTC/USD từng phút, xét SL/TP theo nến 5 phút)</h3>
+    <h3 class="sec" style="margin-top:0">Tóm tắt từng kiểu (2024-2026)</h3>
+    <div class="tscroll"><table><thead><tr><th>Kiểu vào lệnh</th><th>10 lệnh thắng mấy</th><th>Mỗi lệnh lãi/lỗ</th></tr></thead><tbody id="res2"></tbody></table></div>
+    <details class="more"><summary>Xem chi tiết: số liệu đầy đủ và cách tính</summary>
     <div class="tscroll"><table><thead><tr><th>Mô hình</th><th>Số lệnh</th><th>Thắng 24-26</th><th>Lãi TB/lệnh 21-23</th><th>Lãi TB/lệnh 24-26</th><th>Cấu hình tốt nhất 24-26</th></tr></thead><tbody id="res"></tbody></table></div>
-    <p class="muted" style="font-size:12px">Lãi TB/lệnh tính theo % giá trị lệnh, đã trừ phí taker 0,05% x2 + trượt giá 0,02% x2 (0,14%), trung bình 14 cấu hình SL 200/250/300 USD × TP 1R/2R/500/750/1000 USD. 0/154 cấu hình dương ở cả hai giai đoạn. Trước phí, mọi mô hình chỉ lãi −0,04% đến +0,07%/lệnh, ngang vào lệnh ngẫu nhiên. Nếu SL và TP cùng chạm trong một nến 5 phút, tính SL trước (thận trọng). Funding không tính vì lệnh đóng trong ngày (có thể dính 1-2 mốc funding 08:00/16:00 UTC).</p>
+    <p class="muted" style="font-size:12px">Lãi TB/lệnh tính theo % giá trị lệnh, đã trừ phí 0,05% x2 + trượt giá 0,02% x2 (0,14%), trung bình 14 cấu hình cắt lỗ 200/250/300 USD × chốt lời 1R/2R/500/750/1000 USD. 0/154 cấu hình dương ở cả 2021-2023 và 2024-2026. Lệnh đóng trước 23:00 UTC, không giữ qua đêm.</p>
+    </details>
   </div>
 
   <div class="box">
-    <h3 class="sec" style="margin-top:0">Máy tính khối lượng · đòn bẩy · giá thanh lý (Binance USDⓈ-M, isolated)</h3>
+    <h3 class="sec" style="margin-top:0">Máy tính: vào bao nhiêu, đòn bẩy bao nhiêu thì an toàn</h3>
+    <p style="margin:0 0 8px;font-size:14px">Nhập vốn và số tiền chấp nhận mất mỗi lệnh. Máy tính cho biết khối lượng nên vào và giá bị thanh lý. Điều quan trọng nhất: <b>đòn bẩy không làm sếp lãi hay lỗ nhiều hơn</b> nếu đã cố định số tiền chấp nhận mất; nó chỉ quyết định khóa bao nhiêu tiền ký quỹ và giá thanh lý gần hay xa.</p>
     <div class="calc">
       <label>Vốn (USDT)<input id="eq" type="number" value="1000"></label>
-      <label>Rủi ro / lệnh (%)<input id="rk" type="number" value="1" step="0.1"></label>
+      <label>Chấp nhận mất mỗi lệnh (% vốn)<input id="rk" type="number" value="1" step="0.1"></label>
       <label>Giá vào<input id="px" type="number" value="47000"></label>
-      <label>Cắt lỗ (USD giá)<input id="sl" type="number" value="250"></label>
-      <label>Chốt lời (R)<select id="rr"><option value="1">1R</option><option value="2" selected>2R</option></select></label>
-      <label>Hướng<select id="dir"><option value="1">Long</option><option value="-1">Short</option></select></label>
+      <label>Cắt lỗ cách giá vào (USD)<input id="sl" type="number" value="250"></label>
+      <label>Chốt lời<select id="rr"><option value="1">bằng khoảng cắt lỗ</option><option value="2" selected>gấp 2 khoảng cắt lỗ</option></select></label>
+      <label>Hướng<select id="dir"><option value="1">Mua (Long)</option><option value="-1">Bán (Short)</option></select></label>
       <label>Đòn bẩy<select id="lev"><option>5</option><option selected>10</option><option>20</option><option>50</option><option>75</option><option>100</option></select></label>
-      <label>Phí + trượt (% / chiều)<input id="fee" type="number" value="0.07" step="0.01"></label>
+      <label>Phí mỗi lần mua/bán (%)<input id="fee" type="number" value="0.07" step="0.01"></label>
     </div>
     <div class="out" id="out"></div>
     <div id="warn"></div>
@@ -61,6 +79,7 @@
 <script>
 const RES=[{"name": "Theo xu hướng ngày, vào đầu phiên", "n": 2174, "p1": -0.1, "p2": -0.154, "best": -0.145, "bestcfg": "SL 300 / TP 500", "win": 31.4}, {"name": "Bắt phá vỡ giả đỉnh/đáy hôm qua", "n": 1381, "p1": -0.086, "p2": -0.138, "best": -0.122, "bestcfg": "SL 200 / TP 750", "win": 32.6}, {"name": "Phá đỉnh/đáy hôm qua (H1)", "n": 1386, "p1": -0.182, "p2": -0.108, "best": -0.091, "bestcfg": "SL 300 / TP 750", "win": 34.9}, {"name": "Phá đỉnh/đáy hôm qua + lọc xu hướng", "n": 795, "p1": -0.151, "p2": -0.084, "best": -0.05, "bestcfg": "SL 250 / TP 1000", "win": 36.4}, {"name": "RSI H1 hồi về trong xu hướng H4", "n": 567, "p1": -0.153, "p2": -0.166, "best": -0.148, "bestcfg": "SL 200 / TP 200", "win": 31.3}, {"name": "Nhấn chìm H4", "n": 1303, "p1": -0.202, "p2": -0.114, "best": -0.097, "bestcfg": "SL 200 / TP 500", "win": 35.0}, {"name": "Nhấn chìm H4 + lọc xu hướng", "n": 783, "p1": -0.199, "p2": -0.107, "best": -0.075, "bestcfg": "SL 300 / TP 750", "win": 35.7}, {"name": "EMA9/21 H1 cắt + xu hướng", "n": 852, "p1": -0.123, "p2": -0.127, "best": -0.085, "bestcfg": "SL 300 / TP 1000", "win": 33.1}, {"name": "Phá vỡ sau ngày hẹp nhất 7 ngày (NR7)", "n": 271, "p1": -0.174, "p2": -0.109, "best": -0.051, "bestcfg": "SL 250 / TP 1000", "win": 33.6}, {"name": "Pin bar H4", "n": 1398, "p1": -0.122, "p2": -0.157, "best": -0.135, "bestcfg": "SL 200 / TP 400", "win": 31.4}, {"name": "Vào lệnh ngẫu nhiên (đối chứng)", "n": 2173, "p1": -0.153, "p2": -0.122, "best": -0.103, "bestcfg": "SL 200 / TP 1000", "win": 34.5}];
 const f=(x,d=2)=>(x>0?'+':'')+x.toFixed(d).replace('.',',')+'%';
+document.getElementById('res2').innerHTML=RES.map(r=>`<tr><td>${r.name}</td><td>${Math.round(r.win/10)}</td><td class="down">lỗ ${Math.abs(r.p2).toFixed(2).replace('.',',')}%</td></tr>`).join('');
 document.getElementById('res').innerHTML=RES.map(r=>`<tr class="weak"><td>${r.name}</td><td>${r.n}</td><td>${String(r.win).replace('.',',')}%</td><td class="down">${f(r.p1)}</td><td class="down">${f(r.p2)}</td><td>${r.bestcfg}: ${f(r.best)}</td></tr>`).join('');
 const g=id=>+document.getElementById(id).value;
 function calc(){
@@ -73,17 +92,36 @@ function calc(){
   const n=(x,dg=0)=>x.toLocaleString('vi-VN',{maximumFractionDigits:dg});
   document.getElementById('out').innerHTML=`
     <div><span>Khối lượng</span>${n(qty,4)} BTC</div><div><span>Giá trị lệnh</span>${n(notional)} USDT</div>
-    <div><span>Ký quỹ (x${L})</span>${n(margin)} USDT · ${n(margin/eq*100,1)}%</div><div><span>Lỗ nếu chạm SL</span>${n(risk+feeUsd,1)} USDT</div>
+    <div><span>Ký quỹ (x${L})</span>${n(margin)} USDT · ${n(margin/eq*100,1)}%</div><div><span>Mất nếu chạm cắt lỗ</span>${n(risk+feeUsd,1)} USDT</div>
     <div><span>Giá cắt lỗ</span>${n(stopPx)}</div><div><span>Giá chốt lời</span>${n(tp)}</div>
-    <div><span>Giá thanh lý ~</span>${n(liq)} (${n(liqDist/px*100,1)}%)</div><div><span>Phí vào + ra</span>${n(feeUsd,2)} USDT = ${n(feeR,2)}R</div>`;
+    <div><span>Giá thanh lý ~</span>${n(liq)} (${n(liqDist/px*100,1)}%)</div><div><span>Phí vào + ra</span>${n(feeUsd,2)} USDT (${n(feeR*100)}% số tiền chấp nhận mất)</div>`;
   const w=[];
   if(liqDist<=sl*1.5) w.push(['bad',`Giá thanh lý chỉ cách ${n(liqDist)} USD, quá sát cắt lỗ ${n(sl)} USD: giá giật hoặc trượt là bị thanh lý trước. Giảm đòn bẩy.`]);
   else w.push(['ok',`Cắt lỗ chạm trước thanh lý (thanh lý cách ${n(liqDist)} USD, cắt lỗ ${n(sl)} USD).`]);
-  w.push([feeR>0.15?'bad':'ok',`Phí ăn ${n(feeR*100)}% của 1R. Với TP ${rr}R cần thắng ≥ ${n(be*100,1)}% số lệnh mới hòa vốn.`]);
+  w.push([feeR>0.15?'bad':'ok',`Phí ăn ${n(feeR*100)}% số tiền chấp nhận mất. Với cách chốt lời này, cần thắng ít nhất ${n(be*100,0)}/100 lệnh mới hòa vốn.`]);
   if(notional>eq*L) w.push(['bad','Không đủ ký quỹ cho khối lượng này ở mức đòn bẩy đã chọn.']);
   document.getElementById('warn').innerHTML=w.map(([c,t])=>`<div class="alert ${c}">${t}</div>`).join('');
 }
 document.querySelectorAll('.calc input,.calc select').forEach(e=>e.oninput=calc);calc();
+</script>
+<script>
+(async()=>{
+  const el=id=>document.getElementById(id), n=x=>Math.round(x).toLocaleString('vi-VN');
+  let D; try{D=await (await fetch('data/btc_test.json?'+Date.now())).json()}catch(e){el('tnow').textContent='Chưa có dữ liệu lệnh test (sẽ có sau lần quét đầu tiên).';return}
+  const kq=t=>t.why?`<span class="${t.usd>0?'up':'down'}" style="white-space:nowrap">${t.usd>0?'+':'−'}${n(Math.abs(t.usd))}</span><br><span class="muted" style="font-size:11px;white-space:nowrap">${{tp:'chốt lời',sl:'cắt lỗ',eod:'cuối ngày'}[t.why]}</span>`:'<b>Đang mở</b>';
+  const row=t=>`<tr><td>${t.day.slice(8)}/${t.day.slice(5,7)}</td><td class="${t.side>0?'up':'down'}">${t.side>0?'MUA':'BÁN'}</td><td>${t.t_in.slice(11)}</td><td>${n(t.entry)}</td><td>${n(t.sl)}</td><td>${n(t.tp)}</td><td>${t.t_out?t.t_out.slice(11):'–'}</td><td>${t.exit?n(t.exit):'–'}</td><td>${kq(t)}</td></tr>`;
+  const op=D.journal.filter(t=>!t.why).pop(), T=D.today;
+  el('tnow').innerHTML= op? `Đang có lệnh test <b>${op.side>0?'MUA':'BÁN'}</b> từ ${n(op.entry)}, cắt lỗ ${n(op.sl)}, chốt lời ${n(op.tp)}. Giá hiện tại ~${n(D.price)}.`
+    : T.trend>0? `Hôm nay chỉ test MUA: nếu nến 1 giờ đóng trên <b>${n(T.high)}</b> (đỉnh hôm qua) trước 20:00 UTC. Giá hiện tại ~${n(D.price)}.`
+    : T.trend<0? `Hôm nay chỉ test BÁN: nếu nến 1 giờ đóng dưới <b>${n(T.low)}</b> (đáy hôm qua) trước 20:00 UTC. Giá hiện tại ~${n(D.price)}.`
+    : 'Đang chờ dữ liệu ngày mới.';
+  const J=D.journal.slice().reverse();
+  el('tj').innerHTML=J.length?J.map(row).join(''):`<tr><td colspan="9" class="muted">Chưa có lệnh test nào (bắt đầu ghi từ ${D.track_from}).</td></tr>`;
+  const st=(s,lab)=>s.n?`${lab}: ${s.n} lệnh, thắng ${s.win}, tổng ${s.usd>0?'lãi':'lỗ'} ${n(Math.abs(s.usd))} USD/1 BTC sau phí.`:'';
+  el('tsum').textContent=st(D.journal_stats,'Tổng lệnh test đã xong');
+  el('rsum').textContent=st(D.recent_stats,'90 ngày gần nhất');
+  el('tr').innerHTML=D.recent.slice().reverse().map(row).join('');
+})();
 </script>
 </body>
 </html>

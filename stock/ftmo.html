@@ -50,8 +50,9 @@ header .meta{min-width:0;max-width:100%;overflow:hidden}header .meta span{white-
     <p class="note">Nến H4 theo giờ server FTMO (giờ New York + 7h). Đường xanh: mức kích hoạt BUY (đỉnh 150 nến). Đường đỏ: mức kích hoạt SELL (đáy 150 nến). Nét đứt vàng: mức thoát lệnh đang giữ (kênh 50 nến).</p>
   </div>
 
-  <div class="box">
-    <h3 class="sec" style="margin-top:0">Quy tắc (giống hệt EA DonchianH4_FTMO)</h3>
+  <details class="box more"><summary>Xem chi tiết: quy tắc vào/ra lệnh, lịch sử lệnh</summary>
+  <div>
+    <h3 class="sec">Quy tắc (giống hệt EA DonchianH4_FTMO)</h3>
     <ol class="note" style="color:var(--text)">
       <li><b>Vào BUY</b> khi nến H4 đóng cửa trên đỉnh cao nhất của 150 nến trước đó VÀ nến D1 gần nhất đóng cửa trên EMA100 (D1). <b>Vào SELL</b> ngược lại. Mỗi lúc chỉ 1 lệnh.</li>
       <li><b>SL</b> = giá vào ± 2 × ATR(20) của H4, đặt ngay trên MT5. <b>Không đặt TP.</b></li>
@@ -61,11 +62,11 @@ header .meta{min-width:0;max-width:100%;overflow:hidden}header .meta span{white-
     </ol>
   </div>
 
-  <div class="box">
-    <h3 class="sec" style="margin-top:0">Các lệnh gần đây theo quy tắc</h3>
+  <div>
+    <h3 class="sec">Các lệnh gần đây theo quy tắc</h3>
     <div class="tscroll"><table><thead><tr><th>Chiều</th><th>Vào (giờ server)</th><th>Giá vào</th><th>SL</th><th>Ra</th><th>Giá ra</th><th>Lý do</th><th>R</th></tr></thead><tbody id="tr"></tbody></table></div>
-    <p class="note">R = lãi/lỗ chia cho khoảng cách SL ban đầu, chưa trừ phí và swap (-30%/năm). Tính lại trên dữ liệu Binance, có thể khác vài lệnh so với MT5 do lệch giá.</p>
-  </div>
+    <p class="note">R = lãi/lỗ chia cho khoảng cắt lỗ ban đầu (1R = mất đúng số tiền định mạo hiểm), chưa trừ phí và phí qua đêm. Tính lại trên dữ liệu Binance, có thể khác vài lệnh so với MT5 do lệch giá.</p>
+  </div></details>
 
   <div class="box">
     <h3 class="sec" style="margin-top:0">Nhận thông báo trên điện thoại</h3>
@@ -87,11 +88,12 @@ header .meta{min-width:0;max-width:100%;overflow:hidden}header .meta span{white-
       $('#sig').className = 'box sig ' + (S.side > 0 ? 'long' : 'short');
       $('#sig').innerHTML = `<h2 class="${S.side > 0 ? 'up' : 'dn'}">ĐANG GIỮ ${S.side > 0 ? 'BUY' : 'SELL'}</h2>
         <p style="margin:0">Vào lúc ${S.t_in.slice(0, 16)} (giờ server) giá ${f0(S.entry)}, SL ${f0(S.sl)}. Thoát khi nến H4 đóng ${S.side > 0 ? 'dưới' : 'trên'} <b>${f0(S.exit_level)}</b>.
-        ${old ? '<br><b>Lệnh này mở trước khi sếp bắt đầu theo dõi. Không vào đuổi:</b> chờ tín hiệu mới.' : ''}</p>
+        </p><p style="margin:8px 0 0;font-size:15px"><b>Việc cần làm bây giờ:</b> ${old ? 'không làm gì. Lệnh này có từ trước khi sếp theo dõi, đừng vào đuổi; chờ thông báo tín hiệu mới.' : `giữ lệnh, đã đặt cắt lỗ ${f0(S.sl)} trên MT5. Khi có thông báo "ĐÓNG LỆNH" thì đóng tay.`}</p>
         <div class="grid4"><div><span>Giá hiện tại</span>${f0(D.bars.c.at(-1))}</div><div><span>Mức thoát</span>${f0(S.exit_level)}</div><div><span>Xu hướng D1</span>${N.trend > 0 ? 'Tăng' : 'Giảm'}</div><div><span>ATR H4</span>${f0(N.atr)}</div></div>`;
     } else {
       $('#sig').className = 'box sig flat';
       $('#sig').innerHTML = `<h2 style="color:var(--amber)">CHƯA CÓ LỆNH: CHỜ TÍN HIỆU</h2>
+        <p style="margin:0 0 6px;font-size:15px"><b>Việc cần làm bây giờ:</b> không làm gì, chờ thông báo trên điện thoại.</p>
         <p style="margin:0">${tr}. BUY khi nến H4 đóng trên <b>${f0(N.long)}</b>${N.trend < 0 ? ' (hiện bị chặn vì D1 dưới EMA100)' : ''}. SELL khi nến H4 đóng dưới <b>${f0(N.short)}</b>${N.trend > 0 ? ' (hiện bị chặn vì D1 trên EMA100)' : ''}.</p>
         <div class="grid4"><div><span>Giá hiện tại</span>${f0(D.bars.c.at(-1))}</div><div><span>Kích hoạt BUY</span>${f0(N.long)}</div><div><span>Kích hoạt SELL</span>${f0(N.short)}</div><div><span>SL dự kiến (2×ATR)</span>${f0(2 * N.atr)}</div></div>`;
     }
