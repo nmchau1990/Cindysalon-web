@@ -544,8 +544,12 @@ def decide(sym: str, df: pd.DataFrame, stats: dict, divs: list[dict], today, mar
         levels["target_pct"] = round(2 * levels["risk_pct"], 1)
         levels["open_trade"] = tr0
     # kỳ vọng theo kiểm định lệnh thật (phí, thuế, T+2) của mô hình đang kích hoạt
-    used = [k for k in (vbull + gkeys if action.startswith("MUA") or action in ("THEO DÕI MUA", "NẮM GIỮ") else vbear + [b for b in bear if stats.get(b, {}).get("candidate")]) + cbull
-            if stats.get(k, {}).get("trade")]
+    buyish = action.startswith("MUA") or action in ("THEO DÕI MUA", "NẮM GIỮ")
+    # chỉ lấy số kiểm định của tín hiệu ĐANG kích hoạt (trước đây lấy nhầm mô hình tốt nhất toàn bảng)
+    active = (vbull + cbull) if buyish else (vbear + [b for b in bear if stats.get(b, {}).get("candidate")])
+    if not active and levels.get("open_trade"):
+        active = gkeys
+    used = [k for k in active if stats.get(k, {}).get("trade")]
     if used:
         k = max(used, key=lambda x: stats[x]["trade"]["avg"])
         t = stats[k]["trade"]
@@ -571,6 +575,39 @@ def decide(sym: str, df: pd.DataFrame, stats: dict, divs: list[dict], today, mar
                         f"(còn {u['days']} ngày){', ' + u['value'] if u.get('value') else ''}. Lưu ý: giá được điều chỉnh giảm tương ứng "
                         f"vào ngày GDKHQ, mua chỉ để ăn cổ tức không tự tạo ra lợi nhuận (còn mất thuế 5%)."})
 
+    # bản tóm tắt dễ hiểu cho người xem
+    tplain = {1: "đang trong xu hướng TĂNG (giá trên các đường trung bình)", -1: "đang trong xu hướng GIẢM (giá dưới các đường trung bình)",
+              0: "đang đi ngang, chưa rõ xu hướng"}[trend]
+    pw = [f"Giá {tplain}."]
+    sig_names = [f"{PATTERNS[k][0]} (phiên {df.time[df['p_' + k]].iloc[-1].strftime('%d/%m')})" for k in fresh
+                 if stats.get(k, {}).get("valid") or stats.get(k, {}).get("candidate")]
+    pw.append("Tín hiệu đang có: " + "; ".join(sig_names) + "." if sig_names else "Hiện không có tín hiệu mua/bán nào đáng tin.")
+    pw.append(why.split(". ")[0].rstrip(".") + ".")
+    vnd = (lambda x: f"{x:,.4g}") if crypto else (lambda x: f"{x * 1000:,.0f}".replace(",", "."))
+    pc = lambda x: f"{x:g}".replace(".", ",")
+    plan = None
+    if (buyish and action != "NẮM GIỮ") or levels.get("open_trade"):
+        L = levels
+        plan = (f"{'Lệnh giả định đã mua ở' if L.get('open_trade') else 'Mua quanh'} {vnd(L['entry'])}. Cắt lỗ {vnd(L['stop'])} (-{pc(L['risk_pct'])}%). "
+                f"Chốt lời {vnd(L['target'])} (+{pc(L.get('target_pct', 2 * L['risk_pct']))}%). Tối đa 20 phiên"
+                + (", sớm nhất bán chiều T+2." if not crypto else "."))
+    odds = None
+    if levels.get("exp"):
+        e = levels["exp"]
+        odds = (f"Trong quá khứ, cứ 10 lần có tín hiệu \"{e['pattern']}\" thì khoảng {round(e['win'] / 10)} lần "
+                + ("lãi. " if buyish else "giá giảm tiếp (bán ra là đúng). ")
+                + f"Tính cả lần đúng lẫn sai, trung bình mỗi lệnh {'+' if e['avg'] >= 0 else ''}{pc(e['avg'])}% sau phí, giữ khoảng {round(e['hold'])} phiên.")
+    risk = []
+    if trend == -1 and buyish:
+        risk.append("Đang xu hướng giảm: dễ bắt dao rơi.")
+    if val20 < low_warn:
+        risk.append(f"Thanh khoản thấp (~{pc(round(val20, 1))} {unit}): khó mua bán đúng giá.")
+    if not crypto and buyish:
+        risk.append("T+2: giá giảm mạnh ngay sau khi mua thì chưa bán được.")
+    if not risk:
+        risk.append("Mọi tín hiệu đều có thể sai; luôn đặt cắt lỗ.")
+    plain = {"verdict": action, "why": pw, "plan": plan, "odds": odds, "risk": " ".join(risk)}
+
     cats = []
     if action.startswith("MUA") or action == "THEO DÕI MUA":
         cats.append("tiem_nang")
@@ -586,7 +623,7 @@ def decide(sym: str, df: pd.DataFrame, stats: dict, divs: list[dict], today, mar
             "value20": round(val20, 1), "ret63": round(ret63 * 100, 1), "action": action, "score": score,
             "patterns": [{"k": k, "name": PATTERNS[k][0], "dir": PATTERNS[k][1], "valid": bool(stats.get(k, {}).get("valid")), "cand": bool(stats.get(k, {}).get("candidate"))} for k in fresh],
             "reversal5": rev5, "reasons": reasons, "levels": levels, "dividends": upcoming, "cats": cats,
-            "trades": trades, "forming": forming_now, "phist": symbol_history(df, stats),
+            "trades": trades, "forming": forming_now, "phist": symbol_history(df, stats), "plain": plain,
             "years": round((df.time.iloc[-1] - df.time.iloc[0]).days / 365.25, 1)}
 
 

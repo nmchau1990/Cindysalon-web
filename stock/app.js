@@ -133,13 +133,16 @@
         <button id="bLw" class="${chartMode === 'lw' && !TVONLY() ? 'on' : ''}" ${TVONLY() ? 'disabled title="Chart tín hiệu chỉ có nến ngày/tuần"' : ''}>Chart + tín hiệu</button>
         <button id="bTv" class="${chartMode === 'tv' || TVONLY() ? 'on' : ''}">TradingView</button>
         <a href="https://www.tradingview.com/chart/?symbol=${encodeURIComponent(r.tv)}&interval=${TVI[tf]}" target="_blank" rel="noopener">Mở ↗</a>
-        ${useTV() ? '' : `<button id="bMk" class="${allMk ? 'on' : ''}" title="Mặc định chỉ hiện tín hiệu đã kiểm định/ứng viên">${allMk ? 'Mọi mô hình' : 'Chỉ tín hiệu kiểm định'}</button>`}
+        ${useTV() || INTRA() ? '' : `<button id="bRich" class="${rich ? 'on' : ''}" title="Mặc định chỉ hiện khuyến nghị hiện tại cho gọn">${rich ? 'Ẩn mô hình & lịch sử' : 'Mô hình & lịch sử'}</button>`}
+        ${useTV() || !rich ? '' : `<button id="bMk" class="${allMk ? 'on' : ''}" title="Mặc định chỉ hiện tín hiệu đã kiểm định/ứng viên">${allMk ? 'Mọi mô hình' : 'Chỉ tín hiệu kiểm định'}</button>`}
         <div class="legend"><span><i style="background:#f0b90b"></i>EMA20</span><span><i style="background:#4c8dff"></i>EMA50</span><span><i style="background:#c084fc"></i>EMA200</span></div>
       </div>
       <div id="chart" ${useTV() ? 'hidden' : ''}></div><div id="tvchart" ${useTV() ? '' : 'hidden'}></div>
       <p class="muted" style="font-size:11px;margin:4px 0 0">${INTRA() ? `Nến ${tf} giờ Việt Nam, ~120 phiên gần nhất (H4: phiên sáng 9:00 và phiên chiều 13:00). Nến giờ không điều chỉnh cổ tức. Tín hiệu và kiểm định của app tính trên nến ngày; ${tf} chỉ để canh điểm vào. Đường đỏ/xanh = cắt lỗ/mục tiêu nếu có khuyến nghị.` : TVONLY() ? `Khung ${tf} lấy từ TradingView. Tín hiệu và kiểm định của app tính trên nến ngày (D1); trên ${tf} chỉ để canh điểm vào.` : `Tín hiệu và kiểm định của app tính trên nến ngày (D1). Vùng xanh = mục tiêu, vùng đỏ = cắt lỗ, từ ngày mua tới ngày thoát; ✓/✗ = kết quả sau phí. "KN mua" = khuyến nghị app đã ghi lúc ra (cố định, không tính lại), "Mua" = áp quy tắc app lên dữ liệu quá khứ.${tf === 'W' ? ' Nến tuần tổng hợp từ ~200 phiên gần nhất; mũi tên = ngày có tín hiệu.' : ''}`}</p>
-      <h3 class="sec">Phân tích &amp; lý do</h3>
-      <ul class="reasons" id="rs"><li>Đang tải bài phân tích…</li></ul>
+      <h3 class="sec">Phân tích nhanh</h3>
+      <div class="plain" id="plain"><p class="muted">Đang tải…</p></div>
+      <details class="more"><summary>Xem chi tiết: lý do đầy đủ, số liệu, lịch sử mã</summary>
+      <ul class="reasons" id="rs"><li>Đang tải bài phân tích…</li></ul></details>
       ${buy ? `<div class="levels">
         <div><span>${L.open_trade ? 'Giá mua ' + L.open_trade.date.slice(0, 5) : 'Vùng mua'}</span>${fmtPx(L.entry)}</div>
         <div><span>Cắt lỗ</span><b class="down">${fmtPx(L.stop)}</b> <small class="muted">−${String(L.risk_pct).replace('.', ',')}%</small></div>
@@ -150,12 +153,20 @@
     $('#back').onclick = () => { const c = document.querySelector(`.card[data-s="${sym}"]`); collapse(); if (c) c.scrollIntoView({ block: 'nearest' }); };
     $('#bLw').onclick = () => { chartMode = 'lw'; show(sym, true); };
     $('#bTv').onclick = () => { chartMode = 'tv'; show(sym, true); };
+    if ($('#bRich')) $('#bRich').onclick = () => { rich = !rich; try { localStorage.setItem('rich', rich ? '1' : '0'); } catch (e) {} show(sym, true); };
     if ($('#bMk')) $('#bMk').onclick = () => { allMk = !allMk; show(sym, true); };
     document.querySelectorAll('.tf').forEach(b => b.onclick = () => { tf = b.dataset.tf; show(sym, true); });
     if (useTV()) drawTV(r.tv);
     Promise.all([getJSON(`ohlc/${sym}.json`), HIST ? HIST : getJSON('history.json').catch(() => []).then(h => (HIST = h))]).then(([d]) => {
       if (sel !== sym) return;
       $('#rs').innerHTML = (d.info ? d.info.reasons : []).map(x => `<li class="${x.t}">${x.txt}</li>`).join('');
+      const P = d.info && d.info.plain;
+      if (P) $('#plain').innerHTML = `<div class="pv"><span class="act ${actCls(P.verdict)}">${P.verdict === 'NẮM GIỮ' ? 'NẮM GIỮ (giả định)' : P.verdict}</span></div>
+        <div class="pb"><b>Vì sao</b><ul>${P.why.map(x => `<li>${x}</li>`).join('')}</ul></div>
+        ${P.plan ? `<div class="pb"><b>Kế hoạch</b><p>${P.plan}</p></div>` : ''}
+        ${P.odds ? `<div class="pb"><b>Khả năng đúng</b><p>${P.odds}</p></div>` : ''}
+        <div class="pb"><b>Rủi ro chính</b><p>${P.risk}</p></div>`;
+      else $('#plain').innerHTML = '<p class="muted">Bản tóm tắt sẽ có sau lần quét tới. Xem chi tiết bên dưới.</p>';
       const ph = (d.info && d.info.phist) || [];
       if (ph.length) $('#rs').insertAdjacentHTML('afterend', `<h3 class="sec">Mã này từng đi theo mô hình nào (${String(d.info.years).replace('.', ',')} năm dữ liệu)</h3>
         <div class="tscroll"><table><thead><tr><th>Mô hình</th><th>Số lần ở mã này</th><th>Đúng hướng (mã)</th><th>Lãi TB 20p (mã)</th><th>Toàn thị trường</th><th>Ước lượng gộp</th></tr></thead><tbody>
@@ -192,14 +203,14 @@
       });
       const ST = DATA.meta.stats || {}, good = m => ST[m.k] && (ST[m.k].valid || ST[m.k].candidate);
       const mk = d.markers.filter(m => allMk || good(m) || (d.geo || []).some(g => g.time === m.time && g.k === m.k)).map(m => ({ time: m.time, position: m.dir > 0 ? 'belowBar' : 'aboveBar', color: m.dir > 0 ? '#0ecb81' : '#f6465d', shape: m.dir > 0 ? 'arrowUp' : 'arrowDown', text: m.short || m.name }));
-      if (d.weekly) cs.setMarkers(mk);
+      if (d.weekly) cs.setMarkers(rich ? mk : []);
       const r = DATA.rows.find(x => x.symbol === sym);
       if (r.action.startsWith('MUA') || r.action === 'THEO DÕI MUA' || r.levels.open_trade) {
         cs.createPriceLine({ price: r.levels.stop, color: '#f6465d', lineStyle: 2, lineWidth: 1, title: 'Cắt lỗ' });
         cs.createPriceLine({ price: r.levels.target, color: '#0ecb81', lineStyle: 2, lineWidth: 1, title: 'Mục tiêu' });
       }
-      if (!d.weekly) { drawGeo(d, good); drawForming(cs, d); drawZones(cs, d, sym, mk); }
-      chart.timeScale().setVisibleLogicalRange({ from: d.weekly ? 0 : d.t.length - 130, to: d.t.length + 3 });
+      if (!d.weekly) { if (rich) { drawGeo(d, good); drawForming(cs, d); } drawZones(cs, d, sym, rich ? mk : []); }
+      chart.timeScale().setVisibleLogicalRange({ from: d.weekly ? 0 : d.t.length - (MOBILE() ? 70 : 130), to: d.t.length + 3 });
     }
   }
 
@@ -210,9 +221,12 @@
     const z = [];
     (HIST || []).filter(h => h.symbol === sym && h.stop && h.target && /MUA/.test(h.action) && !/TRÁNH/.test(h.action))
       .forEach(h => z.push({ a: h.date, b: h.exit_date || last, e: h.price, s: h.stop, t: h.target, ret: h.closed ? h.result : h.now, open: !h.closed, src: 'KN' }));
-    const logged = new Set(z.map(x => x.a));
-    ((d.info && d.info.trades) || []).forEach(t => { const a = iso(t.date); if (!logged.has(a)) z.push({ a, b: iso(t.exit_date), e: t.entry, s: t.stop, t: t.target, ret: t.ret, open: t.open, src: 'mô phỏng' }); });
-    z.filter(x => x.b >= first).forEach(x => {
+    const near = (a, b) => Math.abs(Date.parse(a) - Date.parse(b)) <= 10 * 864e5;
+    const kn = z.slice();
+    ((d.info && d.info.trades) || []).forEach(t => { const a = iso(t.date); if (!kn.some(k => near(k.a, a) || (k.open && t.open))) z.push({ a, b: iso(t.exit_date), e: t.entry, s: t.stop, t: t.target, ret: t.ret, open: t.open, src: 'mô phỏng' }); });
+    z.sort((p, q) => p.a < q.a ? -1 : 1);
+    const zs = rich ? z : z.filter(x => x.open).slice(-1);
+    zs.filter(x => x.b >= first).forEach(x => {
       const ts = d.t.filter(t => t >= x.a && t <= x.b);
       if (!ts.length) return;
       const win = x.ret > 0, hot = x.open ? .16 : win ? .3 : .12, cold = x.open ? .16 : win ? .12 : .3;
@@ -255,6 +269,7 @@
       if (f.dir === 0) cs.createPriceLine({ price: f.trigger_dn, color: '#f0b90b', lineStyle: 1, lineWidth: 1, title: 'Kích hoạt ↓' });
     });
   }
+  let rich = false; try { rich = localStorage.getItem('rich') === '1'; } catch (e) {}
   function TVONLY() { return COIN && (tf === 'H1' || tf === 'H4'); }
   function INTRA() { return !COIN && (tf === 'H1' || tf === 'H4'); }
   function useTV() { return chartMode === 'tv' || TVONLY(); }
