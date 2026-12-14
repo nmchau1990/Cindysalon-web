@@ -133,7 +133,8 @@
         <button id="bLw" class="${chartMode === 'lw' && !TVONLY() ? 'on' : ''}" ${TVONLY() ? 'disabled title="Chart tín hiệu chỉ có nến ngày/tuần"' : ''}>Chart + tín hiệu</button>
         <button id="bTv" class="${chartMode === 'tv' || TVONLY() ? 'on' : ''}">TradingView</button>
         <a href="https://www.tradingview.com/chart/?symbol=${encodeURIComponent(r.tv)}&interval=${TVI[tf]}" target="_blank" rel="noopener">Mở ↗</a>
-        ${useTV() ? '' : `<button id="bMk" class="${allMk ? 'on' : ''}" title="Mặc định chỉ hiện tín hiệu đã kiểm định/ứng viên">${allMk ? 'Mọi mô hình' : 'Chỉ tín hiệu kiểm định'}</button>`}
+        ${useTV() || INTRA() ? '' : `<button id="bRich" class="${rich ? 'on' : ''}" title="Mặc định chỉ hiện khuyến nghị hiện tại cho gọn">${rich ? 'Ẩn mô hình & lịch sử' : 'Mô hình & lịch sử'}</button>`}
+        ${useTV() || !rich ? '' : `<button id="bMk" class="${allMk ? 'on' : ''}" title="Mặc định chỉ hiện tín hiệu đã kiểm định/ứng viên">${allMk ? 'Mọi mô hình' : 'Chỉ tín hiệu kiểm định'}</button>`}
         <div class="legend"><span><i style="background:#f0b90b"></i>EMA20</span><span><i style="background:#4c8dff"></i>EMA50</span><span><i style="background:#c084fc"></i>EMA200</span></div>
       </div>
       <div id="chart" ${useTV() ? 'hidden' : ''}></div><div id="tvchart" ${useTV() ? '' : 'hidden'}></div>
@@ -150,6 +151,7 @@
     $('#back').onclick = () => { const c = document.querySelector(`.card[data-s="${sym}"]`); collapse(); if (c) c.scrollIntoView({ block: 'nearest' }); };
     $('#bLw').onclick = () => { chartMode = 'lw'; show(sym, true); };
     $('#bTv').onclick = () => { chartMode = 'tv'; show(sym, true); };
+    if ($('#bRich')) $('#bRich').onclick = () => { rich = !rich; try { localStorage.setItem('rich', rich ? '1' : '0'); } catch (e) {} show(sym, true); };
     if ($('#bMk')) $('#bMk').onclick = () => { allMk = !allMk; show(sym, true); };
     document.querySelectorAll('.tf').forEach(b => b.onclick = () => { tf = b.dataset.tf; show(sym, true); });
     if (useTV()) drawTV(r.tv);
@@ -192,14 +194,14 @@
       });
       const ST = DATA.meta.stats || {}, good = m => ST[m.k] && (ST[m.k].valid || ST[m.k].candidate);
       const mk = d.markers.filter(m => allMk || good(m) || (d.geo || []).some(g => g.time === m.time && g.k === m.k)).map(m => ({ time: m.time, position: m.dir > 0 ? 'belowBar' : 'aboveBar', color: m.dir > 0 ? '#0ecb81' : '#f6465d', shape: m.dir > 0 ? 'arrowUp' : 'arrowDown', text: m.short || m.name }));
-      if (d.weekly) cs.setMarkers(mk);
+      if (d.weekly) cs.setMarkers(rich ? mk : []);
       const r = DATA.rows.find(x => x.symbol === sym);
       if (r.action.startsWith('MUA') || r.action === 'THEO DÕI MUA' || r.levels.open_trade) {
         cs.createPriceLine({ price: r.levels.stop, color: '#f6465d', lineStyle: 2, lineWidth: 1, title: 'Cắt lỗ' });
         cs.createPriceLine({ price: r.levels.target, color: '#0ecb81', lineStyle: 2, lineWidth: 1, title: 'Mục tiêu' });
       }
-      if (!d.weekly) { drawGeo(d, good); drawForming(cs, d); drawZones(cs, d, sym, mk); }
-      chart.timeScale().setVisibleLogicalRange({ from: d.weekly ? 0 : d.t.length - 130, to: d.t.length + 3 });
+      if (!d.weekly) { if (rich) { drawGeo(d, good); drawForming(cs, d); } drawZones(cs, d, sym, rich ? mk : []); }
+      chart.timeScale().setVisibleLogicalRange({ from: d.weekly ? 0 : d.t.length - (MOBILE() ? 70 : 130), to: d.t.length + 3 });
     }
   }
 
@@ -210,9 +212,12 @@
     const z = [];
     (HIST || []).filter(h => h.symbol === sym && h.stop && h.target && /MUA/.test(h.action) && !/TRÁNH/.test(h.action))
       .forEach(h => z.push({ a: h.date, b: h.exit_date || last, e: h.price, s: h.stop, t: h.target, ret: h.closed ? h.result : h.now, open: !h.closed, src: 'KN' }));
-    const logged = new Set(z.map(x => x.a));
-    ((d.info && d.info.trades) || []).forEach(t => { const a = iso(t.date); if (!logged.has(a)) z.push({ a, b: iso(t.exit_date), e: t.entry, s: t.stop, t: t.target, ret: t.ret, open: t.open, src: 'mô phỏng' }); });
-    z.filter(x => x.b >= first).forEach(x => {
+    const near = (a, b) => Math.abs(Date.parse(a) - Date.parse(b)) <= 10 * 864e5;
+    const kn = z.slice();
+    ((d.info && d.info.trades) || []).forEach(t => { const a = iso(t.date); if (!kn.some(k => near(k.a, a) || (k.open && t.open))) z.push({ a, b: iso(t.exit_date), e: t.entry, s: t.stop, t: t.target, ret: t.ret, open: t.open, src: 'mô phỏng' }); });
+    z.sort((p, q) => p.a < q.a ? -1 : 1);
+    const zs = rich ? z : z.filter(x => x.open).slice(-1);
+    zs.filter(x => x.b >= first).forEach(x => {
       const ts = d.t.filter(t => t >= x.a && t <= x.b);
       if (!ts.length) return;
       const win = x.ret > 0, hot = x.open ? .16 : win ? .3 : .12, cold = x.open ? .16 : win ? .12 : .3;
@@ -255,6 +260,7 @@
       if (f.dir === 0) cs.createPriceLine({ price: f.trigger_dn, color: '#f0b90b', lineStyle: 1, lineWidth: 1, title: 'Kích hoạt ↓' });
     });
   }
+  let rich = false; try { rich = localStorage.getItem('rich') === '1'; } catch (e) {}
   function TVONLY() { return COIN && (tf === 'H1' || tf === 'H4'); }
   function INTRA() { return !COIN && (tf === 'H1' || tf === 'H4'); }
   function useTV() { return chartMode === 'tv' || TVONLY(); }
