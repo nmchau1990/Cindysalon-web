@@ -465,17 +465,19 @@ def decide(sym: str, df: pd.DataFrame, stats: dict, divs: list[dict], today, mar
         tnote = ""
     filtered = []
     if not crypto:   # bộ lọc lệnh thua (14/12/2026): tín hiệu không qua lọc thì không dùng để khuyên mua
-        for k in ("breakout55", "three_outside_up"):
-            if k in bull:
-                fl = bo_filters(df, k, ctx)
-                if fl:
-                    bull = [b for b in bull if b != k]
-                    filtered.append(k)
-                    reasons.append({"t": "warn", "txt": f"{PATTERNS[k][0]}: KHÔNG qua bộ lọc lệnh thua: {'; '.join(fl)}. "
-                                    "Kiểm định 2013-2026: lệnh thua chủ yếu đến từ thị trường chung xấu, nên app bỏ qua tín hiệu này."})
-                elif k == "breakout55":
-                    reasons.append({"t": "bull", "txt": "Vượt đỉnh 55 phiên qua đủ 7 bộ lọc lệnh thua (kể cả đã vượt lên trên vùng tích luỹ cũ khung tuần). "
-                                    "Kiểm định 2020-6/2026 sau lọc: 1.412 lệnh, thắng 52%, lãi TB +3,2%/lệnh sau phí (trước lọc 46%, +1,43%)."})
+        for k in list(bull):
+            if PATTERNS[k][1] <= 0 or not (stats.get(k, {}).get("valid") or stats.get(k, {}).get("candidate")):
+                continue
+            fl = (bo_filters(df, k, ctx) if k in ("breakout55", "three_outside_up") else []) \
+                + buy_blocks(df, int(np.flatnonzero(df["p_" + k].values)[-1]))
+            if fl:
+                bull = [b for b in bull if b != k]
+                filtered.append(k)
+                reasons.append({"t": "warn", "txt": f"{PATTERNS[k][0]}: KHÔNG qua bộ lọc lệnh thua: {'; '.join(fl)}. "
+                                "Kiểm định 2013-2026 cho thấy lệnh kiểu này thua nhiều hơn, nên app bỏ qua tín hiệu."})
+            elif k == "breakout55":
+                reasons.append({"t": "bull", "txt": "Vượt đỉnh 55 phiên qua đủ các bộ lọc lệnh thua (thị trường khoẻ, đã phá vùng tích luỹ tuần, không cản cứng, không từ vùng tranh chấp). "
+                                "Kiểm định 2020-6/2026 sau 7 lọc: thắng 52%, lãi TB +3,2%/lệnh sau phí (trước lọc 46%, +1,43%); bỏ thêm vùng tranh chấp: ~53%, +3,7%."})
     cbull = [k for k in bull if stats.get(k, {}).get("candidate")]
     vbull = [k for k in bull if stats.get(k, {}).get("valid")]
     vbear = [k for k in bear if stats.get(k, {}).get("valid")]
@@ -605,6 +607,11 @@ def decide(sym: str, df: pd.DataFrame, stats: dict, divs: list[dict], today, mar
             regime_rule = ("A1", "Thị trường vừa bị bán tháo rồi bật lại, mã thuộc nhóm khỏe nhất 6 tháng", 56, 60, 2.0)
         elif ctx.get("A3") and c >= hi250 * 0.95:
             regime_rule = ("A3", "Thị trường yên và đang lên, mã sát đỉnh 52 tuần", 56, 60, 1.1)
+        if regime_rule:
+            bb = buy_blocks(df, len(df) - 1)
+            if bb:
+                reasons.append({"t": "warn", "txt": f"Quy tắc {regime_rule[0]} ({regime_rule[1].lower()}) bị loại: {'; '.join(bb)}."})
+                regime_rule = None
         if regime_rule and action != "NẮM GIỮ":
             k_, txt_, w1, w2, avg2 = regime_rule
             action = "MUA"
@@ -773,9 +780,62 @@ def supply_zone(df: pd.DataFrame, i: int | None = None) -> dict | None:
             "s_hi": _sig(float(sup.max())) if len(sup) else None}
 
 
+def overhead_daily(df: pd.DataFrame, i: int) -> float:
+    """Cản cứng (điều kiện 9): % số phiên trong 90 phiên trước phiên i có giá đóng cửa trong (giá, giá +10%]."""
+    c = float(df.close.iloc[i])
+    w = df.close.iloc[max(0, i - 90): i]
+    return float(((w > c) & (w <= c * 1.1)).mean() * 100) if len(w) else 0.0
+
+
+def chop_zone(df: pd.DataFrame, i: int) -> tuple[bool, int, float]:
+    """Vùng tranh chấp (điều kiện 10): 30 phiên trước phiên i, biên độ đóng cửa < 6 ATR và cắt qua mức giữa >= 6 lần."""
+    w = df.close.iloc[max(0, i - 30): i]
+    a = float(df.atr.iloc[i - 1]) if i > 0 else float(df.atr.iloc[i])
+    if len(w) < 30 or not a:
+        return False, 0, 0.0
+    mid = (w.max() + w.min()) / 2
+    side = np.sign(w.values - mid)
+    side = side[side != 0]
+    crosses = int((np.diff(side) != 0).sum())
+    rng = float((w.max() - w.min()) / a)
+    return bool(rng < 6 and crosses >= 6), crosses, rng
+
+
+def weekly_downtrend(df: pd.DataFrame, i: int) -> float | None:
+    """Điều kiện 8: đường xu hướng giảm khung tuần nối 2 đỉnh tuần gần nhất (đỉnh sau thấp hơn, đã xác nhận 4 tuần mỗi bên).
+    Trả về giá trị đường tại tuần hiện tại nếu giá đang DƯỚI đường, ngược lại None."""
+    d = df.iloc[: i + 1].set_index("time")
+    wk = d.high.resample("W-FRI").max().dropna()
+    wkc = wk[wk.index.to_period("W-FRI") < d.index[-1].to_period("W-FRI")]
+    if len(wkc) < 20:
+        return None
+    v = wkc.values
+    piv = [j for j in range(4, len(v) - 4) if v[j] == v[j - 4: j + 5].max()]
+    if len(piv) < 2:
+        return None
+    j1, j2 = piv[-2], piv[-1]
+    if v[j2] >= v[j1]:
+        return None
+    line = v[j2] + (v[j2] - v[j1]) / (j2 - j1) * (len(v) - j2)
+    c = float(df.close.iloc[i])
+    return float(line) if c < line else None
+
+
+def buy_blocks(df: pd.DataFrame, i: int) -> list[str]:
+    """Điều kiện 8 và 9: áp cho MỌI tín hiệu mua."""
+    fail = []
+    ln = weekly_downtrend(df, i)
+    if ln:
+        fail.append(f"giá còn dưới đường xu hướng giảm khung tuần (~{_fmt(ln)})")
+    oh = overhead_daily(df, i)
+    if oh >= 10:
+        fail.append(f"cản cứng ngay trên đầu: {oh:.0f}% số phiên 90 ngày qua đóng cửa trong khoảng giá mua tới +10% (cần < 10%)")
+    return fail
+
+
 def bo_filters(df: pd.DataFrame, key: str, ctx: dict | None) -> list[str]:
     """Bộ lọc lệnh thua (fable-research/BO_LOC_LENH_THUA.md, kiểm 2013-2026). Trả về danh sách điều kiện KHÔNG đạt.
-    breakout55: cả 7 lọc (7 = vùng tích luỹ tuần trên đầu < 10%). Three Outside Up: lọc 1-4 + vùng trên đầu < 25%."""
+    breakout55: lọc 1-7 + 10 (vùng tranh chấp). Three Outside Up: lọc 1-4 + vùng trên đầu < 25%. Lọc 8, 9 áp cho mọi tín hiệu mua (buy_blocks)."""
     fail = []
     i = int(np.flatnonzero(df["p_" + key].values)[-1])
     val = float((df.close * df.volume).iloc[max(0, i - 19): i + 1].median()) * 1000 / 1e9
@@ -793,6 +853,9 @@ def bo_filters(df: pd.DataFrame, key: str, ctx: dict | None) -> list[str]:
     if sz and sz["pct"] >= lim:
         fail.append(f"vùng tích luỹ cũ khung tuần ngay trên đầu còn dày ({sz['pct']:.0f}% số tuần 2 năm qua đóng cửa trong khoảng giá vào tới +20%, cần < {lim}%): chưa phá cản")
     if key == "breakout55":
+        ch, ncr, crng = chop_zone(df, i)
+        if ch:
+            fail.append(f"đi ra từ vùng tranh chấp (30 phiên lình xình trong {crng:.1f} ATR, cắt qua lại {ncr} lần)")
         rng, a = float(df.high.iloc[i] - df.low.iloc[i]), float(df.atr.iloc[i - 1]) if i > 0 else float(df.atr.iloc[i])
         if a and rng > 2.7 * a:
             fail.append(f"nến vượt đỉnh quá dài ({rng / a:.1f} ATR, tối đa 2,7)")
@@ -821,7 +884,8 @@ def mtf(df: pd.DataFrame) -> dict:
     cur_m, cur_w = d.index[-1].to_period("M"), d.index[-1].to_period("W-FRI")
     moc = mo[mo.index.to_period("M") < cur_m]     # chỉ tháng/tuần đã đóng
     wkc = wk[wk.index.to_period("W-FRI") < cur_w]
-    out = {"price": c, "supply": supply_zone(df)}
+    n = len(df) - 1
+    out = {"price": c, "supply": supply_zone(df), "oh": overhead_daily(df, n), "chop": chop_zone(df, n), "dtl": weekly_downtrend(df, n)}
     ma10 = moc.close.rolling(10).mean()
     if len(moc) >= 13 and np.isfinite(ma10.iloc[-1]):
         out["m_up"] = bool(moc.close.iloc[-1] > ma10.iloc[-1] and ma10.iloc[-1] > ma10.iloc[-4])
@@ -872,14 +936,23 @@ def mtf_lines(m: dict, fmt, entry_sup: float) -> list[str]:
         sp = sz.get("s_pct", 0)
         if sp >= 25 and sz.get("s_lo"):
             L.append(f"Vùng hỗ trợ khung tuần phía dưới (giá tới -20%): DÀY ({sp:.0f}% số tuần 2 năm qua đóng cửa trong khoảng {fmt(sz['s_lo'])} – {fmt(sz['s_hi'])}): "
-                     "nền tích luỹ cũ, giá về đây thường có lực đỡ. Chưa kiểm định tín hiệu mua khi về hỗ trợ.")
+                     "chỉ để đọc, mua khi về hỗ trợ bật lên không có lãi trong kiểm định; thủng vùng này thì nó thành cản.")
         elif sp >= 10 and sz.get("s_lo"):
             L.append(f"Vùng hỗ trợ khung tuần phía dưới: MỎNG ({sp:.0f}% số tuần, {fmt(sz['s_lo'])} – {fmt(sz['s_hi'])}).")
         else:
             L.append(f"Vùng hỗ trợ khung tuần phía dưới (giá tới -20%): gần như TRỐNG ({sp:.0f}% số tuần): giảm thì ít lực đỡ.")
+    oh, ch = m.get("oh"), m.get("chop")
+    if oh is not None and oh >= 10:
+        L.append(f"Cản cứng ngay trên đầu: CÓ ({oh:.0f}% số phiên 90 ngày qua đóng cửa trong khoảng giá tới +10%). Mua lúc này dễ bị hàng cũ xả, chờ vượt hẳn.")
+    if ch and ch[0]:
+        L.append(f"Đang trong vùng tranh chấp (30 phiên lình xình trong {ch[2]:.1f} ATR, cắt qua lại {ch[1]} lần): không mua, chờ thoát hẳn khỏi vùng.")
+    if not (oh is not None and oh >= 10) and not (ch and ch[0]):
+        L.append("Không có cản cứng hay vùng tranh chấp ngay trên đầu.")
+    if m.get("dtl"):
+        L.append(f"Đường xu hướng giảm khung tuần: giá còn DƯỚI đường (~{fmt(m['dtl'])}): không mua.")
     L.append(f"H4/H1: chỉ để canh điểm vào (xem nút H4/H1 trên chart): vào khi giá giữ trên {fmt(entry_sup)}, tránh mua lúc nến H1 vừa tăng dựng đứng. Phần này chưa kiểm định được.")
     n = sum(bool(m.get(k)) for k in ("m_up", "w_up", "d_up"))
-    L.insert(0, f"Thuận {n}/3 khung lớn. Kiểm định: thuận khung lớn chỉ giúp thêm ~0,5-1%/lệnh; khoảng cách tới đỉnh cũ không quan trọng, quan trọng là vùng tích luỹ cũ trên đầu dày hay mỏng (xem dòng vùng cản).")
+    L.insert(0, f"Thuận {n}/3 khung lớn (tháng, tuần, ngày). Thuận khung lớn chỉ giúp nhẹ; điều quan trọng là cản phía trên (các dòng dưới).")
     return L
 
 
