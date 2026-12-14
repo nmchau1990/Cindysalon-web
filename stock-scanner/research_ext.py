@@ -1,0 +1,75 @@
+"""Nghiên cứu: lọc 'giá đã chạy xa' cho tín hiệu vượt đỉnh 55 phiên, và biến thể mua hồi sau breakout.
+Chạy trên GitHub runner (cần mạng VN). In kết quả ra log."""
+from concurrent.futures import ThreadPoolExecutor
+import numpy as np
+import pandas as pd
+import fetch
+import signals as S
+from run import UNIVERSE
+
+core = [s for ex, lst in UNIVERSE.items() for s in lst]
+def load(s):
+    try:
+        return S.enrich(fetch.get_ohlc(s, 4200))
+    except Exception as e:
+        print("lỗi", s, e)
+        return None
+
+with ThreadPoolExecutor(4) as ex:
+    frames = [f for f in ex.map(load, core) if f is not None]
+print("mã:", len(frames))
+
+for f in frames:
+    c, atr = f.close, f.atr
+    f["ext"] = (c - f.ema20) / atr
+    f["r20"] = c / c.shift(20) - 1
+    b = f.p_breakout55
+    # mua hồi sau breakout: trong 15 phiên sau breakout, giá chạm EMA20 rồi đóng cửa tăng, vẫn trên EMA50
+    recent_b = b.rolling(15).max().shift(1).fillna(0).astype(bool)
+    f["p_bo_pull"] = recent_b & (f.low <= f.ema20 * 1.01) & (c > f.open) & (c > f.ema50)
+    f["p_bo_pull"] = f.p_bo_pull & ~f.p_bo_pull.shift(1).fillna(False).astype(bool)
+
+SPLIT = pd.Timestamp("2020-01-01")
+
+def sim(fs, key):
+    t = S.trade_sim(fs, key, 1, "vn")
+    return t
+
+def sub_frames(mask_fn, key="breakout55"):
+    out = []
+    for f in frames:
+        g = f.copy()
+        g["p_" + key] = g["p_" + key] & mask_fn(g)
+        out.append(g)
+    return out
+
+def per(key, mask=lambda g: True):
+    res = []
+    for lo, hi in ((None, SPLIT), (SPLIT, None)):
+        def m(g, lo=lo, hi=hi):
+            mm = pd.Series(True, index=g.index)
+            if lo is not None: mm &= g.time >= lo
+            if hi is not None: mm &= g.time < hi
+            return mm & mask(g)
+        t = S.trade_sim(sub_frames(m, key), key, 1, "vn")
+        res.append(t)
+    return res
+
+def fmt(t):
+    return "  n<15" if not t else f"n={t['n']:4d} win={t['win']*100:4.1f}% avg={t['avg']*100:+.2f}% hold={t['hold']:.0f}"
+
+rows = [("breakout55 (tất cả)", "breakout55", lambda g: True)]
+for lo, hi in ((-9, 1), (1, 2), (2, 3), (3, 4), (4, 99)):
+    rows.append((f"breakout55 ext {lo}..{hi} ATR", "breakout55", lambda g, lo=lo, hi=hi: (g.ext >= lo) & (g.ext < hi)))
+for lo, hi in ((-1, .05), (.05, .1), (.1, .2), (.2, .4), (.4, 9)):
+    rows.append((f"breakout55 tăng20p {lo:.0%}..{hi:.0%}", "breakout55", lambda g, lo=lo, hi=hi: (g.r20 >= lo) & (g.r20 < hi)))
+for lo, hi in ((0, 60), (60, 70), (70, 80), (80, 101)):
+    rows.append((f"breakout55 RSI {lo}..{hi}", "breakout55", lambda g, lo=lo, hi=hi: (g.rsi >= lo) & (g.rsi < hi)))
+rows.append(("breakout55 ext<2 & RSI<75", "breakout55", lambda g: (g.ext < 2) & (g.rsi < 75)))
+rows.append(("MUA HỒI sau breakout (chạm EMA20)", "bo_pull", lambda g: True))
+rows.append(("MUA HỒI sau breakout, ext<1", "bo_pull", lambda g: g.ext < 1))
+
+print(f"{'Bộ lọc':40s} | 2014-2019 | 2020-nay")
+for name, key, mask in rows:
+    a, b = per(key, mask)
+    print(f"{name:40s} | {fmt(a)} | {fmt(b)}")
