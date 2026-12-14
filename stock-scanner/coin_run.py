@@ -125,6 +125,7 @@ def main():
         r = byday.get((h["symbol"], h["date"]))
         if r and not h.get("stop") and r.get("levels"):
             h["stop"], h["target"] = r["levels"].get("stop"), r["levels"].get("target")
+    n_before = len(hist)
     for r in rows:
         if r["action"] in ("MUA", "MUA THĂM DÒ", "MUA KHI ĐIỀU CHỈNH", "THEO DÕI MUA", "BÁN KHỐNG", "THEO DÕI BÁN", "CHỐT LỜI MỘT PHẦN") \
                 and recent.get((r["symbol"], r["action"]), "") < cutoff:
@@ -132,6 +133,13 @@ def main():
                          "patterns": [p["k"] for p in r["patterns"]],
                          "stop": (r.get("levels") or {}).get("stop"), "target": (r.get("levels") or {}).get("target"),
                          "logged": dt.datetime.now().strftime("%Y-%m-%d %H:%M")})
+    new_recs = [h for h in hist[n_before:] if h["action"] in ("MUA", "MUA THĂM DÒ", "BÁN KHỐNG")]   # chỉ báo tín hiệu đã kiểm định
+    if new_recs:
+        import notify
+        lines = [f"{h['symbol']}: {h['action']} giá {h['price']:g}" + (f" | cắt lỗ {h['stop']:g} | mục tiêu {h['target']:g}" if h.get("stop") and h.get("target") else "")
+                 for h in new_recs[:15]]
+        lines.append("Chỉ tham khảo. Bán khống: đòn bẩy thấp, luôn đặt cắt lỗ.")
+        notify.send(f"Coin Binance: {len(new_recs)} khuyến nghị mới", "\n".join(lines), 4, "https://cindysalon.at/stock/?m=coin", ["bell"])
     closes = {s.replace("USDT", ""): frames[s].set_index("time")[["open", "high", "low", "close"]].tail(80) for s in frames}
     live = evaluate_history(hist, closes, crypto=True)
     hp.write_text(S.jdumps(hist, indent=0), encoding="utf-8")

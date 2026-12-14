@@ -494,10 +494,11 @@ def decide(sym: str, df: pd.DataFrame, stats: dict, divs: list[dict], today, mar
             action = "MUA" if ext < 2.5 else "MUA KHI ĐIỀU CHỈNH"
             why = ("Tín hiệu tăng đã kiểm định, không ngược xu hướng." if trend != -1 else
                    "Tín hiệu tăng đã kiểm định nhưng giá đang trong XU HƯỚNG GIẢM (dưới các đường EMA): rủi ro bắt dao rơi, chỉ vào tỷ trọng nhỏ và tuân thủ cắt lỗ.") + (" Giá đã cách EMA20 hơn 2,5 ATR, chờ lùi về gần EMA20 để giảm rủi ro." if ext >= 2.5 else "")
-    elif crypto and [k for k in bear if stats.get(k, {}).get("candidate")]:
+    elif [k for k in bear if stats.get(k, {}).get("candidate")]:
         action = "THEO DÕI BÁN"
         why = ("Có tín hiệu giảm thuộc nhóm ứng viên: edge dương ổn định ở cả hai giai đoạn lịch sử nhưng còn mỏng. "
-               "Chưa đủ để bán khống, chỉ nên hạ tỷ trọng nếu đang giữ.")
+               + ("Chưa đủ để bán khống, chỉ nên hạ tỷ trọng nếu đang giữ." if crypto else
+                  "Đang giữ thì cân nhắc bán bớt/thoát hàng; chưa có hàng thì không mua. (Chỉ tham khảo, chưa qua kiểm định đầy đủ.)"))
     elif cbull:
         action = "THEO DÕI MUA"
         why = ("Có tín hiệu tăng thuộc nhóm ứng viên: edge dương ổn định ở cả hai giai đoạn 2014-2019 và 2020-nay, "
@@ -515,7 +516,7 @@ def decide(sym: str, df: pd.DataFrame, stats: dict, divs: list[dict], today, mar
     # lệnh từ tín hiệu cũ (đã kiểm định/ứng viên) còn đang mở theo quy tắc app?
     gkeys = [k for k in PATTERNS if PATTERNS[k][1] > 0 and (stats.get(k, {}).get("valid") or stats.get(k, {}).get("candidate"))]
     trades = recent_trades(df, gkeys, crypto)
-    if trades and trades[-1]["open"] and not (action.startswith("MUA") or action in ("THEO DÕI MUA", "BÁN / TRÁNH MUA", "CHỐT LỜI MỘT PHẦN", "BÁN KHỐNG")):
+    if trades and trades[-1]["open"] and not (action.startswith("MUA") or action in ("THEO DÕI MUA", "BÁN / TRÁNH MUA", "CHỐT LỜI MỘT PHẦN", "BÁN KHỐNG", "THEO DÕI BÁN")):
         tr0 = trades[-1]
         action = "NẮM GIỮ"
         why = (f"Lệnh GIẢ ĐỊNH (app tự mô phỏng theo tín hiệu, không phải danh mục thật của ai): mở từ tín hiệu ngày {tr0['date']} (giá {_fmt(tr0['entry'])}): chưa chạm cắt lỗ {_fmt(tr0['stop'])} "
@@ -543,6 +544,11 @@ def decide(sym: str, df: pd.DataFrame, stats: dict, divs: list[dict], today, mar
         levels["risk_pct"] = round((tr0["entry"] - tr0["stop"]) / tr0["entry"] * 100, 1)
         levels["target_pct"] = round(2 * levels["risk_pct"], 1)
         levels["open_trade"] = tr0
+    sellish = action in ("BÁN KHỐNG", "THEO DÕI BÁN", "BÁN / TRÁNH MUA", "CHỐT LỜI MỘT PHẦN")
+    if sellish:   # mức giá cho chiều bán: đối xứng công thức cắt lỗ của lệnh mua (giống trade_sim)
+        sstop = 2 * c - stop
+        levels = {"side": -1, "entry": _sig(c), "stop": _sig(sstop), "target": _sig(c - 2 * (sstop - c)),
+                  "risk_pct": round((sstop - c) / c * 100, 1), "target_pct": round(2 * (sstop - c) / c * 100, 1)}
     # kỳ vọng theo kiểm định lệnh thật (phí, thuế, T+2) của mô hình đang kích hoạt
     buyish = action.startswith("MUA") or action in ("THEO DÕI MUA", "NẮM GIỮ")
     # chỉ lấy số kiểm định của tín hiệu ĐANG kích hoạt (trước đây lấy nhầm mô hình tốt nhất toàn bảng)
@@ -583,7 +589,7 @@ def decide(sym: str, df: pd.DataFrame, stats: dict, divs: list[dict], today, mar
                  if stats.get(k, {}).get("valid") or stats.get(k, {}).get("candidate")]
     pw.append("Tín hiệu đang có: " + "; ".join(sig_names) + "." if sig_names else "Hiện không có tín hiệu mua/bán nào đáng tin.")
     pw.append(why.split(". ")[0].rstrip(".") + ".")
-    vnd = (lambda x: f"{x:,.4g}") if crypto else (lambda x: f"{x * 1000:,.0f}".replace(",", "."))
+    vnd = (lambda x: f"{x:,.0f}".replace(",", ".") if x >= 1000 else f"{x:.4g}".replace(".", ",")) if crypto else (lambda x: f"{x * 1000:,.0f}".replace(",", "."))
     pc = lambda x: f"{x:g}".replace(".", ",")
     plan = None
     if (buyish and action != "NẮM GIỮ") or levels.get("open_trade"):
@@ -591,6 +597,17 @@ def decide(sym: str, df: pd.DataFrame, stats: dict, divs: list[dict], today, mar
         plan = (f"{'Lệnh giả định đã mua ở' if L.get('open_trade') else 'Mua quanh'} {vnd(L['entry'])}. Cắt lỗ {vnd(L['stop'])} (-{pc(L['risk_pct'])}%). "
                 f"Chốt lời {vnd(L['target'])} (+{pc(L.get('target_pct', 2 * L['risk_pct']))}%). Tối đa 20 phiên"
                 + (", sớm nhất bán chiều T+2." if not crypto else "."))
+    if sellish:
+        L = levels
+        if action == "CHỐT LỜI MỘT PHẦN":
+            plan = (f"Đang giữ thì chốt bớt quanh {vnd(L['entry'])} và dời cắt lỗ lên gần giá. Nếu giá đóng cửa vượt {vnd(L['stop'])} (+{pc(L['risk_pct'])}%) thì tín hiệu giảm sai. "
+                    f"Chưa có hàng thì không mua lúc này." + ("" if not crypto else " Không bán khống ngược xu hướng tăng."))
+        elif crypto:
+            plan = (f"Bán khống (Futures) quanh {vnd(L['entry'])}. Cắt lỗ {vnd(L['stop'])} (+{pc(L['risk_pct'])}%). "
+                    f"Chốt lời {vnd(L['target'])} (-{pc(L['target_pct'])}%). Tối đa 20 ngày, đòn bẩy thấp (2-3x).")
+        else:
+            plan = (f"Đang giữ thì bán quanh {vnd(L['entry'])}. Nếu giá đóng cửa vượt lại {vnd(L['stop'])} (+{pc(L['risk_pct'])}%) thì tín hiệu giảm sai. "
+                    f"Giá có thể về {vnd(L['target'])} (-{pc(L['target_pct'])}%). Chưa có hàng thì không mua. Cổ phiếu VN không bán khống được.")
     odds = None
     if levels.get("exp"):
         e = levels["exp"]
