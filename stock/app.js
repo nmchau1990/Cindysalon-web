@@ -232,7 +232,7 @@
         cs.createPriceLine({ price: Z.s_hi, color: '#2dd4bf', lineStyle: 1, lineWidth: 2, title: `Vùng hỗ trợ ${Z.s_pct >= 25 ? 'dày' : 'mỏng'}` });
         cs.createPriceLine({ price: Z.s_lo, color: '#2dd4bf', lineStyle: 1, lineWidth: 2, title: '' });
       }
-      if (!d.weekly) drawTL(r.tl);
+      if (!d.weekly && rich) drawTL(r.tl);
       if (!d.weekly) { if (rich) { drawGeo(d, good); drawForming(cs, d); } drawZones(cs, d, sym, rich ? mk : []); }
       chart.timeScale().setVisibleLogicalRange({ from: d.weekly ? 0 : d.t.length - (MOBILE() ? 70 : 130), to: d.t.length + 3 });
     }
