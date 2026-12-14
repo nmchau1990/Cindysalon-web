@@ -175,6 +175,11 @@ def main():
     for h in hist:
         recent[(h["symbol"], h["action"])] = max(recent.get((h["symbol"], h["action"]), ""), h["date"])
     cutoff = (dt.date.today() - dt.timedelta(days=S.FWD * 7 // 5)).isoformat()
+    byday = {(r["symbol"], r["date"]): r for r in rows}
+    for h in hist:  # bổ sung cắt lỗ/mục tiêu cho khuyến nghị ghi cùng phiên bởi bản cũ (cùng dữ liệu, không phải tính lại)
+        r = byday.get((h["symbol"], h["date"]))
+        if r and not h.get("stop") and r.get("levels"):
+            h["stop"], h["target"] = r["levels"].get("stop"), r["levels"].get("target")
     for r in rows:
         if r["action"] in ("MUA", "MUA THĂM DÒ", "MUA KHI ĐIỀU CHỈNH", "THEO DÕI MUA", "BÁN / TRÁNH MUA", "CHỐT LỜI MỘT PHẦN") and (r["symbol"], r["date"]) not in seen \
                 and recent.get((r["symbol"], r["action"]), "") < cutoff:
