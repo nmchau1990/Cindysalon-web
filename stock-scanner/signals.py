@@ -475,7 +475,7 @@ def decide(sym: str, df: pd.DataFrame, stats: dict, divs: list[dict], today, mar
     if trades and trades[-1]["open"] and not (action.startswith("MUA") or action in ("THEO DÕI MUA", "BÁN / TRÁNH MUA", "CHỐT LỜI MỘT PHẦN", "BÁN KHỐNG")):
         tr0 = trades[-1]
         action = "NẮM GIỮ"
-        why = (f"Đang trong lệnh từ tín hiệu ngày {tr0['date']} (giá {_fmt(tr0['entry'])}): chưa chạm cắt lỗ {_fmt(tr0['stop'])} "
+        why = (f"Lệnh GIẢ ĐỊNH (app tự mô phỏng theo tín hiệu, không phải danh mục thật của ai): mở từ tín hiệu ngày {tr0['date']} (giá {_fmt(tr0['entry'])}): chưa chạm cắt lỗ {_fmt(tr0['stop'])} "
                f"hay mục tiêu {_fmt(tr0['target'])}, lãi tạm tính {tr0['ret']:+.1f}%. Ai đã mua theo tín hiệu thì giữ; "
                f"chưa mua thì không đuổi, chờ tín hiệu mới. Tự đóng sau {FWD} phiên (còn {FWD - tr0['age']} phiên).")
     if trades:
