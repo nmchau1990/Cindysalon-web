@@ -185,7 +185,8 @@ def trade_sim(frames: list[pd.DataFrame], key: str, d: int, market: str = "vn") 
         return None
     r = np.array(res)
     return {"n": int(len(r)), "win": float((r[:, 0] > 0).mean()), "avg": float(r[:, 0].mean()),
-            "med_risk": float(np.median(r[:, 1])), "hold": float(r[:, 2].mean()), "cost": cost}
+            "med_risk": float(np.median(r[:, 1])), "hold": float(r[:, 2].mean()), "cost": cost,
+            "t": float(r[:, 0].mean() / (r[:, 0].std(ddof=1) / np.sqrt(len(r)))) if r[:, 0].std() > 0 else 0.0}
 
 
 def pattern_stats(frames: list[pd.DataFrame], market: str = "vn") -> dict:
