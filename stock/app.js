@@ -60,23 +60,22 @@
   }
 
   const BUY = ['MUA', 'MUA THĂM DÒ', 'MUA KHI ĐIỀU CHỈNH', 'THEO DÕI MUA'];
+  const SELL = ['BÁN KHỐNG', 'BÁN / TRÁNH MUA', 'CHỐT LỜI MỘT PHẦN', 'THEO DÕI BÁN'];
   function renderTop() {
     const top = DATA.rows.filter(r => BUY.includes(r.action)).sort((a, b) => BUY.indexOf(a.action) - BUY.indexOf(b.action) || b.score - a.score).slice(0, 20);
+    const sells = DATA.rows.filter(r => SELL.includes(r.action)).sort((a, b) => SELL.indexOf(a.action) - SELL.indexOf(b.action) || a.score - b.score).slice(0, 15);
     const el = $('#top');
-    const shorts = COIN ? DATA.rows.filter(r => r.action === 'BÁN KHỐNG' || r.action === 'THEO DÕI BÁN').sort((a, b) => a.score - b.score).slice(0, 10) : [];
-    const chips = (arr, lab) => arr.map(r => `<span class="chip ${r.action.includes('BÁN') ? 's' : ''}" data-s="${r.symbol}">${r.symbol}<small>${lab(r)}</small></span>`).join('');
-    if (shorts.length) {
-      el.className = 'top';
-      el.innerHTML = (top.length ? '<b class="h">Ưu tiên mua</b>' + chips(top, r => r.action === 'THEO DÕI MUA' ? '◐ theo dõi' : r.action.toLowerCase()) + '<br>' : '<b>Ưu tiên mua:</b> chưa có. <br>')
-        + '<b class="h" style="color:#ff7b83">Ưu tiên bán khống</b>' + chips(shorts, r => r.action === 'THEO DÕI BÁN' ? '◐ theo dõi' : 'bán khống');
-      el.querySelectorAll('.chip').forEach(c => c.onclick = () => { setTab('all'); render(); show(c.dataset.s); });
-      return;
-    }
-    if (!top.length) { el.className = 'top none'; el.innerHTML = '<b>Ưu tiên mua hôm nay:</b> chưa có mã nào đủ điều kiện. Đứng ngoài cũng là một vị thế.'; return; }
+    const chips = (arr, lab) => arr.map(r => `<span class="chip ${SELL.includes(r.action) ? 's' : ''}" data-s="${r.symbol}">${r.symbol}<small>${lab(r)}</small></span>`).join('');
+    const bl = r => r.action === 'THEO DÕI MUA' ? '◐ tham khảo' : r.action.toLowerCase();
+    const sl = r => r.action === 'THEO DÕI BÁN' ? '◐ tham khảo' : r.action === 'BÁN KHỐNG' ? 'bán khống' : r.action === 'CHỐT LỜI MỘT PHẦN' ? 'chốt bớt' : 'thoát hàng';
     el.className = 'top';
-    el.innerHTML = '<b class="h">Ưu tiên mua hôm nay</b>' + top.map(r => `<span class="chip" data-s="${r.symbol}">${r.symbol}<small>${r.action === 'THEO DÕI MUA' ? '◐ theo dõi' : r.action.toLowerCase()}</small></span>`).join('');
+    el.innerHTML = (top.length ? '<b class="h">Ưu tiên mua</b>' + chips(top, bl) : '<b>Ưu tiên mua:</b> chưa có mã nào đủ điều kiện.')
+      + '<br><b class="h" style="color:#ff7b83">' + (COIN ? 'Ưu tiên bán (bán khống Futures)' : 'Ưu tiên bán (thoát hàng nếu đang giữ)') + '</b>'
+      + (sells.length ? chips(sells, sl) : `<span class="muted" style="font-size:13px"> chưa có ${COIN ? 'coin' : 'mã'} nào có tín hiệu bán đủ tin cậy.${COIN ? '' : ' Phái sinh VN30F: chưa có tín hiệu bán nào qua kiểm định.'}</span>`)
+      + '<br><small class="muted">◐ tham khảo = tín hiệu mới ở mức ứng viên, chưa qua kiểm định đầy đủ.</small>';
     el.querySelectorAll('.chip').forEach(c => c.onclick = () => { setTab('all'); render(); show(c.dataset.s); });
   }
+
 
   function render() {
     const page = tab === 'stats' || tab === 'method';
@@ -117,6 +116,7 @@
     document.querySelectorAll('.card').forEach(c => c.classList.toggle('sel', c.dataset.s === sym));
     const r = DATA.rows.find(x => x.symbol === sym), L = r.levels, tr = TREND[r.trend];
     const buy = r.action.startsWith('MUA') || r.action === 'THEO DÕI MUA' || !!(r.levels && r.levels.open_trade);
+    const sell = !buy && !!(L && L.side === -1);
     $('#detail').innerHTML = `
       <button class="back" id="back">▲ Thu gọn</button>
       <div class="dhead"><div><h2>${r.symbol} <span class="muted" style="font-size:13px">${r.exchange} · phiên ${r.date.split('-').reverse().join('/')}</span></h2>
@@ -143,6 +143,12 @@
       <div class="plain" id="plain"><p class="muted">Đang tải…</p></div>
       <details class="more"><summary>Xem chi tiết: lý do đầy đủ, số liệu, lịch sử mã</summary>
       <ul class="reasons" id="rs"><li>Đang tải bài phân tích…</li></ul></details>
+      ${sell ? `<div class="levels">
+        <div><span>${COIN ? 'Vùng bán khống' : 'Bán quanh'}</span>${fmtPx(L.entry)}</div>
+        <div><span>${COIN ? 'Cắt lỗ' : 'Sai nếu vượt'}</span><b class="down">${fmtPx(L.stop)}</b> <small class="muted">+${String(L.risk_pct).replace('.', ',')}%</small></div>
+        <div><span>Giá có thể về</span><b class="up">${fmtPx(L.target)}</b> <small class="muted">−${String(L.target_pct).replace('.', ',')}%</small></div>
+        <div><span>Tỷ lệ đúng (quá khứ)</span>${L.exp ? String(L.exp.win).replace('.', ',') + '% / ' + L.exp.n + ' lần' : '–'}</div></div>
+        <p class="muted" style="font-size:12px">${COIN ? 'Bán khống Futures: đòn bẩy thấp, luôn đặt cắt lỗ.' : 'Cổ phiếu VN không bán khống được: "bán" nghĩa là thoát hàng nếu đang giữ, chưa có hàng thì đứng ngoài.'} Tỷ lệ đúng = trong quá khứ, bao nhiêu % lần có tín hiệu này mà bán ra là đúng (giá thấp hơn sau tối đa 20 phiên, đã trừ phí).</p>` : ''}
       ${buy ? `<div class="levels">
         <div><span>${L.open_trade ? 'Giá mua ' + L.open_trade.date.slice(0, 5) : 'Vùng mua'}</span>${fmtPx(L.entry)}</div>
         <div><span>Cắt lỗ</span><b class="down">${fmtPx(L.stop)}</b> <small class="muted">−${String(L.risk_pct).replace('.', ',')}%</small></div>
@@ -205,7 +211,7 @@
       const mk = d.markers.filter(m => allMk || good(m) || (d.geo || []).some(g => g.time === m.time && g.k === m.k)).map(m => ({ time: m.time, position: m.dir > 0 ? 'belowBar' : 'aboveBar', color: m.dir > 0 ? '#0ecb81' : '#f6465d', shape: m.dir > 0 ? 'arrowUp' : 'arrowDown', text: m.short || m.name }));
       if (d.weekly) cs.setMarkers(rich ? mk : []);
       const r = DATA.rows.find(x => x.symbol === sym);
-      if (r.action.startsWith('MUA') || r.action === 'THEO DÕI MUA' || r.levels.open_trade) {
+      if (r.action.startsWith('MUA') || r.action === 'THEO DÕI MUA' || r.levels.open_trade || r.levels.side === -1) {
         cs.createPriceLine({ price: r.levels.stop, color: '#f6465d', lineStyle: 2, lineWidth: 1, title: 'Cắt lỗ' });
         cs.createPriceLine({ price: r.levels.target, color: '#0ecb81', lineStyle: 2, lineWidth: 1, title: 'Mục tiêu' });
       }

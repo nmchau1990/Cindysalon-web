@@ -38,6 +38,7 @@ jobs:
         working-directory: stock-scanner
         env:
           STOCK_OUT: ${{ github.workspace }}/stock/data
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
         run: python coin_run.py
       - name: Lưu dữ liệu
         run: |

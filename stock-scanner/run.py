@@ -190,7 +190,7 @@ def main():
             h["stop"], h["target"] = r["levels"].get("stop"), r["levels"].get("target")
     n_before = len(hist)
     for r in rows:
-        if r["action"] in ("MUA", "MUA THĂM DÒ", "MUA KHI ĐIỀU CHỈNH", "THEO DÕI MUA", "BÁN / TRÁNH MUA", "CHỐT LỜI MỘT PHẦN") and (r["symbol"], r["date"]) not in seen \
+        if r["action"] in ("MUA", "MUA THĂM DÒ", "MUA KHI ĐIỀU CHỈNH", "THEO DÕI MUA", "BÁN / TRÁNH MUA", "CHỐT LỜI MỘT PHẦN", "THEO DÕI BÁN") and (r["symbol"], r["date"]) not in seen \
                 and recent.get((r["symbol"], r["action"]), "") < cutoff:
             L = r.get("levels") or {}
             hist.append({"symbol": r["symbol"], "date": r["date"], "price": r["price"], "action": r["action"],
@@ -202,7 +202,8 @@ def main():
         lines = []
         for h in new_recs[:15]:
             st_, tg_ = h.get("stop"), h.get("target")
-            extra = f" | cắt lỗ {st_:g} | mục tiêu {tg_:g}" if st_ and tg_ and "MUA" in h["action"] else ""
+            buy_ = "MUA" in h["action"] and "TRÁNH" not in h["action"]
+            extra = (f" | cắt lỗ {st_:g} | mục tiêu {tg_:g}" if buy_ else f" | thoát hàng nếu đang giữ, sai nếu vượt {st_:g} | có thể về {tg_:g}") if st_ and tg_ else ""
             lines.append(f"{h['symbol']}: {h['action']} giá {h['price']:g}{extra}")
         if len(new_recs) > 15:
             lines.append(f"... và {len(new_recs) - 15} mã khác")
