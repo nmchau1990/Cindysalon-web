@@ -98,12 +98,17 @@ def one(sym: str, today: dt.date) -> dict:
         (flags if g < -0.15 else good if g > 0.1 else []).append(f"Lợi nhuận 4 quý {'giảm' if g < 0 else 'tăng'} {abs(g) * 100:.0f}% so với cùng kỳ")
     if roe is not None:
         (good if roe >= 0.15 else flags if roe < 0.08 else []).append(f"ROE {roe * 100:.0f}%" + (" (tốt)" if roe >= 0.15 else " (thấp)" if roe < 0.08 else ""))
-    if pe and o.get("pe_min") and pe < o["pe_min"] * 1.02 and pe > 0:
-        flags.append("P/E thấp nhất 5 năm: thị trường đang nghi lợi nhuận sắp giảm, cần đọc tin")
+    if pe and pe > 0 and o.get("pe_pct") is not None and o["pe_pct"] < 5:
+        flags.append("P/E gần thấp nhất 5 năm: hoặc rẻ thật, hoặc thị trường đang nghi lợi nhuận sắp giảm, cần đọc tin")
     if o.get("dy") and o["dy"] >= 0.06:
         good.append(f"Cổ tức ~{o['dy'] * 100:.1f}%/năm")
     pct = o.get("pe_pct")
     o["val"] = None if pct is None or not eps or eps <= 0 else ("RẺ" if pct < 30 else "ĐẮT" if pct > 70 else "HỢP LÝ")
+    if g is not None and g < -0.3:
+        # lợi nhuận rơi mạnh: P/E thấp là ảo, giá tham khảo theo EPS cũ sẽ quá cao
+        o["val"] = "BẪY GIÁ RẺ?"
+        for k in ("fair", "fair_lo", "fair_hi"):
+            o.pop(k, None)
     o["flags"], o["good"] = flags, good
     return o
 
