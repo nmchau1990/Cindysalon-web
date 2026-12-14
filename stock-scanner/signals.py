@@ -193,6 +193,42 @@ def trade_sim(frames: list[pd.DataFrame], key: str, d: int, market: str = "vn") 
             "t": float(r[:, 0].mean() / (r[:, 0].std(ddof=1) / np.sqrt(len(r)))) if r[:, 0].std() > 0 else 0.0}
 
 
+class PerfTracker:
+    """Hiệu suất thực tế các lệnh giả định (mô phỏng theo tín hiệu app, ~6 tháng gần) theo tháng vào lệnh,
+    so với biến động trung vị của toàn bộ mã cùng tháng."""
+
+    def __init__(self, months: int = 6):
+        self.months = months
+        self.trades, self.mret = [], {}
+
+    def add(self, df: pd.DataFrame, trades: list[dict]):
+        self.trades += trades or []
+        m = df.set_index("time").close.resample("ME").last().pct_change().tail(self.months + 1)
+        for k, v in m.items():
+            if np.isfinite(v):
+                self.mret.setdefault(k.strftime("%m/%Y"), []).append(float(v))
+
+    def summary(self) -> dict:
+        by = {}
+        for t in self.trades:
+            by.setdefault(t["date"][3:], []).append(t)
+        keys = sorted(by, key=lambda k: (k[3:], k[:2]))[-self.months:]
+        rows = []
+        for k in keys:
+            cl = [x["ret"] for x in by[k] if not x["open"]]
+            op = [x["ret"] for x in by[k] if x["open"]]
+            mk = self.mret.get(k)
+            rows.append({"month": k, "n": len(cl), "win": round(100 * float(np.mean(np.array(cl) > 0)), 1) if cl else None,
+                         "avg": round(float(np.mean(cl)), 2) if cl else None,
+                         "tp": sum(x["why"].startswith("chốt") for x in by[k]), "sl": sum(x["why"] == "cắt lỗ" for x in by[k]),
+                         "open": len(op), "open_avg": round(float(np.mean(op)), 2) if op else None,
+                         "mkt": round(100 * float(np.median(mk)), 1) if mk else None})
+        cl = [x["ret"] for k in keys for x in by[k] if not x["open"]]
+        tot = {"n": len(cl), "win": round(100 * float(np.mean(np.array(cl) > 0)), 1) if cl else None,
+               "avg": round(float(np.mean(cl)), 2) if cl else None}
+        return {"rows": rows, "total": tot}
+
+
 def pattern_stats(frames: list[pd.DataFrame], market: str = "vn") -> dict:
     """Thống kê mỗi mô hình trên toàn rổ: số lần, tỷ lệ đúng, lãi TB sau FWD phiên."""
     allf = pd.concat([f[["time", "fwd", "trend"] + ["p_" + k for k in PATTERNS]] for f in frames], ignore_index=True)

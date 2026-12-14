@@ -93,6 +93,7 @@ def main():
     cf = [frames[s] for s in core if s in frames]
     today = dt.date.today()
     rows = []
+    PERF = S.PerfTracker()
     for s in syms:
         if s not in frames:
             continue
@@ -101,6 +102,7 @@ def main():
         d.update(symbol=s.replace("USDT", ""), pair=s, exchange="BINANCE", tv=f"BINANCE:{s}", watch=s in ("BTCUSDT", "ETHUSDT"), core=s in core)
         cp = S.chart_payload(df)
         cp["info"] = {k: d[k] for k in ("reasons", "levels", "dividends", "trades", "phist", "years")}
+        PERF.add(df, d["trades"])
         for k_ in ("trades", "phist", "forming"):
             d.pop(k_, None)
         (OUT / "ohlc" / f"{d['symbol']}.json").write_text(S.jdumps(cp, separators=(",", ":")), encoding="utf-8")
@@ -138,7 +140,7 @@ def main():
             "universe": len(syms), "ok": len(rows), "core": len(cf), "n_errors": len(errors), "errors": errors[:30],
             "from": min(f.time.iloc[0] for f in cf).strftime("%Y-%m-%d") if cf else None,
             "years_median": round(float(pd.Series([(f.time.iloc[-1] - f.time.iloc[0]).days / 365.25 for f in cf]).median()), 1) if cf else 0,
-            "stats": stats, "live": live, "journal": len(hist)}
+            "stats": stats, "live": live, "journal": len(hist), "perf": PERF.summary()}
     (OUT / "signals.json").write_text(S.jdumps({"meta": meta, "rows": rows}, separators=(",", ":")), encoding="utf-8")
     print(f"Xong coin: {len(rows)} cặp, {len(errors)} lỗi")
 

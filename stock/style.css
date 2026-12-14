@@ -98,7 +98,7 @@ th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;font-
 td{font-family:var(--mono);font-size:12.5px}
 th:first-child,td:first-child{text-align:left;font-family:Inter,system-ui,sans-serif}
 th{color:var(--dim);font:600 10.5px var(--mono);letter-spacing:.5px;text-transform:uppercase}
-.good{color:var(--up);font-weight:600}.weak{color:var(--muted)}
+.good{color:var(--up);font-weight:600}.weak{color:var(--muted)}.bad{color:var(--down);font-weight:600}
 .tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
 
 @media(max-width:900px){

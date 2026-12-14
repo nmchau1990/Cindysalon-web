@@ -290,6 +290,13 @@
       <p class="muted">Lãi trung bình ${b.fwd} phiên sau, tách theo trạng thái xu hướng tại thời điểm đó.</p>
       <table><thead><tr><th>Trạng thái</th><th>Số phiên</th><th>Tỷ lệ tăng</th><th>Lãi TB</th></tr></thead><tbody>
       ${Object.values(s._trend || {}).map(t => `<tr><td>${t.name}</td><td>${t.n}</td><td>${(t.up * 100).toFixed(0)}%</td><td>${pct(t.mean * 100)}</td></tr>`).join('')}</tbody></table>
+      ${(() => { const P = DATA.meta.perf; if (!P || !P.rows || !P.rows.length) return '';
+        const n = v => v == null ? '–' : String(v).replace('.', ',');
+        return `<h3>Hiệu suất thực tế của khuyến nghị (6 tháng gần)</h3>
+      <p class="muted">Lệnh giả định: mua theo đúng tín hiệu MUA/THEO DÕI MUA của app, cắt lỗ/chốt 2R/tối đa 20 phiên${COIN ? '' : ', T+2'}, đã trừ phí. Tính lại theo bộ quy tắc hiện tại cho mọi mã (không chỉ các mã đang hiện trên đầu), xếp theo tháng vào lệnh. Cột "Thị trường" là biến động trung vị của mọi mã trong tháng đó, để so sánh. Đây là con số thật, không chọn lọc.</p>
+      <div class="tscroll"><table><thead><tr><th>Tháng</th><th>Lệnh đã đóng</th><th>Thắng</th><th>Lãi TB/lệnh</th><th>Chạm mục tiêu</th><th>Cắt lỗ</th><th>Đang mở</th><th>Đang mở TB</th><th>Thị trường</th></tr></thead><tbody>
+      ${P.rows.map(r => `<tr><td>${r.month}</td><td>${r.n}</td><td>${r.win == null ? '–' : n(r.win) + '%'}</td><td class="${r.avg > 0 ? 'good' : r.avg < 0 ? 'bad' : ''}">${r.avg == null ? '–' : pct(r.avg, 2)}</td><td>${r.tp}</td><td>${r.sl}</td><td>${r.open}</td><td>${r.open_avg == null ? '–' : pct(r.open_avg, 1)}</td><td>${r.mkt == null ? '–' : pct(r.mkt, 1)}</td></tr>`).join('')}
+      <tr><td><b>Tổng</b></td><td><b>${P.total.n}</b></td><td><b>${P.total.win == null ? '–' : n(P.total.win) + '%'}</b></td><td><b>${P.total.avg == null ? '–' : pct(P.total.avg, 2)}</b></td><td colspan="5"></td></tr></tbody></table></div>`; })()}
       <h3>Tỷ lệ đúng thực tế của app (theo dõi từ khi chạy)</h3>
       <p class="muted">Mỗi ngày app ghi lại các khuyến nghị MUA/BÁN kèm giá. Sau ${b.fwd} phiên tự chấm đúng/sai. Đây mới là thước đo thật, cần vài tháng mới có ý nghĩa.</p>
       ${liveRows ? `<table><thead><tr><th>Loại</th><th>Số lệnh đã chấm</th><th>Đúng</th><th>Lãi TB</th></tr></thead><tbody>${liveRows}</tbody></table>` : `<p>Đã ghi ${DATA.meta.journal} tín hiệu, chưa có cái nào đủ ${b.fwd} phiên để chấm.</p>`}`;
