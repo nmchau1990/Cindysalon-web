@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#181a20">
+<title>BTC H4 FTMO</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="style.css">
+<style>
+.wrap{max-width:1000px;margin:14px auto;padding:0 18px 30px;display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.calc input{width:110px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px}
+.sig h2{margin:0 0 6px;font:700 22px var(--mono)}
+.sig.long{border-left:3px solid var(--up)}.sig.short{border-left:3px solid var(--down)}.sig.flat{border-left:3px solid var(--amber)}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden;margin-top:12px}
+.grid4 div{background:var(--bg2,#1e2329);padding:8px 10px;font:600 15px var(--mono)}
+.grid4 span{display:block;font:600 10px var(--mono);letter-spacing:.5px;text-transform:uppercase;color:var(--muted)}
+.calc{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-top:10px}
+.calc label{font:600 10px var(--mono);text-transform:uppercase;color:var(--muted);display:flex;flex-direction:column;gap:4px}
+.calc input{background:#0b0e11;border:1px solid var(--line);color:var(--text);padding:8px;border-radius:5px;font:14px var(--mono);width:130px}
+#ch{height:380px}
+header .meta{min-width:0;max-width:100%;overflow:hidden}header .meta span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.up{color:var(--up)}.dn{color:var(--down)}
+.note{font-size:13px;color:var(--muted)}
+@media(max-width:700px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.wrap{padding:0 12px 24px}#ch{height:300px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><span class="logo">CS</span><div><span>BTC H4 FTMO</span><small>Signal terminal · chỉ tham khảo</small></div></div>
+  <div class="mk"><a href="./">Cổ phiếu VN</a><a href="./?m=coin">Coin Binance</a><a href="btc.html">BTC trong ngày</a><a href="ftmo.html" class="on">BTC H4 FTMO</a></div>
+  <div class="meta"><i></i><span id="meta">đang tải…</span></div>
+</header>
+<div class="wrap">
+  <div id="sig" class="box sig flat"><h2>Đang tải…</h2></div>
+
+  <div class="box">
+    <h3 class="sec" style="margin-top:0">Tính lot theo vốn</h3>
+    <div class="calc">
+      <label>Equity (USD)<input id="eq" type="number" step="1"></label>
+      <label>Rủi ro %<input id="rk" type="number" step="0.1"></label>
+      <label>Giá vào MT5<input id="px" type="number" step="1"></label>
+    </div>
+    <div class="grid4" id="calcout"></div>
+    <p class="note">FTMO BTCUSD: 1 lot = 1 BTC, lot tối thiểu 0,01. Đòn bẩy BTC ở FTMO Swing ~1:1 nên lot bị giới hạn bởi margin (tối đa ~90% equity): khi SL hẹp, rủi ro thật sẽ thấp hơn mức chọn.</p>
+  </div>
+
+  <div class="box"><div id="ch"></div>
+    <p class="note">Nến H4 theo giờ server FTMO (giờ New York + 7h). Đường xanh: mức kích hoạt BUY (đỉnh 150 nến). Đường đỏ: mức kích hoạt SELL (đáy 150 nến). Nét đứt vàng: mức thoát lệnh đang giữ (kênh 50 nến).</p>
+  </div>
+
+  <div class="box">
+    <h3 class="sec" style="margin-top:0">Quy tắc (giống hệt EA DonchianH4_FTMO)</h3>
+    <ol class="note" style="color:var(--text)">
+      <li><b>Vào BUY</b> khi nến H4 đóng cửa trên đỉnh cao nhất của 150 nến trước đó VÀ nến D1 gần nhất đóng cửa trên EMA100 (D1). <b>Vào SELL</b> ngược lại. Mỗi lúc chỉ 1 lệnh.</li>
+      <li><b>SL</b> = giá vào ± 2 × ATR(20) của H4, đặt ngay trên MT5. <b>Không đặt TP.</b></li>
+      <li><b>Thoát</b> khi nến H4 đóng cửa dưới đáy 50 nến (lệnh BUY) hoặc trên đỉnh 50 nến (lệnh SELL). MT5 không tự làm việc này, sếp phải đóng tay khi có thông báo.</li>
+      <li>Quy tắc tin của sếp: đóng lệnh 15 phút trước tin Mỹ quan trọng, vào lại sau 2 tiếng nếu chưa có tín hiệu thoát. App không theo dõi lịch tin, sếp tự xem lịch.</li>
+      <li>Giá ở đây lấy từ Binance (BTCUSDT), lệch vài chục USD so với MT5. Nếu giá sát mức kích hoạt, sếp kiểm tra nến H4 trên MT5 trước khi vào.</li>
+    </ol>
+  </div>
+
+  <div class="box">
+    <h3 class="sec" style="margin-top:0">Các lệnh gần đây theo quy tắc</h3>
+    <div class="tscroll"><table><thead><tr><th>Chiều</th><th>Vào (giờ server)</th><th>Giá vào</th><th>SL</th><th>Ra</th><th>Giá ra</th><th>Lý do</th><th>R</th></tr></thead><tbody id="tr"></tbody></table></div>
+    <p class="note">R = lãi/lỗ chia cho khoảng cách SL ban đầu, chưa trừ phí và swap (-30%/năm). Tính lại trên dữ liệu Binance, có thể khác vài lệnh so với MT5 do lệch giá.</p>
+  </div>
+
+  <div class="box">
+    <h3 class="sec" style="margin-top:0">Nhận thông báo trên điện thoại</h3>
+    <p class="note" style="color:var(--text)">Cài app <b>ntfy</b> (App Store / Google Play), bấm + và đăng ký đúng tên kênh sếp đã được gửi. Máy chủ kiểm tra mỗi giờ; khi nến H4 đóng ra tín hiệu vào hoặc thoát lệnh sẽ có thông báo, thường trong vòng 10-60 phút sau khi nến đóng.</p>
+  </div>
+</div>
+<script src="vendor/lightweight-charts.standalone.production.js"></script>
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  const f0 = x => x == null ? '–' : Math.round(x).toLocaleString('vi-VN');
+  const store = (k, v) => { try { v === undefined ? 0 : localStorage.setItem(k, v); return localStorage.getItem(k); } catch (e) { return null; } };
+  fetch('data/ftmo.json?' + Date.now()).then(r => r.json()).then(D => {
+    $('#meta').textContent = `Nến H4 ${D.last_bar.slice(5, 16)} (server) · ${D.generated.slice(5)}`;
+    const S = D.state, N = D.next;
+    const tr = N.trend > 0 ? 'D1 trên EMA100: chỉ được BUY' : N.trend < 0 ? 'D1 dưới EMA100: chỉ được SELL' : 'chưa rõ';
+    if (S.side) {
+      const old = S.t_in < D.track_from;
+      $('#sig').className = 'box sig ' + (S.side > 0 ? 'long' : 'short');
+      $('#sig').innerHTML = `<h2 class="${S.side > 0 ? 'up' : 'dn'}">ĐANG GIỮ ${S.side > 0 ? 'BUY' : 'SELL'}</h2>
+        <p style="margin:0">Vào lúc ${S.t_in.slice(0, 16)} (giờ server) giá ${f0(S.entry)}, SL ${f0(S.sl)}. Thoát khi nến H4 đóng ${S.side > 0 ? 'dưới' : 'trên'} <b>${f0(S.exit_level)}</b>.
+        ${old ? '<br><b>Lệnh này mở trước khi sếp bắt đầu theo dõi. Không vào đuổi:</b> chờ tín hiệu mới.' : ''}</p>
+        <div class="grid4"><div><span>Giá hiện tại</span>${f0(D.bars.c.at(-1))}</div><div><span>Mức thoát</span>${f0(S.exit_level)}</div><div><span>Xu hướng D1</span>${N.trend > 0 ? 'Tăng' : 'Giảm'}</div><div><span>ATR H4</span>${f0(N.atr)}</div></div>`;
+    } else {
+      $('#sig').className = 'box sig flat';
+      $('#sig').innerHTML = `<h2 style="color:var(--amber)">CHƯA CÓ LỆNH: CHỜ TÍN HIỆU</h2>
+        <p style="margin:0">${tr}. BUY khi nến H4 đóng trên <b>${f0(N.long)}</b>${N.trend < 0 ? ' (hiện bị chặn vì D1 dưới EMA100)' : ''}. SELL khi nến H4 đóng dưới <b>${f0(N.short)}</b>${N.trend > 0 ? ' (hiện bị chặn vì D1 trên EMA100)' : ''}.</p>
+        <div class="grid4"><div><span>Giá hiện tại</span>${f0(D.bars.c.at(-1))}</div><div><span>Kích hoạt BUY</span>${f0(N.long)}</div><div><span>Kích hoạt SELL</span>${f0(N.short)}</div><div><span>SL dự kiến (2×ATR)</span>${f0(2 * N.atr)}</div></div>`;
+    }
+    // máy tính lot
+    $('#eq').value = store('ftmo_eq') || D.equity; $('#rk').value = store('ftmo_rk') || D.risk;
+    $('#px').value = Math.round(S.side ? S.entry : D.bars.c.at(-1));
+    const calc = () => {
+      const eq = +$('#eq').value, rk = +$('#rk').value, px = +$('#px').value, dist = S.side ? Math.abs(S.entry - S.sl) : 2 * N.atr;
+      store('ftmo_eq', eq); store('ftmo_rk', rk);
+      const raw = eq * rk / 100 / dist, cap = eq * 0.9 / px, lot = Math.floor(Math.min(raw, cap) * 100 + 1e-9) / 100;
+      $('#calcout').innerHTML = `<div><span>Khoảng SL</span>${f0(dist)} USD</div><div><span>Lot</span>${lot.toFixed(2)}</div><div><span>Rủi ro thật</span>${f0(lot * dist)} USD (${(lot * dist / eq * 100).toFixed(2).replace('.', ',')}%)</div><div><span>Giới hạn margin</span>${(Math.floor(cap * 100) / 100).toFixed(2)} lot</div>`;
+    };
+    ['#eq', '#rk', '#px'].forEach(s => $(s).addEventListener('input', calc)); calc();
+    // bảng lệnh
+    $('#tr').innerHTML = D.trades.slice().reverse().map(t => `<tr><td class="${t.side > 0 ? 'up' : 'dn'}">${t.side > 0 ? 'BUY' : 'SELL'}</td><td>${t.t_in}</td><td>${f0(t.entry)}</td><td>${f0(t.sl)}</td><td>${t.t_out}</td><td>${f0(t.exit)}</td><td>${t.why}</td><td class="${t.R > 0 ? 'up' : 'dn'}">${t.R.toFixed(2).replace('.', ',')}</td></tr>`).join('')
+      + (S.side ? `<tr><td class="${S.side > 0 ? 'up' : 'dn'}">${S.side > 0 ? 'BUY' : 'SELL'}</td><td>${S.t_in.slice(0, 16)}</td><td>${f0(S.entry)}</td><td>${f0(S.sl)}</td><td colspan="4">đang giữ, tạm tính ${((D.bars.c.at(-1) - S.entry) * S.side / Math.abs(S.entry - S.sl)).toFixed(1).replace('.', ',')}R</td></tr>` : '');
+    // chart
+    const B = D.bars, el = $('#ch');
+    const ch = LightweightCharts.createChart(el, { layout: { background: { color: '#181a20' }, textColor: '#848e9c' }, grid: { vertLines: { color: '#22262d' }, horzLines: { color: '#22262d' } }, timeScale: { timeVisible: true, borderColor: '#2b3139' }, rightPriceScale: { borderColor: '#2b3139' }, width: el.clientWidth, height: el.clientHeight });
+    const cs = ch.addCandlestickSeries({ upColor: '#0ecb81', downColor: '#f6465d', borderVisible: false, wickUpColor: '#0ecb81', wickDownColor: '#f6465d' });
+    cs.setData(B.t.map((t, i) => ({ time: t, open: B.o[i], high: B.h[i], low: B.l[i], close: B.c[i] })));
+    const line = (n, src, fn, color, style) => { const s = ch.addLineSeries({ color, lineWidth: 1, lineStyle: style || 0, priceLineVisible: false, lastValueVisible: false });
+      const pts = []; for (let i = n; i < B.t.length; i++) pts.push({ time: B.t[i], value: fn(...src.slice(i - n, i)) }); s.setData(pts); };
+    line(150, B.h, Math.max, '#0ecb81'); line(150, B.l, Math.min, '#f6465d');
+    if (S.side) { line(50, S.side > 0 ? B.l : B.h, S.side > 0 ? Math.min : Math.max, '#f0b90b', 2); cs.createPriceLine({ price: S.sl, color: '#f6465d', lineWidth: 1, lineStyle: 2, title: 'SL' }); }
+    const mk = []; for (const t of D.trades.concat(S.side ? [{ side: S.side, t_in: S.t_in.slice(0, 16) }] : [])) {
+      const ti = Date.parse(t.t_in.replace(' ', 'T') + 'Z') / 1000 - 4 * 3600; if (ti >= B.t[0]) mk.push({ time: ti, position: t.side > 0 ? 'belowBar' : 'aboveBar', color: t.side > 0 ? '#0ecb81' : '#f6465d', shape: t.side > 0 ? 'arrowUp' : 'arrowDown', text: t.side > 0 ? 'BUY' : 'SELL' }); }
+    cs.setMarkers(mk.sort((a, b) => a.time - b.time));
+    new ResizeObserver(() => ch.applyOptions({ width: el.clientWidth })).observe(el);
+  }).catch(e => { $('#sig').innerHTML = '<h2>Chưa có dữ liệu</h2><p>' + e + '</p>'; });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,166 @@
+"""Tín hiệu BTC H4 cho FTMO, đúng logic EA DonchianH4_FTMO: Donchian vào 150 / thoát 50 (theo giá đóng cửa),
+SL ban đầu 2 x ATR(20, trung bình cộng), lọc xu hướng D1: Buy khi đóng cửa D1 > EMA100(D1), Sell khi dưới.
+Nến H4/D1 theo giờ server FTMO = giờ New York + 7h (GMT+2 mùa đông, GMT+3 mùa hè).
+Mỗi lần chạy: tính lại toàn bộ lệnh, so với trạng thái cũ, có sự kiện mới thì đẩy thông báo ntfy."""
+import json, os, pathlib, datetime as dt
+import numpy as np
+import pandas as pd
+import requests
+import notify as notify_mod
+
+ENTRY, EXIT, ATRN, ATRK, EMAD = 150, 50, 20, 2.0, 100
+OUT = pathlib.Path(__file__).resolve().parent.parent / "stock" / "data" / "ftmo.json"
+EQUITY = float(os.environ.get("FTMO_EQUITY", "9737"))
+RISK = float(os.environ.get("FTMO_RISK", "3"))
+MARGIN_CAP = 0.9   # FTMO Swing BTC đòn bẩy ~1:1, EA giới hạn margin 90% equity
+TRACK_FROM = pd.Timestamp(os.environ.get("FTMO_TRACK_FROM", "2026-12-14"))  # sếp bắt đầu vào tay từ ngày này
+
+
+def server_index(idx_utc: pd.DatetimeIndex, fixed_offset_h: int | None = None) -> pd.DatetimeIndex:
+    if fixed_offset_h is not None:
+        return (idx_utc + pd.Timedelta(hours=fixed_offset_h)).tz_localize(None)
+    return (idx_utc.tz_convert("America/New_York") + pd.Timedelta(hours=7)).tz_localize(None)
+
+
+def bars(h1: pd.DataFrame, fixed_offset_h=None):
+    """h1: index UTC, cột open/high/low/close. Trả về H4 và D1 theo giờ server (nhãn = giờ mở nến)."""
+    d = h1.copy()
+    d.index = server_index(d.index, fixed_offset_h)
+    agg = {"open": "first", "high": "max", "low": "min", "close": "last"}
+    h4 = d.resample("4h").agg(agg).dropna()
+    d1 = d.resample("1D").agg(agg).dropna()
+    return h4, d1
+
+
+def simulate(h4: pd.DataFrame, d1: pd.DataFrame, now_srv: pd.Timestamp | None = None):
+    if now_srv is not None:   # bỏ nến chưa đóng
+        h4 = h4[h4.index + pd.Timedelta(hours=4) <= now_srv]
+        d1 = d1[d1.index + pd.Timedelta(days=1) <= now_srv]
+    o, h, l, c = (h4[x].values for x in ("open", "high", "low", "close"))
+    n = len(h4)
+    pc = np.r_[np.nan, c[:-1]]
+    tr = np.nanmax(np.c_[h - l, np.abs(h - pc), np.abs(l - pc)], axis=1)
+    atr = pd.Series(tr).rolling(ATRN).mean().values
+    entHi = pd.Series(h).rolling(ENTRY).max().shift(1).values
+    entLo = pd.Series(l).rolling(ENTRY).min().shift(1).values
+    exHi = pd.Series(h).rolling(EXIT).max().shift(1).values
+    exLo = pd.Series(l).rolling(EXIT).min().shift(1).values
+    ema = d1.close.ewm(span=EMAD, adjust=False).mean()
+    d1end = d1.index + pd.Timedelta(days=1)
+    h4end = h4.index + pd.Timedelta(hours=4)
+    # đóng cửa D1 và EMA của ngày D1 gần nhất đã đóng tại thời điểm nến H4 đóng
+    pos_d = np.searchsorted(d1end.values, h4end.values, side="right") - 1
+    trend = np.zeros(n)
+    ok = pos_d >= EMAD
+    trend[ok] = np.sign(d1.close.values[pos_d[ok]] - ema.values[pos_d[ok]])
+    trades, events = [], []
+    side, entry, sl, ti = 0, 0.0, 0.0, -1
+    for i in range(ENTRY + ATRN, n):
+        if side != 0 and i > ti:
+            hit = (side > 0 and l[i] <= sl) or (side < 0 and h[i] >= sl)
+            if hit:
+                x = min(o[i], sl) if side > 0 else max(o[i], sl)
+                trades.append(dict(side=side, t_in=h4end[ti], entry=entry, sl0=sl, t_out=h4.index[i], exit=x, why="SL"))
+                events.append(dict(i=i, kind="sl", side=side, price=sl)); side = 0
+            elif (side > 0 and c[i] < exLo[i]) or (side < 0 and c[i] > exHi[i]):
+                trades.append(dict(side=side, t_in=h4end[ti], entry=entry, sl0=sl, t_out=h4end[i], exit=c[i], why="kênh 50"))
+                events.append(dict(i=i, kind="exit", side=side, price=c[i], level=exLo[i] if side > 0 else exHi[i])); side = 0
+        if side == 0 and np.isfinite(atr[i]):
+            sig = 1 if c[i] > entHi[i] else -1 if c[i] < entLo[i] else 0
+            if sig and trend[i] == sig:
+                side, entry, ti = sig, c[i], i
+                sl = entry - sig * ATRK * atr[i]
+                events.append(dict(i=i, kind="entry", side=sig, price=entry, sl=sl, atr=atr[i]))
+    for t in trades:
+        t["R"] = (t["exit"] - t["entry"]) * t["side"] / abs(t["entry"] - t["sl0"])
+    last = n - 1
+    state = dict(side=side, entry=entry if side else None, sl=sl if side else None, t_in=str(h4end[ti]) if side else None,
+                 exit_level=(exLo[last] if side > 0 else exHi[last]) if side else None)
+    # mức kích hoạt cho nến kế tiếp (gồm cả nến vừa đóng)
+    nxt = dict(long=float(h[-ENTRY:].max()), short=float(l[-ENTRY:].min()),
+               exit_long=float(l[-EXIT:].min()), exit_short=float(h[-EXIT:].max()),
+               atr=float(atr[last]), trend=int(trend[last]), d1_close=float(d1.close.iloc[-1]), ema=float(ema.iloc[-1]))
+    return h4, trades, events, state, nxt
+
+
+def lots(entry, sl, equity=EQUITY, risk=RISK):
+    dist = abs(entry - sl)
+    raw = equity * risk / 100 / dist
+    cap = equity * MARGIN_CAP / entry
+    lot = np.floor(min(raw, cap) / 0.01) * 0.01
+    return round(float(lot), 2), round(float(lot * dist / equity * 100), 2)
+
+
+def fetch_h1(days=260) -> pd.DataFrame:
+    url = "https://data-api.binance.vision/api/v3/klines"
+    end, rows = None, []
+    while len(rows) < days * 24:
+        p = {"symbol": "BTCUSDT", "interval": "1h", "limit": 1000}
+        if end: p["endTime"] = end
+        k = requests.get(url, params=p, timeout=30).json()
+        if not k: break
+        rows = k + rows
+        end = k[0][0] - 1
+    df = pd.DataFrame(rows, columns=list("tohlcv") + ["ct", "q", "n", "tb", "tq", "x"])
+    df = df.drop_duplicates("t").sort_values("t")
+    df.index = pd.to_datetime(df.t, unit="ms", utc=True)
+    return df[list("ohlc")].astype(float).rename(columns=dict(o="open", h="high", l="low", c="close"))
+
+
+def fmt(x): return f"{x:,.0f}".replace(",", ".")
+
+
+def message(ev, h4):
+    t = (h4.index[ev["i"]] + pd.Timedelta(hours=4)).strftime("%d/%m %H:%M")
+    s = "BUY" if ev["side"] > 0 else "SELL"
+    if ev["kind"] == "entry":
+        lot, rp = lots(ev["price"], ev["sl"])
+        return (f"VÀO LỆNH {s} BTCUSD", f"Nến H4 đóng {t} (giờ server). Giá ~{fmt(ev['price'])}. "
+                f"SL {fmt(ev['sl'])} (2xATR = {fmt(2*ev['atr'])}). Lot {lot} cho vốn {fmt(EQUITY)} (rủi ro ~{rp}%). "
+                f"Không đặt TP: thoát khi có thông báo đóng lệnh. Giá Binance, lệch vài chục USD so với MT5: đặt SL = giá khớp {'-' if ev['side']>0 else '+'} {fmt(ATRK*ev['atr'])}.", "high")
+    if ev["kind"] == "exit":
+        return (f"ĐÓNG LỆNH {s} BTCUSD", f"Nến H4 đóng {t} giá {fmt(ev['price'])} {'dưới đáy' if ev['side']>0 else 'trên đỉnh'} kênh 50 ({fmt(ev['level'])}). Đóng lệnh ngay.", "high")
+    return (f"{s} BTCUSD chạm SL", f"Giá chạm SL {fmt(ev['price'])} trong nến {t}. Kiểm tra MT5 lệnh đã đóng chưa.", "default")
+
+
+def notify(title, body, prio="default"):
+    notify_mod.send(title, body, 5 if prio == "high" else 3, "https://cindysalon.at/stock/ftmo.html", ["chart_with_upwards_trend"])
+
+
+def main():
+    h1 = fetch_h1()
+    now_srv = server_index(pd.DatetimeIndex([pd.Timestamp.now(tz="UTC")]))[0]
+    h4, d1 = bars(h1)
+    h4c, trades, events, state, nxt = simulate(h4, d1, now_srv)
+    old = json.loads(OUT.read_text()) if OUT.exists() else {}
+    last_bar = str(h4c.index[-1])
+    prev = old.get("last_bar")
+    new_ev = [e for e in events if prev and str(h4c.index[e["i"]]) > prev]
+    if os.environ.get("NTFY_TEST") == "1":
+        notify("Thử thông báo BTC H4", f"Kênh hoạt động. Trạng thái: {'đang ' + ('BUY' if state['side']>0 else 'SELL') if state['side'] else 'không có lệnh'}. Kích hoạt BUY > {fmt(nxt['long'])}, SELL < {fmt(nxt['short'])}.")
+    t_open = pd.Timestamp(state["t_in"]) if state["side"] else None
+    for e in new_ev:
+        title, body, pr = message(e, h4c)
+        if e["kind"] != "entry":
+            tin = [t["t_in"] for t in trades if t["t_out"] >= h4c.index[e["i"]]][:1]
+            if tin and tin[0] < TRACK_FROM:
+                body += " (Lệnh này mở trước khi sếp theo dõi, nếu sếp không có lệnh thì bỏ qua.)"
+        notify(title, body, pr)
+    lot_now = lots(state["entry"], state["sl"]) if state["side"] else None
+    tail = h4c.tail(300)
+    out = {"generated": dt.datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC"), "last_bar": last_bar,
+           "server_now": str(now_srv)[:16], "equity": EQUITY, "risk": RISK,
+           "state": state, "lot": lot_now, "next": nxt,
+           "trades": [dict(side=t["side"], t_in=str(t["t_in"])[:16], entry=round(t["entry"], 1), sl=round(t["sl0"], 1),
+                           t_out=str(t["t_out"])[:16], exit=round(t["exit"], 1), why=t["why"], R=round(t["R"], 2)) for t in trades[-30:]],
+           "bars": {"t": [int(x.timestamp()) for x in tail.index], "o": tail.open.round(1).tolist(), "h": tail.high.round(1).tolist(),
+                    "l": tail.low.round(1).tolist(), "c": tail.close.round(1).tolist()}}
+    out["track_from"] = str(TRACK_FROM.date())
+    if old.get("last_bar") == last_bar and old.get("state") == json.loads(json.dumps(state, default=float)) and os.environ.get("FTMO_FORCE") != "1":
+        print("không có nến mới, không ghi file"); return
+    OUT.write_text(json.dumps(out, ensure_ascii=False, default=float), encoding="utf-8")
+    print("last bar", last_bar, "prev", prev, "new events", len(new_ev), "state", state)
+
+
+if __name__ == "__main__":
+    main()
