@@ -3,5 +3,7 @@ Allow: /
 Disallow: /tools/
 Disallow: /kasse/
 Disallow: /kassa/
+Disallow: /stock/
+Disallow: /stock-scanner/
 
 Sitemap: https://cindysalon.at/sitemap.xml

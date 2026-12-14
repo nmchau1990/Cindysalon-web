@@ -1,0 +1,122 @@
+"""Quét rổ cổ phiếu, ghi dữ liệu JSON cho web.
+
+Chạy:  python run.py            (dữ liệu thật qua vnstock)
+       python run.py --demo     (dữ liệu giả để thử giao diện)
+Kết quả ghi vào ../web/data/
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import json
+import os
+import time
+from pathlib import Path
+
+import pandas as pd
+
+import fetch
+import signals as S
+
+# Rổ thanh khoản cao (VN30 + phần lớn VN100) và mã sếp đang theo dõi. Sàn dùng cho link TradingView.
+UNIVERSE = {
+    "HOSE": """ACB BCM BID BVH CTG FPT GAS GVR HDB HPG LPB MBB MSN MWG PLX POW SAB SHB SSB SSI STB TCB TPB VCB VHM VIB VIC
+VJC VNM VPB VRE EIB MSB OCB VND VCI HCM VIX DXG DIG KDH NLG PDR NVL KBC SZC GMD HAH VSC PVD PVT BSR DGW FRT PNJ REE
+GEX VHC ANV DBC HSG NKG DCM DPM CTD HHV VCG CII PC1 NT2 SCS VTP DGC BMP DHG IMP KDC SBT TLG VPI HDG""".split(),
+    "HNX": "PVS SHS CEO MBS IDC TNG".split(),
+    "UPCOM": "QNS VEA ACV CTR".split(),
+}
+WATCH = ["QNS", "SCS", "VEA"]
+
+ROOT = Path(__file__).resolve().parent.parent
+OUT = Path(os.environ.get("STOCK_OUT", ROOT / "web" / "data"))
+
+
+def evaluate_history(hist: list[dict], closes: dict[str, pd.Series]) -> dict:
+    """Chấm điểm các tín hiệu đã phát ở quá khứ sau FWD phiên (đo tỷ lệ đúng thực tế)."""
+    done = []
+    for h in hist:
+        s = closes.get(h["symbol"])
+        if s is None:
+            continue
+        after = s[s.index > pd.Timestamp(h["date"])]
+        if len(after) >= S.FWD:
+            px = float(after.iloc[S.FWD - 1])
+            ret = px / h["price"] - 1
+            h["result"] = round(ret * 100, 2)
+            bullish = "MUA" in h["action"] and "TRÁNH" not in h["action"]
+            h["ok"] = bool(ret > 0) if bullish else bool(ret < 0)
+        if "ok" in h:
+            done.append(h)
+    by = {}
+    for h in done:
+        a = h["action"] if h["action"] == "THEO DÕI MUA" else ("MUA" if h["action"].startswith("MUA") else "BÁN/CHỐT")
+        b = by.setdefault(a, {"n": 0, "ok": 0, "sum": 0.0})
+        b["n"] += 1
+        b["ok"] += h["ok"]
+        b["sum"] += h["result"]
+    return {k: {"n": v["n"], "win": round(v["ok"] / v["n"] * 100, 1), "avg": round(v["sum"] / v["n"], 2)} for k, v in by.items()}
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--demo", action="store_true")
+    ap.add_argument("--limit", type=int, default=0)
+    a = ap.parse_args()
+    (OUT / "ohlc").mkdir(parents=True, exist_ok=True)
+
+    syms = [(s, ex) for ex, lst in UNIVERSE.items() for s in lst]
+    if a.limit:
+        syms = syms[: a.limit] + [(s, "UPCOM" if s != "SCS" else "HOSE") for s in WATCH if s not in [x for x, _ in syms[: a.limit]]]
+    frames, divs, errors = {}, {}, []
+    for i, (s, ex) in enumerate(syms):
+        try:
+            df = fetch.demo_ohlc(s) if a.demo else fetch.get_ohlc(s)
+            frames[s] = (S.enrich(df), ex)
+            divs[s] = fetch.demo_dividends(s) if a.demo else fetch.get_dividends(s)
+            print(f"[{i+1}/{len(syms)}] {s} ok ({len(df)} phiên, {len(divs[s])} sự kiện cổ tức)")
+        except Exception as e:
+            errors.append(f"{s}: {e}")
+            print(f"[{i+1}/{len(syms)}] {s} LỖI {e}")
+        if not a.demo:
+            time.sleep(1.2)  # tránh bị chặn vì gọi quá nhanh
+
+    stats = S.pattern_stats([f for f, _ in frames.values()])
+    today = dt.date.today()
+    rows = []
+    for s, (df, ex) in frames.items():
+        d = S.decide(s, df, stats, divs.get(s, []), today)
+        d["exchange"] = ex
+        d["tv"] = f"{ex}:{s}"
+        d["watch"] = s in WATCH
+        rows.append(d)
+        (OUT / "ohlc" / f"{s}.json").write_text(json.dumps(S.chart_payload(df)), encoding="utf-8")
+    rows.sort(key=lambda r: r["score"], reverse=True)
+
+    # nhật ký tín hiệu để đo tỷ lệ đúng thực tế theo thời gian
+    hp = OUT / "history.json"
+    hist = json.loads(hp.read_text(encoding="utf-8")) if hp.exists() else []
+    seen = {(h["symbol"], h["date"]) for h in hist}
+    recent = {}  # không ghi lại cùng một khuyến nghị cho cùng mã trong vòng FWD ngày
+    for h in hist:
+        recent[(h["symbol"], h["action"])] = max(recent.get((h["symbol"], h["action"]), ""), h["date"])
+    cutoff = (dt.date.today() - dt.timedelta(days=S.FWD * 7 // 5)).isoformat()
+    for r in rows:
+        if r["action"] in ("MUA", "MUA THĂM DÒ", "MUA KHI ĐIỀU CHỈNH", "THEO DÕI MUA", "BÁN / TRÁNH MUA", "CHỐT LỜI MỘT PHẦN") and (r["symbol"], r["date"]) not in seen \
+                and recent.get((r["symbol"], r["action"]), "") < cutoff:
+            hist.append({"symbol": r["symbol"], "date": r["date"], "price": r["price"], "action": r["action"],
+                         "patterns": [p["k"] for p in r["patterns"]]})
+    live = evaluate_history(hist, {s: df.set_index("time").close for s, (df, _) in frames.items()})
+    hp.write_text(json.dumps(hist, ensure_ascii=False, indent=0), encoding="utf-8")
+
+    meta = {"generated": dt.datetime.now().strftime("%Y-%m-%d %H:%M"), "demo": a.demo, "fwd": S.FWD,
+            "universe": len(syms), "ok": len(frames), "errors": errors[:30],
+            "from": min(df.time.iloc[0] for df, _ in frames.values()).strftime("%Y-%m-%d") if frames else None,
+            "years_median": round(float(pd.Series([(df.time.iloc[-1] - df.time.iloc[0]).days / 365.25 for df, _ in frames.values()]).median()), 1) if frames else 0,
+            "stats": stats, "live": live, "journal": len(hist)}
+    (OUT / "signals.json").write_text(json.dumps({"meta": meta, "rows": rows}, ensure_ascii=False), encoding="utf-8")
+    print(f"Xong: {len(rows)} mã, {len(errors)} lỗi → {OUT / 'signals.json'}")
+
+
+if __name__ == "__main__":
+    main()
