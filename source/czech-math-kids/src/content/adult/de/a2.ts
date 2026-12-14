@@ -136,26 +136,26 @@ const dativ = adultLesson({
   mistakes: ['„mit der Bus“ → đúng: „mit dem Bus“.', '„Das gefällt ich“ → đúng: „Das gefällt mir“.', '„Ich helfe dich“ → đúng: „Ich helfe dir“.'],
 }, `
 # words
-mit | với / bằng
-bei | ở chỗ / tại
-von | từ / của
-zu | đến (chỗ ai, nơi nào)
-seit | từ (đến nay)
+mit | với / bằng | | luôn + Dativ · mit dem Auto, mit der Kundin
+bei | ở chỗ / tại | | luôn + Dativ · bei dem = beim (beim Arzt)
+von | từ / của | | luôn + Dativ · von dem = vom
+zu | đến (chỗ ai, nơi nào) | | luôn + Dativ · zu dem = zum, zu der = zur
+seit | từ (đến nay) | | luôn + Dativ · seit einem Jahr
 nach Hause | về nhà | 🏠
 zu Hause | ở nhà
-geben | đưa / cho
-schenken | tặng | 🎁
-zeigen | chỉ / cho xem
-helfen | giúp đỡ
-gefallen | làm (ai) thích
-gehören | thuộc về
-danken | cảm ơn (ai)
-antworten | trả lời (ai)
-das Geschenk | món quà
-der Nachbar | hàng xóm
-der Kunde | khách hàng (nam)
-die Kundin | khách hàng (nữ)
-der Friseur | thợ cắt tóc / tiệm tóc | 💇
+geben | đưa / cho | | er gibt · hat gegeben · jemandem (Dativ) etwas (Akk) geben
+schenken | tặng | 🎁 | er schenkt · hat geschenkt · jemandem etwas schenken
+zeigen | chỉ / cho xem | | er zeigt · hat gezeigt · jemandem etwas zeigen
+helfen | giúp đỡ | | er hilft · hat geholfen · + Dativ: Ich helfe dir.
+gefallen | làm (ai) thích | | es gefällt · hat gefallen · + Dativ: Das gefällt mir.
+gehören | thuộc về | | es gehört · hat gehört · + Dativ: Das gehört mir.
+danken | cảm ơn (ai) | | er dankt · hat gedankt · + Dativ: Ich danke Ihnen.
+antworten | trả lời (ai) | | er antwortet · hat geantwortet · + Dativ: Er antwortet mir.
+das Geschenk | món quà | | die Geschenke
+der Nachbar | hàng xóm | | die Nachbarn · den/dem Nachbarn (thêm -n cả ở số ít)
+der Kunde | khách hàng (nam) | | die Kunden · den/dem Kunden (thêm -n cả ở số ít)
+die Kundin | khách hàng (nữ) | | die Kundinnen
+der Friseur | thợ cắt tóc / tiệm tóc | 💇 | die Friseure · nữ: die Friseurin · cũng viết: Frisör
 
 # easy
 Ich fahre mit ___ Bus. | Tôi đi xe buýt. | dem | der; den | der Bus → mit dem.
