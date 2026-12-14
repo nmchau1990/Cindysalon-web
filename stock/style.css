@@ -145,3 +145,5 @@ details.more{margin-top:10px}details.more>summary{cursor:pointer;color:var(--amb
 .top .chip.star{border-color:#f0b90b;box-shadow:0 0 0 1px rgba(240,185,11,.35)}
 .top .mkt{margin:0 0 8px;padding:8px 10px;border-radius:6px;background:rgba(255,255,255,.03);border:1px solid var(--line);font-size:13px;line-height:1.5}
 .top .mkt b{font-size:14px}.top .mkt.m-up b{color:var(--up)}.top .mkt.m-dn b{color:var(--down)}
+
+.sym .wv{margin-left:6px;padding:1px 5px;border-radius:3px;font:600 9px var(--mono);letter-spacing:.3px}.sym .wv.dai{background:rgba(167,139,250,.18);color:#c4b5fd}.sym .wv.ngan{background:rgba(240,185,11,.14);color:#f0b90b}

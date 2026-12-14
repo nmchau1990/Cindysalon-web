@@ -83,6 +83,37 @@ def evaluate_history(hist: list[dict], bars: dict[str, pd.DataFrame], crypto: bo
     return {k: {"n": v["n"], "win": round(v["ok"] / v["n"] * 100, 1), "avg": round(v["sum"] / v["n"], 2)} for k, v in by.items()}
 
 
+def track_long(rows, closes, new_keys, demo):
+    """Theo dõi lệnh SÓNG DÀI: mở khi có khuyến nghị mua mới gắn sóng dài; thoát khi giá đóng dưới MA50,
+    chạm cắt lỗ 8% hoặc giữ quá 6 tháng. Có thoát thì báo điện thoại."""
+    tp = OUT / "song_dai.json"
+    T = json.loads(tp.read_text(encoding="utf-8")) if tp.exists() else {"open": {}, "closed": []}
+    exits = []
+    for sym, o in list(T["open"].items()):
+        cdf = closes.get(sym)
+        if cdf is None or len(cdf) < 50 or str(cdf.index[-1].date()) <= o["date"]:
+            continue
+        c_, lo_ = float(cdf.close.iloc[-1]), float(cdf.low.iloc[-1])
+        ma50 = float(cdf.close.tail(50).mean())
+        why = ("chạm cắt lỗ 8%" if lo_ <= o["stop"] else "đóng cửa dưới MA50" if c_ < ma50
+               else "giữ quá 6 tháng" if (dt.date.today() - dt.date.fromisoformat(o["date"])).days > 183 else None)
+        if why:
+            px = o["stop"] if why == "chạm cắt lỗ 8%" else c_
+            ret = round((px / o["entry"] - 1) * 100 - 0.4, 1)
+            T["closed"].append({**o, "symbol": sym, "exit_date": str(cdf.index[-1].date()), "exit": px, "why": why, "ret": ret})
+            del T["open"][sym]
+            exits.append(f"{sym}: BÁN (sóng dài) giá {px:g}, {why} (MA50 {ma50:.2f}). Mua {o['date']} giá {o['entry']:g}, kết quả {ret:+.1f}% sau phí.")
+    for r in rows:
+        if r.get("wave") == "dai" and (r["symbol"], r["date"]) in new_keys and r["symbol"] not in T["open"]:
+            T["open"][r["symbol"]] = {"date": r["date"], "entry": r["price"], "stop": r["levels"]["long"]["stop"]}
+    T["closed"] = T["closed"][-200:]
+    tp.write_text(S.jdumps(T, indent=0), encoding="utf-8")
+    if exits and not demo:
+        import notify
+        notify.send(f"Cổ phiếu VN: thoát {len(exits)} lệnh sóng dài", "\n".join(exits[:15]) + "\nChỉ tham khảo.", 4, "https://cindysalon.at/stock/", ["chart_with_downwards_trend"])
+    print(f"Sóng dài: đang theo dõi {len(T['open'])}, thoát hôm nay {len(exits)}")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--demo", action="store_true")
@@ -212,12 +243,18 @@ def main():
             st_, tg_ = h.get("stop"), h.get("target")
             buy_ = "MUA" in h["action"] and "TRÁNH" not in h["action"]
             extra = (f" | cắt lỗ {st_:g} | mục tiêu {tg_:g}" if buy_ else f" | thoát hàng nếu đang giữ, sai nếu vượt {st_:g} | có thể về {tg_:g}") if st_ and tg_ else ""
-            lines.append(f"{'★ ' if byday.get((h['symbol'], h['date']), {}).get('star') else ''}{h['symbol']}: {h['action']} giá {h['price']:g}{extra}")
+            rr_ = byday.get((h['symbol'], h['date']), {})
+            if buy_ and rr_.get("wave") == "dai" and (rr_.get("levels") or {}).get("long"):
+                extra += f" | SÓNG DÀI: cắt lỗ 8% {rr_['levels']['long']['stop']:g}, bán khi đóng dưới MA50"
+            elif buy_ and rr_.get("wave") == "ngan":
+                extra += " | sóng ngắn 2-3 tuần"
+            lines.append(f"{'★ ' if rr_.get('star') else ''}{h['symbol']}: {h['action']} giá {h['price']:g}{extra}")
         if len(new_recs) > 15:
             lines.append(f"... và {len(new_recs) - 15} mã khác")
         lines.append("Chỉ tham khảo. Xem hiệu suất thực tế ở tab Thống kê trước khi vào lệnh.")
         lines.insert(0, MK["text"][:160])
         notify.send(f"Cổ phiếu VN: {len(new_recs)} khuyến nghị mới", "\n".join(lines), 4, "https://cindysalon.at/stock/", ["bell"])
+    track_long(rows, closes, {(h["symbol"], h["date"]) for h in new_recs}, a.demo)
     live = evaluate_history(hist, closes)
     hp.write_text(S.jdumps(hist, indent=0), encoding="utf-8")
 
