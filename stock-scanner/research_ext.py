@@ -95,3 +95,25 @@ for s in ("BFC", "KLB"):
         i = t.high.idxmax()
         print(f"{s}: giá {c} | đỉnh {lab}: {t.high.max()} ngày {f.time[i].date()} (cách {t.high.max()/c-1:+.1%}) | dữ liệu từ {f.time.iloc[0].date()}")
     print(f"   ext EMA20 {(c-f.ema20.iloc[-1])/f.atr.iloc[-1]:.1f} ATR, RSI {f.rsi.iloc[-1]:.0f}, tăng 20 phiên {c/f.close.iloc[-21]-1:+.1%}")
+
+print()
+print("=== MÔ HÌNH GIÁ (pivot): 20 phiên sau phá vỡ, edge so với nền; lệnh thật theo quy tắc app (T+2, phí+thuế 0,4%) ===")
+st = S.pattern_stats(frames)
+print(f"{'Mô hình':38s} {'n':>5s} {'đúng':>6s} {'nền':>5s} {'edge':>7s} {'14-19':>7s} {'20-nay':>7s} | lệnh thật 14-19 | lệnh thật 20-nay")
+for k in list(S.geo.GEO) + ["double_bottom", "double_top"]:
+    x = st[k]
+    if not x.get("n"):
+        print(f"{x['name']:38s} 0"); continue
+    p1, p2 = x["periods"]
+    tr = per(k, lambda g: True) if True else None
+    d = x["dir"]
+    tr = []
+    for lo, hi in ((None, SPLIT), (SPLIT, None)):
+        def m(g, lo=lo, hi=hi):
+            mm = pd.Series(True, index=g.index)
+            if lo is not None: mm &= g.time >= lo
+            if hi is not None: mm &= g.time < hi
+            return mm
+        tr.append(S.trade_sim(sub_frames(m, k), k, d, "vn"))
+    e = lambda v: "   –  " if v is None else f"{v*100:+.2f}%"
+    print(f"{x['name'][:38]:38s} {x['n']:5d} {x['win']*100:5.1f}% {x['base_win']*100:4.0f}% {e(x['edge'])} {e(p1['edge'])} {e(p2['edge'])} | {fmt(tr[0])} | {fmt(tr[1])}  {'VALID' if x['valid'] else 'cand' if x['candidate'] else ''}")

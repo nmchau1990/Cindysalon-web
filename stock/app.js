@@ -182,14 +182,14 @@
         s.setData(d.t.map((t, i) => ({ time: t, value: d[k][i] })));
       });
       const ST = DATA.meta.stats || {}, good = m => ST[m.k] && (ST[m.k].valid || ST[m.k].candidate);
-      const mk = d.markers.filter(m => allMk || good(m)).map(m => ({ time: m.time, position: m.dir > 0 ? 'belowBar' : 'aboveBar', color: m.dir > 0 ? '#0ecb81' : '#f6465d', shape: m.dir > 0 ? 'arrowUp' : 'arrowDown', text: m.short || m.name }));
+      const mk = d.markers.filter(m => allMk || good(m) || (d.geo || []).some(g => g.time === m.time && g.k === m.k)).map(m => ({ time: m.time, position: m.dir > 0 ? 'belowBar' : 'aboveBar', color: m.dir > 0 ? '#0ecb81' : '#f6465d', shape: m.dir > 0 ? 'arrowUp' : 'arrowDown', text: m.short || m.name }));
       if (d.weekly) cs.setMarkers(mk);
       const r = DATA.rows.find(x => x.symbol === sym);
       if (r.action.startsWith('MUA') || r.action === 'THEO DÕI MUA' || r.levels.open_trade) {
         cs.createPriceLine({ price: r.levels.stop, color: '#f6465d', lineStyle: 2, lineWidth: 1, title: 'Cắt lỗ' });
         cs.createPriceLine({ price: r.levels.target, color: '#0ecb81', lineStyle: 2, lineWidth: 1, title: 'Mục tiêu' });
       }
-      if (!d.weekly) drawZones(cs, d, sym, mk);
+      if (!d.weekly) { drawGeo(d, good); drawZones(cs, d, sym, mk); }
       chart.timeScale().setVisibleLogicalRange({ from: d.weekly ? 0 : d.t.length - 130, to: d.t.length + 3 });
     }
   }
@@ -220,6 +220,18 @@
     });
     mk.sort((p, q) => p.time < q.time ? -1 : p.time > q.time ? 1 : 0);
     cs.setMarkers(mk);
+  }
+  // vẽ mô hình giá (vai đầu vai, tam giác, nêm, chữ nhật): đường nối đỉnh/đáy, viền cổ, trendline
+  function drawGeo(d, good) {
+    (d.geo || []).forEach(g => {
+      const ok = good({ k: g.k }), col = g.dir > 0 ? '#0ecb81' : '#f6465d';
+      g.lines.forEach(seg => {
+        const pts = []; seg.forEach(([t, v]) => { if (!pts.length || t > pts[pts.length - 1].time) pts.push({ time: t, value: v }); });
+        if (pts.length < 2) return;
+        const s = chart.addLineSeries({ color: ok ? col : '#b7bdc6', lineWidth: ok ? 2 : 1, lineStyle: ok ? 0 : 2, lastValueVisible: false, priceLineVisible: false, crosshairMarkerVisible: false });
+        s.setData(pts);
+      });
+    });
   }
   function TVONLY() { return tf === 'H1' || tf === 'H4'; }
   function useTV() { return chartMode === 'tv' || TVONLY(); }

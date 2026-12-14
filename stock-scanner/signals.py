@@ -10,6 +10,8 @@ import math
 import numpy as np
 import pandas as pd
 
+import geo
+
 FWD = 20  # số phiên nhìn về phía trước khi đo kết quả
 SPLIT = pd.Timestamp("2020-01-01")  # chia 2 giai đoạn để kiểm tra độ ổn định
 
@@ -50,6 +52,9 @@ SHORT = {"hammer": "Búa", "bull_engulf": "Nhấn chìm", "morning_star": "Sao M
          "double_bottom": "2 đáy", "sell_climax": "Cao trào", "breakout55": "Vượt đỉnh", "pullback50": "Về EMA50",
          "shooting_star": "Sao băng", "bear_engulf": "Nhấn chìm", "evening_star": "Sao Hôm", "rsi_bear_div": "PK RSI",
          "double_top": "2 đỉnh", "breakdown55": "Thủng đáy"}
+
+PATTERNS.update(geo.GEO)
+SHORT.update(geo.GEO_SHORT)
 
 
 def ema(s: pd.Series, n: int) -> pd.Series:
@@ -118,6 +123,10 @@ def enrich(df: pd.DataFrame) -> pd.DataFrame:
 
     for k, s in p.items():
         df["p_" + k] = s.fillna(False).astype(bool)
+    gflags, gshapes = geo.detect(df)
+    for k, arr in gflags.items():
+        df["p_" + k] = arr
+    df.attrs["geo"] = gshapes
     df["fwd"] = c.shift(-FWD) / c - 1
     up = (c > df.ema50) & (df.ema50 > df.ema200) & (df.ema200 > df.ema200.shift(20))
     dn = (c < df.ema50) & (df.ema50 < df.ema200) & (df.ema200 < df.ema200.shift(20))
@@ -320,6 +329,8 @@ def decide(sym: str, df: pd.DataFrame, stats: dict, divs: list[dict], today, mar
         name, d, _, expl = PATTERNS[k]
         when = df.time[df["p_" + k]].iloc[-1].strftime("%d/%m")
         reasons.append({"t": "bull" if d > 0 else "bear", "txt": f"{name} phiên {when}. {expl} {_stat_text(stats.get(k))}"})
+    sdir, stxt = geo.structure(df)
+    reasons.append({"t": "trend", "txt": f"Cấu trúc đỉnh-đáy: {stxt}."})
     vr = float(last.volume / last.vol20) if last.vol20 else 1
     if vr >= 1.5:
         reasons.append({"t": "vol", "txt": f"Khối lượng phiên gần nhất gấp {vr:.1f} lần trung bình 20 phiên: dòng tiền đang chú ý."})
@@ -476,9 +487,26 @@ def chart_payload(df: pd.DataFrame, bars: int = 200) -> dict:
                 markers.append({"time": t.time.iloc[i].strftime("%Y-%m-%d"), "dir": d, "k": k, "name": name, "short": SHORT[k]})
             last_i = i
     markers.sort(key=lambda m: m["time"])
+    off = len(df) - len(t)
+    day = lambda i: df.time.iloc[int(i)].strftime("%Y-%m-%d")
+    shapes = []
+    for g in df.attrs.get("geo", []):
+        if g["t"] < off + 10:
+            continue
+        lines = [[[day(max(i, off)), _sig(p if i >= off else _interp(seg, off))] for i, p in seg] for seg in g["lines"]]
+        shapes.append({"k": g["k"], "name": PATTERNS[g["k"]][0], "dir": PATTERNS[g["k"]][1], "time": day(g["t"]),
+                       "lines": lines, "stop": _sig(g["stop"]), "target": _sig(g["target"])})
     r = lambda s: [_sig(x) for x in s]
     return {"t": ts, "o": r(t.open), "h": r(t.high), "l": r(t.low), "c": r(t.close), "v": [int(x) for x in t.volume],
-            "ema20": r(t.ema20), "ema50": r(t.ema50), "ema200": r(t.ema200), "markers": markers}
+            "ema20": r(t.ema20), "ema50": r(t.ema50), "ema200": r(t.ema200), "markers": markers, "geo": shapes[-6:]}
+
+
+def _interp(seg, i):
+    """Giá trên đoạn thẳng của mô hình tại phiên i (dùng khi cắt chart)."""
+    for (i1, p1), (i2, p2) in zip(seg, seg[1:]):
+        if i1 <= i <= i2 and i2 != i1:
+            return p1 + (p2 - p1) * (i - i1) / (i2 - i1)
+    return seg[0][1]
 
 
 def _nan2none(o):
