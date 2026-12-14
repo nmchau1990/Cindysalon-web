@@ -30,8 +30,10 @@
     renderTop();
     if (d.rows.some(r => r.cats.includes('tiem_nang'))) setTab('tiem_nang');
     render();
-    const first = rowsFor()[0] || d.rows[0];
-    if (first && window.innerWidth > 900) show(first.symbol);
+    const hs = decodeURIComponent(location.hash.slice(1)).toUpperCase();
+    if (hs && d.rows.some(r => r.symbol === hs)) { setTab('all'); render(); show(hs); }
+    else { const first = rowsFor()[0] || d.rows[0];
+    if (first && window.innerWidth > 900) show(first.symbol); }
   }).catch(e => { $('#list').innerHTML = '<div class="muted">Chưa có dữ liệu hoặc lỗi tải (' + e.message + ').</div>'; }); }
 
   function setTab(t) { tab = t; document.querySelectorAll('#tabs button').forEach(x => x.classList.toggle('on', x.dataset.tab === t)); }
