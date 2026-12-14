@@ -182,6 +182,7 @@ def main():
         r = byday.get((h["symbol"], h["date"]))
         if r and not h.get("stop") and r.get("levels"):
             h["stop"], h["target"] = r["levels"].get("stop"), r["levels"].get("target")
+    n_before = len(hist)
     for r in rows:
         if r["action"] in ("MUA", "MUA THĂM DÒ", "MUA KHI ĐIỀU CHỈNH", "THEO DÕI MUA", "BÁN / TRÁNH MUA", "CHỐT LỜI MỘT PHẦN") and (r["symbol"], r["date"]) not in seen \
                 and recent.get((r["symbol"], r["action"]), "") < cutoff:
@@ -189,6 +190,18 @@ def main():
             hist.append({"symbol": r["symbol"], "date": r["date"], "price": r["price"], "action": r["action"],
                          "patterns": [p["k"] for p in r["patterns"]],
                          "stop": L.get("stop"), "target": L.get("target"), "logged": dt.datetime.now().strftime("%Y-%m-%d %H:%M")})
+    new_recs = hist[n_before:]
+    if new_recs and not a.demo:
+        import notify
+        lines = []
+        for h in new_recs[:15]:
+            st_, tg_ = h.get("stop"), h.get("target")
+            extra = f" | cắt lỗ {st_:g} | mục tiêu {tg_:g}" if st_ and tg_ and "MUA" in h["action"] else ""
+            lines.append(f"{h['symbol']}: {h['action']} giá {h['price']:g}{extra}")
+        if len(new_recs) > 15:
+            lines.append(f"... và {len(new_recs) - 15} mã khác")
+        lines.append("Chỉ tham khảo. Xem hiệu suất thực tế ở tab Thống kê trước khi vào lệnh.")
+        notify.send(f"Cổ phiếu VN: {len(new_recs)} khuyến nghị mới", "\n".join(lines), 4, "https://cindysalon.at/stock/", ["bell"])
     live = evaluate_history(hist, closes)
     hp.write_text(S.jdumps(hist, indent=0), encoding="utf-8")
 
