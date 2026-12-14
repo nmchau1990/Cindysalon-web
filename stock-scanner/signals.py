@@ -250,6 +250,47 @@ def _fmt(x: float) -> str:
     return f"{x:.6g}"
 
 
+def recent_trades(df: pd.DataFrame, keys: list[str], crypto: bool, lookback: int = 120) -> list[dict]:
+    """Các lệnh theo đúng quy tắc app từ tín hiệu đã kiểm định/ứng viên trong ~lookback phiên gần đây
+    (không chồng lệnh, T+2 với cổ phiếu VN, cắt lỗ / chốt 2R / tối đa FWD phiên)."""
+    if not keys:
+        return []
+    o, h, l, c = (df[x].values for x in ("open", "high", "low", "close"))
+    st = _stop_series(df).values
+    t = df.time.values
+    n = len(df)
+    first = 1 if crypto else 2
+    cost = COST_CRYPTO if crypto else COST_VN
+    sig = np.zeros(n, dtype=bool)
+    for k in keys:
+        sig |= df["p_" + k].values
+    out, busy_until = [], -1
+    for i in range(max(0, n - lookback), n):
+        if not sig[i] or i <= busy_until or not np.isfinite(st[i]):
+            continue
+        e, stop = c[i], st[i]
+        tgt = e + 2 * (e - stop)
+        x, j, why = None, None, None
+        for k in range(i + first, min(i + FWD, n - 1) + 1):
+            if l[k] <= stop:
+                x, j, why = min(o[k], stop), k, "cắt lỗ"
+                break
+            if h[k] >= tgt:
+                x, j, why = max(o[k], tgt), k, "chốt lời 2R"
+                break
+        if x is None:
+            if i + FWD <= n - 1:
+                j = i + FWD; x, why = c[j], f"hết {FWD} phiên"
+            else:
+                j = n - 1; x, why = c[j], "đang giữ"
+        out.append({"date": pd.Timestamp(t[i]).strftime("%d/%m/%Y"), "entry": _sig(e), "stop": _sig(stop), "target": _sig(tgt),
+                    "exit_date": pd.Timestamp(t[j]).strftime("%d/%m/%Y"), "exit": _sig(x), "why": why,
+                    "ret": round((x / e - 1 - (0 if why == "đang giữ" else cost)) * 100, 1), "open": why == "đang giữ",
+                    "age": int(n - 1 - i)})
+        busy_until = j
+    return out
+
+
 def decide(sym: str, df: pd.DataFrame, stats: dict, divs: list[dict], today, market: str = "vn") -> dict:
     crypto = market == "crypto"
     last = df.iloc[-1]
@@ -347,6 +388,20 @@ def decide(sym: str, df: pd.DataFrame, stats: dict, divs: list[dict], today, mar
         action = "ĐỨNG NGOÀI"
         why = "Chưa có tín hiệu đã kiểm định. Không có lý do thống kê để hành động." if not trend_ok else "Không xu hướng, không tín hiệu đáng tin. Không có lý do để hành động."
     why += note + tnote
+    # lệnh từ tín hiệu cũ (đã kiểm định/ứng viên) còn đang mở theo quy tắc app?
+    gkeys = [k for k in PATTERNS if PATTERNS[k][1] > 0 and (stats.get(k, {}).get("valid") or stats.get(k, {}).get("candidate"))]
+    trades = recent_trades(df, gkeys, crypto)
+    if trades and trades[-1]["open"] and not (action.startswith("MUA") or action in ("THEO DÕI MUA", "BÁN / TRÁNH MUA", "CHỐT LỜI MỘT PHẦN", "BÁN KHỐNG")):
+        tr0 = trades[-1]
+        action = "NẮM GIỮ"
+        why = (f"Đang trong lệnh từ tín hiệu ngày {tr0['date']} (giá {_fmt(tr0['entry'])}): chưa chạm cắt lỗ {_fmt(tr0['stop'])} "
+               f"hay mục tiêu {_fmt(tr0['target'])}, lãi tạm tính {tr0['ret']:+.1f}%. Ai đã mua theo tín hiệu thì giữ; "
+               f"chưa mua thì không đuổi, chờ tín hiệu mới. Tự đóng sau {FWD} phiên (còn {FWD - tr0['age']} phiên).")
+    if trades:
+        done = [x for x in trades if not x["open"]]
+        reasons.append({"t": "hist", "txt": "Tín hiệu mua gần đây theo quy tắc app (không chồng lệnh, đã trừ phí): " + "; ".join(
+            f"{x['date']} mua {_fmt(x['entry'])} → {x['why']} {x['exit_date']} {x['ret']:+.1f}%" for x in trades[-5:])
+            + (f". Tổng {len(done)} lệnh đã đóng: thắng {sum(x['ret'] > 0 for x in done)}." if done else "")})
     if val20 < low_block and action not in ("ĐỨNG NGOÀI", "TRÁNH MUA", "BÁN / TRÁNH MUA"):
         action = "ĐỨNG NGOÀI"
         why = f"Thanh khoản chỉ ~{val20:.2f} {unit}: tín hiệu kỹ thuật ở mã này không đáng tin (dễ bị làm giá, khó thoát hàng), app không khuyên mua."
@@ -358,8 +413,14 @@ def decide(sym: str, df: pd.DataFrame, stats: dict, divs: list[dict], today, mar
     stop = max(min(swing_lo - 0.2 * atr, c - 1.5 * atr), c - 3 * atr)
     levels = {"entry": _sig(c), "stop": _sig(stop), "target": _sig(c + 2 * (c - stop)),
               "risk_pct": round((c - stop) / c * 100, 1), "target_pct": round(2 * (c - stop) / c * 100, 1)}
+    if trades and trades[-1]["open"] and action == "NẮM GIỮ":
+        tr0 = trades[-1]
+        levels["entry"], levels["stop"], levels["target"] = tr0["entry"], tr0["stop"], tr0["target"]
+        levels["risk_pct"] = round((tr0["entry"] - tr0["stop"]) / tr0["entry"] * 100, 1)
+        levels["target_pct"] = round(2 * levels["risk_pct"], 1)
+        levels["open_trade"] = tr0
     # kỳ vọng theo kiểm định lệnh thật (phí, thuế, T+2) của mô hình đang kích hoạt
-    used = [k for k in (vbull if action.startswith("MUA") or action == "THEO DÕI MUA" else vbear + [b for b in bear if stats.get(b, {}).get("candidate")]) + cbull
+    used = [k for k in (vbull + gkeys if action.startswith("MUA") or action in ("THEO DÕI MUA", "NẮM GIỮ") else vbear + [b for b in bear if stats.get(b, {}).get("candidate")]) + cbull
             if stats.get(k, {}).get("trade")]
     if used:
         k = max(used, key=lambda x: stats[x]["trade"]["avg"])

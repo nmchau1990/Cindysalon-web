@@ -12,7 +12,7 @@
   const TREND = { 1: ['Tăng', 'up'], '-1': ['Giảm', 'down'], 0: ['Đi ngang', 'muted'] };
   const actCls = a => a.startsWith('MUA') ? 'a-buy' : a === 'THEO DÕI MUA' ? 'a-hold' : a === 'NẮM GIỮ' ? 'a-hold' : a.startsWith('BÁN') || a === 'TRÁNH MUA' ? 'a-sell' : a === 'THEO DÕI BÁN' ? 'a-tp' : a.startsWith('CHỐT') ? 'a-tp' : 'a-wait';
   const ORDER = ['MUA', 'MUA THĂM DÒ', 'MUA KHI ĐIỀU CHỈNH', 'THEO DÕI MUA', 'NẮM GIỮ', 'THEO DÕI', 'CHỐT LỜI MỘT PHẦN', 'BÁN KHỐNG', 'THEO DÕI BÁN', 'BÁN / TRÁNH MUA', 'TRÁNH MUA', 'ĐỨNG NGOÀI'];
-  let DATA, tab = 'all', sel = null, chart = null, chartMode = 'lw', tf = 'D1';
+  let DATA, tab = 'all', sel = null, chart = null, chartMode = 'lw', tf = 'D1', allMk = false;
   const TVI = { H1: '60', H4: '240', D1: 'D', W: 'W' };
 
   const getJSON = async f => {
@@ -116,7 +116,7 @@
     } else parkDetail();
     document.querySelectorAll('.card').forEach(c => c.classList.toggle('sel', c.dataset.s === sym));
     const r = DATA.rows.find(x => x.symbol === sym), L = r.levels, tr = TREND[r.trend];
-    const buy = r.action.startsWith('MUA') || r.action === 'THEO DÕI MUA';
+    const buy = r.action.startsWith('MUA') || r.action === 'THEO DÕI MUA' || !!(r.levels && r.levels.open_trade);
     $('#detail').innerHTML = `
       <button class="back" id="back">▲ Thu gọn</button>
       <div class="dhead"><div><h2>${r.symbol} <span class="muted" style="font-size:13px">${r.exchange} · phiên ${r.date.split('-').reverse().join('/')}</span></h2>
@@ -133,6 +133,7 @@
         <button id="bLw" class="${chartMode === 'lw' && !TVONLY() ? 'on' : ''}" ${TVONLY() ? 'disabled title="Chart tín hiệu chỉ có nến ngày/tuần"' : ''}>Chart + tín hiệu</button>
         <button id="bTv" class="${chartMode === 'tv' || TVONLY() ? 'on' : ''}">TradingView</button>
         <a href="https://www.tradingview.com/chart/?symbol=${encodeURIComponent(r.tv)}&interval=${TVI[tf]}" target="_blank" rel="noopener">Mở ↗</a>
+        ${useTV() ? '' : `<button id="bMk" class="${allMk ? 'on' : ''}" title="Mặc định chỉ hiện tín hiệu đã kiểm định/ứng viên">${allMk ? 'Mọi mô hình' : 'Chỉ tín hiệu kiểm định'}</button>`}
         <div class="legend"><span><i style="background:#f0b90b"></i>EMA20</span><span><i style="background:#4c8dff"></i>EMA50</span><span><i style="background:#c084fc"></i>EMA200</span></div>
       </div>
       <div id="chart" ${useTV() ? 'hidden' : ''}></div><div id="tvchart" ${useTV() ? '' : 'hidden'}></div>
@@ -140,7 +141,7 @@
       <h3 class="sec">Phân tích &amp; lý do</h3>
       <ul class="reasons" id="rs"><li>Đang tải bài phân tích…</li></ul>
       ${buy ? `<div class="levels">
-        <div><span>Vùng mua</span>${fmtPx(L.entry)}</div>
+        <div><span>${L.open_trade ? 'Giá mua ' + L.open_trade.date.slice(0, 5) : 'Vùng mua'}</span>${fmtPx(L.entry)}</div>
         <div><span>Cắt lỗ</span><b class="down">${fmtPx(L.stop)}</b> <small class="muted">−${String(L.risk_pct).replace('.', ',')}%</small></div>
         <div><span>Mục tiêu (2R)</span><b class="up">${fmtPx(L.target)}</b> <small class="muted">+${String(L.target_pct || L.risk_pct * 2).replace('.', ',')}%</small></div>
         <div><span>Lãi TB / lệnh sau phí</span>${L.exp ? `<b class="${L.exp.avg >= 0 ? 'up' : 'down'}">${pct(L.exp.avg, 2)}</b>` : '–'}</div>
@@ -149,6 +150,7 @@
     $('#back').onclick = () => { const c = document.querySelector(`.card[data-s="${sym}"]`); collapse(); if (c) c.scrollIntoView({ block: 'nearest' }); };
     $('#bLw').onclick = () => { chartMode = 'lw'; show(sym, true); };
     $('#bTv').onclick = () => { chartMode = 'tv'; show(sym, true); };
+    if ($('#bMk')) $('#bMk').onclick = () => { allMk = !allMk; show(sym, true); };
     document.querySelectorAll('.tf').forEach(b => b.onclick = () => { tf = b.dataset.tf; show(sym, true); });
     if (useTV()) drawTV(r.tv);
     getJSON(`ohlc/${sym}.json`).then(d => {
@@ -179,9 +181,10 @@
         const s = chart.addLineSeries({ color: col, lineWidth: 2, lastValueVisible: false, priceLineVisible: false, crosshairMarkerVisible: false });
         s.setData(d.t.map((t, i) => ({ time: t, value: d[k][i] })));
       });
-      cs.setMarkers(d.markers.map(m => ({ time: m.time, position: m.dir > 0 ? 'belowBar' : 'aboveBar', color: m.dir > 0 ? '#0ecb81' : '#f6465d', shape: m.dir > 0 ? 'arrowUp' : 'arrowDown', text: m.short || m.name })));
+      const ST = DATA.meta.stats || {}, good = m => ST[m.k] && (ST[m.k].valid || ST[m.k].candidate);
+      cs.setMarkers(d.markers.filter(m => allMk || good(m)).map(m => ({ time: m.time, position: m.dir > 0 ? 'belowBar' : 'aboveBar', color: m.dir > 0 ? '#0ecb81' : '#f6465d', shape: m.dir > 0 ? 'arrowUp' : 'arrowDown', text: m.short || m.name })));
       const r = DATA.rows.find(x => x.symbol === sym);
-      if (r.action.startsWith('MUA') || r.action === 'THEO DÕI MUA') {
+      if (r.action.startsWith('MUA') || r.action === 'THEO DÕI MUA' || r.levels.open_trade) {
         cs.createPriceLine({ price: r.levels.stop, color: '#f6465d', lineStyle: 2, lineWidth: 1, title: 'Cắt lỗ' });
         cs.createPriceLine({ price: r.levels.target, color: '#0ecb81', lineStyle: 2, lineWidth: 1, title: 'Mục tiêu' });
       }
