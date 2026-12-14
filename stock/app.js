@@ -181,6 +181,7 @@
         <div class="pb"><b>Rủi ro chính</b><p>${P.risk}</p></div>
         ${P.mtf ? `<div class="pb"><b>Khung lớn → nhỏ</b><ul>${P.mtf.map(x => `<li>${x}</li>`).join('')}</ul></div>` : ''}`;
       else $('#plain').innerHTML = '<p class="muted">Bản tóm tắt sẽ có sau lần quét tới. Xem chi tiết bên dưới.</p>';
+      if (!COIN) fundAll().then(FA => { if (sel === sym && FA && $('#plain')) $('#plain').insertAdjacentHTML('beforeend', fundHTML(FA, sym, r)); });
       const ph = (d.info && d.info.phist) || [];
       if (ph.length) $('#rs').insertAdjacentHTML('afterend', `<h3 class="sec">Mã này từng đi theo mô hình nào (${String(d.info.years).replace('.', ',')} năm dữ liệu)</h3>
         <div class="tscroll"><table><thead><tr><th>Mô hình</th><th>Số lần ở mã này</th><th>Đúng hướng (mã)</th><th>Lãi TB 20p (mã)</th><th>Toàn thị trường</th><th>Ước lượng gộp</th></tr></thead><tbody>
@@ -193,6 +194,35 @@
       }
     }).catch(e => { $('#rs').innerHTML = `<li class="warn">Không tải được dữ liệu mã này (${e.message}).</li>`; });
     if (MOBILE() && !keep) { const c = document.querySelector(`.card[data-s="${sym}"]`) || det; setTimeout(() => c.scrollIntoView({ behavior: 'smooth', block: 'start' }), 30); }
+  }
+
+  // số liệu cơ bản tự lấy (VNDirect), file chung cho mọi mã
+  let FAP = null;
+  const fundAll = () => FAP || (FAP = getJSON('fund_all.json').catch(() => null));
+  function fundHTML(FA, sym, r) {
+    const f = FA.stocks && FA.stocks[sym];
+    if (!f) return `<div class="pb"><b>Cơ bản</b><p class="muted">Chưa có số liệu cơ bản cho mã này.</p></div>`;
+    const k1 = x => String(x).replace('.', ',');
+    const n1 = x => x == null ? '–' : k1(x.toFixed(1));
+    const pc = x => x == null ? '–' : Math.round(x * 100) + '%';
+    const ta = r.action || '', px = r.price;
+    let act;
+    if (!f.eps || f.eps <= 0 || f.val === 'BẪY GIÁ RẺ?') act = 'KHÔNG MUA (cơ bản xấu)';
+    else if (/BÁN|THOÁT/.test(ta)) act = 'CHỜ (kỹ thuật đang xấu)';
+    else if (f.val === 'ĐẮT' || (f.fair_hi && px > f.fair_hi)) act = 'CHỜ ĐIỀU CHỈNH (đang đắt)';
+    else if (ta.startsWith('MUA')) act = 'MUA (cơ bản ổn + kỹ thuật báo mua)';
+    else if (f.val) act = 'THEO DÕI (cơ bản ổn, chờ app báo MUA)';
+    else act = 'CHƯA ĐỦ SỐ LIỆU ĐỂ ĐỊNH GIÁ';
+    const c = /KHÔNG/.test(act) ? 'a-sell' : /CHỜ/.test(act) ? 'a-tp' : /^MUA/.test(act) ? 'a-buy' : 'a-wait';
+    const li = [];
+    li.push(`P/E ${n1(f.pe)}${f.pe_med ? ` (5 năm: thấp ${n1(f.pe_lo)} · giữa ${n1(f.pe_med)} · cao ${n1(f.pe_hi)})` : ''}, P/B ${n1(f.pb)}, ROE ${pc(f.roe)}.`);
+    li.push(`EPS 4 quý ${f.eps ? Math.round(f.eps).toLocaleString('vi-VN') + 'đ' : '–'}${f.eps_g != null ? ` (${f.eps_g >= 0 ? '+' : ''}${pc(f.eps_g)} so với cùng kỳ)` : ''}. Cổ tức tiền 12 tháng ${f.div12 ? Math.round(f.div12).toLocaleString('vi-VN') + 'đ' : '0'}${f.dy ? ` (~${k1((f.dy * 100).toFixed(1))}%/năm)` : ''}.`);
+    li.push(f.fair ? `Giá tham khảo ~${k1(f.fair.toFixed(1))} (vùng ${k1(f.fair_lo.toFixed(1))}-${k1(f.fair_hi.toFixed(1))}) nghìn đồng, giá hiện tại ${fmtPx(px)}.` : 'Không tính giá tham khảo (đang lỗ, lãi rơi mạnh hoặc thiếu lịch sử P/E).');
+    if (f.good && f.good.length) li.push('Điểm tốt: ' + f.good.join('; ') + '.');
+    if (f.flags && f.flags.length) li.push('Rủi ro: ' + f.flags.join('; ') + '.');
+    return `<div class="pb"><b>Cơ bản (tự lấy ${FA.updated.slice(0, 10)})</b> <span class="act ${c}" style="font-size:11px">${act}</span>${f.val ? ` <small class="muted">Định giá: ${f.val}</small>` : ''}
+      <ul>${li.map(x => `<li>${x}</li>`).join('')}</ul>
+      <p class="muted" style="font-size:11px">Giá tham khảo = EPS 4 quý × P/E trung vị 5 năm của chính mã: định giá thô. Tin xấu (kiện tụng, mất thanh toán…) số liệu không bắt được.</p></div>`;
   }
 
   function drawChart(sym, d) {
