@@ -98,7 +98,7 @@
       return `<div class="card ${sel === r.symbol ? 'sel' : ''}" data-s="${r.symbol}">
         <div class="row"><span class="sym">${r.symbol}<small>${r.exchange || ''}</small></span>
         <span class="px">${fmtPx(r.price)}</span><span class="chg ${r.chg >= 0 ? 'up' : 'down'}">${pct(r.chg, 1)}</span>
-        <span class="act ${actCls(r.action)}">${r.action}</span></div>
+        <span class="act ${actCls(r.action)}" ${r.action==='NẮM GIỮ'?'title="Lệnh giả định theo tín hiệu cũ của app, không phải danh mục thật"':''}>${r.action==='NẮM GIỮ'?'NẮM GIỮ*':r.action}</span></div>
         <div class="sub"><span>Xu hướng <span class="${tr[1]}">${tr[0]}</span> · RSI ${r.rsi == null ? '–' : r.rsi.toFixed(0)}</span>${tags}</div></div>`;
     }).join('') + (all.length > CAP ? `<div class="more">Đang hiện ${CAP}/${all.length} mã. Gõ mã hoặc lọc theo sàn/khuyến nghị để tìm nhanh.</div>` : '') : `<div class="muted" style="padding:16px">${empty[tab] || 'Không có mã phù hợp.'}</div>`;
     document.querySelectorAll('.card').forEach(c => c.onclick = () => (MOBILE() && sel === c.dataset.s && $('#detail').classList.contains('open')) ? collapse() : show(c.dataset.s));
@@ -127,7 +127,7 @@
         <div class="kpi"><b>${r.volRatio == null ? '–' : r.volRatio.toFixed(1).replace('.', ',') + 'x'}</b><span>KL / TB20</span></div>
         <div class="kpi"><b>${r.value20 == null ? '–' : r.value20.toLocaleString('vi-VN') + (COIN ? ' tr USDT' : ' tỷ')}</b><span>GTGD TB20</span></div>
         <div class="kpi"><b class="${r.ret63 >= 0 ? 'up' : 'down'}">${r.ret63 == null ? '–' : pct(r.ret63)}</b><span>3 tháng</span></div>
-      </div></div><span class="act bigact ${actCls(r.action)}">${r.action}</span></div>
+      </div></div><span class="act bigact ${actCls(r.action)}">${r.action==='NẮM GIỮ'?'NẮM GIỮ (giả định)':r.action}</span></div>
       <div class="chartbar">
         <span class="tfs">${['H1', 'H4', 'D1', 'W'].map(x => `<button class="tf ${tf === x ? 'on' : ''}" data-tf="${x}">${x}</button>`).join('')}</span>
         <button id="bLw" class="${chartMode === 'lw' && !TVONLY() ? 'on' : ''}" ${TVONLY() ? 'disabled title="Chart tín hiệu chỉ có nến ngày/tuần"' : ''}>Chart + tín hiệu</button>
@@ -302,7 +302,7 @@
       <li><b>Tín hiệu thuận xu hướng:</b> vượt đỉnh 55 phiên kèm khối lượng, điều chỉnh về EMA50 rồi bật lên.</li>
       <li><b>Tín hiệu đảo chiều:</b> búa, sao băng, nhấn chìm, sao mai, sao hôm, phân kỳ RSI, hai đáy, hai đỉnh, cao trào bán (Wyckoff). Chỉ tính khi xuất hiện sau một nhịp tăng/giảm rõ.</li>
       <li><b>Chỉ dùng tín hiệu đã kiểm định:</b> mỗi lần chạy, app đo lại tỷ lệ đúng của từng mô hình trên dữ liệu thật. Mô hình nào không hơn ngẫu nhiên (tab Thống kê, không có ✅) vẫn được vẽ trên chart và ghi trong lý do để sếp tham khảo, nhưng KHÔNG được dùng để ra khuyến nghị.</li>
-      <li><b>Khuyến nghị:</b> MUA khi có tín hiệu tăng đã kiểm định và không ngược xu hướng. THEO DÕI MUA khi chỉ có tín hiệu ứng viên (edge dương ổn định ở cả hai giai đoạn lịch sử nhưng còn mỏng). MUA KHI ĐIỀU CHỈNH nếu giá đã chạy quá xa EMA20. Đảo chiều tăng trong xu hướng giảm chỉ là THEO DÕI, trừ khi có xác nhận (vượt EMA20) thì MUA THĂM DÒ tỷ trọng nhỏ. NẮM GIỮ khi xu hướng tăng còn nguyên. CHỐT LỜI khi có tín hiệu giảm ở vùng cao. BÁN / TRÁNH MUA khi có tín hiệu giảm đã kiểm định. TRÁNH MUA khi xu hướng giảm mà chưa có tín hiệu gì.</li>
+      <li><b>Khuyến nghị:</b> MUA khi có tín hiệu tăng đã kiểm định và không ngược xu hướng. THEO DÕI MUA khi chỉ có tín hiệu ứng viên (edge dương ổn định ở cả hai giai đoạn lịch sử nhưng còn mỏng). MUA KHI ĐIỀU CHỈNH nếu giá đã chạy quá xa EMA20. Đảo chiều tăng trong xu hướng giảm chỉ là THEO DÕI, trừ khi có xác nhận (vượt EMA20) thì MUA THĂM DÒ tỷ trọng nhỏ. NẮM GIỮ (giả định) khi lệnh mô phỏng theo tín hiệu cũ của app vẫn còn mở hoặc xu hướng tăng còn nguyên; đây không phải danh mục thật. CHỐT LỜI khi có tín hiệu giảm ở vùng cao. BÁN / TRÁNH MUA khi có tín hiệu giảm đã kiểm định. TRÁNH MUA khi xu hướng giảm mà chưa có tín hiệu gì.</li>
       <li><b>Bán khống:</b> cổ phiếu cơ sở ở Việt Nam gần như không bán khống được. "Bán" trong app nghĩa là thoát hàng hoặc không mua. Muốn kiếm tiền chiều giảm thì phải dùng phái sinh VN30F (rủi ro đòn bẩy cao).</li>
       <li><b>Cắt lỗ:</b> dưới đáy 10 phiên hoặc 1,5 ATR, không xa quá 3 ATR. Mục tiêu 2R.</li>
       <li><b>T+2:</b> mua hôm nay thì chiều ngày làm việc thứ 2 mới bán được (áp dụng từ 29/8/2022). Kiểm định lệnh thật đã tính điều này: giá thủng cắt lỗ trước T+2 thì chỉ bán được ở T+2, lỗ thực có thể lớn hơn mức cắt lỗ. Phí mua + bán ~0,3%, thuế bán 0,1%.</li>
