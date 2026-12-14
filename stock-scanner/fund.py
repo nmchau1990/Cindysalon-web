@@ -50,29 +50,48 @@ def _num(x):
         return None
 
 
-def one(sym: str, today: dt.date) -> dict:
-    lat = {d["ratioCode"]: (_num(d.get("value")), d.get("reportDate"))
-           for d in _get(B + "/latest", {"filter": "ratioCode:" + CODES, "where": f"code:{sym}",
-                                         "order": "reportDate", "fields": "ratioCode,value,reportDate"})}
-    v = lambda k: lat.get(k, (None, None))[0]
+def fetch_batch(codes: list[str], today: dt.date) -> dict:
+    """Lấy hàng loạt (tối đa ~50 mã/lần) rồi chia theo mã: {mã: (lat, peh, epsh, div12)}."""
+    cl = ",".join(codes)
+    lat = {}
+    for d in _get(B + "/latest", {"filter": "ratioCode:" + CODES, "where": f"code:{cl}", "order": "reportDate",
+                                  "fields": "code,ratioCode,value,reportDate", "size": 2000}):
+        lat.setdefault(d["code"], {})[d["ratioCode"]] = (_num(d.get("value")), d.get("reportDate"))
     since = (today - dt.timedelta(days=5 * 365)).isoformat()
-    peh = [_num(d["value"]) for d in _get(B, {"q": f"code:{sym}~ratioCode:PRICE_TO_EARNINGS~reportDate:gte:{since}",
-                                               "size": 3000, "fields": "reportDate,value"})]
-    peh = np.array([x for x in peh if x is not None and 0 < x < 200])
-    epsh = _get(B, {"q": f"code:{sym}~ratioCode:EPS_TR~reportDate:gte:{(today - dt.timedelta(days=3 * 365)).isoformat()}",
-                    "size": 40, "sort": "reportDate:desc", "fields": "reportDate,value"})
-    epsh = [(d["reportDate"], _num(d["value"])) for d in epsh if _num(d.get("value")) is not None]
-    # cổ tức tiền mặt 12 tháng qua (đ/cp, theo ngày GDKHQ)
-    div12 = 0.0
+    peh = {}
+    for d in _get(B, {"q": f"code:{cl}~ratioCode:PRICE_TO_EARNINGS~reportDate:gte:{since}", "size": 200000,
+                      "fields": "code,value"}):
+        x = _num(d.get("value"))
+        if x is not None and 0 < x < 200:
+            peh.setdefault(d["code"], []).append(x)
+    epsh = {}
+    for d in _get(B, {"q": f"code:{cl}~ratioCode:EPS_TR~reportDate:gte:{(today - dt.timedelta(days=3 * 365)).isoformat()}",
+                      "size": 5000, "sort": "reportDate:desc", "fields": "code,reportDate,value"}):
+        x = _num(d.get("value"))
+        if x is not None:
+            epsh.setdefault(d["code"], []).append((d["reportDate"], x))
+    div = {}
     try:
-        ev = fetch.raw_events(sym, 20)
-        for _, r in ev.iterrows():
-            if r.get("type") == "DIVIDEND" and r.get("effectiveDate"):
-                d = dt.date.fromisoformat(str(r["effectiveDate"])[:10])
-                if 0 <= (today - d).days <= 365 and _num(r.get("dividend")):
-                    div12 += float(r["dividend"])
+        seen = set()
+        for d in _get(fetch.VND_EVENTS, {"q": f"code:{cl}~type:DIVIDEND~effectiveDate:gte:{(today - dt.timedelta(days=365)).isoformat()}",
+                                         "size": 3000, "fields": "code,dividend,effectiveDate"}):
+            key = (d.get("code"), str(d.get("effectiveDate"))[:10], d.get("dividend"))
+            if key in seen or not _num(d.get("dividend")) or str(d.get("effectiveDate"))[:10] > today.isoformat():
+                continue
+            seen.add(key)
+            div[d["code"]] = div.get(d["code"], 0.0) + float(d["dividend"])
     except Exception:
         pass
+    out = {}
+    for c in codes:
+        if c in lat:
+            e = sorted(epsh.get(c, []), reverse=True)
+            out[c] = analyze(lat[c], np.array(peh.get(c, [])), e, div.get(c, 0.0))
+    return out
+
+
+def analyze(lat: dict, peh, epsh: list, div12: float) -> dict:
+    v = lambda k: lat.get(k, (None, None))[0]
     pe, pb, eps, roe = v("PRICE_TO_EARNINGS"), v("PRICE_TO_BOOK"), v("EPS_TR"), v("ROAE_TR_AVG5Q")
     o = {"pe": pe, "pb": pb, "eps": eps, "roe": roe, "bvps": v("BVPS_CR"), "dy": v("DIVIDEND_YIELD"),
          "mcap": v("MARKETCAP"), "div12": div12 or None,
@@ -116,29 +135,37 @@ def one(sym: str, today: dt.date) -> dict:
 def main():
     today = dt.date.today()
     watch = json.loads(WATCH.read_text(encoding="utf-8")).get("stocks", []) if WATCH.exists() else []
-    buys = []
+    buys, allc = [], []
     try:
         S = json.loads((OUT / "signals.json").read_text(encoding="utf-8"))
         buys = [r["symbol"] for r in S["rows"] if str(r.get("action", "")).startswith("MUA")][:15]
+        allc = [r["symbol"] for r in S["rows"]]
     except Exception:
         pass
-    syms = list(dict.fromkeys(watch + buys))
+    syms = list(dict.fromkeys(watch + buys + allc))
     res, err = {}, []
-    for s in syms:
+    for i in range(0, len(syms), 50):
+        part = syms[i:i + 50]
         try:
-            res[s] = one(s, today)
+            res.update(fetch_batch(part, today))
         except Exception as e:
-            err.append(f"{s}: {e}")
+            err.append(f"{part[0]}..: {e}")
         time.sleep(0.3)
     if not res:
         print("Không lấy được số liệu cơ bản:", err)
         sys.exit(0)  # giữ file cũ
-    out = {"updated": dt.datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC"), "source": "VNDirect finfo (tự động)",
-           "watch": watch, "stocks": res, "errors": err}
-    (OUT / "fundamentals.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    print(f"Cơ bản: {len(res)} mã, lỗi {len(err)}")
-    for s, o in res.items():
-        print(s, {k: (round(v, 3) if isinstance(v, float) else v) for k, v in o.items() if k not in ("eps_hist",)})
+    upd = dt.datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC")
+    pick = {s: res[s] for s in dict.fromkeys(watch + buys) if s in res}
+    (OUT / "fundamentals.json").write_text(json.dumps({"updated": upd, "source": "VNDirect finfo (tự động)", "watch": watch,
+                                                       "stocks": pick, "errors": err}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    # bản gọn cho mọi mã (trang phân tích từng mã)
+    rnd = lambda x, n=2: round(x, n) if isinstance(x, float) else x
+    slim = {s: {k: rnd(v) for k, v in o.items() if k != "eps_hist"} for s, o in res.items()}
+    (OUT / "fund_all.json").write_text(json.dumps({"updated": upd, "stocks": slim}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    print(f"Cơ bản: {len(res)}/{len(syms)} mã, lỗi {len(err)}: {err[:3]}")
+    for s in pick:
+        o = res[s]
+        print(s, o.get("val"), o.get("pe"), o.get("fair"), o.get("flags"))
 
 
 if __name__ == "__main__":
