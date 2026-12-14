@@ -1,0 +1,17 @@
+name: Thử nguồn dữ liệu giờ
+on:
+  push:
+    branches: [probe-intraday]
+permissions:
+  contents: read
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pandas numpy requests
+      - run: python tmp_probe/probe.py
