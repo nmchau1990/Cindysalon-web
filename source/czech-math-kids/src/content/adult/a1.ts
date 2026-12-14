@@ -697,31 +697,31 @@ const verbs = adultLesson({
   mistakes: ['Nói „já pracovat“ – phải chia: „já pracuji“.', 'Quên chia ngôi „oni“: „oni dělá“ → đúng „oni dělají“.'],
 }, `
 # words
-dělat | làm
-pracovat | làm việc | 💼
-bydlet | sống, ở | 🏠
-mluvit | nói | 🗣️
-rozumět | hiểu
-znát | biết (người, nơi)
-vědět | biết (thông tin)
-čekat | đợi | ⏳
-kupovat | mua | 🛒
-platit | trả tiền | 💳
-vařit | nấu ăn | 🍳
-jíst | ăn | 🍽️
-pít | uống | 🥤
-spát | ngủ | 😴
-chtít | muốn
-moct | có thể
-jít | đi (bộ) | 🚶
-jet | đi (xe) | 🚗
-číst | đọc | 📖
-psát | viết | ✍️
-učit se | học | 📚
-hledat | tìm | 🔍
-potřebovat | cần
-otevřít | mở
-zavřít | đóng
+dělat | làm | | nedok. · dělám · dok. udělat
+pracovat | làm việc | 💼 | nedok. · pracuju/pracuji
+bydlet | sống, ở | 🏠 | nedok. · bydlím
+mluvit | nói | 🗣️ | nedok. · mluvím · dok. promluvit
+rozumět | hiểu | | nedok. · rozumím · dok. porozumět
+znát | biết (người, nơi) | | nedok. · znám
+vědět | biết (thông tin) | | nedok. · vím, víš, ví · oni vědí
+čekat | đợi | ⏳ | nedok. · čekám · dok. počkat
+kupovat | mua | 🛒 | nedok. · kupuju/kupuji · dok. koupit
+platit | trả tiền | 💳 | nedok. · platím · dok. zaplatit
+vařit | nấu ăn | 🍳 | nedok. · vařím · dok. uvařit
+jíst | ăn | 🍽️ | nedok. · jím, jíš · oni jedí · dok. sníst
+pít | uống | 🥤 | nedok. · piju/piji · dok. vypít
+spát | ngủ | 😴 | nedok. · spím · dok. vyspat se
+chtít | muốn | | nedok. · chci, chceš · oni chtějí
+moct | có thể | | nedok. · můžu/mohu · oni můžou/mohou
+jít | đi (bộ) | 🚶 | nedok. · jdu · quá khứ šel
+jet | đi (xe) | 🚗 | nedok. · jedu · quá khứ jel
+číst | đọc | 📖 | nedok. · čtu · dok. přečíst
+psát | viết | ✍️ | nedok. · píšu/píši · dok. napsat
+učit se | học | 📚 | nedok. · učím se · dok. naučit se
+hledat | tìm | 🔍 | nedok. · hledám · dok. najít (tìm thấy)
+potřebovat | cần | | nedok. · potřebuju/potřebuji
+otevřít | mở | | dok. · otevřu · nedok. otevírat/otvírat
+zavřít | đóng | | dok. · zavřu · nedok. zavírat
 # easy
 Já ___ v obchodě. (pracovat) | Tôi ___ ở cửa hàng. | pracuji | pracuje; pracovat | Ngôi „já“: pracuji/pracuju.
 Ty ___ česky? (mluvit) | Bạn ___ tiếng Séc không? | mluvíš | mluvím; mluví | ty → -íš.
