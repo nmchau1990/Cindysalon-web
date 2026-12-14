@@ -33,6 +33,13 @@ jobs:
           STOCK_OUT: ${{ github.workspace }}/stock/data
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
         run: python run.py
+      - name: Số liệu cơ bản (P/E, ROE, cổ tức)
+        if: github.event.schedule != '15 0 * * *'
+        continue-on-error: true
+        working-directory: stock-scanner
+        env:
+          STOCK_OUT: ${{ github.workspace }}/stock/data
+        run: python fund.py
       - name: Quét coin Binance
         continue-on-error: true
         working-directory: stock-scanner
