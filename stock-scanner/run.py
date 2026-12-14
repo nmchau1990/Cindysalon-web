@@ -116,13 +116,20 @@ def main():
     frames = {s: (frames[s], ex) for s, ex in core if s in frames}
     print(f"Rổ lõi: {len(frames)}/{len(core)} mã")
     stats = S.pattern_stats([f for f, _ in frames.values()])
+    try:
+        idx = None if a.demo else fetch.get_ohlc("VNINDEX", 800)
+    except Exception as e:
+        idx = None
+        print("VNINDEX lỗi:", e)
+    MK = S.market_ctx([f for f, _ in frames.values()], idx)
+    print("Thời tiết thị trường:", MK["text"])
     today = dt.date.today()
     rows = []
     PERF = S.PerfTracker()
     closes = {}
 
     def finish(s, ex, df, dv):
-        d = S.decide(s, df, stats, dv, today)
+        d = S.decide(s, df, stats, dv, today, ctx={"A1": MK["A1"], "A3": MK["A3"], "rs120": S.rs_of(df, MK)})
         d.update(exchange=ex, tv=f"{ex}:{s}", watch=s in WATCH, core=s in core_set)
         cp = S.chart_payload(df)
         cp["info"] = {k: d[k] for k in ("reasons", "levels", "dividends", "trades", "phist", "years", "plain")}
@@ -196,7 +203,7 @@ def main():
             hist.append({"symbol": r["symbol"], "date": r["date"], "price": r["price"], "action": r["action"],
                          "patterns": [p["k"] for p in r["patterns"]],
                          "stop": L.get("stop"), "target": L.get("target"), "logged": dt.datetime.now().strftime("%Y-%m-%d %H:%M")})
-    new_recs = [h for h in hist[n_before:] if h["action"] in ("MUA", "MUA THĂM DÒ", "MUA KHI ĐIỀU CHỈNH", "BÁN / TRÁNH MUA", "CHỐT LỜI MỘT PHẦN")]  # chỉ tín hiệu đạt chuẩn 70%
+    new_recs = [h for h in hist[n_before:] if h["action"] in ("MUA", "MUA THĂM DÒ", "MUA KHI ĐIỀU CHỈNH", "BÁN / TRÁNH MUA", "CHỐT LỜI MỘT PHẦN")]  # khuyến nghị có lãi sau phí (sao = thắng >= 70%)
     if new_recs and not a.demo:
         import notify
         lines = []
@@ -204,10 +211,11 @@ def main():
             st_, tg_ = h.get("stop"), h.get("target")
             buy_ = "MUA" in h["action"] and "TRÁNH" not in h["action"]
             extra = (f" | cắt lỗ {st_:g} | mục tiêu {tg_:g}" if buy_ else f" | thoát hàng nếu đang giữ, sai nếu vượt {st_:g} | có thể về {tg_:g}") if st_ and tg_ else ""
-            lines.append(f"{h['symbol']}: {h['action']} giá {h['price']:g}{extra}")
+            lines.append(f"{'★ ' if byday.get((h['symbol'], h['date']), {}).get('star') else ''}{h['symbol']}: {h['action']} giá {h['price']:g}{extra}")
         if len(new_recs) > 15:
             lines.append(f"... và {len(new_recs) - 15} mã khác")
         lines.append("Chỉ tham khảo. Xem hiệu suất thực tế ở tab Thống kê trước khi vào lệnh.")
+        lines.insert(0, MK["text"][:160])
         notify.send(f"Cổ phiếu VN: {len(new_recs)} khuyến nghị mới", "\n".join(lines), 4, "https://cindysalon.at/stock/", ["bell"])
     live = evaluate_history(hist, closes)
     hp.write_text(S.jdumps(hist, indent=0), encoding="utf-8")
@@ -215,7 +223,8 @@ def main():
     meta = {"generated": dt.datetime.now().strftime("%Y-%m-%d %H:%M"), "demo": a.demo, "fwd": S.FWD,
             "universe": len(syms), "ok": len(rows), "core": core_ok, "n_errors": len(errors), "errors": errors[:30],
             "from": core_from, "years_median": core_years,
-            "stats": stats, "live": live, "journal": len(hist), "perf": PERF.summary()}
+            "stats": stats, "live": live, "journal": len(hist), "perf": PERF.summary(),
+            "market": {k: v for k, v in MK.items() if not k.startswith("_")}}
     (OUT / "signals.json").write_text(S.jdumps({"meta": meta, "rows": rows}, separators=(",", ":")), encoding="utf-8")
     print(f"Xong: {len(rows)} mã, {len(errors)} lỗi → {OUT / 'signals.json'}")
 

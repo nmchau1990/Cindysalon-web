@@ -47,5 +47,5 @@ jobs:
           git add stock/data
           git diff --cached --quiet && exit 0
           git commit -m "Cập nhật tín hiệu $(date -u +%Y-%m-%d)"
-          git pull --rebase
+          git pull --rebase -X theirs
           git push
