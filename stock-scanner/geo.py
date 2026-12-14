@@ -32,8 +32,31 @@ GEO = {
                 "Giá đi ngang trong biên độ (ít nhất 2 đỉnh và 2 đáy gần ngang nhau) rồi đóng cửa vượt biên trên."),
     "rect_dn": ("Thủng chữ nhật / kênh ngang", -1, "tiem_nang",
                 "Giá đi ngang trong biên độ rồi đóng cửa thủng biên dưới."),
+    # --- thêm 14/12/2026 theo thư viện mô hình của TradingView (sếp gửi) ---
+    "flag_bull": ("Cờ tăng (Bull Flag)", 1, "tiem_nang",
+                  "Một nhịp tăng mạnh (cán cờ) rồi giá đi ngang/hơi giảm trong biên hẹp vài phiên, sau đó đóng cửa vượt biên trên: tiếp diễn xu hướng tăng."),
+    "flag_bear": ("Cờ giảm (Bear Flag)", -1, "tiem_nang",
+                  "Một nhịp giảm mạnh rồi giá hồi nhẹ trong biên hẹp, sau đó đóng cửa thủng biên dưới: tiếp diễn xu hướng giảm."),
+    "pennant_bull": ("Cờ đuôi nheo tăng (Bull Pennant)", 1, "tiem_nang",
+                     "Như cờ tăng nhưng phần tích lũy co hẹp dần (tam giác nhỏ) trước khi giá vượt lên."),
+    "pennant_bear": ("Cờ đuôi nheo giảm (Bear Pennant)", -1, "tiem_nang",
+                     "Như cờ giảm nhưng phần tích lũy co hẹp dần trước khi giá thủng xuống."),
+    "cup_handle": ("Cốc và tay cầm (Cup & Handle)", 1, "tiem_nang",
+                   "Giá giảm 12-40% rồi hồi lại gần đỉnh cũ tạo hình cốc, điều chỉnh nhẹ (tay cầm), rồi đóng cửa vượt miệng cốc."),
+    "cup_handle_inv": ("Cốc và tay cầm ngược", -1, "tiem_nang",
+                       "Ngược của cốc tay cầm: giá tăng rồi giảm về gần đáy cũ, hồi nhẹ, rồi thủng đáy."),
+    "triple_bottom": ("Ba đáy (Triple Bottom)", 1, "dao_chieu",
+                      "Ba đáy gần ngang nhau, giá đóng cửa vượt đỉnh cao nhất giữa các đáy."),
+    "triple_top": ("Ba đỉnh (Triple Top)", -1, "dao_chieu",
+                   "Ba đỉnh gần ngang nhau, giá đóng cửa thủng đáy thấp nhất giữa các đỉnh."),
+    "gap_up": ("Khoảng trống tăng (Gap up)", 1, "tiem_nang",
+               "Giá mở cửa cao hơn hẳn đỉnh phiên trước (khoảng trống) với khối lượng lớn và giữ được trên đỉnh đó khi đóng cửa."),
+    "gap_dn": ("Khoảng trống giảm (Gap down)", -1, "tiem_nang",
+               "Giá mở cửa thấp hơn hẳn đáy phiên trước với khối lượng lớn và đóng cửa vẫn dưới đáy đó."),
 }
-GEO_SHORT = {"ihs": "VĐV ngược", "hs": "VĐV", "tri_up": "Tam giác↑", "tri_dn": "Tam giác↓",
+GEO_SHORT = {"flag_bull": "Cờ↑", "flag_bear": "Cờ↓", "pennant_bull": "Đuôi nheo↑", "pennant_bear": "Đuôi nheo↓", "cup_handle": "Cốc",
+             "cup_handle_inv": "Cốc ngược", "triple_bottom": "3 đáy", "triple_top": "3 đỉnh", "gap_up": "Gap↑", "gap_dn": "Gap↓",
+             "ihs": "VĐV ngược", "hs": "VĐV", "tri_up": "Tam giác↑", "tri_dn": "Tam giác↓",
              "wedge_fall": "Nêm giảm↑", "wedge_rise": "Nêm tăng↓", "rect_up": "Chữ nhật↑", "rect_dn": "Chữ nhật↓"}
 
 
@@ -116,6 +139,26 @@ def detect(df: pd.DataFrame):
                         fire("hs", [[(ls[0], ls[1]), (l1[0], l1[1]), (hd[0], hd[1]), (l2[0], l2[1]), (rs[0], rs[1]), (t, c[t])],
                                     [(l1[0], neck(l1[0])), (t, neck(t))]], rs[1], neck(t) - height, rs[0])
 
+        # --- ba đỉnh / ba đáy: 3 đỉnh (đáy) gần nhất gần ngang nhau (trong 1 ATR), phá đáy (đỉnh) giữa chúng
+        if len(hi) >= 3 and hi[-1][0] - hi[-3][0] <= MAX_SPAN:
+            t3 = hi[-3:]
+            if max(p[1] for p in t3) - min(p[1] for p in t3) <= 1.0 * atr[t]:
+                mids = [p for p in piv if t3[0][0] < p[0] < t3[-1][0] and p[2] == -1]
+                if mids:
+                    floor = min(p[1] for p in mids)
+                    if max(p[1] for p in t3) - floor >= 2 * atr[t] and c[t] < floor and c[t - 1] >= floor:
+                        fire("triple_top", [[(p[0], p[1]) for p in t3], [(t3[0][0], floor), (t, floor)]], max(p[1] for p in t3),
+                             floor - (max(p[1] for p in t3) - floor), t3[-1][0])
+        if len(lo) >= 3 and lo[-1][0] - lo[-3][0] <= MAX_SPAN:
+            b3 = lo[-3:]
+            if max(p[1] for p in b3) - min(p[1] for p in b3) <= 1.0 * atr[t]:
+                mids = [p for p in piv if b3[0][0] < p[0] < b3[-1][0] and p[2] == 1]
+                if mids:
+                    ceil_ = max(p[1] for p in mids)
+                    if ceil_ - min(p[1] for p in b3) >= 2 * atr[t] and c[t] > ceil_ and c[t - 1] <= ceil_:
+                        fire("triple_bottom", [[(p[0], p[1]) for p in b3], [(b3[0][0], ceil_), (t, ceil_)]], min(p[1] for p in b3),
+                             ceil_ + (ceil_ - min(p[1] for p in b3)), b3[-1][0])
+
         # --- tam giác / nêm / chữ nhật: 2 đỉnh + 2 đáy gần nhất
         if len(hi) >= 2 and len(lo) >= 2:
             H1, H2 = hi[-2], hi[-1]
@@ -150,7 +193,62 @@ def detect(df: pd.DataFrame):
                 fire("wedge_fall", lines, L2[1], H1[1], anchor)
             elif converging and su > flat and sd > flat and brk_dn:    # nêm tăng
                 fire("wedge_rise", lines, H2[1], L1[1], anchor)
+    for k, arr in extra(df).items():
+        flags[k] = arr
     return flags, shapes
+
+
+def _first(x: pd.Series) -> pd.Series:
+    x = x.fillna(False).astype(bool)
+    return x & ~x.shift(1, fill_value=False)
+
+
+def extra(df: pd.DataFrame) -> dict:
+    """Cờ, cờ đuôi nheo, cốc tay cầm, khoảng trống: chỉ dùng dữ liệu tới phiên hiện tại (không nhìn trước)."""
+    o, h, l, c, a = df.open, df.high, df.low, df.close, df.atr
+    v = df.volume if "volume" in df else pd.Series(1.0, index=df.index)
+    vol20 = v.rolling(20).mean().shift(1)
+    out = {}
+    m = 8                                    # số phiên tích lũy (lá cờ)
+    chi, clo = h.rolling(m).max().shift(1), l.rolling(m).min().shift(1)
+    rng = chi - clo
+    first_half = (h.shift(1 + m // 2).rolling(m // 2).max() - l.shift(1 + m // 2).rolling(m // 2).min())
+    second_half = (h.shift(1).rolling(m // 2).max() - l.shift(1).rolling(m // 2).min())
+    conv = second_half < 0.6 * first_half
+    c0, a0 = c.shift(m + 1), a.shift(m + 1)   # cuối cán cờ
+    pole_up = c0 - l.shift(m + 1).rolling(12).min()
+    pole_dn = h.shift(m + 1).rolling(12).max() - c0
+    bull = (pole_up >= 4 * a0) & (rng <= 0.5 * pole_up) & (clo >= c0 - 0.6 * pole_up) & (c > chi)
+    bear = (pole_dn >= 4 * a0) & (rng <= 0.5 * pole_dn) & (chi <= c0 + 0.6 * pole_dn) & (c < clo)
+    out["flag_bull"] = _first(bull & ~conv)
+    out["pennant_bull"] = _first(bull & conv)
+    out["flag_bear"] = _first(bear & ~conv)
+    out["pennant_bear"] = _first(bear & conv)
+    # cốc tay cầm: miệng trái (40-130 phiên trước), đáy cốc, miệng phải trong 15 phiên gần, tay cầm 10 phiên
+    left = h.shift(40).rolling(90).max()
+    bot = l.shift(10).rolling(40).min()
+    right = h.shift(1).rolling(15).max()
+    hlow = l.rolling(10).min()
+    depth = (left - bot) / left
+    rim = pd.concat([left, right], axis=1).max(axis=1)
+    cup = (depth.between(0.12, 0.40)) & ((right - left).abs() <= 0.05 * left) & \
+          ((right - hlow) <= 0.4 * (left - bot)) & ((right - hlow) >= 0.1 * (left - bot)) & (c > rim) & (c.shift(1) <= rim.shift(1))
+    out["cup_handle"] = _first(cup)
+    leftl = l.shift(40).rolling(90).min()
+    top = h.shift(10).rolling(40).max()
+    rightl = l.shift(1).rolling(15).min()
+    hhigh = h.rolling(10).max()
+    hgt = (top - leftl) / leftl
+    rim2 = pd.concat([leftl, rightl], axis=1).min(axis=1)
+    icup = (hgt.between(0.12, 0.40)) & ((rightl - leftl).abs() <= 0.05 * leftl) & \
+           ((hhigh - rightl) <= 0.4 * (top - leftl)) & ((hhigh - rightl) >= 0.1 * (top - leftl)) & (c < rim2) & (c.shift(1) >= rim2.shift(1))
+    out["cup_handle_inv"] = _first(icup)
+    ph, pl = h.shift(1), l.shift(1)
+    out["gap_up"] = ((o > ph + 0.3 * a) & (c > ph) & (v > 1.5 * vol20)).fillna(False).to_numpy()
+    out["gap_dn"] = ((o < pl - 0.3 * a) & (c < pl) & (v > 1.5 * vol20)).fillna(False).to_numpy()
+    for k in list(out):
+        out[k] = np.asarray(out[k], dtype=bool)
+    return out
 
 
 def structure(df: pd.DataFrame) -> tuple[int, str]:
