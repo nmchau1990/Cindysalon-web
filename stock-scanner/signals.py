@@ -29,6 +29,9 @@ PATTERNS = {
                       "Giá tạo hai đáy gần ngang nhau rồi vượt đỉnh ngắn hạn: vùng đáy được giữ hai lần."),
     "sell_climax": ("Cao trào bán (Selling Climax)", 1, "dao_chieu",
                     "Khối lượng tăng vọt trên 2,5 lần trung bình kèm râu dưới dài sau nhịp giảm: dấu hiệu bán tháo cạn kiệt (theo Wyckoff)."),
+    "three_outside_up": ("Ba nến bao ngoài tăng (Three Outside Up)", 1, "dao_chieu",
+                         "Nến đỏ, rồi nến xanh nhấn chìm thân nến đỏ, phiên thứ ba đóng cửa cao hơn nữa: nhấn chìm tăng đã được xác nhận. "
+                         "Trong kiểm định 61 mô hình nến (TA-Lib), đây là mô hình tăng duy nhất vượt rõ mức mua ngẫu nhiên."),
     "breakout55": ("Vượt đỉnh 55 phiên + khối lượng", 1, "tiem_nang",
                    "Giá đóng cửa vượt đỉnh cao nhất 55 phiên với khối lượng trên 1,5 lần trung bình: dòng tiền xác nhận xu hướng."),
     "pullback50": ("Điều chỉnh về EMA50 trong xu hướng tăng", 1, "tiem_nang",
@@ -48,7 +51,7 @@ PATTERNS = {
 }
 
 
-SHORT = {"hammer": "Búa", "bull_engulf": "Nhấn chìm", "morning_star": "Sao Mai", "rsi_bull_div": "PK RSI",
+SHORT = {"three_outside_up": "3 nến bao", "hammer": "Búa", "bull_engulf": "Nhấn chìm", "morning_star": "Sao Mai", "rsi_bull_div": "PK RSI",
          "double_bottom": "2 đáy", "sell_climax": "Cao trào", "breakout55": "Vượt đỉnh", "pullback50": "Về EMA50",
          "shooting_star": "Sao băng", "bear_engulf": "Nhấn chìm", "evening_star": "Sao Hôm", "rsi_bear_div": "PK RSI",
          "double_top": "2 đỉnh", "breakdown55": "Thủng đáy"}
@@ -119,6 +122,7 @@ def enrich(df: pd.DataFrame) -> pd.DataFrame:
     brk_lo = c < l.shift(1).rolling(15).min()
     p["double_top"] = ((H2 - H1).abs() / H1 < 0.03) & brk_lo & ~brk_lo.shift(1).fillna(False).astype(bool) & (c.shift(45) < H1 * 0.88)
 
+    p["three_outside_up"] = (c.shift(2) < o.shift(2)) & (c1 > o.shift(1)) & (o.shift(1) < c.shift(2)) & (c1 > o.shift(2)) & (c > c1)
     p["sell_climax"] = prior_down & (v > 2.5 * df.vol20) & (lower >= 0.5 * (h - l)) & (c < df.ema50)
 
     for k, s in p.items():
