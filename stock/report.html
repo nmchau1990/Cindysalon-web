@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#181a20">
+<title>Báo cáo ngày</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="style.css">
+<style>
+.wrap{max-width:1000px;margin:14px auto;padding:0 18px 30px;display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px}
+.box h2{margin:0 0 8px;font:700 17px var(--mono);color:var(--amber)}
+.box h3{margin:14px 0 6px;font:600 11px var(--mono);letter-spacing:.5px;text-transform:uppercase;color:var(--muted)}
+.box p,.box li{font-size:14px;line-height:1.55;margin:4px 0}
+.box ul{padding-left:18px;margin:4px 0}
+.note{font-size:12px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:6px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font:600 10px var(--mono);text-transform:uppercase;color:var(--muted)}
+.up{color:var(--up)}.dn{color:var(--down)}.am{color:var(--amber)}
+.tag{display:inline-block;white-space:nowrap;padding:1px 6px;border-radius:3px;font:600 11px var(--mono)}
+.t-buy{background:rgba(14,203,129,.15);color:var(--up)}.t-sell{background:rgba(246,70,93,.15);color:var(--down)}.t-wait{background:rgba(240,185,11,.14);color:var(--amber)}
+.stk{border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
+.stk b.s{font:700 16px var(--mono)}
+header .meta{min-width:0;max-width:100%;overflow:hidden}header .meta span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:700px){.wrap{padding:0 12px 24px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><span class="logo">CS</span><div><span>Báo cáo ngày</span><small>Signal terminal · chỉ tham khảo</small></div></div>
+  <div class="mk"><a href="./">Cổ phiếu VN</a><a href="./?m=coin">Coin Binance</a><a href="ftmo.html">BTC H4 Binance</a><a href="ftmo35.html">FTMO 3-5 ngày</a><a href="report.html" class="on">Báo cáo ngày</a></div>
+  <div class="meta"><i></i><span id="meta">đang tải…</span></div>
+</header>
+<div class="wrap">
+  <div class="box" id="sum"><h2>Bảng tổng hợp</h2><p>Đang tải…</p></div>
+  <div class="box" id="vn"><h2>A. Chứng khoán Việt Nam</h2></div>
+  <div class="box" id="btc"><h2>B. Bitcoin</h2></div>
+  <div class="box" id="perf"><h2>D. Hiệu suất thực tế</h2></div>
+  <div class="box"><p class="note">Nguyên tắc: tín hiệu kỹ thuật chỉ lấy loại đã kiểm định trên dữ liệu ≥ 10 năm, sau phí. Số liệu cơ bản (P/E, cổ tức, giá trị nội tại, mục tiêu 3/6/12 tháng) nhập tay, ghi nguồn và ngày; mục tiêu là phỏng đoán. Không có tín hiệu thì báo đứng ngoài, không cố tạo lệnh. Mọi quyết định cuối cùng thuộc về sếp.</p></div>
+</div>
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  const J = u => fetch(u + '?' + Date.now()).then(r => r.ok ? r.json() : null).catch(() => null);
+  const vn = x => x == null ? '–' : (x * 1000).toLocaleString('vi-VN', { maximumFractionDigits: 0 });
+  const k1 = x => x == null ? '–' : String(x).replace('.', ',');
+  const usd = x => x == null ? '–' : Math.round(x).toLocaleString('vi-VN');
+  const tag = (t, c) => `<span class="tag ${c}">${t}</span>`;
+  const cls = a => /BÁN|KHÔNG|TRÁNH|SHORT/.test(a) ? 't-sell' : /MUA|LONG/.test(a) ? 't-buy' : 't-wait';
+  const rr = L => L && L.stop && L.target && L.entry !== L.stop ? Math.abs((L.target - L.entry) / (L.entry - L.stop)).toFixed(1).replace('.', ',') : '–';
+  Promise.all([J('data/signals.json'), J('fundamentals.json'), J('data/ftmo.json'), J('data/ftmo35.json'), J('data/song_dai.json')]).then(async ([S, F, H4, F35, SD]) => {
+    const sum = [];
+    const M = S.meta, rows = S.rows, by = Object.fromEntries(rows.map(r => [r.symbol, r]));
+    $('#meta').textContent = `Quét cổ phiếu ${M.generated} · BTC ${H4 ? H4.generated : '–'}`;
+    // ---------- A. VN ----------
+    const mk = M.market || {};
+    const BUY = rows.filter(r => r.action.startsWith('MUA')).sort((a, b) => (b.star - a.star) || ((b.levels.exp || {}).avg || 0) - ((a.levels.exp || {}).avg || 0) || b.score - a.score);
+    const SELL = rows.filter(r => /BÁN|CHỐT LỜI/.test(r.action) && r.value20 >= 1).sort((a, b) => a.score - b.score);
+    let h = `<h3>Tổng quan và xu hướng VN-Index</h3><p><b class="${mk.tone > 0 ? 'up' : mk.tone < 0 ? 'dn' : 'am'}">${mk.mood || '–'}</b>. ${mk.text || ''}</p>
+      <p class="note">Khối ngoại và tin vĩ mô chưa có nguồn tự động, không đưa vào để tránh số liệu sai.</p>`;
+    h += `<h3>Top cổ phiếu có điểm mua (kỹ thuật đã kiểm định, đã qua bộ lọc)</h3>`;
+    if (!BUY.length) h += `<p>${tag('KHÔNG CÓ', 't-wait')} Hôm nay không mã nào qua đủ bộ lọc. Đứng ngoài cũng là một quyết định.</p>`;
+    else h += `<div class="tscroll"><table><thead><tr><th>Mã</th><th>Loại</th><th>Giá</th><th>Cắt lỗ</th><th>Mục tiêu</th><th>R:R</th><th>Thắng</th></tr></thead><tbody>${BUY.slice(0, 5).map(r => {
+        const L = r.levels, E = L.exp || {};
+        return `<tr><td><a href="./#${r.symbol}"><b>${r.star ? '★ ' : ''}${r.symbol}</b></a></td><td>${r.wave === 'dai' ? 'Sóng dài' : r.wave === 'ngan' ? 'Sóng ngắn' : '–'}</td><td>${vn(L.entry)}</td><td>${vn(L.stop)}${L.long ? `<br><small class="note">dài: ${vn(L.long.stop)}</small>` : ''}</td><td>${vn(L.target)}${L.long ? '<br><small class="note">dài: bám MA50</small>' : ''}</td><td>${rr(L)}</td><td>${E.win ? Math.round(E.win) + '%' : '–'}</td></tr>`; }).join('')}</tbody></table></div>`;
+    BUY.slice(0, 3).forEach(r => sum.push([r.symbol, r.action + (r.wave === 'dai' ? ' (sóng dài)' : ''), vn(r.levels.entry), vn(r.levels.stop), vn(r.levels.target), rr(r.levels)]));
+    h += `<h3>Nên tránh / thoát hàng</h3>` + (SELL.length ? `<p>${SELL.slice(0, 8).map(r => `<a href="./#${r.symbol}">${tag(r.symbol, 't-sell')}</a>`).join(' ')}</p><p class="note">Tín hiệu giảm đã kiểm định; đang giữ thì cân nhắc thoát, chưa có thì không mua.</p>` : '<p>Không có.</p>');
+    // danh mục theo dõi: cơ bản + kỹ thuật
+    const W = F ? Object.keys(F.stocks) : [];
+    h += `<h3>Danh mục theo dõi (cơ bản + kỹ thuật)</h3><p class="note">Số liệu cơ bản nhập tay ngày ${F ? F.updated : '–'}, nguồn: ${F ? F.source : '–'}.</p>`;
+    for (const s of W) {
+      const f = F.stocks[s], r = by[s], d = await J(`data/ohlc/${s}.json`), P = d && d.info && d.info.plain;
+      const px = r ? r.price : null;
+      let act = f.stance;
+      if (f.stance === 'KHÔNG MUA') act = 'KHÔNG MUA';
+      else if (px != null && f.invalid_px && px < f.invalid_px) act = 'KHÔNG MUA (luận điểm sai)';
+      else if (px != null && f.buy_zone && px <= f.buy_zone[1] && px >= f.buy_zone[0] * 0.97) act = /BÁN/.test(r.action) ? 'CHỜ (kỹ thuật đang xấu)' : (f.stance === 'MUA TÍCH LŨY' ? 'MUA NGAY (tích luỹ, chia 3 lần)' : 'THEO DÕI (đang trong vùng mua)');
+      else if (px != null && f.buy_zone && px > f.buy_zone[1]) act = 'CHỜ ĐIỀU CHỈNH';
+      else act = 'THEO DÕI';
+      const T = f.targets;
+      h += `<div class="stk"><b class="s">${s}</b> ${r ? vn(px) : '–'} ${r ? `<small class="${r.chg >= 0 ? 'up' : 'dn'}">${k1(r.chg)}%</small>` : ''} &nbsp;${tag(act, cls(act))}
+        <ul>
+          <li><b>Kỹ thuật:</b> app báo ${r ? r.action : '–'}${P && P.mtf ? '. ' + P.mtf.slice(1, 4).map(x => x.split(';')[0]).join(' ') : ''}</li>
+          <li><b>Cơ bản:</b> P/E ${f.pe || '–'}, P/B ${f.pb || '–'}, ROE ${f.roe || '–'}, EPS ${f.eps || '–'}, cổ tức ${f.div || '–'}. ${f.value || ''}</li>
+          ${f.buy_zone ? `<li><b>Vùng mua:</b> ${vn(f.buy_zone[0])} – ${vn(f.buy_zone[1])}${f.buy_note ? '; ' + f.buy_note : ''}. <b>Luận điểm sai khi:</b> ${f.invalid}.</li>` : ''}
+          ${T ? `<li><b>Mục tiêu (phỏng đoán):</b> 3T ${k1(T['3T'])} · 6T ${k1(T['6T'])} · 12T ${k1(T['12T'])} (nghìn đồng). R:R ${f.rr || '–'}.</li>` : ''}
+          <li><b>Rủi ro:</b> ${f.risks}</li>
+        </ul></div>`;
+      sum.push([s, act, f.buy_zone ? `${k1(f.buy_zone[0])}-${k1(f.buy_zone[1])}` : '–', f.invalid_px ? '< ' + k1(f.invalid_px) : '–', T ? k1(T['12T']) + ' (12T)' : '–', f.rr || '–']);
+    }
+    $('#vn').innerHTML += h;
+    // ---------- B. BTC ----------
+    let b = '';
+    if (H4) {
+      const st = H4.state, nx = H4.next, px = H4.bars.c.at(-1), old = st.side && st.t_in < H4.track_from;
+      const age = st.side ? (Date.now() - Date.parse(st.t_in.replace(' ', 'T') + 'Z')) / 3.6e6 : 1e9;
+      const act = st.side && age < 24 && !old ? (st.side > 0 ? 'LONG' : 'SHORT') : 'WAIT';
+      b += `<h3>Giá và xu hướng</h3><p>BTCUSDT ~<b>${usd(px)}</b> (nến H4 ${H4.last_bar.slice(5, 16)} UTC, Binance). D1 ${nx.trend > 0 ? 'trên' : 'dưới'} EMA100 (${usd(nx.ema)}): chỉ được ${nx.trend > 0 ? 'LONG' : 'SHORT'}.</p>
+        <h3>Hệ H4 Binance (vốn thật, đã kiểm định)</h3><p>${tag(act, cls(act))} ${st.side ? `Đang ${st.side > 0 ? 'LONG' : 'SHORT'} từ ${st.t_in.slice(0, 16)} giá ${usd(st.entry)}, cắt lỗ ${usd(st.sl)}, thoát khi H4 đóng ${st.side > 0 ? 'dưới' : 'trên'} ${usd(st.exit_level)}.${old ? ' Lệnh có từ trước, không vào đuổi.' : ''}` : 'Không có lệnh.'}</p>
+        <p>Mốc cần canh: LONG khi H4 đóng trên <b>${usd(nx.long)}</b>${nx.trend < 0 ? ' (đang bị chặn bởi xu hướng D1)' : ''}; SHORT mới khi đóng dưới <b>${usd(nx.short)}</b>. Cắt lỗ dự kiến 2×ATR H4 ≈ ${usd(2 * nx.atr)} USD. Không có chốt lời cố định, thoát theo kênh 50 nến.</p>`;
+      sum.push(['BTC (H4 Binance)', act, st.side && !old ? usd(st.entry) : `L>${usd(nx.long)} / S<${usd(nx.short)}`, st.side ? usd(st.sl) : '2×ATR', 'thoát kênh 50', '–']);
+    }
+    if (F35) {
+      const s5 = F35.state, n5 = F35.next;
+      const act = s5 ? 'LONG (đang giữ)' : 'WAIT';
+      b += `<h3>Hệ FTMO 3-5 ngày</h3><p>${tag(act, cls(act))} ${s5 ? `Mua ${s5.t_in} UTC giá ${usd(s5.entry)}, cắt lỗ ${usd(s5.sl)}, chốt lời ${usd(s5.tp)}, đóng lúc ${s5.due} UTC.` : `Mua khi nến ngày đóng trên ${usd(n5.trigger)} (SMA50 ${usd(n5.sma50)}, SMA200 ${usd(n5.sma200)}, đỉnh 5 ngày ${usd(n5.high5)}). Hiện ${usd(n5.close)}.`}</p>`;
+      sum.push(['BTC (FTMO 3-5 ngày)', act, s5 ? usd(s5.entry) : '> ' + usd(n5.trigger), s5 ? usd(s5.sl) : '1,5×ATR', s5 ? usd(s5.tp) : '3R', '3']);
+    }
+    b += `<p class="note">Không đưa kịch bản LONG/SHORT trong ngày (15M-1H): đã kiểm 4.032 cách trên dữ liệu phái sinh Binance, không cách nào có lãi sau phí. Funding, OI, ETF chưa có nguồn tự động.</p>`;
+    $('#btc').innerHTML += b;
+    // ---------- C. bảng tổng hợp ----------
+    $('#sum').innerHTML = `<h2>Bảng tổng hợp</h2><div class="tscroll"><table><thead><tr><th>Tài sản</th><th>Hành động</th><th>Vào</th><th>Cắt lỗ</th><th>Mục tiêu</th><th>R:R</th></tr></thead><tbody>${sum.map(x => `<tr><td><b>${x[0]}</b></td><td>${tag(x[1].split(' (')[0], cls(x[1]))}</td><td>${x[2]}</td><td>${x[3]}</td><td>${x[4]}</td><td>${x[5]}</td></tr>`).join('')}</tbody></table></div><p class="note">Giá cổ phiếu bằng đồng (vùng mua danh mục theo dõi bằng nghìn đồng). BTC bằng USD.</p>`;
+    // ---------- D. hiệu suất ----------
+    let p = '';
+    const PR = (M.perf && M.perf.rows) || [];
+    if (PR.length) p += `<h3>Tín hiệu mua cổ phiếu theo tháng (lệnh giả định theo quy tắc app)</h3><div class="tscroll"><table><thead><tr><th>Tháng</th><th>Lệnh</th><th>Thắng</th><th>Lãi TB</th></tr></thead><tbody>${PR.slice(-6).map(x => `<tr><td>${x.month}</td><td>${x.n}</td><td>${k1(x.win)}%</td><td class="${x.avg >= 0 ? 'up' : 'dn'}">${k1(x.avg)}%</td></tr>`).join('')}</tbody></table></div><p class="note">Đây là các tháng trước khi có bộ lọc lệnh thua (14/12/2026); từ nay số liệu mới sẽ phản ánh bộ lọc.</p>`;
+    if (SD) { const c = SD.closed || []; p += `<h3>Lệnh sóng dài</h3><p>Đang theo dõi ${Object.keys(SD.open || {}).length} lệnh. Đã đóng ${c.length} lệnh${c.length ? `: thắng ${c.filter(x => x.ret > 0).length}, lãi TB ${k1((c.reduce((a, x) => a + x.ret, 0) / c.length).toFixed(1))}%` : ''}.</p>`; }
+    if (H4 && H4.trades.length) { const t = H4.trades, w = t.filter(x => x.R > 0).length, sR = t.reduce((a, x) => a + x.R, 0);
+      p += `<h3>Hệ BTC H4 (${t.length} lệnh gần nhất theo quy tắc)</h3><p>Thắng ${w}/${t.length} (${Math.round(w / t.length * 100)}%), tổng ${k1(sR.toFixed(1))}R, TB ${k1((sR / t.length).toFixed(2))}R/lệnh (chưa trừ phí, funding).</p>`; }
+    $('#perf').innerHTML += p || '<p>Chưa có dữ liệu.</p>';
+  }).catch(e => { $('#sum').innerHTML = '<h2>Chưa có dữ liệu</h2><p>' + e + '</p>'; });
+})();
+</script>
+</body>
+</html>
