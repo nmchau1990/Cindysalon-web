@@ -43,7 +43,7 @@ def do_listing():
     except Exception as e:
         log["delisted_err"] = repr(e)
     a.to_csv("data/listing.csv", index=False)
-    return a.groupby(["status", "floor"]).size().to_dict()
+    return {f"{k[0]}_{k[1]}": int(v) for k, v in a.groupby(["status", "floor"]).size().items()}
 safe("listing", do_listing)
 
 # ---- phái sinh (làm trước, nhỏ)
