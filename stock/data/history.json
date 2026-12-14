@@ -175,5 +175,18 @@
 "target": 69.6284,
 "logged": "2026-12-14 14:14",
 "now": 0.0
+},
+{
+"symbol": "NTL",
+"date": "2026-12-14",
+"price": 11.6,
+"action": "THEO DÕI BÁN",
+"patterns": [
+"hs",
+"tri_dn"
+],
+"stop": 12.1647,
+"target": 10.4706,
+"logged": "2026-12-14 15:35"
 }
 ]
