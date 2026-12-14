@@ -1,0 +1,21 @@
+[
+{
+"symbol": "KITE",
+"date": "2026-12-13",
+"price": 0.0718,
+"action": "THEO DÕI BÁN",
+"patterns": [
+"bear_engulf",
+"breakdown55"
+]
+},
+{
+"symbol": "MOVR",
+"date": "2026-12-13",
+"price": 0.284,
+"action": "THEO DÕI BÁN",
+"patterns": [
+"breakdown55"
+]
+}
+]
