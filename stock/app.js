@@ -67,7 +67,7 @@
     const sells = DATA.rows.filter(r => SELL.includes(r.action)).sort((a, b) => rank(SELL, a) - rank(SELL, b) || a.score - b.score).slice(0, 15);
     const el = $('#top');
     const win = r => r.levels && r.levels.exp ? Math.round(r.levels.exp.win) + '% thắng' : '';
-    const lab = r => /THEO DÕI/.test(r.action) ? '◐ tham khảo' : (r.levels && r.levels.rule ? 'thời điểm TT · ' : '') + win(r);
+    const lab = r => /THEO DÕI/.test(r.action) ? '◐ tham khảo' : (r.wave === 'dai' ? 'sóng dài · ' : r.wave === 'ngan' ? 'sóng ngắn · ' : '') + (r.levels && r.levels.rule ? 'thời điểm TT · ' : '') + win(r);
     const chips = arr => arr.map(r => `<span class="chip ${SELL.includes(r.action) ? 's' : ''}${r.star ? ' star' : ''}" data-s="${r.symbol}">${r.star ? '★ ' : ''}${r.symbol}<small>${lab(r)}</small></span>`).join('');
     const M = DATA.meta.market;
     el.className = 'top';
@@ -75,7 +75,7 @@
       + '<b class="h">Ưu tiên mua</b>' + (top.length ? chips(top) : '<span class="muted" style="font-size:13px"> chưa có mã nào đủ điều kiện.</span>')
       + '<br><b class="h" style="color:#ff7b83">' + (COIN ? 'Ưu tiên bán khống' : 'Ưu tiên bán / thoát hàng') + '</b>'
       + (sells.length ? chips(sells) : `<span class="muted" style="font-size:13px"> chưa có ${COIN ? 'coin' : 'mã'} nào có tín hiệu bán.</span>`)
-      + `<br><small class="muted">★ = thắng từ 70% trở lên trong kiểm định. Số % = tỷ lệ thắng quá khứ sau phí. ◐ = ứng viên, chỉ tham khảo.${COIN ? '' : ' Cổ phiếu VN không bán khống được: bán = thoát hàng.'}</small>`;
+      + `<br><small class="muted">★ = thắng từ 70% trở lên trong kiểm định. Số % = tỷ lệ thắng quá khứ sau phí (kế hoạch sóng ngắn). Sóng dài: khoảng 4/10 lệnh đạt +20%, giữ tới khi đóng dưới MA50. ◐ = ứng viên, chỉ tham khảo.${COIN ? '' : ' Cổ phiếu VN không bán khống được: bán = thoát hàng.'}</small>`;
     el.querySelectorAll('.chip').forEach(c => c.onclick = () => { setTab('all'); render(); show(c.dataset.s); });
   }
 
@@ -94,13 +94,13 @@
   function renderList() {
     parkDetail();
     const all = rowsFor(), CAP = 200, rows = all.slice(0, CAP);
-    const empty = { tiem_nang: 'Hôm nay không có mã nào đạt điều kiện mua thuận xu hướng. Không có tín hiệu cũng là tín hiệu: đứng ngoài.', dao_chieu: 'Không có mô hình đảo chiều nào trong 5 phiên gần nhất.', co_tuc: 'Không có mã nào GDKHQ cổ tức trong 45 ngày tới.' };
+    const empty = { tiem_nang: 'Hôm nay không có mã nào đạt điều kiện mua thuận xu hướng. Không có tín hiệu cũng là tín hiệu: đứng ngoài.', dao_chieu: 'Không có mô hình đảo chiều nào trong 5 phiên gần nhất.', co_tuc: 'Không có mã nào GDKHQ cổ tức trong 45 ngày tới.', song_dai: 'Hôm nay không có mã nào đủ điều kiện ăn sóng dài (khung tuần lên, trên đầu thoáng).' };
     $('#list').innerHTML = rows.length ? rows.map(r => {
       const tr = TREND[r.trend];
       const tags = r.patterns.map(p => `<span class="tag ${p.valid || p.cand ? (p.dir > 0 ? 'b' : 's') : ''}" title="${p.valid ? 'Đã kiểm định có edge' : p.cand ? 'Ứng viên: edge dương ổn định nhưng mỏng' : 'Không có edge thống kê, chỉ tham khảo'}">${p.valid ? '✓ ' : p.cand ? '◐ ' : ''}${p.name.split(' (')[0]}</span>`).join('')
         + (r.dividends.length ? `<span class="tag">Cổ tức: còn ${r.dividends[0].days} ngày</span>` : '');
       return `<div class="card ${sel === r.symbol ? 'sel' : ''}" data-s="${r.symbol}">
-        <div class="row"><span class="sym">${r.symbol}<small>${r.exchange || ''}</small></span>
+        <div class="row"><span class="sym">${r.symbol}<small>${r.exchange || ''}</small>${r.wave ? `<small class="wv ${r.wave}">${r.wave === 'dai' ? 'SÓNG DÀI' : 'SÓNG NGẮN'}</small>` : ''}</span>
         <span class="px">${fmtPx(r.price)}</span><span class="chg ${r.chg >= 0 ? 'up' : 'down'}">${pct(r.chg, 1)}</span>
         <span class="act ${actCls(r.action)}" ${r.action==='NẮM GIỮ'?'title="Lệnh giả định theo tín hiệu cũ của app, không phải danh mục thật"':''}>${r.star?'★ ':''}${r.action==='NẮM GIỮ'?'NẮM GIỮ*':r.action}</span></div>
         <div class="sub"><span>Xu hướng <span class="${tr[1]}">${tr[0]}</span> · RSI ${r.rsi == null ? '–' : r.rsi.toFixed(0)}</span>${tags}</div></div>`;
@@ -174,7 +174,7 @@
       const P = d.info && d.info.plain;
       if (P) $('#plain').innerHTML = `<div class="pv"><span class="act ${actCls(P.verdict)}">${P.verdict === 'NẮM GIỮ' ? 'NẮM GIỮ (giả định)' : P.verdict}</span></div>
         <div class="pb"><b>Vì sao</b><ul>${P.why.map(x => `<li>${x}</li>`).join('')}</ul></div>
-        ${P.plan ? `<div class="pb"><b>Kế hoạch</b><p>${P.plan}</p></div>` : ''}
+        ${P.plan ? `<div class="pb"><b>Kế hoạch</b><p>${P.plan}</p>${P.plan_long ? `<p style="margin-top:6px">${P.plan_long}</p>` : ''}</div>` : ''}
         ${P.odds ? `<div class="pb"><b>Khả năng đúng</b><p>${P.odds}</p></div>` : ''}
         <div class="pb"><b>Rủi ro chính</b><p>${P.risk}</p></div>
         ${P.mtf ? `<div class="pb"><b>Khung lớn → nhỏ</b><ul>${P.mtf.map(x => `<li>${x}</li>`).join('')}</ul></div>` : ''}`;

@@ -684,9 +684,30 @@ def decide(sym: str, df: pd.DataFrame, stats: dict, divs: list[dict], today, mar
     if MT:
         plain["mtf"] = mtf_lines(MT, vnd, float(df.low.tail(10).min()))
 
+    # SÓNG NGẮN / SÓNG DÀI (sếp 14/12/2026: sóng dài = mục tiêu +20%; fable-research/SONG_20.md)
+    wave = None
+    if not crypto and action.startswith("MUA"):
+        sma50 = float(df.close.tail(50).mean())
+        szz = (MT or {}).get("supply") or {}
+        long_ok = bool(MT.get("w_up") and szz.get("pct", 100) < 25 and MT.get("oh", 100) < 10 and c > sma50)
+        wave = "dai" if long_ok else "ngan"
+        if plain.get("plan"):
+            plain["plan"] = "SÓNG NGẮN (giữ 2-3 tuần): " + plain["plan"]
+        if long_ok:
+            st8 = c * 0.92
+            levels["long"] = {"stop": _sig(st8), "ma50": _sig(sma50)}
+            plain["plan_long"] = (f"SÓNG DÀI (giữ 1-3 tháng, nhắm +20% trở lên): mua quanh {vnd(c)}, cắt lỗ 8% ở {vnd(st8)}, KHÔNG chốt lời cố định, "
+                                  f"giữ tới khi giá đóng cửa dưới MA50 (hiện {vnd(sma50)}) thì bán. Mã đủ điều kiện vì khung tuần đang lên và trên đầu thoáng. "
+                                  "Lịch sử: cứ 10 lệnh thì khoảng 4 lệnh đạt +20%, 6 lệnh thua (lỗ nhỏ); lãi chủ yếu đến từ vài lệnh chạy rất xa.")
+        else:
+            why_n = [x for x, ok in (("khung tuần chưa lên", MT.get("w_up")), ("còn vùng cản tuần dày", szz.get("pct", 100) < 25),
+                                      ("có cản cứng gần", MT.get("oh", 100) < 10), ("giá dưới MA50", c > sma50)) if not ok]
+            plain["plan_long"] = "Không hợp ăn sóng dài: " + ", ".join(why_n) + ". Chỉ đánh sóng ngắn."
     cats = []
     if action.startswith("MUA") or action in ("THEO DÕI MUA", "KHUYẾN NGHỊ MUA"):
         cats.append("tiem_nang")
+    if wave == "dai":
+        cats.append("song_dai")
     if rev5:
         cats.append("dao_chieu")
     if upcoming:
@@ -699,7 +720,7 @@ def decide(sym: str, df: pd.DataFrame, stats: dict, divs: list[dict], today, mar
             "value20": round(val20, 1), "ret63": round(ret63 * 100, 1), "action": action, "score": score,
             "patterns": [{"k": k, "name": PATTERNS[k][0], "dir": PATTERNS[k][1], "valid": bool(stats.get(k, {}).get("valid")), "cand": bool(stats.get(k, {}).get("candidate"))} for k in fresh],
             "reversal5": rev5, "reasons": reasons, "levels": levels, "dividends": upcoming, "cats": cats,
-            "trades": trades, "forming": forming_now, "phist": symbol_history(df, stats), "plain": plain, "star": bool(star), "supply": MT.get("supply") if MT else None,
+            "trades": trades, "forming": forming_now, "phist": symbol_history(df, stats), "plain": plain, "star": bool(star), "wave": wave, "supply": MT.get("supply") if MT else None,
             "years": round((df.time.iloc[-1] - df.time.iloc[0]).days / 365.25, 1)}
 
 
