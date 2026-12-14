@@ -721,6 +721,7 @@ def decide(sym: str, df: pd.DataFrame, stats: dict, divs: list[dict], today, mar
             "patterns": [{"k": k, "name": PATTERNS[k][0], "dir": PATTERNS[k][1], "valid": bool(stats.get(k, {}).get("valid")), "cand": bool(stats.get(k, {}).get("candidate"))} for k in fresh],
             "reversal5": rev5, "reasons": reasons, "levels": levels, "dividends": upcoming, "cats": cats,
             "trades": trades, "forming": forming_now, "phist": symbol_history(df, stats), "plain": plain, "star": bool(star), "wave": wave, "supply": MT.get("supply") if MT else None,
+            "tl": MT.get("tl") if MT else None,
             "years": round((df.time.iloc[-1] - df.time.iloc[0]).days / 365.25, 1)}
 
 
@@ -842,6 +843,42 @@ def weekly_downtrend(df: pd.DataFrame, i: int) -> float | None:
     return float(line) if c < line else None
 
 
+def chart_trendlines(df: pd.DataFrame, k: int = 4) -> list[dict]:
+    """Trendline khung tuần để VẼ lên chart ngày: nối 2 đỉnh tuần gần nhất (đỉnh sau thấp hơn = đường giảm)
+    và 2 đáy tuần gần nhất (đáy sau cao hơn = đường tăng), kéo dài tới phiên cuối.
+    Điểm đặt đúng phiên có đỉnh/đáy, đường thẳng theo số phiên (khớp trục chart)."""
+    d = df.reset_index(drop=True)
+    wid = d.time.dt.to_period("W-FRI")
+    cur = wid.iloc[-1]
+    out = []
+    for kind, col in (("dn", "high"), ("up", "low")):
+        g = d[wid < cur].groupby(wid[wid < cur])[col]
+        idx = (g.idxmax() if kind == "dn" else g.idxmin()).values
+        v = d[col].values[idx]
+        if len(v) < 20:
+            continue
+        if kind == "dn":
+            piv = [j for j in range(k, len(v) - k) if v[j] == v[j - k: j + k + 1].max()]
+        else:
+            piv = [j for j in range(k, len(v) - k) if v[j] == v[j - k: j + k + 1].min()]
+        if len(piv) < 2:
+            continue
+        j1, j2 = piv[-2], piv[-1]
+        if (kind == "dn" and v[j2] >= v[j1]) or (kind == "up" and v[j2] <= v[j1]):
+            continue
+        a, b, n = int(idx[j1]), int(idx[j2]), len(d) - 1
+        slope = (v[j2] - v[j1]) / (b - a)
+        end = float(v[j2] + slope * (n - b))
+        if end <= 0:
+            continue
+        c = float(d.close.iloc[-1])
+        out.append({"kind": kind, "pts": [[d.time.iloc[a].strftime("%Y-%m-%d"), _sig(float(v[j1]))],
+                                          [d.time.iloc[b].strftime("%Y-%m-%d"), _sig(float(v[j2]))],
+                                          [d.time.iloc[n].strftime("%Y-%m-%d"), _sig(end)]],
+                    "now": _sig(end), "above": bool(c > end)})
+    return out
+
+
 def buy_blocks(df: pd.DataFrame, i: int) -> list[str]:
     """Điều kiện 8 và 9: áp cho MỌI tín hiệu mua."""
     fail = []
@@ -907,6 +944,10 @@ def mtf(df: pd.DataFrame) -> dict:
     wkc = wk[wk.index.to_period("W-FRI") < cur_w]
     n = len(df) - 1
     out = {"price": c, "supply": supply_zone(df), "oh": overhead_daily(df, n), "chop": chop_zone(df, n), "dtl": weekly_downtrend(df, n)}
+    try:
+        out["tl"] = chart_trendlines(df)
+    except Exception:
+        out["tl"] = []
     ma10 = moc.close.rolling(10).mean()
     if len(moc) >= 13 and np.isfinite(ma10.iloc[-1]):
         out["m_up"] = bool(moc.close.iloc[-1] > ma10.iloc[-1] and ma10.iloc[-1] > ma10.iloc[-4])
