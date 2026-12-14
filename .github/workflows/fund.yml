@@ -1,0 +1,34 @@
+name: Số liệu cơ bản (chạy tay)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: stock-scan
+  cancel-in-progress: false
+
+jobs:
+  fund:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pandas numpy requests
+      - working-directory: stock-scanner
+        env:
+          STOCK_OUT: ${{ github.workspace }}/stock/data
+        run: python fund.py
+      - run: |
+          git config user.name "stock-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add stock/data/fundamentals.json stock/data/fund_all.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Cập nhật số liệu cơ bản $(date -u +%Y-%m-%d)"
+          git pull --rebase -X theirs
+          git push
