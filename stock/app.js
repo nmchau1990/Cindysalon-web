@@ -232,6 +232,7 @@
         cs.createPriceLine({ price: Z.s_hi, color: '#2dd4bf', lineStyle: 1, lineWidth: 2, title: `Vùng hỗ trợ ${Z.s_pct >= 25 ? 'dày' : 'mỏng'}` });
         cs.createPriceLine({ price: Z.s_lo, color: '#2dd4bf', lineStyle: 1, lineWidth: 2, title: '' });
       }
+      if (!d.weekly) drawTL(r.tl);
       if (!d.weekly) { if (rich) { drawGeo(d, good); drawForming(cs, d); } drawZones(cs, d, sym, rich ? mk : []); }
       chart.timeScale().setVisibleLogicalRange({ from: d.weekly ? 0 : d.t.length - (MOBILE() ? 70 : 130), to: d.t.length + 3 });
     }
@@ -266,6 +267,15 @@
     });
     mk.sort((p, q) => p.time < q.time ? -1 : p.time > q.time ? 1 : 0);
     cs.setMarkers(mk);
+  }
+  // trendline khung tuần: đỏ = đường giảm nối 2 đỉnh thấp dần, xanh = đường tăng nối 2 đáy cao dần
+  function drawTL(tl) {
+    (tl || []).forEach(x => {
+      const col = x.kind === 'dn' ? '#f6465d' : '#0ecb81';
+      const s = chart.addLineSeries({ color: col, lineWidth: 2, lineStyle: 0, lastValueVisible: true, priceLineVisible: false, crosshairMarkerVisible: false,
+        title: x.kind === 'dn' ? 'TL giảm' : 'TL tăng' });
+      s.setData(x.pts.map(([t, v]) => ({ time: t, value: v })));
+    });
   }
   // vẽ mô hình giá (vai đầu vai, tam giác, nêm, chữ nhật): đường nối đỉnh/đáy, viền cổ, trendline
   function drawGeo(d, good) {
