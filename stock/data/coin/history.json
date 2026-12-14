@@ -90,5 +90,18 @@
 "target": 0.0619739,
 "logged": "2026-12-14 14:15",
 "now": 0.0
+},
+{
+"symbol": "AVGOB",
+"date": "2026-12-13",
+"price": 354.07,
+"action": "THEO DÕI MUA",
+"patterns": [
+"three_outside_up"
+],
+"stop": 304.09,
+"target": 454.031,
+"logged": "2026-12-14 16:20",
+"now": 0.0
 }
 ]

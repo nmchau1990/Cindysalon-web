@@ -188,5 +188,238 @@
 "stop": 12.1647,
 "target": 10.4706,
 "logged": "2026-12-14 15:35"
+},
+{
+"symbol": "VGR",
+"date": "2026-12-14",
+"price": 162.0,
+"action": "MUA KHI ĐIỀU CHỈNH",
+"patterns": [
+"rsi_bear_div",
+"flag_bull"
+],
+"stop": 151.362,
+"target": 183.277,
+"logged": "2026-12-14 16:19",
+"now": 0.0
+},
+{
+"symbol": "L14",
+"date": "2026-12-14",
+"price": 16.6,
+"action": "THEO DÕI MUA",
+"patterns": [
+"gap_up"
+],
+"stop": 14.0177,
+"target": 21.7646,
+"logged": "2026-12-14 16:19",
+"now": 0.0
+},
+{
+"symbol": "VIW",
+"date": "2026-12-14",
+"price": 18.2,
+"action": "THEO DÕI MUA",
+"patterns": [
+"gap_up"
+],
+"stop": 15.2769,
+"target": 24.0463,
+"logged": "2026-12-14 16:19",
+"now": 0.0
+},
+{
+"symbol": "PGS",
+"date": "2026-12-01",
+"price": 72.0,
+"action": "BÁN / TRÁNH MUA",
+"patterns": [
+"rect_dn",
+"triple_top"
+],
+"stop": 81.9966,
+"target": 52.0067,
+"logged": "2026-12-14 16:19"
+},
+{
+"symbol": "ICF",
+"date": "2026-12-14",
+"price": 1.4,
+"action": "BÁN / TRÁNH MUA",
+"patterns": [
+"triple_top"
+],
+"stop": 1.62832,
+"target": 0.943351,
+"logged": "2026-12-14 16:19"
+},
+{
+"symbol": "VPD",
+"date": "2026-12-11",
+"price": 19.15,
+"action": "BÁN / TRÁNH MUA",
+"patterns": [
+"breakdown55",
+"triple_top"
+],
+"stop": 19.8592,
+"target": 17.7316,
+"logged": "2026-12-14 16:19"
+},
+{
+"symbol": "QNC",
+"date": "2026-12-04",
+"price": 5.4,
+"action": "BÁN / TRÁNH MUA",
+"patterns": [
+"breakdown55",
+"triple_top",
+"gap_dn"
+],
+"stop": 6.69575,
+"target": 2.80851,
+"logged": "2026-12-14 16:19"
+},
+{
+"symbol": "SSC",
+"date": "2026-12-10",
+"price": 19.9,
+"action": "BÁN / TRÁNH MUA",
+"patterns": [
+"triple_top"
+],
+"stop": 20.4387,
+"target": 18.8226,
+"logged": "2026-12-14 16:19"
+},
+{
+"symbol": "ONE",
+"date": "2026-12-14",
+"price": 9.1,
+"action": "BÁN / TRÁNH MUA",
+"patterns": [
+"triple_top"
+],
+"stop": 10.231,
+"target": 6.83796,
+"logged": "2026-12-14 16:19"
+},
+{
+"symbol": "PGN",
+"date": "2026-12-14",
+"price": 5.4,
+"action": "BÁN / TRÁNH MUA",
+"patterns": [
+"hammer",
+"triple_top"
+],
+"stop": 5.91307,
+"target": 4.37386,
+"logged": "2026-12-14 16:19"
+},
+{
+"symbol": "LCG",
+"date": "2026-12-14",
+"price": 5.7,
+"action": "THEO DÕI BÁN",
+"patterns": [
+"breakdown55",
+"flag_bear",
+"cup_handle_inv"
+],
+"stop": 5.92805,
+"target": 5.24389,
+"logged": "2026-12-14 16:19"
+},
+{
+"symbol": "SBV",
+"date": "2026-12-14",
+"price": 5.19,
+"action": "BÁN / TRÁNH MUA",
+"patterns": [
+"triple_top"
+],
+"stop": 5.71552,
+"target": 4.13896,
+"logged": "2026-12-14 16:19"
+},
+{
+"symbol": "CCS",
+"date": "2026-12-14",
+"price": 5.1,
+"action": "BÁN / TRÁNH MUA",
+"patterns": [
+"triple_top"
+],
+"stop": 5.95326,
+"target": 3.39347,
+"logged": "2026-12-14 16:19"
+},
+{
+"symbol": "VHL",
+"date": "2026-12-11",
+"price": 8.5,
+"action": "BÁN / TRÁNH MUA",
+"patterns": [
+"rect_dn",
+"triple_top"
+],
+"stop": 9.50435,
+"target": 6.49131,
+"logged": "2026-12-14 16:19"
+},
+{
+"symbol": "THB",
+"date": "2026-12-10",
+"price": 7.1,
+"action": "BÁN / TRÁNH MUA",
+"patterns": [
+"breakdown55",
+"rect_dn",
+"triple_top",
+"gap_dn"
+],
+"stop": 7.67374,
+"target": 5.95252,
+"logged": "2026-12-14 16:19"
+},
+{
+"symbol": "DCR",
+"date": "2026-12-14",
+"price": 2.5,
+"action": "BÁN / TRÁNH MUA",
+"patterns": [
+"triple_top",
+"gap_dn"
+],
+"stop": 3.18456,
+"target": 1.13087,
+"logged": "2026-12-14 16:19"
+},
+{
+"symbol": "STC",
+"date": "2026-12-09",
+"price": 10.2,
+"action": "BÁN / TRÁNH MUA",
+"patterns": [
+"rect_dn",
+"triple_top"
+],
+"stop": 11.0252,
+"target": 8.54967,
+"logged": "2026-12-14 16:19"
+},
+{
+"symbol": "PXM",
+"date": "2026-12-11",
+"price": 0.3,
+"action": "BÁN / TRÁNH MUA",
+"patterns": [
+"triple_top"
+],
+"stop": 0.42983,
+"target": 0.0403394,
+"logged": "2026-12-14 16:19"
 }
 ]
