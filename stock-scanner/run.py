@@ -124,8 +124,9 @@ def main():
         d = S.decide(s, df, stats, dv, today)
         d.update(exchange=ex, tv=f"{ex}:{s}", watch=s in WATCH, core=s in core_set)
         cp = S.chart_payload(df)
-        cp["info"] = {k: d[k] for k in ("reasons", "levels", "dividends", "trades")}
-        d.pop("trades", None)
+        cp["info"] = {k: d[k] for k in ("reasons", "levels", "dividends", "trades", "phist", "years")}
+        for k_ in ("trades", "phist", "forming"):
+            d.pop(k_, None)
         (OUT / "ohlc" / f"{s}.json").write_text(S.jdumps(cp, separators=(",", ":")), encoding="utf-8")
         closes[s] = df.set_index("time")[["open", "high", "low", "close"]].tail(80)
         d["reasons"] = []  # bài phân tích đầy đủ nằm trong ohlc/{mã}.json cho file danh sách nhẹ

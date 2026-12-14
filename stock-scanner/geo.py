@@ -98,7 +98,8 @@ def detect(df: pd.DataFrame):
             if a[2] == -1 and e[2] == -1 and e[0] - a[0] <= MAX_SPAN:
                 ls, h1, hd, h2, rs = a, b, cc, d, e
                 tol = 0.6 * max(ls[1], rs[1]) * 0.0 + 1.5 * atr[t]
-                if hd[1] < ls[1] and hd[1] < rs[1] and abs(ls[1] - rs[1]) <= tol and min(ls[1], rs[1]) - hd[1] >= 0.8 * atr[t]:
+                if hd[1] < ls[1] and hd[1] < rs[1] and abs(ls[1] - rs[1]) <= tol and min(ls[1], rs[1]) - hd[1] >= 0.8 * atr[t] \
+                        and max(ls[1], rs[1]) < min(h1[1], h2[1]) and abs(h1[1] - h2[1]) <= 0.5 * (min(h1[1], h2[1]) - hd[1]):
                     neck, _ = _line((h1[0], h1[1]), (h2[0], h2[1]))
                     if c[t] > neck(t) and c[t - 1] <= neck(t - 1):
                         height = neck(hd[0]) - hd[1]
@@ -107,7 +108,8 @@ def detect(df: pd.DataFrame):
             if a[2] == 1 and e[2] == 1 and e[0] - a[0] <= MAX_SPAN:
                 ls, l1, hd, l2, rs = a, b, cc, d, e
                 tol = 1.5 * atr[t]
-                if hd[1] > ls[1] and hd[1] > rs[1] and abs(ls[1] - rs[1]) <= tol and hd[1] - max(ls[1], rs[1]) >= 0.8 * atr[t]:
+                if hd[1] > ls[1] and hd[1] > rs[1] and abs(ls[1] - rs[1]) <= tol and hd[1] - max(ls[1], rs[1]) >= 0.8 * atr[t] \
+                        and min(ls[1], rs[1]) > max(l1[1], l2[1]) and abs(l1[1] - l2[1]) <= 0.5 * (hd[1] - max(l1[1], l2[1])):
                     neck, _ = _line((l1[0], l1[1]), (l2[0], l2[1]))
                     if c[t] < neck(t) and c[t - 1] >= neck(t - 1):
                         height = hd[1] - neck(hd[0])
@@ -164,3 +166,127 @@ def structure(df: pd.DataFrame) -> tuple[int, str]:
     if hi[1] < hi[0] and lo[1] < lo[0]:
         return -1, "đỉnh sau thấp hơn đỉnh trước, đáy sau thấp hơn đáy trước (downtrend)"
     return 0, "đỉnh/đáy không cùng chiều (sideway / tích lũy)"
+
+
+# ---------------------------------------------------------------------------
+# Mô hình ĐANG HÌNH THÀNH (chưa phá vỡ): dự kiến phần còn lại + mức kích hoạt
+# ---------------------------------------------------------------------------
+FORM_NAME = {
+    "ihs": "Vai đầu vai ngược đang hình thành (đang làm vai phải)",
+    "hs": "Vai đầu vai đang hình thành (đang làm vai phải)",
+    "db": "Hai đáy đang hình thành",
+    "dt": "Hai đỉnh đang hình thành",
+    "tri": "Tam giác đang co hẹp",
+    "wedge_fall": "Nêm giảm đang hình thành",
+    "wedge_rise": "Nêm tăng đang hình thành",
+    "rect": "Đi ngang trong biên độ (chữ nhật)",
+}
+# mô hình đang hình thành -> các tín hiệu phá vỡ coi là "hoàn thành" (đúng hướng kỳ vọng / ngược hướng)
+FORM_DONE = {"ihs": (["ihs"], []), "hs": (["hs"], []), "db": (["double_bottom"], []), "dt": (["double_top"], []),
+             "tri": (["tri_up"], ["tri_dn"]), "wedge_fall": (["wedge_fall"], []), "wedge_rise": (["wedge_rise"], []),
+             "rect": (["rect_up"], ["rect_dn"])}
+FORM_DIR = {"ihs": 1, "hs": -1, "db": 1, "dt": -1, "tri": 0, "wedge_fall": 1, "wedge_rise": -1, "rect": 0}
+
+
+def _forming_at(piv, t, h, l, c, atr):
+    out = []
+    if len(piv) < 3 or not np.isfinite(atr) or atr <= 0:
+        return out
+    a = atr
+    c = float(c[t])
+    # vai đầu vai ngược: L(vai trái) H L(đầu) H, giá đang hồi xuống làm vai phải, chưa vượt viền cổ
+    if len(piv) >= 4:
+        ls, h1, hd, h2 = piv[-4:]
+        if ls[2] == -1 and hd[2] == -1 and hd[1] < ls[1] - 0.8 * a and h2[0] - ls[0] <= MAX_SPAN and t - h2[0] <= MAX_AGE \
+                and ls[1] < min(h1[1], h2[1]) and abs(h1[1] - h2[1]) <= 0.5 * (min(h1[1], h2[1]) - hd[1]):
+            neck, _ = _line((h1[0], h1[1]), (h2[0], h2[1]))
+            if hd[1] < c < neck(t) and l[h2[0]:t + 1].min() > hd[1]:
+                rs_i = t + max(3, (h2[0] - h1[0]) // 2)
+                out.append({"k": "ihs", "dir": 1, "trigger": neck(t), "stop": min(ls[1], l[h2[0]:t + 1].min()) - 0.2 * a,
+                            "target": neck(t) + (neck(hd[0]) - hd[1]), "anchor": h2[0],
+                            "lines": [[(ls[0], ls[1]), (h1[0], h1[1]), (hd[0], hd[1]), (h2[0], h2[1]), (t, c)],
+                                      [(h1[0], neck(h1[0])), (t, neck(t))]],
+                            "proj": [[(t, c), (rs_i, ls[1]), (rs_i + 5, neck(rs_i + 5))], [(t, neck(t)), (rs_i + 5, neck(rs_i + 5))]]})
+        if ls[2] == 1 and hd[2] == 1 and hd[1] > ls[1] + 0.8 * a and h2[0] - ls[0] <= MAX_SPAN and t - h2[0] <= MAX_AGE \
+                and ls[1] > max(h1[1], h2[1]) and abs(h1[1] - h2[1]) <= 0.5 * (hd[1] - max(h1[1], h2[1])):
+            neck, _ = _line((h1[0], h1[1]), (h2[0], h2[1]))
+            if neck(t) < c < hd[1] and h[h2[0]:t + 1].max() < hd[1]:
+                rs_i = t + max(3, (h2[0] - h1[0]) // 2)
+                out.append({"k": "hs", "dir": -1, "trigger": neck(t), "stop": max(ls[1], h[h2[0]:t + 1].max()) + 0.2 * a,
+                            "target": neck(t) - (hd[1] - neck(hd[0])), "anchor": h2[0],
+                            "lines": [[(ls[0], ls[1]), (h1[0], h1[1]), (hd[0], hd[1]), (h2[0], h2[1]), (t, c)],
+                                      [(h1[0], neck(h1[0])), (t, neck(t))]],
+                            "proj": [[(t, c), (rs_i, ls[1]), (rs_i + 5, neck(rs_i + 5))], [(t, neck(t)), (rs_i + 5, neck(rs_i + 5))]]})
+    # hai đáy / hai đỉnh: đáy1 - đỉnh giữa, giá quay về gần đáy1
+    L1, M = piv[-2], piv[-1]
+    if L1[2] == -1 and M[2] == 1 and M[1] - L1[1] >= 2 * a and t - L1[0] <= 60 and abs(c - L1[1]) <= 1.0 * a and c < M[1]:
+        out.append({"k": "db", "dir": 1, "trigger": M[1], "stop": L1[1] - 0.5 * a, "target": M[1] + (M[1] - L1[1]), "anchor": M[0],
+                    "lines": [[(L1[0], L1[1]), (M[0], M[1]), (t, c)], [(M[0], M[1]), (t, M[1])]],
+                    "proj": [[(t, c), (t + 6, M[1])]]})
+    if L1[2] == 1 and M[2] == -1 and L1[1] - M[1] >= 2 * a and t - L1[0] <= 60 and abs(c - L1[1]) <= 1.0 * a and c > M[1]:
+        out.append({"k": "dt", "dir": -1, "trigger": M[1], "stop": L1[1] + 0.5 * a, "target": M[1] - (L1[1] - M[1]), "anchor": M[0],
+                    "lines": [[(L1[0], L1[1]), (M[0], M[1]), (t, c)], [(M[0], M[1]), (t, M[1])]],
+                    "proj": [[(t, c), (t + 6, M[1])]]})
+    # tam giác / nêm / chữ nhật: giá vẫn nằm trong hai đường
+    hi = [p for p in piv[-6:] if p[2] == 1]
+    lo = [p for p in piv[-6:] if p[2] == -1]
+    if len(hi) >= 2 and len(lo) >= 2:
+        H1, H2, L1_, L2 = hi[-2], hi[-1], lo[-2], lo[-1]
+        start = min(H1[0], L1_[0])
+        if 15 <= t - start <= MAX_SPAN and t - max(H2[0], L2[0]) <= MAX_AGE:
+            up, su = _line((H1[0], H1[1]), (H2[0], H2[1]))
+            dn, sd = _line((L1_[0], L1_[1]), (L2[0], L2[1]))
+            w0, w1 = up(start) - dn(start), up(t) - dn(t)
+            if w0 > 0 and w1 > 0 and dn(t) < c < up(t):
+                flat = 0.025 * a
+                key = None
+                if abs(H1[1] - H2[1]) <= 0.7 * a and abs(L1_[1] - L2[1]) <= 0.7 * a and w0 >= 2 * a:
+                    key = "rect"
+                elif w1 < 0.8 * w0 and su < -flat and sd < -flat:
+                    key = "wedge_fall"
+                elif w1 < 0.8 * w0 and su > flat and sd > flat:
+                    key = "wedge_rise"
+                elif w1 < 0.8 * w0 and su <= flat and sd >= -flat:
+                    key = "tri"
+                if key:
+                    apex = t + 15
+                    d = FORM_DIR[key]
+                    trig = up(t) if d >= 0 else dn(t)
+                    out.append({"k": key, "dir": d, "trigger": trig, "trigger_dn": dn(t), "stop": dn(t) - 0.3 * a if d >= 0 else up(t) + 0.3 * a,
+                                "target": (up(t) + w0) if d >= 0 else (dn(t) - w0), "anchor": max(H2[0], L2[0]),
+                                "lines": [[(H1[0], H1[1]), (t, up(t))], [(L1_[0], L1_[1]), (t, dn(t))]],
+                                "proj": [[(t, up(t)), (apex, up(apex))], [(t, dn(t)), (apex, dn(apex))]]})
+    return out
+
+
+def forming(df: pd.DataFrame):
+    """Mô hình đang hình thành ở phiên cuối."""
+    h, l, c = df.high.to_numpy(float), df.low.to_numpy(float), df.close.to_numpy(float)
+    t = len(df) - 1
+    piv = [p for p in pivots(h, l) if p[0] + W <= t]
+    return _forming_at(piv, t, h, l, c, float(df.atr.iloc[-1]))
+
+
+def forming_history(df: pd.DataFrame, flags: dict, horizon: int = 40):
+    """Mọi lần một mô hình bắt đầu 'đang hình thành' trong quá khứ và kết cục của nó:
+    hoàn thành đúng hướng (phá vỡ kích hoạt trong `horizon` phiên), phá ngược, hay tan rã."""
+    h, l, c = df.high.to_numpy(float), df.low.to_numpy(float), df.close.to_numpy(float)
+    atr = df.atr.to_numpy(float)
+    n = len(df)
+    P = pivots(h, l)
+    known, seen, ev = 0, set(), []
+    for t in range(30, n - horizon):
+        while known < len(P) and P[known][0] + W <= t:
+            known += 1
+        for f in _forming_at(P[:known], t, h, l, c, atr[t]):
+            key = (f["k"], f["anchor"])
+            if key in seen:
+                continue
+            seen.add(key)
+            good, bad = FORM_DONE[f["k"]]
+            win = slice(t + 1, t + horizon + 1)
+            g = min([np.argmax(flags[k][win]) if flags[k][win].any() else 999 for k in good] + [999])
+            b = min([np.argmax(flags[k][win]) if flags[k][win].any() else 999 for k in bad] + [999])
+            outcome = "done" if g < b and g < 999 else ("opposite" if b < 999 else "none")
+            ev.append({"k": f["k"], "t": t, "outcome": outcome})
+    return ev

@@ -156,6 +156,11 @@
     Promise.all([getJSON(`ohlc/${sym}.json`), HIST ? HIST : getJSON('history.json').catch(() => []).then(h => (HIST = h))]).then(([d]) => {
       if (sel !== sym) return;
       $('#rs').innerHTML = (d.info ? d.info.reasons : []).map(x => `<li class="${x.t}">${x.txt}</li>`).join('');
+      const ph = (d.info && d.info.phist) || [];
+      if (ph.length) $('#rs').insertAdjacentHTML('afterend', `<h3 class="sec">Mã này từng đi theo mô hình nào (${String(d.info.years).replace('.', ',')} năm dữ liệu)</h3>
+        <div class="tscroll"><table><thead><tr><th>Mô hình</th><th>Số lần ở mã này</th><th>Đúng hướng (mã)</th><th>Lãi TB 20p (mã)</th><th>Toàn thị trường</th><th>Ước lượng gộp</th></tr></thead><tbody>
+        ${ph.map(x => `<tr class="${x.n < 5 ? 'weak' : ''}"><td>${x.valid ? '✅ ' : x.cand ? '◐ ' : ''}${x.name.split(' (')[0]} ${x.dir > 0 ? '↑' : '↓'}</td><td>${x.n}</td><td>${String(x.win).replace('.', ',')}%</td><td class="${x.mean >= 0 ? 'up' : 'down'}">${pct(x.mean, 1)}</td><td>${String(x.win_all).replace('.', ',')}% · ${pct(x.mean_all, 1)}</td><td><b>${String(x.win_mix).replace('.', ',')}% · ${pct(x.mean_mix, 1)}</b></td></tr>`).join('')}
+        </tbody></table></div><p class="muted" style="font-size:11px">Mỗi mã chỉ có ít lần xuất hiện mỗi mô hình nên số liệu riêng rất nhiễu. Cột "ước lượng gộp" trộn số liệu của mã với toàn thị trường, trọng số theo số mẫu (mã có n lần thì toàn thị trường được tính như 20 lần): mẫu càng ít thì càng dựa vào toàn thị trường. "Lãi TB 20p" tính theo hướng mô hình (mô hình giảm: giá giảm là đúng), chưa trừ phí.</p>`);
       if (!useTV()) drawChart(sym, tf === 'W' ? weekly(d) : d);
     }).catch(e => { $('#rs').innerHTML = `<li class="warn">Không tải được dữ liệu mã này (${e.message}).</li>`; });
     if (MOBILE() && !keep) { const c = document.querySelector(`.card[data-s="${sym}"]`) || det; setTimeout(() => c.scrollIntoView({ behavior: 'smooth', block: 'start' }), 30); }
@@ -189,7 +194,7 @@
         cs.createPriceLine({ price: r.levels.stop, color: '#f6465d', lineStyle: 2, lineWidth: 1, title: 'Cắt lỗ' });
         cs.createPriceLine({ price: r.levels.target, color: '#0ecb81', lineStyle: 2, lineWidth: 1, title: 'Mục tiêu' });
       }
-      if (!d.weekly) { drawGeo(d, good); drawZones(cs, d, sym, mk); }
+      if (!d.weekly) { drawGeo(d, good); drawForming(cs, d); drawZones(cs, d, sym, mk); }
       chart.timeScale().setVisibleLogicalRange({ from: d.weekly ? 0 : d.t.length - 130, to: d.t.length + 3 });
     }
   }
@@ -231,6 +236,19 @@
         const s = chart.addLineSeries({ color: ok ? col : '#b7bdc6', lineWidth: ok ? 2 : 1, lineStyle: ok ? 0 : 2, lastValueVisible: false, priceLineVisible: false, crosshairMarkerVisible: false });
         s.setData(pts);
       });
+    });
+  }
+  // mô hình đang hình thành: phần đã có (vàng), phần dự kiến (nét đứt), mức kích hoạt
+  function drawForming(cs, d) {
+    (d.forming || []).forEach(f => {
+      const add = (segs, style) => segs.forEach(seg => {
+        const pts = []; seg.forEach(([t, v]) => { if (!pts.length || t > pts[pts.length - 1].time) pts.push({ time: t, value: v }); });
+        if (pts.length < 2) return;
+        chart.addLineSeries({ color: '#f0b90b', lineWidth: 2, lineStyle: style, lastValueVisible: false, priceLineVisible: false, crosshairMarkerVisible: false }).setData(pts);
+      });
+      add(f.lines, 0); add(f.proj, 2);
+      cs.createPriceLine({ price: f.trigger, color: '#f0b90b', lineStyle: 1, lineWidth: 1, title: 'Kích hoạt' + (f.dir === 0 ? ' ↑' : '') });
+      if (f.dir === 0) cs.createPriceLine({ price: f.trigger_dn, color: '#f0b90b', lineStyle: 1, lineWidth: 1, title: 'Kích hoạt ↓' });
     });
   }
   function TVONLY() { return tf === 'H1' || tf === 'H4'; }

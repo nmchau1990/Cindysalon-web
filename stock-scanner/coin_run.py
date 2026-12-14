@@ -100,8 +100,9 @@ def main():
         d = S.decide(s.replace("USDT", ""), df, stats, [], today, market="crypto")
         d.update(symbol=s.replace("USDT", ""), pair=s, exchange="BINANCE", tv=f"BINANCE:{s}", watch=s in ("BTCUSDT", "ETHUSDT"), core=s in core)
         cp = S.chart_payload(df)
-        cp["info"] = {k: d[k] for k in ("reasons", "levels", "dividends", "trades")}
-        d.pop("trades", None)
+        cp["info"] = {k: d[k] for k in ("reasons", "levels", "dividends", "trades", "phist", "years")}
+        for k_ in ("trades", "phist", "forming"):
+            d.pop(k_, None)
         (OUT / "ohlc" / f"{d['symbol']}.json").write_text(S.jdumps(cp, separators=(",", ":")), encoding="utf-8")
         d["reasons"] = []
         rows.append(d)
