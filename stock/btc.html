@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#181a20">
+<title>BTC Futures trong ngày</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="style.css">
+<style>
+.wrap{max-width:1000px;margin:14px auto;padding:0 18px 30px;display:grid;gap:14px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px}
+.verdict{border-left:3px solid var(--warn)}
+.verdict h2{margin:0 0 6px;font:700 20px var(--mono);color:var(--warn)}
+.calc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.calc label{font:600 10px var(--mono);letter-spacing:.5px;text-transform:uppercase;color:var(--dim);display:flex;flex-direction:column;gap:4px}
+.calc input,.calc select{background:var(--bg2);border:1px solid var(--line);color:var(--text);padding:8px;border-radius:5px;font:14px var(--mono)}
+.out{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden;margin-top:12px}
+.out div{background:var(--bg2);padding:8px 10px;font:600 15px var(--mono)}
+.out span{display:block;font:600 10px var(--mono);letter-spacing:.5px;text-transform:uppercase;color:var(--dim)}
+.alert{margin-top:10px;padding:8px 10px;border-radius:5px;font-size:13px}
+.alert.bad{background:rgba(246,70,93,.12);color:#ff9aa5}.alert.ok{background:rgba(14,203,129,.1);color:#7fe3b8}
+@media(max-width:700px){.calc,.out{grid-template-columns:repeat(2,minmax(0,1fr))}.wrap{padding:0 12px 24px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><span class="logo">CS</span><div><span>BTC Futures trong ngày</span><small>Signal terminal · chỉ tham khảo</small></div></div>
+  <div class="mk"><a href="./">Cổ phiếu VN</a><a href="./?m=coin">Coin Binance</a><a href="btc.html" class="on">BTC trong ngày</a></div>
+  <div class="meta"><i style="background:var(--warn);box-shadow:0 0 8px var(--warn)"></i>Kiểm định 14/12/2026</div>
+</header>
+<div class="wrap">
+  <div class="box verdict">
+    <h2>KHUYẾN NGHỊ HÔM NAY: ĐỨNG NGOÀI</h2>
+    <p style="margin:0">Chưa có hệ đánh BTC trong ngày (H1-H4, đóng lệnh trước 23:00 UTC, SL 200-300 USD, TP 1R/2R hoặc 500-1000 USD) nào có lãi sau phí trên dữ liệu 2021-2026. App sẽ không đưa điểm vào lệnh khi chưa có mô hình qua kiểm định. Không có tín hiệu cũng là một tín hiệu.</p>
+  </div>
+
+  <div class="box">
+    <h3 class="sec" style="margin-top:0">Kết quả kiểm định (BTC/USD từng phút, xét SL/TP theo nến 5 phút)</h3>
+    <div class="tscroll"><table><thead><tr><th>Mô hình</th><th>Số lệnh</th><th>Thắng 24-26</th><th>Lãi TB/lệnh 21-23</th><th>Lãi TB/lệnh 24-26</th><th>Cấu hình tốt nhất 24-26</th></tr></thead><tbody id="res"></tbody></table></div>
+    <p class="muted" style="font-size:12px">Lãi TB/lệnh tính theo % giá trị lệnh, đã trừ phí taker 0,05% x2 + trượt giá 0,02% x2 (0,14%), trung bình 14 cấu hình SL 200/250/300 USD × TP 1R/2R/500/750/1000 USD. 0/154 cấu hình dương ở cả hai giai đoạn. Trước phí, mọi mô hình chỉ lãi −0,04% đến +0,07%/lệnh, ngang vào lệnh ngẫu nhiên. Nếu SL và TP cùng chạm trong một nến 5 phút, tính SL trước (thận trọng). Funding không tính vì lệnh đóng trong ngày (có thể dính 1-2 mốc funding 08:00/16:00 UTC).</p>
+  </div>
+
+  <div class="box">
+    <h3 class="sec" style="margin-top:0">Máy tính khối lượng · đòn bẩy · giá thanh lý (Binance USDⓈ-M, isolated)</h3>
+    <div class="calc">
+      <label>Vốn (USDT)<input id="eq" type="number" value="1000"></label>
+      <label>Rủi ro / lệnh (%)<input id="rk" type="number" value="1" step="0.1"></label>
+      <label>Giá vào<input id="px" type="number" value="47000"></label>
+      <label>Cắt lỗ (USD giá)<input id="sl" type="number" value="250"></label>
+      <label>Chốt lời (R)<select id="rr"><option value="1">1R</option><option value="2" selected>2R</option></select></label>
+      <label>Hướng<select id="dir"><option value="1">Long</option><option value="-1">Short</option></select></label>
+      <label>Đòn bẩy<select id="lev"><option>5</option><option selected>10</option><option>20</option><option>50</option><option>75</option><option>100</option></select></label>
+      <label>Phí + trượt (% / chiều)<input id="fee" type="number" value="0.07" step="0.01"></label>
+    </div>
+    <div class="out" id="out"></div>
+    <div id="warn"></div>
+    <p class="muted" style="font-size:12px">Đòn bẩy KHÔNG làm thay đổi lãi/lỗ khi đã cố định rủi ro theo % vốn: khối lượng = số tiền chấp nhận mất ÷ khoảng cách cắt lỗ. Đòn bẩy chỉ quyết định khóa bao nhiêu ký quỹ và giá thanh lý gần hay xa. Phí tính trên giá trị danh nghĩa nên cắt lỗ càng hẹp thì phí ăn càng nhiều phần của 1R. Giá thanh lý gần đúng với margin duy trì 0,4% (bậc đầu BTCUSDT); con số thật xem trên Binance.</p>
+  </div>
+</div>
+<script>
+const RES=[{"name": "Theo xu hướng ngày, vào đầu phiên", "n": 2174, "p1": -0.1, "p2": -0.154, "best": -0.145, "bestcfg": "SL 300 / TP 500", "win": 31.4}, {"name": "Bắt phá vỡ giả đỉnh/đáy hôm qua", "n": 1381, "p1": -0.086, "p2": -0.138, "best": -0.122, "bestcfg": "SL 200 / TP 750", "win": 32.6}, {"name": "Phá đỉnh/đáy hôm qua (H1)", "n": 1386, "p1": -0.182, "p2": -0.108, "best": -0.091, "bestcfg": "SL 300 / TP 750", "win": 34.9}, {"name": "Phá đỉnh/đáy hôm qua + lọc xu hướng", "n": 795, "p1": -0.151, "p2": -0.084, "best": -0.05, "bestcfg": "SL 250 / TP 1000", "win": 36.4}, {"name": "RSI H1 hồi về trong xu hướng H4", "n": 567, "p1": -0.153, "p2": -0.166, "best": -0.148, "bestcfg": "SL 200 / TP 200", "win": 31.3}, {"name": "Nhấn chìm H4", "n": 1303, "p1": -0.202, "p2": -0.114, "best": -0.097, "bestcfg": "SL 200 / TP 500", "win": 35.0}, {"name": "Nhấn chìm H4 + lọc xu hướng", "n": 783, "p1": -0.199, "p2": -0.107, "best": -0.075, "bestcfg": "SL 300 / TP 750", "win": 35.7}, {"name": "EMA9/21 H1 cắt + xu hướng", "n": 852, "p1": -0.123, "p2": -0.127, "best": -0.085, "bestcfg": "SL 300 / TP 1000", "win": 33.1}, {"name": "Phá vỡ sau ngày hẹp nhất 7 ngày (NR7)", "n": 271, "p1": -0.174, "p2": -0.109, "best": -0.051, "bestcfg": "SL 250 / TP 1000", "win": 33.6}, {"name": "Pin bar H4", "n": 1398, "p1": -0.122, "p2": -0.157, "best": -0.135, "bestcfg": "SL 200 / TP 400", "win": 31.4}, {"name": "Vào lệnh ngẫu nhiên (đối chứng)", "n": 2173, "p1": -0.153, "p2": -0.122, "best": -0.103, "bestcfg": "SL 200 / TP 1000", "win": 34.5}];
+const f=(x,d=2)=>(x>0?'+':'')+x.toFixed(d).replace('.',',')+'%';
+document.getElementById('res').innerHTML=RES.map(r=>`<tr class="weak"><td>${r.name}</td><td>${r.n}</td><td>${String(r.win).replace('.',',')}%</td><td class="down">${f(r.p1)}</td><td class="down">${f(r.p2)}</td><td>${r.bestcfg}: ${f(r.best)}</td></tr>`).join('');
+const g=id=>+document.getElementById(id).value;
+function calc(){
+  const eq=g('eq'),rk=g('rk')/100,px=g('px'),sl=g('sl'),rr=g('rr'),d=g('dir'),L=g('lev'),fee=g('fee')/100,MMR=0.004;
+  const risk=eq*rk, qty=risk/sl, notional=qty*px, margin=notional/L;
+  const liq=d>0? px*(1-1/L+MMR) : px*(1+1/L-MMR);
+  const liqDist=Math.abs(px-liq), stopPx=px-d*sl, tp=px+d*sl*rr;
+  const feeUsd=notional*fee*2, feeR=feeUsd/risk;
+  const be=(1+feeR)/(rr+1);
+  const n=(x,dg=0)=>x.toLocaleString('vi-VN',{maximumFractionDigits:dg});
+  document.getElementById('out').innerHTML=`
+    <div><span>Khối lượng</span>${n(qty,4)} BTC</div><div><span>Giá trị lệnh</span>${n(notional)} USDT</div>
+    <div><span>Ký quỹ (x${L})</span>${n(margin)} USDT · ${n(margin/eq*100,1)}%</div><div><span>Lỗ nếu chạm SL</span>${n(risk+feeUsd,1)} USDT</div>
+    <div><span>Giá cắt lỗ</span>${n(stopPx)}</div><div><span>Giá chốt lời</span>${n(tp)}</div>
+    <div><span>Giá thanh lý ~</span>${n(liq)} (${n(liqDist/px*100,1)}%)</div><div><span>Phí vào + ra</span>${n(feeUsd,2)} USDT = ${n(feeR,2)}R</div>`;
+  const w=[];
+  if(liqDist<=sl*1.5) w.push(['bad',`Giá thanh lý chỉ cách ${n(liqDist)} USD, quá sát cắt lỗ ${n(sl)} USD: giá giật hoặc trượt là bị thanh lý trước. Giảm đòn bẩy.`]);
+  else w.push(['ok',`Cắt lỗ chạm trước thanh lý (thanh lý cách ${n(liqDist)} USD, cắt lỗ ${n(sl)} USD).`]);
+  w.push([feeR>0.15?'bad':'ok',`Phí ăn ${n(feeR*100)}% của 1R. Với TP ${rr}R cần thắng ≥ ${n(be*100,1)}% số lệnh mới hòa vốn.`]);
+  if(notional>eq*L) w.push(['bad','Không đủ ký quỹ cho khối lượng này ở mức đòn bẩy đã chọn.']);
+  document.getElementById('warn').innerHTML=w.map(([c,t])=>`<div class="alert ${c}">${t}</div>`).join('');
+}
+document.querySelectorAll('.calc input,.calc select').forEach(e=>e.oninput=calc);calc();
+</script>
+</body>
+</html>

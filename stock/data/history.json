@@ -1,1 +1,20 @@
-[]
+[
+{
+"symbol": "KLB",
+"date": "2026-12-14",
+"price": 20.3,
+"action": "THEO DÕI MUA",
+"patterns": [
+"breakout55"
+]
+},
+{
+"symbol": "BFC",
+"date": "2026-12-14",
+"price": 69.9,
+"action": "THEO DÕI MUA",
+"patterns": [
+"breakout55"
+]
+}
+]
