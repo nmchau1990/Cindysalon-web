@@ -1,4 +1,4 @@
-"""Tín hiệu BTC H4 cho FTMO, đúng logic EA DonchianH4_FTMO: Donchian vào 150 / thoát 50 (theo giá đóng cửa),
+"""Tín hiệu BTC H4 cho Binance Futures (BTCUSDT perp, tiền thật của sếp từ 14/12/2026). Trước đây dùng cho FTMO, logic EA DonchianH4_FTMO: Donchian vào 150 / thoát 50 (theo giá đóng cửa),
 SL ban đầu 2 x ATR(20, trung bình cộng), lọc xu hướng D1: Buy khi đóng cửa D1 > EMA100(D1), Sell khi dưới.
 Nến H4/D1 theo giờ server FTMO = giờ New York + 7h (GMT+2 mùa đông, GMT+3 mùa hè).
 Mỗi lần chạy: tính lại toàn bộ lệnh, so với trạng thái cũ, có sự kiện mới thì đẩy thông báo ntfy."""
@@ -10,9 +10,10 @@ import notify as notify_mod
 
 ENTRY, EXIT, ATRN, ATRK, EMAD = 150, 50, 20, 2.0, 100
 OUT = pathlib.Path(__file__).resolve().parent.parent / "stock" / "data" / "ftmo.json"
-EQUITY = float(os.environ.get("FTMO_EQUITY", "9737"))
-RISK = float(os.environ.get("FTMO_RISK", "3"))
-MARGIN_CAP = 0.9   # FTMO Swing BTC đòn bẩy ~1:1, EA giới hạn margin 90% equity
+EQUITY = float(os.environ.get("BINANCE_EQUITY", "500"))   # vốn ví Futures (USDT), sếp chỉnh trên trang
+RISK = float(os.environ.get("BINANCE_RISK", "3"))           # % vốn chấp nhận mất mỗi lệnh
+LEV = float(os.environ.get("BINANCE_LEV", "3"))             # đòn bẩy isolated khuyên dùng
+BAR_OFFSET = int(os.environ.get("BAR_OFFSET_H", "0"))       # 0 = nến H4/D1 theo giờ UTC như chart Binance
 TRACK_FROM = pd.Timestamp(os.environ.get("FTMO_TRACK_FROM", "2026-12-14"))  # sếp bắt đầu vào tay từ ngày này
 
 
@@ -83,12 +84,13 @@ def simulate(h4: pd.DataFrame, d1: pd.DataFrame, now_srv: pd.Timestamp | None = 
     return h4, trades, events, state, nxt
 
 
-def lots(entry, sl, equity=EQUITY, risk=RISK):
+def lots(entry, sl, equity=EQUITY, risk=RISK, lev=LEV):
+    """Khối lượng BTC theo % rủi ro; giới hạn giá trị lệnh <= vốn x đòn bẩy. Trả về (BTC, % rủi ro thật, ký quỹ USDT)."""
     dist = abs(entry - sl)
     raw = equity * risk / 100 / dist
-    cap = equity * MARGIN_CAP / entry
-    lot = np.floor(min(raw, cap) / 0.01) * 0.01
-    return round(float(lot), 2), round(float(lot * dist / equity * 100), 2)
+    cap = equity * lev / entry
+    qty = np.floor(min(raw, cap) / 0.001) * 0.001
+    return round(float(qty), 3), round(float(qty * dist / equity * 100), 2), round(float(qty * entry / lev), 0)
 
 
 def fetch_h1(days=260) -> pd.DataFrame:
@@ -112,15 +114,16 @@ def fmt(x): return f"{x:,.0f}".replace(",", ".")
 
 def message(ev, h4):
     t = (h4.index[ev["i"]] + pd.Timedelta(hours=4)).strftime("%d/%m %H:%M")
-    s = "BUY" if ev["side"] > 0 else "SELL"
+    s = "LONG" if ev["side"] > 0 else "SHORT"
     if ev["kind"] == "entry":
-        lot, rp = lots(ev["price"], ev["sl"])
-        return (f"VÀO LỆNH {s} BTCUSD", f"Nến H4 đóng {t} (giờ server). Giá ~{fmt(ev['price'])}. "
-                f"SL {fmt(ev['sl'])} (2xATR = {fmt(2*ev['atr'])}). Lot {lot} cho vốn {fmt(EQUITY)} (rủi ro ~{rp}%). "
-                f"Không đặt TP: thoát khi có thông báo đóng lệnh. Giá Binance, lệch vài chục USD so với MT5: đặt SL = giá khớp {'-' if ev['side']>0 else '+'} {fmt(ATRK*ev['atr'])}.", "high")
+        q, rp, mg = lots(ev["price"], ev["sl"])
+        return (f"VÀO LỆNH {s} BTCUSDT (Binance)", f"Nến H4 đóng {t} UTC. Giá ~{fmt(ev['price'])}. "
+                f"Cắt lỗ {fmt(ev['sl'])} (cách {fmt(ATRK*ev['atr'])}). Khối lượng {str(q).replace('.', ',')} BTC cho vốn {fmt(EQUITY)} USDT (mất ~{str(rp).replace(".", ",")}% nếu chạm cắt lỗ), "
+                f"isolated {LEV:g}x, ký quỹ ~{fmt(mg)} USDT. Không đặt chốt lời: thoát khi có thông báo đóng lệnh. "
+                f"Đặt cắt lỗ = giá khớp {'-' if ev['side']>0 else '+'} {fmt(ATRK*ev['atr'])}.", "high")
     if ev["kind"] == "exit":
-        return (f"ĐÓNG LỆNH {s} BTCUSD", f"Nến H4 đóng {t} giá {fmt(ev['price'])} {'dưới đáy' if ev['side']>0 else 'trên đỉnh'} kênh 50 ({fmt(ev['level'])}). Đóng lệnh ngay.", "high")
-    return (f"{s} BTCUSD chạm SL", f"Giá chạm SL {fmt(ev['price'])} trong nến {t}. Kiểm tra MT5 lệnh đã đóng chưa.", "default")
+        return (f"ĐÓNG LỆNH {s} BTCUSDT", f"Nến H4 đóng {t} UTC giá {fmt(ev['price'])} {'dưới đáy' if ev['side']>0 else 'trên đỉnh'} kênh 50 nến ({fmt(ev['level'])}). Đóng lệnh ngay.", "high")
+    return (f"{s} BTCUSDT chạm cắt lỗ", f"Giá chạm cắt lỗ {fmt(ev['price'])} trong nến {t} UTC. Kiểm tra Binance lệnh đã đóng chưa.", "default")
 
 
 def notify(title, body, prio="default"):
@@ -129,27 +132,27 @@ def notify(title, body, prio="default"):
 
 def main():
     h1 = fetch_h1()
-    now_srv = server_index(pd.DatetimeIndex([pd.Timestamp.now(tz="UTC")]))[0]
-    h4, d1 = bars(h1)
+    now_srv = server_index(pd.DatetimeIndex([pd.Timestamp.now(tz="UTC")]), BAR_OFFSET)[0]
+    h4, d1 = bars(h1, BAR_OFFSET)
     h4c, trades, events, state, nxt = simulate(h4, d1, now_srv)
     old = json.loads(OUT.read_text()) if OUT.exists() else {}
     last_bar = str(h4c.index[-1])
     prev = old.get("last_bar")
     new_ev = [e for e in events if prev and str(h4c.index[e["i"]]) > prev]
     if os.environ.get("NTFY_TEST") == "1":
-        notify("Thử thông báo BTC H4", f"Kênh hoạt động. Trạng thái: {'đang ' + ('BUY' if state['side']>0 else 'SELL') if state['side'] else 'không có lệnh'}. Kích hoạt BUY > {fmt(nxt['long'])}, SELL < {fmt(nxt['short'])}.")
+        notify("Thử thông báo BTC H4 Binance", f"Kênh hoạt động. Trạng thái: {'đang ' + ('BUY' if state['side']>0 else 'SELL') if state['side'] else 'không có lệnh'}. Kích hoạt BUY > {fmt(nxt['long'])}, SELL < {fmt(nxt['short'])}.")
     t_open = pd.Timestamp(state["t_in"]) if state["side"] else None
     for e in new_ev:
         title, body, pr = message(e, h4c)
         if e["kind"] != "entry":
             tin = [t["t_in"] for t in trades if t["t_out"] >= h4c.index[e["i"]]][:1]
             if tin and tin[0] < TRACK_FROM:
-                body += " (Lệnh này mở trước khi sếp theo dõi, nếu sếp không có lệnh thì bỏ qua.)"
+                body += " (Lệnh này mở trước khi sếp theo dõi trên Binance, nếu sếp không có lệnh thì bỏ qua.)"
         notify(title, body, pr)
     lot_now = lots(state["entry"], state["sl"]) if state["side"] else None
     tail = h4c.tail(300)
     out = {"generated": dt.datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC"), "last_bar": last_bar,
-           "server_now": str(now_srv)[:16], "equity": EQUITY, "risk": RISK,
+           "server_now": str(now_srv)[:16], "equity": EQUITY, "risk": RISK, "lev": LEV, "venue": "binance", "tz": "UTC" if BAR_OFFSET == 0 else f"UTC+{BAR_OFFSET}",
            "state": state, "lot": lot_now, "next": nxt,
            "trades": [dict(side=t["side"], t_in=str(t["t_in"])[:16], entry=round(t["entry"], 1), sl=round(t["sl0"], 1),
                            t_out=str(t["t_out"])[:16], exit=round(t["exit"], 1), why=t["why"], R=round(t["R"], 2)) for t in trades[-30:]],
