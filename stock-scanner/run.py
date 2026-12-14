@@ -118,6 +118,7 @@ def main():
     stats = S.pattern_stats([f for f, _ in frames.values()])
     today = dt.date.today()
     rows = []
+    PERF = S.PerfTracker()
     closes = {}
 
     def finish(s, ex, df, dv):
@@ -125,6 +126,7 @@ def main():
         d.update(exchange=ex, tv=f"{ex}:{s}", watch=s in WATCH, core=s in core_set)
         cp = S.chart_payload(df)
         cp["info"] = {k: d[k] for k in ("reasons", "levels", "dividends", "trades", "phist", "years")}
+        PERF.add(df, d["trades"])
         for k_ in ("trades", "phist", "forming"):
             d.pop(k_, None)
         (OUT / "ohlc" / f"{s}.json").write_text(S.jdumps(cp, separators=(",", ":")), encoding="utf-8")
@@ -193,7 +195,7 @@ def main():
     meta = {"generated": dt.datetime.now().strftime("%Y-%m-%d %H:%M"), "demo": a.demo, "fwd": S.FWD,
             "universe": len(syms), "ok": len(rows), "core": core_ok, "n_errors": len(errors), "errors": errors[:30],
             "from": core_from, "years_median": core_years,
-            "stats": stats, "live": live, "journal": len(hist)}
+            "stats": stats, "live": live, "journal": len(hist), "perf": PERF.summary()}
     (OUT / "signals.json").write_text(S.jdumps({"meta": meta, "rows": rows}, separators=(",", ":")), encoding="utf-8")
     print(f"Xong: {len(rows)} mã, {len(errors)} lỗi → {OUT / 'signals.json'}")
 
