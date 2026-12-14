@@ -1,0 +1,19 @@
+name: Nghiên cứu mô hình + chỉ báo TradingView
+on:
+  push:
+    branches: [research-tv]
+    paths: ["stock-scanner/research_tv.py", "stock-scanner/geo.py", ".github/workflows/research-tv.yml"]
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pandas numpy requests
+      - working-directory: stock-scanner
+        run: python -u research_tv.py
