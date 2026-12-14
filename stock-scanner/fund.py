@@ -101,7 +101,7 @@ def one(sym: str, today: dt.date) -> dict:
     if pe and pe > 0 and o.get("pe_pct") is not None and o["pe_pct"] < 5:
         flags.append("P/E gần thấp nhất 5 năm: hoặc rẻ thật, hoặc thị trường đang nghi lợi nhuận sắp giảm, cần đọc tin")
     if o.get("dy") and o["dy"] >= 0.06:
-        good.append(f"Cổ tức ~{o['dy'] * 100:.1f}%/năm")
+        good.append(f"Cổ tức ~{o['dy'] * 100:.1f}%/năm".replace('.', ','))
     pct = o.get("pe_pct")
     o["val"] = None if pct is None or not eps or eps <= 0 else ("RẺ" if pct < 30 else "ĐẮT" if pct > 70 else "HỢP LÝ")
     if g is not None and g < -0.3:
