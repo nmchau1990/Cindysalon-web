@@ -16,13 +16,17 @@ def load(s):
         return None
 
 with ThreadPoolExecutor(4) as ex:
-    frames = [f for f in ex.map(load, core) if f is not None]
+    loaded = list(ex.map(load, core))
+named = {s: f for s, f in zip(core, loaded) if f is not None}
+frames = list(named.values())
 print("mã:", len(frames))
 
 for f in frames:
     c, atr = f.close, f.atr
     f["ext"] = (c - f.ema20) / atr
     f["r20"] = c / c.shift(20) - 1
+    f["room1y"] = f.high.shift(1).rolling(250, min_periods=200).max() / c - 1   # dư địa tới đỉnh 1 năm
+    f["room3y"] = f.high.shift(1).rolling(750, min_periods=500).max() / c - 1   # dư địa tới đỉnh 3 năm
     b = f.p_breakout55
     # mua hồi sau breakout: trong 15 phiên sau breakout, giá chạm EMA20 rồi đóng cửa tăng, vẫn trên EMA50
     recent_b = b.rolling(15).max().shift(1).fillna(0).astype(bool)
@@ -65,6 +69,9 @@ for lo, hi in ((-1, .05), (.05, .1), (.1, .2), (.2, .4), (.4, 9)):
     rows.append((f"breakout55 tăng20p {lo:.0%}..{hi:.0%}", "breakout55", lambda g, lo=lo, hi=hi: (g.r20 >= lo) & (g.r20 < hi)))
 for lo, hi in ((0, 60), (60, 70), (70, 80), (80, 101)):
     rows.append((f"breakout55 RSI {lo}..{hi}", "breakout55", lambda g, lo=lo, hi=hi: (g.rsi >= lo) & (g.rsi < hi)))
+for col, lab in (("room1y", "đỉnh 1 năm"), ("room3y", "đỉnh 3 năm")):
+    for lo, hi in ((-9, 0), (0, .05), (.05, .15), (.15, .3), (.3, 99)):
+        rows.append((f"breakout55 cách {lab} {lo:.0%}..{hi:.0%}", "breakout55", lambda g, lo=lo, hi=hi, col=col: (g[col] >= lo) & (g[col] < hi)))
 rows.append(("breakout55 ext<2 & RSI<75", "breakout55", lambda g: (g.ext < 2) & (g.rsi < 75)))
 rows.append(("MUA HỒI sau breakout (chạm EMA20)", "bo_pull", lambda g: True))
 rows.append(("MUA HỒI sau breakout, ext<1", "bo_pull", lambda g: g.ext < 1))
@@ -73,3 +80,18 @@ print(f"{'Bộ lọc':40s} | 2014-2019 | 2020-nay")
 for name, key, mask in rows:
     a, b = per(key, mask)
     print(f"{name:40s} | {fmt(a)} | {fmt(b)}")
+
+print()
+for s in ("BFC", "KLB"):
+    f = named.get(s)
+    if f is None:
+        try:
+            f = S.enrich(fetch.get_ohlc(s, 4200))
+        except Exception as e:
+            print(s, "lỗi", e); continue
+    c = float(f.close.iloc[-1])
+    for n, lab in ((250, "1 năm"), (750, "3 năm"), (len(f), "toàn bộ")):
+        t = f.tail(n)
+        i = t.high.idxmax()
+        print(f"{s}: giá {c} | đỉnh {lab}: {t.high.max()} ngày {f.time[i].date()} (cách {t.high.max()/c-1:+.1%}) | dữ liệu từ {f.time.iloc[0].date()}")
+    print(f"   ext EMA20 {(c-f.ema20.iloc[-1])/f.atr.iloc[-1]:.1f} ATR, RSI {f.rsi.iloc[-1]:.0f}, tăng 20 phiên {c/f.close.iloc[-21]-1:+.1%}")
