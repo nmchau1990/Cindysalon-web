@@ -139,8 +139,10 @@
       </div>
       <div id="chart" ${useTV() ? 'hidden' : ''}></div><div id="tvchart" ${useTV() ? '' : 'hidden'}></div>
       <p class="muted" style="font-size:11px;margin:4px 0 0">${INTRA() ? `Nến ${tf} giờ Việt Nam, ~120 phiên gần nhất (H4: phiên sáng 9:00 và phiên chiều 13:00). Nến giờ không điều chỉnh cổ tức. Tín hiệu và kiểm định của app tính trên nến ngày; ${tf} chỉ để canh điểm vào. Đường đỏ/xanh = cắt lỗ/mục tiêu nếu có khuyến nghị.` : TVONLY() ? `Khung ${tf} lấy từ TradingView. Tín hiệu và kiểm định của app tính trên nến ngày (D1); trên ${tf} chỉ để canh điểm vào.` : `Tín hiệu và kiểm định của app tính trên nến ngày (D1). Vùng xanh = mục tiêu, vùng đỏ = cắt lỗ, từ ngày mua tới ngày thoát; ✓/✗ = kết quả sau phí. "KN mua" = khuyến nghị app đã ghi lúc ra (cố định, không tính lại), "Mua" = áp quy tắc app lên dữ liệu quá khứ.${tf === 'W' ? ' Nến tuần tổng hợp từ ~200 phiên gần nhất; mũi tên = ngày có tín hiệu.' : ''}`}</p>
-      <h3 class="sec">Phân tích &amp; lý do</h3>
-      <ul class="reasons" id="rs"><li>Đang tải bài phân tích…</li></ul>
+      <h3 class="sec">Phân tích nhanh</h3>
+      <div class="plain" id="plain"><p class="muted">Đang tải…</p></div>
+      <details class="more"><summary>Xem chi tiết: lý do đầy đủ, số liệu, lịch sử mã</summary>
+      <ul class="reasons" id="rs"><li>Đang tải bài phân tích…</li></ul></details>
       ${buy ? `<div class="levels">
         <div><span>${L.open_trade ? 'Giá mua ' + L.open_trade.date.slice(0, 5) : 'Vùng mua'}</span>${fmtPx(L.entry)}</div>
         <div><span>Cắt lỗ</span><b class="down">${fmtPx(L.stop)}</b> <small class="muted">−${String(L.risk_pct).replace('.', ',')}%</small></div>
@@ -158,6 +160,13 @@
     Promise.all([getJSON(`ohlc/${sym}.json`), HIST ? HIST : getJSON('history.json').catch(() => []).then(h => (HIST = h))]).then(([d]) => {
       if (sel !== sym) return;
       $('#rs').innerHTML = (d.info ? d.info.reasons : []).map(x => `<li class="${x.t}">${x.txt}</li>`).join('');
+      const P = d.info && d.info.plain;
+      if (P) $('#plain').innerHTML = `<div class="pv"><span class="act ${actCls(P.verdict)}">${P.verdict === 'NẮM GIỮ' ? 'NẮM GIỮ (giả định)' : P.verdict}</span></div>
+        <div class="pb"><b>Vì sao</b><ul>${P.why.map(x => `<li>${x}</li>`).join('')}</ul></div>
+        ${P.plan ? `<div class="pb"><b>Kế hoạch</b><p>${P.plan}</p></div>` : ''}
+        ${P.odds ? `<div class="pb"><b>Khả năng đúng</b><p>${P.odds}</p></div>` : ''}
+        <div class="pb"><b>Rủi ro chính</b><p>${P.risk}</p></div>`;
+      else $('#plain').innerHTML = '<p class="muted">Bản tóm tắt sẽ có sau lần quét tới. Xem chi tiết bên dưới.</p>';
       const ph = (d.info && d.info.phist) || [];
       if (ph.length) $('#rs').insertAdjacentHTML('afterend', `<h3 class="sec">Mã này từng đi theo mô hình nào (${String(d.info.years).replace('.', ',')} năm dữ liệu)</h3>
         <div class="tscroll"><table><thead><tr><th>Mô hình</th><th>Số lần ở mã này</th><th>Đúng hướng (mã)</th><th>Lãi TB 20p (mã)</th><th>Toàn thị trường</th><th>Ước lượng gộp</th></tr></thead><tbody>

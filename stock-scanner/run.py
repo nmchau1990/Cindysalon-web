@@ -125,9 +125,9 @@ def main():
         d = S.decide(s, df, stats, dv, today)
         d.update(exchange=ex, tv=f"{ex}:{s}", watch=s in WATCH, core=s in core_set)
         cp = S.chart_payload(df)
-        cp["info"] = {k: d[k] for k in ("reasons", "levels", "dividends", "trades", "phist", "years")}
+        cp["info"] = {k: d[k] for k in ("reasons", "levels", "dividends", "trades", "phist", "years", "plain")}
         PERF.add(df, d["trades"])
-        for k_ in ("trades", "phist", "forming"):
+        for k_ in ("trades", "phist", "forming", "plain"):
             d.pop(k_, None)
         (OUT / "ohlc" / f"{s}.json").write_text(S.jdumps(cp, separators=(",", ":")), encoding="utf-8")
         if not a.demo:
