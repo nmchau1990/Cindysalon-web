@@ -156,6 +156,11 @@
     Promise.all([getJSON(`ohlc/${sym}.json`), HIST ? HIST : getJSON('history.json').catch(() => []).then(h => (HIST = h))]).then(([d]) => {
       if (sel !== sym) return;
       $('#rs').innerHTML = (d.info ? d.info.reasons : []).map(x => `<li class="${x.t}">${x.txt}</li>`).join('');
+      const ph = (d.info && d.info.phist) || [];
+      if (ph.length) $('#rs').insertAdjacentHTML('afterend', `<h3 class="sec">Mã này từng đi theo mô hình nào (${String(d.info.years).replace('.', ',')} năm dữ liệu)</h3>
+        <div class="tscroll"><table><thead><tr><th>Mô hình</th><th>Số lần ở mã này</th><th>Đúng hướng (mã)</th><th>Lãi TB 20p (mã)</th><th>Toàn thị trường</th><th>Ước lượng gộp</th></tr></thead><tbody>
+        ${ph.map(x => `<tr class="${x.n < 5 ? 'weak' : ''}"><td>${x.valid ? '✅ ' : x.cand ? '◐ ' : ''}${x.name.split(' (')[0]} ${x.dir > 0 ? '↑' : '↓'}</td><td>${x.n}</td><td>${String(x.win).replace('.', ',')}%</td><td class="${x.mean >= 0 ? 'up' : 'down'}">${pct(x.mean, 1)}</td><td>${String(x.win_all).replace('.', ',')}% · ${pct(x.mean_all, 1)}</td><td><b>${String(x.win_mix).replace('.', ',')}% · ${pct(x.mean_mix, 1)}</b></td></tr>`).join('')}
+        </tbody></table></div><p class="muted" style="font-size:11px">Mỗi mã chỉ có ít lần xuất hiện mỗi mô hình nên số liệu riêng rất nhiễu. Cột "ước lượng gộp" trộn số liệu của mã với toàn thị trường, trọng số theo số mẫu (mã có n lần thì toàn thị trường được tính như 20 lần): mẫu càng ít thì càng dựa vào toàn thị trường. "Lãi TB 20p" tính theo hướng mô hình (mô hình giảm: giá giảm là đúng), chưa trừ phí.</p>`);
       if (!useTV()) drawChart(sym, tf === 'W' ? weekly(d) : d);
     }).catch(e => { $('#rs').innerHTML = `<li class="warn">Không tải được dữ liệu mã này (${e.message}).</li>`; });
     if (MOBILE() && !keep) { const c = document.querySelector(`.card[data-s="${sym}"]`) || det; setTimeout(() => c.scrollIntoView({ behavior: 'smooth', block: 'start' }), 30); }
@@ -182,14 +187,14 @@
         s.setData(d.t.map((t, i) => ({ time: t, value: d[k][i] })));
       });
       const ST = DATA.meta.stats || {}, good = m => ST[m.k] && (ST[m.k].valid || ST[m.k].candidate);
-      const mk = d.markers.filter(m => allMk || good(m)).map(m => ({ time: m.time, position: m.dir > 0 ? 'belowBar' : 'aboveBar', color: m.dir > 0 ? '#0ecb81' : '#f6465d', shape: m.dir > 0 ? 'arrowUp' : 'arrowDown', text: m.short || m.name }));
+      const mk = d.markers.filter(m => allMk || good(m) || (d.geo || []).some(g => g.time === m.time && g.k === m.k)).map(m => ({ time: m.time, position: m.dir > 0 ? 'belowBar' : 'aboveBar', color: m.dir > 0 ? '#0ecb81' : '#f6465d', shape: m.dir > 0 ? 'arrowUp' : 'arrowDown', text: m.short || m.name }));
       if (d.weekly) cs.setMarkers(mk);
       const r = DATA.rows.find(x => x.symbol === sym);
       if (r.action.startsWith('MUA') || r.action === 'THEO DÕI MUA' || r.levels.open_trade) {
         cs.createPriceLine({ price: r.levels.stop, color: '#f6465d', lineStyle: 2, lineWidth: 1, title: 'Cắt lỗ' });
         cs.createPriceLine({ price: r.levels.target, color: '#0ecb81', lineStyle: 2, lineWidth: 1, title: 'Mục tiêu' });
       }
-      if (!d.weekly) drawZones(cs, d, sym, mk);
+      if (!d.weekly) { drawGeo(d, good); drawForming(cs, d); drawZones(cs, d, sym, mk); }
       chart.timeScale().setVisibleLogicalRange({ from: d.weekly ? 0 : d.t.length - 130, to: d.t.length + 3 });
     }
   }
@@ -220,6 +225,31 @@
     });
     mk.sort((p, q) => p.time < q.time ? -1 : p.time > q.time ? 1 : 0);
     cs.setMarkers(mk);
+  }
+  // vẽ mô hình giá (vai đầu vai, tam giác, nêm, chữ nhật): đường nối đỉnh/đáy, viền cổ, trendline
+  function drawGeo(d, good) {
+    (d.geo || []).forEach(g => {
+      const ok = good({ k: g.k }), col = g.dir > 0 ? '#0ecb81' : '#f6465d';
+      g.lines.forEach(seg => {
+        const pts = []; seg.forEach(([t, v]) => { if (!pts.length || t > pts[pts.length - 1].time) pts.push({ time: t, value: v }); });
+        if (pts.length < 2) return;
+        const s = chart.addLineSeries({ color: ok ? col : '#b7bdc6', lineWidth: ok ? 2 : 1, lineStyle: ok ? 0 : 2, lastValueVisible: false, priceLineVisible: false, crosshairMarkerVisible: false });
+        s.setData(pts);
+      });
+    });
+  }
+  // mô hình đang hình thành: phần đã có (vàng), phần dự kiến (nét đứt), mức kích hoạt
+  function drawForming(cs, d) {
+    (d.forming || []).forEach(f => {
+      const add = (segs, style) => segs.forEach(seg => {
+        const pts = []; seg.forEach(([t, v]) => { if (!pts.length || t > pts[pts.length - 1].time) pts.push({ time: t, value: v }); });
+        if (pts.length < 2) return;
+        chart.addLineSeries({ color: '#f0b90b', lineWidth: 2, lineStyle: style, lastValueVisible: false, priceLineVisible: false, crosshairMarkerVisible: false }).setData(pts);
+      });
+      add(f.lines, 0); add(f.proj, 2);
+      cs.createPriceLine({ price: f.trigger, color: '#f0b90b', lineStyle: 1, lineWidth: 1, title: 'Kích hoạt' + (f.dir === 0 ? ' ↑' : '') });
+      if (f.dir === 0) cs.createPriceLine({ price: f.trigger_dn, color: '#f0b90b', lineStyle: 1, lineWidth: 1, title: 'Kích hoạt ↓' });
+    });
   }
   function TVONLY() { return tf === 'H1' || tf === 'H4'; }
   function useTV() { return chartMode === 'tv' || TVONLY(); }
@@ -252,6 +282,10 @@
         return `<tr class="${good || x.candidate ? '' : 'weak'}"><td>${good ? '✅ ' : x.candidate ? '◐ ' : ''}${x.name}</td><td>${x.dir > 0 ? 'Tăng' : 'Giảm'}</td><td>${x.n}</td><td class="${good ? 'good' : ''}">${(x.win * 100).toFixed(0)}%</td><td>${(x.base_win * 100).toFixed(0)}%</td><td>${pct(x.mean * 100)}</td><td>${pct(x.edge * 100)}</td>${(x.periods || [{}, {}]).map(q => `<td>${q.edge == null ? '–' : pct(q.edge * 100, 2)}</td>`).join('')}<td>${x.trade ? `${pct(x.trade.avg * 100, 2)} · thắng ${(x.trade.win * 100).toFixed(0)}%` : '–'}</td></tr>`; }).join('')}
       </tbody></table></div>
       <p class="muted" style="font-size:12px">✅ = app dùng mô hình này để ra khuyến nghị MUA/BÁN. ◐ = ứng viên: edge dương ở cả hai giai đoạn 2014-2019 và 2020-nay nhưng tỷ lệ thắng chưa đủ, chỉ cho nhãn THEO DÕI MUA. Điều kiện: ít nhất 30 mẫu, đúng hướng hơn nền 3 điểm % và edge > 0,5%. Lưu ý trung thực: đây là kiểm tra trong mẫu, các lần xuất hiện chồng lấn nhau và cùng một thị trường, nên con số lạc quan hơn thực tế. Các cột edge chưa trừ phí. Cột "Lệnh thật sau phí" mô phỏng lệnh như người thật đánh: vào giá đóng cửa, cắt lỗ theo app, chốt lời 2R, tối đa 20 phiên, không chồng lệnh${COIN ? ', phí 0,2%' : ', không bán được trước chiều T+2, trừ phí + thuế 0,4%'}. Dùng để loại bỏ tín hiệu vô dụng, không phải để tin tuyệt đối vào tín hiệu tốt.</p>
+      <h3>Mô hình đang hình thành: bao nhiêu % thực sự hoàn thành?</h3>
+      <p class="muted">Mỗi lần app phát hiện một mô hình đang dang dở (chưa phá vỡ) trong lịch sử, sau 40 phiên kết cục ra sao. Lãi TB 20 phiên tính theo hướng kỳ vọng từ lúc phát hiện, chưa trừ phí.</p>
+      <div class="tscroll"><table><thead><tr><th>Mô hình đang hình thành</th><th>Số lần</th><th>Hoàn thành đúng hướng</th><th>Phá ngược</th><th>Tan rã</th><th>Lãi TB 20p</th></tr></thead><tbody>
+      ${Object.values(s._forming || {}).map(f => `<tr><td>${f.name}</td><td>${f.n}</td><td>${(f.done * 100).toFixed(0)}%</td><td>${(f.opposite * 100).toFixed(0)}%</td><td>${(f.none * 100).toFixed(0)}%</td><td>${f.fwd == null ? '–' : pct(f.fwd * 100, 2)}</td></tr>`).join('')}</tbody></table></div>
       <h3>Xu hướng có giúp gì không?</h3>
       <p class="muted">Lãi trung bình ${b.fwd} phiên sau, tách theo trạng thái xu hướng tại thời điểm đó.</p>
       <table><thead><tr><th>Trạng thái</th><th>Số phiên</th><th>Tỷ lệ tăng</th><th>Lãi TB</th></tr></thead><tbody>

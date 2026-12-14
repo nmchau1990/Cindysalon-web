@@ -135,3 +135,4 @@ th{color:var(--dim);font:600 10.5px var(--mono);letter-spacing:.5px;text-transfo
 .chartbar .tfs button.on{background:var(--amber);color:#181a20;font-weight:700}
 .chartbar button:disabled{opacity:.4;cursor:default}
 .reasons li.hist{border-color:#8ab4ff;font-size:13px}
+.reasons li.form{border-color:#f0b90b;background:rgba(240,185,11,.06)}

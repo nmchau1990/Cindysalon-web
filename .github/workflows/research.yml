@@ -1,0 +1,23 @@
+name: Nghiên cứu (chạy tay)
+on:
+  push:
+    branches: [research-ext]
+    paths: ["stock-scanner/research_*.py", ".github/workflows/research.yml"]
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pandas numpy requests TA-Lib
+      - working-directory: stock-scanner
+        run: python research_cdl.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cdl-results
+          path: stock-scanner/cdl_results.csv

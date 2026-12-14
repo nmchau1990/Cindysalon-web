@@ -10,6 +10,8 @@ import math
 import numpy as np
 import pandas as pd
 
+import geo
+
 FWD = 20  # số phiên nhìn về phía trước khi đo kết quả
 SPLIT = pd.Timestamp("2020-01-01")  # chia 2 giai đoạn để kiểm tra độ ổn định
 
@@ -27,6 +29,9 @@ PATTERNS = {
                       "Giá tạo hai đáy gần ngang nhau rồi vượt đỉnh ngắn hạn: vùng đáy được giữ hai lần."),
     "sell_climax": ("Cao trào bán (Selling Climax)", 1, "dao_chieu",
                     "Khối lượng tăng vọt trên 2,5 lần trung bình kèm râu dưới dài sau nhịp giảm: dấu hiệu bán tháo cạn kiệt (theo Wyckoff)."),
+    "three_outside_up": ("Ba nến bao ngoài tăng (Three Outside Up)", 1, "dao_chieu",
+                         "Nến đỏ, rồi nến xanh nhấn chìm thân nến đỏ, phiên thứ ba đóng cửa cao hơn nữa: nhấn chìm tăng đã được xác nhận. "
+                         "Trong kiểm định 61 mô hình nến (TA-Lib), đây là mô hình tăng duy nhất vượt rõ mức mua ngẫu nhiên."),
     "breakout55": ("Vượt đỉnh 55 phiên + khối lượng", 1, "tiem_nang",
                    "Giá đóng cửa vượt đỉnh cao nhất 55 phiên với khối lượng trên 1,5 lần trung bình: dòng tiền xác nhận xu hướng."),
     "pullback50": ("Điều chỉnh về EMA50 trong xu hướng tăng", 1, "tiem_nang",
@@ -46,10 +51,13 @@ PATTERNS = {
 }
 
 
-SHORT = {"hammer": "Búa", "bull_engulf": "Nhấn chìm", "morning_star": "Sao Mai", "rsi_bull_div": "PK RSI",
+SHORT = {"three_outside_up": "3 nến bao", "hammer": "Búa", "bull_engulf": "Nhấn chìm", "morning_star": "Sao Mai", "rsi_bull_div": "PK RSI",
          "double_bottom": "2 đáy", "sell_climax": "Cao trào", "breakout55": "Vượt đỉnh", "pullback50": "Về EMA50",
          "shooting_star": "Sao băng", "bear_engulf": "Nhấn chìm", "evening_star": "Sao Hôm", "rsi_bear_div": "PK RSI",
          "double_top": "2 đỉnh", "breakdown55": "Thủng đáy"}
+
+PATTERNS.update(geo.GEO)
+SHORT.update(geo.GEO_SHORT)
 
 
 def ema(s: pd.Series, n: int) -> pd.Series:
@@ -114,10 +122,15 @@ def enrich(df: pd.DataFrame) -> pd.DataFrame:
     brk_lo = c < l.shift(1).rolling(15).min()
     p["double_top"] = ((H2 - H1).abs() / H1 < 0.03) & brk_lo & ~brk_lo.shift(1).fillna(False).astype(bool) & (c.shift(45) < H1 * 0.88)
 
+    p["three_outside_up"] = (c.shift(2) < o.shift(2)) & (c1 > o.shift(1)) & (o.shift(1) < c.shift(2)) & (c1 > o.shift(2)) & (c > c1)
     p["sell_climax"] = prior_down & (v > 2.5 * df.vol20) & (lower >= 0.5 * (h - l)) & (c < df.ema50)
 
     for k, s in p.items():
         df["p_" + k] = s.fillna(False).astype(bool)
+    gflags, gshapes = geo.detect(df)
+    for k, arr in gflags.items():
+        df["p_" + k] = arr
+    df.attrs["geo"] = gshapes
     df["fwd"] = c.shift(-FWD) / c - 1
     up = (c > df.ema50) & (df.ema50 > df.ema200) & (df.ema200 > df.ema200.shift(20))
     dn = (c < df.ema50) & (df.ema50 < df.ema200) & (df.ema200 < df.ema200.shift(20))
@@ -176,7 +189,8 @@ def trade_sim(frames: list[pd.DataFrame], key: str, d: int, market: str = "vn") 
         return None
     r = np.array(res)
     return {"n": int(len(r)), "win": float((r[:, 0] > 0).mean()), "avg": float(r[:, 0].mean()),
-            "med_risk": float(np.median(r[:, 1])), "hold": float(r[:, 2].mean()), "cost": cost}
+            "med_risk": float(np.median(r[:, 1])), "hold": float(r[:, 2].mean()), "cost": cost,
+            "t": float(r[:, 0].mean() / (r[:, 0].std(ddof=1) / np.sqrt(len(r)))) if r[:, 0].std() > 0 else 0.0}
 
 
 def pattern_stats(frames: list[pd.DataFrame], market: str = "vn") -> dict:
@@ -218,6 +232,28 @@ def pattern_stats(frames: list[pd.DataFrame], market: str = "vn") -> dict:
         if len(sub):
             tr[str(t)] = {"name": lab, "n": int(len(sub)), "up": float((sub > 0).mean()), "mean": float(sub.mean())}
     out["_trend"] = tr
+    out["_forming"] = forming_stats(frames)
+    return out
+
+
+def forming_stats(frames: list[pd.DataFrame], horizon: int = 40) -> dict:
+    """Bao nhiêu % mô hình đang hình thành (như hiện tại) thực sự hoàn thành đúng hướng trong `horizon` phiên,
+    và lãi/lỗ TB 20 phiên tính từ lúc phát hiện (theo hướng kỳ vọng)."""
+    agg = {}
+    for f in frames:
+        flags = {k: f["p_" + k].to_numpy() for k in PATTERNS}
+        fwd = f.fwd.to_numpy()
+        for e in geo.forming_history(f, flags, horizon):
+            a = agg.setdefault(e["k"], {"n": 0, "done": 0, "opposite": 0, "none": 0, "fwd": []})
+            a["n"] += 1
+            a[e["outcome"]] += 1
+            d = geo.FORM_DIR[e["k"]]
+            if d and np.isfinite(fwd[e["t"]]):
+                a["fwd"].append(d * fwd[e["t"]])
+    out = {}
+    for k, a in agg.items():
+        out[k] = {"name": geo.FORM_NAME[k], "n": a["n"], "done": a["done"] / a["n"], "opposite": a["opposite"] / a["n"],
+                  "none": a["none"] / a["n"], "fwd": float(np.mean(a["fwd"])) if a["fwd"] else None, "horizon": horizon}
     return out
 
 
@@ -291,6 +327,34 @@ def recent_trades(df: pd.DataFrame, keys: list[str], crypto: bool, lookback: int
     return out
 
 
+SHRINK_K = 20  # số mẫu "ảo" của toàn thị trường khi gộp với số liệu riêng của mã
+
+
+def symbol_history(df: pd.DataFrame, stats: dict) -> list[dict]:
+    """Mã này đã từng đi theo những mô hình nào: số lần, tỷ lệ đúng hướng, lãi TB 20 phiên của riêng mã,
+    và ước lượng gộp với toàn thị trường (shrinkage) vì mỗi mã ít mẫu."""
+    out = []
+    fwd = df.fwd
+    for k, (name, d, _, _) in PATTERNS.items():
+        m = df["p_" + k].to_numpy() & fwd.notna().to_numpy()
+        n = int(m.sum())
+        if n == 0:
+            continue
+        sub = fwd[m]
+        mean_s = float(d * sub.mean())
+        win_s = float(((sub > 0) if d > 0 else (sub < 0)).mean())
+        g = stats.get(k, {})
+        mean_g = float(d * g["mean"]) if g.get("n") else 0.0
+        win_g = float(g.get("win", 0.5)) if g.get("n") else 0.5
+        out.append({"k": k, "name": name, "dir": d, "n": n, "win": round(win_s * 100, 1), "mean": round(mean_s * 100, 2),
+                    "win_all": round(win_g * 100, 1), "mean_all": round(mean_g * 100, 2),
+                    "win_mix": round((n * win_s + SHRINK_K * win_g) / (n + SHRINK_K) * 100, 1),
+                    "mean_mix": round((n * mean_s + SHRINK_K * mean_g) / (n + SHRINK_K) * 100, 2),
+                    "valid": bool(g.get("valid")), "cand": bool(g.get("candidate"))})
+    out.sort(key=lambda x: -x["mean_mix"])
+    return out
+
+
 def decide(sym: str, df: pd.DataFrame, stats: dict, divs: list[dict], today, market: str = "vn") -> dict:
     crypto = market == "crypto"
     last = df.iloc[-1]
@@ -320,6 +384,23 @@ def decide(sym: str, df: pd.DataFrame, stats: dict, divs: list[dict], today, mar
         name, d, _, expl = PATTERNS[k]
         when = df.time[df["p_" + k]].iloc[-1].strftime("%d/%m")
         reasons.append({"t": "bull" if d > 0 else "bear", "txt": f"{name} phiên {when}. {expl} {_stat_text(stats.get(k))}"})
+    sdir, stxt = geo.structure(df)
+    reasons.append({"t": "trend", "txt": f"Cấu trúc đỉnh-đáy: {stxt}."})
+    forming_now = geo.forming(df)
+    fst = stats.get("_forming", {})
+    for fm in forming_now:
+        st_ = fst.get(fm["k"])
+        dtxt = {1: "tăng", -1: "giảm", 0: "lên hoặc xuống"}[fm["dir"]]
+        trig = (f"vượt {_fmt(fm['trigger'])}" if fm["dir"] > 0 else f"thủng {_fmt(fm['trigger'])}" if fm["dir"] < 0
+                else f"vượt {_fmt(fm['trigger'])} (lên) hoặc thủng {_fmt(fm['trigger_dn'])} (xuống)")
+        prob = (f" Lịch sử rổ này: {st_['n']} lần gặp tình huống tương tự, {st_['done']*100:.0f}% hoàn thành đúng hướng trong {st_['horizon']} phiên"
+                + (f", {st_['opposite']*100:.0f}% phá ngược" if st_["opposite"] else "") + f", còn lại tan rã"
+                + (f"; lãi/lỗ TB 20 phiên theo hướng kỳ vọng {st_['fwd']*100:+.1f}%" if st_.get("fwd") is not None else "") + "."
+                if st_ and st_["n"] >= 20 else " Chưa đủ mẫu lịch sử để ước xác suất hoàn thành.")
+        reasons.append({"t": "form", "txt": f"Dự báo: {geo.FORM_NAME[fm['k']]}, hướng kỳ vọng {dtxt}. Kích hoạt khi giá đóng cửa {trig}; "
+                        f"cắt lỗ ~{_fmt(fm['stop'])}, mục tiêu đo theo chiều cao mô hình ~{_fmt(fm['target'])}.{prob} "
+                        f"Đây là xác suất, không phải chắc chắn: chưa phá vỡ thì chưa có tín hiệu."})
+        fm["prob"] = st_["done"] if st_ and st_["n"] >= 20 else None
     vr = float(last.volume / last.vol20) if last.vol20 else 1
     if vr >= 1.5:
         reasons.append({"t": "vol", "txt": f"Khối lượng phiên gần nhất gấp {vr:.1f} lần trung bình 20 phiên: dòng tiền đang chú ý."})
@@ -462,7 +543,8 @@ def decide(sym: str, df: pd.DataFrame, stats: dict, divs: list[dict], today, mar
             "value20": round(val20, 1), "ret63": round(ret63 * 100, 1), "action": action, "score": score,
             "patterns": [{"k": k, "name": PATTERNS[k][0], "dir": PATTERNS[k][1], "valid": bool(stats.get(k, {}).get("valid")), "cand": bool(stats.get(k, {}).get("candidate"))} for k in fresh],
             "reversal5": rev5, "reasons": reasons, "levels": levels, "dividends": upcoming, "cats": cats,
-            "trades": trades}
+            "trades": trades, "forming": forming_now, "phist": symbol_history(df, stats),
+            "years": round((df.time.iloc[-1] - df.time.iloc[0]).days / 365.25, 1)}
 
 
 def chart_payload(df: pd.DataFrame, bars: int = 200) -> dict:
@@ -476,9 +558,37 @@ def chart_payload(df: pd.DataFrame, bars: int = 200) -> dict:
                 markers.append({"time": t.time.iloc[i].strftime("%Y-%m-%d"), "dir": d, "k": k, "name": name, "short": SHORT[k]})
             last_i = i
     markers.sort(key=lambda m: m["time"])
+    off = len(df) - len(t)
+    day = lambda i: df.time.iloc[int(i)].strftime("%Y-%m-%d")
+    shapes = []
+    for g in df.attrs.get("geo", []):
+        if g["t"] < off + 10:
+            continue
+        lines = [[[day(max(i, off)), _sig(p if i >= off else _interp(seg, off))] for i, p in seg] for seg in g["lines"]]
+        shapes.append({"k": g["k"], "name": PATTERNS[g["k"]][0], "dir": PATTERNS[g["k"]][1], "time": day(g["t"]),
+                       "lines": lines, "stop": _sig(g["stop"]), "target": _sig(g["target"])})
+    bd = pd.offsets.BDay() if (df.time.dt.dayofweek < 5).all() else pd.offsets.Day()
+    last_t = df.time.iloc[-1]
+    def day2(i):
+        i = int(i)
+        return df.time.iloc[i].strftime("%Y-%m-%d") if i < len(df) else (last_t + bd * (i - len(df) + 1)).strftime("%Y-%m-%d")
+    forming = []
+    for fm in (geo.forming(df) if len(df) else []):
+        conv = lambda segs: [[[day2(max(i, off)), _sig(p if i >= off else _interp(seg, off))] for i, p in seg] for seg in segs]
+        forming.append({"k": fm["k"], "name": geo.FORM_NAME[fm["k"]], "dir": fm["dir"], "lines": conv(fm["lines"]), "proj": conv(fm["proj"]),
+                        "trigger": _sig(fm["trigger"]), "trigger_dn": _sig(fm.get("trigger_dn", fm["trigger"])),
+                        "stop": _sig(fm["stop"]), "target": _sig(fm["target"])})
     r = lambda s: [_sig(x) for x in s]
-    return {"t": ts, "o": r(t.open), "h": r(t.high), "l": r(t.low), "c": r(t.close), "v": [int(x) for x in t.volume],
-            "ema20": r(t.ema20), "ema50": r(t.ema50), "ema200": r(t.ema200), "markers": markers}
+    return {"forming": forming, "t": ts, "o": r(t.open), "h": r(t.high), "l": r(t.low), "c": r(t.close), "v": [int(x) for x in t.volume],
+            "ema20": r(t.ema20), "ema50": r(t.ema50), "ema200": r(t.ema200), "markers": markers, "geo": shapes[-6:]}
+
+
+def _interp(seg, i):
+    """Giá trên đoạn thẳng của mô hình tại phiên i (dùng khi cắt chart)."""
+    for (i1, p1), (i2, p2) in zip(seg, seg[1:]):
+        if i1 <= i <= i2 and i2 != i1:
+            return p1 + (p2 - p1) * (i - i1) / (i2 - i1)
+    return seg[0][1]
 
 
 def _nan2none(o):

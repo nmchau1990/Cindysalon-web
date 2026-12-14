@@ -100,8 +100,9 @@ def main():
         d = S.decide(s.replace("USDT", ""), df, stats, [], today, market="crypto")
         d.update(symbol=s.replace("USDT", ""), pair=s, exchange="BINANCE", tv=f"BINANCE:{s}", watch=s in ("BTCUSDT", "ETHUSDT"), core=s in core)
         cp = S.chart_payload(df)
-        cp["info"] = {k: d[k] for k in ("reasons", "levels", "dividends", "trades")}
-        d.pop("trades", None)
+        cp["info"] = {k: d[k] for k in ("reasons", "levels", "dividends", "trades", "phist", "years")}
+        for k_ in ("trades", "phist", "forming"):
+            d.pop(k_, None)
         (OUT / "ohlc" / f"{d['symbol']}.json").write_text(S.jdumps(cp, separators=(",", ":")), encoding="utf-8")
         d["reasons"] = []
         rows.append(d)
@@ -117,6 +118,11 @@ def main():
     recent = {}
     for h in hist:
         recent[(h["symbol"], h["action"])] = max(recent.get((h["symbol"], h["action"]), ""), h["date"])
+    byday = {(r["symbol"], r["date"]): r for r in rows}
+    for h in hist:  # bổ sung cắt lỗ/mục tiêu cho khuyến nghị ghi cùng phiên bởi bản cũ (cùng dữ liệu, không phải tính lại)
+        r = byday.get((h["symbol"], h["date"]))
+        if r and not h.get("stop") and r.get("levels"):
+            h["stop"], h["target"] = r["levels"].get("stop"), r["levels"].get("target")
     for r in rows:
         if r["action"] in ("MUA", "MUA THĂM DÒ", "MUA KHI ĐIỀU CHỈNH", "THEO DÕI MUA", "BÁN KHỐNG", "THEO DÕI BÁN", "CHỐT LỜI MỘT PHẦN") \
                 and recent.get((r["symbol"], r["action"]), "") < cutoff:
