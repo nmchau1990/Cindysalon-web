@@ -1,0 +1,27 @@
+[
+{
+"symbol": "KITE",
+"date": "2026-12-13",
+"price": 0.0718,
+"action": "THEO DÕI BÁN",
+"patterns": [
+"bear_engulf",
+"breakdown55"
+],
+"stop": 0.0541595,
+"target": 0.107081,
+"logged": "2026-12-14 14:00"
+},
+{
+"symbol": "MOVR",
+"date": "2026-12-13",
+"price": 0.284,
+"action": "THEO DÕI BÁN",
+"patterns": [
+"breakdown55"
+],
+"stop": 0.147698,
+"target": 0.556605,
+"logged": "2026-12-14 14:00"
+}
+]
