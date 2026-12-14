@@ -16,4 +16,8 @@ jobs:
           python-version: "3.12"
       - run: pip install pandas numpy requests TA-Lib
       - working-directory: stock-scanner
-        run: python research_mkt.py
+        run: python research_wr.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wr-grid
+          path: stock-scanner/wr_grid.csv
