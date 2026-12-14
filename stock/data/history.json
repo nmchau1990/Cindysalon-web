@@ -6,7 +6,10 @@
 "action": "THEO DÕI MUA",
 "patterns": [
 "breakout55"
-]
+],
+"stop": 17.7698,
+"target": 25.3605,
+"now": 0.0
 },
 {
 "symbol": "BFC",
@@ -15,6 +18,162 @@
 "action": "THEO DÕI MUA",
 "patterns": [
 "breakout55"
-]
+],
+"stop": 62.0323,
+"target": 85.6355,
+"now": 0.0
+},
+{
+"symbol": "PET",
+"date": "2026-12-14",
+"price": 50.7,
+"action": "MUA",
+"patterns": [
+"three_outside_up",
+"shooting_star"
+],
+"stop": 45.6462,
+"target": 60.8077,
+"logged": "2026-12-14 14:14",
+"now": 0.0
+},
+{
+"symbol": "AAS",
+"date": "2026-12-14",
+"price": 10.7,
+"action": "MUA",
+"patterns": [
+"bull_engulf",
+"rsi_bull_div",
+"three_outside_up"
+],
+"stop": 8.44896,
+"target": 15.2021,
+"logged": "2026-12-14 14:14",
+"now": 0.0
+},
+{
+"symbol": "CMG",
+"date": "2026-12-14",
+"price": 22.7,
+"action": "MUA KHI ĐIỀU CHỈNH",
+"patterns": [
+"double_bottom",
+"three_outside_up"
+],
+"stop": 19.8523,
+"target": 28.3953,
+"logged": "2026-12-14 14:14",
+"now": 0.0
+},
+{
+"symbol": "HDB",
+"date": "2026-12-14",
+"price": 20.85,
+"action": "MUA",
+"patterns": [
+"bull_engulf",
+"three_outside_up"
+],
+"stop": 20.0479,
+"target": 22.4543,
+"logged": "2026-12-14 14:14",
+"now": 0.0
+},
+{
+"symbol": "SIP",
+"date": "2026-12-14",
+"price": 42.65,
+"action": "MUA",
+"patterns": [
+"three_outside_up"
+],
+"stop": 41.1672,
+"target": 45.6155,
+"logged": "2026-12-14 14:14",
+"now": 0.0
+},
+{
+"symbol": "KSV",
+"date": "2026-12-14",
+"price": 96.0,
+"action": "MUA",
+"patterns": [
+"three_outside_up"
+],
+"stop": 90.8748,
+"target": 106.25,
+"logged": "2026-12-14 14:14",
+"now": 0.0
+},
+{
+"symbol": "DGC",
+"date": "2026-12-14",
+"price": 33.65,
+"action": "MUA",
+"patterns": [
+"three_outside_up"
+],
+"stop": 31.082,
+"target": 38.7859,
+"logged": "2026-12-14 14:14",
+"now": 0.0
+},
+{
+"symbol": "LPS",
+"date": "2026-12-14",
+"price": 16.9,
+"action": "MUA",
+"patterns": [
+"double_bottom",
+"three_outside_up",
+"bear_engulf"
+],
+"stop": 14.9052,
+"target": 20.8896,
+"logged": "2026-12-14 14:14",
+"now": 0.0
+},
+{
+"symbol": "TCM",
+"date": "2026-12-14",
+"price": 13.6,
+"action": "MUA",
+"patterns": [
+"three_outside_up"
+],
+"stop": 12.559,
+"target": 15.6819,
+"logged": "2026-12-14 14:14",
+"now": 0.0
+},
+{
+"symbol": "AAN",
+"date": "2026-12-14",
+"price": 12.1,
+"action": "MUA",
+"patterns": [
+"bull_engulf",
+"three_outside_up"
+],
+"stop": 11.4286,
+"target": 13.4429,
+"logged": "2026-12-14 14:14",
+"now": 0.0
+},
+{
+"symbol": "THD",
+"date": "2026-12-14",
+"price": 49.2,
+"action": "MUA",
+"patterns": [
+"bull_engulf",
+"rsi_bull_div",
+"three_outside_up"
+],
+"stop": 38.9858,
+"target": 69.6284,
+"logged": "2026-12-14 14:14",
+"now": 0.0
 }
 ]

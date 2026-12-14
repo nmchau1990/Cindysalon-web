@@ -23,5 +23,72 @@
 "stop": 0.147698,
 "target": 0.556605,
 "logged": "2026-12-14 14:00"
+},
+{
+"symbol": "INIT",
+"date": "2026-12-13",
+"price": 0.16223,
+"action": "THEO DÕI MUA",
+"patterns": [
+"three_outside_up",
+"shooting_star"
+],
+"stop": 0.0931016,
+"target": 0.300487,
+"logged": "2026-12-14 14:15",
+"now": 0.0
+},
+{
+"symbol": "PORTO",
+"date": "2026-12-13",
+"price": 0.314,
+"action": "THEO DÕI MUA",
+"patterns": [
+"bull_engulf",
+"three_outside_up"
+],
+"stop": 0.181362,
+"target": 0.579275,
+"logged": "2026-12-14 14:15",
+"now": 0.0
+},
+{
+"symbol": "MUB",
+"date": "2026-12-13",
+"price": 766.56,
+"action": "THEO DÕI MUA",
+"patterns": [
+"three_outside_up"
+],
+"stop": 637.061,
+"target": 1025.56,
+"logged": "2026-12-14 14:15",
+"now": 0.0
+},
+{
+"symbol": "SKY",
+"date": "2026-12-13",
+"price": 0.04368,
+"action": "THEO DÕI MUA",
+"patterns": [
+"three_outside_up"
+],
+"stop": 0.0361513,
+"target": 0.0587373,
+"logged": "2026-12-14 14:15",
+"now": 0.0
+},
+{
+"symbol": "SAPIEN",
+"date": "2026-12-13",
+"price": 0.03568,
+"action": "THEO DÕI MUA",
+"patterns": [
+"three_outside_up"
+],
+"stop": 0.0225331,
+"target": 0.0619739,
+"logged": "2026-12-14 14:15",
+"now": 0.0
 }
 ]
