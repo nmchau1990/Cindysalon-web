@@ -479,6 +479,12 @@ def decide(sym: str, df: pd.DataFrame, stats: dict, divs: list[dict], today, mar
         else:
             action = "BÁN / TRÁNH MUA"
             why = ("Tín hiệu giảm (đã kiểm định)" + (" khi xu hướng không tăng" if trend_ok else "") + ": thoát hàng, không bắt đáy. (Cổ phiếu VN gần như không bán khống được, bán ở đây là thoát hàng.)")
+    elif (vbull or cbull) and trend == -1 and not crypto:
+        # tạm thời (14/12/2026): lệnh giả định thực tế cho thấy mua tín hiệu nến/vượt đỉnh khi đang xu hướng giảm thua liên tục.
+        # Chưa khuyên mua cho tới khi có xác nhận đảo chiều đã kiểm định.
+        action = "THEO DÕI"
+        why = ("Có tín hiệu tăng nhưng giá đang trong XU HƯỚNG GIẢM (dưới các đường EMA). Kết quả thực tế gần đây cho thấy mua sớm "
+               "kiểu này hay bị bắt dao rơi, nên app chưa khuyên mua. Chờ xác nhận đảo chiều (vd. vượt đỉnh gần nhất, lấy lại EMA20).")
     elif vbull:
         if trend_eff == -1:
             action = "MUA THĂM DÒ" if c > float(last.ema20) else "THEO DÕI"
