@@ -31,12 +31,14 @@ jobs:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           NTFY_TEST: ${{ github.event.inputs.test }}
           FTMO_FORCE: ${{ github.event.inputs.test }}
-        run: python ftmo.py
+        run: |
+          python ftmo.py
+          python btc_test.py || echo 'btc_test lỗi'
       - name: Lưu dữ liệu
         run: |
           git config user.name "stock-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add stock/data/ftmo.json
+          git add stock/data/ftmo.json stock/data/btc_test.json 2>/dev/null || git add stock/data/ftmo.json
           git diff --cached --quiet && exit 0
           git commit -m "BTC H4 FTMO $(date -u +%Y-%m-%d\ %H:%M)"
           git pull --rebase -X theirs
