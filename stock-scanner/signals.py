@@ -474,8 +474,8 @@ def decide(sym: str, df: pd.DataFrame, stats: dict, divs: list[dict], today, mar
                     reasons.append({"t": "warn", "txt": f"{PATTERNS[k][0]}: KHÔNG qua bộ lọc lệnh thua: {'; '.join(fl)}. "
                                     "Kiểm định 2013-2026: lệnh thua chủ yếu đến từ thị trường chung xấu, nên app bỏ qua tín hiệu này."})
                 elif k == "breakout55":
-                    reasons.append({"t": "bull", "txt": "Vượt đỉnh 55 phiên qua đủ 6 bộ lọc lệnh thua. Kiểm định 2020-6/2026 sau lọc: "
-                                    "1.980 lệnh, thắng 51%, lãi TB +2,75%/lệnh sau phí (trước lọc 46%, +1,43%)."})
+                    reasons.append({"t": "bull", "txt": "Vượt đỉnh 55 phiên qua đủ 7 bộ lọc lệnh thua (kể cả đã vượt lên trên vùng tích luỹ cũ khung tuần). "
+                                    "Kiểm định 2020-6/2026 sau lọc: 1.412 lệnh, thắng 52%, lãi TB +3,2%/lệnh sau phí (trước lọc 46%, +1,43%)."})
     cbull = [k for k in bull if stats.get(k, {}).get("candidate")]
     vbull = [k for k in bull if stats.get(k, {}).get("valid")]
     vbear = [k for k in bear if stats.get(k, {}).get("valid")]
@@ -692,7 +692,7 @@ def decide(sym: str, df: pd.DataFrame, stats: dict, divs: list[dict], today, mar
             "value20": round(val20, 1), "ret63": round(ret63 * 100, 1), "action": action, "score": score,
             "patterns": [{"k": k, "name": PATTERNS[k][0], "dir": PATTERNS[k][1], "valid": bool(stats.get(k, {}).get("valid")), "cand": bool(stats.get(k, {}).get("candidate"))} for k in fresh],
             "reversal5": rev5, "reasons": reasons, "levels": levels, "dividends": upcoming, "cats": cats,
-            "trades": trades, "forming": forming_now, "phist": symbol_history(df, stats), "plain": plain, "star": bool(star),
+            "trades": trades, "forming": forming_now, "phist": symbol_history(df, stats), "plain": plain, "star": bool(star), "supply": MT.get("supply") if MT else None,
             "years": round((df.time.iloc[-1] - df.time.iloc[0]).days / 365.25, 1)}
 
 
@@ -755,9 +755,24 @@ def jdumps(o, **kw):
     return json.dumps(_nan2none(o), ensure_ascii=False, allow_nan=False, **kw)
 
 
+def supply_zone(df: pd.DataFrame, i: int | None = None) -> dict | None:
+    """Độ dày vùng tích luỹ cũ trên đầu (bộ lọc 7, ý của sếp 14/12/2026): trong 104 tuần đã đóng trước tuần của phiên i,
+    tỉ lệ số tuần có giá đóng cửa nằm trong (giá, giá x 1,20]. Cần >= 62 tuần. Trả về pct (%), lo/hi (biên giá các tuần đó)."""
+    i = len(df) - 1 if i is None else i
+    c = float(df.close.iloc[i])
+    d = df.iloc[: i + 1].set_index("time")
+    wk = d.close.resample("W-FRI").last().dropna()
+    wk = wk[wk.index.to_period("W-FRI") < d.index[-1].to_period("W-FRI")].tail(104)
+    if len(wk) < 62:
+        return None
+    inb = wk[(wk > c) & (wk <= c * 1.2)]
+    pct = len(inb) / len(wk) * 100
+    return {"pct": round(pct, 1), "lo": _sig(float(inb.min())) if len(inb) else None, "hi": _sig(float(inb.max())) if len(inb) else None}
+
+
 def bo_filters(df: pd.DataFrame, key: str, ctx: dict | None) -> list[str]:
     """Bộ lọc lệnh thua (fable-research/BO_LOC_LENH_THUA.md, kiểm 2013-2026). Trả về danh sách điều kiện KHÔNG đạt.
-    breakout55: cả 6 lọc. Three Outside Up: lọc 1-4 (đứng ngoài khi thị trường xấu)."""
+    breakout55: cả 7 lọc (7 = vùng tích luỹ tuần trên đầu < 10%). Three Outside Up: lọc 1-4 + vùng trên đầu < 25%."""
     fail = []
     i = int(np.flatnonzero(df["p_" + key].values)[-1])
     val = float((df.close * df.volume).iloc[max(0, i - 19): i + 1].median()) * 1000 / 1e9
@@ -770,6 +785,10 @@ def bo_filters(df: pd.DataFrame, key: str, ctx: dict | None) -> list[str]:
             fail.append("VN-Index dưới MA200")
         if ctx.get("low20") is not None and ctx["low20"] >= 3:
             fail.append(f"{str(ctx['low20']).replace('.', ',')}% mã thủng đáy 20 phiên (cần < 3%)")
+    sz = supply_zone(df, i)
+    lim = 10 if key == "breakout55" else 25
+    if sz and sz["pct"] >= lim:
+        fail.append(f"vùng tích luỹ cũ khung tuần ngay trên đầu còn dày ({sz['pct']:.0f}% số tuần 2 năm qua đóng cửa trong khoảng giá vào tới +20%, cần < {lim}%): chưa phá cản")
     if key == "breakout55":
         rng, a = float(df.high.iloc[i] - df.low.iloc[i]), float(df.atr.iloc[i - 1]) if i > 0 else float(df.atr.iloc[i])
         if a and rng > 2.7 * a:
@@ -799,7 +818,7 @@ def mtf(df: pd.DataFrame) -> dict:
     cur_m, cur_w = d.index[-1].to_period("M"), d.index[-1].to_period("W-FRI")
     moc = mo[mo.index.to_period("M") < cur_m]     # chỉ tháng/tuần đã đóng
     wkc = wk[wk.index.to_period("W-FRI") < cur_w]
-    out = {"price": c}
+    out = {"price": c, "supply": supply_zone(df)}
     ma10 = moc.close.rolling(10).mean()
     if len(moc) >= 13 and np.isfinite(ma10.iloc[-1]):
         out["m_up"] = bool(moc.close.iloc[-1] > ma10.iloc[-1] and ma10.iloc[-1] > ma10.iloc[-4])
@@ -838,9 +857,17 @@ def mtf_lines(m: dict, fmt, entry_sup: float) -> list[str]:
         L.append(f"Tuần: {word(m['w_up'])} (so với MA30 tuần {fmt(m['w_ma'])}); {lv('w')}.")
     if "d_up" in m:
         L.append("Ngày: LÊN (giá trên MA50, MA50 trên MA200)." if m["d_up"] else "Ngày: chưa lên (cần giá trên MA50 và MA50 trên MA200).")
+    sz = m.get("supply")
+    if sz:
+        if sz["pct"] < 10:
+            L.append(f"Vùng cản khung tuần phía trên (giá tới +20%): ĐÃ VƯỢT, trên đầu gần như trống ({sz['pct']:.0f}% số tuần 2 năm qua).")
+        else:
+            L.append(f"Vùng cản khung tuần phía trên: {'DÀY' if sz['pct'] >= 25 else 'MỎNG'} ({sz['pct']:.0f}% số tuần 2 năm qua đóng cửa trong khoảng "
+                     f"{fmt(sz['lo'])} – {fmt(sz['hi'])}). " + ("Chưa phá cản: vượt đỉnh lúc này hay thất bại, chờ giá đóng tuần trên vùng này." if sz["pct"] >= 25
+                     else "Còn ít hàng cũ trên đầu."))
     L.append(f"H4/H1: chỉ để canh điểm vào (xem nút H4/H1 trên chart): vào khi giá giữ trên {fmt(entry_sup)}, tránh mua lúc nến H1 vừa tăng dựng đứng. Phần này chưa kiểm định được.")
     n = sum(bool(m.get(k)) for k in ("m_up", "w_up", "d_up"))
-    L.insert(0, f"Thuận {n}/3 khung lớn. Kiểm định: thuận khung lớn chỉ giúp thêm ~0,5-1%/lệnh, có cản phía trên hay không gần như không ảnh hưởng.")
+    L.insert(0, f"Thuận {n}/3 khung lớn. Kiểm định: thuận khung lớn chỉ giúp thêm ~0,5-1%/lệnh; khoảng cách tới đỉnh cũ không quan trọng, quan trọng là vùng tích luỹ cũ trên đầu dày hay mỏng (xem dòng vùng cản).")
     return L
 
 

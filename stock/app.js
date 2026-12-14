@@ -221,6 +221,11 @@
         cs.createPriceLine({ price: r.levels.stop, color: '#f6465d', lineStyle: 2, lineWidth: 1, title: 'Cắt lỗ' });
         cs.createPriceLine({ price: r.levels.target, color: '#0ecb81', lineStyle: 2, lineWidth: 1, title: 'Mục tiêu' });
       }
+      const Z = r.supply;   // vùng tích luỹ cũ khung tuần trên đầu (giá tới +20%)
+      if (Z && Z.pct >= 10 && Z.lo && Z.hi) {
+        cs.createPriceLine({ price: Z.hi, color: '#a78bfa', lineStyle: 1, lineWidth: 2, title: `Vùng cản ${Z.pct >= 25 ? 'dày' : 'mỏng'}` });
+        cs.createPriceLine({ price: Z.lo, color: '#a78bfa', lineStyle: 1, lineWidth: 2, title: '' });
+      }
       if (!d.weekly) { if (rich) { drawGeo(d, good); drawForming(cs, d); } drawZones(cs, d, sym, rich ? mk : []); }
       chart.timeScale().setVisibleLogicalRange({ from: d.weekly ? 0 : d.t.length - (MOBILE() ? 70 : 130), to: d.t.length + 3 });
     }
