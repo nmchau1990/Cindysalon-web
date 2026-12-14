@@ -13,6 +13,9 @@ OUT = pathlib.Path(__file__).resolve().parent.parent / "stock" / "data" / "ftmo.
 EQUITY = float(os.environ.get("BINANCE_EQUITY", "500"))   # vốn ví Futures (USDT), sếp chỉnh trên trang
 RISK = float(os.environ.get("BINANCE_RISK", "3"))           # % vốn chấp nhận mất mỗi lệnh
 LEV = float(os.environ.get("BINANCE_LEV", "3"))             # đòn bẩy isolated khuyên dùng
+FTMO_EQUITY = float(os.environ.get("FTMO_EQUITY", "9737"))  # sếp tự vào thêm lệnh H4 trên FTMO
+FTMO_RISK = float(os.environ.get("FTMO_RISK", "3"))
+FTMO_MARGIN = float(os.environ.get("FTMO_MARGIN", "90"))      # % số dư tối đa làm ký quỹ (BTC FTMO ~1:1)
 BAR_OFFSET = int(os.environ.get("BAR_OFFSET_H", "0"))       # 0 = nến H4/D1 theo giờ UTC như chart Binance
 TRACK_FROM = pd.Timestamp(os.environ.get("FTMO_TRACK_FROM", "2026-12-14"))  # sếp bắt đầu vào tay từ ngày này
 
@@ -93,6 +96,15 @@ def lots(entry, sl, equity=EQUITY, risk=RISK, lev=LEV):
     return round(float(qty), 3), round(float(qty * dist / equity * 100), 2), round(float(qty * entry / lev), 0)
 
 
+def ftmo_lots(entry, sl, equity=FTMO_EQUITY, risk=FTMO_RISK, margin=FTMO_MARGIN):
+    """Lot BTCUSD FTMO (1 lot = 1 BTC, bước 0,01), trần ký quỹ ~1:1. Trả về (lot, % rủi ro thật)."""
+    dist = abs(entry - sl)
+    raw = equity * risk / 100 / dist
+    cap = equity * margin / 100 / entry
+    q = np.floor(min(raw, cap) / 0.01 + 1e-9) * 0.01
+    return round(float(q), 2), round(float(q * dist / equity * 100), 2)
+
+
 def fetch_h1(days=260) -> pd.DataFrame:
     url = "https://data-api.binance.vision/api/v3/klines"
     end, rows = None, []
@@ -117,10 +129,12 @@ def message(ev, h4):
     s = "LONG" if ev["side"] > 0 else "SHORT"
     if ev["kind"] == "entry":
         q, rp, mg = lots(ev["price"], ev["sl"])
+        fl = ftmo_lots(ev["price"], ev["sl"])
         return (f"VÀO LỆNH {s} BTCUSDT (Binance)", f"Nến H4 đóng {t} UTC. Giá ~{fmt(ev['price'])}. "
                 f"Cắt lỗ {fmt(ev['sl'])} (cách {fmt(ATRK*ev['atr'])}). Khối lượng {str(q).replace('.', ',')} BTC cho vốn {fmt(EQUITY)} USDT (mất ~{str(rp).replace(".", ",")}% nếu chạm cắt lỗ), "
                 f"isolated {LEV:g}x, ký quỹ ~{fmt(mg)} USDT. Không đặt chốt lời: thoát khi có thông báo đóng lệnh. "
-                f"Đặt cắt lỗ = giá khớp {'-' if ev['side']>0 else '+'} {fmt(ATRK*ev['atr'])}.", "high")
+                f"Đặt cắt lỗ = giá khớp {'-' if ev['side']>0 else '+'} {fmt(ATRK*ev['atr'])}. "
+                f"Nếu vào cả FTMO: {str(fl[0]).replace('.', ',')} lot BTCUSD (số dư {fmt(FTMO_EQUITY)}, mất ~{str(fl[1]).replace('.', ',')}% nếu chạm cắt lỗ; swap 30%/năm).", "high")
     if ev["kind"] == "exit":
         return (f"ĐÓNG LỆNH {s} BTCUSDT", f"Nến H4 đóng {t} UTC giá {fmt(ev['price'])} {'dưới đáy' if ev['side']>0 else 'trên đỉnh'} kênh 50 nến ({fmt(ev['level'])}). Đóng lệnh ngay.", "high")
     return (f"{s} BTCUSDT chạm cắt lỗ", f"Giá chạm cắt lỗ {fmt(ev['price'])} trong nến {t} UTC. Kiểm tra Binance lệnh đã đóng chưa.", "default")
@@ -152,7 +166,7 @@ def main():
     lot_now = lots(state["entry"], state["sl"]) if state["side"] else None
     tail = h4c.tail(300)
     out = {"generated": dt.datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC"), "last_bar": last_bar,
-           "server_now": str(now_srv)[:16], "equity": EQUITY, "risk": RISK, "lev": LEV, "venue": "binance", "tz": "UTC" if BAR_OFFSET == 0 else f"UTC+{BAR_OFFSET}",
+           "server_now": str(now_srv)[:16], "equity": EQUITY, "risk": RISK, "lev": LEV, "ftmo": {"equity": FTMO_EQUITY, "risk": FTMO_RISK, "margin": FTMO_MARGIN}, "venue": "binance", "tz": "UTC" if BAR_OFFSET == 0 else f"UTC+{BAR_OFFSET}",
            "state": state, "lot": lot_now, "next": nxt,
            "trades": [dict(side=t["side"], t_in=str(t["t_in"])[:16], entry=round(t["entry"], 1), sl=round(t["sl0"], 1),
                            t_out=str(t["t_out"])[:16], exit=round(t["exit"], 1), why=t["why"], R=round(t["R"], 2)) for t in trades[-30:]],
