@@ -450,6 +450,7 @@ def decide(sym: str, df: pd.DataFrame, stats: dict, divs: list[dict], today, mar
     if val20 < low_warn:
         reasons.append({"t": "warn", "txt": f"Thanh khoản thấp (~{val20:.1f} {unit}): dễ bị kéo xả, khó thoát hàng."})
 
+    MT = mtf(df) if not crypto else {}
     # quyết định: chỉ dùng mô hình đã qua kiểm định trên dữ liệu thật
     tr = stats.get("_trend", {})
     tup, tdn = tr.get("1"), tr.get("-1")
@@ -462,6 +463,19 @@ def decide(sym: str, df: pd.DataFrame, stats: dict, divs: list[dict], today, mar
     else:
         trend_eff = trend
         tnote = ""
+    filtered = []
+    if not crypto:   # bộ lọc lệnh thua (14/12/2026): tín hiệu không qua lọc thì không dùng để khuyên mua
+        for k in ("breakout55", "three_outside_up"):
+            if k in bull:
+                fl = bo_filters(df, k, ctx)
+                if fl:
+                    bull = [b for b in bull if b != k]
+                    filtered.append(k)
+                    reasons.append({"t": "warn", "txt": f"{PATTERNS[k][0]}: KHÔNG qua bộ lọc lệnh thua: {'; '.join(fl)}. "
+                                    "Kiểm định 2013-2026: lệnh thua chủ yếu đến từ thị trường chung xấu, nên app bỏ qua tín hiệu này."})
+                elif k == "breakout55":
+                    reasons.append({"t": "bull", "txt": "Vượt đỉnh 55 phiên qua đủ 6 bộ lọc lệnh thua. Kiểm định 2020-6/2026 sau lọc: "
+                                    "1.980 lệnh, thắng 51%, lãi TB +2,75%/lệnh sau phí (trước lọc 46%, +1,43%)."})
     cbull = [k for k in bull if stats.get(k, {}).get("candidate")]
     vbull = [k for k in bull if stats.get(k, {}).get("valid")]
     vbear = [k for k in bear if stats.get(k, {}).get("valid")]
@@ -587,7 +601,7 @@ def decide(sym: str, df: pd.DataFrame, stats: dict, divs: list[dict], today, mar
     if ctx and not crypto and action in ("ĐỨNG NGOÀI", "THEO DÕI", "NẮM GIỮ", "THEO DÕI MUA", "TRÁNH MUA") and val20 >= 1 and c >= 3:
         hi250 = float(df.high.tail(250).max())
         rs = ctx.get("rs120")
-        if ctx.get("A1") and rs is not None and rs > 0.7:
+        if ctx.get("A1") and rs is not None and rs > 0.7 and MT.get("m_above", True):
             regime_rule = ("A1", "Thị trường vừa bị bán tháo rồi bật lại, mã thuộc nhóm khỏe nhất 6 tháng", 56, 60, 2.0)
         elif ctx.get("A3") and c >= hi250 * 0.95:
             regime_rule = ("A3", "Thị trường yên và đang lên, mã sát đỉnh 52 tuần", 56, 60, 1.1)
@@ -620,7 +634,9 @@ def decide(sym: str, df: pd.DataFrame, stats: dict, divs: list[dict], today, mar
               0: "đang đi ngang, chưa rõ xu hướng"}[trend]
     pw = [f"Giá {tplain}."]
     sig_names = [f"{PATTERNS[k][0]} (phiên {df.time[df['p_' + k]].iloc[-1].strftime('%d/%m')})" for k in fresh
-                 if stats.get(k, {}).get("valid") or stats.get(k, {}).get("candidate")]
+                 if (stats.get(k, {}).get("valid") or stats.get(k, {}).get("candidate")) and k not in filtered]
+    if filtered:
+        pw.append("Bị loại vì không qua bộ lọc lệnh thua: " + ", ".join(PATTERNS[k][0] for k in filtered) + ".")
     pw.append("Tín hiệu đang có: " + "; ".join(sig_names) + "." if sig_names else "Hiện không có tín hiệu mua/bán nào đáng tin.")
     pw.append(why.split(". ")[0].rstrip(".") + ".")
     vnd = (lambda x: f"{x:,.0f}".replace(",", ".") if x >= 1000 else f"{x:.4g}".replace(".", ",")) if crypto else (lambda x: f"{x * 1000:,.0f}".replace(",", "."))
@@ -658,6 +674,8 @@ def decide(sym: str, df: pd.DataFrame, stats: dict, divs: list[dict], today, mar
     if not risk:
         risk.append("Mọi tín hiệu đều có thể sai; luôn đặt cắt lỗ.")
     plain = {"verdict": action, "why": pw, "plan": plan, "odds": odds, "risk": " ".join(risk)}
+    if MT:
+        plain["mtf"] = mtf_lines(MT, vnd, float(df.low.tail(10).min()))
 
     cats = []
     if action.startswith("MUA") or action in ("THEO DÕI MUA", "KHUYẾN NGHỊ MUA"):
@@ -737,6 +755,95 @@ def jdumps(o, **kw):
     return json.dumps(_nan2none(o), ensure_ascii=False, allow_nan=False, **kw)
 
 
+def bo_filters(df: pd.DataFrame, key: str, ctx: dict | None) -> list[str]:
+    """Bộ lọc lệnh thua (fable-research/BO_LOC_LENH_THUA.md, kiểm 2013-2026). Trả về danh sách điều kiện KHÔNG đạt.
+    breakout55: cả 6 lọc. Three Outside Up: lọc 1-4 (đứng ngoài khi thị trường xấu)."""
+    fail = []
+    i = int(np.flatnonzero(df["p_" + key].values)[-1])
+    val = float((df.close * df.volume).iloc[max(0, i - 19): i + 1].median()) * 1000 / 1e9
+    if val < 1:
+        fail.append(f"thanh khoản trung vị 20 phiên chỉ ~{val:.2f} tỷ (cần ≥ 1 tỷ)")
+    if ctx:
+        if ctx.get("br50") is not None and ctx["br50"] < 50:
+            fail.append(f"chỉ {ctx['br50']:.0f}% mã thanh khoản trên MA50 (cần ≥ 50%)")
+        if ctx.get("idx200") is False:
+            fail.append("VN-Index dưới MA200")
+        if ctx.get("low20") is not None and ctx["low20"] >= 3:
+            fail.append(f"{str(ctx['low20']).replace('.', ',')}% mã thủng đáy 20 phiên (cần < 3%)")
+    if key == "breakout55":
+        rng, a = float(df.high.iloc[i] - df.low.iloc[i]), float(df.atr.iloc[i - 1]) if i > 0 else float(df.atr.iloc[i])
+        if a and rng > 2.7 * a:
+            fail.append(f"nến vượt đỉnh quá dài ({rng / a:.1f} ATR, tối đa 2,7)")
+        if i >= 60:
+            r60 = float(df.close.iloc[i] / df.close.iloc[i - 60] - 1)
+            if r60 < 0.07:
+                fail.append(f"60 phiên trước mã chỉ {r60 * 100:+.0f}% (cần ≥ +7%)")
+    return fail
+
+
+def _pivots(hi: pd.Series, lo: pd.Series, k: int):
+    """Đỉnh/đáy đã xác nhận: cao (thấp) nhất so với k nến trước và k nến sau."""
+    w = 2 * k + 1
+    ph = hi[(hi == hi.rolling(w, center=True).max())].dropna()
+    pl = lo[(lo == lo.rolling(w, center=True).min())].dropna()
+    return ph, pl
+
+
+def mtf(df: pd.DataFrame) -> dict:
+    """Đa khung Tháng -> Tuần -> Ngày (fable-research/DA_KHUNG.md). Chỉ để đọc, kiểm định cho thấy tác dụng nhỏ."""
+    d = df.set_index("time")
+    c = float(d.close.iloc[-1])
+    agg = {"high": "max", "low": "min", "close": "last"}
+    mo = d.resample("ME").agg(agg).dropna()
+    wk = d.resample("W-FRI").agg(agg).dropna()
+    cur_m, cur_w = d.index[-1].to_period("M"), d.index[-1].to_period("W-FRI")
+    moc = mo[mo.index.to_period("M") < cur_m]     # chỉ tháng/tuần đã đóng
+    wkc = wk[wk.index.to_period("W-FRI") < cur_w]
+    out = {"price": c}
+    ma10 = moc.close.rolling(10).mean()
+    if len(moc) >= 13 and np.isfinite(ma10.iloc[-1]):
+        out["m_up"] = bool(moc.close.iloc[-1] > ma10.iloc[-1] and ma10.iloc[-1] > ma10.iloc[-4])
+        out["m_above"] = bool(moc.close.iloc[-1] > ma10.iloc[-1])
+        out["m_ma"] = float(ma10.iloc[-1])
+    ma30 = wkc.close.rolling(30).mean()
+    if len(wkc) >= 35 and np.isfinite(ma30.iloc[-1]):
+        out["w_up"] = bool(wkc.close.iloc[-1] > ma30.iloc[-1] and ma30.iloc[-1] > ma30.iloc[-6])
+        out["w_ma"] = float(ma30.iloc[-1])
+    s50, s200 = d.close.rolling(50).mean(), d.close.rolling(200).mean()
+    if np.isfinite(s200.iloc[-1]):
+        out["d_up"] = bool(c > s50.iloc[-1] > s200.iloc[-1])
+    elif np.isfinite(s50.iloc[-1]):
+        out["d_up"] = bool(c > s50.iloc[-1])
+    for tag, bars_, k in (("m", mo, 3), ("w", wk[wk.index >= wk.index[-1] - pd.Timedelta(days=5 * 365)], 4)):
+        ph, pl = _pivots(bars_.high, bars_.low, k)
+        above, below = ph[ph > c], pl[pl < c]
+        out[tag + "_res"] = float(above.min()) if len(above) else None
+        out[tag + "_sup"] = float(below.max()) if len(below) else None
+    return out
+
+
+def mtf_lines(m: dict, fmt, entry_sup: float) -> list[str]:
+    pct = lambda x: f"{(x / m['price'] - 1) * 100:+.0f}%"
+    def lv(tag):
+        r, s_ = m.get(tag + "_res"), m.get(tag + "_sup")
+        return ("cản gần nhất " + (f"{fmt(r)} ({pct(r)})" if r else "không còn (đang ở vùng giá cao nhất)")
+                + (f", hỗ trợ {fmt(s_)} ({pct(s_)})" if s_ else ""))
+    word = lambda u: "LÊN" if u else "XUỐNG / chưa lên"
+    L = []
+    if "m_up" in m:
+        L.append(f"Tháng: {word(m['m_up'])} (giá {'trên' if m['m_above'] else 'dưới'} MA10 tháng {fmt(m['m_ma'])}); {lv('m')}.")
+    else:
+        L.append("Tháng: chưa đủ dữ liệu.")
+    if "w_up" in m:
+        L.append(f"Tuần: {word(m['w_up'])} (so với MA30 tuần {fmt(m['w_ma'])}); {lv('w')}.")
+    if "d_up" in m:
+        L.append("Ngày: LÊN (giá trên MA50, MA50 trên MA200)." if m["d_up"] else "Ngày: chưa lên (cần giá trên MA50 và MA50 trên MA200).")
+    L.append(f"H4/H1: chỉ để canh điểm vào (xem nút H4/H1 trên chart): vào khi giá giữ trên {fmt(entry_sup)}, tránh mua lúc nến H1 vừa tăng dựng đứng. Phần này chưa kiểm định được.")
+    n = sum(bool(m.get(k)) for k in ("m_up", "w_up", "d_up"))
+    L.insert(0, f"Thuận {n}/3 khung lớn. Kiểm định: thuận khung lớn chỉ giúp thêm ~0,5-1%/lệnh, có cản phía trên hay không gần như không ảnh hưởng.")
+    return L
+
+
 def market_ctx(core_dfs: list[pd.DataFrame], idx: pd.DataFrame | None = None) -> dict:
     """Thời tiết thị trường VN + 2 quy tắc đã kiểm định (thread nghiên cứu 70%, 14/12/2026):
     A1: trong 10 phiên gần nhất tỷ lệ mã trên MA20 từng < 15% (bán tháo) và chỉ số tăng > 2% trong 5 phiên -> mua mã khỏe (top 30% lợi suất 6 tháng).
@@ -748,6 +855,9 @@ def market_ctx(core_dfs: list[pd.DataFrame], idx: pd.DataFrame | None = None) ->
     br20 = ((closes > ma20).sum(axis=1) / closes.notna().sum(axis=1)).fillna(0)
     ma50 = closes.rolling(50).mean()
     br50 = ((closes > ma50).sum(axis=1) / closes.notna().sum(axis=1)).fillna(0)
+    lows = pd.concat({i: d.set_index("time").low for i, d in enumerate(core_dfs)}, axis=1).sort_index().reindex(closes.index)
+    lo20 = lows.shift(1).rolling(20).min()
+    new_lo = float(((closes < lo20).sum(axis=1) / closes.notna().sum(axis=1)).fillna(0).iloc[-1])
     src = "VN-Index"
     if idx is not None and len(idx) > 260:
         ic = idx.set_index("time").close
@@ -781,7 +891,7 @@ def market_ctx(core_dfs: list[pd.DataFrame], idx: pd.DataFrame | None = None) ->
     elif tone < 0:
         txt += " Thị trường xấu: mọi tín hiệu mua đều kém hơn bình thường, giảm tỷ trọng."
     return {"A1": bool(A1), "A3": bool(A3), "tone": tone, "mood": mood, "text": txt, "src": src,
-            "br20": round(float(br20.iloc[-1]) * 100), "br50": round(float(br50.iloc[-1]) * 100), "br20_min10": round(br_min10 * 100),
+            "br20": round(float(br20.iloc[-1]) * 100), "br50": round(float(br50.iloc[-1]) * 100), "br20_min10": round(br_min10 * 100), "low20": round(new_lo * 100, 1),
             "r5": round(r5 * 100, 1), "volr": round(volr, 2), "dma50": round(dma50 * 100, 1), "dma200": round(dma200 * 100, 1),
             "dd": round(dd * 100, 1), "_r120": r120}
 

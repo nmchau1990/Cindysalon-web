@@ -176,7 +176,8 @@
         <div class="pb"><b>Vì sao</b><ul>${P.why.map(x => `<li>${x}</li>`).join('')}</ul></div>
         ${P.plan ? `<div class="pb"><b>Kế hoạch</b><p>${P.plan}</p></div>` : ''}
         ${P.odds ? `<div class="pb"><b>Khả năng đúng</b><p>${P.odds}</p></div>` : ''}
-        <div class="pb"><b>Rủi ro chính</b><p>${P.risk}</p></div>`;
+        <div class="pb"><b>Rủi ro chính</b><p>${P.risk}</p></div>
+        ${P.mtf ? `<div class="pb"><b>Khung lớn → nhỏ</b><ul>${P.mtf.map(x => `<li>${x}</li>`).join('')}</ul></div>` : ''}`;
       else $('#plain').innerHTML = '<p class="muted">Bản tóm tắt sẽ có sau lần quét tới. Xem chi tiết bên dưới.</p>';
       const ph = (d.info && d.info.phist) || [];
       if (ph.length) $('#rs').insertAdjacentHTML('afterend', `<h3 class="sec">Mã này từng đi theo mô hình nào (${String(d.info.years).replace('.', ',')} năm dữ liệu)</h3>

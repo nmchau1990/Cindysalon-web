@@ -129,7 +129,8 @@ def main():
     closes = {}
 
     def finish(s, ex, df, dv):
-        d = S.decide(s, df, stats, dv, today, ctx={"A1": MK["A1"], "A3": MK["A3"], "rs120": S.rs_of(df, MK)})
+        d = S.decide(s, df, stats, dv, today, ctx={"A1": MK["A1"], "A3": MK["A3"], "rs120": S.rs_of(df, MK),
+                                                 "br50": MK["br50"], "low20": MK["low20"], "idx200": MK["dma200"] > 0})
         d.update(exchange=ex, tv=f"{ex}:{s}", watch=s in WATCH, core=s in core_set)
         cp = S.chart_payload(df)
         cp["info"] = {k: d[k] for k in ("reasons", "levels", "dividends", "trades", "phist", "years", "plain")}
