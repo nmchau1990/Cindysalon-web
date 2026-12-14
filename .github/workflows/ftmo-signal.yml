@@ -39,5 +39,5 @@ jobs:
           git add stock/data/ftmo.json
           git diff --cached --quiet && exit 0
           git commit -m "BTC H4 FTMO $(date -u +%Y-%m-%d\ %H:%M)"
-          git pull --rebase
+          git pull --rebase -X theirs
           git push

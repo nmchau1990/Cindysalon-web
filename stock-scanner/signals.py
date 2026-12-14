@@ -391,7 +391,7 @@ def symbol_history(df: pd.DataFrame, stats: dict) -> list[dict]:
     return out
 
 
-def decide(sym: str, df: pd.DataFrame, stats: dict, divs: list[dict], today, market: str = "vn") -> dict:
+def decide(sym: str, df: pd.DataFrame, stats: dict, divs: list[dict], today, market: str = "vn", ctx: dict | None = None) -> dict:
     crypto = market == "crypto"
     last = df.iloc[-1]
     c, atr = float(last.close), float(last.atr)
@@ -567,27 +567,40 @@ def decide(sym: str, df: pd.DataFrame, stats: dict, divs: list[dict], today, mar
             f"Cắt lỗ cách giá ~{levels['risk_pct']}%, mục tiêu 2R ~+{levels['target_pct']}%."
             + (" Đã tính T+2: không bán được trước chiều T+2, nếu giá thủng cắt lỗ sớm hơn thì lỗ thực có thể lớn hơn mức cắt lỗ." if not crypto else "")})
 
-    # CHUẨN CỦA SẾP (14/12/2026), 2 cấp:
-    #  - MUA/BÁN chính thức: tỷ lệ thắng kiểm định >= 70% (chốt lời >= cắt lỗ) và lãi sau phí dương -> lên mục ưu tiên + thông báo.
-    #  - KHUYẾN NGHỊ MUA/BÁN: có lãi sau phí nhưng thắng < 70% -> chỉ là khuyến nghị, ghi rõ tỷ lệ thắng.
-    #  - còn lại: THEO DÕI.
-    WIN_MIN = 70.0
+    # QUY TẮC CỦA SẾP (14/12/2026, sửa lần 2): tín hiệu có lãi sau phí trong kiểm định -> khuyến nghị MUA/BÁN bình thường,
+    # ghi tỷ lệ thắng; đạt thắng >= 70% thì đánh dấu SAO. Không có lãi sau phí -> chỉ THEO DÕI.
+    WIN_STAR = 70.0
+    star = False
+    regime_rule = None
     strong_buy = action.startswith("MUA")
     strong_sell = action in ("BÁN KHỐNG", "BÁN / TRÁNH MUA", "CHỐT LỜI MỘT PHẦN")
     if strong_buy or strong_sell:
         e = levels.get("exp")
-        if not e or e["win"] < WIN_MIN or e["avg"] <= 0:
-            old_act = action
-            if e and e["avg"] > 0:
-                action = "KHUYẾN NGHỊ MUA" if strong_buy else "KHUYẾN NGHỊ BÁN"
-                lead = (f"Chỉ là KHUYẾN NGHỊ: tín hiệu có lãi sau phí trong kiểm định nhưng tỷ lệ thắng {e['win']:.0f}% "
-                        f"(dưới chuẩn {WIN_MIN:.0f}% để thành lệnh {'MUA' if strong_buy else 'BÁN'} chính thức). ")
-            else:
-                action = "THEO DÕI MUA" if strong_buy else "THEO DÕI BÁN"
-                lead = (f"Tỷ lệ thắng trong kiểm định " + (f"{e['win']:.0f}%" if e else "chưa đo được")
-                        + f", chưa có lãi sau phí rõ ràng: chỉ theo dõi. ")
-            why = lead + why
+        if e and e["avg"] > 0:
+            star = e["win"] >= WIN_STAR
+        else:
+            action = "THEO DÕI MUA" if strong_buy else "THEO DÕI BÁN"
+            why = ("Tỷ lệ thắng trong kiểm định " + (f"{e['win']:.0f}%" if e else "chưa đo được")
+                   + ", chưa có lãi sau phí rõ ràng: chỉ theo dõi. ") + why
             reasons[0] = {"t": "act", "txt": why}
+    # quy tắc theo thời tiết thị trường (kiểm định 715 mã 2012-2026, xem /mnt/project-files/fable-research/BAO_CAO.md)
+    if ctx and not crypto and action in ("ĐỨNG NGOÀI", "THEO DÕI", "NẮM GIỮ", "THEO DÕI MUA", "TRÁNH MUA") and val20 >= 1 and c >= 3:
+        hi250 = float(df.high.tail(250).max())
+        rs = ctx.get("rs120")
+        if ctx.get("A1") and rs is not None and rs > 0.7:
+            regime_rule = ("A1", "Thị trường vừa bị bán tháo rồi bật lại, mã thuộc nhóm khỏe nhất 6 tháng", 56, 60, 2.0)
+        elif ctx.get("A3") and c >= hi250 * 0.95:
+            regime_rule = ("A3", "Thị trường yên và đang lên, mã sát đỉnh 52 tuần", 56, 60, 1.1)
+        if regime_rule and action != "NẮM GIỮ":
+            k_, txt_, w1, w2, avg2 = regime_rule
+            action = "MUA"
+            levels = {"entry": _sig(c), "stop": _sig(c - 2 * atr), "target": _sig(c + 2 * atr),
+                      "risk_pct": round(2 * atr / c * 100, 1), "target_pct": round(2 * atr / c * 100, 1),
+                      "exp": {"pattern": txt_, "n": 0, "win": float(w2), "avg": avg2, "hold": 15, "cost": 0.4}, "rule": k_}
+            why = (f"{txt_}. Kiểm định 715 mã 2012-2026: thắng {w1}% (2012-19) và {w2}% (2020-26), lãi TB ~+{str(avg2).replace('.', ',')}%/lệnh sau phí "
+                   "(cắt lỗ 2 ATR, chốt lời 2 ATR, tối đa 40 phiên, T+2). Năm thị trường xấu vẫn thua (2018, 2022, 2026 chỉ thắng 44-51%).")
+            reasons[0] = {"t": "act", "txt": why}
+    buyish = action.startswith("MUA") or action in ("THEO DÕI MUA", "NẮM GIỮ")
     upcoming = []
     for d in divs:
         try:
@@ -616,7 +629,7 @@ def decide(sym: str, df: pd.DataFrame, stats: dict, divs: list[dict], today, mar
     if (buyish and action != "NẮM GIỮ") or levels.get("open_trade"):
         L = levels
         plan = (f"{'Lệnh giả định đã mua ở' if L.get('open_trade') else 'Mua quanh'} {vnd(L['entry'])}. Cắt lỗ {vnd(L['stop'])} (-{pc(L['risk_pct'])}%). "
-                f"Chốt lời {vnd(L['target'])} (+{pc(L.get('target_pct', 2 * L['risk_pct']))}%). Tối đa 20 phiên"
+                f"Chốt lời {vnd(L['target'])} (+{pc(L.get('target_pct', 2 * L['risk_pct']))}%). Tối đa {40 if L.get('rule') else 20} phiên"
                 + (", sớm nhất bán chiều T+2." if not crypto else "."))
     if sellish:
         L = levels
@@ -661,7 +674,7 @@ def decide(sym: str, df: pd.DataFrame, stats: dict, divs: list[dict], today, mar
             "value20": round(val20, 1), "ret63": round(ret63 * 100, 1), "action": action, "score": score,
             "patterns": [{"k": k, "name": PATTERNS[k][0], "dir": PATTERNS[k][1], "valid": bool(stats.get(k, {}).get("valid")), "cand": bool(stats.get(k, {}).get("candidate"))} for k in fresh],
             "reversal5": rev5, "reasons": reasons, "levels": levels, "dividends": upcoming, "cats": cats,
-            "trades": trades, "forming": forming_now, "phist": symbol_history(df, stats), "plain": plain,
+            "trades": trades, "forming": forming_now, "phist": symbol_history(df, stats), "plain": plain, "star": bool(star),
             "years": round((df.time.iloc[-1] - df.time.iloc[0]).days / 365.25, 1)}
 
 
@@ -722,3 +735,59 @@ def _nan2none(o):
 def jdumps(o, **kw):
     """JSON hợp lệ cho trình duyệt: NaN/Inf -> null."""
     return json.dumps(_nan2none(o), ensure_ascii=False, allow_nan=False, **kw)
+
+
+def market_ctx(core_dfs: list[pd.DataFrame], idx: pd.DataFrame | None = None) -> dict:
+    """Thời tiết thị trường VN + 2 quy tắc đã kiểm định (thread nghiên cứu 70%, 14/12/2026):
+    A1: trong 10 phiên gần nhất tỷ lệ mã trên MA20 từng < 15% (bán tháo) và chỉ số tăng > 2% trong 5 phiên -> mua mã khỏe (top 30% lợi suất 6 tháng).
+    A3: biến động chỉ số 20 phiên < 0,6 lần mức 1 năm, chỉ số trên MA50 và MA200 -> mua mã cách đỉnh 52 tuần < 5%.
+    Độ rộng và sức mạnh tương đối tính trên rổ lõi thanh khoản cao (xấp xỉ rổ ~300-700 mã của nghiên cứu)."""
+    closes = pd.concat({i: d.set_index("time").close for i, d in enumerate(core_dfs)}, axis=1).sort_index().ffill(limit=5)
+    closes = closes[closes.index >= closes.index[-1] - pd.Timedelta(days=800)]
+    ma20 = closes.rolling(20).mean()
+    br20 = ((closes > ma20).sum(axis=1) / closes.notna().sum(axis=1)).fillna(0)
+    ma50 = closes.rolling(50).mean()
+    br50 = ((closes > ma50).sum(axis=1) / closes.notna().sum(axis=1)).fillna(0)
+    src = "VN-Index"
+    if idx is not None and len(idx) > 260:
+        ic = idx.set_index("time").close
+    else:
+        src = "chỉ số đều trọng số rổ lõi"
+        ic = (1 + closes.pct_change().mean(axis=1).fillna(0).clip(-0.07, 0.07)).cumprod()
+    r = ic.pct_change()
+    volr = float(r.tail(20).std() / r.tail(250).std())
+    dma50 = float(ic.iloc[-1] / ic.tail(50).mean() - 1)
+    dma200 = float(ic.iloc[-1] / ic.tail(200).mean() - 1)
+    r5 = float(ic.iloc[-1] / ic.iloc[-6] - 1)
+    dd = float(ic.iloc[-1] / ic.tail(250).max() - 1)
+    br_min10 = float(br20.tail(10).min())
+    A1 = br_min10 < 0.15 and r5 > 0.02
+    A3 = volr < 0.6 and dma50 > 0 and dma200 > 0
+    r120 = np.sort(np.array([d.close.iloc[-1] / d.close.iloc[-121] - 1 for d in core_dfs if len(d) > 121]))
+    if dma50 > 0 and dma200 > 0:
+        mood, tone = "TĂNG", 1
+    elif dma50 < 0 and dma200 < 0:
+        mood, tone = "GIẢM", -1
+    else:
+        mood, tone = "ĐI NGANG / LƯỠNG LỰ", 0
+    f1 = lambda x: f"{x*100:+.1f}".replace(".", ",")
+    txt = (f"Thị trường đang {mood}: {src} {'trên' if dma50 > 0 else 'dưới'} đường trung bình 50 phiên ({f1(dma50)}%), "
+           f"{'trên' if dma200 > 0 else 'dưới'} 200 phiên ({f1(dma200)}%), thấp hơn đỉnh 1 năm {abs(dd)*100:.0f}%. "
+           f"{br20.iloc[-1]*100:.0f}% mã đang trên MA20, {br50.iloc[-1]*100:.0f}% trên MA50. 5 phiên gần nhất {f1(r5)}%.")
+    if A1:
+        txt += " Vừa có bán tháo rồi bật lại: lúc mua mã khỏe có xác suất tốt nhất (thắng ~60%)."
+    elif A3:
+        txt += " Thị trường yên và đang lên: mua mã sát đỉnh 52 tuần có lợi thế (thắng ~60%)."
+    elif tone < 0:
+        txt += " Thị trường xấu: mọi tín hiệu mua đều kém hơn bình thường, giảm tỷ trọng."
+    return {"A1": bool(A1), "A3": bool(A3), "tone": tone, "mood": mood, "text": txt, "src": src,
+            "br20": round(float(br20.iloc[-1]) * 100), "br50": round(float(br50.iloc[-1]) * 100), "br20_min10": round(br_min10 * 100),
+            "r5": round(r5 * 100, 1), "volr": round(volr, 2), "dma50": round(dma50 * 100, 1), "dma200": round(dma200 * 100, 1),
+            "dd": round(dd * 100, 1), "_r120": r120}
+
+
+def rs_of(df: pd.DataFrame, mk: dict) -> float | None:
+    arr = mk.get("_r120")
+    if arr is None or not len(arr) or len(df) <= 121:
+        return None
+    return float(np.searchsorted(arr, df.close.iloc[-1] / df.close.iloc[-121] - 1) / len(arr))

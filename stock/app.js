@@ -59,24 +59,26 @@
     return rows.filter(r => (!a || r.action === a) && (!x || r.exchange === x));
   }
 
-  const BUY = ['MUA', 'MUA THĂM DÒ', 'MUA KHI ĐIỀU CHỈNH'];      // đạt chuẩn thắng >= 70%
-  const SELL = ['BÁN KHỐNG', 'BÁN / TRÁNH MUA', 'CHỐT LỜI MỘT PHẦN'];
-  const KN = ['KHUYẾN NGHỊ MUA', 'KHUYẾN NGHỊ BÁN'];              // có lãi sau phí nhưng thắng < 70%
+  const BUY = ['MUA', 'MUA THĂM DÒ', 'MUA KHI ĐIỀU CHỈNH', 'KHUYẾN NGHỊ MUA', 'THEO DÕI MUA'];
+  const SELL = ['BÁN KHỐNG', 'BÁN / TRÁNH MUA', 'CHỐT LỜI MỘT PHẦN', 'KHUYẾN NGHỊ BÁN', 'THEO DÕI BÁN'];
   function renderTop() {
-    const top = DATA.rows.filter(r => BUY.includes(r.action)).sort((a, b) => BUY.indexOf(a.action) - BUY.indexOf(b.action) || b.score - a.score).slice(0, 20);
-    const sells = DATA.rows.filter(r => SELL.includes(r.action)).sort((a, b) => a.score - b.score).slice(0, 15);
-    const kn = DATA.rows.filter(r => KN.includes(r.action)).sort((a, b) => ((b.levels.exp || {}).win || 0) - ((a.levels.exp || {}).win || 0)).slice(0, 20);
+    const rank = (L, r) => (r.star ? -100 : 0) + L.indexOf(r.action);
+    const top = DATA.rows.filter(r => BUY.includes(r.action)).sort((a, b) => rank(BUY, a) - rank(BUY, b) || b.score - a.score).slice(0, 20);
+    const sells = DATA.rows.filter(r => SELL.includes(r.action)).sort((a, b) => rank(SELL, a) - rank(SELL, b) || a.score - b.score).slice(0, 15);
     const el = $('#top');
-    const win = r => r.levels && r.levels.exp ? String(Math.round(r.levels.exp.win)) + '% thắng' : '';
-    const chips = arr => arr.map(r => `<span class="chip ${SELL.includes(r.action) || r.action === 'KHUYẾN NGHỊ BÁN' ? 's' : ''}" data-s="${r.symbol}">${r.symbol}<small>${KN.includes(r.action) ? (r.action === 'KHUYẾN NGHỊ MUA' ? 'mua · ' : 'bán · ') + win(r) : win(r)}</small></span>`).join('');
+    const win = r => r.levels && r.levels.exp ? Math.round(r.levels.exp.win) + '% thắng' : '';
+    const lab = r => /THEO DÕI/.test(r.action) ? '◐ tham khảo' : (r.levels && r.levels.rule ? 'thời điểm TT · ' : '') + win(r);
+    const chips = arr => arr.map(r => `<span class="chip ${SELL.includes(r.action) ? 's' : ''}${r.star ? ' star' : ''}" data-s="${r.symbol}">${r.star ? '★ ' : ''}${r.symbol}<small>${lab(r)}</small></span>`).join('');
+    const M = DATA.meta.market;
     el.className = 'top';
-    el.innerHTML = '<b class="h">Ưu tiên mua (thắng ≥70%)</b>' + (top.length ? chips(top) : '<span class="muted" style="font-size:13px"> chưa có tín hiệu đạt chuẩn 70%.</span>')
-      + '<br><b class="h" style="color:#ff7b83">' + (COIN ? 'Ưu tiên bán khống (thắng ≥70%)' : 'Ưu tiên bán / thoát hàng (thắng ≥70%)') + '</b>'
-      + (sells.length ? chips(sells) : '<span class="muted" style="font-size:13px"> chưa có tín hiệu đạt chuẩn 70%.</span>')
-      + (kn.length ? '<br><b class="h" style="color:var(--muted)">Chỉ là khuyến nghị (thắng dưới 70%)</b>' + chips(kn) : '')
-      + `<br><small class="muted">Chỉ tín hiệu thắng ≥70% trong kiểm định (chốt lời ≥ cắt lỗ, lãi sau phí) mới thành MUA/BÁN và báo điện thoại.${COIN ? '' : ' Cổ phiếu VN không bán khống được: bán = thoát hàng.'}</small>`;
+    el.innerHTML = (M ? `<div class="mkt ${M.tone > 0 ? 'm-up' : M.tone < 0 ? 'm-dn' : ''}"><b>Thời tiết thị trường: ${M.mood}</b><br><span>${M.text}</span></div>` : '')
+      + '<b class="h">Ưu tiên mua</b>' + (top.length ? chips(top) : '<span class="muted" style="font-size:13px"> chưa có mã nào đủ điều kiện.</span>')
+      + '<br><b class="h" style="color:#ff7b83">' + (COIN ? 'Ưu tiên bán khống' : 'Ưu tiên bán / thoát hàng') + '</b>'
+      + (sells.length ? chips(sells) : `<span class="muted" style="font-size:13px"> chưa có ${COIN ? 'coin' : 'mã'} nào có tín hiệu bán.</span>`)
+      + `<br><small class="muted">★ = thắng từ 70% trở lên trong kiểm định. Số % = tỷ lệ thắng quá khứ sau phí. ◐ = ứng viên, chỉ tham khảo.${COIN ? '' : ' Cổ phiếu VN không bán khống được: bán = thoát hàng.'}</small>`;
     el.querySelectorAll('.chip').forEach(c => c.onclick = () => { setTab('all'); render(); show(c.dataset.s); });
   }
+
 
 
 
@@ -100,7 +102,7 @@
       return `<div class="card ${sel === r.symbol ? 'sel' : ''}" data-s="${r.symbol}">
         <div class="row"><span class="sym">${r.symbol}<small>${r.exchange || ''}</small></span>
         <span class="px">${fmtPx(r.price)}</span><span class="chg ${r.chg >= 0 ? 'up' : 'down'}">${pct(r.chg, 1)}</span>
-        <span class="act ${actCls(r.action)}" ${r.action==='NẮM GIỮ'?'title="Lệnh giả định theo tín hiệu cũ của app, không phải danh mục thật"':''}>${r.action==='NẮM GIỮ'?'NẮM GIỮ*':r.action}</span></div>
+        <span class="act ${actCls(r.action)}" ${r.action==='NẮM GIỮ'?'title="Lệnh giả định theo tín hiệu cũ của app, không phải danh mục thật"':''}>${r.star?'★ ':''}${r.action==='NẮM GIỮ'?'NẮM GIỮ*':r.action}</span></div>
         <div class="sub"><span>Xu hướng <span class="${tr[1]}">${tr[0]}</span> · RSI ${r.rsi == null ? '–' : r.rsi.toFixed(0)}</span>${tags}</div></div>`;
     }).join('') + (all.length > CAP ? `<div class="more">Đang hiện ${CAP}/${all.length} mã. Gõ mã hoặc lọc theo sàn/khuyến nghị để tìm nhanh.</div>` : '') : `<div class="muted" style="padding:16px">${empty[tab] || 'Không có mã phù hợp.'}</div>`;
     document.querySelectorAll('.card').forEach(c => c.onclick = () => (MOBILE() && sel === c.dataset.s && $('#detail').classList.contains('open')) ? collapse() : show(c.dataset.s));
@@ -130,7 +132,7 @@
         <div class="kpi"><b>${r.volRatio == null ? '–' : r.volRatio.toFixed(1).replace('.', ',') + 'x'}</b><span>KL / TB20</span></div>
         <div class="kpi"><b>${r.value20 == null ? '–' : r.value20.toLocaleString('vi-VN') + (COIN ? ' tr USDT' : ' tỷ')}</b><span>GTGD TB20</span></div>
         <div class="kpi"><b class="${r.ret63 >= 0 ? 'up' : 'down'}">${r.ret63 == null ? '–' : pct(r.ret63)}</b><span>3 tháng</span></div>
-      </div></div><span class="act bigact ${actCls(r.action)}">${r.action==='NẮM GIỮ'?'NẮM GIỮ (giả định)':r.action}</span></div>
+      </div></div><span class="act bigact ${actCls(r.action)}">${r.star?'★ ':''}${r.action==='NẮM GIỮ'?'NẮM GIỮ (giả định)':r.action}</span></div>
       <div class="chartbar">
         <span class="tfs">${['H1', 'H4', 'D1', 'W'].map(x => `<button class="tf ${tf === x ? 'on' : ''}" data-tf="${x}">${x}</button>`).join('')}</span>
         <button id="bLw" class="${chartMode === 'lw' && !TVONLY() ? 'on' : ''}" ${TVONLY() ? 'disabled title="Chart tín hiệu chỉ có nến ngày/tuần"' : ''}>Chart + tín hiệu</button>
