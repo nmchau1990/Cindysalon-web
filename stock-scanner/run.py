@@ -101,7 +101,7 @@ def main():
         d.update(exchange=ex, tv=f"{ex}:{s}", watch=s in WATCH, core=s in core_set)
         cp = S.chart_payload(df)
         cp["info"] = {k: d[k] for k in ("reasons", "levels", "dividends")}
-        (OUT / "ohlc" / f"{s}.json").write_text(json.dumps(cp, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        (OUT / "ohlc" / f"{s}.json").write_text(S.jdumps(cp, separators=(",", ":")), encoding="utf-8")
         closes[s] = df.set_index("time").close.tail(80)
         d["reasons"] = []  # bài phân tích đầy đủ nằm trong ohlc/{mã}.json cho file danh sách nhẹ
         d["dividends"] = d["dividends"][:1]
@@ -155,13 +155,13 @@ def main():
             hist.append({"symbol": r["symbol"], "date": r["date"], "price": r["price"], "action": r["action"],
                          "patterns": [p["k"] for p in r["patterns"]]})
     live = evaluate_history(hist, closes)
-    hp.write_text(json.dumps(hist, ensure_ascii=False, indent=0), encoding="utf-8")
+    hp.write_text(S.jdumps(hist, indent=0), encoding="utf-8")
 
     meta = {"generated": dt.datetime.now().strftime("%Y-%m-%d %H:%M"), "demo": a.demo, "fwd": S.FWD,
             "universe": len(syms), "ok": len(rows), "core": core_ok, "n_errors": len(errors), "errors": errors[:30],
             "from": core_from, "years_median": core_years,
             "stats": stats, "live": live, "journal": len(hist)}
-    (OUT / "signals.json").write_text(json.dumps({"meta": meta, "rows": rows}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    (OUT / "signals.json").write_text(S.jdumps({"meta": meta, "rows": rows}, separators=(",", ":")), encoding="utf-8")
     print(f"Xong: {len(rows)} mã, {len(errors)} lỗi → {OUT / 'signals.json'}")
 
 

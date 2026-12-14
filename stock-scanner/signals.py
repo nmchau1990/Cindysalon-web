@@ -5,6 +5,8 @@ vừa đo được tỷ lệ đúng lịch sử của chính mô hình đó trê
 """
 from __future__ import annotations
 
+import json
+import math
 import numpy as np
 import pandas as pd
 
@@ -123,7 +125,61 @@ def enrich(df: pd.DataFrame) -> pd.DataFrame:
     return df
 
 
-def pattern_stats(frames: list[pd.DataFrame]) -> dict:
+COST_VN = 0.004      # phí mua 0,15% + phí bán 0,15% + thuế bán 0,1%
+COST_CRYPTO = 0.002  # phí taker ~0,1% x2 (spot) / trượt giá
+
+
+def _stop_series(df: pd.DataFrame) -> pd.Series:
+    """Cùng công thức cắt lỗ với decide(): dưới đáy 10 phiên hoặc 1,5 ATR, không xa quá 3 ATR."""
+    c, atr = df.close, df.atr
+    swing = df.low.rolling(10).min() - 0.2 * atr
+    return np.maximum(np.minimum(swing, c - 1.5 * atr), c - 3 * atr)
+
+
+def trade_sim(frames: list[pd.DataFrame], key: str, d: int, market: str = "vn") -> dict | None:
+    """Mô phỏng lệnh như người thật đánh: vào ở giá đóng cửa phiên có tín hiệu, cắt lỗ theo công thức của app,
+    chốt lời 2R, tối đa FWD phiên. VN: T+2 -> sớm nhất bán được ở phiên thứ 2 sau ngày mua (chiều T+2);
+    nếu mở cửa đã vượt qua điểm cắt lỗ/mục tiêu thì khớp ở giá mở cửa. Trừ phí + thuế."""
+    cost = COST_VN if market == "vn" else COST_CRYPTO
+    first = 2 if market == "vn" else 1
+    res = []
+    for df in frames:
+        sig = np.flatnonzero(df["p_" + key].values)
+        if not len(sig):
+            continue
+        o, h, l, c = (df[x].values for x in ("open", "high", "low", "close"))
+        st = _stop_series(df).values
+        n = len(df)
+        last_exit = -1
+        for i in sig:
+            if i <= last_exit or i + FWD >= n or not np.isfinite(st[i]):
+                continue  # không chồng lệnh trên cùng một mã
+            e = c[i]
+            stop = st[i] if d > 0 else 2 * e - st[i]
+            risk = abs(e - stop)
+            if risk <= 0:
+                continue
+            tgt = e + 2 * risk * d
+            x, j = None, i + FWD
+            for k in range(i + first, i + FWD + 1):
+                if d > 0:
+                    if l[k] <= stop: x = min(o[k], stop); j = k; break
+                    if h[k] >= tgt: x = max(o[k], tgt); j = k; break
+                else:
+                    if h[k] >= stop: x = max(o[k], stop); j = k; break
+                    if l[k] <= tgt: x = min(o[k], tgt); j = k; break
+            if x is None:
+                x = c[i + FWD]
+            res.append((d * (x - e) / e - cost, risk / e, j - i))
+            last_exit = j
+    if len(res) < 15:
+        return None
+    r = np.array(res)
+    return {"n": int(len(r)), "win": float((r[:, 0] > 0).mean()), "avg": float(r[:, 0].mean()),
+            "med_risk": float(np.median(r[:, 1])), "hold": float(r[:, 2].mean()), "cost": cost}
+
+
+def pattern_stats(frames: list[pd.DataFrame], market: str = "vn") -> dict:
     """Thống kê mỗi mô hình trên toàn rổ: số lần, tỷ lệ đúng, lãi TB sau FWD phiên."""
     allf = pd.concat([f[["time", "fwd", "trend"] + ["p_" + k for k in PATTERNS]] for f in frames], ignore_index=True)
     allf = allf[allf.fwd.notna()]
@@ -154,6 +210,8 @@ def pattern_stats(frames: list[pd.DataFrame]) -> dict:
             per.append({"n": int(len(sub_p)), "edge": float(d * (sub_p.mean() - allf.fwd[m].mean())) if len(sub_p) else None})
         out[k]["periods"] = per
         out[k]["candidate"] = bool(not out[k]["valid"] and n >= 100 and all(x["n"] >= 50 and (x["edge"] or 0) > 0.003 for x in per))
+        if out[k]["valid"] or out[k]["candidate"]:
+            out[k]["trade"] = trade_sim(frames, k, d, market)
     tr = {}
     for t, lab in ((1, "Xu hướng tăng"), (0, "Đi ngang"), (-1, "Xu hướng giảm")):
         sub = allf.fwd[allf.trend == t]
@@ -181,11 +239,19 @@ def _stat_text(st: dict) -> str:
             f"lãi TB sau {FWD} phiên {st['mean']*100:+.1f}% → {q}.")
 
 
+def _sig(x: float) -> float:
+    return float(f"{float(x):.6g}")
+
+
 def _fmt(x: float) -> str:
-    return f"{x:,.2f}".rstrip("0").rstrip(".")
+    x = float(x)
+    if abs(x) >= 1:
+        return f"{x:,.2f}".rstrip("0").rstrip(".")
+    return f"{x:.6g}"
 
 
-def decide(sym: str, df: pd.DataFrame, stats: dict, divs: list[dict], today) -> dict:
+def decide(sym: str, df: pd.DataFrame, stats: dict, divs: list[dict], today, market: str = "vn") -> dict:
+    crypto = market == "crypto"
     last = df.iloc[-1]
     c, atr = float(last.close), float(last.atr)
     recent = df.tail(3)
@@ -196,7 +262,10 @@ def decide(sym: str, df: pd.DataFrame, stats: dict, divs: list[dict], today) -> 
     bear = [k for k in fresh if PATTERNS[k][1] < 0]
     trend = int(last.trend)
     ext = (c - float(last.ema20)) / atr if atr else 0
-    val20 = float((df.close * df.volume).tail(20).mean()) * 1000 / 1e9  # tỷ đồng
+    # thanh khoản TB 20 phiên: tỷ đồng (VN) hoặc triệu USDT (coin)
+    val20 = float((df.close * df.volume).tail(20).mean()) * (1e-6 if crypto else 1000 / 1e9)
+    unit = "triệu USDT/ngày" if crypto else "tỷ/phiên"
+    low_warn, low_block = (3, 0.5) if crypto else (5, 1)
     ret63 = c / float(df.close.iloc[-64]) - 1 if len(df) > 64 else 0.0
 
     reasons = []
@@ -220,8 +289,8 @@ def decide(sym: str, df: pd.DataFrame, stats: dict, divs: list[dict], today) -> 
         reasons.append({"t": "bear", "txt": f"RSI {r:.0f}: quá mua, dễ rung lắc, không nên mua đuổi."})
     elif r <= 30:
         reasons.append({"t": "bull", "txt": f"RSI {r:.0f}: quá bán. Một mình RSI thấp không phải tín hiệu mua, cần nến xác nhận."})
-    if val20 < 5:
-        reasons.append({"t": "warn", "txt": f"Thanh khoản thấp (~{val20:.1f} tỷ/phiên): dễ bị kéo xả, khó thoát hàng."})
+    if val20 < low_warn:
+        reasons.append({"t": "warn", "txt": f"Thanh khoản thấp (~{val20:.1f} {unit}): dễ bị kéo xả, khó thoát hàng."})
 
     # quyết định: chỉ dùng mô hình đã qua kiểm định trên dữ liệu thật
     tr = stats.get("_trend", {})
@@ -246,6 +315,9 @@ def decide(sym: str, df: pd.DataFrame, stats: dict, divs: list[dict], today) -> 
         if trend_eff == 1:
             action = "CHỐT LỜI MỘT PHẦN"
             why = "Tín hiệu giảm (đã kiểm định) xuất hiện trong xu hướng tăng: hạ tỷ trọng, nâng điểm cắt lỗ."
+        elif crypto:
+            action = "BÁN KHỐNG"
+            why = ("Tín hiệu giảm (đã kiểm định)" + (" khi xu hướng không tăng" if trend_ok else "") + ": có thể bán khống trên Futures với đòn bẩy thấp, đặt cắt lỗ trên đỉnh gần nhất.")
         else:
             action = "BÁN / TRÁNH MUA"
             why = ("Tín hiệu giảm (đã kiểm định)" + (" khi xu hướng không tăng" if trend_ok else "") + ": thoát hàng, không bắt đáy. (Cổ phiếu VN gần như không bán khống được, bán ở đây là thoát hàng.)")
@@ -257,6 +329,10 @@ def decide(sym: str, df: pd.DataFrame, stats: dict, divs: list[dict], today) -> 
         else:
             action = "MUA" if ext < 2.5 else "MUA KHI ĐIỀU CHỈNH"
             why = "Tín hiệu tăng đã kiểm định, không ngược xu hướng." + (" Giá đã cách EMA20 hơn 2,5 ATR, chờ lùi về gần EMA20 để giảm rủi ro." if ext >= 2.5 else "")
+    elif crypto and [k for k in bear if stats.get(k, {}).get("candidate")]:
+        action = "THEO DÕI BÁN"
+        why = ("Có tín hiệu giảm thuộc nhóm ứng viên: edge dương ổn định ở cả hai giai đoạn lịch sử nhưng còn mỏng. "
+               "Chưa đủ để bán khống, chỉ nên hạ tỷ trọng nếu đang giữ.")
     elif cbull:
         action = "THEO DÕI MUA"
         why = ("Có tín hiệu tăng thuộc nhóm ứng viên: edge dương ổn định ở cả hai giai đoạn 2014-2019 và 2020-nay, "
@@ -271,17 +347,30 @@ def decide(sym: str, df: pd.DataFrame, stats: dict, divs: list[dict], today) -> 
         action = "ĐỨNG NGOÀI"
         why = "Chưa có tín hiệu đã kiểm định. Không có lý do thống kê để hành động." if not trend_ok else "Không xu hướng, không tín hiệu đáng tin. Không có lý do để hành động."
     why += note + tnote
-    if val20 < 1 and action not in ("ĐỨNG NGOÀI", "TRÁNH MUA", "BÁN / TRÁNH MUA"):
+    if val20 < low_block and action not in ("ĐỨNG NGOÀI", "TRÁNH MUA", "BÁN / TRÁNH MUA"):
         action = "ĐỨNG NGOÀI"
-        why = f"Thanh khoản chỉ ~{val20:.2f} tỷ/phiên: tín hiệu kỹ thuật ở mã này không đáng tin (dễ bị làm giá, khó thoát hàng), app không khuyên mua."
+        why = f"Thanh khoản chỉ ~{val20:.2f} {unit}: tín hiệu kỹ thuật ở mã này không đáng tin (dễ bị làm giá, khó thoát hàng), app không khuyên mua."
     if len(df) < 220:
         reasons.append({"t": "warn", "txt": f"Mã mới có {len(df)} phiên dữ liệu: EMA200 và các mô hình dài hạn chưa đủ tin cậy."})
     reasons.insert(0, {"t": "act", "txt": why})
 
     swing_lo = float(df.low.tail(10).min())
     stop = max(min(swing_lo - 0.2 * atr, c - 1.5 * atr), c - 3 * atr)
-    levels = {"entry": round(c, 2), "stop": round(stop, 2), "target": round(c + 2 * (c - stop), 2),
-              "risk_pct": round((c - stop) / c * 100, 1)}
+    levels = {"entry": _sig(c), "stop": _sig(stop), "target": _sig(c + 2 * (c - stop)),
+              "risk_pct": round((c - stop) / c * 100, 1), "target_pct": round(2 * (c - stop) / c * 100, 1)}
+    # kỳ vọng theo kiểm định lệnh thật (phí, thuế, T+2) của mô hình đang kích hoạt
+    used = [k for k in (vbull if action.startswith("MUA") or action == "THEO DÕI MUA" else vbear + [b for b in bear if stats.get(b, {}).get("candidate")]) + cbull
+            if stats.get(k, {}).get("trade")]
+    if used:
+        k = max(used, key=lambda x: stats[x]["trade"]["avg"])
+        t = stats[k]["trade"]
+        levels["exp"] = {"pattern": PATTERNS[k][0], "n": t["n"], "win": round(t["win"] * 100, 1), "avg": round(t["avg"] * 100, 2),
+                         "hold": round(t["hold"], 1), "cost": round(t["cost"] * 100, 2)}
+        reasons.insert(1, {"t": "act", "txt":
+            f"Kỳ vọng theo kiểm định ({PATTERNS[k][0]}, {t['n']} lệnh mô phỏng, không chồng lệnh): thắng {t['win']*100:.0f}%, "
+            f"lãi/lỗ TB {t['avg']*100:+.2f}%/lệnh SAU phí{' + thuế' if not crypto else ''} {t['cost']*100:.1f}%, giữ TB {t['hold']:.0f} phiên. "
+            f"Cắt lỗ cách giá ~{levels['risk_pct']}%, mục tiêu 2R ~+{levels['target_pct']}%."
+            + (" Đã tính T+2: không bán được trước chiều T+2, nếu giá thủng cắt lỗ sớm hơn thì lỗ thực có thể lớn hơn mức cắt lỗ." if not crypto else "")})
 
     upcoming = []
     for d in divs:
@@ -291,7 +380,7 @@ def decide(sym: str, df: pd.DataFrame, stats: dict, divs: list[dict], today) -> 
             continue
         if 0 <= (dd - today).days <= 45:
             upcoming.append({**d, "days": (dd - today).days})
-    if upcoming:
+    if upcoming and not crypto:
         u = upcoming[0]
         reasons.append({"t": "div", "txt": f"Sắp GDKHQ cổ tức {u['kind'].lower()} ngày {pd.Timestamp(u['exdate']).strftime('%d/%m/%Y')} "
                         f"(còn {u['days']} ngày){', ' + u['value'] if u.get('value') else ''}. Lưu ý: giá được điều chỉnh giảm tương ứng "
@@ -307,7 +396,7 @@ def decide(sym: str, df: pd.DataFrame, stats: dict, divs: list[dict], today) -> 
 
     edge = sum(PATTERNS[k][1] * (stats.get(k, {}).get("edge", 0) or 0) for k in fresh if stats.get(k, {}).get("valid") or stats.get(k, {}).get("candidate")) * 100
     score = round(edge + trend_eff * 2 + ret63 * 10 + (1 if vr >= 1.5 else 0), 2)
-    return {"symbol": sym, "price": round(c, 2), "chg": round((c / float(df.close.iloc[-2]) - 1) * 100, 2),
+    return {"symbol": sym, "price": _sig(c), "chg": round((c / float(df.close.iloc[-2]) - 1) * 100, 2),
             "date": last.time.strftime("%Y-%m-%d"), "trend": trend, "rsi": round(r, 1), "volRatio": round(vr, 2),
             "value20": round(val20, 1), "ret63": round(ret63 * 100, 1), "action": action, "score": score,
             "patterns": [{"k": k, "name": PATTERNS[k][0], "dir": PATTERNS[k][1], "valid": bool(stats.get(k, {}).get("valid")), "cand": bool(stats.get(k, {}).get("candidate"))} for k in fresh],
@@ -325,6 +414,21 @@ def chart_payload(df: pd.DataFrame, bars: int = 200) -> dict:
                 markers.append({"time": t.time.iloc[i].strftime("%Y-%m-%d"), "dir": d, "k": k, "name": name, "short": SHORT[k]})
             last_i = i
     markers.sort(key=lambda m: m["time"])
-    r = lambda s: [round(float(x), 2) for x in s]
+    r = lambda s: [_sig(x) for x in s]
     return {"t": ts, "o": r(t.open), "h": r(t.high), "l": r(t.low), "c": r(t.close), "v": [int(x) for x in t.volume],
             "ema20": r(t.ema20), "ema50": r(t.ema50), "ema200": r(t.ema200), "markers": markers}
+
+
+def _nan2none(o):
+    if isinstance(o, float):
+        return None if (math.isnan(o) or math.isinf(o)) else o
+    if isinstance(o, dict):
+        return {k: _nan2none(v) for k, v in o.items()}
+    if isinstance(o, (list, tuple)):
+        return [_nan2none(v) for v in o]
+    return o
+
+
+def jdumps(o, **kw):
+    """JSON hợp lệ cho trình duyệt: NaN/Inf -> null."""
+    return json.dumps(_nan2none(o), ensure_ascii=False, allow_nan=False, **kw)
