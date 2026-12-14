@@ -544,7 +544,7 @@ def decide(sym: str, df: pd.DataFrame, stats: dict, divs: list[dict], today, mar
         levels["risk_pct"] = round((tr0["entry"] - tr0["stop"]) / tr0["entry"] * 100, 1)
         levels["target_pct"] = round(2 * levels["risk_pct"], 1)
         levels["open_trade"] = tr0
-    sellish = action in ("BÁN KHỐNG", "THEO DÕI BÁN", "BÁN / TRÁNH MUA", "CHỐT LỜI MỘT PHẦN")
+    sellish = action in ("BÁN KHỐNG", "THEO DÕI BÁN", "BÁN / TRÁNH MUA", "CHỐT LỜI MỘT PHẦN", "KHUYẾN NGHỊ BÁN")
     if sellish:   # mức giá cho chiều bán: đối xứng công thức cắt lỗ của lệnh mua (giống trade_sim)
         sstop = 2 * c - stop
         levels = {"side": -1, "entry": _sig(c), "stop": _sig(sstop), "target": _sig(c - 2 * (sstop - c)),
@@ -567,6 +567,27 @@ def decide(sym: str, df: pd.DataFrame, stats: dict, divs: list[dict], today, mar
             f"Cắt lỗ cách giá ~{levels['risk_pct']}%, mục tiêu 2R ~+{levels['target_pct']}%."
             + (" Đã tính T+2: không bán được trước chiều T+2, nếu giá thủng cắt lỗ sớm hơn thì lỗ thực có thể lớn hơn mức cắt lỗ." if not crypto else "")})
 
+    # CHUẨN CỦA SẾP (14/12/2026), 2 cấp:
+    #  - MUA/BÁN chính thức: tỷ lệ thắng kiểm định >= 70% (chốt lời >= cắt lỗ) và lãi sau phí dương -> lên mục ưu tiên + thông báo.
+    #  - KHUYẾN NGHỊ MUA/BÁN: có lãi sau phí nhưng thắng < 70% -> chỉ là khuyến nghị, ghi rõ tỷ lệ thắng.
+    #  - còn lại: THEO DÕI.
+    WIN_MIN = 70.0
+    strong_buy = action.startswith("MUA")
+    strong_sell = action in ("BÁN KHỐNG", "BÁN / TRÁNH MUA", "CHỐT LỜI MỘT PHẦN")
+    if strong_buy or strong_sell:
+        e = levels.get("exp")
+        if not e or e["win"] < WIN_MIN or e["avg"] <= 0:
+            old_act = action
+            if e and e["avg"] > 0:
+                action = "KHUYẾN NGHỊ MUA" if strong_buy else "KHUYẾN NGHỊ BÁN"
+                lead = (f"Chỉ là KHUYẾN NGHỊ: tín hiệu có lãi sau phí trong kiểm định nhưng tỷ lệ thắng {e['win']:.0f}% "
+                        f"(dưới chuẩn {WIN_MIN:.0f}% để thành lệnh {'MUA' if strong_buy else 'BÁN'} chính thức). ")
+            else:
+                action = "THEO DÕI MUA" if strong_buy else "THEO DÕI BÁN"
+                lead = (f"Tỷ lệ thắng trong kiểm định " + (f"{e['win']:.0f}%" if e else "chưa đo được")
+                        + f", chưa có lãi sau phí rõ ràng: chỉ theo dõi. ")
+            why = lead + why
+            reasons[0] = {"t": "act", "txt": why}
     upcoming = []
     for d in divs:
         try:
@@ -626,7 +647,7 @@ def decide(sym: str, df: pd.DataFrame, stats: dict, divs: list[dict], today, mar
     plain = {"verdict": action, "why": pw, "plan": plan, "odds": odds, "risk": " ".join(risk)}
 
     cats = []
-    if action.startswith("MUA") or action == "THEO DÕI MUA":
+    if action.startswith("MUA") or action in ("THEO DÕI MUA", "KHUYẾN NGHỊ MUA"):
         cats.append("tiem_nang")
     if rev5:
         cats.append("dao_chieu")

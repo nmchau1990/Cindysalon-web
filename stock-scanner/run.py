@@ -190,13 +190,13 @@ def main():
             h["stop"], h["target"] = r["levels"].get("stop"), r["levels"].get("target")
     n_before = len(hist)
     for r in rows:
-        if r["action"] in ("MUA", "MUA THĂM DÒ", "MUA KHI ĐIỀU CHỈNH", "THEO DÕI MUA", "BÁN / TRÁNH MUA", "CHỐT LỜI MỘT PHẦN", "THEO DÕI BÁN") and (r["symbol"], r["date"]) not in seen \
+        if r["action"] in ("MUA", "MUA THĂM DÒ", "MUA KHI ĐIỀU CHỈNH", "THEO DÕI MUA", "BÁN / TRÁNH MUA", "CHỐT LỜI MỘT PHẦN", "THEO DÕI BÁN", "KHUYẾN NGHỊ MUA", "KHUYẾN NGHỊ BÁN") and (r["symbol"], r["date"]) not in seen \
                 and recent.get((r["symbol"], r["action"]), "") < cutoff:
             L = r.get("levels") or {}
             hist.append({"symbol": r["symbol"], "date": r["date"], "price": r["price"], "action": r["action"],
                          "patterns": [p["k"] for p in r["patterns"]],
                          "stop": L.get("stop"), "target": L.get("target"), "logged": dt.datetime.now().strftime("%Y-%m-%d %H:%M")})
-    new_recs = hist[n_before:]
+    new_recs = [h for h in hist[n_before:] if h["action"] in ("MUA", "MUA THĂM DÒ", "MUA KHI ĐIỀU CHỈNH", "BÁN / TRÁNH MUA", "CHỐT LỜI MỘT PHẦN")]  # chỉ tín hiệu đạt chuẩn 70%
     if new_recs and not a.demo:
         import notify
         lines = []
