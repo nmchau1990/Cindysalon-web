@@ -127,7 +127,7 @@ def main():
             h["stop"], h["target"] = r["levels"].get("stop"), r["levels"].get("target")
     n_before = len(hist)
     for r in rows:
-        if r["action"] in ("MUA", "MUA THĂM DÒ", "MUA KHI ĐIỀU CHỈNH", "THEO DÕI MUA", "BÁN KHỐNG", "THEO DÕI BÁN", "CHỐT LỜI MỘT PHẦN") \
+        if r["action"] in ("MUA", "MUA THĂM DÒ", "MUA KHI ĐIỀU CHỈNH", "THEO DÕI MUA", "BÁN KHỐNG", "THEO DÕI BÁN", "CHỐT LỜI MỘT PHẦN", "KHUYẾN NGHỊ MUA", "KHUYẾN NGHỊ BÁN") \
                 and recent.get((r["symbol"], r["action"]), "") < cutoff:
             hist.append({"symbol": r["symbol"], "date": r["date"], "price": r["price"], "action": r["action"],
                          "patterns": [p["k"] for p in r["patterns"]],

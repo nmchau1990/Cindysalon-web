@@ -10,8 +10,8 @@
   }
   const pct = (x, d = 1) => x == null ? '–' : (x > 0 ? '+' : '') + x.toFixed(d).replace('.', ',') + '%';
   const TREND = { 1: ['Tăng', 'up'], '-1': ['Giảm', 'down'], 0: ['Đi ngang', 'muted'] };
-  const actCls = a => a.startsWith('MUA') ? 'a-buy' : a === 'THEO DÕI MUA' ? 'a-hold' : a === 'NẮM GIỮ' ? 'a-hold' : a.startsWith('BÁN') || a === 'TRÁNH MUA' ? 'a-sell' : a === 'THEO DÕI BÁN' ? 'a-tp' : a.startsWith('CHỐT') ? 'a-tp' : 'a-wait';
-  const ORDER = ['MUA', 'MUA THĂM DÒ', 'MUA KHI ĐIỀU CHỈNH', 'THEO DÕI MUA', 'NẮM GIỮ', 'THEO DÕI', 'CHỐT LỜI MỘT PHẦN', 'BÁN KHỐNG', 'THEO DÕI BÁN', 'BÁN / TRÁNH MUA', 'TRÁNH MUA', 'ĐỨNG NGOÀI'];
+  const actCls = a => a.startsWith('MUA') ? 'a-buy' : a === 'THEO DÕI MUA' || a === 'KHUYẾN NGHỊ MUA' ? 'a-hold' : a === 'NẮM GIỮ' ? 'a-hold' : a.startsWith('BÁN') || a === 'TRÁNH MUA' ? 'a-sell' : a === 'THEO DÕI BÁN' || a === 'KHUYẾN NGHỊ BÁN' ? 'a-tp' : a.startsWith('CHỐT') ? 'a-tp' : 'a-wait';
+  const ORDER = ['MUA', 'MUA THĂM DÒ', 'MUA KHI ĐIỀU CHỈNH', 'KHUYẾN NGHỊ MUA', 'THEO DÕI MUA', 'NẮM GIỮ', 'THEO DÕI', 'CHỐT LỜI MỘT PHẦN', 'BÁN KHỐNG', 'KHUYẾN NGHỊ BÁN', 'THEO DÕI BÁN', 'BÁN / TRÁNH MUA', 'TRÁNH MUA', 'ĐỨNG NGOÀI'];
   let DATA, tab = 'all', sel = null, chart = null, chartMode = 'lw', tf = 'D1', allMk = false, HIST = null;
   const TVI = { H1: '60', H4: '240', D1: 'D', W: 'W' };
 
@@ -59,22 +59,25 @@
     return rows.filter(r => (!a || r.action === a) && (!x || r.exchange === x));
   }
 
-  const BUY = ['MUA', 'MUA THĂM DÒ', 'MUA KHI ĐIỀU CHỈNH', 'THEO DÕI MUA'];
-  const SELL = ['BÁN KHỐNG', 'BÁN / TRÁNH MUA', 'CHỐT LỜI MỘT PHẦN', 'THEO DÕI BÁN'];
+  const BUY = ['MUA', 'MUA THĂM DÒ', 'MUA KHI ĐIỀU CHỈNH'];      // đạt chuẩn thắng >= 70%
+  const SELL = ['BÁN KHỐNG', 'BÁN / TRÁNH MUA', 'CHỐT LỜI MỘT PHẦN'];
+  const KN = ['KHUYẾN NGHỊ MUA', 'KHUYẾN NGHỊ BÁN'];              // có lãi sau phí nhưng thắng < 70%
   function renderTop() {
     const top = DATA.rows.filter(r => BUY.includes(r.action)).sort((a, b) => BUY.indexOf(a.action) - BUY.indexOf(b.action) || b.score - a.score).slice(0, 20);
-    const sells = DATA.rows.filter(r => SELL.includes(r.action)).sort((a, b) => SELL.indexOf(a.action) - SELL.indexOf(b.action) || a.score - b.score).slice(0, 15);
+    const sells = DATA.rows.filter(r => SELL.includes(r.action)).sort((a, b) => a.score - b.score).slice(0, 15);
+    const kn = DATA.rows.filter(r => KN.includes(r.action)).sort((a, b) => ((b.levels.exp || {}).win || 0) - ((a.levels.exp || {}).win || 0)).slice(0, 20);
     const el = $('#top');
-    const chips = (arr, lab) => arr.map(r => `<span class="chip ${SELL.includes(r.action) ? 's' : ''}" data-s="${r.symbol}">${r.symbol}<small>${lab(r)}</small></span>`).join('');
-    const bl = r => r.action === 'THEO DÕI MUA' ? '◐ tham khảo' : r.action.toLowerCase();
-    const sl = r => r.action === 'THEO DÕI BÁN' ? '◐ tham khảo' : r.action === 'BÁN KHỐNG' ? 'bán khống' : r.action === 'CHỐT LỜI MỘT PHẦN' ? 'chốt bớt' : 'thoát hàng';
+    const win = r => r.levels && r.levels.exp ? String(Math.round(r.levels.exp.win)) + '% thắng' : '';
+    const chips = arr => arr.map(r => `<span class="chip ${SELL.includes(r.action) || r.action === 'KHUYẾN NGHỊ BÁN' ? 's' : ''}" data-s="${r.symbol}">${r.symbol}<small>${KN.includes(r.action) ? (r.action === 'KHUYẾN NGHỊ MUA' ? 'mua · ' : 'bán · ') + win(r) : win(r)}</small></span>`).join('');
     el.className = 'top';
-    el.innerHTML = (top.length ? '<b class="h">Ưu tiên mua</b>' + chips(top, bl) : '<b>Ưu tiên mua:</b> chưa có mã nào đủ điều kiện.')
-      + '<br><b class="h" style="color:#ff7b83">' + (COIN ? 'Ưu tiên bán (bán khống Futures)' : 'Ưu tiên bán (thoát hàng nếu đang giữ)') + '</b>'
-      + (sells.length ? chips(sells, sl) : `<span class="muted" style="font-size:13px"> chưa có ${COIN ? 'coin' : 'mã'} nào có tín hiệu bán đủ tin cậy.${COIN ? '' : ' Phái sinh VN30F: chưa có tín hiệu bán nào qua kiểm định.'}</span>`)
-      + '<br><small class="muted">◐ tham khảo = tín hiệu mới ở mức ứng viên, chưa qua kiểm định đầy đủ.</small>';
+    el.innerHTML = '<b class="h">Ưu tiên mua (thắng ≥70%)</b>' + (top.length ? chips(top) : '<span class="muted" style="font-size:13px"> chưa có tín hiệu đạt chuẩn 70%.</span>')
+      + '<br><b class="h" style="color:#ff7b83">' + (COIN ? 'Ưu tiên bán khống (thắng ≥70%)' : 'Ưu tiên bán / thoát hàng (thắng ≥70%)') + '</b>'
+      + (sells.length ? chips(sells) : '<span class="muted" style="font-size:13px"> chưa có tín hiệu đạt chuẩn 70%.</span>')
+      + (kn.length ? '<br><b class="h" style="color:var(--muted)">Chỉ là khuyến nghị (thắng dưới 70%)</b>' + chips(kn) : '')
+      + `<br><small class="muted">Chỉ tín hiệu thắng ≥70% trong kiểm định (chốt lời ≥ cắt lỗ, lãi sau phí) mới thành MUA/BÁN và báo điện thoại.${COIN ? '' : ' Cổ phiếu VN không bán khống được: bán = thoát hàng.'}</small>`;
     el.querySelectorAll('.chip').forEach(c => c.onclick = () => { setTab('all'); render(); show(c.dataset.s); });
   }
+
 
 
   function render() {
@@ -115,7 +118,7 @@
     } else parkDetail();
     document.querySelectorAll('.card').forEach(c => c.classList.toggle('sel', c.dataset.s === sym));
     const r = DATA.rows.find(x => x.symbol === sym), L = r.levels, tr = TREND[r.trend];
-    const buy = r.action.startsWith('MUA') || r.action === 'THEO DÕI MUA' || !!(r.levels && r.levels.open_trade);
+    const buy = r.action.startsWith('MUA') || r.action === 'THEO DÕI MUA' || r.action === 'KHUYẾN NGHỊ MUA' || !!(r.levels && r.levels.open_trade);
     const sell = !buy && !!(L && L.side === -1);
     $('#detail').innerHTML = `
       <button class="back" id="back">▲ Thu gọn</button>
@@ -211,7 +214,7 @@
       const mk = d.markers.filter(m => allMk || good(m) || (d.geo || []).some(g => g.time === m.time && g.k === m.k)).map(m => ({ time: m.time, position: m.dir > 0 ? 'belowBar' : 'aboveBar', color: m.dir > 0 ? '#0ecb81' : '#f6465d', shape: m.dir > 0 ? 'arrowUp' : 'arrowDown', text: m.short || m.name }));
       if (d.weekly) cs.setMarkers(rich ? mk : []);
       const r = DATA.rows.find(x => x.symbol === sym);
-      if (r.action.startsWith('MUA') || r.action === 'THEO DÕI MUA' || r.levels.open_trade || r.levels.side === -1) {
+      if (r.action.startsWith('MUA') || r.action === 'THEO DÕI MUA' || r.action === 'KHUYẾN NGHỊ MUA' || r.levels.open_trade || r.levels.side === -1) {
         cs.createPriceLine({ price: r.levels.stop, color: '#f6465d', lineStyle: 2, lineWidth: 1, title: 'Cắt lỗ' });
         cs.createPriceLine({ price: r.levels.target, color: '#0ecb81', lineStyle: 2, lineWidth: 1, title: 'Mục tiêu' });
       }
@@ -309,7 +312,7 @@
       chart.addLineSeries({ color: col, lineWidth: 2, lastValueVisible: false, priceLineVisible: false, crosshairMarkerVisible: false }).setData(pts);
     });
     const r = DATA.rows.find(x => x.symbol === sym), L = r && r.levels;
-    if (L && (r.action.startsWith('MUA') || r.action === 'THEO DÕI MUA' || L.open_trade)) {
+    if (L && (r.action.startsWith('MUA') || r.action === 'THEO DÕI MUA' || r.action === 'KHUYẾN NGHỊ MUA' || L.open_trade)) {
       cs.createPriceLine({ price: L.stop, color: '#f6465d', lineStyle: 2, lineWidth: 1, title: 'Cắt lỗ' });
       cs.createPriceLine({ price: L.target, color: '#0ecb81', lineStyle: 2, lineWidth: 1, title: 'Mục tiêu' });
       if (L.open_trade) cs.createPriceLine({ price: L.entry, color: '#f0b90b', lineStyle: 1, lineWidth: 1, title: 'Giá mua' });
