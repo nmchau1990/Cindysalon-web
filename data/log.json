@@ -1,0 +1,172 @@
+{
+ "listing": {
+  "ok": true,
+  "info": {
+   "DELISTED_HNX": 60,
+   "DELISTED_HOSE": 35,
+   "DELISTED_UPCOM": 364,
+   "LISTED_HNX": 299,
+   "LISTED_HOSE": 412,
+   "LISTED_UPCOM": 805
+  },
+  "sec": 1
+ },
+ "futures": {
+  "ok": true,
+  "info": {
+   "dnse_1D": 2072,
+   "dnse_1": [
+    194151,
+    1693360800
+   ],
+   "dnse_5": [
+    105075,
+    1534125600
+   ],
+   "dnse_15": [
+    38612,
+    1534125600
+   ],
+   "vci_ONE_DAY": [
+    2319,
+    1502323200
+   ],
+   "vci_ONE_HOUR": [
+    4050,
+    1694397600
+   ],
+   "vci_ONE_MINUTE": [
+    195440,
+    1694397600
+   ],
+   "VNINDEX": [
+    4000,
+    1291161600
+   ],
+   "VN30": [
+    3707,
+    1328486400
+   ],
+   "HNXINDEX": "IndexError('list index out of range')",
+   "HNX30": [
+    3560,
+    1341792000
+   ],
+   "VN100": [
+    1120,
+    1655683200
+   ],
+   "VNMIDCAP": [
+    2902,
+    1431302400
+   ],
+   "VNSML": "IndexError('list index out of range')",
+   "VN30_1m": [
+    185231,
+    1694398500
+   ]
+  },
+  "sec": 113
+ },
+ "prices": {
+  "ok": true,
+  "info": {
+   "syms": 726,
+   "rows": 2367386,
+   "miss": 80,
+   "miss_sample": [
+    "AGC",
+    "DCC",
+    "GHA",
+    "KMF",
+    "DHL",
+    "FDT",
+    "SEL",
+    "NVC",
+    "GTN",
+    "HTB",
+    "DHI",
+    "CTV",
+    "GFC",
+    "NHS",
+    "VIS",
+    "KSA",
+    "HST",
+    "TSM",
+    "NKD",
+    "BHS",
+    "SVS",
+    "HPS",
+    "S91",
+    "TAC",
+    "PME",
+    "S64",
+    "TRI",
+    "SSS",
+    "NLC",
+    "NHW",
+    "SNG",
+    "TCS",
+    "NSN",
+    "BAM",
+    "TAS",
+    "MCL",
+    "NVN",
+    "THV",
+    "BCI",
+    "YSC",
+    "HHL",
+    "EBA",
+    "BAS",
+    "DGL",
+    "NIS",
+    "VCH",
+    "SEC",
+    "CTM",
+    "KBT",
+    "CSG"
+   ]
+  },
+  "sec": 409
+ },
+ "fund": {
+  "ok": true,
+  "info": {
+   "rows": 0,
+   "err": 711,
+   "err_sample": [
+    "HSG",
+    "FPT",
+    "SRC",
+    "FCM",
+    "SZC",
+    "STP",
+    "LBE",
+    "HPX",
+    "VNL",
+    "BTS",
+    "VMC",
+    "SHB",
+    "IDJ",
+    "VGP",
+    "CSV",
+    "SDN",
+    "TDP",
+    "KTS",
+    "HVH",
+    "MCM",
+    "HUT",
+    "TDW",
+    "TMB",
+    "ANT",
+    "PAN",
+    "NVT",
+    "SGN",
+    "PMG",
+    "CTD",
+    "CTF"
+   ]
+  },
+  "sec": 336
+ }
+}
