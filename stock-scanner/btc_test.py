@@ -98,7 +98,8 @@ def main():
     out = {"generated": now.strftime("%Y-%m-%d %H:%M UTC"), "rules": dict(sl=SL_USD, tp=TP_USD, last_entry_h=LAST_ENTRY_H, exit_h=EXIT_H, ema=EMAN, fee=FEE),
            "track_from": TRACK_FROM, "today": nxt, "price": round(float(h1.close.iloc[-1]), 1),
            "journal": jl, "journal_stats": stats(jl), "recent": recent[-40:], "recent_stats": stats(recent)}
-    for kind, t in events:
+    # sếp (14/12): chỉ báo điện thoại khi có lệnh thật; lệnh TEST chỉ ghi trên web
+    for kind, t in (events if os.environ.get("BTC_TEST_NOTIFY") == "1" else []):
         s = "MUA" if t["side"] > 0 else "BÁN"
         if kind == "in":
             notify_mod.send(f"TEST BTC trong ngày: {s} (lệnh thử)",
