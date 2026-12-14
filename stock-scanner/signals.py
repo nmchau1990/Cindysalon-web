@@ -767,7 +767,10 @@ def supply_zone(df: pd.DataFrame, i: int | None = None) -> dict | None:
         return None
     inb = wk[(wk > c) & (wk <= c * 1.2)]
     pct = len(inb) / len(wk) * 100
-    return {"pct": round(pct, 1), "lo": _sig(float(inb.min())) if len(inb) else None, "hi": _sig(float(inb.max())) if len(inb) else None}
+    sup = wk[(wk >= c * 0.8) & (wk <= c)]   # vùng hỗ trợ: cùng cách đo, phía dưới (giá -20% tới giá)
+    return {"pct": round(pct, 1), "lo": _sig(float(inb.min())) if len(inb) else None, "hi": _sig(float(inb.max())) if len(inb) else None,
+            "s_pct": round(len(sup) / len(wk) * 100, 1), "s_lo": _sig(float(sup.min())) if len(sup) else None,
+            "s_hi": _sig(float(sup.max())) if len(sup) else None}
 
 
 def bo_filters(df: pd.DataFrame, key: str, ctx: dict | None) -> list[str]:
@@ -860,11 +863,20 @@ def mtf_lines(m: dict, fmt, entry_sup: float) -> list[str]:
     sz = m.get("supply")
     if sz:
         if sz["pct"] < 10:
-            L.append(f"Vùng cản khung tuần phía trên (giá tới +20%): ĐÃ VƯỢT, trên đầu gần như trống ({sz['pct']:.0f}% số tuần 2 năm qua).")
+            L.append(f"Vùng cản khung tuần phía trên (giá tới +20%): TRỐNG, không có vùng tích luỹ cũ trên đầu (đã phá cản hoặc chưa từng tích luỹ ở đó) ({sz['pct']:.0f}% số tuần 2 năm qua).")
         else:
             L.append(f"Vùng cản khung tuần phía trên: {'DÀY' if sz['pct'] >= 25 else 'MỎNG'} ({sz['pct']:.0f}% số tuần 2 năm qua đóng cửa trong khoảng "
                      f"{fmt(sz['lo'])} – {fmt(sz['hi'])}). " + ("Chưa phá cản: vượt đỉnh lúc này hay thất bại, chờ giá đóng tuần trên vùng này." if sz["pct"] >= 25
                      else "Còn ít hàng cũ trên đầu."))
+    if sz:
+        sp = sz.get("s_pct", 0)
+        if sp >= 25 and sz.get("s_lo"):
+            L.append(f"Vùng hỗ trợ khung tuần phía dưới (giá tới -20%): DÀY ({sp:.0f}% số tuần 2 năm qua đóng cửa trong khoảng {fmt(sz['s_lo'])} – {fmt(sz['s_hi'])}): "
+                     "nền tích luỹ cũ, giá về đây thường có lực đỡ. Chưa kiểm định tín hiệu mua khi về hỗ trợ.")
+        elif sp >= 10 and sz.get("s_lo"):
+            L.append(f"Vùng hỗ trợ khung tuần phía dưới: MỎNG ({sp:.0f}% số tuần, {fmt(sz['s_lo'])} – {fmt(sz['s_hi'])}).")
+        else:
+            L.append(f"Vùng hỗ trợ khung tuần phía dưới (giá tới -20%): gần như TRỐNG ({sp:.0f}% số tuần): giảm thì ít lực đỡ.")
     L.append(f"H4/H1: chỉ để canh điểm vào (xem nút H4/H1 trên chart): vào khi giá giữ trên {fmt(entry_sup)}, tránh mua lúc nến H1 vừa tăng dựng đứng. Phần này chưa kiểm định được.")
     n = sum(bool(m.get(k)) for k in ("m_up", "w_up", "d_up"))
     L.insert(0, f"Thuận {n}/3 khung lớn. Kiểm định: thuận khung lớn chỉ giúp thêm ~0,5-1%/lệnh; khoảng cách tới đỉnh cũ không quan trọng, quan trọng là vùng tích luỹ cũ trên đầu dày hay mỏng (xem dòng vùng cản).")
