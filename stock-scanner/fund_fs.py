@@ -129,7 +129,7 @@ def score(A: dict, Q: dict, mcap: float | None) -> dict | None:
         prev = str(int(d0[:4]) - 1) + d0[4:]
         if prev in Q and Q[prev].get(NIP):
             a, b = Q[d0][NIP], Q[prev][NIP]
-            o["qg"] = a / b - 1 if b > 0 else (None if a <= 0 else 9.99)
+            o["qg"] = a / b - 1 if b > 0 else None
         last4 = qd[-4:]
         if len(last4) == 4 and (dt.date.fromisoformat(last4[-1]) - dt.date.fromisoformat(last4[0])).days < 300:
             ebit = sum((Q[d].get(PBT) or 0) + abs(Q[d].get(INT) or 0) for d in last4)

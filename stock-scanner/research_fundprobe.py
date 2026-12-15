@@ -17,3 +17,7 @@ for k in ("ey", "roc", "c5", "qg", "roe5", "dni"):
     xs = sorted(x[k] for x in fs if x.get(k) is not None); print("Q", k, len(xs), [round(xs[int(len(xs) * q)], 3) for q in (0.1, 0.5, 0.9)] if xs else None)
 gr = [x["gr"] for x in fs]
 print("GR", sum(1 for g in gr if g["n"] >= 10), sum(1 for g in gr if (g.get("cr") or 0) >= 2), sum(1 for g in gr if g.get("pos") == 10), sum(1 for g in gr if g.get("div") == 10), sum(1 for g in gr if (g.get("g10") or 0) >= 0.33))
+import gzip, base64
+b = base64.b64encode(gzip.compress(json.dumps({k: v["fs"] for k, v in st.items() if "fs" in v}, separators=(",", ":")).encode())).decode()
+for i in range(0, len(b), 2000):
+    print("B64", b[i:i + 2000])
