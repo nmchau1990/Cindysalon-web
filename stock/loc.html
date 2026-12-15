@@ -45,7 +45,7 @@
 </header>
 <div class="wrap">
   <div class="box">
-    <p style="margin:0 0 6px;font-size:15px">Mỗi người một bộ lọc. Bật/tắt tiêu chí bên dưới, số bên phải là <b>số mã còn lại sau tầng đó</b>. Mã có viền vàng <b>★</b> là mã app đang báo MUA, luôn xếp đầu. Lựa chọn được lưu trên máy này.</p>
+    <p style="margin:0 0 6px;font-size:15px">Mỗi người một bộ lọc. Bật/tắt tiêu chí bên dưới, số bên phải là <b>số mã còn lại sau tầng đó</b>. Mã có viền vàng <b>★</b> là mã app đang báo MUA, luôn xếp đầu. Bấm nhiều bộ mẫu cùng lúc để ghép (mã phải đạt tất cả), bấm lại để bỏ ra; "Tự chọn" là bỏ hết bộ mẫu. Lựa chọn được lưu trên máy này.</p>
     <div class="presets" id="presets"></div>
     <p class="note" id="pnote" style="margin:4px 0 0"></p>
   </div>
@@ -193,11 +193,23 @@
   let S = { preset: 'app', on: {}, p: {} };
   try { S = Object.assign(S, JSON.parse(localStorage.getItem(LS) || '{}')); } catch (e) {}
   const save = () => { try { localStorage.setItem(LS, JSON.stringify(S)); } catch (e) {} };
-  const applyPreset = k => {
-    S.preset = k;
-    if (P[k].on) { S.on = {}; P[k].on.forEach(id => S.on[id] = true); S.p = {}; C.forEach(c => { if (c.p) S.p[c.id] = (P[k].p || {})[c.id] ?? c.d; }); }
+  // chọn được nhiều bộ mẫu cùng lúc: mã phải đạt đồng thời mọi bộ đã chọn (gộp tiêu chí, tham số lấy mức chặt hơn)
+  const LOWER = new Set(['h52', 'rs', 'magic', 'sz']);   // số nhỏ hơn = chặt hơn
+  if (!Array.isArray(S.sel)) S.sel = S.preset && S.preset !== 'tu' ? [S.preset] : [];
+  S.sel = S.sel.filter(k => P[k] && P[k].on);
+  const applySel = () => {
+    S.preset = S.sel.length ? S.sel[0] : 'tu';
+    if (S.sel.length) {
+      S.on = {}; S.p = {};
+      C.forEach(c => { if (c.p) S.p[c.id] = null; });
+      S.sel.forEach(k => { P[k].on.forEach(id => S.on[id] = true);
+        C.forEach(c => { if (!c.p || !P[k].on.includes(c.id)) return; const v = (P[k].p || {})[c.id] ?? c.d, o = S.p[c.id];
+          S.p[c.id] = o == null ? v : (LOWER.has(c.id) ? Math.min(o, v) : Math.max(o, v)); }); });
+      C.forEach(c => { if (c.p && S.p[c.id] == null) S.p[c.id] = c.d; });
+    }
     save();
   };
+  const applyPreset = k => { S.sel = [k]; applySel(); };
   if (!Object.keys(S.on).length) applyPreset('app');
   C.forEach(c => { if (c.p && S.p[c.id] == null) S.p[c.id] = c.d; });
   let ROWS = [], FA = {}, M = null;
@@ -211,9 +223,12 @@
   function check(r, c) { return !!c.f(r, FA[r.symbol], M, S.p[c.id]); }
   function render() {
     const kk = [...new Set(Object.values(P).map(v => v.k))];
-    $('#presets').innerHTML = kk.map(k => `<div class="pk">${k}</div>` + Object.entries(P).filter(([, v]) => v.k === k).map(([k2, v]) => `<button data-k="${k2}" class="${S.preset === k2 ? 'on' : ''}">${v.n}</button>`).join('')).join('');
-    $('#presets').querySelectorAll('button').forEach(b => b.onclick = () => { if (b.dataset.k !== 'tu') applyPreset(b.dataset.k); else { S.preset = 'tu'; save(); } render(); });
-    $('#pnote').textContent = P[S.preset].d;
+    $('#presets').innerHTML = kk.map(k => `<div class="pk">${k}</div>` + Object.entries(P).filter(([, v]) => v.k === k).map(([k2, v]) => `<button data-k="${k2}" class="${(k2 === 'tu' ? !S.sel.length : S.sel.includes(k2)) ? 'on' : ''}">${k2 !== 'tu' && S.sel.includes(k2) ? '✓ ' : ''}${v.n}</button>`).join('')).join('');
+    $('#presets').querySelectorAll('button').forEach(b => b.onclick = () => { const k = b.dataset.k;
+      if (k === 'tu') { S.sel = []; S.preset = 'tu'; save(); }
+      else { S.sel = S.sel.includes(k) ? S.sel.filter(x => x !== k) : (S.sel.length === 1 && S.sel[0] === 'app' ? [k] : [...S.sel, k]); if (S.sel.length) applySel(); else { S.preset = 'tu'; save(); } }
+      render(); });
+    $('#pnote').innerHTML = S.sel.length ? (S.sel.length > 1 ? `<b>Đang ghép ${S.sel.length} bộ: mã phải đạt cùng lúc tất cả.</b> Tham số trùng nhau lấy mức chặt hơn. Bấm lại một bộ để bỏ ra.<br>` : '') + S.sel.map(k => `<b>${P[k].n}:</b> ${P[k].d}`).join('<br>') : P.tu.d;
     // phễu
     let left = ROWS.slice(); const first = {}, fails = {};
     ROWS.forEach(r => fails[r.symbol] = []);
@@ -230,8 +245,8 @@
       html += `<label class="crit ${S.on[c.id] ? '' : 'off'}"><input type="checkbox" data-c="${c.id}" ${S.on[c.id] ? 'checked' : ''}><span class="nm">${c.n}${sel}</span><span class="cnt">${S.on[c.id] ? cnt[c.id] + ' mã' : ''}</span><span class="ts">Riêng tiêu chí này: ${ROWS.filter(r => check(r, c)).length} mã đạt. ${c.t}</span></label>`;
     }
     $('#crit').innerHTML = ROWS.length ? `<p class="note" style="margin:0">Bắt đầu: ${ROWS.length} mã có dữ liệu.</p>` + html : '<p style="margin:0">Dữ liệu cho bộ lọc sẽ có từ lượt quét cổ phiếu kế tiếp.</p>';
-    $('#crit').querySelectorAll('input[data-c]').forEach(x => x.onchange = () => { S.on[x.dataset.c] = x.checked; S.preset = 'tu'; save(); render(); });
-    $('#crit').querySelectorAll('select[data-p]').forEach(x => { x.onchange = () => { S.p[x.dataset.p] = +x.value; S.preset = 'tu'; save(); render(); }; });
+    $('#crit').querySelectorAll('input[data-c]').forEach(x => x.onchange = () => { S.on[x.dataset.c] = x.checked; S.sel = []; S.preset = 'tu'; save(); render(); });
+    $('#crit').querySelectorAll('select[data-p]').forEach(x => { x.onchange = () => { S.p[x.dataset.p] = +x.value; S.sel = []; S.preset = 'tu'; save(); render(); }; });
     const chip = r => `<a class="chip ${isApp(r) ? 'app' : ''}" href="./#${r.symbol}"><b>${isApp(r) ? '★ ' : ''}${r.symbol}</b><small>${(r.price * 1000).toLocaleString('vi-VN')} · ${r.chg > 0 ? '+' : ''}${dz(r.chg)}%</small><small>${r.f.rs != null ? 'sức mạnh ' + r.f.rs : ''}${r.f.h52 != null ? ' · cách đỉnh ' + dz(r.f.h52) + '%' : ''}</small><small>${r._fs ? `hội tụ <b class="hc">${r._e}</b>/5 cơ bản` : 'không có BCTC'}</small><span class="tgs">${tags(r)}</span></a>`;
     const ord = (a, b) => isApp(b) - isApp(a) || GO[grp(a)] - GO[grp(b)] || (grp(a) === '12' ? b._e - a._e : 0) || (b.f.rs || 0) - (a.f.rs || 0);
     left.sort(ord);
