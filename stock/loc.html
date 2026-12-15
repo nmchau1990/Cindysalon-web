@@ -14,6 +14,7 @@
 .up{color:var(--up)}.dn{color:var(--down)}
 .presets{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 4px}
 .presets button{background:#0b0e11;border:1px solid var(--line);color:var(--text);padding:8px 12px;border-radius:16px;font:600 13px var(--sans,inherit);cursor:pointer}
+.presets .pk{flex-basis:100%;font:600 11px var(--mono);letter-spacing:.5px;text-transform:uppercase;color:var(--muted);margin-top:6px}
 .presets button.on{border-color:var(--amber,#f0b90b);color:var(--amber,#f0b90b)}
 .grp{margin-top:12px;font:600 11px var(--mono);letter-spacing:.5px;text-transform:uppercase;color:var(--muted)}
 .crit{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 10px;align-items:start;padding:9px 0;border-top:1px solid var(--line)}
@@ -90,16 +91,62 @@
     { id: 'tdb', g: 'Điểm vào', n: 'Vừa phá trendline nhịp chỉnh khung ngày (3 phiên gần nhất)', t: 'Đã kiểm trên cổ phiếu VN: có lãi nhẹ nhưng không hơn vượt đỉnh 55 phiên (2020-6/2026: thắng 48%, +1,2%/lệnh so với 49%, +1,7%), nên không nằm trong bộ lọc của app và không tạo tín hiệu MUA ★. Cách vẽ giống vàng/BTC: nối 2 đỉnh xoay chiều, đỉnh sau thấp hơn.', f: r => !!(r.f.tdl && r.f.tdl.brk) },
     { id: 'tlb', g: 'Điểm vào', n: 'Vừa phá trendline giảm khung tuần (5 phiên gần nhất)', t: 'Đã kiểm: có lãi nhưng không hơn chờ vượt đỉnh.', f: r => r.f.tlb },
     { id: 'val', g: 'Cơ bản', n: 'Định giá không ĐẮT và không phải "bẫy giá rẻ"', fund: true, t: 'Chưa kiểm định (thiếu số liệu lịch sử): chỉ để tham khảo.', f: (r, F) => F && F.val && F.val !== 'ĐẮT' && !F.val.startsWith('BẪY') },
-    { id: 'roe', g: 'Cơ bản', n: 'ROE từ', p: [[10, '10%'], [15, '15%'], [20, '20%']], d: 15, fund: true, t: 'Chưa kiểm định: chỉ để tham khảo.', f: (r, F, M, p) => F && F.roe != null && F.roe * 100 >= p },
+    { id: 'roe', g: 'Cơ bản', n: 'ROE từ', p: [[10, '10%'], [15, '15%'], [17, '17%'], [20, '20%']], d: 15, fund: true, t: 'Chưa kiểm định: chỉ để tham khảo.', f: (r, F, M, p) => F && F.roe != null && F.roe * 100 >= p },
     { id: 'dy', g: 'Cơ bản', n: 'Cổ tức tiền mặt từ', p: [[3, '3%'], [6, '6%'], [8, '8%']], d: 6, fund: true, t: 'Chưa kiểm định: chỉ để tham khảo.', f: (r, F, M, p) => F && F.dy != null && F.dy * 100 >= p },
+    // ---- bộ lọc kinh điển thế giới. Ghi rõ bản gần đúng / chưa kiểm định trên cổ phiếu VN
+    { id: 't20', g: 'Kinh điển: kỹ thuật', n: 'Turtle hệ 1: vừa đóng cửa vượt đỉnh 20 phiên (3 phiên gần nhất)', t: 'Richard Dennis, nhóm Turtle (1983). Chưa kiểm định trên cổ phiếu VN. Gốc vào lệnh trong phiên khi chạm đỉnh, ở đây dùng giá đóng cửa.', f: r => !!r.f.t20 },
+    { id: 't55', g: 'Kinh điển: kỹ thuật', n: 'Turtle hệ 2: vừa đóng cửa vượt đỉnh 55 phiên (3 phiên gần nhất)', t: 'Gần giống điểm vào chính của app (app thêm điều kiện khối lượng). Bản của app đã kiểm 12 năm: thắng ~50%, ~+1,6%/lệnh sau phí.', f: r => !!r.f.t55 },
+    { id: 'dv', g: 'Kinh điển: kỹ thuật', n: 'Darvas: vượt nóc hộp sát đỉnh 52 tuần, khối lượng ≥ 1,5 lần (3 phiên gần nhất)', t: 'Nicolas Darvas (1960). Bản gần đúng: nóc hộp = đỉnh 20 phiên đã giữ ≥ 3 phiên, nằm trong 5% đỉnh 52 tuần, hộp sâu ≤ 15%. Chưa kiểm định trên VN.', f: r => !!r.f.dv },
+    { id: 'w2', g: 'Kinh điển: kỹ thuật', n: 'Weinstein giai đoạn 2: giá tuần trên MA30 tuần và MA30 tuần đi lên', t: 'Stan Weinstein (1988). Chưa kiểm định trên VN.', f: r => !!r.f.w2 },
+    { id: 'w2b', g: 'Kinh điển: kỹ thuật', n: 'Weinstein điểm mua: tuần đóng vượt đỉnh 20 tuần, khối lượng tuần ≥ 2 lần (2 tuần gần nhất)', t: 'Điểm mua đầu giai đoạn 2. Bản gần đúng: sức mạnh giá dùng xếp hạng 6 tháng của app thay cho Mansfield RS. Chưa kiểm định trên VN.', f: r => !!r.f.w2b },
+    { id: 'cq', g: 'Kinh điển: cơ bản', n: 'CAN SLIM chữ C: lợi nhuận quý gần nhất tăng ≥ 25% so với cùng quý năm trước', fund: true, t: "William O'Neil. Dùng lợi nhuận cổ đông mẹ (không chia số cổ phiếu, nên công ty phát hành thêm thì trên mỗi cổ phiếu tăng ít hơn). Chưa kiểm định trên VN.", f: (r, F) => fs(F).qg != null && fs(F).qg >= 0.25 },
+    { id: 'ca', g: 'Kinh điển: cơ bản', n: 'CAN SLIM chữ A: lợi nhuận năm tăng 3 năm liền, tăng trưởng kép ≥ 25%/năm', fund: true, t: 'Như trên. Chữ I (quỹ lớn mua vào) không có dữ liệu nên bộ CAN SLIM ở đây thiếu chữ I; chữ S thay bằng thanh khoản.', f: (r, F) => fs(F).a3 && fs(F).c3 >= 0.25 },
+    { id: 'pbl', g: 'Kinh điển: cơ bản', n: 'P/B nằm trong 20% thấp nhất thị trường', fund: true, t: 'Piotroski chỉ chấm điểm trong nhóm P/B thấp nhất. Chưa kiểm định trên VN.', f: (r, F) => F && F.pb > 0 && F.pb <= X.pb20 },
+    { id: 'pf', g: 'Kinh điển: cơ bản', n: 'Piotroski F-Score đạt ít nhất', p: [[7, '7/9'], [8, '8/9'], [9, '9/9']], d: 8, fund: true, t: 'Joseph Piotroski (2000): 9 điều kiện lãi, dòng tiền, nợ, biên lãi gộp, vòng quay tài sản, không phát hành thêm, so năm tài chính gần nhất với năm trước. Tính từ báo cáo tài chính năm, không có cho ngân hàng/chứng khoán/bảo hiểm. Chưa kiểm định trên VN.', f: (r, F, M, p) => (fs(F).pf || 0) >= p },
+    { id: 'gsz', g: 'Kinh điển: cơ bản', n: 'Graham: vốn hóa từ', p: [[500, '500 tỷ'], [2000, '2.000 tỷ'], [10000, '10.000 tỷ']], d: 2000, fund: true, t: 'Benjamin Graham, "nhà đầu tư phòng thủ": doanh nghiệp đủ lớn. Ngưỡng cho VN là em tự đặt.', f: (r, F, M, p) => F && F.mcap >= p * 1e9 },
+    { id: 'gcr', g: 'Kinh điển: cơ bản', n: 'Graham: tài sản ngắn hạn ≥ 2 lần nợ ngắn hạn, nợ dài hạn ≤ tài sản ngắn hạn ròng', fund: true, t: 'Graham phòng thủ. Chưa kiểm định trên VN.', f: (r, F) => fs(F).gr && fs(F).gr.cr >= 2 && fs(F).gr.ltd_nca != null && fs(F).gr.ltd_nca <= 1 },
+    { id: 'gpos', g: 'Kinh điển: cơ bản', n: 'Graham: có lãi cả 10 năm gần nhất', fund: true, t: 'Graham phòng thủ. Mã niêm yết chưa đủ 10 năm số liệu thì không đạt.', f: (r, F) => fs(F).gr && fs(F).gr.n >= 10 && fs(F).gr.pos >= 10 },
+    { id: 'gdiv', g: 'Kinh điển: cơ bản', n: 'Graham: trả cổ tức tiền mặt cả 10 năm gần nhất', fund: true, t: 'Graham đòi 20 năm liền, sàn VN chưa đủ lịch sử nên dùng 10 năm (bản gần đúng).', f: (r, F) => fs(F).gr && fs(F).gr.n >= 10 && fs(F).gr.div >= 10 },
+    { id: 'gg', g: 'Kinh điển: cơ bản', n: 'Graham: lợi nhuận tăng ≥ 33% trong 10 năm (bình quân 3 năm đầu so với 3 năm cuối)', fund: true, t: 'Graham phòng thủ. Dùng tổng lợi nhuận cổ đông mẹ, chưa chia số cổ phiếu.', f: (r, F) => fs(F).gr && fs(F).gr.g10 != null && fs(F).gr.g10 >= 0.33 },
+    { id: 'gpe', g: 'Kinh điển: cơ bản', n: 'Graham: P/E theo lợi nhuận bình quân 3 năm ≤ 15', fund: true, t: 'Graham phòng thủ.', f: (r, F) => fs(F).gr && fs(F).gr.pe3 > 0 && fs(F).gr.pe3 <= 15 },
+    { id: 'gpb', g: 'Kinh điển: cơ bản', n: 'Graham: P/E × P/B ≤ 22,5', fund: true, t: 'Graham phòng thủ (P/B ≤ 1,5 hoặc P/E × P/B ≤ 22,5).', f: (r, F) => F && F.pe > 0 && F.pb > 0 && F.pe * F.pb <= 22.5 },
+    { id: 'magic', g: 'Kinh điển: cơ bản', n: 'Công thức kỳ diệu Greenblatt: nằm trong top', p: [[30, '30 mã'], [50, '50 mã'], [100, '100 mã']], d: 30, fund: true, t: 'Joel Greenblatt (2005): xếp hạng tỷ suất EBIT/EV (rẻ) cộng xếp hạng EBIT/vốn sử dụng (giỏi), lấy tổng hạng tốt nhất. Xếp trong các mã vốn hóa ≥ 1.000 tỷ, bỏ ngân hàng/chứng khoán/bảo hiểm. EBIT gần đúng = lợi nhuận trước thuế + chi phí lãi vay 4 quý. Chưa kiểm định trên VN.', f: (r, F, M, p) => X.magic[r.symbol] != null && X.magic[r.symbol] <= p },
+    { id: 'peg', g: 'Kinh điển: cơ bản', n: 'Peter Lynch: PEG ≤ 1 (P/E ÷ tăng trưởng lợi nhuận 5 năm, tăng trưởng 10-50%/năm)', fund: true, t: 'Peter Lynch (1989). Tăng trưởng dùng lợi nhuận cổ đông mẹ 5 năm, chưa chia số cổ phiếu. Chưa kiểm định trên VN.', f: (r, F) => { const g = fs(F).c5; return F && F.pe > 0 && g >= 0.1 && g <= 0.5 && F.pe / (g * 100) <= 1; } },
+    { id: 'broe', g: 'Kinh điển: cơ bản', n: 'Kiểu Buffett: ROE ≥ 15% cả 5 năm gần nhất', fund: true, t: 'Buffett không công bố công thức; đây là tiêu chí sách về Buffett hay dùng (lợi nhuận trên vốn cao và bền). Chưa kiểm định trên VN.', f: (r, F) => fs(F).roe5 != null && fs(F).roe5 >= 0.15 },
+    { id: 'bdebt', g: 'Kinh điển: cơ bản', n: 'Kiểu Buffett: tổng vay trả hết được trong ≤ 3 năm lợi nhuận', fund: true, t: 'Như trên.', f: (r, F) => fs(F).dni != null && fs(F).dni <= 3 },
+    { id: 'bgr', g: 'Kinh điển: cơ bản', n: 'Kiểu Buffett: lợi nhuận 5 năm tăng', fund: true, t: 'Như trên.', f: (r, F) => fs(F).c5 != null && fs(F).c5 > 0 },
+    { id: 'dogs', g: 'Kinh điển: cơ bản', n: 'Dogs of the Dow bản VN: 10 mã cổ tức cao nhất trong 30 mã vốn hóa lớn nhất', fund: true, t: 'Michael O\'Higgins (1991) dùng rổ Dow 30 của Mỹ; ở đây thay bằng 30 mã vốn hóa lớn nhất sàn VN. Chưa kiểm định trên VN.', f: r => X.dogs.has(r.symbol) },
   ];
   const P = {
-    app: { n: 'Bộ lọc của app', on: ['mkt', 'liq', 'r60', 'sz', 'dtl', 'oh', 'chop', 'bo'], d: 'Giống điều kiện app dùng cho tín hiệu vượt đỉnh 55 phiên. Thị trường xấu thì thường không còn mã nào: đó là chủ ý, không phải lỗi.' },
-    mm: { n: 'Minervini', on: ['liq', 'mm'], d: 'Trend Template 8 điều kiện của Mark Minervini. Lưu ý: kiểm trên cổ phiếu VN thấy từ 2020 gần như hết tác dụng.' },
-    khoe: { n: 'Mã khỏe gần đỉnh', on: ['liq', 'a200', 'h52', 'rs'], p: { h52: 10 }, d: 'Mã mạnh nhất thị trường, sát đỉnh 52 tuần.' },
-    gt: { n: 'Cơ bản tốt', on: ['liq', 'val', 'roe'], d: 'Định giá không đắt, ROE cao. Chưa kiểm định, nên kết hợp với xu hướng.' },
-    tu: { n: 'Tự chọn', on: null, d: 'Bộ của riêng sếp: bật/tắt tùy ý, app nhớ trên máy này.' },
+    app: { n: 'Bộ lọc của app', k: 'Của app', on: ['mkt', 'liq', 'r60', 'sz', 'dtl', 'oh', 'chop', 'bo'], d: 'Giống điều kiện app dùng cho tín hiệu vượt đỉnh 55 phiên. Thị trường xấu thì thường không còn mã nào: đó là chủ ý, không mua khi thị trường xấu.' },
+    khoe: { n: 'Mã khỏe gần đỉnh', k: 'Của app', on: ['liq', 'a200', 'h52', 'rs'], p: { h52: 10 }, d: 'Mã mạnh nhất thị trường, sát đỉnh 52 tuần. Ý tưởng "gần đỉnh 52 tuần" của George và Hwang (2004): đã kiểm trên VN, có lãi cả 2 giai đoạn.' },
+    gt: { n: 'Cơ bản tốt', k: 'Của app', on: ['liq', 'val', 'roe'], d: 'Định giá không đắt, ROE cao. Chưa kiểm định, nên kết hợp với xu hướng.' },
+    turtle: { n: 'Turtle', k: 'Kỹ thuật kinh điển', on: ['liq', 't20'], d: 'Richard Dennis và nhóm Turtle (1983): mua khi giá vượt đỉnh 20 phiên (hệ 1) hoặc 55 phiên (hệ 2), cắt lỗ 2 ATR, thoát khi thủng đáy 10/20 phiên. Chưa kiểm định trên cổ phiếu VN (bản 55 phiên của app thì đã kiểm).' },
+    darvas: { n: 'Darvas Box', k: 'Kỹ thuật kinh điển', on: ['liq', 'dv'], d: 'Nicolas Darvas (1960): chỉ mua mã đang lập đỉnh mới, chờ giá đi ngang thành "hộp" rồi vượt nóc hộp với khối lượng lớn, cắt lỗ ngay dưới đáy hộp. Bản gần đúng, chưa kiểm định trên VN.' },
+    weinstein: { n: 'Weinstein giai đoạn 2', k: 'Kỹ thuật kinh điển', on: ['liq', 'w2b', 'rs'], p: { rs: 50 }, d: 'Stan Weinstein (1988): chỉ mua ở giai đoạn 2 (giá trên MA30 tuần đang đi lên), điểm mua là tuần vượt nền với khối lượng gấp đôi, mã khỏe hơn thị trường. Bản gần đúng, chưa kiểm định trên VN.' },
+    mm: { n: 'Minervini', k: 'Kỹ thuật kinh điển', on: ['liq', 'mm'], d: 'Trend Template 8 điều kiện của Mark Minervini. Đã kiểm trên VN: từ 2020 gần như hết tác dụng.' },
+    canslim: { n: 'CAN SLIM', k: 'Kỹ thuật kinh điển', on: ['mkt', 'liq', 'cq', 'ca', 'roe', 'h52', 'rs'], p: { roe: 17, h52: 15, rs: 20 }, d: "William O'Neil: lợi nhuận quý tăng mạnh (C), lợi nhuận năm tăng đều (A), giá gần đỉnh (N), thanh khoản (S), mã dẫn dắt (L), thị trường đang lên (M). Thiếu chữ I (quỹ lớn mua) vì không có dữ liệu. Chưa kiểm định trên VN." },
+    graham: { n: 'Graham phòng thủ', k: 'Cơ bản kinh điển', on: ['gsz', 'gcr', 'gpos', 'gdiv', 'gg', 'gpe', 'gpb'], d: 'Benjamin Graham, "Nhà đầu tư thông minh" (1949): công ty lớn, tài chính lành mạnh, có lãi và trả cổ tức đều, lợi nhuận tăng, giá rẻ. Bản gần đúng (cổ tức 10 năm thay vì 20). Chưa kiểm định trên VN. Bộ này rất chặt, thường chỉ còn vài mã.' },
+    magic: { n: 'Greenblatt', k: 'Cơ bản kinh điển', on: ['liq', 'magic'], d: 'Joel Greenblatt, "Công thức kỳ diệu" (2005): mua công ty vừa rẻ vừa sinh lời cao trên vốn, giữ 1 năm rồi xếp lại. Chưa kiểm định trên VN.' },
+    piotroski: { n: 'Piotroski', k: 'Cơ bản kinh điển', on: ['liq', 'pbl', 'pf'], d: 'Joseph Piotroski (2000): trong nhóm cổ phiếu P/B thấp, chọn công ty có tài chính đang cải thiện (F-Score cao). Chưa kiểm định trên VN.' },
+    lynch: { n: 'Peter Lynch', k: 'Cơ bản kinh điển', on: ['liq', 'peg'], d: 'Peter Lynch: P/E không cao hơn tốc độ tăng lợi nhuận (PEG ≤ 1). Chưa kiểm định trên VN.' },
+    buffett: { n: 'Kiểu Buffett', k: 'Cơ bản kinh điển', on: ['liq', 'broe', 'bdebt', 'bgr'], d: 'Không phải công thức Buffett công bố, mà là các tiêu chí sách về Buffett hay dùng: ROE cao bền, ít nợ, lợi nhuận tăng. Không xét giá rẻ hay đắt. Chưa kiểm định trên VN.' },
+    dogs: { n: 'Dogs of the Dow', k: 'Cơ bản kinh điển', on: ['dogs'], d: "Michael O'Higgins (1991): đầu năm mua 10 mã cổ tức cao nhất trong rổ lớn, giữ 1 năm. Bản VN dùng 30 mã vốn hóa lớn nhất. Chưa kiểm định trên VN." },
+    tu: { n: 'Tự chọn', k: 'Tự chọn', on: null, d: 'Bộ của riêng sếp: bật/tắt tùy ý, app nhớ trên máy này.' },
   };
+  const fs = F => (F && F.fs) || {};
+  const X = { pb20: 0, magic: {}, dogs: new Set() };   // xếp hạng toàn thị trường, tính lúc tải
+  function prep() {
+    const fa = ROWS.map(r => [r, FA[r.symbol]]).filter(([r, F]) => F);
+    const pbs = fa.map(([r, F]) => F.pb).filter(x => x > 0).sort((a, b) => a - b);
+    X.pb20 = pbs.length ? pbs[Math.floor(pbs.length * 0.2)] : 0;
+    const m = fa.filter(([r, F]) => F.mcap >= 1e12 && fs(F).ey > 0 && fs(F).roc > 0);
+    const rk = (k) => { const o = {}; m.slice().sort((a, b) => fs(b[1])[k] - fs(a[1])[k]).forEach(([r], i) => o[r.symbol] = i + 1); return o; };
+    const e = rk('ey'), c = rk('roc');
+    m.map(([r]) => [r.symbol, e[r.symbol] + c[r.symbol]]).sort((a, b) => a[1] - b[1]).forEach(([s], i) => X.magic[s] = i + 1);
+    const big = fa.filter(([r, F]) => F.mcap > 0).sort((a, b) => b[1].mcap - a[1].mcap).slice(0, 30);
+    X.dogs = new Set(big.filter(([r, F]) => F.dy > 0).sort((a, b) => b[1].dy - a[1].dy).slice(0, 10).map(([r]) => r.symbol));
+  }
   let S = { preset: 'app', on: {}, p: {} };
   try { S = Object.assign(S, JSON.parse(localStorage.getItem(LS) || '{}')); } catch (e) {}
   const save = () => { try { localStorage.setItem(LS, JSON.stringify(S)); } catch (e) {} };
@@ -115,12 +162,13 @@
     ROWS = D.rows.filter(r => r.f); FA = (FD && FD.stocks) || {}; M = D.meta.market || null;
     $('#meta').textContent = `Quét ${D.meta.generated} · ${ROWS.length} mã`;
     if (M) $('#mkt').innerHTML = `<p style="margin:0;font-size:14px"><b>Thời tiết thị trường:</b> ${M.text}</p>`; else $('#mkt').style.display = 'none';
-    render();
+    prep(); render();
   }).catch(e => { $('#crit').innerHTML = 'Chưa có dữ liệu: ' + e; });
   const isApp = r => r.action.startsWith('MUA') || r.action === 'KHUYẾN NGHỊ MUA';
   function check(r, c) { return !!c.f(r, FA[r.symbol], M, S.p[c.id]); }
   function render() {
-    $('#presets').innerHTML = Object.entries(P).map(([k, v]) => `<button data-k="${k}" class="${S.preset === k ? 'on' : ''}">${v.n}</button>`).join('');
+    const kk = [...new Set(Object.values(P).map(v => v.k))];
+    $('#presets').innerHTML = kk.map(k => `<div class="pk">${k}</div>` + Object.entries(P).filter(([, v]) => v.k === k).map(([k2, v]) => `<button data-k="${k2}" class="${S.preset === k2 ? 'on' : ''}">${v.n}</button>`).join('')).join('');
     $('#presets').querySelectorAll('button').forEach(b => b.onclick = () => { if (b.dataset.k !== 'tu') applyPreset(b.dataset.k); else { S.preset = 'tu'; save(); } render(); });
     $('#pnote').textContent = P[S.preset].d;
     // phễu
