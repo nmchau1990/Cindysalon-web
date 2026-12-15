@@ -9,6 +9,9 @@ import requests
 import notify as notify_mod
 
 ENTRY, EXIT, ATRN, ATRK, EMAD = 150, 50, 20, 2.0, 100
+# Tín hiệu phụ "MUA muộn" (kiểm định 15/12/2026, /mnt/project-files/btc-h4-vao-muon/BAO_CAO.md): lệnh MUA gốc mở >= 30 nến H4 (5 ngày)
+# và đang lãi >= 3R; nến trước đóng dưới EMA20 H4, nến này đóng lại trên -> MUA, cắt lỗ 2 ATR, thoát cùng lệnh gốc. Chỉ chiều MUA.
+LATE_BARS, LATE_R, LATE_EMA = 30, 3.0, 20
 OUT = pathlib.Path(__file__).resolve().parent.parent / "stock" / "data" / "ftmo.json"
 EQUITY = float(os.environ.get("BINANCE_EQUITY", "500"))   # vốn ví Futures (USDT), sếp chỉnh trên trang
 RISK = float(os.environ.get("BINANCE_RISK", "3"))           # % vốn chấp nhận mất mỗi lệnh
@@ -57,9 +60,15 @@ def simulate(h4: pd.DataFrame, d1: pd.DataFrame, now_srv: pd.Timestamp | None = 
     trend = np.zeros(n)
     ok = pos_d >= EMAD
     trend[ok] = np.sign(d1.close.values[pos_d[ok]] - ema.values[pos_d[ok]])
-    trades, events = [], []
+    e20 = pd.Series(c).ewm(span=LATE_EMA, adjust=False).mean().values
+    trades, events, late_tr = [], [], []
     side, entry, sl, ti = 0, 0.0, 0.0, -1
+    lt = None   # lệnh MUA muộn đang mở: dict(entry, sl, i)
     for i in range(ENTRY + ATRN, n):
+        if lt and i > lt["i"] and l[i] <= lt["sl"]:
+            x = min(o[i], lt["sl"])
+            late_tr.append(dict(t_in=h4end[lt["i"]], entry=lt["entry"], sl0=lt["sl"], t_out=h4.index[i], exit=x, why="SL"))
+            events.append(dict(i=i, kind="late_sl", side=1, price=lt["sl"])); lt = None
         if side != 0 and i > ti:
             hit = (side > 0 and l[i] <= sl) or (side < 0 and h[i] >= sl)
             if hit:
@@ -69,6 +78,13 @@ def simulate(h4: pd.DataFrame, d1: pd.DataFrame, now_srv: pd.Timestamp | None = 
             elif (side > 0 and c[i] < exLo[i]) or (side < 0 and c[i] > exHi[i]):
                 trades.append(dict(side=side, t_in=h4end[ti], entry=entry, sl0=sl, t_out=h4end[i], exit=c[i], why="kênh 50"))
                 events.append(dict(i=i, kind="exit", side=side, price=c[i], level=exLo[i] if side > 0 else exHi[i])); side = 0
+            if side == 0 and lt:   # lệnh gốc đóng -> lệnh muộn đóng cùng, giá đóng nến
+                late_tr.append(dict(t_in=h4end[lt["i"]], entry=lt["entry"], sl0=lt["sl"], t_out=h4end[i], exit=c[i], why="theo lệnh gốc"))
+                events.append(dict(i=i, kind="late_exit", side=1, price=c[i])); lt = None
+        if side > 0 and not lt and i - ti >= LATE_BARS and np.isfinite(atr[i]) \
+                and (c[i] - entry) / abs(entry - sl) >= LATE_R and c[i - 1] < e20[i - 1] and c[i] > e20[i]:
+            lt = dict(entry=c[i], sl=c[i] - ATRK * atr[i], i=i)
+            events.append(dict(i=i, kind="late_entry", side=1, price=c[i], sl=lt["sl"], atr=atr[i], base_r=(c[i] - entry) / abs(entry - sl)))
         if side == 0 and np.isfinite(atr[i]):
             sig = 1 if c[i] > entHi[i] else -1 if c[i] < entLo[i] else 0
             if sig and trend[i] == sig:
@@ -77,14 +93,20 @@ def simulate(h4: pd.DataFrame, d1: pd.DataFrame, now_srv: pd.Timestamp | None = 
                 events.append(dict(i=i, kind="entry", side=sig, price=entry, sl=sl, atr=atr[i]))
     for t in trades:
         t["R"] = (t["exit"] - t["entry"]) * t["side"] / abs(t["entry"] - t["sl0"])
+    for t in late_tr:
+        t["R"] = (t["exit"] - t["entry"]) / abs(t["entry"] - t["sl0"])
     last = n - 1
     state = dict(side=side, entry=entry if side else None, sl=sl if side else None, t_in=str(h4end[ti]) if side else None,
-                 exit_level=(exLo[last] if side > 0 else exHi[last]) if side else None)
+                 exit_level=(exLo[last] if side > 0 else exHi[last]) if side else None,
+                 late=dict(entry=float(lt["entry"]), sl=float(lt["sl"]), t_in=str(h4end[lt["i"]])) if lt else None)
     # mức kích hoạt cho nến kế tiếp (gồm cả nến vừa đóng)
     nxt = dict(long=float(h[-ENTRY:].max()), short=float(l[-ENTRY:].min()),
                exit_long=float(l[-EXIT:].min()), exit_short=float(h[-EXIT:].max()),
-               atr=float(atr[last]), trend=int(trend[last]), d1_close=float(d1.close.iloc[-1]), ema=float(ema.iloc[-1]))
-    return h4, trades, events, state, nxt
+               atr=float(atr[last]), trend=int(trend[last]), d1_close=float(d1.close.iloc[-1]), ema=float(ema.iloc[-1]),
+               e20=float(e20[last]),
+               late_ready=bool(side > 0 and not lt and last - ti >= LATE_BARS and (c[last] - entry) / abs(entry - sl) >= LATE_R),
+               base_r=float((c[last] - entry) * side / abs(entry - sl)) if side else None)
+    return h4, trades, events, state, nxt, late_tr
 
 
 def lots(entry, sl, equity=EQUITY, risk=RISK, lev=LEV):
@@ -135,6 +157,17 @@ def message(ev, h4):
                 f"isolated {LEV:g}x, ký quỹ ~{fmt(mg)} USDT. Không đặt chốt lời: thoát khi có thông báo đóng lệnh. "
                 f"Đặt cắt lỗ = giá khớp {'-' if ev['side']>0 else '+'} {fmt(ATRK*ev['atr'])}. "
                 f"Nếu vào cả FTMO: {str(fl[0]).replace('.', ',')} lot BTCUSD (số dư {fmt(FTMO_EQUITY)}, mất ~{str(fl[1]).replace('.', ',')}% nếu chạm cắt lỗ; swap 30%/năm).", "high")
+    if ev["kind"] == "late_entry":
+        q, rp, mg = lots(ev["price"], ev["sl"])
+        fl = ftmo_lots(ev["price"], ev["sl"])
+        return ("MUA MUỘN BTCUSDT (tín hiệu phụ)", f"Nến H4 đóng {t} UTC. Lệnh MUA gốc đang lãi " + f"{ev['base_r']:.1f}R".replace(".", ",")
+                + f", giá vừa lùi dưới rồi đóng lại trên EMA20 H4. Giá ~{fmt(ev['price'])}, cắt lỗ {fmt(ev['sl'])} (2 ATR). "
+                f"Khối lượng {str(q).replace('.', ',')} BTC (mất ~{str(rp).replace('.', ',')}% vốn nếu chạm cắt lỗ), isolated {LEV:g}x. "
+                f"Thoát cùng lúc với lệnh gốc. FTMO: {str(fl[0]).replace('.', ',')} lot. Tín hiệu phụ, mẫu nhỏ (23 lệnh kiểm định), có thể thua nhiều lệnh liền.", "high")
+    if ev["kind"] == "late_exit":
+        return ("ĐÓNG LỆNH MUA MUỘN BTCUSDT", f"Lệnh gốc vừa đóng ở nến {t} UTC, đóng luôn lệnh mua muộn (giá ~{fmt(ev['price'])}).", "high")
+    if ev["kind"] == "late_sl":
+        return ("MUA MUỘN BTCUSDT chạm cắt lỗ", f"Giá chạm cắt lỗ {fmt(ev['price'])} trong nến {t} UTC. Lệnh gốc vẫn giữ.", "default")
     if ev["kind"] == "exit":
         return (f"ĐÓNG LỆNH {s} BTCUSDT", f"Nến H4 đóng {t} UTC giá {fmt(ev['price'])} {'dưới đáy' if ev['side']>0 else 'trên đỉnh'} kênh 50 nến ({fmt(ev['level'])}). Đóng lệnh ngay.", "high")
     return (f"{s} BTCUSDT chạm cắt lỗ", f"Giá chạm cắt lỗ {fmt(ev['price'])} trong nến {t} UTC. Kiểm tra Binance lệnh đã đóng chưa.", "default")
@@ -148,7 +181,7 @@ def main():
     h1 = fetch_h1()
     now_srv = server_index(pd.DatetimeIndex([pd.Timestamp.now(tz="UTC")]), BAR_OFFSET)[0]
     h4, d1 = bars(h1, BAR_OFFSET)
-    h4c, trades, events, state, nxt = simulate(h4, d1, now_srv)
+    h4c, trades, events, state, nxt, late_tr = simulate(h4, d1, now_srv)
     old = json.loads(OUT.read_text()) if OUT.exists() else {}
     last_bar = str(h4c.index[-1])
     prev = old.get("last_bar")
@@ -158,7 +191,7 @@ def main():
     t_open = pd.Timestamp(state["t_in"]) if state["side"] else None
     for e in new_ev:
         title, body, pr = message(e, h4c)
-        if e["kind"] != "entry":
+        if e["kind"] in ("exit", "sl"):
             tin = [t["t_in"] for t in trades if t["t_out"] >= h4c.index[e["i"]]][:1]
             if tin and tin[0] < TRACK_FROM:
                 body += " (Lệnh này mở trước khi sếp theo dõi trên Binance, nếu sếp không có lệnh thì bỏ qua.)"
@@ -170,6 +203,8 @@ def main():
            "state": state, "lot": lot_now, "next": nxt,
            "trades": [dict(side=t["side"], t_in=str(t["t_in"])[:16], entry=round(t["entry"], 1), sl=round(t["sl0"], 1),
                            t_out=str(t["t_out"])[:16], exit=round(t["exit"], 1), why=t["why"], R=round(t["R"], 2)) for t in trades[-30:]],
+           "late_trades": [dict(t_in=str(t["t_in"])[:16], entry=round(t["entry"], 1), sl=round(t["sl0"], 1), t_out=str(t["t_out"])[:16],
+                                exit=round(t["exit"], 1), why=t["why"], R=round(t["R"], 2)) for t in late_tr[-20:]],
            "bars": {"t": [int(x.timestamp()) for x in tail.index], "o": tail.open.round(1).tolist(), "h": tail.high.round(1).tolist(),
                     "l": tail.low.round(1).tolist(), "c": tail.close.round(1).tolist()}}
     out["track_from"] = str(TRACK_FROM.date())
