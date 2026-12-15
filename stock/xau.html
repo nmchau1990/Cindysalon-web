@@ -37,6 +37,21 @@ header .meta{min-width:0;max-width:100%;overflow:hidden}header .meta span{white-
   </div>
   <div id="sig" class="box sig flat"><h2>Đang tải…</h2></div>
 
+  <div class="box" id="side" style="border-left:3px solid var(--down)">
+    <h3 class="sec" style="margin-top:0">Tín hiệu phụ: rủi ro cao (sếp yêu cầu thêm)</h3>
+    <p class="note" style="color:var(--text);margin-top:0"><b>Nói thẳng:</b> hai quy tắc dưới đây chỉ có lãi trong giai đoạn gần đây. Bán: từ đỉnh 1/2026 có 32 lệnh, +0,48R/lệnh. Mua: 2020-2026 có +0,22R/lệnh. Nhưng kiểm trên vàng <b>2004-2019 thì cả hai đều ÂM</b> (bán −0,04R, mua −0,16R, âm 12/16 năm). Tức là lãi nhờ vàng đang đi một chiều, không phải nhờ phương pháp. Coi là tín hiệu theo dõi, nếu vào thì lot nhỏ.</p>
+    <div id="sidebody"></div>
+    <details class="more" style="margin-top:10px"><summary>Quy tắc và các lệnh gần đây</summary>
+      <ol class="note" style="color:var(--text)">
+        <li><b>BÁN dưới EMA20</b>: nến ngày đóng dưới EMA50 và EMA50 đang dốc xuống. Giá H4 lập đáy mới 20 nến (sóng giảm ≥ 3 ATR), rồi hồi lên đóng trên EMA20 H4 (hồi ít nhất 23,6% sóng), sau đó nến H4 đóng lại dưới EMA20: bán ở giá mở nến kế.</li>
+        <li><b>MUA Fib 38,2</b>: nến ngày đóng trên EMA50 dốc lên. Giá H4 lập đỉnh mới 20 nến (sóng tăng ≥ 3 ATR): đặt lệnh chờ mua ở mức hồi 38,2% của sóng. Hủy nếu giá vượt đỉnh, thủng đáy sóng hoặc quá 40 nến (~7 ngày).</li>
+        <li>Cả hai: cắt lỗ 1,5 ATR, chốt lời 1R (bằng khoảng cắt lỗ), quá 10 ngày chưa chạm thì đóng theo giá. Nến H4/ngày giờ UTC, giá PAXG.</li>
+      </ol>
+      <div class="tscroll"><table><thead><tr><th>Quy tắc</th><th>Vào (giờ Séc)</th><th>Giá vào</th><th>Cắt lỗ</th><th>Chốt lời</th><th>Ra</th><th>Kết quả</th><th>R</th></tr></thead><tbody id="trs"></tbody></table></div>
+      <p class="note">R đã trừ phí và swap ước tính.</p>
+    </details>
+  </div>
+
   <div class="box">
     <h3 class="sec" style="margin-top:0">Đặt bao nhiêu lot (FTMO XAUUSD)</h3>
     <div class="calc">
@@ -72,7 +87,7 @@ header .meta{min-width:0;max-width:100%;overflow:hidden}header .meta span{white-
 
   <div class="box">
     <h3 class="sec" style="margin-top:0">Nhận thông báo trên điện thoại</h3>
-    <p class="note" style="color:var(--text)">Cùng kênh ntfy với trang BTC. Máy chủ kiểm tra mỗi giờ: báo khi có tín hiệu MUA (kèm khoảng cắt lỗ, chốt lời, số lot) và khi lệnh chạm cắt lỗ/chốt lời. Thường trong vòng 5-60 phút sau khi nến H4 đóng.</p>
+    <p class="note" style="color:var(--text)">Cùng kênh ntfy với trang BTC. Máy chủ kiểm tra mỗi giờ: báo khi có tín hiệu MUA (kèm khoảng cắt lỗ, chốt lời, số lot) và khi lệnh chạm cắt lỗ/chốt lời. Hai tín hiệu phụ cũng báo: tín hiệu bán, đặt/hủy/khớp lệnh chờ mua, chạm cắt lỗ/chốt lời, hết 10 ngày. Thường trong vòng 5-60 phút sau khi nến H4 đóng.</p>
   </div>
 </div>
 <script src="vendor/lightweight-charts.standalone.production.js"></script>
@@ -108,6 +123,25 @@ header .meta{min-width:0;max-width:100%;overflow:hidden}header .meta span{white-
         <p style="margin:0">${why}</p>
         <div class="grid4"><div><span>Giá hiện tại</span>${f1(px)}</div><div><span>EMA50</span>${f1(N.e50)}</div><div><span>EMA200</span>${f1(N.e200)}</div><div><span>MACD / tín hiệu</span>${N.macd > N.sig ? '<b class="up">trên</b>' : '<b class="dn">dưới</b>'}</div></div>`;
     }
+
+    const SD = D.side;
+    if (SD) {
+      const nm = { buy: 'MUA Fib 38,2', sell: 'BÁN dưới EMA20' }, st = x => x.n ? `${x.n} lệnh, thắng ${x.win}%, ${String(x.avgR).replace('.', ',')}R/lệnh` : 'chưa có lệnh';
+      const card = k => {
+        const X = SD[k], P = X.pending, lot = X.lot_pending, cls = k === 'buy' ? 'up' : 'dn';
+        let now;
+        if (X.open.length) now = X.open.map(o => `<b class="${cls}">ĐANG CÓ LỆNH ${k === 'buy' ? 'MUA' : 'BÁN'}</b> vào ${cz(o.t_in)} giá ${f1(o.entry)}, cắt lỗ ${f1(o.sl)}, chốt lời ${f1(o.tp)}, đóng muộn nhất ${cz(o.due)} (tạm tính ${o.R.toFixed(1).replace('.', ',')}R).`).join('<br>');
+        else if (P && P.kind === 'limit') now = `<b class="up">LỆNH CHỜ MUA ~${f1(P.level)}</b>, cắt lỗ dưới ${f1(P.sl_d)} USD, chốt lời trên ${f1(P.sl_d)} USD${lot ? ` (${lot[0].toFixed(2).replace('.', ',')} lot)` : ''}. Hủy nếu giá vượt ${f1(P.peak)} hoặc thủng ${f1(P.base)}, hoặc sau ${cz(P.until)}.`;
+        else if (P && P.kind === 'enter_now') now = `<b class="dn">BÁN Ở GIÁ MỞ NẾN NÀY</b> (~${f1(P.est)}), cắt lỗ trên ${f1(P.sl_d)} USD, chốt lời dưới ${f1(P.sl_d)} USD.`;
+        else if (P && P.kind === 'watch') now = `Đang trong sóng giảm (đáy ${f1(P.peak)}). Chờ giá hồi lên đóng trên EMA20 (~${f1(P.e20)}) rồi đóng lại dưới thì báo bán.`;
+        else now = 'Chưa có: không làm gì.';
+        return `<div style="padding:10px 0;border-top:1px solid var(--line)"><b>${nm[k]}</b><p style="margin:4px 0">${now}</p><p class="note" style="margin:0">Năm 2026: ${st(X.stats_2026)}. Năm 2025: ${st(X.stats_2025)}.</p></div>`;
+      };
+      $('#sidebody').innerHTML = card('sell') + card('buy');
+      const rows = [];
+      for (const k of ['sell', 'buy']) for (const t of SD[k].trades) rows.push([t.t_in, `<tr><td>${nm[k]}</td><td>${cz(t.t_in)}</td><td>${f1(t.entry)}</td><td>${f1(t.sl)}</td><td>${f1(t.tp)}</td><td>${cz(t.t_out)}</td><td>${t.why === 'TP' ? 'chốt lời' : t.why === 'SL' ? 'cắt lỗ' : t.why}</td><td class="${t.R > 0 ? 'up' : 'dn'}">${t.R.toFixed(2).replace('.', ',')}</td></tr>`]);
+      $('#trs').innerHTML = rows.sort((a, b) => a[0] < b[0] ? 1 : -1).slice(0, 30).map(r => r[1]).join('');
+    } else $('#side').style.display = 'none';
     $('#eq').value = store('xau_eq') || D.equity; $('#rk').value = store('xau_rk') || D.risk;
     const calc = () => {
       const eq = +$('#eq').value, rk = +$('#rk').value;
