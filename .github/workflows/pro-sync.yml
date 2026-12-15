@@ -1,0 +1,41 @@
+name: Web thu phí - dựng trang + đẩy dữ liệu khóa
+on:
+  workflow_run:
+    workflows: ["Quét tín hiệu cổ phiếu VN", "Tín hiệu BTC H4 FTMO", "Số liệu cơ bản (chạy tay)"]
+    types: [completed]
+  push:
+    branches: [main]
+    paths: ["stock/*.html", "stock/*.js", "stock/*.css", "pro-build/**"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: pro-sync
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Dựng trang pro/ từ stock/
+        run: python pro-build/build.py
+      - name: Lưu pro/ nếu đổi
+        run: |
+          git config user.name "stock-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add pro
+          git diff --cached --quiet && exit 0
+          git commit -m "Web thu phí: dựng lại pro/"
+          for i in 1 2 3; do git pull --rebase -X theirs && git push && break; sleep 5; done
+      - name: Đẩy dữ liệu lên kho khóa Supabase
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: |
+          pip install -q requests
+          python pro-build/sync.py

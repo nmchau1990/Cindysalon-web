@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#181a20">
+<title>Đăng nhập</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="style.css">
+<style>
+.auth{max-width:420px;margin:30px auto;padding:0 14px}
+.auth input{width:100%;box-sizing:border-box;margin:6px 0 12px;padding:10px;border-radius:6px;border:1px solid var(--line);background:#0b0e11;color:var(--text);font-size:16px}
+.auth button{padding:10px 16px;border-radius:6px;border:0;background:var(--amber);color:#111;font-weight:700;font-size:15px;margin-right:8px;cursor:pointer}
+.auth button.alt{background:transparent;color:var(--text);border:1px solid var(--line)}
+#msg{min-height:20px;margin:10px 0}
+</style>
+<script src="supabase.js"></script>
+<script src="config.js"></script>
+</head>
+<body>
+<header><div class="brand"><span class="logo">TH</span><div><span id="bn">Tín hiệu</span><small>Cổ phiếu VN · BTC · Vàng</small></div></div></header>
+<div class="auth">
+  <div class="box" id="out" hidden>
+    <h2 style="margin-top:0">Đăng nhập</h2>
+    <label>Email<input id="em" type="email" autocomplete="email"></label>
+    <label>Mật khẩu (từ 8 ký tự)<input id="pw" type="password" autocomplete="current-password"></label>
+    <button id="li">Đăng nhập</button><button id="su" class="alt">Tạo tài khoản</button>
+    <p><a href="#" id="fp">Quên mật khẩu?</a></p>
+    <div id="msg" class="note"></div>
+  </div>
+  <div class="box" id="in" hidden>
+    <h2 style="margin-top:0">Tài khoản</h2>
+    <p id="who"></p>
+    <p id="st"></p>
+    <div id="pay" class="note" style="color:var(--text)"></div>
+    <p><a href="./" id="enter" hidden><button>Vào xem tín hiệu</button></a> <button id="lo" class="alt">Đăng xuất</button></p>
+  </div>
+  <p class="note">Công cụ tham khảo, không phải lời khuyên đầu tư. Kết quả quá khứ không bảo đảm kết quả tương lai. Bạn tự chịu trách nhiệm với quyết định giao dịch của mình.</p>
+</div>
+<script>
+(() => {
+  const C = window.PRO, sb = window.supabase.createClient(C.url, C.key), $ = s => document.querySelector(s);
+  document.title = C.name; $('#bn').textContent = C.name;
+  const msg = t => { $('#msg').textContent = t; };
+  const next = new URLSearchParams(location.search).get('next') || './';
+  const show = async () => {
+    const { data: { session } } = await sb.auth.getSession();
+    $('#out').hidden = !!session; $('#in').hidden = !session;
+    if (!session) return;
+    $('#who').textContent = 'Email: ' + session.user.email;
+    const { data: me } = await sb.from('profiles').select('paid_until,is_admin').eq('id', session.user.id).single();
+    const pu = me && me.paid_until ? new Date(me.paid_until) : null, ok = me && (me.is_admin || (pu && pu > new Date()));
+    $('#st').innerHTML = me && me.is_admin ? '<b class="up">Quản trị</b>' : ok ? `<b class="up">Đang hoạt động</b> đến ${pu.toLocaleDateString('vi-VN')}` : pu ? `<b class="dn">Đã hết hạn</b> ngày ${pu.toLocaleDateString('vi-VN')}` : '<b class="am">Chưa kích hoạt</b>';
+    $('#pay').innerHTML = ok ? '' : `<p>${C.pay}</p><p>Liên hệ: ${C.contact}</p>`;
+    $('#enter').hidden = !ok; $('#enter').href = next;
+  };
+  $('#li').onclick = async () => {
+    const { error } = await sb.auth.signInWithPassword({ email: $('#em').value.trim(), password: $('#pw').value });
+    if (error) return msg('Sai email hoặc mật khẩu, hoặc email chưa xác nhận.');
+    show();
+  };
+  $('#su').onclick = async () => {
+    const pw = $('#pw').value;
+    if (pw.length < 8) return msg('Mật khẩu cần ít nhất 8 ký tự.');
+    const { data, error } = await sb.auth.signUp({ email: $('#em').value.trim(), password: pw, options: { emailRedirectTo: location.href.split('?')[0] } });
+    if (error) return msg('Không tạo được: ' + error.message);
+    if (!data.session) return msg('Đã gửi email xác nhận, mở email và bấm link rồi đăng nhập lại.');
+    show();
+  };
+  $('#fp').onclick = async e => {
+    e.preventDefault();
+    const em = $('#em').value.trim(); if (!em) return msg('Nhập email trước.');
+    await sb.auth.resetPasswordForEmail(em, { redirectTo: location.href.split('?')[0] + '?reset=1' });
+    msg('Đã gửi link đặt lại mật khẩu vào email.');
+  };
+  $('#lo').onclick = async () => { await sb.auth.signOut(); show(); };
+  sb.auth.onAuthStateChange(async ev => {
+    if (ev === 'PASSWORD_RECOVERY') { const p = prompt('Mật khẩu mới (từ 8 ký tự):'); if (p && p.length >= 8) { await sb.auth.updateUser({ password: p }); alert('Đã đổi mật khẩu.'); } }
+    show();
+  });
+  show();
+})();
+</script>
+</body>
+</html>

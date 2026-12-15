@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#181a20">
+<title>Quản lý khách</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="style.css">
+<script src="supabase.js"></script>
+<script src="config.js"></script>
+<style>.wrap button{padding:6px 10px;margin:2px;border-radius:5px;border:1px solid var(--line);background:#0b0e11;color:var(--text);cursor:pointer}#q{padding:8px;width:100%;max-width:320px;background:#0b0e11;color:var(--text);border:1px solid var(--line);border-radius:6px;font-size:16px}</style>
+</head>
+<body>
+<header><div class="brand"><span class="logo">TH</span><div><span>Quản lý khách</span><small>kích hoạt sau khi nhận tiền</small></div></div>
+<div class="mk"><a href="./">Tín hiệu</a><a href="login.html">Tài khoản</a></div></header>
+<div class="wrap">
+  <div class="box"><input id="q" placeholder="Tìm email"> <span class="note" id="cnt"></span>
+  <p class="note">Bấm +1/+3/+12 tháng để cộng thêm hạn (tính từ hôm nay nếu đã hết hạn). "Khóa" = hết hạn ngay.</p>
+  <div class="tscroll"><table><thead><tr><th>Email</th><th>Đăng ký</th><th>Hạn dùng</th><th>Ghi chú</th><th></th></tr></thead><tbody id="tb"></tbody></table></div></div>
+</div>
+<script>
+(async () => {
+  const C = window.PRO, sb = window.supabase.createClient(C.url, C.key), $ = s => document.querySelector(s);
+  const { data: { session } } = await sb.auth.getSession();
+  if (!session) return location.replace('login.html?next=admin.html');
+  let R = [];
+  const d = x => x ? new Date(x).toLocaleDateString('vi-VN') : '–';
+  const draw = () => {
+    const q = $('#q').value.trim().toLowerCase(), now = new Date();
+    const rows = R.filter(r => !q || (r.email || '').toLowerCase().includes(q));
+    $('#cnt').textContent = `${R.filter(r => r.paid_until && new Date(r.paid_until) > now).length} đang hoạt động / ${R.length} tài khoản`;
+    $('#tb').innerHTML = rows.map(r => {
+      const on = r.is_admin || (r.paid_until && new Date(r.paid_until) > now);
+      return `<tr><td>${r.email}${r.is_admin ? ' <b class="am">(quản trị)</b>' : ''}</td><td>${d(r.created_at)}</td><td class="${on ? 'up' : 'dn'}">${r.is_admin ? '∞' : d(r.paid_until)}</td>
+      <td><input data-n="${r.id}" value="${(r.note || '').replace(/"/g, '&quot;')}" style="width:120px;background:#0b0e11;color:var(--text);border:1px solid var(--line)"></td>
+      <td>${[1, 3, 12].map(m => `<button data-id="${r.id}" data-m="${m}">+${m}</button>`).join('')}<button data-id="${r.id}" data-m="0">Khóa</button></td></tr>`;
+    }).join('');
+  };
+  const load = async () => {
+    const { data, error } = await sb.from('profiles').select('*').order('created_at', { ascending: false });
+    if (error) { $('#tb').innerHTML = '<tr><td colspan=5>Không có quyền quản trị.</td></tr>'; return; }
+    R = data; draw();
+  };
+  $('#q').oninput = draw;
+  $('#tb').onclick = async e => {
+    const b = e.target.closest('button'); if (!b) return;
+    const r = R.find(x => x.id === b.dataset.id), m = +b.dataset.m, now = new Date();
+    let t;
+    if (!m) t = now; else { t = r.paid_until && new Date(r.paid_until) > now ? new Date(r.paid_until) : now; t.setMonth(t.getMonth() + m); }
+    const { error } = await sb.from('profiles').update({ paid_until: t.toISOString() }).eq('id', r.id);
+    if (error) alert(error.message); else load();
+  };
+  $('#tb').onchange = async e => {
+    const i = e.target.closest('input[data-n]'); if (!i) return;
+    await sb.from('profiles').update({ note: i.value }).eq('id', i.dataset.n);
+  };
+  load();
+})();
+</script>
+</body>
+</html>
