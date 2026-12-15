@@ -262,6 +262,11 @@
         cs.createPriceLine({ price: Z.s_hi, color: '#2dd4bf', lineStyle: 1, lineWidth: 2, title: `Vùng hỗ trợ ${Z.s_pct >= 25 ? 'dày' : 'mỏng'}` });
         cs.createPriceLine({ price: Z.s_lo, color: '#2dd4bf', lineStyle: 1, lineWidth: 2, title: '' });
       }
+      const TD = r.f && r.f.tdl, nT = d.t.length;   // trendline nhịp chỉnh khung ngày (chỉ hiện ở chế độ Mô hình & lịch sử)
+      if (!d.weekly && rich && TD && TD.a < nT) {
+        chart.addLineSeries({ color: '#eaecef', lineWidth: 2, lineStyle: TD.brk ? 0 : 2, lastValueVisible: false, priceLineVisible: false, crosshairMarkerVisible: false })
+          .setData([{ time: d.t[nT - 1 - TD.a], value: TD.va }, { time: d.t[nT - 1 - TD.e], value: TD.ve }]);
+      }
       if (!d.weekly) { if (rich) { drawGeo(d, good); drawForming(cs, d); } drawZones(cs, d, sym, rich ? mk : []); }
       chart.timeScale().setVisibleLogicalRange({ from: d.weekly ? 0 : d.t.length - (MOBILE() ? 70 : 130), to: d.t.length + 3 });
     }
