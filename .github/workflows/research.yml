@@ -16,8 +16,4 @@ jobs:
           python-version: "3.12"
       - run: pip install pandas numpy requests TA-Lib
       - working-directory: stock-scanner
-        run: python research_cdl.py
-      - uses: actions/upload-artifact@v4
-        with:
-          name: cdl-results
-          path: stock-scanner/cdl_results.csv
+        run: python research_fundprobe.py
