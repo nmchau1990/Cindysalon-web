@@ -20,6 +20,9 @@
 .tg.e{background:rgba(240,185,11,.15);color:#f0b90b}.tg.w{background:rgba(246,70,93,.15);color:#f6465d}
 .hc{color:#f0b90b;font-family:var(--mono)}
 .chip{max-width:170px}
+#go{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));z-index:20;background:#f0b90b;color:#181a20;border:0;border-radius:22px;padding:12px 22px;font:700 15px var(--sans,inherit);box-shadow:0 4px 14px rgba(0,0,0,.5);cursor:pointer}
+.wrap{padding-bottom:70px!important}
+#pnote summary{cursor:pointer;color:var(--text);margin:4px 0}
 .presets button.on{border-color:var(--amber,#f0b90b);color:var(--amber,#f0b90b)}
 .grp{margin-top:12px;font:600 11px var(--mono);letter-spacing:.5px;text-transform:uppercase;color:var(--muted)}
 .crit{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 10px;align-items:start;padding:9px 0;border-top:1px solid var(--line)}
@@ -69,6 +72,7 @@
   </div>
   <p class="note">Số liệu tính sẵn trong lượt quét mỗi ngày giao dịch (10:00 giờ Séc), cơ bản lấy tự động từ VNDirect. Dòng chữ nhỏ dưới mỗi tiêu chí là kết quả kiểm định của dự án; "chưa kiểm" nghĩa là chỉ để tham khảo. Kiểm định bộ cơ bản 2014-2026: mua giữ 1 năm, chọn lại giữa tháng 4, sau phí, tính cả mã hủy niêm yết, dùng độ trễ 105 ngày thay cho ngày công bố thật nên số chỉ tin ở mức xu hướng. Mọi bộ đều sụt 45-65% năm 2022; quỹ ETF theo VN-Index cho kết quả ngang các bộ tốt nhất mà sụt ít hơn.</p>
 </div>
+<button id="go" onclick="document.getElementById('rtitle').scrollIntoView({behavior:'smooth'})">Hiện mã đạt ↓</button>
 <script>
 (() => {
   const $ = s => document.querySelector(s);
@@ -228,7 +232,7 @@
       if (k === 'tu') { S.sel = []; S.preset = 'tu'; save(); }
       else { S.sel = S.sel.includes(k) ? S.sel.filter(x => x !== k) : (S.sel.length === 1 && S.sel[0] === 'app' ? [k] : [...S.sel, k]); if (S.sel.length) applySel(); else { S.preset = 'tu'; save(); } }
       render(); });
-    $('#pnote').innerHTML = S.sel.length ? (S.sel.length > 1 ? `<b>Đang ghép ${S.sel.length} bộ: mã phải đạt cùng lúc tất cả.</b> Tham số trùng nhau lấy mức chặt hơn. Bấm lại một bộ để bỏ ra.<br>` : '') + S.sel.map(k => `<b>${P[k].n}:</b> ${P[k].d}`).join('<br>') : P.tu.d;
+    $('#pnote').innerHTML = S.sel.length ? (S.sel.length > 1 ? `<b>Đang ghép ${S.sel.length} bộ: mã phải đạt cùng lúc tất cả.</b> Tham số trùng nhau lấy mức chặt hơn. Bấm lại một bộ để bỏ ra.` : '') + `<details${S.sel.length > 1 ? '' : ' open'}><summary>Giải thích ${S.sel.length > 1 ? 'từng bộ' : 'bộ này'}</summary>` + S.sel.map(k => `<b>${P[k].n}:</b> ${P[k].d}`).join('<br>') + '</details>' : P.tu.d;
     // phễu
     let left = ROWS.slice(); const first = {}, fails = {};
     ROWS.forEach(r => fails[r.symbol] = []);
@@ -251,6 +255,7 @@
     const ord = (a, b) => isApp(b) - isApp(a) || GO[grp(a)] - GO[grp(b)] || (grp(a) === '12' ? b._e - a._e : 0) || (b.f.rs || 0) - (a.f.rs || 0);
     left.sort(ord);
     $('#rtitle').textContent = `Mã qua bộ lọc: ${left.length}`;
+    $('#go').innerHTML = `Hiện ${left.length} mã đạt ↓`;
     $('#res').innerHTML = left.slice(0, 60).map(chip).join('') || '<p class="note" style="margin:0">Không mã nào qua đủ các tiêu chí đang bật.</p>';
     const near = ROWS.filter(r => fails[r.symbol].length === 1 && !(S.on.liq && !check(r, C[1]))).sort(ord).slice(0, 25);
     $('#near').innerHTML = near.map(r => `<div class="near"><a href="./#${r.symbol}"><b>${isApp(r) ? '★ ' : ''}${r.symbol}</b></a> <span class="note">vướng:</span> ${fails[r.symbol][0].n.replace(/ \(.*\)/, '')}${fails[r.symbol][0].p ? ' ' + fails[r.symbol][0].p.find(x => x[0] === +S.p[fails[r.symbol][0].id])[1] : ''}</div>`).join('') || '<p class="note" style="margin:0">Không có.</p>';
