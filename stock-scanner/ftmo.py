@@ -18,7 +18,7 @@ EQUITY = float(os.environ.get("BINANCE_EQUITY", "500"))   # vốn ví Futures (U
 RISK = float(os.environ.get("BINANCE_RISK", "3"))           # % vốn chấp nhận mất mỗi lệnh
 LEV = float(os.environ.get("BINANCE_LEV", "3"))             # đòn bẩy isolated khuyên dùng
 FTMO_EQUITY = float(os.environ.get("FTMO_EQUITY", "9737"))  # sếp tự vào thêm lệnh H4 trên FTMO
-FTMO_RISK = float(os.environ.get("FTMO_RISK", "3"))
+FTMO_RISK = float(os.environ.get("FTMO_RISK", "1"))   # sếp chốt 15/12: FTMO 1%, lệnh nhồi trendline 0,5%
 FTMO_MARGIN = float(os.environ.get("FTMO_MARGIN", "90"))      # % số dư tối đa làm ký quỹ (BTC FTMO ~1:1)
 BAR_OFFSET = int(os.environ.get("BAR_OFFSET_H", "0"))       # 0 = nến H4/D1 theo giờ UTC như chart Binance
 TRACK_FROM = pd.Timestamp(os.environ.get("FTMO_TRACK_FROM", "2026-12-14"))  # sếp bắt đầu vào tay từ ngày này
