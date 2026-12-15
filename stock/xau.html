@@ -65,7 +65,7 @@ header .meta{min-width:0;max-width:100%;overflow:hidden}header .meta span{white-
   </div>
 
   <div class="box"><div id="ch"></div>
-    <p class="note">Nến H4 vàng (giờ UTC). Xanh: EMA50. Tím: EMA200. Mũi tên: các lệnh mua theo quy tắc.</p>
+    <p class="note">Nến H4 vàng (giờ UTC). Vàng: EMA20 (đường của quy tắc bán phụ). Xanh: EMA50. Tím: EMA200. Mũi tên: các lệnh theo quy tắc, TL = phá trendline. EMA200 cho biết xu hướng lớn (vài tháng), EMA50 xu hướng trung hạn (vài tuần), EMA20 nhịp ngắn (3-4 ngày): hệ MACD chỉ mua khi giá và EMA50 cùng trên EMA200.</p>
   </div>
 
   <details class="box more"><summary>Xem chi tiết: quy tắc, kiểm định, lịch sử lệnh</summary>
@@ -165,7 +165,8 @@ header .meta{min-width:0;max-width:100%;overflow:hidden}header .meta span{white-
     const cs = ch.addCandlestickSeries({ upColor: '#0ecb81', downColor: '#f6465d', borderVisible: false, wickUpColor: '#0ecb81', wickDownColor: '#f6465d' });
     cs.setData(B.t.map((t, i) => ({ time: t, open: B.o[i], high: B.h[i], low: B.l[i], close: B.c[i] })));
     const ln = (vals, color) => { const s = ch.addLineSeries({ color, lineWidth: 2, priceLineVisible: false, lastValueVisible: false });
-      s.setData(B.t.map((t, i) => ({ time: t, value: vals[i] }))); };
+      s.setData(B.t.map((t, i) => ({ time: t, value: vals[i] })).filter(p => p.value != null)); };
+    if (B.e20) ln(B.e20.map(x => x == null ? undefined : x), '#f0b90b');
     ln(B.e50, '#0ecb81'); ln(B.e200, '#a78bfa');
     if (S) { cs.createPriceLine({ price: S.sl, color: '#f6465d', lineWidth: 1, lineStyle: 2, title: 'SL' }); cs.createPriceLine({ price: S.tp, color: '#0ecb81', lineWidth: 1, lineStyle: 2, title: 'TP' }); }
     const mk = [];

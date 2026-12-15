@@ -213,6 +213,9 @@ def build(h1, now_utc, old):
     tl_lot = lambda dist, est: "FTMO {} lot XAUUSD (rủi ro {}%, một nửa lệnh chính).".format(f2(lots(dist, risk=RISK / 2)[0]), f2(RISK / 2, 1))
     tlb, tmsg = tl_h4.block(h4s, (old.get("tl") or {}).get("last_bar"), lambda x: f2(x, 1), tl_lot, "VÀNG", 0.4, 0.0, 0.0001)
     out["tl"] = tlb; smsg += tmsg
+    # EMA20 của quy tắc BÁN (tính trên nến H4 gồm cả cuối tuần như quy tắc), gắn vào trục thời gian của chart
+    e20 = h4s.close.ewm(span=20).mean().reindex(pd.to_datetime(out["bars"]["t"], unit="s"), method="ffill")
+    out["bars"]["e20"] = [None if pd.isna(x) else round(float(x), 1) for x in e20]
     return h4, out, new_ev, smsg
 
 
