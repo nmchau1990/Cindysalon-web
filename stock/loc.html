@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#181a20">
+<title>Bộ lọc cổ phiếu</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="style.css">
+<style>
+.wrap{max-width:1000px;margin:14px auto;padding:0 18px 30px;display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px}
+.note{font-size:13px;color:var(--muted)}
+.up{color:var(--up)}.dn{color:var(--down)}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 4px}
+.presets button{background:#0b0e11;border:1px solid var(--line);color:var(--text);padding:8px 12px;border-radius:16px;font:600 13px var(--sans,inherit);cursor:pointer}
+.presets button.on{border-color:var(--amber,#f0b90b);color:var(--amber,#f0b90b)}
+.grp{margin-top:12px;font:600 11px var(--mono);letter-spacing:.5px;text-transform:uppercase;color:var(--muted)}
+.crit{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 10px;align-items:start;padding:9px 0;border-top:1px solid var(--line)}
+.crit input[type=checkbox]{width:20px;height:20px;margin:2px 0 0;accent-color:#f0b90b}
+.crit .nm{font-size:15px}.crit .nm select{background:#0b0e11;border:1px solid var(--line);color:var(--text);border-radius:4px;padding:2px 4px;font:inherit}
+.crit .cnt{font:600 14px var(--mono);text-align:right;white-space:nowrap}
+.crit .ts{grid-column:2/4;font-size:12px;color:var(--muted)}
+.crit.off .nm,.crit.off .cnt{opacity:.45}
+.res{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;flex-direction:column;background:#0b0e11;border:1px solid var(--line);border-radius:6px;padding:7px 10px;min-width:88px;text-decoration:none;color:var(--text)}
+.chip b{font:700 15px var(--mono)}.chip small{font-size:11px;color:var(--muted)}
+.chip.app{border-color:#f0b90b}
+.near{font-size:14px;padding:6px 0;border-top:1px solid var(--line)}
+#q{background:#0b0e11;border:1px solid var(--line);color:var(--text);padding:8px;border-radius:5px;font:15px var(--mono);width:140px;text-transform:uppercase}
+@media(max-width:700px){.wrap{padding:0 12px 24px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><span class="logo">CS</span><div><span>Bộ lọc cổ phiếu</span><small>Tự chọn tiêu chí · chỉ tham khảo</small></div></div>
+  <div class="mk"><a href="./">Cổ phiếu VN</a><a href="loc.html" class="on">Bộ lọc</a><a href="./?m=coin">Coin Binance</a><a href="ftmo.html">BTC H4 Binance</a><a href="xau.html">Vàng H4</a><a href="report.html">Báo cáo ngày</a></div>
+  <div class="meta"><i></i><span id="meta">đang tải…</span></div>
+</header>
+<div class="wrap">
+  <div class="box">
+    <p style="margin:0 0 6px;font-size:15px">Mỗi người một bộ lọc. Bật/tắt tiêu chí bên dưới, số bên phải là <b>số mã còn lại sau tầng đó</b>. Mã có viền vàng <b>★</b> là mã app đang báo MUA, luôn xếp đầu. Lựa chọn được lưu trên máy này.</p>
+    <div class="presets" id="presets"></div>
+    <p class="note" id="pnote" style="margin:4px 0 0"></p>
+  </div>
+  <div class="box" id="mkt"></div>
+  <div class="box"><div id="crit"></div></div>
+  <div class="box">
+    <h3 class="sec" style="margin-top:0" id="rtitle">Mã qua bộ lọc</h3>
+    <div class="res" id="res"></div>
+    <h3 class="sec">Gần đạt: chỉ vướng 1 tiêu chí</h3>
+    <div id="near"></div>
+  </div>
+  <div class="box">
+    <h3 class="sec" style="margin-top:0">Mã của sếp vướng ở đâu?</h3>
+    <input id="q" placeholder="VD: QNS" maxlength="5"> <span class="note">gõ mã để xem từng tiêu chí đạt hay không</span>
+    <div id="look" style="margin-top:8px"></div>
+  </div>
+  <p class="note">Số liệu tính sẵn trong lượt quét mỗi ngày giao dịch (10:00 giờ Séc), cơ bản lấy tự động từ VNDirect. Dòng chữ nhỏ dưới mỗi tiêu chí là kết quả kiểm định của dự án; "chưa kiểm" nghĩa là chỉ để tham khảo.</p>
+</div>
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  const dz = x => String(x).replace('.', ',');
+  const LS = 'loc_v1';
+  // tiêu chí xếp từ thô đến tinh. p: tham số chọn được; t: kết quả kiểm định bằng lời thường
+  const C = [
+    { id: 'mkt', g: 'Thị trường chung', n: 'Thị trường chung khỏe (VN-Index trên MA200, ≥ 50% mã trên MA50, < 3% mã thủng đáy 20 phiên)', mk: true,
+      t: 'Đã kiểm: tầng loại được nhiều lệnh thua nhất. Lệnh thua chủ yếu do thị trường chung xấu.',
+      f: (r, F, M) => M && M.dma200 > 0 && M.br50 >= 50 && M.low20 < 3 },
+    { id: 'liq', g: 'Thanh khoản', n: 'Thanh khoản (trung vị 20 phiên) từ', p: [[0.5, '0,5 tỷ'], [1, '1 tỷ'], [5, '5 tỷ'], [10, '10 tỷ'], [30, '30 tỷ']], d: 1,
+      t: 'Điều kiện an toàn: mã kém thanh khoản dễ bị kéo xả, khó thoát hàng.', f: (r, F, M, p) => (r.f.v || 0) >= p },
+    { id: 'a200', g: 'Xu hướng', n: 'Giá trên MA200', t: 'Đã kiểm: một mình xu hướng trung bình động không dự báo được giá 20 phiên tới, dùng để lọc thô.', f: r => r.f.a200 },
+    { id: 'a50', g: 'Xu hướng', n: 'Giá trên MA50', t: 'Như trên. Sóng dài của app yêu cầu giá trên MA50.', f: r => r.f.a50 },
+    { id: 'stk', g: 'Xu hướng', n: 'EMA xếp chồng tăng (giá > EMA20 > EMA50 > EMA200)', t: 'Đã kiểm: không hơn mua bừa khi đứng một mình.', f: r => r.f.stk },
+    { id: 'r60', g: 'Sức mạnh', n: 'Tăng trong 60 phiên ít nhất', p: [[0, '0%'], [7, '7%'], [15, '15%'], [30, '30%']], d: 7,
+      t: 'Đã kiểm (đi cùng vượt đỉnh 55 phiên): mã tăng dưới 7% trước khi vượt đỉnh hay thất bại.', f: (r, F, M, p) => r.f.r60 != null && r.f.r60 >= p },
+    { id: 'h52', g: 'Sức mạnh', n: 'Cách đỉnh 52 tuần không quá', p: [[5, '5%'], [10, '10%'], [15, '15%'], [25, '25%']], d: 15,
+      t: 'Đã kiểm: "gần đỉnh 52 tuần" là nhân tố duy nhất có lãi cả 2 giai đoạn (+9%/năm 2011-18, +4%/năm 2019-26).', f: (r, F, M, p) => r.f.h52 != null && r.f.h52 <= p },
+    { id: 'rs', g: 'Sức mạnh', n: 'Sức mạnh 6 tháng nằm trong top', p: [[10, '10%'], [20, '20%'], [30, '30%'], [50, '50%']], d: 30,
+      t: 'Đã kiểm: mua mã khỏe có lợi thế ngay sau khi thị trường bán tháo rồi bật lại (thắng ~60%). Lúc khác không hơn nhiều.', f: (r, F, M, p) => r.f.rs != null && r.f.rs >= 100 - p },
+    { id: 'mm', g: 'Minervini', n: 'Trend Template Minervini đạt ít nhất', p: [[6, '6/8'], [7, '7/8'], [8, '8/8']], d: 8,
+      t: 'Đã kiểm: tốt hơn mua bừa giai đoạn 2013-19 (+1,0% so với −0,1%/lệnh), từ 2020 gần như hết tác dụng, kém khi thị trường giảm.', f: (r, F, M, p) => (r.f.mm || 0) >= p },
+    { id: 'sz', g: 'Cản phía trên', n: 'Vùng tích lũy cũ khung tuần trên đầu dưới', p: [[10, '10%'], [25, '25%']], d: 10,
+      t: 'Đã kiểm (ý của sếp): chỉ mua khi đã vượt hẳn vùng cản tuần, sau lọc thắng 52%, +3,2%/lệnh (2020-6/2026).', f: (r, F, M, p) => r.f.sz == null || r.f.sz < p },
+    { id: 'dtl', g: 'Cản phía trên', n: 'Không nằm dưới trendline giảm khung tuần', t: 'Thuộc bộ lọc loại lệnh thua của app (đã kiểm).', f: r => !r.f.dtl },
+    { id: 'oh', g: 'Cản phía trên', n: 'Không có cản cứng ngay trên đầu (< 10% số phiên 90 ngày qua nằm trong khoảng +10%)', t: 'Thuộc bộ lọc loại lệnh thua của app (đã kiểm).', f: r => (r.f.oh || 0) < 10 },
+    { id: 'chop', g: 'Cản phía trên', n: 'Không ở vùng tranh chấp (30 phiên lình xình)', t: 'Thuộc bộ lọc loại lệnh thua của app (đã kiểm).', f: r => !r.f.chop },
+    { id: 'bo', g: 'Điểm vào', n: 'Vừa vượt đỉnh 55 phiên có khối lượng (3 phiên gần nhất)', t: 'Đã kiểm 12 năm: thắng ~50%, ~+1,6%/lệnh sau phí. Điểm vào chính của app.', f: r => r.f.bo },
+    { id: 'tlb', g: 'Điểm vào', n: 'Vừa phá trendline giảm khung tuần (5 phiên gần nhất)', t: 'Đã kiểm: có lãi nhưng không hơn chờ vượt đỉnh.', f: r => r.f.tlb },
+    { id: 'val', g: 'Cơ bản', n: 'Định giá không ĐẮT và không phải "bẫy giá rẻ"', fund: true, t: 'Chưa kiểm định (thiếu số liệu lịch sử): chỉ để tham khảo.', f: (r, F) => F && F.val && F.val !== 'ĐẮT' && !F.val.startsWith('BẪY') },
+    { id: 'roe', g: 'Cơ bản', n: 'ROE từ', p: [[10, '10%'], [15, '15%'], [20, '20%']], d: 15, fund: true, t: 'Chưa kiểm định: chỉ để tham khảo.', f: (r, F, M, p) => F && F.roe != null && F.roe * 100 >= p },
+    { id: 'dy', g: 'Cơ bản', n: 'Cổ tức tiền mặt từ', p: [[3, '3%'], [6, '6%'], [8, '8%']], d: 6, fund: true, t: 'Chưa kiểm định: chỉ để tham khảo.', f: (r, F, M, p) => F && F.dy != null && F.dy * 100 >= p },
+  ];
+  const P = {
+    app: { n: 'Bộ lọc của app', on: ['mkt', 'liq', 'r60', 'sz', 'dtl', 'oh', 'chop', 'bo'], d: 'Giống điều kiện app dùng cho tín hiệu vượt đỉnh 55 phiên. Thị trường xấu thì thường không còn mã nào: đó là chủ ý, không phải lỗi.' },
+    mm: { n: 'Minervini', on: ['liq', 'mm'], d: 'Trend Template 8 điều kiện của Mark Minervini. Lưu ý: kiểm trên cổ phiếu VN thấy từ 2020 gần như hết tác dụng.' },
+    khoe: { n: 'Mã khỏe gần đỉnh', on: ['liq', 'a200', 'h52', 'rs'], p: { h52: 10 }, d: 'Mã mạnh nhất thị trường, sát đỉnh 52 tuần.' },
+    gt: { n: 'Cơ bản tốt', on: ['liq', 'val', 'roe'], d: 'Định giá không đắt, ROE cao. Chưa kiểm định, nên kết hợp với xu hướng.' },
+    tu: { n: 'Tự chọn', on: null, d: 'Bộ của riêng sếp: bật/tắt tùy ý, app nhớ trên máy này.' },
+  };
+  let S = { preset: 'app', on: {}, p: {} };
+  try { S = Object.assign(S, JSON.parse(localStorage.getItem(LS) || '{}')); } catch (e) {}
+  const save = () => { try { localStorage.setItem(LS, JSON.stringify(S)); } catch (e) {} };
+  const applyPreset = k => {
+    S.preset = k;
+    if (P[k].on) { S.on = {}; P[k].on.forEach(id => S.on[id] = true); S.p = {}; C.forEach(c => { if (c.p) S.p[c.id] = (P[k].p || {})[c.id] ?? c.d; }); }
+    save();
+  };
+  if (!Object.keys(S.on).length) applyPreset('app');
+  C.forEach(c => { if (c.p && S.p[c.id] == null) S.p[c.id] = c.d; });
+  let ROWS = [], FA = {}, M = null;
+  Promise.all([fetch('data/signals.json?' + Date.now()).then(r => r.json()), fetch('data/fund_all.json?' + Date.now()).then(r => r.ok ? r.json() : null).catch(() => null)]).then(([D, FD]) => {
+    ROWS = D.rows.filter(r => r.f); FA = (FD && FD.stocks) || {}; M = D.meta.market || null;
+    $('#meta').textContent = `Quét ${D.meta.generated} · ${ROWS.length} mã`;
+    if (M) $('#mkt').innerHTML = `<p style="margin:0;font-size:14px"><b>Thời tiết thị trường:</b> ${M.text}</p>`; else $('#mkt').style.display = 'none';
+    render();
+  }).catch(e => { $('#crit').innerHTML = 'Chưa có dữ liệu: ' + e; });
+  const isApp = r => r.action.startsWith('MUA') || r.action === 'KHUYẾN NGHỊ MUA';
+  function check(r, c) { return !!c.f(r, FA[r.symbol], M, S.p[c.id]); }
+  function render() {
+    $('#presets').innerHTML = Object.entries(P).map(([k, v]) => `<button data-k="${k}" class="${S.preset === k ? 'on' : ''}">${v.n}</button>`).join('');
+    $('#presets').querySelectorAll('button').forEach(b => b.onclick = () => { if (b.dataset.k !== 'tu') applyPreset(b.dataset.k); else { S.preset = 'tu'; save(); } render(); });
+    $('#pnote').textContent = P[S.preset].d;
+    // phễu
+    let left = ROWS.slice(); const first = {}, fails = {};
+    ROWS.forEach(r => fails[r.symbol] = []);
+    const cnt = {};
+    for (const c of C) {
+      if (!S.on[c.id]) continue;
+      ROWS.forEach(r => { if (!check(r, c)) fails[r.symbol].push(c); });
+      left = left.filter(r => check(r, c)); cnt[c.id] = left.length;
+    }
+    let g = '', html = '';
+    for (const c of C) {
+      if (c.g !== g) { g = c.g; html += `<div class="grp">${g}</div>`; }
+      const sel = c.p ? ` <select data-p="${c.id}">${c.p.map(([v, l]) => `<option value="${v}" ${+S.p[c.id] === v ? 'selected' : ''}>${l}</option>`).join('')}</select>` : '';
+      html += `<label class="crit ${S.on[c.id] ? '' : 'off'}"><input type="checkbox" data-c="${c.id}" ${S.on[c.id] ? 'checked' : ''}><span class="nm">${c.n}${sel}</span><span class="cnt">${S.on[c.id] ? cnt[c.id] + ' mã' : ''}</span><span class="ts">Riêng tiêu chí này: ${ROWS.filter(r => check(r, c)).length} mã đạt. ${c.t}</span></label>`;
+    }
+    $('#crit').innerHTML = ROWS.length ? `<p class="note" style="margin:0">Bắt đầu: ${ROWS.length} mã có dữ liệu.</p>` + html : '<p style="margin:0">Dữ liệu cho bộ lọc sẽ có từ lượt quét cổ phiếu kế tiếp.</p>';
+    $('#crit').querySelectorAll('input[data-c]').forEach(x => x.onchange = () => { S.on[x.dataset.c] = x.checked; S.preset = 'tu'; save(); render(); });
+    $('#crit').querySelectorAll('select[data-p]').forEach(x => { x.onchange = () => { S.p[x.dataset.p] = +x.value; S.preset = 'tu'; save(); render(); }; });
+    const chip = r => `<a class="chip ${isApp(r) ? 'app' : ''}" href="./#${r.symbol}"><b>${isApp(r) ? '★ ' : ''}${r.symbol}</b><small>${(r.price * 1000).toLocaleString('vi-VN')} · ${r.chg > 0 ? '+' : ''}${dz(r.chg)}%</small><small>${r.f.rs != null ? 'sức mạnh ' + r.f.rs : ''}${r.f.h52 != null ? ' · cách đỉnh ' + dz(r.f.h52) + '%' : ''}</small></a>`;
+    const ord = (a, b) => isApp(b) - isApp(a) || (b.f.rs || 0) - (a.f.rs || 0);
+    left.sort(ord);
+    $('#rtitle').textContent = `Mã qua bộ lọc: ${left.length}`;
+    $('#res').innerHTML = left.slice(0, 60).map(chip).join('') || '<p class="note" style="margin:0">Không mã nào qua đủ các tiêu chí đang bật.</p>';
+    const near = ROWS.filter(r => fails[r.symbol].length === 1 && !(S.on.liq && !check(r, C[1]))).sort(ord).slice(0, 25);
+    $('#near').innerHTML = near.map(r => `<div class="near"><a href="./#${r.symbol}"><b>${isApp(r) ? '★ ' : ''}${r.symbol}</b></a> <span class="note">vướng:</span> ${fails[r.symbol][0].n.replace(/ \(.*\)/, '')}${fails[r.symbol][0].p ? ' ' + fails[r.symbol][0].p.find(x => x[0] === +S.p[fails[r.symbol][0].id])[1] : ''}</div>`).join('') || '<p class="note" style="margin:0">Không có.</p>';
+    look();
+  }
+  function look() {
+    const q = $('#q').value.trim().toUpperCase(), r = ROWS.find(x => x.symbol === q);
+    if (!q) { $('#look').innerHTML = ''; return; }
+    if (!r) { $('#look').innerHTML = '<p class="note">Không có mã này trong dữ liệu lọc.</p>'; return; }
+    $('#look').innerHTML = (isApp(r) ? '<p style="margin:0 0 6px"><b style="color:#f0b90b">★ App đang báo ' + r.action + '</b></p>' : '')
+      + C.map(c => { const ok = check(r, c); return `<div class="near"><b class="${ok ? 'up' : 'dn'}">${ok ? '✓' : '✗'}</b> ${c.n}${c.p ? ' ' + c.p.find(x => x[0] === +S.p[c.id])[1] : ''}${S.on[c.id] ? '' : ' <span class="note">(đang tắt)</span>'}</div>`; }).join('')
+      + `<p style="margin:8px 0 0"><a href="./#${r.symbol}">Xem phân tích ${r.symbol} →</a></p>`;
+  }
+  $('#q').oninput = look;
+})();
+</script>
+</body>
+</html>

@@ -721,6 +721,7 @@ def decide(sym: str, df: pd.DataFrame, stats: dict, divs: list[dict], today, mar
             "patterns": [{"k": k, "name": PATTERNS[k][0], "dir": PATTERNS[k][1], "valid": bool(stats.get(k, {}).get("valid")), "cand": bool(stats.get(k, {}).get("candidate"))} for k in fresh],
             "reversal5": rev5, "reasons": reasons, "levels": levels, "dividends": upcoming, "cats": cats,
             "trades": trades, "forming": forming_now, "phist": symbol_history(df, stats), "plain": plain, "star": bool(star), "wave": wave, "supply": MT.get("supply") if MT else None,
+            "f": filter_metrics(df, MT, ctx) if MT else None,
             "years": round((df.time.iloc[-1] - df.time.iloc[0]).days / 365.25, 1)}
 
 
@@ -840,6 +841,39 @@ def weekly_downtrend(df: pd.DataFrame, i: int) -> float | None:
     line = v[j2] + (v[j2] - v[j1]) / (j2 - j1) * (len(v) - j2)
     c = float(df.close.iloc[i])
     return float(line) if c < line else None
+
+
+def filter_metrics(df: pd.DataFrame, MT: dict, ctx: dict | None) -> dict:
+    """Số liệu cho trang Bộ lọc tự chọn (stock/loc.html): tính sẵn mỗi ngày, lọc ở trình duyệt."""
+    c = df.close
+    n = len(df) - 1
+    px = float(c.iloc[-1])
+    sma = lambda k: float(c.tail(k).mean()) if len(c) >= k else None
+    s50, s150, s200 = sma(50), sma(150), sma(200)
+    s200_prev = float(c.iloc[-221:-21].mean()) if len(c) >= 221 else None
+    hi52, lo52 = float(df.high.tail(250).max()), float(df.low.tail(250).min())
+    val = float((c * df.volume).tail(20).median()) * 1000 / 1e9
+    rs = (ctx or {}).get("rs120")
+    last = df.iloc[-1]
+    mm = None
+    if s200 and s150 and s200_prev:
+        mm = sum([px > s150 and px > s200, s150 > s200, s200 > s200_prev, s50 > s150 and s50 > s200, px > s50,
+                  px >= lo52 * 1.3, px >= hi52 * 0.75, rs is not None and rs >= 0.7])
+    bo = bool(df["p_breakout55"].tail(3).any()) if "p_breakout55" in df else False
+    dtl_brk = False
+    if n > 5 and not MT.get("dtl"):
+        try:
+            dtl_brk = weekly_downtrend(df, n - 5) is not None
+        except Exception:
+            dtl_brk = False
+    r = lambda x, d=1: None if x is None or not np.isfinite(x) else round(float(x), d)
+    return {"v": r(val), "a50": bool(s50 and px > s50), "a200": bool(s200 and px > s200),
+            "stk": bool(px > last.ema20 > last.ema50 > last.ema200),
+            "r60": r((px / float(c.iloc[-61]) - 1) * 100) if len(c) > 61 else None,
+            "h52": r((1 - px / hi52) * 100), "l52": r((px / lo52 - 1) * 100),
+            "rs": r(rs * 100, 0) if rs is not None else None, "mm": mm,
+            "sz": r((MT.get("supply") or {}).get("pct"), 0), "dtl": bool(MT.get("dtl")), "oh": r(MT.get("oh"), 0),
+            "chop": bool((MT.get("chop") or (False,))[0]), "bo": bo, "tlb": bool(dtl_brk)}
 
 
 def buy_blocks(df: pd.DataFrame, i: int) -> list[str]:
