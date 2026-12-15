@@ -34,11 +34,20 @@ jobs:
         run: |
           python ftmo.py
           python ftmo35.py
+      - name: Vàng H4 (PAXG)
+        working-directory: stock-scanner
+        continue-on-error: true
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          NTFY_TEST: ${{ github.event.inputs.test }}
+          FTMO_FORCE: ${{ github.event.inputs.test }}
+        run: python xau.py
       - name: Lưu dữ liệu
         run: |
           git config user.name "stock-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add stock/data/ftmo.json stock/data/ftmo35.json
+          git add stock/data/xau.json 2>/dev/null || true
           git diff --cached --quiet && exit 0
           git commit -m "BTC H4 FTMO $(date -u +%Y-%m-%d\ %H:%M)"
           git pull --rebase -X theirs
