@@ -15,6 +15,11 @@
 .presets{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 4px}
 .presets button{background:#0b0e11;border:1px solid var(--line);color:var(--text);padding:8px 12px;border-radius:16px;font:600 13px var(--sans,inherit);cursor:pointer}
 .presets .pk{flex-basis:100%;font:600 11px var(--mono);letter-spacing:.5px;text-transform:uppercase;color:var(--muted);margin-top:6px}
+.tgs{display:flex;flex-wrap:wrap;gap:3px;margin-top:4px}
+.tg{font:600 10px var(--mono);font-style:normal;padding:1px 5px;border-radius:3px;background:#2b3139;color:#b7bdc6;margin:2px 3px 0 0;display:inline-block}
+.tg.e{background:rgba(240,185,11,.15);color:#f0b90b}.tg.w{background:rgba(246,70,93,.15);color:#f6465d}
+.hc{color:#f0b90b;font-family:var(--mono)}
+.chip{max-width:170px}
 .presets button.on{border-color:var(--amber,#f0b90b);color:var(--amber,#f0b90b)}
 .grp{margin-top:12px;font:600 11px var(--mono);letter-spacing:.5px;text-transform:uppercase;color:var(--muted)}
 .crit{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 10px;align-items:start;padding:9px 0;border-top:1px solid var(--line)}
@@ -53,11 +58,16 @@
     <div id="near"></div>
   </div>
   <div class="box">
+    <h3 class="sec" style="margin-top:0">Điểm hội tụ: mã đạt theo phương pháp nào</h3>
+    <p class="note" style="margin:0 0 6px"><b>Điểm hội tụ</b> = số bộ cơ bản mã đang đạt trong 5 bộ đã kiểm: Graham nới, Cổ tức cao, Greenblatt, Lynch, Buffett (nhãn vàng). Nhãn xám (★ App, Khỏe + LN quý, Minervini, Turtle, Darvas, Weinstein, Gần đỉnh 52T) chỉ để biết, không cộng điểm. <b>Đã kiểm 2014-2026:</b> mã không đạt bộ cơ bản nào lỗ khoảng 1-2%/năm; đạt 1 bộ lãi khoảng 7%/năm; đạt 2 bộ khoảng 10%/năm; đạt 3 bộ trở lên không tốt hơn (khoảng 6%/năm), vì các bộ này đo gần cùng một thứ. Dùng điểm để <b>loại mã 0 điểm</b>, không phải càng cao càng tốt. Mã ★ của app vẫn xếp đầu. Chỉ mã thanh khoản ≥ 1 tỷ.</p>
+    <div id="conv"></div>
+  </div>
+  <div class="box">
     <h3 class="sec" style="margin-top:0">Mã của sếp vướng ở đâu?</h3>
     <input id="q" placeholder="VD: QNS" maxlength="5"> <span class="note">gõ mã để xem từng tiêu chí đạt hay không</span>
     <div id="look" style="margin-top:8px"></div>
   </div>
-  <p class="note">Số liệu tính sẵn trong lượt quét mỗi ngày giao dịch (10:00 giờ Séc), cơ bản lấy tự động từ VNDirect. Dòng chữ nhỏ dưới mỗi tiêu chí là kết quả kiểm định của dự án; "chưa kiểm" nghĩa là chỉ để tham khảo.</p>
+  <p class="note">Số liệu tính sẵn trong lượt quét mỗi ngày giao dịch (10:00 giờ Séc), cơ bản lấy tự động từ VNDirect. Dòng chữ nhỏ dưới mỗi tiêu chí là kết quả kiểm định của dự án; "chưa kiểm" nghĩa là chỉ để tham khảo. Kiểm định bộ cơ bản 2014-2026: mua giữ 1 năm, chọn lại giữa tháng 4, sau phí, tính cả mã hủy niêm yết, dùng độ trễ 105 ngày thay cho ngày công bố thật nên số chỉ tin ở mức xu hướng. Mọi bộ đều sụt 45-65% năm 2022; quỹ ETF theo VN-Index cho kết quả ngang các bộ tốt nhất mà sụt ít hơn.</p>
 </div>
 <script>
 (() => {
@@ -99,23 +109,25 @@
     { id: 'dv', g: 'Kinh điển: kỹ thuật', n: 'Darvas: vượt nóc hộp sát đỉnh 52 tuần, khối lượng ≥ 1,5 lần (3 phiên gần nhất)', t: 'Nicolas Darvas (1960). Bản gần đúng: nóc hộp = đỉnh 20 phiên đã giữ ≥ 3 phiên, nằm trong 5% đỉnh 52 tuần, hộp sâu ≤ 15%. Chưa kiểm định trên VN.', f: r => !!r.f.dv },
     { id: 'w2', g: 'Kinh điển: kỹ thuật', n: 'Weinstein giai đoạn 2: giá tuần trên MA30 tuần và MA30 tuần đi lên', t: 'Stan Weinstein (1988). Chưa kiểm định trên VN.', f: r => !!r.f.w2 },
     { id: 'w2b', g: 'Kinh điển: kỹ thuật', n: 'Weinstein điểm mua: tuần đóng vượt đỉnh 20 tuần, khối lượng tuần ≥ 2 lần (2 tuần gần nhất)', t: 'Điểm mua đầu giai đoạn 2. Bản gần đúng: sức mạnh giá dùng xếp hạng 6 tháng của app thay cho Mansfield RS. Chưa kiểm định trên VN.', f: r => !!r.f.w2b },
-    { id: 'cq', g: 'Kinh điển: cơ bản', n: 'CAN SLIM chữ C: lợi nhuận quý gần nhất tăng ≥ 25% so với cùng quý năm trước', fund: true, t: "William O'Neil. Dùng lợi nhuận cổ đông mẹ (không chia số cổ phiếu, nên công ty phát hành thêm thì trên mỗi cổ phiếu tăng ít hơn). Chưa kiểm định trên VN.", f: (r, F) => fs(F).qg != null && fs(F).qg >= 0.25 },
-    { id: 'ca', g: 'Kinh điển: cơ bản', n: 'CAN SLIM chữ A: lợi nhuận năm tăng 3 năm liền, tăng trưởng kép ≥ 25%/năm', fund: true, t: 'Như trên. Chữ I (quỹ lớn mua vào) không có dữ liệu nên bộ CAN SLIM ở đây thiếu chữ I; chữ S thay bằng thanh khoản.', f: (r, F) => fs(F).a3 && fs(F).c3 >= 0.25 },
-    { id: 'pbl', g: 'Kinh điển: cơ bản', n: 'P/B nằm trong 20% thấp nhất thị trường', fund: true, t: 'Piotroski chỉ chấm điểm trong nhóm P/B thấp nhất. Chưa kiểm định trên VN.', f: (r, F) => F && F.pb > 0 && F.pb <= X.pb20 },
-    { id: 'pf', g: 'Kinh điển: cơ bản', n: 'Piotroski F-Score đạt ít nhất', p: [[7, '7/9'], [8, '8/9'], [9, '9/9']], d: 8, fund: true, t: 'Joseph Piotroski (2000): 9 điều kiện lãi, dòng tiền, nợ, biên lãi gộp, vòng quay tài sản, không phát hành thêm, so năm tài chính gần nhất với năm trước. Tính từ báo cáo tài chính năm, không có cho ngân hàng/chứng khoán/bảo hiểm. Chưa kiểm định trên VN.', f: (r, F, M, p) => (fs(F).pf || 0) >= p },
+    { id: 'cq', g: 'Kinh điển: cơ bản', n: 'CAN SLIM chữ C: lợi nhuận quý gần nhất tăng ≥ 25% so với cùng quý năm trước', fund: true, t: "William O'Neil. Dùng lợi nhuận cổ đông mẹ (chưa chia số cổ phiếu). Đã kiểm 2014-2026 (chọn lại mỗi quý): một mình ~7%/năm; ghép với mã khỏe gần đỉnh ~10,5%/năm so với ~4,7% khi chỉ xét sức mạnh giá, ổn ở cả 2 giai đoạn.", f: (r, F) => fs(F).qg != null && fs(F).qg >= 0.25 },
+    { id: 'ca', g: 'Kinh điển: cơ bản', n: 'CAN SLIM chữ A: lợi nhuận năm tăng 3 năm liền, tăng trưởng kép ≥ 25%/năm', fund: true, t: 'Chữ I (quỹ lớn mua vào) không có dữ liệu nên CAN SLIM ở đây thiếu chữ I; chữ S thay bằng thanh khoản. Đã thử 2014-2026: quá ít mã đạt, không ổn định, chưa kết luận được.', f: (r, F) => fs(F).a3 && fs(F).c3 >= 0.25 },
+    { id: 'pbl', g: 'Kinh điển: cơ bản', n: 'P/B nằm trong 20% thấp nhất thị trường', fund: true, t: 'Đã kiểm 2014-2026 (mua giữ 1 năm, chọn lại mỗi năm, sau phí): P/B thấp là BẪY ở VN (−3%/năm, sụt −69%). Rẻ theo lợi nhuận mới có tác dụng.', f: (r, F) => F && F.pb > 0 && F.pb <= X.pb20 },
+    { id: 'pf', g: 'Kinh điển: cơ bản', n: 'Piotroski F-Score đạt ít nhất', p: [[7, '7/9'], [8, '8/9'], [9, '9/9']], d: 8, fund: true, t: 'Joseph Piotroski (2000): 9 điều kiện lãi, dòng tiền, nợ, biên lãi gộp, vòng quay tài sản, không phát hành thêm. Đã kiểm 2014-2026 (mua giữ 1 năm, chọn lại mỗi năm, sau phí): F-Score cao không hơn trung bình; F ≤ 3 kém rõ (−3%/năm). Nên dùng để LOẠI mã điểm thấp.', f: (r, F, M, p) => (fs(F).pf || 0) >= p },
     { id: 'gsz', g: 'Kinh điển: cơ bản', n: 'Graham: vốn hóa từ', p: [[500, '500 tỷ'], [2000, '2.000 tỷ'], [10000, '10.000 tỷ']], d: 2000, fund: true, t: 'Benjamin Graham, "nhà đầu tư phòng thủ": doanh nghiệp đủ lớn. Ngưỡng cho VN là em tự đặt.', f: (r, F, M, p) => F && F.mcap >= p * 1e9 },
-    { id: 'gcr', g: 'Kinh điển: cơ bản', n: 'Graham: tài sản ngắn hạn ≥ 2 lần nợ ngắn hạn, nợ dài hạn ≤ tài sản ngắn hạn ròng', fund: true, t: 'Graham phòng thủ. Chưa kiểm định trên VN.', f: (r, F) => fs(F).gr && fs(F).gr.cr >= 2 && fs(F).gr.ltd_nca != null && fs(F).gr.ltd_nca <= 1 },
+    { id: 'gcr', g: 'Kinh điển: cơ bản', n: 'Graham: tài sản ngắn hạn ≥ 2 lần nợ ngắn hạn, nợ dài hạn ≤ tài sản ngắn hạn ròng', fund: true, t: 'Graham phòng thủ.', f: (r, F) => fs(F).gr && fs(F).gr.cr >= 2 && fs(F).gr.ltd_nca != null && fs(F).gr.ltd_nca <= 1 },
     { id: 'gpos', g: 'Kinh điển: cơ bản', n: 'Graham: có lãi cả 10 năm gần nhất', fund: true, t: 'Graham phòng thủ. Mã niêm yết chưa đủ 10 năm số liệu thì không đạt.', f: (r, F) => fs(F).gr && fs(F).gr.n >= 10 && fs(F).gr.pos >= 10 },
     { id: 'gdiv', g: 'Kinh điển: cơ bản', n: 'Graham: trả cổ tức tiền mặt cả 10 năm gần nhất', fund: true, t: 'Graham đòi 20 năm liền, sàn VN chưa đủ lịch sử nên dùng 10 năm (bản gần đúng).', f: (r, F) => fs(F).gr && fs(F).gr.n >= 10 && fs(F).gr.div >= 10 },
     { id: 'gg', g: 'Kinh điển: cơ bản', n: 'Graham: lợi nhuận tăng ≥ 33% trong 10 năm (bình quân 3 năm đầu so với 3 năm cuối)', fund: true, t: 'Graham phòng thủ. Dùng tổng lợi nhuận cổ đông mẹ, chưa chia số cổ phiếu.', f: (r, F) => fs(F).gr && fs(F).gr.g10 != null && fs(F).gr.g10 >= 0.33 },
     { id: 'gpe', g: 'Kinh điển: cơ bản', n: 'Graham: P/E theo lợi nhuận bình quân 3 năm ≤ 15', fund: true, t: 'Graham phòng thủ.', f: (r, F) => fs(F).gr && fs(F).gr.pe3 > 0 && fs(F).gr.pe3 <= 15 },
     { id: 'gpb', g: 'Kinh điển: cơ bản', n: 'Graham: P/E × P/B ≤ 22,5', fund: true, t: 'Graham phòng thủ (P/B ≤ 1,5 hoặc P/E × P/B ≤ 22,5).', f: (r, F) => F && F.pe > 0 && F.pb > 0 && F.pe * F.pb <= 22.5 },
-    { id: 'magic', g: 'Kinh điển: cơ bản', n: 'Công thức kỳ diệu Greenblatt: nằm trong top', p: [[30, '30 mã'], [50, '50 mã'], [100, '100 mã']], d: 30, fund: true, t: 'Joel Greenblatt (2005): xếp hạng tỷ suất EBIT/EV (rẻ) cộng xếp hạng EBIT/vốn sử dụng (giỏi), lấy tổng hạng tốt nhất. Xếp trong các mã vốn hóa ≥ 1.000 tỷ, bỏ ngân hàng/chứng khoán/bảo hiểm. EBIT gần đúng = lợi nhuận trước thuế + chi phí lãi vay 4 quý. Chưa kiểm định trên VN.', f: (r, F, M, p) => X.magic[r.symbol] != null && X.magic[r.symbol] <= p },
-    { id: 'peg', g: 'Kinh điển: cơ bản', n: 'Peter Lynch: PEG ≤ 1 (P/E ÷ tăng trưởng lợi nhuận 5 năm, tăng trưởng 10-50%/năm)', fund: true, t: 'Peter Lynch (1989). Tăng trưởng dùng lợi nhuận cổ đông mẹ 5 năm, chưa chia số cổ phiếu. Chưa kiểm định trên VN.', f: (r, F) => { const g = fs(F).c5; return F && F.pe > 0 && g >= 0.1 && g <= 0.5 && F.pe / (g * 100) <= 1; } },
-    { id: 'broe', g: 'Kinh điển: cơ bản', n: 'Kiểu Buffett: ROE ≥ 15% cả 5 năm gần nhất', fund: true, t: 'Buffett không công bố công thức; đây là tiêu chí sách về Buffett hay dùng (lợi nhuận trên vốn cao và bền). Chưa kiểm định trên VN.', f: (r, F) => fs(F).roe5 != null && fs(F).roe5 >= 0.15 },
+    { id: 'magic', g: 'Kinh điển: cơ bản', n: 'Công thức kỳ diệu Greenblatt: nằm trong top', p: [[30, '30 mã'], [50, '50 mã'], [100, '100 mã']], d: 30, fund: true, t: 'Joel Greenblatt (2005): xếp hạng EBIT/EV (rẻ) cộng xếp hạng EBIT/vốn sử dụng (giỏi). Xếp trong mã vốn hóa ≥ 1.000 tỷ, bỏ ngân hàng/chứng khoán/bảo hiểm. Đã kiểm 2014-2026 (mua giữ 1 năm, chọn lại mỗi năm, sau phí): top 30 lãi ~7%/năm so với ~2%/năm của nhóm đáy và ~3%/năm của mua đều mọi mã; kém VN-Index (8,6%); sụt tối đa −61%.', f: (r, F, M, p) => X.magic[r.symbol] != null && X.magic[r.symbol] <= p },
+    { id: 'peg', g: 'Kinh điển: cơ bản', n: 'Peter Lynch: PEG ≤ 1 (P/E ÷ tăng trưởng lợi nhuận 5 năm, tăng trưởng 10-50%/năm)', fund: true, t: 'Peter Lynch (1989). Tăng trưởng dùng lợi nhuận cổ đông mẹ 5 năm, chưa chia số cổ phiếu. Đã kiểm 2014-2026 (mua giữ 1 năm, chọn lại mỗi năm, sau phí): ~7%/năm so với ~3%/năm của mua đều; sụt tối đa −62%.', f: (r, F) => { const g = fs(F).c5; return F && F.pe > 0 && g >= 0.1 && g <= 0.5 && F.pe / (g * 100) <= 1; } },
+    { id: 'broe', g: 'Kinh điển: cơ bản', n: 'Kiểu Buffett: ROE ≥ 15% cả 5 năm gần nhất', fund: true, t: 'Buffett không công bố công thức; đây là tiêu chí sách về Buffett hay dùng. Đã kiểm 2014-2026 (mua giữ 1 năm, chọn lại mỗi năm, sau phí): cả bộ ~5,6%/năm, hơn mua đều 1-2%/năm, sụt ít hơn (−44%).', f: (r, F) => fs(F).roe5 != null && fs(F).roe5 >= 0.15 },
     { id: 'bdebt', g: 'Kinh điển: cơ bản', n: 'Kiểu Buffett: tổng vay trả hết được trong ≤ 3 năm lợi nhuận', fund: true, t: 'Như trên.', f: (r, F) => fs(F).dni != null && fs(F).dni <= 3 },
     { id: 'bgr', g: 'Kinh điển: cơ bản', n: 'Kiểu Buffett: lợi nhuận 5 năm tăng', fund: true, t: 'Như trên.', f: (r, F) => fs(F).c5 != null && fs(F).c5 > 0 },
-    { id: 'dogs', g: 'Kinh điển: cơ bản', n: 'Dogs of the Dow bản VN: 10 mã cổ tức cao nhất trong 30 mã vốn hóa lớn nhất', fund: true, t: 'Michael O\'Higgins (1991) dùng rổ Dow 30 của Mỹ; ở đây thay bằng 30 mã vốn hóa lớn nhất sàn VN. Chưa kiểm định trên VN.', f: r => X.dogs.has(r.symbol) },
+    { id: 'gn', g: 'Kinh điển: cơ bản', n: 'Graham bản nới: vốn hóa ≥ 500 tỷ, tài sản ngắn hạn ≥ 1,5 lần nợ ngắn hạn, có lãi mọi năm, trả cổ tức ≥ 80% số năm (≥ 8 năm số liệu), P/E 3 năm ≤ 15, P/E × P/B ≤ 22,5', fund: true, t: 'Bản nới của dự án vì bản gốc chỉ còn 0-8 mã. Đã kiểm 2014-2026 (mua giữ 1 năm, chọn lại mỗi năm, sau phí): ~11%/năm so với ~3%/năm của mua đều mọi mã và 8,6% của VN-Index, dương cả 2 giai đoạn; sụt tối đa −52% (năm 2022).', f: (r, F) => isGN(F) },
+    { id: 'dyh', g: 'Kinh điển: cơ bản', n: 'Cổ tức tiền mặt nằm trong 20% cao nhất (trong các mã thanh khoản ≥ 1 tỷ)', fund: true, t: 'Đã kiểm 2014-2026 (mua giữ 1 năm, sau phí): ~8,8%/năm so với ~3%/năm của mua đều; sụt tối đa −47%.', f: (r, F) => F && F.dy > 0 && F.dy >= X.dy20 },
+    { id: 'dogs', g: 'Kinh điển: cơ bản', n: 'Dogs of the Dow bản VN: 10 mã cổ tức cao nhất trong 30 mã vốn hóa lớn nhất', fund: true, t: 'Michael O\'Higgins (1991) dùng rổ Dow 30 của Mỹ; ở đây thay bằng 30 mã vốn hóa lớn nhất sàn VN. Đã kiểm 2014-2026 (mua giữ 1 năm, chọn lại mỗi năm, sau phí): không hơn chính rổ 30 mã lớn nhất (6,9% so với 6,6%/năm).', f: r => X.dogs.has(r.symbol) },
   ];
   const P = {
     app: { n: 'Bộ lọc của app', k: 'Của app', on: ['mkt', 'liq', 'r60', 'sz', 'dtl', 'oh', 'chop', 'bo'], d: 'Giống điều kiện app dùng cho tín hiệu vượt đỉnh 55 phiên. Thị trường xấu thì thường không còn mã nào: đó là chủ ý, không mua khi thị trường xấu.' },
@@ -124,27 +136,58 @@
     turtle: { n: 'Turtle', k: 'Kỹ thuật kinh điển', on: ['liq', 't20'], d: 'Richard Dennis và nhóm Turtle (1983): mua khi giá vượt đỉnh 20 phiên (hệ 1) hoặc 55 phiên (hệ 2), cắt lỗ 2 ATR, thoát khi thủng đáy 10/20 phiên. Chưa kiểm định trên cổ phiếu VN (bản 55 phiên của app thì đã kiểm).' },
     darvas: { n: 'Darvas Box', k: 'Kỹ thuật kinh điển', on: ['liq', 'dv'], d: 'Nicolas Darvas (1960): chỉ mua mã đang lập đỉnh mới, chờ giá đi ngang thành "hộp" rồi vượt nóc hộp với khối lượng lớn, cắt lỗ ngay dưới đáy hộp. Bản gần đúng, chưa kiểm định trên VN.' },
     weinstein: { n: 'Weinstein giai đoạn 2', k: 'Kỹ thuật kinh điển', on: ['liq', 'w2b', 'rs'], p: { rs: 50 }, d: 'Stan Weinstein (1988): chỉ mua ở giai đoạn 2 (giá trên MA30 tuần đang đi lên), điểm mua là tuần vượt nền với khối lượng gấp đôi, mã khỏe hơn thị trường. Bản gần đúng, chưa kiểm định trên VN.' },
-    mm: { n: 'Minervini', k: 'Kỹ thuật kinh điển', on: ['liq', 'mm'], d: 'Trend Template 8 điều kiện của Mark Minervini. Đã kiểm trên VN: từ 2020 gần như hết tác dụng.' },
-    canslim: { n: 'CAN SLIM', k: 'Kỹ thuật kinh điển', on: ['mkt', 'liq', 'cq', 'ca', 'roe', 'h52', 'rs'], p: { roe: 17, h52: 15, rs: 20 }, d: "William O'Neil: lợi nhuận quý tăng mạnh (C), lợi nhuận năm tăng đều (A), giá gần đỉnh (N), thanh khoản (S), mã dẫn dắt (L), thị trường đang lên (M). Thiếu chữ I (quỹ lớn mua) vì không có dữ liệu. Chưa kiểm định trên VN." },
-    graham: { n: 'Graham phòng thủ', k: 'Cơ bản kinh điển', on: ['gsz', 'gcr', 'gpos', 'gdiv', 'gg', 'gpe', 'gpb'], d: 'Benjamin Graham, "Nhà đầu tư thông minh" (1949): công ty lớn, tài chính lành mạnh, có lãi và trả cổ tức đều, lợi nhuận tăng, giá rẻ. Bản gần đúng (cổ tức 10 năm thay vì 20). Chưa kiểm định trên VN. Bộ này rất chặt, thường chỉ còn vài mã.' },
-    magic: { n: 'Greenblatt', k: 'Cơ bản kinh điển', on: ['liq', 'magic'], d: 'Joel Greenblatt, "Công thức kỳ diệu" (2005): mua công ty vừa rẻ vừa sinh lời cao trên vốn, giữ 1 năm rồi xếp lại. Chưa kiểm định trên VN.' },
-    piotroski: { n: 'Piotroski', k: 'Cơ bản kinh điển', on: ['liq', 'pbl', 'pf'], d: 'Joseph Piotroski (2000): trong nhóm cổ phiếu P/B thấp, chọn công ty có tài chính đang cải thiện (F-Score cao). Chưa kiểm định trên VN.' },
-    lynch: { n: 'Peter Lynch', k: 'Cơ bản kinh điển', on: ['liq', 'peg'], d: 'Peter Lynch: P/E không cao hơn tốc độ tăng lợi nhuận (PEG ≤ 1). Chưa kiểm định trên VN.' },
-    buffett: { n: 'Kiểu Buffett', k: 'Cơ bản kinh điển', on: ['liq', 'broe', 'bdebt', 'bgr'], d: 'Không phải công thức Buffett công bố, mà là các tiêu chí sách về Buffett hay dùng: ROE cao bền, ít nợ, lợi nhuận tăng. Không xét giá rẻ hay đắt. Chưa kiểm định trên VN.' },
-    dogs: { n: 'Dogs of the Dow', k: 'Cơ bản kinh điển', on: ['dogs'], d: "Michael O'Higgins (1991): đầu năm mua 10 mã cổ tức cao nhất trong rổ lớn, giữ 1 năm. Bản VN dùng 30 mã vốn hóa lớn nhất. Chưa kiểm định trên VN." },
+    mm: { n: 'Minervini', k: 'Kỹ thuật kinh điển', on: ['liq', 'mm'], d: 'Trend Template 8 điều kiện của Mark Minervini. Đã kiểm trên VN: từ 2020 gần như hết tác dụng. Ghép thêm lợi nhuận quý tăng ≥ 25% thì tốt hơn rõ (xem bộ Mã khỏe + lợi nhuận quý).' },
+    canslim: { n: 'CAN SLIM', k: 'Kỹ thuật kinh điển', on: ['mkt', 'liq', 'cq', 'ca', 'roe', 'h52', 'rs'], p: { roe: 17, h52: 15, rs: 20 }, d: "William O'Neil: lợi nhuận quý tăng mạnh (C), lợi nhuận năm tăng đều (A), giá gần đỉnh (N), thanh khoản (S), mã dẫn dắt (L), thị trường đang lên (M). Thiếu chữ I (quỹ lớn mua). Đã thử 2014-2026: quá ít mã, kết quả không ổn định, chưa kết luận được." },
+    mq: { n: 'Mã khỏe + lợi nhuận quý', k: 'Kỹ thuật kinh điển', on: ['liq', 'rs', 'h52', 'cq'], p: { rs: 30, h52: 25 }, d: 'Nửa còn thiếu của Minervini/O\'Neil: mã khỏe top 30%, cách đỉnh 52 tuần ≤ 25%, lợi nhuận quý tăng ≥ 25%. Đã kiểm 2014-2026 (chọn lại mỗi quý): ~10,5%/năm so với ~4,7% khi chỉ xét sức mạnh giá, ổn ở cả 2 giai đoạn; sụt tối đa −51%.' },
+    gn: { n: 'Graham bản nới', k: 'Cơ bản kinh điển', on: ['liq', 'gn'], d: 'Benjamin Graham nới cho VN. Đã kiểm 2014-2026: ~11%/năm so với ~3%/năm của mua đều mọi mã, sụt tối đa −52%. Bộ cơ bản tốt nhất trong các bộ đã kiểm.' },
+    graham: { n: 'Graham gốc', k: 'Cơ bản kinh điển', on: ['gsz', 'gcr', 'gpos', 'gdiv', 'gg', 'gpe', 'gpb'], d: 'Benjamin Graham, "Nhà đầu tư thông minh" (1949), đủ 7 điều kiện (cổ tức 10 năm thay vì 20). Đã kiểm 2014-2026: quá ít mã (TB 3 mã) để kết luận; dùng bản nới.' },
+    dyh: { n: 'Cổ tức cao', k: 'Cơ bản kinh điển', on: ['liq', 'dyh'], d: '20% mã cổ tức tiền mặt cao nhất. Đã kiểm 2014-2026: ~8,8%/năm so với ~3%/năm của mua đều, sụt tối đa −47%.' },
+    magic: { n: 'Greenblatt', k: 'Cơ bản kinh điển', on: ['liq', 'magic'], d: 'Joel Greenblatt, "Công thức kỳ diệu" (2005): mua công ty vừa rẻ vừa sinh lời cao trên vốn, giữ 1 năm rồi xếp lại. Đã kiểm 2014-2026: ~7%/năm, hơn mua đều (~3%) nhưng kém VN-Index; sụt tối đa −61%.' },
+    piotroski: { n: 'Piotroski', k: 'Cơ bản kinh điển', on: ['liq', 'pbl', 'pf'], d: 'Joseph Piotroski (2000): trong nhóm P/B thấp, chọn công ty tài chính đang cải thiện. Đã kiểm 2014-2026 trên VN: −3%/năm, sụt −78%, KHÔNG nên dùng để mua. F-Score chỉ có ích để loại mã điểm ≤ 3.' },
+    lynch: { n: 'Peter Lynch', k: 'Cơ bản kinh điển', on: ['liq', 'peg'], d: 'Peter Lynch: P/E không cao hơn tốc độ tăng lợi nhuận (PEG ≤ 1). Đã kiểm 2014-2026: ~7%/năm so với ~3%/năm của mua đều; sụt tối đa −62%.' },
+    buffett: { n: 'Kiểu Buffett', k: 'Cơ bản kinh điển', on: ['liq', 'broe', 'bdebt', 'bgr'], d: 'Không phải công thức Buffett công bố, mà là các tiêu chí sách về Buffett hay dùng: ROE cao bền, ít nợ, lợi nhuận tăng. Không xét giá. Đã kiểm 2014-2026: ~5,6%/năm, hơn mua đều 1-2%/năm, sụt ít hơn (−44%).' },
+    dogs: { n: 'Dogs of the Dow', k: 'Cơ bản kinh điển', on: ['dogs'], d: "Michael O'Higgins (1991): đầu năm mua 10 mã cổ tức cao nhất trong rổ lớn, giữ 1 năm. Bản VN dùng 30 mã vốn hóa lớn nhất. Đã kiểm 2014-2026: không hơn chính rổ 30 mã lớn nhất." },
     tu: { n: 'Tự chọn', k: 'Tự chọn', on: null, d: 'Bộ của riêng sếp: bật/tắt tùy ý, app nhớ trên máy này.' },
   };
   const fs = F => (F && F.fs) || {};
-  const X = { pb20: 0, magic: {}, dogs: new Set() };   // xếp hạng toàn thị trường, tính lúc tải
+  const X = { pb20: 0, dy20: 1, magic: {}, dogs: new Set() };   // xếp hạng toàn thị trường, tính lúc tải
+  const isGN = F => { const g = fs(F).gr; return !!(F && g && F.mcap >= 5e11 && g.cr >= 1.5 && g.n >= 8 && g.pos >= g.n && g.div >= 0.8 * g.n && g.pe3 > 0 && g.pe3 <= 15 && F.pe > 0 && F.pb > 0 && F.pe * F.pb <= 22.5); };
+  // điểm hội tụ = số bộ CƠ BẢN đạt (e: 1), đúng 5 bộ đã kiểm 2014-2026 trong fable-research/BO_LOC_CO_BAN.md.
+  // Kết quả: 0 bộ −2%/năm, 1 bộ ~7%, 2 bộ ~10%, 3+ bộ ~6% -> dùng để loại mã 0 điểm, không phải càng cao càng tốt.
+  const MT = [
+    { n: 'Graham nới', e: 1, f: (r, F) => isGN(F) },
+    { n: 'Cổ tức cao', e: 1, f: (r, F) => F && F.dy > 0 && F.dy >= X.dy20 },
+    { n: 'Greenblatt', e: 1, f: r => X.magic[r.symbol] != null && X.magic[r.symbol] <= 30 },
+    { n: 'Lynch', e: 1, f: (r, F) => { const g = fs(F).c5; return F && F.pe > 0 && g >= 0.1 && g <= 0.5 && F.pe / (g * 100) <= 1; } },
+    { n: 'Buffett', e: 1, f: (r, F) => fs(F).roe5 >= 0.15 && fs(F).dni != null && fs(F).dni <= 3 && fs(F).c5 > 0 },
+    { n: 'Khỏe + LN quý', e: 0, f: (r, F) => r.f.rs >= 70 && r.f.h52 != null && r.f.h52 <= 25 && fs(F).qg >= 0.25 },
+    { n: 'Minervini', e: 0, f: r => (r.f.mm || 0) >= 8 },
+    { n: 'Turtle', e: 0, f: r => !!r.f.t20 },
+    { n: 'Darvas', e: 0, f: r => !!r.f.dv },
+    { n: 'Weinstein', e: 0, f: r => !!r.f.w2b },
+    { n: 'Gần đỉnh 52T', e: 0, f: r => r.f.h52 != null && r.f.h52 <= 10 && r.f.rs >= 70 },
+  ];
+  const grp = r => !r._fs ? 'n' : r._e === 0 ? '0' : r._e <= 2 ? '12' : '3';
+  const GN = { '12': '1-2 bộ: đủ tin', '3': '3+ bộ: không hơn', '0': '0 bộ: tránh', n: 'Không có báo cáo tài chính (ngân hàng, chứng khoán, bảo hiểm)' };
+  const GO = { '12': 0, '3': 1, n: 2, '0': 3 };
+  const tags = r => r._m.map(m => `<i class="tg ${m.e ? 'e' : ''}">${m.n}</i>`).join('') + (r._trap ? '<i class="tg w">⚠ cảnh báo</i>' : '');
   function prep() {
     const fa = ROWS.map(r => [r, FA[r.symbol]]).filter(([r, F]) => F);
     const pbs = fa.map(([r, F]) => F.pb).filter(x => x > 0).sort((a, b) => a - b);
     X.pb20 = pbs.length ? pbs[Math.floor(pbs.length * 0.2)] : 0;
+    const dys = fa.filter(([r, F]) => (r.f.v || 0) >= 1 && F.dy != null).map(([r, F]) => F.dy).sort((a, b) => b - a);
+    X.dy20 = dys.length ? dys[Math.floor(dys.length * 0.2)] : 1;
     const m = fa.filter(([r, F]) => F.mcap >= 1e12 && fs(F).ey > 0 && fs(F).roc > 0);
     const rk = (k) => { const o = {}; m.slice().sort((a, b) => fs(b[1])[k] - fs(a[1])[k]).forEach(([r], i) => o[r.symbol] = i + 1); return o; };
     const e = rk('ey'), c = rk('roc');
     m.map(([r]) => [r.symbol, e[r.symbol] + c[r.symbol]]).sort((a, b) => a[1] - b[1]).forEach(([s], i) => X.magic[s] = i + 1);
     const big = fa.filter(([r, F]) => F.mcap > 0).sort((a, b) => b[1].mcap - a[1].mcap).slice(0, 30);
+    ROWS.forEach(r => { const F = FA[r.symbol]; r._m = MT.filter(m => m.f(r, F)); r._e = r._m.filter(m => m.e).length; r._o = r._m.length - r._e;
+      r._fs = !!fs(F).fy;
+      const w = [];
+      if (fs(F).pf != null && fs(F).pf <= 3) w.push('F-Score ' + fs(F).pf + '/9: tài chính đang xấu đi, đã kiểm là nhóm kém (−3%/năm)');
+      if (r._fs && r._e === 0 && r.f.rs >= 70 && r.f.h52 != null && r.f.h52 <= 25) w.push('Mã khỏe về giá nhưng không đạt bộ cơ bản nào: đã kiểm nhóm này lỗ ~4,5%/năm');
+      r._trap = w.join('. '); });
     X.dogs = new Set(big.filter(([r, F]) => F.dy > 0).sort((a, b) => b[1].dy - a[1].dy).slice(0, 10).map(([r]) => r.symbol));
   }
   let S = { preset: 'app', on: {}, p: {} };
@@ -189,13 +232,16 @@
     $('#crit').innerHTML = ROWS.length ? `<p class="note" style="margin:0">Bắt đầu: ${ROWS.length} mã có dữ liệu.</p>` + html : '<p style="margin:0">Dữ liệu cho bộ lọc sẽ có từ lượt quét cổ phiếu kế tiếp.</p>';
     $('#crit').querySelectorAll('input[data-c]').forEach(x => x.onchange = () => { S.on[x.dataset.c] = x.checked; S.preset = 'tu'; save(); render(); });
     $('#crit').querySelectorAll('select[data-p]').forEach(x => { x.onchange = () => { S.p[x.dataset.p] = +x.value; S.preset = 'tu'; save(); render(); }; });
-    const chip = r => `<a class="chip ${isApp(r) ? 'app' : ''}" href="./#${r.symbol}"><b>${isApp(r) ? '★ ' : ''}${r.symbol}</b><small>${(r.price * 1000).toLocaleString('vi-VN')} · ${r.chg > 0 ? '+' : ''}${dz(r.chg)}%</small><small>${r.f.rs != null ? 'sức mạnh ' + r.f.rs : ''}${r.f.h52 != null ? ' · cách đỉnh ' + dz(r.f.h52) + '%' : ''}</small></a>`;
-    const ord = (a, b) => isApp(b) - isApp(a) || (b.f.rs || 0) - (a.f.rs || 0);
+    const chip = r => `<a class="chip ${isApp(r) ? 'app' : ''}" href="./#${r.symbol}"><b>${isApp(r) ? '★ ' : ''}${r.symbol}</b><small>${(r.price * 1000).toLocaleString('vi-VN')} · ${r.chg > 0 ? '+' : ''}${dz(r.chg)}%</small><small>${r.f.rs != null ? 'sức mạnh ' + r.f.rs : ''}${r.f.h52 != null ? ' · cách đỉnh ' + dz(r.f.h52) + '%' : ''}</small><small>${r._fs ? `hội tụ <b class="hc">${r._e}</b>/5 cơ bản` : 'không có BCTC'}</small><span class="tgs">${tags(r)}</span></a>`;
+    const ord = (a, b) => isApp(b) - isApp(a) || GO[grp(a)] - GO[grp(b)] || (grp(a) === '12' ? b._e - a._e : 0) || (b.f.rs || 0) - (a.f.rs || 0);
     left.sort(ord);
     $('#rtitle').textContent = `Mã qua bộ lọc: ${left.length}`;
     $('#res').innerHTML = left.slice(0, 60).map(chip).join('') || '<p class="note" style="margin:0">Không mã nào qua đủ các tiêu chí đang bật.</p>';
     const near = ROWS.filter(r => fails[r.symbol].length === 1 && !(S.on.liq && !check(r, C[1]))).sort(ord).slice(0, 25);
     $('#near').innerHTML = near.map(r => `<div class="near"><a href="./#${r.symbol}"><b>${isApp(r) ? '★ ' : ''}${r.symbol}</b></a> <span class="note">vướng:</span> ${fails[r.symbol][0].n.replace(/ \(.*\)/, '')}${fails[r.symbol][0].p ? ' ' + fails[r.symbol][0].p.find(x => x[0] === +S.p[fails[r.symbol][0].id])[1] : ''}</div>`).join('') || '<p class="note" style="margin:0">Không có.</p>';
+    const liq = ROWS.filter(r => (r.f.v || 0) >= 1), line = r => `<div class="near"><a href="./#${r.symbol}"><b>${isApp(r) ? '★ ' : ''}${r.symbol}</b></a> ${r._fs ? `<b class="hc">${r._e}</b><span class="note">/5</span>` : ''} ${tags(r)}${r._trap ? `<br><span class="note dn">⚠ ${r._trap}</span>` : ''}</div>`;
+    $('#conv').innerHTML = ['12', '3'].map(g => { const L = liq.filter(r => grp(r) === g).sort(ord); return `<div class="grp">${GN[g]} (${L.length} mã${L.length > 40 ? ', hiện 40' : ''})</div>` + L.slice(0, 40).map(line).join(''); }).join('')
+      + `<p class="note">0 bộ (tránh): ${liq.filter(r => grp(r) === '0').length} mã. Không có báo cáo tài chính: ${liq.filter(r => grp(r) === 'n').length} mã. Gõ mã ở ô bên dưới để xem chi tiết.</p>`;
     look();
   }
   function look() {
@@ -203,6 +249,7 @@
     if (!q) { $('#look').innerHTML = ''; return; }
     if (!r) { $('#look').innerHTML = '<p class="note">Không có mã này trong dữ liệu lọc.</p>'; return; }
     $('#look').innerHTML = (isApp(r) ? '<p style="margin:0 0 6px"><b style="color:#f0b90b">★ App đang báo ' + r.action + '</b></p>' : '')
+      + `<p style="margin:0 0 6px">${r._fs ? `Hội tụ <b class="hc">${r._e}</b>/5 bộ cơ bản (${GN[grp(r)]})` : GN.n}. Đạt: ${tags(r) || '<span class="note">không phương pháp nào</span>'}${r._trap ? `<br><span class="dn">⚠ ${r._trap}</span>` : ''}</p>`
       + C.map(c => { const ok = check(r, c); return `<div class="near"><b class="${ok ? 'up' : 'dn'}">${ok ? '✓' : '✗'}</b> ${c.n}${c.p ? ' ' + c.p.find(x => x[0] === +S.p[c.id])[1] : ''}${S.on[c.id] ? '' : ' <span class="note">(đang tắt)</span>'}</div>`; }).join('')
       + `<p style="margin:8px 0 0"><a href="./#${r.symbol}">Xem phân tích ${r.symbol} →</a></p>`;
   }
