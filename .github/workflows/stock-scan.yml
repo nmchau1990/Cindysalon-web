@@ -39,7 +39,7 @@ jobs:
         working-directory: stock-scanner
         env:
           STOCK_OUT: ${{ github.workspace }}/stock/data
-        run: python fund.py
+        run: python fund.py && python fund_fs.py
       - name: Quét coin Binance
         continue-on-error: true
         working-directory: stock-scanner

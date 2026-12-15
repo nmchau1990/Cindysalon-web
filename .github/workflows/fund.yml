@@ -23,7 +23,7 @@ jobs:
       - working-directory: stock-scanner
         env:
           STOCK_OUT: ${{ github.workspace }}/stock/data
-        run: python fund.py
+        run: python fund.py && python fund_fs.py
       - run: |
           git config user.name "stock-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

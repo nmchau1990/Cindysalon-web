@@ -869,6 +869,42 @@ def daily_trendline(df: pd.DataFrame, k: int = 5, gap: int = 60, win: int = 40) 
     return None
 
 
+def classic_metrics(df: pd.DataFrame) -> dict:
+    """Điều kiện kỹ thuật của các bộ lọc kinh điển cho trang Bộ lọc (bản gần đúng trên nến ngày đóng cửa).
+    t20/t55: Turtle (Dennis/Eckhardt) - đóng cửa vượt đỉnh 20/55 phiên trước đó, trong 3 phiên gần nhất.
+    dv: Darvas - vượt nóc hộp (đỉnh 20 phiên trước, đã giữ >= 3 phiên), nóc hộp sát đỉnh 52 tuần (>= 95%),
+        hộp sâu <= 15%, khối lượng >= 1,5 lần TB 20 phiên, trong 3 phiên gần nhất.
+    w2: Weinstein giai đoạn 2 - tuần đóng trên MA30 tuần, MA30 tuần đi lên so với 4 tuần trước.
+    w2b: Weinstein điểm mua - trong 2 tuần gần nhất tuần đóng vượt đỉnh 20 tuần trước đó, khối lượng tuần >= 2 lần TB 4 tuần trước,
+        và đang ở giai đoạn 2."""
+    h, l, c, v = df.high.values, df.low.values, df.close.values, df.volume.values.astype(float)
+    n = len(c)
+    out = {"t20": False, "t55": False, "dv": False, "w2": False, "w2b": False}
+    for k, key in ((20, "t20"), (55, "t55")):
+        out[key] = any(c[t] > h[t - k:t].max() for t in range(max(k, n - 3), n))
+    for t in range(max(260, n - 3), n):
+        win = h[t - 20:t]
+        j = int(win.argmax()) + t - 20
+        top = h[j]
+        if t - j < 4 or c[t] <= top or top < 0.95 * h[t - 250:t].max():
+            continue
+        if (top - l[j:t].min()) / top > 0.15 or v[t] < 1.5 * v[t - 20:t].mean():
+            continue
+        out["dv"] = True
+    try:
+        w = df.set_index(pd.to_datetime(df.time)).resample("W-FRI").agg({"high": "max", "close": "last", "volume": "sum"}).dropna()
+        if len(w) >= 36:
+            ma = w.close.rolling(30).mean()
+            st2 = lambda i: w.close.iloc[i] > ma.iloc[i] and ma.iloc[i] > ma.iloc[i - 4]
+            out["w2"] = bool(st2(-1))
+            for i in (-2, -1):
+                if st2(i) and w.close.iloc[i] > w.high.iloc[i - 20:i].max() and w.volume.iloc[i] >= 2 * w.volume.iloc[i - 4:i].mean():
+                    out["w2b"] = True
+    except Exception:
+        pass
+    return {k: bool(x) for k, x in out.items()}
+
+
 def filter_metrics(df: pd.DataFrame, MT: dict, ctx: dict | None) -> dict:
     """Số liệu cho trang Bộ lọc tự chọn (stock/loc.html): tính sẵn mỗi ngày, lọc ở trình duyệt."""
     c = df.close
@@ -899,7 +935,7 @@ def filter_metrics(df: pd.DataFrame, MT: dict, ctx: dict | None) -> dict:
             "h52": r((1 - px / hi52) * 100), "l52": r((px / lo52 - 1) * 100),
             "rs": r(rs * 100, 0) if rs is not None else None, "mm": mm,
             "sz": r((MT.get("supply") or {}).get("pct"), 0), "dtl": bool(MT.get("dtl")), "oh": r(MT.get("oh"), 0),
-            "chop": bool((MT.get("chop") or (False,))[0]), "bo": bo, "tlb": bool(dtl_brk), "tdl": daily_trendline(df)}
+            "chop": bool((MT.get("chop") or (False,))[0]), "bo": bo, "tlb": bool(dtl_brk), "tdl": daily_trendline(df), **classic_metrics(df)}
 
 
 def buy_blocks(df: pd.DataFrame, i: int) -> list[str]:
