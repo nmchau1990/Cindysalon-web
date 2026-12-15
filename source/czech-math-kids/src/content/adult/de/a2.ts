@@ -247,26 +247,26 @@ const termine = adultLesson({
   mistakes: ['„Ich anrufe dich“ → đúng: „Ich rufe dich an“.', '„Ich kann nicht kommen morgen“ → đúng: „Ich kann morgen nicht kommen“.', '„er kannt“ → đúng: „er kann“.'],
 }, `
 # words
-der Termin | lịch hẹn
-vereinbaren | hẹn / thỏa thuận
-absagen | hủy (hẹn)
-verschieben | dời lịch
-anrufen | gọi điện | 📞
-zurückrufen | gọi lại
-abholen | đón | 🚗
-mitbringen | mang theo
-können | có thể
-müssen | phải
-wollen | muốn
-dürfen | được phép
-sollen | nên / được bảo phải
+der Termin | lịch hẹn | | die Termine
+vereinbaren | hẹn / thỏa thuận | | er vereinbart · hat vereinbart · einen Termin vereinbaren = đặt lịch hẹn
+absagen | hủy (hẹn) | | er sagt ab · hat abgesagt · động từ tách
+verschieben | dời lịch | | er verschiebt · hat verschoben · auf + ngày mới: auf Montag verschieben
+anrufen | gọi điện | 📞 | er ruft an · hat angerufen · động từ tách
+zurückrufen | gọi lại | | er ruft zurück · hat zurückgerufen · động từ tách
+abholen | đón | 🚗 | er holt ab · hat abgeholt · động từ tách
+mitbringen | mang theo | | er bringt mit · hat mitgebracht · động từ tách
+können | có thể | | er kann · hat gekonnt · quá khứ hay dùng: konnte
+müssen | phải | | er muss · hat gemusst · quá khứ hay dùng: musste
+wollen | muốn | | er will · hat gewollt · quá khứ hay dùng: wollte
+dürfen | được phép | | er darf · hat gedurft · quá khứ hay dùng: durfte
+sollen | nên / được bảo phải | | er soll · hat gesollt · quá khứ hay dùng: sollte
 pünktlich | đúng giờ | ⏱️
-die Verspätung | sự đến muộn
+die Verspätung | sự đến muộn | | die Verspätungen
 frei | trống / rảnh
 besetzt | bận / có người
-der Kalender | lịch | 📆
-die Nachricht | tin nhắn | 💬
-passen | phù hợp / tiện
+der Kalender | lịch | 📆 | die Kalender
+die Nachricht | tin nhắn | 💬 | die Nachrichten
+passen | phù hợp / tiện | | er passt · hat gepasst · es passt mir = tiện cho tôi
 
 # easy
 Ich ___ Sie morgen an. | Mai tôi gọi cho ông/bà. | rufe | rufen; anrufe | anrufen → rufe … an.
