@@ -1,0 +1,10 @@
+name: fund-probe
+on:
+  push:
+    branches: [fund-probe]
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pandas requests && python probe/probe.py
