@@ -18,7 +18,7 @@ import tl_h4
 SLK, TPK, ATRN, COST = 2.0, 4.0, 14, 0.00012
 OUT = pathlib.Path(__file__).resolve().parent.parent / "stock" / "data" / "xau.json"
 EQUITY = float(os.environ.get("XAU_EQUITY", "9737"))   # số dư FTMO (USD)
-RISK = float(os.environ.get("XAU_RISK", "1"))           # % rủi ro mỗi lệnh (đang theo dõi trên giấy)
+RISK = float(os.environ.get("XAU_RISK", "0.5"))         # sếp chốt 15/12: vàng FTMO 0,5%, lệnh nhồi 0,25%
 TRACK_FROM = pd.Timestamp(os.environ.get("XAU_TRACK_FROM", "2026-12-15"))  # UTC
 AGG = {"open": "first", "high": "max", "low": "min", "close": "last"}
 

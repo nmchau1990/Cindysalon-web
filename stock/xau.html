@@ -61,7 +61,7 @@ header .meta{min-width:0;max-width:100%;overflow:hidden}header .meta span{white-
       <label>Chấp nhận mất mỗi lệnh (%)<input id="rk" type="number" step="0.1"></label>
     </div>
     <div class="grid4" id="calcout"></div>
-    <p class="note">1 lot vàng = 100 ounce, làm tròn xuống 0,01 lot. Giá trên trang lấy từ PAXG (Binance), lệch vài USD so với XAUUSD của FTMO: đặt cắt lỗ/chốt lời theo <b>khoảng cách</b> từ giá khớp, không chép nguyên giá. Nếu cùng lúc có lệnh BTC H4 trên cùng tài khoản FTMO thì rủi ro cộng dồn: giữ tổng các lệnh đang mở dưới mức lỗ ngày 5%.</p>
+    <p class="note">1 lot vàng = 100 ounce, làm tròn xuống 0,01 lot. Giá trên trang lấy từ PAXG (Binance), lệch vài USD so với XAUUSD của FTMO: đặt cắt lỗ/chốt lời theo <b>khoảng cách</b> từ giá khớp, không chép nguyên giá. Mặc định FTMO: vàng 0,5%, BTC 1%, lệnh nhồi trendline bằng một nửa. Cả BTC, vàng và 2 lệnh nhồi cùng thua trong một ngày chỉ mất ~2,25%, dưới giới hạn lỗ ngày 5% (tài khoản còn cách sàn ~737 USD). Đừng tự tăng % khi các lệnh đang mở cùng lúc.</p>
   </div>
 
   <div class="box"><div id="ch"></div>
@@ -148,10 +148,10 @@ header .meta{min-width:0;max-width:100%;overflow:hidden}header .meta span{white-
       for (const k of ['sell', 'buy']) for (const t of SD[k].trades) rows.push([t.t_in, `<tr><td>${nm[k]}</td><td>${cz(t.t_in)}</td><td>${f1(t.entry)}</td><td>${f1(t.sl)}</td><td>${f1(t.tp)}</td><td>${cz(t.t_out)}</td><td>${t.why === 'TP' ? 'chốt lời' : t.why === 'SL' ? 'cắt lỗ' : t.why}</td><td class="${t.R > 0 ? 'up' : 'dn'}">${t.R.toFixed(2).replace('.', ',')}</td></tr>`]);
       $('#trs').innerHTML = rows.sort((a, b) => a[0] < b[0] ? 1 : -1).slice(0, 30).map(r => r[1]).join('');
     } else $('#side').style.display = 'none';
-    $('#eq').value = store('xau_eq') || D.equity; $('#rk').value = store('xau_rk') || D.risk;
+    $('#eq').value = store('xau_eq') || D.equity; $('#rk').value = store('xau_rk1') || D.risk;
     const calc = () => {
       const eq = +$('#eq').value, rk = +$('#rk').value;
-      store('xau_eq', eq); store('xau_rk', rk);
+      store('xau_eq', eq); store('xau_rk1', rk);
       const q = Math.floor(eq * rk / 100 / (dist * 100) * 100 + 1e-9) / 100;
       $('#calcout').innerHTML = `<div><span>Khoảng cắt lỗ${S || P ? '' : ' (nếu vào bây giờ)'}</span>${f1(dist)} USD</div><div><span>Khối lượng</span>${q.toFixed(2).replace('.', ',')} lot</div><div><span>Mất nếu chạm cắt lỗ</span>${f1(Math.round(q * 100 * dist))} USD</div><div><span>Lãi nếu chạm chốt lời</span>${f1(Math.round(q * 200 * dist))} USD</div>`
         + (q < 0.01 ? '<div style="grid-column:1/-1;color:var(--amber)">Dưới 0,01 lot: tăng % rủi ro hoặc bỏ qua lệnh.</div>' : '');
