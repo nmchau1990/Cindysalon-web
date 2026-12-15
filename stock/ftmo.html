@@ -35,6 +35,7 @@ header .meta{min-width:0;max-width:100%;overflow:hidden}header .meta span{white-
 <div class="wrap">
   <div id="sig" class="box sig flat"><h2>Đang tải…</h2></div>
   <div id="late" class="box" style="display:none"></div>
+  <div id="tl" class="box" style="display:none;border-left:3px solid #3b82f6"></div>
 
   <div class="box">
     <h3 class="sec" style="margin-top:0">Đặt bao nhiêu BTC (Binance Futures BTCUSDT)</h3>
@@ -84,6 +85,7 @@ header .meta{min-width:0;max-width:100%;overflow:hidden}header .meta span{white-
   </div>
 </div>
 <script src="vendor/lightweight-charts.standalone.production.js"></script>
+<script src="tl.js"></script>
 <script>
 (() => {
   const $ = s => document.querySelector(s);
@@ -145,6 +147,11 @@ header .meta{min-width:0;max-width:100%;overflow:hidden}header .meta span{white-
     // bảng lệnh
     $('#tr').innerHTML = D.trades.slice().reverse().map(t => `<tr><td class="${t.side > 0 ? 'up' : 'dn'}">${t.side > 0 ? 'LONG' : 'SHORT'}</td><td>${t.t_in}</td><td>${f0(t.entry)}</td><td>${f0(t.sl)}</td><td>${t.t_out}</td><td>${f0(t.exit)}</td><td>${t.why}</td><td class="${t.R > 0 ? 'up' : 'dn'}">${t.R.toFixed(2).replace('.', ',')}</td></tr>`).join('')
       + (S.side ? `<tr><td class="${S.side > 0 ? 'up' : 'dn'}">${S.side > 0 ? 'LONG' : 'SHORT'}</td><td>${S.t_in.slice(0, 16)}</td><td>${f0(S.entry)}</td><td>${f0(S.sl)}</td><td colspan="4">đang giữ, tạm tính ${((D.bars.c.at(-1) - S.entry) * S.side / Math.abs(S.entry - S.sl)).toFixed(1).replace('.', ',')}R</td></tr>` : '');
+    if (D.tl) { const czu = x => x ? x.slice(8, 10) + '/' + x.slice(5, 7) + ' ' + x.slice(11, 16) + ' UTC' : '–';
+      TLH4.box($('#tl'), D.tl, { f: f0, cz: czu, track: D.track_from, test: 'BTC 2017-2026 có 141 lệnh, thắng 43%, +0,17R/lệnh (hai nửa +0,19 / +0,15)',
+        riskTxt: `trang tính theo một nửa mức rủi ro lệnh chính (${String(D.risk / 2).replace('.', ',')}%)`,
+        lot: (d, e) => { const q = Math.floor(D.equity * D.risk / 200 / d * 1000) / 1000, fl = Math.floor(D.ftmo.equity * D.ftmo.risk / 200 / d * 100) / 100;
+          return `Khối lượng ${String(q).replace('.', ',')} BTC (vốn ${f0(D.equity)}), FTMO ${fl.toFixed(2).replace('.', ',')} lot.`; } }); }
     // chart
     const B = D.bars, el = $('#ch');
     const ch = LightweightCharts.createChart(el, { layout: { background: { color: '#181a20' }, textColor: '#848e9c' }, grid: { vertLines: { color: '#22262d' }, horzLines: { color: '#22262d' } }, timeScale: { timeVisible: true, borderColor: '#2b3139' }, rightPriceScale: { borderColor: '#2b3139' }, width: el.clientWidth, height: el.clientHeight });
@@ -156,6 +163,7 @@ header .meta{min-width:0;max-width:100%;overflow:hidden}header .meta span{white-
     if (S.side) { line(50, S.side > 0 ? B.l : B.h, S.side > 0 ? Math.min : Math.max, '#f0b90b', 2); cs.createPriceLine({ price: S.sl, color: '#f6465d', lineWidth: 1, lineStyle: 2, title: 'SL' }); }
     const mk = []; for (const t of D.trades.concat(S.side ? [{ side: S.side, t_in: S.t_in.slice(0, 16) }] : [])) {
       const ti = Date.parse(t.t_in.replace(' ', 'T') + 'Z') / 1000 - 4 * 3600; if (ti >= B.t[0]) mk.push({ time: ti, position: t.side > 0 ? 'belowBar' : 'aboveBar', color: t.side > 0 ? '#0ecb81' : '#f6465d', shape: t.side > 0 ? 'arrowUp' : 'arrowDown', text: t.side > 0 ? 'LONG' : 'SHORT' }); }
+    mk.push(...TLH4.draw(ch, cs, D.tl, B));
     cs.setMarkers(mk.sort((a, b) => a.time - b.time));
     new ResizeObserver(() => ch.applyOptions({ width: el.clientWidth })).observe(el);
   }).catch(e => { $('#sig').innerHTML = '<h2>Chưa có dữ liệu</h2><p>' + e + '</p>'; });

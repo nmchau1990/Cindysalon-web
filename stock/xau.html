@@ -37,6 +37,8 @@ header .meta{min-width:0;max-width:100%;overflow:hidden}header .meta span{white-
   </div>
   <div id="sig" class="box sig flat"><h2>Đang tải…</h2></div>
 
+  <div id="tl" class="box" style="display:none;border-left:3px solid #3b82f6"></div>
+
   <div class="box" id="side" style="border-left:3px solid var(--down)">
     <h3 class="sec" style="margin-top:0">Tín hiệu phụ: rủi ro cao (sếp yêu cầu thêm)</h3>
     <p class="note" style="color:var(--text);margin-top:0"><b>Nói thẳng:</b> hai quy tắc dưới đây chỉ có lãi trong giai đoạn gần đây. Bán: từ đỉnh 1/2026 có 32 lệnh, +0,48R/lệnh. Mua: 2020-2026 có +0,22R/lệnh. Nhưng kiểm trên vàng <b>2004-2019 thì cả hai đều ÂM</b> (bán −0,04R, mua −0,16R, âm 12/16 năm). Tức là lãi nhờ vàng đang đi một chiều, không phải nhờ phương pháp. Coi là tín hiệu theo dõi, nếu vào thì lot nhỏ.</p>
@@ -91,6 +93,7 @@ header .meta{min-width:0;max-width:100%;overflow:hidden}header .meta span{white-
   </div>
 </div>
 <script src="vendor/lightweight-charts.standalone.production.js"></script>
+<script src="tl.js"></script>
 <script>
 (() => {
   const $ = s => document.querySelector(s);
@@ -124,6 +127,9 @@ header .meta{min-width:0;max-width:100%;overflow:hidden}header .meta span{white-
         <div class="grid4"><div><span>Giá hiện tại</span>${f1(px)}</div><div><span>EMA50</span>${f1(N.e50)}</div><div><span>EMA200</span>${f1(N.e200)}</div><div><span>MACD / tín hiệu</span>${N.macd > N.sig ? '<b class="up">trên</b>' : '<b class="dn">dưới</b>'}</div></div>`;
     }
 
+    TLH4.box($('#tl'), D.tl, { f: f1, cz, track: D.track_from, test: 'vàng 2004-2026 có 193 lệnh, thắng 43%, +0,21R/lệnh (hai nửa +0,14 / +0,28; mua +0,28R, bán +0,09R)',
+      riskTxt: `trang tính theo một nửa mức rủi ro lệnh chính (${String(D.risk / 2).replace('.', ',')}%)`,
+      lot: d => { const q = Math.floor(D.equity * D.risk / 200 / (d * 100) * 100 + 1e-9) / 100; return `FTMO ${q.toFixed(2).replace('.', ',')} lot XAUUSD.`; } });
     const SD = D.side;
     if (SD) {
       const nm = { buy: 'MUA Fib 38,2', sell: 'BÁN dưới EMA20' }, st = x => x.n ? `${x.n} lệnh, thắng ${x.win}%, ${String(x.avgR).replace('.', ',')}R/lệnh` : 'chưa có lệnh';
@@ -164,6 +170,7 @@ header .meta{min-width:0;max-width:100%;overflow:hidden}header .meta span{white-
     if (S) { cs.createPriceLine({ price: S.sl, color: '#f6465d', lineWidth: 1, lineStyle: 2, title: 'SL' }); cs.createPriceLine({ price: S.tp, color: '#0ecb81', lineWidth: 1, lineStyle: 2, title: 'TP' }); }
     const mk = [];
     for (const t of D.trades.concat(S ? [S] : [])) { const ti = Date.parse(t.t_in.replace(' ', 'T') + 'Z') / 1000; if (B.t.includes(ti)) mk.push({ time: ti, position: 'belowBar', color: '#0ecb81', shape: 'arrowUp', text: 'MUA' }); }
+    mk.push(...TLH4.draw(ch, cs, D.tl, B));
     cs.setMarkers(mk.sort((a, b) => a.time - b.time));
     new ResizeObserver(() => ch.applyOptions({ width: el.clientWidth })).observe(el);
   }).catch(e => { $('#sig').innerHTML = '<h2>Chưa có dữ liệu</h2><p>' + e + '</p>'; });

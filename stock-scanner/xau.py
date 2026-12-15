@@ -13,6 +13,7 @@ import pandas as pd
 import requests
 import notify as notify_mod
 import xau_side
+import tl_h4
 
 SLK, TPK, ATRN, COST = 2.0, 4.0, 14, 0.00012
 OUT = pathlib.Path(__file__).resolve().parent.parent / "stock" / "data" / "xau.json"
@@ -208,6 +209,10 @@ def build(h1, now_utc, old):
                     "e50": np.round(e50, 1).tolist(), "e200": np.round(e200, 1).tolist()}}
     sb, smsg = side_block(h1, now_utc, old.get("side"))
     out["side"] = sb
+    h4s, _ = xau_side.frames(h1, now_utc)
+    tl_lot = lambda dist, est: "FTMO {} lot XAUUSD (rủi ro {}%, một nửa lệnh chính).".format(f2(lots(dist, risk=RISK / 2)[0]), f2(RISK / 2, 1))
+    tlb, tmsg = tl_h4.block(h4s, (old.get("tl") or {}).get("last_bar"), lambda x: f2(x, 1), tl_lot, "VÀNG", 0.4, 0.0, 0.0001)
+    out["tl"] = tlb; smsg += tmsg
     return h4, out, new_ev, smsg
 
 
