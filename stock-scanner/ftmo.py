@@ -7,6 +7,7 @@ import numpy as np
 import pandas as pd
 import requests
 import notify as notify_mod
+import tl_h4
 
 ENTRY, EXIT, ATRN, ATRK, EMAD = 150, 50, 20, 2.0, 100
 # Tín hiệu phụ "MUA muộn" (kiểm định 15/12/2026, /mnt/project-files/btc-h4-vao-muon/BAO_CAO.md): lệnh MUA gốc mở >= 30 nến H4 (5 ngày)
@@ -196,6 +197,14 @@ def main():
             if tin and tin[0] < TRACK_FROM:
                 body += " (Lệnh này mở trước khi sếp theo dõi trên Binance, nếu sếp không có lệnh thì bỏ qua.)"
         notify(title, body, pr)
+    def tl_lot(dist, est):
+        q, rp, _ = lots(est, est - dist, risk=RISK / 2)
+        fl = ftmo_lots(est, est - dist, risk=FTMO_RISK / 2)
+        return (f"Khối lượng {str(q).replace('.', ',')} BTC (rủi ro {str(RISK / 2).replace('.', ',')}%, một nửa lệnh chính), "
+                f"FTMO {str(fl[0]).replace('.', ',')} lot.")
+    tlb, tmsg = tl_h4.block(h4c, (old.get("tl") or {}).get("last_bar"), fmt, tl_lot, "BTC", 0.0, 0.0012, 0.00083)
+    for title, body, pr in tmsg:
+        notify(title, body, pr)
     lot_now = lots(state["entry"], state["sl"]) if state["side"] else None
     tail = h4c.tail(300)
     out = {"generated": dt.datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC"), "last_bar": last_bar,
@@ -208,6 +217,7 @@ def main():
            "bars": {"t": [int(x.timestamp()) for x in tail.index], "o": tail.open.round(1).tolist(), "h": tail.high.round(1).tolist(),
                     "l": tail.low.round(1).tolist(), "c": tail.close.round(1).tolist()}}
     out["track_from"] = str(TRACK_FROM.date())
+    out["tl"] = tlb
     if old.get("last_bar") == last_bar and old.get("state") == json.loads(json.dumps(state, default=float)) and os.environ.get("FTMO_FORCE") != "1":
         print("không có nến mới, không ghi file"); return
     OUT.write_text(json.dumps(out, ensure_ascii=False, default=float), encoding="utf-8")
