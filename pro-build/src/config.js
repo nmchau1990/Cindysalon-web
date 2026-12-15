@@ -1,7 +1,7 @@
 // Cấu hình web thu phí. URL + khóa publishable của Supabase (khóa này được phép công khai).
 window.PRO = {
-  url: 'SUPABASE_URL',
-  key: 'SUPABASE_PUBLISHABLE_KEY',
+  url: 'https://bwzmkotsvojchhcaxzub.supabase.co',
+  key: 'sb_publishable_YHmPvQRyPwEmc0JbgUaZLQ_izZ1tQqO',
   bucket: 'th-data',
   name: 'Tín hiệu Pro',
   // Thông tin chuyển khoản hiện ở trang đăng nhập (sếp sửa tại đây)
