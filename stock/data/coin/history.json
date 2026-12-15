@@ -130,5 +130,18 @@
 "stop": 166.139,
 "target": 117.332,
 "logged": "2026-12-15 01:45"
+},
+{
+"symbol": "COINB",
+"date": "2026-12-14",
+"price": 93.84,
+"action": "THEO DÕI MUA",
+"patterns": [
+"three_outside_up"
+],
+"stop": 80.5069,
+"target": 120.506,
+"logged": "2026-12-15 10:53",
+"now": 0.0
 }
 ]

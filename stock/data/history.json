@@ -9,7 +9,7 @@
 ],
 "stop": 17.7698,
 "target": 25.3605,
-"now": 0.0
+"now": 6.9
 },
 {
 "symbol": "BFC",
@@ -21,7 +21,7 @@
 ],
 "stop": 62.0323,
 "target": 85.6355,
-"now": 0.0
+"now": 2.29
 },
 {
 "symbol": "PET",
@@ -35,7 +35,7 @@
 "stop": 45.6462,
 "target": 60.8077,
 "logged": "2026-12-14 14:14",
-"now": 0.0
+"now": -1.48
 },
 {
 "symbol": "AAS",
@@ -50,7 +50,7 @@
 "stop": 8.44896,
 "target": 15.2021,
 "logged": "2026-12-14 14:14",
-"now": 0.0
+"now": 0.93
 },
 {
 "symbol": "CMG",
@@ -64,7 +64,7 @@
 "stop": 19.8523,
 "target": 28.3953,
 "logged": "2026-12-14 14:14",
-"now": 0.0
+"now": 6.83
 },
 {
 "symbol": "HDB",
@@ -78,7 +78,7 @@
 "stop": 20.0479,
 "target": 22.4543,
 "logged": "2026-12-14 14:14",
-"now": 0.0
+"now": -0.24
 },
 {
 "symbol": "SIP",
@@ -91,7 +91,7 @@
 "stop": 41.1672,
 "target": 45.6155,
 "logged": "2026-12-14 14:14",
-"now": 0.0
+"now": 0.82
 },
 {
 "symbol": "KSV",
@@ -117,7 +117,7 @@
 "stop": 31.082,
 "target": 38.7859,
 "logged": "2026-12-14 14:14",
-"now": 0.0
+"now": -1.04
 },
 {
 "symbol": "LPS",
@@ -132,7 +132,7 @@
 "stop": 14.9052,
 "target": 20.8896,
 "logged": "2026-12-14 14:14",
-"now": 0.0
+"now": -0.89
 },
 {
 "symbol": "TCM",
@@ -145,7 +145,7 @@
 "stop": 12.559,
 "target": 15.6819,
 "logged": "2026-12-14 14:14",
-"now": 0.0
+"now": 5.15
 },
 {
 "symbol": "AAN",
@@ -174,7 +174,7 @@
 "stop": 38.9858,
 "target": 69.6284,
 "logged": "2026-12-14 14:14",
-"now": 0.0
+"now": -6.3
 },
 {
 "symbol": "NTL",
@@ -201,7 +201,7 @@
 "stop": 151.362,
 "target": 183.277,
 "logged": "2026-12-14 16:19",
-"now": 0.0
+"now": -1.54
 },
 {
 "symbol": "L14",
@@ -214,7 +214,7 @@
 "stop": 14.0177,
 "target": 21.7646,
 "logged": "2026-12-14 16:19",
-"now": 0.0
+"now": -4.22
 },
 {
 "symbol": "VIW",
@@ -227,7 +227,7 @@
 "stop": 15.2769,
 "target": 24.0463,
 "logged": "2026-12-14 16:19",
-"now": 0.0
+"now": -7.69
 },
 {
 "symbol": "PGS",
@@ -421,5 +421,45 @@
 "stop": 0.42983,
 "target": 0.0403394,
 "logged": "2026-12-14 16:19"
+},
+{
+"symbol": "BFC",
+"date": "2026-12-15",
+"price": 71.5,
+"action": "MUA KHI ĐIỀU CHỈNH",
+"patterns": [
+"three_outside_up",
+"breakout55",
+"flag_bull"
+],
+"stop": 63.4228,
+"target": 87.6544,
+"logged": "2026-12-15 10:48",
+"now": 0.0
+},
+{
+"symbol": "NLG",
+"date": "2026-12-15",
+"price": 19.05,
+"action": "THEO DÕI BÁN",
+"patterns": [
+"cup_handle_inv"
+],
+"stop": 20.1702,
+"target": 16.8095,
+"logged": "2026-12-15 10:48"
+},
+{
+"symbol": "HEC",
+"date": "2026-12-15",
+"price": 25.1,
+"action": "BÁN / TRÁNH MUA",
+"patterns": [
+"rect_dn",
+"triple_top"
+],
+"stop": 26.1719,
+"target": 22.9562,
+"logged": "2026-12-15 10:48"
 }
 ]
