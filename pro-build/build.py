@@ -7,7 +7,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SRC, OUT, EXTRA = ROOT / 'stock', ROOT / 'pro', Path(__file__).resolve().parent / 'src'
 PAGES = ['index.html', 'loc.html', 'ftmo.html', 'xau.html', 'report.html']
 COPY = ['app.js', 'tl.js', 'style.css']
-HEAD = '<script src="supabase.js"></script>\n<script src="config.js"></script>\n<script src="gate.js"></script>\n</head>'
+HEAD = '<link rel="manifest" href="manifest.json">\n<link rel="apple-touch-icon" href="icon-192.png">\n<script src="supabase.js"></script>\n<script src="config.js"></script>\n<script src="gate.js"></script>\n</head>'
 NTFY_BOX = re.compile(r'\s*<div class="box">\s*<h3[^>]*>Nhận thông báo trên điện thoại</h3>.*?</div>', re.S)
 
 # (file, mẫu, thay bằng, số lần tối thiểu)  -- mẫu là regex
