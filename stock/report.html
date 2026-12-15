@@ -29,7 +29,7 @@ header .meta{min-width:0;max-width:100%;overflow:hidden}header .meta span{white-
 <body>
 <header>
   <div class="brand"><span class="logo">CS</span><div><span>Báo cáo ngày</span><small>Signal terminal · chỉ tham khảo</small></div></div>
-  <div class="mk"><a href="./">Cổ phiếu VN</a><a href="./?m=coin">Coin Binance</a><a href="ftmo.html">BTC H4 Binance</a><a href="ftmo35.html">FTMO 3-5 ngày</a><a href="xau.html">Vàng H4</a><a href="report.html" class="on">Báo cáo ngày</a></div>
+  <div class="mk"><a href="./">Cổ phiếu VN</a><a href="./?m=coin">Coin Binance</a><a href="ftmo.html">BTC H4 Binance</a><a href="xau.html">Vàng H4</a><a href="report.html" class="on">Báo cáo ngày</a></div>
   <div class="meta"><i></i><span id="meta">đang tải…</span></div>
 </header>
 <div class="wrap">
@@ -49,7 +49,7 @@ header .meta{min-width:0;max-width:100%;overflow:hidden}header .meta span{white-
   const tag = (t, c) => `<span class="tag ${c}">${t}</span>`;
   const cls = a => /BÁN|KHÔNG|TRÁNH|SHORT/.test(a) ? 't-sell' : /MUA|LONG/.test(a) ? 't-buy' : 't-wait';
   const rr = L => L && L.stop && L.target && L.entry !== L.stop ? Math.abs((L.target - L.entry) / (L.entry - L.stop)).toFixed(1).replace('.', ',') : '–';
-  Promise.all([J('data/signals.json'), J('data/fundamentals.json'), J('data/ftmo.json'), J('data/ftmo35.json'), J('data/song_dai.json')]).then(async ([S, F, H4, F35, SD]) => {
+  Promise.all([J('data/signals.json'), J('data/fundamentals.json'), J('data/ftmo.json'), J('data/xau.json'), J('data/song_dai.json')]).then(async ([S, F, H4, XA, SD]) => {
     const sum = [];
     const FS0 = (F && F.stocks) || {};
     const M = S.meta, rows = S.rows, by = Object.fromEntries(rows.map(r => [r.symbol, r]));
@@ -107,11 +107,10 @@ header .meta{min-width:0;max-width:100%;overflow:hidden}header .meta span{white-
         <p>Mốc cần canh: LONG khi H4 đóng trên <b>${usd(nx.long)}</b>${nx.trend < 0 ? ' (đang bị chặn bởi xu hướng D1)' : ''}; SHORT mới khi đóng dưới <b>${usd(nx.short)}</b>. Cắt lỗ dự kiến 2×ATR H4 ≈ ${usd(2 * nx.atr)} USD. Không có chốt lời cố định, thoát theo kênh 50 nến.</p>`;
       sum.push(['BTC (H4 Binance)', act, st.side && !old ? usd(st.entry) : `L>${usd(nx.long)} / S<${usd(nx.short)}`, st.side ? usd(st.sl) : '2×ATR', 'thoát kênh 50', '–']);
     }
-    if (F35) {
-      const s5 = F35.state, n5 = F35.next;
-      const act = s5 ? 'LONG (đang giữ)' : 'WAIT';
-      b += `<h3>Hệ FTMO 3-5 ngày</h3><p>${tag(act, cls(act))} ${s5 ? `Mua ${s5.t_in} UTC giá ${usd(s5.entry)}, cắt lỗ ${usd(s5.sl)}, chốt lời ${usd(s5.tp)}, đóng lúc ${s5.due} UTC.` : `Mua khi nến ngày đóng trên ${usd(n5.trigger)} (SMA50 ${usd(n5.sma50)}, SMA200 ${usd(n5.sma200)}, đỉnh 5 ngày ${usd(n5.high5)}). Hiện ${usd(n5.close)}.`}</p>`;
-      sum.push(['BTC (FTMO 3-5 ngày)', act, s5 ? usd(s5.entry) : '> ' + usd(n5.trigger), s5 ? usd(s5.sl) : '1,5×ATR', s5 ? usd(s5.tp) : '3R', '3']);
+    if (XA) {
+      const o = XA.state.open, p = XA.state.pending, n = XA.next, act = o ? 'LONG (đang giữ)' : p ? 'LONG' : 'WAIT';
+      b += `<h3>Vàng H4 (FTMO, theo dõi giấy)</h3><p>${tag(act, cls(act))} ${o ? `Mua ${o.t_in.slice(0, 16)} UTC giá ${usd(o.entry)}, cắt lỗ ${usd(o.sl)}, chốt lời ${usd(o.tp)}.` : p ? `Tín hiệu mua: vào ở giá mở nến ${p.t_entry.slice(0, 16)} UTC, cắt lỗ cách ${usd(p.sl_d)} USD.` : n.trend ? 'Xu hướng tăng, chờ MACD cắt lên.' : `Giá/EMA50 dưới EMA200 (${usd(n.e200)}): đứng ngoài.`} Giá ~${usd(n.close)}.</p>`;
+      sum.push(['Vàng (H4 FTMO)', act, o ? usd(o.entry) : p ? '~' + usd(p.est) : '–', o ? usd(o.sl) : '2×ATR', o ? usd(o.tp) : '4×ATR', '2']);
     }
     b += `<p class="note">Không đưa kịch bản LONG/SHORT trong ngày (15M-1H): đã kiểm 4.032 cách trên dữ liệu phái sinh Binance, không cách nào có lãi sau phí. Funding, OI, ETF chưa có nguồn tự động.</p>`;
     $('#btc').innerHTML += b;
