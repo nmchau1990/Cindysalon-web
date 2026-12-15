@@ -1,4 +1,4 @@
-"""Đẩy dữ liệu stock/data lên kho khóa Supabase (bucket 'data'), đã làm sạch phần riêng.
+"""Đẩy dữ liệu stock/data lên kho khóa Supabase (bucket 'th-data'), đã làm sạch phần riêng.
 Cần env SUPABASE_URL, SUPABASE_SERVICE_KEY. Chỉ tải file đổi so với lần trước (_manifest.json)."""
 import hashlib, json, os, sys
 from concurrent.futures import ThreadPoolExecutor
@@ -8,7 +8,7 @@ import requests
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / 'stock' / 'data'
 URL, KEY = os.environ.get('SUPABASE_URL', '').rstrip('/'), os.environ.get('SUPABASE_SERVICE_KEY', '')
-BUCKET = 'data'
+BUCKET = 'th-data'
 SKIP_DIRS = {'coin'}                    # khách không xem coin Binance
 SKIP_FILES = {'fundamentals.json'}      # danh mục theo dõi riêng
 

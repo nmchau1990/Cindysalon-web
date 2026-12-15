@@ -6,7 +6,7 @@
   const ready = (async () => {
     const { data: { session } } = await sb.auth.getSession();
     if (!session) { go('login.html'); throw new Error('login'); }
-    const { data: me } = await sb.from('profiles').select('paid_until,is_admin').eq('id', session.user.id).single();
+    const { data: me } = await sb.from('th_profiles').select('paid_until,is_admin').eq('id', session.user.id).single();
     const ok = me && (me.is_admin || (me.paid_until && new Date(me.paid_until) > new Date()));
     if (!ok) { go('login.html'); throw new Error('inactive'); }
     window.PRO_ME = Object.assign({ email: session.user.email }, me);

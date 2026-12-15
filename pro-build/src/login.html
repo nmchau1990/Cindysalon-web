@@ -48,7 +48,8 @@
     $('#out').hidden = !!session; $('#in').hidden = !session;
     if (!session) return;
     $('#who').textContent = 'Email: ' + session.user.email;
-    const { data: me } = await sb.from('profiles').select('paid_until,is_admin').eq('id', session.user.id).single();
+    let { data: me } = await sb.from('th_profiles').select('paid_until,is_admin').eq('id', session.user.id).maybeSingle();
+    if (!me) { await sb.from('th_profiles').insert({ id: session.user.id, email: session.user.email }); me = { paid_until: null, is_admin: false }; }
     const pu = me && me.paid_until ? new Date(me.paid_until) : null, ok = me && (me.is_admin || (pu && pu > new Date()));
     $('#st').innerHTML = me && me.is_admin ? '<b class="up">Quản trị</b>' : ok ? `<b class="up">Đang hoạt động</b> đến ${pu.toLocaleDateString('vi-VN')}` : pu ? `<b class="dn">Đã hết hạn</b> ngày ${pu.toLocaleDateString('vi-VN')}` : '<b class="am">Chưa kích hoạt</b>';
     $('#pay').innerHTML = ok ? '' : `<p>${C.pay}</p><p>Liên hệ: ${C.contact}</p>`;
@@ -62,7 +63,7 @@
   $('#su').onclick = async () => {
     const pw = $('#pw').value;
     if (pw.length < 8) return msg('Mật khẩu cần ít nhất 8 ký tự.');
-    const { data, error } = await sb.auth.signUp({ email: $('#em').value.trim(), password: pw, options: { emailRedirectTo: location.href.split('?')[0] } });
+    const { data, error } = await sb.auth.signUp({ email: $('#em').value.trim(), password: pw, options: { data: { app: 'tinhieu' }, emailRedirectTo: location.href.split('?')[0] } });
     if (error) return msg('Không tạo được: ' + error.message);
     if (!data.session) return msg('Đã gửi email xác nhận, mở email và bấm link rồi đăng nhập lại.');
     show();

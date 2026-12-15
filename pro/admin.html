@@ -38,7 +38,7 @@
     }).join('');
   };
   const load = async () => {
-    const { data, error } = await sb.from('profiles').select('*').order('created_at', { ascending: false });
+    const { data, error } = await sb.from('th_profiles').select('*').order('created_at', { ascending: false });
     if (error) { $('#tb').innerHTML = '<tr><td colspan=5>Không có quyền quản trị.</td></tr>'; return; }
     R = data; draw();
   };
@@ -48,12 +48,12 @@
     const r = R.find(x => x.id === b.dataset.id), m = +b.dataset.m, now = new Date();
     let t;
     if (!m) t = now; else { t = r.paid_until && new Date(r.paid_until) > now ? new Date(r.paid_until) : now; t.setMonth(t.getMonth() + m); }
-    const { error } = await sb.from('profiles').update({ paid_until: t.toISOString() }).eq('id', r.id);
+    const { error } = await sb.from('th_profiles').update({ paid_until: t.toISOString() }).eq('id', r.id);
     if (error) alert(error.message); else load();
   };
   $('#tb').onchange = async e => {
     const i = e.target.closest('input[data-n]'); if (!i) return;
-    await sb.from('profiles').update({ note: i.value }).eq('id', i.dataset.n);
+    await sb.from('th_profiles').update({ note: i.value }).eq('id', i.dataset.n);
   };
   load();
 })();
