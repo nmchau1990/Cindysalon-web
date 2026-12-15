@@ -843,6 +843,32 @@ def weekly_downtrend(df: pd.DataFrame, i: int) -> float | None:
     return float(line) if c < line else None
 
 
+def daily_trendline(df: pd.DataFrame, k: int = 5, gap: int = 60, win: int = 40) -> dict | None:
+    """Trendline nhịp chỉnh khung ngày (cách vàng/BTC H4, xau-bot-telegram/trendline-h4/tl2.py): nối 2 đỉnh xoay chiều liền nhau
+    (cao nhất ±5 phiên, đã đủ 5 phiên xác nhận), đỉnh sau thấp hơn, cách <= 60 phiên; theo dõi 40 phiên sau xác nhận,
+    phá = phiên đầu tiên đóng cửa trên đường. Trả về đường gần nhất còn hiệu lực hoặc vừa bị phá (offset tính từ phiên cuối)."""
+    h, c = df.high.values, df.close.values
+    n = len(c)
+    ph = [i for i in range(k, n - k) if h[i] == h[i - k:i + k + 1].max()]
+    for a, b in reversed(list(zip(ph[:-1], ph[1:]))):
+        if b + k + win <= n - 4:
+            break
+        if not h[b] < h[a] or b - a > gap:
+            continue
+        slp = (h[b] - h[a]) / (b - a)
+        line = lambda t: h[a] + slp * (t - a)
+        brk = None
+        for t in range(b + k, min(b + k + win, n)):
+            if c[t] > line(t):
+                brk = t if c[t - 1] <= line(t - 1) else -1
+                break
+        if brk == -1 or (brk is not None and brk < n - 3):
+            continue
+        end = brk if brk is not None else n - 1
+        return {"a": int(n - 1 - a), "va": round(float(h[a]), 3), "e": int(n - 1 - end), "ve": round(float(line(end)), 3), "brk": brk is not None}
+    return None
+
+
 def filter_metrics(df: pd.DataFrame, MT: dict, ctx: dict | None) -> dict:
     """Số liệu cho trang Bộ lọc tự chọn (stock/loc.html): tính sẵn mỗi ngày, lọc ở trình duyệt."""
     c = df.close
@@ -873,7 +899,7 @@ def filter_metrics(df: pd.DataFrame, MT: dict, ctx: dict | None) -> dict:
             "h52": r((1 - px / hi52) * 100), "l52": r((px / lo52 - 1) * 100),
             "rs": r(rs * 100, 0) if rs is not None else None, "mm": mm,
             "sz": r((MT.get("supply") or {}).get("pct"), 0), "dtl": bool(MT.get("dtl")), "oh": r(MT.get("oh"), 0),
-            "chop": bool((MT.get("chop") or (False,))[0]), "bo": bo, "tlb": bool(dtl_brk)}
+            "chop": bool((MT.get("chop") or (False,))[0]), "bo": bo, "tlb": bool(dtl_brk), "tdl": daily_trendline(df)}
 
 
 def buy_blocks(df: pd.DataFrame, i: int) -> list[str]:

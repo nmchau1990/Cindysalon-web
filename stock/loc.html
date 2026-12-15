@@ -87,6 +87,7 @@
     { id: 'oh', g: 'Cản phía trên', n: 'Không có cản cứng ngay trên đầu (< 10% số phiên 90 ngày qua nằm trong khoảng +10%)', t: 'Thuộc bộ lọc loại lệnh thua của app (đã kiểm).', f: r => (r.f.oh || 0) < 10 },
     { id: 'chop', g: 'Cản phía trên', n: 'Không ở vùng tranh chấp (30 phiên lình xình)', t: 'Thuộc bộ lọc loại lệnh thua của app (đã kiểm).', f: r => !r.f.chop },
     { id: 'bo', g: 'Điểm vào', n: 'Vừa vượt đỉnh 55 phiên có khối lượng (3 phiên gần nhất)', t: 'Đã kiểm 12 năm: thắng ~50%, ~+1,6%/lệnh sau phí. Điểm vào chính của app.', f: r => r.f.bo },
+    { id: 'tdb', g: 'Điểm vào', n: 'Vừa phá trendline nhịp chỉnh khung ngày (3 phiên gần nhất)', t: 'Đã kiểm trên cổ phiếu VN: có lãi nhẹ nhưng không hơn vượt đỉnh 55 phiên (2020-6/2026: thắng 48%, +1,2%/lệnh so với 49%, +1,7%), nên không nằm trong bộ lọc của app và không tạo tín hiệu MUA ★. Cách vẽ giống vàng/BTC: nối 2 đỉnh xoay chiều, đỉnh sau thấp hơn.', f: r => !!(r.f.tdl && r.f.tdl.brk) },
     { id: 'tlb', g: 'Điểm vào', n: 'Vừa phá trendline giảm khung tuần (5 phiên gần nhất)', t: 'Đã kiểm: có lãi nhưng không hơn chờ vượt đỉnh.', f: r => r.f.tlb },
     { id: 'val', g: 'Cơ bản', n: 'Định giá không ĐẮT và không phải "bẫy giá rẻ"', fund: true, t: 'Chưa kiểm định (thiếu số liệu lịch sử): chỉ để tham khảo.', f: (r, F) => F && F.val && F.val !== 'ĐẮT' && !F.val.startsWith('BẪY') },
     { id: 'roe', g: 'Cơ bản', n: 'ROE từ', p: [[10, '10%'], [15, '15%'], [20, '20%']], d: 15, fund: true, t: 'Chưa kiểm định: chỉ để tham khảo.', f: (r, F, M, p) => F && F.roe != null && F.roe * 100 >= p },
