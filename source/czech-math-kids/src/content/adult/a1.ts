@@ -450,31 +450,31 @@ const shop = adultLesson({
   mistakes: ['Nam nói „Chtěla bych“ – nam dùng „Chtěl bych“.', 'Hiểu „deka“ là kilo – thực ra 1 deka = 10 g.'],
 }, `
 # words
-chleba | bánh mì (ổ) | 🍞
-rohlík | bánh mì que | 🥖
-mléko | sữa | 🥛
-máslo | bơ | 🧈
-sýr | pho mát | 🧀
-šunka | giăm bông | 🥓
-vejce | trứng | 🥚
-maso | thịt | 🥩
-kuře | gà | 🍗
-ryba | cá | 🐟
-rýže | gạo, cơm | 🍚
-zelenina | rau | 🥦
-ovoce | hoa quả | 🍎
-jablko | táo | 🍏
-brambory | khoai tây | 🥔
-cukr | đường
-sůl | muối | 🧂
-polévka | súp, canh | 🍲
-voda | nước | 💧
-pivo | bia | 🍺
-účet | hóa đơn tính tiền | 🧾
-taška | túi | 🛍️
-sleva | giảm giá | 🏷️
-obchod | cửa hàng | 🏪
-pokladna | quầy thu ngân
+chleba | bánh mì (ổ) | 🍞 | m. · cách 2 chleba · chleby
+rohlík | bánh mì que | 🥖 | m. · rohlíky
+mléko | sữa | 🥛 | s. · không số nhiều
+máslo | bơ | 🧈 | s. · másla
+sýr | pho mát | 🧀 | m. · sýry
+šunka | giăm bông | 🥓 | ž. · šunky · cách 2 sn. šunek
+vejce | trứng | 🥚 | s. · vejce · cách 2 sn. vajec
+maso | thịt | 🥩 | s. · masa
+kuře | gà | 🍗 | s. · cách 2 kuřete · kuřata
+ryba | cá | 🐟 | ž. · ryby
+rýže | gạo, cơm | 🍚 | ž. · không số nhiều
+zelenina | rau | 🥦 | ž. · không số nhiều
+ovoce | hoa quả | 🍎 | s. · không số nhiều
+jablko | táo | 🍏 | s. · jablka · cách 2 sn. jablek
+brambory | khoai tây | 🥔 | số nhiều · số ít brambora (ž.) / brambor (m.)
+cukr | đường | | m. · cách 2 cukru
+sůl | muối | 🧂 | ž. · cách 2 soli
+polévka | súp, canh | 🍲 | ž. · polévky · cách 2 sn. polévek
+voda | nước | 💧 | ž. · vody
+pivo | bia | 🍺 | s. · piva
+účet | hóa đơn tính tiền | 🧾 | m. · cách 2 účtu · účty
+taška | túi | 🛍️ | ž. · tašky · cách 2 sn. tašek
+sleva | giảm giá | 🏷️ | ž. · slevy
+obchod | cửa hàng | 🏪 | m. · obchody
+pokladna | quầy thu ngân | | ž. · pokladny · cách 2 sn. pokladen
 # easy
 Chci pít. Dám si ___. | Tôi muốn uống. Cho tôi ___. | vodu | chleba; sýr | voda → vodu (uống).
 Na snídani jím ___. | Bữa sáng tôi ăn ___. | rohlík s máslem | pivo; polévku z ledničky | Bữa sáng: bánh mì với bơ.
