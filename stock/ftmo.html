@@ -34,6 +34,7 @@ header .meta{min-width:0;max-width:100%;overflow:hidden}header .meta span{white-
 </header>
 <div class="wrap">
   <div id="sig" class="box sig flat"><h2>Đang tải…</h2></div>
+  <div id="late" class="box" style="display:none"></div>
 
   <div class="box">
     <h3 class="sec" style="margin-top:0">Đặt bao nhiêu BTC (Binance Futures BTCUSDT)</h3>
@@ -65,13 +66,15 @@ header .meta{min-width:0;max-width:100%;overflow:hidden}header .meta span{white-
       <li><b>Vào LONG</b> khi nến H4 đóng cửa trên đỉnh cao nhất của 150 nến trước đó VÀ nến D1 gần nhất đóng cửa trên EMA100 (D1). <b>Vào SHORT</b> ngược lại. Mỗi lúc chỉ 1 lệnh.</li>
       <li><b>Cắt lỗ</b> = giá vào ± 2 × ATR(20) của H4, đặt ngay trên Binance (Stop Market). <b>Không đặt chốt lời.</b></li>
       <li><b>Thoát</b> khi nến H4 đóng cửa dưới đáy 50 nến (lệnh LONG) hoặc trên đỉnh 50 nến (lệnh SHORT). Binance không tự làm việc này, sếp đóng tay khi có thông báo.</li>
-            <li>Giá lấy từ Binance spot BTCUSDT, lệch vài USD so với hợp đồng perp. Sếp tự xem tín hiệu và quyết định có vào hay không.</li><li>Kiểm định 2020-2026: thắng khoảng 32% số lệnh nhưng lệnh thắng lớn, trung bình +1,5R/lệnh (chưa trừ phí, funding). Hay thua liên tiếp vài lệnh, phải giữ kỷ luật rủi ro.</li>
+            <li>Giá lấy từ Binance spot BTCUSDT, lệch vài USD so với hợp đồng perp. Sếp tự xem tín hiệu và quyết định có vào hay không.</li><li><b>Tín hiệu phụ MUA MUỘN</b> (chỉ chiều mua): khi lệnh LONG gốc đã mở ít nhất 5 ngày (30 nến H4) và đang lãi từ 3R, giá lùi xuống dưới EMA20 H4 rồi nến H4 đóng lại trên EMA20 thì mua thêm tại giá đóng, cắt lỗ 2 × ATR(20) H4, thoát cùng lúc lệnh gốc. Kiểm định 2017-2026 sau phí và funding: 23 lệnh, thắng 48%, +2,1R/lệnh; mẫu nhỏ, kỳ vọng thật chỉ khoảng +0,5 đến +1R, có thể thua 5-10 lệnh liền, khoảng 2-3 lệnh/năm. BÁN muộn đã kiểm là lỗ nên không có.</li><li>Kiểm định 2020-2026: thắng khoảng 32% số lệnh nhưng lệnh thắng lớn, trung bình +1,5R/lệnh (chưa trừ phí, funding). Hay thua liên tiếp vài lệnh, phải giữ kỷ luật rủi ro.</li>
     </ol>
   </div>
 
   <div>
     <h3 class="sec">Các lệnh gần đây theo quy tắc</h3>
     <div class="tscroll"><table><thead><tr><th>Chiều</th><th>Vào (UTC)</th><th>Giá vào</th><th>SL</th><th>Ra</th><th>Giá ra</th><th>Lý do</th><th>R</th></tr></thead><tbody id="tr"></tbody></table></div>
+    <h3 class="sec">Lệnh MUA MUỘN gần đây (tín hiệu phụ)</h3>
+    <div class="tscroll"><table><thead><tr><th>Vào (UTC)</th><th>Giá vào</th><th>SL</th><th>Ra</th><th>Giá ra</th><th>Lý do</th><th>R</th></tr></thead><tbody id="trl"></tbody></table></div>
     <p class="note">R = lãi/lỗ chia cho khoảng cắt lỗ ban đầu (1R = mất đúng số tiền định mạo hiểm), chưa trừ phí và funding.</p>
   </div></details>
 
@@ -104,6 +107,19 @@ header .meta{min-width:0;max-width:100%;overflow:hidden}header .meta span{white-
         <p style="margin:0">${tr}. LONG khi nến H4 đóng trên <b>${f0(N.long)}</b>${N.trend < 0 ? ' (hiện bị chặn vì D1 dưới EMA100)' : ''}. SHORT khi nến H4 đóng dưới <b>${f0(N.short)}</b>${N.trend > 0 ? ' (hiện bị chặn vì D1 trên EMA100)' : ''}.</p>
         <div class="grid4"><div><span>Giá hiện tại</span>${f0(D.bars.c.at(-1))}</div><div><span>Kích hoạt LONG</span>${f0(N.long)}</div><div><span>Kích hoạt SHORT</span>${f0(N.short)}</div><div><span>Cắt lỗ dự kiến (2×ATR)</span>${f0(2 * N.atr)}</div></div>`;
     }
+    // tín hiệu phụ: MUA MUỘN
+    const LT = S.late, lb = $('#late');
+    if (LT) {
+      lb.style.display = ''; lb.className = 'box sig long';
+      lb.innerHTML = `<h3 class="sec up" style="margin-top:0">TÍN HIỆU PHỤ: ĐANG CÓ LỆNH MUA MUỘN</h3><p style="margin:0">Vào ${LT.t_in.slice(0, 16)} UTC giá ${f0(LT.entry)}, cắt lỗ ${f0(LT.sl)} (2 ATR). Thoát cùng lúc với lệnh LONG gốc (H4 đóng dưới ${f0(S.exit_level)}). Tạm tính ${((D.bars.c.at(-1) - LT.entry) / (LT.entry - LT.sl)).toFixed(1).replace('.', ',')}R.</p>
+        <p class="note">Tín hiệu phụ, mẫu kiểm định nhỏ (23 lệnh). Khối lượng tính như lệnh thường với khoảng cắt lỗ ${f0(LT.entry - LT.sl)} USD.</p>`;
+    } else if (S.side > 0) {
+      lb.style.display = '';
+      lb.innerHTML = N.late_ready
+        ? `<h3 class="sec" style="margin-top:0;color:var(--amber)">TÍN HIỆU PHỤ: CHỜ MUA MUỘN</h3><p style="margin:0">Lệnh gốc đang lãi ${(N.base_r || 0).toFixed(1).replace('.', ',')}R, đủ điều kiện vào muộn. Chờ giá đóng H4 dưới EMA20 (hiện ${f0(N.e20)}) rồi đóng lại trên: app sẽ báo điện thoại.</p>`
+        : `<h3 class="sec" style="margin-top:0">TÍN HIỆU PHỤ: MUA MUỘN</h3><p style="margin:0">Chưa đủ điều kiện: lệnh LONG gốc cần mở ít nhất 5 ngày và lãi từ 3R (hiện ${(N.base_r || 0).toFixed(1).replace('.', ',')}R).</p>`;
+    }
+    $('#trl').innerHTML = (D.late_trades || []).slice().reverse().map(t => `<tr><td>${t.t_in}</td><td>${f0(t.entry)}</td><td>${f0(t.sl)}</td><td>${t.t_out}</td><td>${f0(t.exit)}</td><td>${t.why}</td><td class="${t.R > 0 ? 'up' : 'dn'}">${t.R.toFixed(2).replace('.', ',')}</td></tr>`).join('') || '<tr><td colspan="7" class="note">Chưa có lệnh trong dữ liệu đang hiển thị.</td></tr>';
     // máy tính khối lượng Binance
     $('#eq').value = store('bn_eq') || D.equity; $('#rk').value = store('bn_rk') || D.risk; $('#lv').value = store('bn_lv') || D.lev || 3;
     $('#px').value = Math.round(S.side ? S.entry : D.bars.c.at(-1));
