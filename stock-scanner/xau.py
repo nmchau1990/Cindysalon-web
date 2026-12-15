@@ -12,6 +12,7 @@ import numpy as np
 import pandas as pd
 import requests
 import notify as notify_mod
+import xau_side
 
 SLK, TPK, ATRN, COST = 2.0, 4.0, 14, 0.00012
 OUT = pathlib.Path(__file__).resolve().parent.parent / "stock" / "data" / "xau.json"
@@ -141,6 +142,51 @@ def stats(tr):
     return dict(n=len(R), win=round(float((R > 0).mean()) * 100, 0), avgR=round(float(R.mean()), 2), sumR=round(float(R.sum()), 1))
 
 
+NAMES = {1: "MUA Fib 38,2", -1: "BÁN dưới EMA20"}
+
+
+def side_block(h1, now_utc, old_side):
+    """Hai quy tắc phụ (rủi ro cao). Trả về (dict cho JSON, danh sách (title, body, prio) cần báo)."""
+    h4s, d1 = xau_side.frames(h1, now_utc)
+    out, msgs = {"last_bar": str(h4s.index[-1])}, []
+    prev = (old_side or {}).get("last_bar")
+    for side, key in ((1, "buy"), (-1, "sell")):
+        tr, ev, op, pen = xau_side.run(h4s, d1, side)
+        def st(x):
+            if not x: return dict(n=0)
+            R = np.array([t["R"] for t in x]); return dict(n=len(R), win=round(float((R > 0).mean()) * 100), avgR=round(float(R.mean()), 2))
+        out[key] = {"open": op, "pending": pen, "lot_pending": lots(pen["sl_d"]) if pen else None,
+                    "stats_2026": st([t for t in tr if t["t_in"] >= pd.Timestamp("2026-01-01")]),
+                    "stats_2025": st([t for t in tr if pd.Timestamp("2025-01-01") <= t["t_in"] < pd.Timestamp("2026-01-01")]),
+                    "trades": [dict(t_in=str(t["t_in"])[:16], entry=round(t["entry"], 1), sl=round(t["sl"], 1), tp=round(t["tp"], 1), t_out=str(t["t_out"])[:16],
+                                    exit=round(t["exit"], 1), why=t["why"], R=round(t["R"], 2)) for t in tr[-25:]]}
+        nm = NAMES[side]
+        for e in ev:
+            if not prev or str(h4s.index[e["i"]]) <= prev: continue
+            t = (h4s.index[e["i"]] + pd.Timedelta(hours=4)).strftime("%d/%m %H:%M")
+            if e["kind"] == "signal":
+                q, usd = lots(e["sl_d"])
+                msgs.append((f"BÁN VÀNG (tín hiệu phụ, rủi ro cao)", f"Nến H4 đóng {t} UTC dưới EMA20 trong xu hướng giảm, giá ~{f2(e['est'], 1)}. Bán ở giá mở nến kế. "
+                             f"Cắt lỗ = giá khớp + {f2(e['sl_d'], 1)} USD, chốt lời = giá khớp - {f2(e['sl_d'], 1)} USD (1R), tối đa 10 ngày. FTMO {f2(q)} lot (~{f2(usd, 0)} USD). "
+                             f"Chỉ có lãi 2025-2026, 2004-2019 âm.", "high"))
+            elif e["kind"] == "fill":
+                msgs.append((f"Lệnh chờ MUA VÀNG Fib 38,2 đã khớp", f"Khớp ~{f2(e['price'], 1)} trong nến {t} UTC. Cắt lỗ {f2(e['sl'], 1)}, chốt lời {f2(e['tp'], 1)} (theo PAXG, chỉnh theo khoảng cách), tối đa 10 ngày.", "high"))
+            else:
+                why = {"SL": "chạm cắt lỗ", "TP": "chạm chốt lời", "hết 10 ngày": "hết 10 ngày, đóng theo giá"}[e["kind"]]
+                msgs.append((f"VÀNG {nm}: {why}", f"Lệnh vào {f2(e['entry'], 1)} {why} {f2(e['price'], 1)} (nến {t} UTC).", "default"))
+        if side == 1 and prev:   # lệnh chờ mua: báo khi mới đặt / đổi mức / hủy
+            po = ((old_side or {}).get(key) or {}).get("pending")
+            if pen and (not po or abs((po.get("level") or 0) - pen["level"]) > 0.5):
+                q, usd = lots(pen["sl_d"])
+                msgs.append(("Đặt lệnh chờ MUA VÀNG Fib 38,2 (tín hiệu phụ, rủi ro cao)",
+                             f"Sóng tăng {f2(pen['base'], 1)} -> {f2(pen['peak'], 1)}. Lệnh chờ mua ở ~{f2(pen['level'], 1)} (PAXG; trên XAUUSD lấy đỉnh/đáy sóng của sàn), "
+                             f"cắt lỗ dưới {f2(pen['sl_d'], 1)} USD, chốt lời trên {f2(pen['sl_d'], 1)} USD (1R). FTMO {f2(q)} lot (~{f2(usd, 0)} USD). "
+                             f"Hủy nếu giá vượt đỉnh {f2(pen['peak'], 1)} hoặc thủng {f2(pen['base'], 1)}. Chỉ có lãi 2020-2026, 2004-2019 âm.", "high"))
+            elif po and not pen and not any(e["kind"] == "fill" and str(h4s.index[e["i"]]) > prev for e in ev):
+                msgs.append(("Hủy lệnh chờ MUA VÀNG Fib 38,2", "Sóng tăng đã hết hiệu lực (vượt đỉnh, thủng đáy sóng hoặc quá 40 nến) mà chưa khớp. Xoá lệnh chờ trên MT5.", "default"))
+    return out, msgs
+
+
 def build(h1, now_utc, old):
     h4 = to_h4(h1, now_utc)
     trades, events, state, nxt = simulate(h4)
@@ -160,19 +206,23 @@ def build(h1, now_utc, old):
            "bars": {"t": [int(x.timestamp()) for x in tail.index], "o": tail.open.round(1).tolist(), "h": tail.high.round(1).tolist(),
                     "l": tail.low.round(1).tolist(), "c": tail.close.round(1).tolist(),
                     "e50": np.round(e50, 1).tolist(), "e200": np.round(e200, 1).tolist()}}
-    return h4, out, new_ev
+    sb, smsg = side_block(h1, now_utc, old.get("side"))
+    out["side"] = sb
+    return h4, out, new_ev, smsg
 
 
 def main():
     old = json.loads(OUT.read_text()) if OUT.exists() else {}
     now_utc = pd.Timestamp.now(tz="UTC").tz_localize(None)
-    h4, out, new_ev = build(fetch_h1(), now_utc, old)
+    h4, out, new_ev, smsg = build(fetch_h1(), now_utc, old)
     if os.environ.get("NTFY_TEST") == "1":
         notify("Thử thông báo Vàng H4", f"Kênh hoạt động. {'Đang có lệnh mua' if out['state']['open'] else 'Không có lệnh'}.")
     for e in new_ev:
         title, body, pr = message(e, h4)
         notify(title, body, pr)
-    if old.get("last_bar") == out["last_bar"] and os.environ.get("FTMO_FORCE") != "1":
+    for title, body, pr in smsg:
+        notify(title, body, pr)
+    if old.get("last_bar") == out["last_bar"] and (old.get("side") or {}).get("last_bar") == out["side"]["last_bar"] and os.environ.get("FTMO_FORCE") != "1":
         print("không có nến mới, không ghi file"); return
     OUT.write_text(json.dumps(out, ensure_ascii=False, default=float), encoding="utf-8")
     print("last bar", out["last_bar"], "new events", len(new_ev), "state", out["state"])
