@@ -36,7 +36,7 @@
 "stop": 0.0931016,
 "target": 0.300487,
 "logged": "2026-12-14 14:15",
-"now": 0.0
+"now": 1.15
 },
 {
 "symbol": "PORTO",
@@ -50,7 +50,7 @@
 "stop": 0.181362,
 "target": 0.579275,
 "logged": "2026-12-14 14:15",
-"now": 0.0
+"now": -2.87
 },
 {
 "symbol": "MUB",
@@ -63,7 +63,7 @@
 "stop": 637.061,
 "target": 1025.56,
 "logged": "2026-12-14 14:15",
-"now": 0.0
+"now": -1.66
 },
 {
 "symbol": "SKY",
@@ -76,7 +76,7 @@
 "stop": 0.0361513,
 "target": 0.0587373,
 "logged": "2026-12-14 14:15",
-"now": 0.0
+"now": -3.66
 },
 {
 "symbol": "SAPIEN",
@@ -89,7 +89,7 @@
 "stop": 0.0225331,
 "target": 0.0619739,
 "logged": "2026-12-14 14:15",
-"now": 0.0
+"now": 8.18
 },
 {
 "symbol": "AVGOB",
@@ -102,6 +102,33 @@
 "stop": 304.09,
 "target": 454.031,
 "logged": "2026-12-14 16:20",
+"now": -0.69
+},
+{
+"symbol": "EDEN",
+"date": "2026-12-14",
+"price": 0.16001,
+"action": "MUA KHI ĐIỀU CHỈNH",
+"patterns": [
+"breakout55",
+"shooting_star"
+],
+"stop": 0.0732229,
+"target": 0.333584,
+"logged": "2026-12-15 01:45",
 "now": 0.0
+},
+{
+"symbol": "MRVLB",
+"date": "2026-12-14",
+"price": 149.87,
+"action": "BÁN KHỐNG",
+"patterns": [
+"shooting_star",
+"tri_dn"
+],
+"stop": 166.139,
+"target": 117.332,
+"logged": "2026-12-15 01:45"
 }
 ]
