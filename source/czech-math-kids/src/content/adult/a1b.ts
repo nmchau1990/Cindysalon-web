@@ -125,31 +125,31 @@ const clothes = adultLesson({
   tip: 'Buổi sáng khi mặc đồ, nói thầm: „Dnes mám na sobě…“. Rất nhanh nhớ từ.',
 }, `
 # words
-tričko | áo phông | 👕
-košile | áo sơ mi | 👔
-svetr | áo len | 🧶
-bunda | áo khoác | 🧥
-kabát | áo măng tô
-kalhoty | quần dài | 👖
-sukně | chân váy
-šaty | váy liền | 👗
-boty | giày | 👟
-ponožky | tất | 🧦
-čepice | mũ len
-rukavice | găng tay | 🧤
-šála | khăn quàng | 🧣
-deštník | ô (dù) | ☂️
-černý | màu đen | ⚫
-bílý | màu trắng | ⚪
-červený | màu đỏ | 🔴
-modrý | xanh dương | 🔵
-zelený | xanh lá | 🟢
-žlutý | màu vàng | 🟡
-hnědý | màu nâu | 🟤
-šedý | màu xám
-růžový | màu hồng
-velikost | cỡ
-vyzkoušet | thử (đồ)
+tričko | áo phông | 👕 | s. · trička · cách 2 sn. triček
+košile | áo sơ mi | 👔 | ž. · košile
+svetr | áo len | 🧶 | m. · svetry
+bunda | áo khoác | 🧥 | ž. · bundy
+kabát | áo măng tô | | m. · kabáty
+kalhoty | quần dài | 👖 | ž. · chỉ có số nhiều · cách 2 kalhot
+sukně | chân váy | | ž. · sukně
+šaty | váy liền | 👗 | m. · chỉ có số nhiều · cách 2 šatů
+boty | giày | 👟 | ž. số nhiều · số ít bota
+ponožky | tất | 🧦 | ž. số nhiều · số ít ponožka
+čepice | mũ len | | ž. · čepice
+rukavice | găng tay | 🧤 | ž. · rukavice
+šála | khăn quàng | 🧣 | ž. · šály
+deštník | ô (dù) | ☂️ | m. · deštníky
+černý | màu đen | ⚫ | tính từ · černá · černé
+bílý | màu trắng | ⚪ | tính từ · bílá · bílé
+červený | màu đỏ | 🔴 | tính từ · červená · červené
+modrý | xanh dương | 🔵 | tính từ · modrá · modré
+zelený | xanh lá | 🟢 | tính từ · zelená · zelené
+žlutý | màu vàng | 🟡 | tính từ · žlutá · žluté
+hnědý | màu nâu | 🟤 | tính từ · hnědá · hnědé
+šedý | màu xám | | tính từ · šedá · šedé
+růžový | màu hồng | | tính từ · růžová · růžové
+velikost | cỡ | | ž. · velikosti
+vyzkoušet | thử (đồ) | | dok. · vyzkouším · nedok. zkoušet
 # easy
 Na nohy si dáme ___. | Đi vào chân là ___. | boty | rukavice; čepice | boty = giày.
 Na ruce v zimě nosíme ___. | Mùa đông đeo vào tay ___. | rukavice | ponožky; šálu | rukavice.
