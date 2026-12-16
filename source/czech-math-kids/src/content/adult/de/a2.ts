@@ -359,26 +359,26 @@ const arzt = adultLesson({
   mistakes: ['„Ich bin Kopfschmerzen“ → đúng: „Ich habe Kopfschmerzen“.', '„Ich bin schlecht“ (= tôi là người xấu!) → đúng: „Mir ist schlecht“.', '„Mein Rücken tut wehen“ → đúng: „tut weh“.'],
 }, `
 # words
-der Arzt | bác sĩ (nam) | 👨‍⚕️
-die Ärztin | bác sĩ (nữ) | 👩‍⚕️
-der Kopf | đầu
-der Hals | cổ họng / cổ
-der Bauch | bụng
-der Rücken | lưng
-das Fieber | sốt | 🌡️
-der Husten | ho
-der Schnupfen | sổ mũi | 🤧
-die Schmerzen | cơn đau
-die Tablette | viên thuốc | 💊
-das Rezept | đơn thuốc | 📄
-die Apotheke (Arzt) | hiệu thuốc (khi đi khám)
-krank | ốm
-gesund | khỏe mạnh | 💪
-das Krankenhaus | bệnh viện | 🏥
-der Notruf | gọi cấp cứu | 🚑
-die e-card | thẻ bảo hiểm (Áo) | 💳
-die Krankmeldung | giấy nghỉ ốm
-die Praxis | phòng khám
+der Arzt | bác sĩ (nam) | 👨‍⚕️ | die Ärzte
+die Ärztin | bác sĩ (nữ) | 👩‍⚕️ | die Ärztinnen
+der Kopf | đầu | | die Köpfe
+der Hals | cổ họng / cổ | | die Hälse
+der Bauch | bụng | | die Bäuche
+der Rücken | lưng | | die Rücken
+das Fieber | sốt | 🌡️ | không có số nhiều
+der Husten | ho | | không có số nhiều
+der Schnupfen | sổ mũi | 🤧 | thường không dùng số nhiều
+die Schmerzen | cơn đau | | số nhiều của der Schmerz
+die Tablette | viên thuốc | 💊 | die Tabletten
+das Rezept | đơn thuốc | 📄 | die Rezepte
+die Apotheke (Arzt) | hiệu thuốc (khi đi khám) | | die Apotheken
+krank | ốm | | kränker · am kränksten
+gesund | khỏe mạnh | 💪 | gesünder · am gesündesten
+das Krankenhaus | bệnh viện | 🏥 | die Krankenhäuser · 🇦🇹 das Spital, die Spitäler
+der Notruf | gọi cấp cứu | 🚑 | die Notrufe · 🇦🇹 144 (Rettung), 112 (cả châu Âu)
+die e-card | thẻ bảo hiểm (Áo) | 💳 | die e-cards · 🇩🇪 die Gesundheitskarte
+die Krankmeldung | giấy nghỉ ốm | | die Krankmeldungen
+die Praxis | phòng khám | | die Praxen · 🇦🇹 die Ordination, die Ordinationen
 
 # easy
 Ich habe ___ . Mein Kopf tut weh. | Tôi đau đầu. | Kopfschmerzen | Bauchschmerzen; Husten | Kopf + Schmerzen.
