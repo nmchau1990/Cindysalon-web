@@ -473,26 +473,26 @@ const arbeit = adultLesson({
   mistakes: ['„…, weil ich habe keine Zeit“ → đúng: „…, weil ich keine Zeit habe“.', '„Ich denke, dass sie kommt morgen“ → đúng: „… dass sie morgen kommt“.'],
 }, `
 # words
-der Beruf | nghề nghiệp
-der Kunde (Arbeit) | khách hàng (ở chỗ làm)
-der Kollege | đồng nghiệp | 🤝
-der Chef | sếp | 👔
-das Gehalt | lương | 💶
-der Haarschnitt | kiểu / lần cắt tóc | 💇
-färben | nhuộm | 🎨
-waschen | gội / giặt | 🧴
-föhnen | sấy tóc
-die Nägel | móng tay | 💅
-die Massage | mát-xa | 💆
-das Handtuch | khăn tắm | 🧺
-der Spiegel | gương | 🪞
+der Beruf | nghề nghiệp | | die Berufe
+der Kunde (Arbeit) | khách hàng (ở chỗ làm) | | die Kunden · nữ: die Kundin, die Kundinnen
+der Kollege | đồng nghiệp | 🤝 | die Kollegen · nữ: die Kollegin, die Kolleginnen
+der Chef | sếp | 👔 | die Chefs · nữ: die Chefin, die Chefinnen
+das Gehalt | lương | 💶 | die Gehälter
+der Haarschnitt | kiểu / lần cắt tóc | 💇 | die Haarschnitte
+färben | nhuộm | 🎨 | er färbt · hat gefärbt
+waschen | gội / giặt | 🧴 | er wäscht · hat gewaschen
+föhnen | sấy tóc | | er föhnt · hat geföhnt
+die Nägel | móng tay | 💅 | số nhiều của der Nagel
+die Massage | mát-xa | 💆 | die Massagen
+das Handtuch | khăn tắm | 🧺 | die Handtücher
+der Spiegel | gương | 🪞 | die Spiegel
 viel zu tun | rất bận
-die Spitzen | phần ngọn tóc
-die Strähnen | highlight / sợi nhuộm
+die Spitzen | phần ngọn tóc | | số nhiều của die Spitze
+die Strähnen | highlight / sợi nhuộm | | số nhiều của die Strähne
 weil | vì (động từ cuối)
 dass | rằng
-das Trinkgeld | tiền boa | 💰
-angenehm | dễ chịu
+das Trinkgeld | tiền boa | 💰 | die Trinkgelder
+angenehm | dễ chịu | | angenehmer · am angenehmsten
 
 # easy
 Nehmen Sie bitte ___ . | Mời ngồi. | Platz | Stuhl; Sitz | Platz nehmen.
