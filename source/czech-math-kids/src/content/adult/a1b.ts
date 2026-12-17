@@ -226,29 +226,29 @@ const weather = adultLesson({
   tip: 'Mỗi sáng xem dự báo thời tiết bằng tiếng Séc (ứng dụng ČHMÚ, iRozhlas) và nói 1 câu về thời tiết hôm nay.',
 }, `
 # words
-počasí | thời tiết | 🌤️
-slunce | mặt trời | ☀️
-déšť | mưa | 🌧️
-sníh | tuyết | ❄️
-vítr | gió | 💨
-mrak | mây | ☁️
-bouřka | dông bão | ⛈️
-mlha | sương mù | 🌫️
-led | băng | 🧊
-teplo | ấm
-horko | nóng
+počasí | thời tiết | 🌤️ | s. · không số nhiều
+slunce | mặt trời | ☀️ | s. · cách 2 slunce
+déšť | mưa | 🌧️ | m. · cách 2 deště · deště
+sníh | tuyết | ❄️ | m. · cách 2 sněhu
+vítr | gió | 💨 | m. · cách 2 větru · větry
+mrak | mây | ☁️ | m. · mraky
+bouřka | dông bão | ⛈️ | ž. · bouřky · cách 2 sn. bouřek
+mlha | sương mù | 🌫️ | ž. · mlhy
+led | băng | 🧊 | m. · cách 2 ledu · ledy
+teplo | ấm | | s. · cách 2 tepla · không số nhiều
+horko | nóng | | s. · cách 2 horka
 chladno | se lạnh, mát
-zima | lạnh / mùa đông
-jaro | mùa xuân | 🌸
-léto | mùa hè | 🏖️
-podzim | mùa thu | 🍂
-stupeň | độ (nhiệt)
-předpověď | dự báo
-pršet | mưa (động từ)
-sněžit | tuyết rơi
-foukat | thổi
-svítit | chiếu sáng
-deštník | cái ô
+zima | lạnh / mùa đông | | ž. · zimy
+jaro | mùa xuân | 🌸 | s. · jara
+léto | mùa hè | 🏖️ | s. · léta
+podzim | mùa thu | 🍂 | m. · cách 2 podzimu · podzimy
+stupeň | độ (nhiệt) | | m. · cách 2 stupně · stupně
+předpověď | dự báo | | ž. · předpovědi
+pršet | mưa (động từ) | | nedok. · prší (chỉ ngôi 3)
+sněžit | tuyết rơi | | nedok. · sněží (chỉ ngôi 3)
+foukat | thổi | | nedok. · fouká (vítr) · dok. fouknout
+svítit | chiếu sáng | | nedok. · svítím
+deštník | cái ô | | m. · deštníky
 # easy
 Venku padá voda z nebe. ___. | Nước rơi từ trời xuống. ___. | Prší. | Sněží.; Fouká. | pršet = mưa.
 Venku padá sníh. ___. | Tuyết rơi. ___. | Sněží. | Prší.; Svítí. | sněžit.
