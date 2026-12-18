@@ -532,31 +532,31 @@ const home = adultLesson({
   mistakes: ['Nghĩ „2+kk“ là 2 phòng + 2 bếp – thực ra „kk“ = kuchyňský kout (góc bếp).'],
 }, `
 # words
-byt | căn hộ | 🏢
-dům | ngôi nhà | 🏠
-pokoj | phòng | 🚪
-kuchyně | nhà bếp | 🍳
-koupelna | phòng tắm | 🛁
-záchod | nhà vệ sinh | 🚽
-ložnice | phòng ngủ | 🛏️
-obývák | phòng khách | 🛋️
-balkon | ban công
-patro | tầng
-výtah | thang máy | 🛗
-schody | cầu thang | 🪜
-klíč | chìa khóa | 🔑
-okno | cửa sổ | 🪟
-dveře | cửa ra vào | 🚪
-stůl | cái bàn
-židle | cái ghế | 🪑
-postel | giường | 🛏️
-skříň | tủ quần áo
-lednička | tủ lạnh | 🧊
-pračka | máy giặt | 🧺
-topení | sưởi | ♨️
-lampa | đèn | 💡
-nájem | tiền thuê nhà | 🧾
-soused | hàng xóm
+byt | căn hộ | 🏢 | m. · cách 2 bytu · byty
+dům | ngôi nhà | 🏠 | m. · cách 2 domu · domy
+pokoj | phòng | 🚪 | m. · cách 2 pokoje · pokoje
+kuchyně | nhà bếp | 🍳 | ž. · kuchyně · cách 2 sn. kuchyní
+koupelna | phòng tắm | 🛁 | ž. · koupelny
+záchod | nhà vệ sinh | 🚽 | m. · cách 2 záchodu · záchody
+ložnice | phòng ngủ | 🛏️ | ž. · ložnice
+obývák | phòng khách | 🛋️ | m. · cách 2 obýváku · obýváky
+balkon | ban công | | m. · cách 2 balkonu · balkony
+patro | tầng | | s. · patra
+výtah | thang máy | 🛗 | m. · cách 2 výtahu · výtahy
+schody | cầu thang | 🪜 | số nhiều · cách 2 schodů
+klíč | chìa khóa | 🔑 | m. · cách 2 klíče · klíče
+okno | cửa sổ | 🪟 | s. · okna · cách 2 sn. oken
+dveře | cửa ra vào | 🚪 | chỉ số nhiều (ž.) · cách 2 dveří
+stůl | cái bàn | | m. · cách 2 stolu · stoly
+židle | cái ghế | 🪑 | ž. · židle · cách 2 sn. židlí
+postel | giường | 🛏️ | ž. · postele
+skříň | tủ quần áo | | ž. · skříně
+lednička | tủ lạnh | 🧊 | ž. · ledničky
+pračka | máy giặt | 🧺 | ž. · pračky
+topení | sưởi | ♨️ | s. · không số nhiều
+lampa | đèn | 💡 | ž. · lampy
+nájem | tiền thuê nhà | 🧾 | m. · cách 2 nájmu
+soused | hàng xóm | | m. · sousedé · cũng nói: sousedka (nữ)
 # easy
 Spím v ___. | Tôi ngủ trong ___. | ložnici | kuchyni; koupelně | ložnice = phòng ngủ.
 Vařím v ___. | Tôi nấu ăn trong ___. | kuchyni | koupelně; předsíni | kuchyně = bếp.
