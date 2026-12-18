@@ -585,25 +585,25 @@ const unterwegs = adultLesson({
   mistakes: ['„mit Bus“ → đúng: „mit dem Bus“.', '„Ich fahre in Wien“ → đúng: „Ich fahre nach Wien“.', '„Ich gehe in der Stadt“ (đi vào) → đúng: „in die Stadt“.'],
 }, `
 # words
-der Zug | tàu hỏa | 🚆
-die Haltestelle | trạm dừng | 🚏
-das Gleis | đường ray / sân ga
-die Fahrkarte | vé | 🎫
+der Zug | tàu hỏa | 🚆 | die Züge
+die Haltestelle | trạm dừng | 🚏 | die Haltestellen
+das Gleis | đường ray / sân ga | | die Gleise
+die Fahrkarte | vé | 🎫 | die Fahrkarten
 einfach | một chiều / đơn giản
 hin und zurück | khứ hồi
-der Fahrplan | lịch chạy | 🗓️
-die Verspätung (Zug) | tàu trễ
-der Flughafen | sân bay | 🛫
-der Flug | chuyến bay
-das Gepäck | hành lý | 🧳
-der Reisepass | hộ chiếu | 🛂
-das Hotel | khách sạn | 🏨
-das Doppelzimmer | phòng đôi
-der Schlüssel | chìa khóa | 🔑
-die Karte (Stadt) | bản đồ | 🗺️
-die Kreuzung | ngã tư
-die Ecke | góc phố
-umsteigen | đổi tàu / xe
+der Fahrplan | lịch chạy | 🗓️ | die Fahrpläne
+die Verspätung (Zug) | tàu trễ | | die Verspätungen
+der Flughafen | sân bay | 🛫 | die Flughäfen
+der Flug | chuyến bay | | die Flüge
+das Gepäck | hành lý | 🧳 | không có số nhiều
+der Reisepass | hộ chiếu | 🛂 | die Reisepässe
+das Hotel | khách sạn | 🏨 | die Hotels
+das Doppelzimmer | phòng đôi | | die Doppelzimmer
+der Schlüssel | chìa khóa | 🔑 | die Schlüssel
+die Karte (Stadt) | bản đồ | 🗺️ | die Karten · bản đồ thành phố: der Stadtplan
+die Kreuzung | ngã tư | | die Kreuzungen
+die Ecke | góc phố | | die Ecken
+umsteigen | đổi tàu / xe | | er steigt um · ist umgestiegen (động từ tách)
 weit | xa
 
 # easy
