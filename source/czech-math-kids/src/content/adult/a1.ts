@@ -614,31 +614,31 @@ const city = adultLesson({
   mistakes: ['Nói „Jdu autem“ – đúng: „Jedu autem“.', 'Nói „Jedu na Prahu“ – đúng: „Jedu do Prahy“.'],
 }, `
 # words
-ulice | đường phố | 🛣️
-náměstí | quảng trường
-pošta | bưu điện | 📮
-nádraží | nhà ga | 🚉
-nemocnice | bệnh viện | 🏥
-lékárna | hiệu thuốc | 💊
-banka | ngân hàng | 🏦
-úřad | cơ quan nhà nước | 🏛️
-škola | trường học | 🏫
-autobus | xe buýt | 🚌
-tramvaj | tàu điện | 🚋
-vlak | tàu hỏa | 🚆
-metro | tàu điện ngầm | 🚇
-auto | ô tô | 🚗
-kolo | xe đạp | 🚲
-jízdenka | vé xe | 🎫
-zastávka | bến xe | 🚏
+ulice | đường phố | 🛣️ | ž. · ulice · cách 2 sn. ulic
+náměstí | quảng trường | | s. · náměstí
+pošta | bưu điện | 📮 | ž. · pošty
+nádraží | nhà ga | 🚉 | s. · nádraží
+nemocnice | bệnh viện | 🏥 | ž. · nemocnice · cách 2 sn. nemocnic
+lékárna | hiệu thuốc | 💊 | ž. · lékárny · cách 2 sn. lékáren
+banka | ngân hàng | 🏦 | ž. · banky · cách 2 sn. bank
+úřad | cơ quan nhà nước | 🏛️ | m. · cách 2 úřadu · úřady
+škola | trường học | 🏫 | ž. · školy
+autobus | xe buýt | 🚌 | m. · cách 2 autobusu · autobusy
+tramvaj | tàu điện | 🚋 | ž. · tramvaje
+vlak | tàu hỏa | 🚆 | m. · cách 2 vlaku · vlaky
+metro | tàu điện ngầm | 🚇 | s. · metra
+auto | ô tô | 🚗 | s. · auta · cách 2 sn. aut
+kolo | xe đạp | 🚲 | s. · kola
+jízdenka | vé xe | 🎫 | ž. · jízdenky · cách 2 sn. jízdenek
+zastávka | bến xe | 🚏 | ž. · zastávky · cách 2 sn. zastávek
 rovně | đi thẳng | ⬆️
 doleva | rẽ trái | ⬅️
 doprava | rẽ phải | ➡️
 daleko | xa
 blízko | gần
 pěšky | đi bộ | 🚶
-přestoupit | đổi xe
-semafor | đèn giao thông | 🚦
+přestoupit | đổi xe | | dok. · přestoupím · nedok. přestupovat
+semafor | đèn giao thông | 🚦 | m. · cách 2 semaforu · semafory
 # easy
 Léky kupuji v ___. | Tôi mua thuốc ở ___. | lékárně | bance; poště | lékárna = hiệu thuốc.
 Dopis posílám na ___. | Tôi gửi thư ở ___. | poště | nádraží; lékárně | pošta = bưu điện.
