@@ -22,26 +22,26 @@ const behoerden = adultLesson({
   mistakes: ['„Ich fülle das Formular“ → thiếu tiền tố: „Ich fülle das Formular aus“.', 'Viết ngày sinh kiểu Việt 1988/05/03 → ở Đức/Áo: 03.05.1988.'],
 }, `
 # words
-das Amt | cơ quan / phòng (nhà nước) | 🏛️
-die Behörde (Amt) | cơ quan công quyền
-das Formular (Amt) | mẫu đơn | 📝
-ausfüllen (Amt) | điền (đơn)
-unterschreiben | ký tên | ✍️
-der Meldezettel | giấy đăng ký cư trú (Áo)
-anmelden | đăng ký
-abmelden | hủy đăng ký
-der Wohnsitz | nơi cư trú | 🏠
-der Aufenthaltstitel | thẻ / giấy phép cư trú | 🪪
-der Reisepass (Amt) | hộ chiếu (giấy tờ)
-die Geburtsurkunde | giấy khai sinh
-die Heiratsurkunde | giấy đăng ký kết hôn
-die Unterlagen | hồ sơ, giấy tờ
-das Geburtsdatum | ngày sinh
-die Staatsangehörigkeit | quốc tịch
+das Amt | cơ quan / phòng (nhà nước) | 🏛️ | die Ämter
+die Behörde (Amt) | cơ quan công quyền | | die Behörden
+das Formular (Amt) | mẫu đơn | 📝 | die Formulare
+ausfüllen (Amt) | điền (đơn) | | er füllt aus · hat ausgefüllt (động từ tách)
+unterschreiben | ký tên | ✍️ | er unterschreibt · hat unterschrieben (không tách)
+der Meldezettel | giấy đăng ký cư trú (Áo) | | die Meldezettel (giống số ít) · 🇦🇹 chỉ dùng ở Áo
+anmelden | đăng ký | | er meldet an · hat angemeldet (động từ tách) · sich anmelden = tự đăng ký
+abmelden | hủy đăng ký | | er meldet ab · hat abgemeldet (động từ tách)
+der Wohnsitz | nơi cư trú | 🏠 | die Wohnsitze · 🇦🇹 Hauptwohnsitz / Nebenwohnsitz
+der Aufenthaltstitel | thẻ / giấy phép cư trú | 🪪 | die Aufenthaltstitel (giống số ít)
+der Reisepass (Amt) | hộ chiếu (giấy tờ) | | die Reisepässe
+die Geburtsurkunde | giấy khai sinh | | die Geburtsurkunden
+die Heiratsurkunde | giấy đăng ký kết hôn | | die Heiratsurkunden
+die Unterlagen | hồ sơ, giấy tờ | | thường dùng số nhiều (số ít: die Unterlage)
+das Geburtsdatum | ngày sinh | | die Geburtsdaten
+die Staatsangehörigkeit | quốc tịch | | die Staatsangehörigkeiten · 🇦🇹 trên đơn hay ghi: die Staatsbürgerschaft
 geschieden | đã ly hôn
-die Wartenummer | số thứ tự chờ
+die Wartenummer | số thứ tự chờ | | die Wartenummern
 gültig | còn hiệu lực
-ablaufen | hết hạn
+ablaufen | hết hạn | | es läuft ab · ist abgelaufen (động từ tách)
 
 # easy
 Bitte füllen Sie das Formular ___ . | Vui lòng điền mẫu đơn. | aus | an; ab | ausfüllen → füllen … aus.
