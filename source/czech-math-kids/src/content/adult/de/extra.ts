@@ -136,26 +136,26 @@ const kinder = adultLesson({
   mistakes: ['„Ich hole ab mein Kind“ → đúng: „Ich hole mein Kind ab“.', 'Nghĩ điểm 5 là giỏi nhất → ở Áo/Đức điểm 1 là giỏi nhất.'],
 }, `
 # words
-der Kindergarten | nhà trẻ / mẫu giáo | 🧸
-die Volksschule | trường tiểu học (Áo)
-die Grundschule | trường tiểu học (Đức)
-die Klasse | lớp học
-der Lehrer | thầy giáo | 👨‍🏫
-die Lehrerin | cô giáo | 👩‍🏫
-die Hausaufgabe | bài tập về nhà | 📒
-das Zeugnis | học bạ
-die Note | điểm số
-der Elternabend | họp phụ huynh
-die Entschuldigung (Schule) | giấy xin phép nghỉ học
-der Schulausflug | chuyến dã ngoại của trường | 🚌
-die Pause | giờ ra chơi
-das Fach | môn học
-der Stundenplan | thời khóa biểu | 🗓️
-abholen (Kind) | đón (con)
-der Schulranzen | cặp sách | 🎒
-die Ferien | kỳ nghỉ học
-der Kinderarzt | bác sĩ nhi
-die Nachmittagsbetreuung | trông trẻ buổi chiều
+der Kindergarten | nhà trẻ / mẫu giáo | 🧸 | die Kindergärten
+die Volksschule | trường tiểu học (Áo) | | die Volksschulen · 🇦🇹 lớp 1–4
+die Grundschule | trường tiểu học (Đức) | | die Grundschulen
+die Klasse | lớp học | | die Klassen
+der Lehrer | thầy giáo | 👨‍🏫 | die Lehrer
+die Lehrerin | cô giáo | 👩‍🏫 | die Lehrerinnen
+die Hausaufgabe | bài tập về nhà | 📒 | die Hausaufgaben · 🇦🇹 hay nói: die Hausübung
+das Zeugnis | học bạ | | die Zeugnisse
+die Note | điểm số | | die Noten · 🇦🇹 1 = Sehr gut … 5 = Nicht genügend
+der Elternabend | họp phụ huynh | | die Elternabende
+die Entschuldigung (Schule) | giấy xin phép nghỉ học | | die Entschuldigungen
+der Schulausflug | chuyến dã ngoại của trường | 🚌 | die Schulausflüge
+die Pause | giờ ra chơi | | die Pausen
+das Fach | môn học | | die Fächer
+der Stundenplan | thời khóa biểu | 🗓️ | die Stundenpläne
+abholen (Kind) | đón (con) | | er holt ab · hat abgeholt (động từ tách)
+der Schulranzen | cặp sách | 🎒 | die Schulranzen · 🇦🇹 die Schultasche
+die Ferien | kỳ nghỉ học | | chỉ số nhiều
+der Kinderarzt | bác sĩ nhi | | die Kinderärzte
+die Nachmittagsbetreuung | trông trẻ buổi chiều | | die Nachmittagsbetreuungen
 
 # easy
 Mein Sohn geht in die ___ Klasse. | Con trai tôi học lớp ba. | dritte | drei; dritten | in die dritte Klasse.
