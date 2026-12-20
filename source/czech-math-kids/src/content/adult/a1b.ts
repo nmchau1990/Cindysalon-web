@@ -438,28 +438,28 @@ const free = adultLesson({
   mistakes: ['Phụ nữ nói „Já rád vařím“ → đúng „Já ráda vařím“.', '„Hraju kytaru“ → đúng „Hraju na kytaru“.'],
 }, `
 # words
-volný čas | thời gian rảnh
-koníček | sở thích
-sport | thể thao | ⚽
-fotbal | bóng đá
-tenis | quần vợt | 🎾
-plavat | bơi | 🏊
-běhat | chạy bộ | 🏃
-cestovat | đi du lịch | ✈️
-číst | đọc sách | 📖
-poslouchat hudbu | nghe nhạc | 🎧
-hrát na kytaru | chơi guitar | 🎸
-kino | rạp chiếu phim | 🎬
-divadlo | nhà hát | 🎭
-koncert | buổi hòa nhạc | 🎵
-procházka | đi dạo
-rybařit | câu cá | 🎣
-fotit | chụp ảnh | 📷
-zahrada | khu vườn | 🌻
-výlet | chuyến đi chơi
-posilovna | phòng gym | 🏋️
-kreslit | vẽ | 🎨
-tancovat | nhảy múa | 💃
+volný čas | thời gian rảnh | | m. · cách 2 volného času
+koníček | sở thích | | m. · cách 2 koníčku · koníčky
+sport | thể thao | ⚽ | m. · cách 2 sportu · sporty
+fotbal | bóng đá | | m. · cách 2 fotbalu
+tenis | quần vợt | 🎾 | m. · cách 2 tenisu
+plavat | bơi | 🏊 | nedok. · plavu · dok. zaplavat si
+běhat | chạy bộ | 🏃 | nedok. · běhám · một lần: běžet
+cestovat | đi du lịch | ✈️ | nedok. · cestuju/cestuji
+číst | đọc sách | 📖 | nedok. · čtu · dok. přečíst
+poslouchat hudbu | nghe nhạc | 🎧 | nedok. · poslouchám · dok. poslechnout si
+hrát na kytaru | chơi guitar | 🎸 | nedok. · hraju/hraji · dok. zahrát si
+kino | rạp chiếu phim | 🎬 | s. · kina
+divadlo | nhà hát | 🎭 | s. · divadla · cách 2 sn. divadel
+koncert | buổi hòa nhạc | 🎵 | m. · cách 2 koncertu · koncerty
+procházka | đi dạo | | ž. · procházky · cách 2 sn. procházek
+rybařit | câu cá | 🎣 | nedok. · rybařím
+fotit | chụp ảnh | 📷 | nedok. · fotím · dok. vyfotit
+zahrada | khu vườn | 🌻 | ž. · zahrady
+výlet | chuyến đi chơi | | m. · cách 2 výletu · výlety
+posilovna | phòng gym | 🏋️ | ž. · posilovny · cách 2 sn. posiloven
+kreslit | vẽ | 🎨 | nedok. · kreslím · dok. nakreslit
+tancovat | nhảy múa | 💃 | nedok. · tancuju/tancuji · dok. zatancovat si
 # easy
 Muž: „Já ___ vařím.“ (mít rád) | Đàn ông: „Tôi thích nấu ăn.“ | rád | ráda; rádi | Nam → rád.
 Žena: „Já ___ čtu.“ (mít rád) | Phụ nữ: „Tôi thích đọc sách.“ | ráda | rád; rádi | Nữ → ráda.
