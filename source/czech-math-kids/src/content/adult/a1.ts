@@ -779,30 +779,30 @@ const forms = adultLesson({
   mistakes: ['Ghi họ vào ô „Jméno“. Ô „Příjmení“ mới là họ.', 'Viết ngày kiểu Mỹ 08/15 – Séc viết ngày.tháng.năm: 15. 8. 1985.'],
 }, `
 # words
-jméno | tên
-příjmení | họ
-datum narození | ngày sinh | 🎂
-místo narození | nơi sinh
-státní příslušnost | quốc tịch | 🌐
-adresa | địa chỉ | 📬
-bydliště | nơi cư trú
-PSČ | mã bưu chính
-pohlaví | giới tính
-rodinný stav | tình trạng hôn nhân
-číslo pasu | số hộ chiếu | 🛂
-platnost | thời hạn hiệu lực
-podpis | chữ ký | ✍️
-formulář | mẫu đơn | 📝
-žádost | đơn xin
-vyplnit | điền
-podepsat | ký tên
-povolání | nghề nghiệp
-zaměstnavatel | chủ lao động, nơi làm
-e-mail | thư điện tử | 📧
-telefon | điện thoại | 📱
-občanský průkaz | chứng minh thư
-povolení k pobytu | thẻ cư trú | 🪪
-razítko | con dấu
+jméno | tên | | s. · jména · cách 2 sn. jmen
+příjmení | họ | | s. · příjmení (số nhiều giống số ít)
+datum narození | ngày sinh | 🎂 | s. · cách 2 data narození · data narození
+místo narození | nơi sinh | | s. · místa narození
+státní příslušnost | quốc tịch | 🌐 | ž. · cách 2 státní příslušnosti · státní příslušnosti
+adresa | địa chỉ | 📬 | ž. · adresy
+bydliště | nơi cư trú | | s. · bydliště (số nhiều giống số ít)
+PSČ | mã bưu chính | | s. · viết tắt của poštovní směrovací číslo
+pohlaví | giới tính | | s. · pohlaví (số nhiều giống số ít)
+rodinný stav | tình trạng hôn nhân | | m. · cách 2 rodinného stavu
+číslo pasu | số hộ chiếu | 🛂 | s. · čísla pasů
+platnost | thời hạn hiệu lực | | ž. · cách 2 platnosti
+podpis | chữ ký | ✍️ | m. · cách 2 podpisu · podpisy
+formulář | mẫu đơn | 📝 | m. · cách 2 formuláře · formuláře
+žádost | đơn xin | | ž. · cách 2 žádosti · žádosti
+vyplnit | điền | | dok. · vyplním · nedok. vyplňovat
+podepsat | ký tên | | dok. · podepíšu/podepíši · nedok. podepisovat
+povolání | nghề nghiệp | | s. · povolání (số nhiều giống số ít)
+zaměstnavatel | chủ lao động, nơi làm | | m. · cách 2 zaměstnavatele · zaměstnavatelé
+e-mail | thư điện tử | 📧 | m. · cách 2 e-mailu · e-maily
+telefon | điện thoại | 📱 | m. · cách 2 telefonu · telefony
+občanský průkaz | chứng minh thư | | m. · občanské průkazy
+povolení k pobytu | thẻ cư trú | 🪪 | s. · povolení k pobytu (số nhiều giống số ít)
+razítko | con dấu | | s. · razítka · cách 2 sn. razítek
 # easy
 Nguyen Van An: „Nguyen“ je ___. | Nguyễn Văn An: „Nguyen“ là ___. | příjmení | jméno; adresa | příjmení = họ.
 Kam napíšete „15. 8. 1985“? | „15. 8. 1985“ ghi vào ô nào? | Datum narození | Místo narození; Adresa | ngày sinh.
