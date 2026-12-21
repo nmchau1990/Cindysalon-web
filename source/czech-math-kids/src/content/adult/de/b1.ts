@@ -21,26 +21,26 @@ const nebensatz = adultLesson({
   mistakes: ['„Wenn ich war Kind“ → đúng: „Als ich ein Kind war“.', '„Obwohl es regnet, wir gehen“ → đúng: „…, gehen wir“.', '„um zu lernen Deutsch“ → đúng: „um Deutsch zu lernen“.'],
 }, `
 # words
-wenn | nếu / mỗi khi
-als | khi (một lần, quá khứ)
-obwohl | mặc dù
-trotzdem | dù vậy
-damit | để (khác chủ ngữ)
-um … zu | để (cùng chủ ngữ)
-ob | liệu có
-bevor | trước khi
-nachdem | sau khi
-während | trong khi
-sobald | ngay khi
-falls | trong trường hợp
-deshalb | vì vậy
-sich verlaufen | bị lạc đường
-die Erfahrung | kinh nghiệm
-sparen | tiết kiệm | 🐷
-eröffnen | khai trương
-selbstständig | tự kinh doanh / độc lập
-die Ausbildung | đào tạo nghề | 🎓
-die Prüfung | kỳ thi | 📝
+wenn | nếu / mỗi khi | | động từ về cuối câu
+als | khi (một lần, quá khứ) | | động từ về cuối câu · một lần trong quá khứ
+obwohl | mặc dù | | động từ về cuối câu
+trotzdem | dù vậy | | động từ đứng ngay sau
+damit | để (khác chủ ngữ) | | động từ về cuối câu
+um … zu | để (cùng chủ ngữ) | | zu + động từ nguyên dạng ở cuối câu
+ob | liệu có | | động từ về cuối câu
+bevor | trước khi | | động từ về cuối câu
+nachdem | sau khi | | động từ về cuối câu
+während | trong khi | | động từ về cuối câu
+sobald | ngay khi | | động từ về cuối câu
+falls | trong trường hợp | | động từ về cuối câu
+deshalb | vì vậy | | động từ đứng ngay sau
+sich verlaufen | bị lạc đường | | er verläuft sich · hat sich verlaufen (động từ phản thân)
+die Erfahrung | kinh nghiệm | | die Erfahrungen
+sparen | tiết kiệm | 🐷 | er spart · hat gespart
+eröffnen | khai trương | | er eröffnet · hat eröffnet (không tách)
+selbstständig | tự kinh doanh / độc lập | | cũng viết: selbständig · sich selbstständig machen = ra làm riêng
+die Ausbildung | đào tạo nghề | 🎓 | die Ausbildungen · 🇦🇹 học nghề: die Lehre
+die Prüfung | kỳ thi | 📝 | die Prüfungen
 
 # easy
 ___ ich Zeit habe, lese ich. | Khi có thời gian, tôi đọc sách. | Wenn | Als; Ob | Hiện tại / lặp lại → wenn.

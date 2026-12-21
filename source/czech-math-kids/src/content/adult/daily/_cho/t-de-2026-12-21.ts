@@ -1,0 +1,13 @@
+// CHỜ BẬT: lý thuyết tiếng Đức 2026-12-21 (B1). Test cũ adult.test.ts chỉ chấp nhận mã bài tiếng Séc trong t-*.ts → khi test dùng ALL_ADULT_LESSONS thì chuyển file này ra daily/t-de-2026-12-21.ts
+export default {
+  'deb1-arbeitssuche': [
+    { cs: 'Ich arbeite seit fünf Jahren als Friseurin.', tr: 'Tôi làm thợ tóc được năm năm nay.', vi: 'Việc bắt đầu từ trước và bây giờ vẫn làm: dùng „seit“ + động từ ở hiện tại. Sai hay gặp: „Ich habe seit fünf Jahren gearbeitet“. Nếu đã nghỉ việc đó rồi thì nói: „Ich habe fünf Jahre als Friseurin gearbeitet“ (Tôi đã làm thợ tóc năm năm). Nghề đứng sau „als“ không có „eine“.' },
+    { cs: 'Zu meinen Stärken gehört, dass ich gut mit Kunden umgehen kann.', tr: 'Một trong những điểm mạnh của tôi là tôi biết cách cư xử tốt với khách.', vi: 'Phỏng vấn hay hỏi: „Was sind Ihre Stärken und Schwächen?“ (Điểm mạnh và điểm yếu của anh chị là gì?). Trả lời theo mẫu „Zu meinen Stärken gehört, dass …“, sau „dass“ thì động từ đứng cuối câu. „mit Kunden umgehen“ = cư xử, xử lý với khách.' },
+    { cs: 'Über eine Einladung zu einem persönlichen Gespräch freue ich mich sehr.', tr: 'Tôi rất vui nếu được mời đến phỏng vấn trực tiếp.', vi: 'Câu kết mẫu của thư xin việc, học thuộc là dùng được khi thi viết. „sich freuen über“ = vui vì điều gì; „sich freuen auf“ = mong chờ điều sắp tới. Sau câu này xuống dòng ghi „Mit freundlichen Grüßen“, không có dấu phẩy phía sau.' },
+  ],
+  'deb1-medien': [
+    { cs: 'Ich habe dir eine SMS geschickt. Hast du sie gelesen?', tr: 'Tôi đã gửi cho bạn một tin nhắn SMS. Bạn đọc chưa?', vi: 'Từ công nghệ cũng có giống, cần nhớ cả mạo từ: die SMS, die App, die E-Mail, das Handy, das WLAN, der Link. Ở Áo nhiều người nói „das SMS“ và „das E-Mail“, cả hai cách đều đúng. Khi nhắc lại bằng „nó“ thì theo giống: die SMS → sie, das Handy → es, der Link → ihn (khi là thứ bị tác động).' },
+    { cs: 'Einerseits ist das Internet praktisch, andererseits verliert man viel Zeit.', tr: 'Một mặt internet rất tiện, mặt khác người ta mất nhiều thời gian.', vi: 'Mẫu nêu mặt tốt và mặt xấu trong bài nói, bài viết B1. Sau „einerseits“ và sau „andererseits“ là động từ ngay: „einerseits ist …, andererseits verliert man …“. Sai hay gặp: „andererseits man verliert“.' },
+    { cs: 'Die Verbindung ist schlecht. Können Sie das bitte wiederholen?', tr: 'Đường truyền kém. Anh chị nhắc lại giúp tôi được không?', vi: 'Câu cứu khi nghe điện thoại không kịp, dùng được cả khi không hiểu tiếng. Các câu khác: „Ich habe Sie akustisch nicht verstanden“ (Tôi nghe không rõ), „Bitte sprechen Sie etwas langsamer“ (Xin nói chậm hơn một chút). Đừng chỉ nói „Was?“ vì nghe cộc; nói „Wie bitte?“ là lịch sự.' },
+  ],
+}
