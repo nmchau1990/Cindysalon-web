@@ -113,7 +113,7 @@ function pickHTML(p){
  <div>${esc(p.match)}</div><div class="sel">${esc(p.selection)}</div>
  <div class="nums"><span>Tỷ lệ <b style="color:var(--ink)">${odds(p).toFixed(2)}</b></span><span>Xác suất <b style="color:var(--ink)">${pct(prob(p))}</b></span></div>
  <div>${esc(p.reason)}</div><div class="more"><span class="o">Xem phân tích ▾</span><span class="x">Thu gọn ▴</span></div></summary>
- <div class="det" style="margin-left:-48px">${p.bet?`<a class="fo" href="${esc(web(p))}" rel="nofollow">Mở kèo này trên Fortuna<small>Bấm: ${esc(p.bet.cz)}</small></a>`:''}<div class="chk">${Object.keys(LAB).map(k=>`<span>${LAB[k]}</span><span class="${ST[p.checks[k]][0]}">${ST[p.checks[k]][1]}</span>`).join('')}<span><b>Tổng</b></span><b>${n}/6</b></div>
+ <div class="det" style="margin-left:-48px">${p.bet?`<a class="fo" href="${esc(web(p))}" target="_blank" rel="nofollow noopener">Mở kèo này trên Fortuna<small>Bấm: ${esc(p.bet.cz)}</small></a>`:''}<div class="chk">${Object.keys(LAB).map(k=>`<span>${LAB[k]}</span><span class="${ST[p.checks[k]][0]}">${ST[p.checks[k]][1]}</span>`).join('')}<span><b>Tổng</b></span><b>${n}/6</b></div>
  ${[['Đối đầu',p.h2h],['Phong độ, sân nhà/khách',p.form],['Bàn thắng/điểm số',p.goals],['Lực lượng, động lực, ngày nghỉ',p.squad],['Rủi ro',p.risk]].map(([a,b])=>`<h3>${a}</h3><p>${esc(b)}</p>`).join('')}
  <h3>Nguồn</h3><div class="src">${p.sources.filter(s=>/^https:\/\//.test(s.u)).map(s=>`<a href="${esc(s.u)}" target="_blank" rel="noopener noreferrer nofollow">${esc(s.n)}</a>`).join('')}</div></div></details></div>`}
 function tixHTML(){
@@ -143,8 +143,8 @@ let step=0;
 function goBtn(){
  save();const L=picked();if(!L.length){$('go').innerHTML='';return}
  const done=step>=L.length,p=L[Math.min(step,L.length-1)],[muc,cua]=p.bet.cz.split(' → ');
- $('go').innerHTML=done?`<a class="fo" href="${esc(web(p))}" rel="nofollow">Đủ ${L.length} kèo, sang Fortuna đặt vé<small>Mở vé, kiểm tra số kèo và tỷ lệ, rồi nhập tiền</small></a>`
- :`<a class="fo" href="${esc(web(p))}" rel="nofollow">${step+1}/${L.length} · ${esc(p.match)}<small>${esc(muc)}: bấm <b>${esc(cua||'')}</b>, rồi quay lại</small></a>`;
+ $('go').innerHTML=done?`<a class="fo" href="${esc(web(p))}" target="_blank" rel="nofollow noopener">Đủ ${L.length} kèo, sang Fortuna đặt vé<small>Mở vé, kiểm tra số kèo và tỷ lệ, rồi nhập tiền</small></a>`
+ :`<a class="fo" href="${esc(web(p))}" target="_blank" rel="nofollow noopener">${step+1}/${L.length} · ${esc(p.match)}<small>${esc(muc)}: bấm <b>${esc(cua||'')}</b>, rồi về lại tab này</small></a>`;
  $('go').innerHTML+=`<p class="mut" style="margin:8px 0 0;text-align:center">${step?'<a href="#" id="again">Làm lại từ đầu</a> &nbsp;·&nbsp; ':''}<a href="${esc(goUrl(L[0]))}" rel="nofollow">Dùng app</a></p>`;
  if(!done)$('go').firstChild.addEventListener('click',()=>{step++;save();setTimeout(goBtn,600)});
  if(step)$('again').addEventListener('click',e=>{e.preventDefault();step=0;goBtn()})}
@@ -157,7 +157,7 @@ function goPage(path){
  $('ban').innerHTML=`<div class="card pad"><div class="top"><span>${esc(p.time)} · ${esc(p.sport||'Bóng đá')}</span><span>${odds(p).toFixed(2)}</span></div><div>${esc(p.match)}</div><div class="sel">${esc(p.selection)}</div>
  <ol class="legs"><li>Bấm <b>Mở</b> ở thanh Fortuna trên cùng. Không thấy thì kéo trang xuống.</li><li>Trong app, tìm mục <b>${esc(muc)}</b></li><li>Bấm <b>${esc(cua||'')}</b></li><li>Quay lại đây</li></ol>
  ${n?`<a class="fo" href="${esc(goUrl(n))}">Trận kế: ${esc(n.match)} →</a>`:`<div class="box">Đây là trận cuối. Bấm cửa xong, mở vé trong app, kiểm tra đủ ${L.length} kèo rồi nhập tiền.</div>`}
- <p style="margin:14px 0 0"><a href="./">← Danh sách kèo</a> &nbsp;·&nbsp; <a href="${esc(web(p))}" rel="nofollow">Mở bằng web</a></p></div>`}
+ <p style="margin:14px 0 0"><a href="./">← Danh sách kèo</a> &nbsp;·&nbsp; <a href="${esc(web(p))}" target="_blank" rel="nofollow noopener">Mở bằng web</a></p></div>`}
 function slip(){
  const L=D.picks.filter(p=>chosen.has(p.id)),st=Math.max(0,Number($('stake').value)||0);
  $('slip').hidden=!L.length;if(!L.length)return;
