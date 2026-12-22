@@ -97,7 +97,8 @@ function pushfold(o){load();const st=o.stacks,n=st.length,i=o.pusher,sb=.5,bb=1,
   const uFold=U(fold)[i],steal=base.slice();steal[i]+=pot;const uS=U(steal);
   const cs=[];for(let j=i+1;j<n;j++){const si=base[i]+post[i],sj=base[j]+post[j],e=Math.min(si,sj),p=pot-post[i]-post[j]+2*e;
     const w=base.slice(),l=base.slice();w[i]=si-e+p;w[j]=sj-e;l[i]=si-e;l[j]=sj-e+p;const uw=U(w),ul=U(l);
-    cs.push({j,iw:uw[i],il:ul[i],jw:ul[j],jl:uw[j],jf:uS[j],risk:e,pot:p})}
+    const B=o.bty||0,bi=si>=sj?B:0,bj=sj>=si?B:0;// tiền thưởng loại người, quy ra bb, chỉ có khi che stack
+    cs.push({j,iw:uw[i]+bi,il:ul[i],jw:ul[j]+bj,jl:uw[j],jf:uS[j],risk:e,pot:p})}
   const push=new Float64Array(N).fill(1),call=cs.map(()=>new Float64Array(N).fill(.3));
   const evP=new Float64Array(N),evC=cs.map(()=>new Float64Array(N));
   const doCall=()=>{for(let k=0;k<cs.length;k++){const q=cs[k];for(let c=0;c<N;c++){let t=0,s=0;for(let h=0;h<N;h++){const w=push[h]*W[c*N+h];t+=w;s+=w*EQ[c*N+h]}const e=t?s/t:.5;evC[k][c]=e*q.jw+(1-e)*q.jl-q.jf}}};

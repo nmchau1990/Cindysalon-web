@@ -10,3 +10,4 @@ Sửa file nào thì tăng `?v=` trong `index.html`, `worker.js` và chỗ gọi
 - Ca khó: chỉ thêm vào CUỐI mảng S, không chèn, không đổi thứ tự (tiến độ lưu theo số thứ tự). Cũng có `n`.
 - Mọi con số phải tính lại bằng `engine.js` (cần nạp `eq.js` trước). Tăng `content.js?v=` trong index.html.
 - Kiểm tra: `node source/poker/test/content.test.js`, `node source/poker/test/play.test.js`, và chạy `python3 -m http.server 8123` ở gốc repo rồi `python3 source/poker/test/e2e.py light`.
+- Bài mới hợp giai đoạn nào của giải (level thấp, level cao, bubble, ITM, chung kết, heads-up) thì thêm id vào `L`, số thứ tự ca khó vào `S` của mảng ST trong `content.js`.

@@ -17,6 +17,11 @@ const C=[
 {id:'c-co-3b',g:'cash',k:'3b',pos:'CO',vil:'BTN',seats:6,stack:100,size:2.5,three:7.5,t:'CO mở, BTN 3-bet 7,5bb',R:'KK+,AKs',C:'TT-88,AQs-ATs,KQs,KJs,QJs,JTs',mixRC:'QQ,JJ,AKo,A5s',mixCF:'77,66,55,44,A9s,KTs,QTs,T9s,98s,87s,76s,65s,54s,AQo',mixRF:'A4s,A3s,AJo,KQo,A8s,A7s',from:'c-co'},
 {id:'c-utg-3b',g:'cash',k:'3b',pos:'UTG',vil:'BTN',seats:6,stack:100,size:2.5,three:7.5,t:'UTG mở, BTN 3-bet 7,5bb',R:'KK+,AKs',C:'TT-88,AQs,AJs,KQs',mixRC:'QQ,JJ,AKo,A5s',mixCF:'77,66,55,ATs,KJs,KTs,QJs,JTs,T9s,AQo',mixRF:'A4s,A3s',from:'c-utg'},
 // ===== TOURNAMENT 8-max, BB ante 1bb =====
+{id:'m100-utg',g:'mtt',k:'rfi',pos:'UTG',seats:8,stack:100,size:2.5,t:'UTG mở bài, 100bb (level thấp)',R:'77+,A9s+,A5s-A4s,KTs+,QTs+,JTs,AJo+,KQo',mix:'66,55,44,A8s-A6s,A3s,K9s,T9s,98s,ATo,KJo,87s,76s'},
+{id:'m100-lj',g:'mtt',k:'rfi',pos:'LJ',seats:8,stack:100,size:2.5,t:'LJ mở bài, 100bb (level thấp)',R:'55+,A7s+,A5s-A3s,K9s+,Q9s+,J9s+,T9s,98s,ATo+,KJo+',mix:'44,33,22,A6s,A2s,K8s,T8s,87s,76s,65s,KTo,QJo'},
+{id:'m100-hj',g:'mtt',k:'rfi',pos:'HJ',seats:8,stack:100,size:2.5,t:'HJ mở bài, 100bb (level thấp)',R:'33+,A2s+,K8s+,Q9s+,J9s+,T8s+,98s,87s,76s,ATo+,KJo+,QJo',mix:'22,K7s,K6s,K5s,Q8s,J8s,97s,65s,54s,A9o,KTo,QTo'},
+{id:'m100-co',g:'mtt',k:'rfi',pos:'CO',seats:8,stack:100,size:2.5,t:'CO mở bài, 100bb (level thấp)',R:'22+,A2s+,K5s+,Q8s+,J8s+,T7s+,97s+,86s+,76s,65s,54s,A8o+,KTo+,QTo+,JTo',mix:'K4s,K3s,K2s,Q7s,Q6s,J7s,75s,64s,A7o,A5o,A6o,K9o,T9o'},
+{id:'m100-btn',g:'mtt',k:'rfi',pos:'BTN',seats:8,stack:100,size:2.5,t:'BTN mở bài, 100bb (level thấp)',R:'22+,A2s+,K2s+,Q3s+,J6s+,T6s+,96s+,85s+,75s+,64s+,54s,A3o+,K8o+,Q9o+,J9o+,T8o+,98o',mix:'Q2s,J5s,J4s,T5s,95s,74s,53s,43s,A2o,K7o,K6o,K5o,Q8o,J8o,87o'},
 {id:'m-utg',g:'mtt',k:'rfi',pos:'UTG',seats:8,stack:40,size:2.1,t:'UTG mở bài, 40bb',R:'66+,A4s+,K9s+,QTs+,J9s+,T9s,ATo+,KJo+',mix:'55,44,33,A3s,A2s,K8s,K7s,K6s,K5s,Q9s,98s,87s,76s,KTo,QJo,A9o'},
 {id:'m-lj',g:'mtt',k:'rfi',pos:'LJ',seats:8,stack:40,size:2.1,t:'LJ mở bài, 40bb',R:'44+,A2s+,K7s+,Q9s+,J9s+,T9s,98s,ATo+,KTo+,QJo',mix:'33,22,K6s,K5s,K4s,Q8s,J8s,T8s,87s,76s,65s,A9o,A8o,QTo'},
 {id:'m-hj',g:'mtt',k:'rfi',pos:'HJ',seats:8,stack:40,size:2.1,t:'HJ mở bài, 40bb',R:'33+,A2s+,K5s+,Q8s+,J8s+,T8s+,98s,87s,A9o+,KTo+,QTo+,JTo',mix:'22,K4s,K3s,K2s,Q7s,Q6s,J7s,97s,76s,65s,54s,A8o,A7o,A5o,K9o'},

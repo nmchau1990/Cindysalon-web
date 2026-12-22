@@ -78,6 +78,47 @@ q:[{q:'Tới heads-up, ICM còn ảnh hưởng không?',a:['Còn rất mạnh','
 <p>Chỉ chơi bằng tiền riêng cho poker, mất hết cũng không ảnh hưởng gia đình và công việc. Nếu thấy mình chơi để gỡ hoặc không dừng được theo giờ đã đặt, dừng hẳn một thời gian.</p>`,
 e:'Lên giải to hơn để gỡ sau chuỗi thua.',
 q:[{q:'100 giải chưa vào bàn chung kết nào. Kết luận?',a:['Chắc chắn đang chơi tệ','Mẫu quá nhỏ, xem lại quyết định chứ không xem kết quả'],c:1,w:'Với giải đông người, 100 giải gần như chưa nói lên gì.'}],d:'m-push'},
+{id:'mt12',n:'2026-12-22',g:'mtt',t:'Level thấp: đầu giải, stack sâu',s:'Kiếm chip từ lỗi của người khác, đừng tự đốt stack',b:`
+<p>Đầu giải ai cũng có 60–150bb, blind còn nhỏ. Ăn blind chẳng được bao nhiêu. Chip đến từ những pot lớn mà đối thủ trả tiền cho bài yếu hơn.</p>
+<h4>Nên làm</h4><ul><li><b>Mở ít hơn lúc sau.</b> UTG 8 người chỉ khoảng 11–15% số bài. Lên BTN mới mở rộng, khoảng 43–50%.</li><li><b>Vào pot có vị trí</b> với đôi nhỏ và bài nối cùng chất. Trúng sám 1 trên 8,5 lần, nhưng còn 100bb nên một lần trúng có thể ăn cả stack.</li><li><b>Cược to khi có bài thật.</b> Người yếu ở level thấp theo quá nhiều và ít để ý cỡ cược.</li></ul>
+<h4>Nên tránh</h4><ul><li>Dồn 100bb với một đôi. Khi một người thụ động muốn vào hết tiền, một đôi thường đã thua.</li><li>Bluff lớn vào người không biết bỏ bài.</li></ul>
+<p>Gấp đôi stack ở đầu giải không có nghĩa là gấp đôi giá trị. Ví dụ bàn 9 người, stack bằng nhau, giải 50/30/20: gấp đôi chip chỉ tăng giá trị lên <b>1,8 lần</b>. Hết chip thì mất trọn.</p>`,
+e:'Đánh level đầu như sắp hết giờ: call 3-bet bừa, bluff ba street, rồi về sớm.',
+q:[{q:'Đầu giải, 100bb. Cách kiếm chip tốt nhất?',a:['Cướp blind liên tục','Pot lớn có vị trí, cược to khi bài mạnh','All-in với mọi cặp A, K'],c:1,w:'Blind quá nhỏ so với stack. Chip nằm ở lỗi sau flop của người khác.'},{q:'Bạn có top pair, 100bb. Người thụ động raise flop rồi all-in turn?',a:['Theo, top pair là mạnh','Thường nên bỏ'],c:1,w:'Người thụ động dồn 100bb gần như luôn có hai đôi trở lên.'}],d:'m-early'},
+{id:'mt13',n:'2026-12-22',g:'mtt',t:'Level cao: 15–40bb, có ante',s:'Mỗi vòng mất 10% stack, phải tự đi kiếm',b:`
+<p>Có ante thì mỗi ván đã có sẵn <b>2,5bb</b> trong pot. Với 25bb, cứ mỗi vòng bàn bạn mất 2,5bb, tức <b>10% stack</b>, dù không chơi ván nào.</p>
+<h4>Ba nguồn chip chính</h4><ul><li><b>Cướp blind.</b> Raise 2,1bb để ăn 2,5bb: chỉ cần họ bỏ <b>46%</b> số lần là đã hoà, chưa tính những lần bị theo mà vẫn thắng.</li><li><b>3-bet all-in</b> khi có 15–25bb, nhắm vào người mở rộng ở CO và BTN.</li><li><b>Thủ Big Blind.</b> Gặp raise 2,1bb chỉ cần 19% equity để theo.</li></ul>
+<h4>Theo stack của bạn</h4>
+${tbl(['Stack','Cách chơi'],[['30–40bb','Mở nhỏ 2–2,2bb, còn chơi được flop và turn'],['15–25bb','Mở nhỏ hoặc 3-bet all-in. Ít call ngoài vị trí'],['8–14bb','Đẩy hoặc bỏ là chính'],['Dưới 8bb','Đẩy sớm, đừng chờ. Dưới 5bb gần như không ai bỏ nữa']])}
+<p>Nhìn stack của <b>người phía sau</b> trước khi mở. Có người 12–20bb ngồi sau thì họ dễ đẩy lại, bớt mở bài yếu.</p>`,
+e:'Ngồi chờ AA, KK. Bài đẹp tới thì chỉ còn 7bb, gấp đôi xong vẫn là stack ngắn.',
+q:[{q:'Bạn 25bb, bàn 8 người có ante. Mỗi vòng không chơi ván nào mất khoảng?',a:['2% stack','5% stack','10% stack'],c:2,w:'0,5 + 1 + 1 = 2,5bb trên 25bb.'},{q:'Raise 2,1bb để cướp 2,5bb. Đối thủ phải bỏ bao nhiêu để hoà?',a:['46%','60%','75%'],c:0,w:'2,1 / (2,1 + 2,5) = 45,7%.'}],d:'m-rfi'},
+{id:'mt14',n:'2026-12-22',g:'mtt',t:'ITM: vừa vào tiền xong',s:'Bàn đổi tính ngay lập tức',b:`
+<p>ITM là đã vào vùng có thưởng. Vừa qua bubble, mấy người ngắn chip chờ mãi giờ <b>all-in rất rộng</b>. Mấy bậc thưởng đầu lại gần bằng nhau, nên bị loại không còn đắt như lúc bubble.</p>
+<p>Ví dụ còn 8 người, bốn bậc cuối thưởng bằng nhau. Stack bằng nhau, cần <b>56,6%</b> để call all-in. Lúc bubble còn 6 người 5 giải thì cần tới <b>66%</b>.</p>
+<h4>Nên làm</h4><ul><li><b>Call rộng hơn</b> trước người ngắn chip đẩy. BTN 8bb đẩy, bạn ở BB có 22bb: call được khoảng 35% số bài, gồm cả A7o, KTo, 55.</li><li><b>Ngắn chip thì đẩy ngay</b>, mục tiêu là gấp đôi chứ không phải nhích thêm một bậc.</li><li><b>Stack to</b> thì cướp blind của người vẫn còn chơi co.</li></ul>
+<h4>Khi nào siết lại</h4><p>Khi sắp tới bậc thưởng nhảy lớn, hoặc sắp vào bàn chung kết. Lúc đó risk premium tăng trở lại. Luôn xem bảng giải thưởng: bậc kế tiếp hơn bao nhiêu, còn mấy người nữa.</p>`,
+e:'Thở phào vì đã có tiền rồi chơi bừa, hoặc ngược lại, tiếp tục co như lúc bubble.',
+q:[{q:'Vừa vào tiền, mấy bậc đầu thưởng bằng nhau. So với bubble, bạn call all-in?',a:['Chặt hơn','Rộng hơn','Y như cũ'],c:1,w:'Bị loại không còn mất thêm nhiều, và người ngắn chip đẩy rộng hơn.'},{q:'Còn 6bb, vừa vào tiền, ở BTN có A2o, mọi người bỏ?',a:['Đẩy','Bỏ, chờ lên bậc'],c:0,w:'Đẩy lãi. Chờ thêm chỉ mất blind, bậc kế thưởng gần như không hơn.'}],d:'m-itm'},
+{id:'mt15',n:'2026-12-22',g:'mtt',t:'Heads-up: chỉ còn hai người',s:'Hết ICM, chơi rộng gấp đôi',b:`
+<p>Giải nhì đã chắc nên từ đây <b>1 chip = 1 chip</b>. Nút BTN cũng là SB: hành động trước ở preflop, sau ở flop trở đi.</p>
+${tbl(['Stack (có ante 1bb)','SB đẩy','BB call'],[['15bb','64%','42%'],['12bb','70%','50%'],['10bb','74%','57%'],['8bb','77%','67%'],['5bb','86%','96%']])}
+<ul><li>Với 10bb, <b>Q4o ở SB vẫn đẩy lãi</b> khoảng 0,5bb. Ở BB, <b>K5o call lãi</b> khoảng 1,3bb.</li><li>Trên 15bb: ở SB raise nhỏ hoặc limp với phần lớn số bài, đừng chỉ đẩy.</li><li>Sau flop, đôi giữa đã là bài khá. Át cao nhiều khi đủ để theo một cú cược.</li></ul>
+<h4>Đọc đối thủ nhanh</h4><p>Họ bỏ BB quá nhiều thì raise gần hết. Họ all-in liên tục thì đừng cố bluff, chờ A cao, K khá, đôi bất kỳ rồi theo.</p>`,
+e:'Vẫn chơi chặt như bàn 8 người. Heads-up mà bỏ 60% số bài ở SB là thua dần.',
+q:[{q:'Heads-up 10bb có ante, bạn ở SB có Q4o?',a:['Bỏ','Đẩy'],c:1,w:'Lãi khoảng 0,5bb so với bỏ. SB đẩy tới 74% số bài.'},{q:'Heads-up còn tính ICM không?',a:['Có, rất nặng','Không'],c:1,w:'Giải nhì đã chắc, phần chênh lệch chia thẳng theo chip.'}],d:'m-hu'},
+{id:'mt16',n:'2026-12-22',g:'mtt',t:'Mystery bounty',s:'Mỗi phong bì đáng bao nhiêu bb, và range đổi thế nào',b:`
+<p>Loại một người, bạn rút phong bì có số tiền bí mật. Thường chỉ rút được <b>từ một level nhất định hoặc khi đã vào tiền</b>. Trước lúc đó chơi như giải thường, nhưng nhiều chip càng quý: phải <b>nhiều chip hơn đối thủ</b> mới loại được họ.</p>
+<h4>Đổi bounty ra bb</h4>
+<p>Không biết phong bì có gì nên dùng <b>số trung bình</b>: tiền bounty còn lại chia số bounty còn lại. Rồi:</p>
+<p><b>bounty ÷ buy-in × stack khởi điểm ÷ big blind</b></p>
+<p>Ví dụ buy-in 100, stack khởi điểm 30.000, bounty trung bình còn 60, blind 1.000/2.000: 60 ÷ 100 × 30.000 = 18.000 chip, tức <b>9bb</b>. Coi như trong pot có thêm 9bb.</p>
+<h4>Range đổi ra sao</h4>
+<p>BTN 12bb đẩy, bạn 22bb ở BB, bounty 8bb. Mức cần để theo giảm từ 43% xuống <b>33%</b>, số bài theo được tăng từ 29% lên <b>86%</b>.</p>
+${tbl(['18bb, bounty 5bb','Không bounty','Bạn nhiều chip hơn','Bạn ít chip hơn'],[['BTN đẩy','34%','45%','27%'],['SB đẩy','57–60%','73%','47%']])}
+<ul><li><b>Nhiều chip hơn:</b> đẩy và theo rộng hẳn ra.</li><li><b>Ít chip hơn:</b> bạn không có bounty để ăn, còn họ theo rất rộng. Đẩy ít bluff, chọn bài thắng được khi bị theo.</li><li>Phong bì to nhất đã có người rút thì trung bình tụt mạnh. Tính lại và chơi gần bình thường.</li></ul>`,
+e:'Chơi theo phong bì to nhất thay vì số trung bình, hoặc theo rộng khi mình ít chip hơn nên chẳng có bounty nào để ăn.',
+q:[{q:'Buy-in 50, stack khởi điểm 20.000, bounty trung bình 25, big blind 1.000. Bounty đáng mấy bb?',a:['5bb','10bb','20bb','25bb'],c:1,w:'25 ÷ 50 × 20.000 = 10.000 chip, chia 1.000 là 10bb.'},{q:'Đối thủ nhiều chip hơn bạn. Bounty có giúp bạn call rộng hơn không?',a:['Có, cộng thẳng vào pot','Không, bạn không loại được họ'],c:1,w:'Thắng ván này họ vẫn còn chip nên bạn không rút phong bì. Chỉ call rộng hơn nếu họ đẩy rộng hơn.'}],d:'m-mys'},
 // ================= CASH =================
 {id:'ca1',g:'cash',t:'Preflop 100bb: chơi ít hơn, 3-bet nhiều hơn',s:'Khung 6-max có rake',b:`
 ${tbl(['Vị trí','Mở'],[['UTG','17–22%'],['HJ','20–25%'],['CO','28–35%'],['BTN','44–51%'],['SB (chỉ raise)','39–51%']])}
@@ -162,6 +203,22 @@ const S=[
 {g:'cash',t:'Ăn mỏng ở river',h:'Ac Jd',b:'Js 7d 3c 5h 2s',x:'BTN đấu BB. Bạn cược flop, BB call. Turn hai bên check. River BB check. BB hay call.',a:['Check lại','Cược khoảng 50%'],c:1,w:'Nhiều bài yếu hơn sẽ call: Jx kicker thấp, 7x, 88–TT. BB check hai lần nên ít bài khủng. Check lại là bỏ tiền.'},
 {g:'cash',t:'AK trong 3-bet pot',h:'As Kc',b:'Kh 7d 2s',x:'Bạn 3-bet ở SB, BTN call. Pot 22,5bb, còn 89bb. Bạn hành động trước.',a:['Check để bẫy','Cược, định đi hết ba street'],c:1,w:'SPR 4: top pair kicker nhất đủ để vào hết. Cược nhỏ giữ KQ, KJ, 99, TT rồi tăng dần. Bẫy làm mất một street value.'},
 {g:'cash',t:'Bluff người hay call',h:'Qs Js',b:'Ts 8d 3s 4h 4c',x:'Bạn bắn flop, turn. Đối thủ VPIP 48%, đã call hết. River draw hụt, bạn có Q cao.',a:['Bắn nốt river','Check bỏ'],c:1,w:'Người này không bỏ đôi. Bluff cỡ pot cần họ bỏ 50%. Cất viên đạn này cho reg biết bỏ bài.'},
+{n:'2026-12-22',g:'mtt',t:'Level thấp: AK gặp người thụ động',h:'As Kd',b:'Kh 9s 5s 2d',x:'Level 2, ai cũng 100bb. Bạn raise, BB theo. Flop bạn cược, BB raise, bạn theo. Turn BB all-in 85bb vào pot 26bb. Cả buổi người này hầu như chỉ theo, chưa raise lần nào.',a:['Theo','Bỏ'],c:1,w:'Theo cần khoảng 43% equity. Trước sám, hai đôi và vài draw mạnh, AK chỉ còn khoảng 25%. Cộng thêm cả KQ, KJ cũng chỉ khoảng 38%. Một đôi không đáng 100bb ở level 2.'},
+{n:'2026-12-22',g:'mtt',t:'Level thấp: 55 ở BTN',h:'5h 5c',b:'',x:'Level 1, cả bàn 150bb. UTG hay dính bài raise 2,5bb, mọi người bỏ tới bạn ở BTN.',a:['Theo','Bỏ','All-in'],c:0,w:'Bạn trúng sám 1 trên 8,5 lần, chỉ tốn 2,5bb và có vị trí. UTG hay dính bài thì một lần trúng ăn dư mức cần. Còn 20bb mà call kiểu này thì lỗ.'},
+{n:'2026-12-22',g:'mtt',t:'Level cao: QTo ở CO',h:'Qs Td',b:'',x:'Có ante. Bạn 20bb ở CO, mọi người bỏ. Ba người phía sau chơi chặt, mỗi người khoảng 30bb.',a:['Bỏ','Limp','Raise 2bb'],c:2,w:'Pot đã có 2,5bb. Raise 2bb chỉ cần họ bỏ 44% là hoà. Người chặt bỏ nhiều hơn thế. Ngồi chờ thì mỗi vòng mất hơn 10% stack.'},
+{n:'2026-12-22',g:'mtt',t:'Bubble: AQs trước chip leader',h:'Ah Qh',b:'',x:'Còn 6 người, 5 giải (40/25/16/11/8%). BTN 35bb đẩy, hay ép bàn. Bạn 20bb ở BB. Có một người chỉ còn 3bb.',a:['Theo','Bỏ'],c:1,w:'Bạn cần tới 69% equity vì người 3bb sắp bị loại trước. AQs trước hai lá bất kỳ cũng chỉ khoảng 66%. Theo lỗ khoảng 0,8% quỹ thưởng.'},
+{n:'2026-12-22',g:'mtt',t:'ITM: A7o ở BB',h:'Ac 7d',b:'',x:'Vừa vào tiền, còn 8 người, bốn bậc cuối thưởng bằng nhau. BTN 8bb đẩy, SB bỏ. Bạn 22bb ở BB.',a:['Bỏ','Theo'],c:1,w:'Cần 42% equity, A7o có khoảng 51% trước range đẩy 44% của BTN. Thua vẫn còn 14bb. Lúc bubble thì phải chặt hơn nhiều.'},
+{n:'2026-12-22',g:'mtt',t:'Heads-up: K5o ở BB',h:'Kc 5d',b:'',x:'Chỉ còn hai người, mỗi bên 10bb, có ante. SB đẩy hết.',a:['Bỏ, K5 quá yếu','Theo'],c:1,w:'Cần 42%, K5o có khoảng 49% trước range đẩy 74%. Bỏ ở đây mất khoảng 1,3bb. Heads-up thì K bất kỳ đã là bài khá.'},
+{n:'2026-12-22',g:'mtt',t:'Mystery: K7o, bạn nhiều chip hơn',h:'Kd 7c',b:'',x:'Mystery bounty, đã được rút phong bì. Bounty trung bình đáng 8bb. BTN 12bb đẩy, SB bỏ. Bạn 20bb ở BB.',a:['Theo','Bỏ'],c:0,w:'Có bounty nên chỉ cần khoảng 33% equity thay vì 43%. K7o có khoảng 41% ngay cả khi BTN chỉ đẩy 40% bài mạnh nhất. Giải thường thì đây là bài bỏ.'},
+{n:'2026-12-22',g:'mtt',t:'Mystery: bạn ít chip hơn',h:'8h 6c',b:'',x:'Mystery bounty, bounty trung bình đáng 5bb. Bạn 18bb ở BTN, SB và BB đều 28bb. Mọi người bỏ tới bạn.',a:['Đẩy all-in','Bỏ'],c:1,w:'SB và BB nhiều chip hơn nên họ theo rộng để ăn bounty của bạn, còn bạn không ăn được của họ. Range đẩy co lại còn khoảng 27%, 86o nằm ngoài xa.'},
 ];
-G.LESSONS=L;G.SPOTS=S;if(typeof module!=='undefined')module.exports={L,S};
+// ================= GIAI ĐOẠN GIẢI =================
+const ST=[
+{id:'early',t:'Level thấp',s:'Đầu giải, 60–150bb',m:'Giữ stack, kiếm chip từ người chơi yếu.',y:['Vào pot có vị trí','Cược to khi bài mạnh','Chơi đôi nhỏ, bài nối cùng chất khi rẻ'],x:['Dồn 100bb với một đôi','Bluff người không biết bỏ'],L:['mt12','mt10'],D:['m-early'],S:[16,17]},
+{id:'mid',t:'Level cao',s:'Có ante, 15–40bb',m:'Mỗi vòng mất khoảng 10% stack, phải chủ động kiếm.',y:['Cướp blind từ CO, BTN','3-bet all-in khi có 15–25bb','Thủ Big Blind rộng'],x:['Ngồi chờ bài đẹp','Để stack tụt dưới 8bb mới đẩy'],L:['mt13','mt2','mt3','mt4','mt9'],D:['m-rfi','m-push','m-reshove','m-bb'],S:[18,1,3,5]},
+{id:'bubble',t:'Bubble',s:'Sắp vào tiền',m:'Bị loại lúc này đắt nhất. Đẩy được, call thì phải chặt.',y:['Có nhiều chip: ép người stack vừa','Đẩy trước thay vì call','Để ý ai ngắn chip hơn bạn'],x:['Call mỏng vì bài đẹp','Đụng người nhiều chip hơn'],L:['mt1','mt5','mt7'],D:['m-bub'],S:[19,4]},
+{id:'itm',t:'ITM',s:'Vừa vào tiền',m:'Người ngắn chip đẩy rất rộng, bạn call rộng hơn.',y:['Call rộng hơn trước stack ngắn','Ngắn chip thì đẩy để gấp đôi','Xem bậc thưởng kế tiếp cách bao xa'],x:['Chơi bừa vì đã có tiền','Tiếp tục co như lúc bubble'],L:['mt14'],D:['m-itm'],S:[20]},
+{id:'final',t:'Bàn chung kết',s:'Mỗi bậc nhảy tiền lớn',m:'Stack to tránh nhau, chờ người ngắn chip bị loại trước.',y:['Xem risk premium trước khi call','Ép người đang sợ mất bậc','Đánh pot nhỏ với stack to'],x:['Call all-in vì “bài quá đẹp”','Bỏ quên stack của người khác'],L:['mt6'],D:['m-ft'],S:[0,2,7]},
+{id:'hu',t:'Heads-up',s:'Còn hai người',m:'Hết ICM. Chơi rộng gấp đôi, liên tục gây sức ép.',y:['Raise phần lớn số bài ở SB','Call rộng hơn khi còn dưới 12bb','Đổi cách chơi theo đối thủ'],x:['Chơi chặt như bàn 8 người'],L:['mt15'],D:['m-hu'],S:[21]}];
+G.LESSONS=L;G.SPOTS=S;G.STAGES=ST;if(typeof module!=='undefined')module.exports={L,S};
 })(typeof self!=='undefined'?self:globalThis);

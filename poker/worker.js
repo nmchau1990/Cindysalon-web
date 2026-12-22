@@ -1,4 +1,4 @@
-importScripts('eq.js?v=1','engine.js?v=1','charts.js?v=1');
+importScripts('eq.js?v=1','engine.js?v=2','charts.js?v=2');
 const P=PK,R=Math.random,pick=a=>a[R()*a.length|0];
 const deal=n=>{const s=[];while(s.length<n){const c=R()*52|0;if(!s.includes(c))s.push(c)}return s};
 const ch=id=>CHARTS.find(c=>c.id===id);
