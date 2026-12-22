@@ -6,6 +6,7 @@
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light dark">
+<meta name="apple-itunes-app" content="app-id=806260257, app-argument=https://www.ifortuna.cz/sazeni?deeplink=sazeni">
 <title>Kèo hôm nay</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚽</text></svg>">
 <style>
@@ -160,6 +161,11 @@ fetch('data.json?t='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;re
  try{const s=JSON.parse(sessionStorage.bongda||'null');if(s&&s.d===d.date){document.querySelectorAll('[data-id]').forEach(x=>{if(s.ids.includes(x.dataset.id)){x.checked=true;chosen.add(x.dataset.id)}});step=s.step||0;slip();goBtn()}}catch(e){}
  $('stake').addEventListener('input',slip);
  $('clr').addEventListener('click',()=>{chosen.clear();step=0;document.querySelectorAll('[data-id]').forEach(x=>x.checked=false);slip();goBtn()});
+ // ?thu=1: trang thử các kiểu link mở app Fortuna
+ if(/[?&]thu=1/.test(location.search)){
+  const u=new URL(d.picks[0].bet.u),P=u.pathname,O=u.origin,s=P.replace('/sazeni/','/sport/');
+  const V=[['Kiểu 1',O+P+'?deeplink=1'],['Kiểu 2',O+'/?deeplink='+encodeURIComponent(P)],['Kiểu 3',O+s],['Kiểu 4',O+P+'?deeplink='+encodeURIComponent(O+P)]];
+  $('ban').innerHTML=`<div class="card pad"><b>Thử mở app Fortuna</b><p class="mut">Bấm từng nút, xem nút nào mở app. Trận thử: ${esc(d.picks[0].match)}.</p>${V.map(([n,l])=>`<a class="fo" style="margin-top:10px" href="${esc(l)}" rel="nofollow">${n} ↗</a>`).join('')}</div>`}
 }).catch(()=>{$('upd').textContent='Chưa cập nhật. Không tải được dữ liệu, thử mở lại trang sau.'});
 </script>
 </body>
