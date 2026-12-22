@@ -133,26 +133,26 @@ const praeteritum = adultLesson({
   mistakes: ['„ich gingte“ → đúng: „ich ging“.', '„er kamt“ → đúng: „er kam“.', '„Nachdem ich esse, …“ → đúng: „Nachdem ich gegessen hatte, …“.'],
 }, `
 # words
-war | đã là / đã ở (sein)
-hatte | đã có (haben)
-ging | đã đi (gehen)
-kam | đã đến (kommen)
-sah | đã thấy (sehen)
-fand | đã tìm thấy (finden)
-konnte | đã có thể (können)
-musste | đã phải (müssen)
-wollte | đã muốn (wollen)
-früher | trước đây
-damals | hồi đó
-die Kindheit | tuổi thơ
-das Dorf | làng | 🏡
-die Zeitung | báo | 📰
-der Bericht | bản tin / báo cáo
-gründen | thành lập
-erzählen | kể
-plötzlich | đột nhiên
-endlich | cuối cùng
-das Märchen | truyện cổ tích | 📚
+war | đã là / đã ở (sein) |  | sein → ich/er war · du warst · wir/sie waren · Perfekt: ist gewesen
+hatte | đã có (haben) |  | haben → ich/er hatte · wir/sie hatten · Perfekt: hat gehabt
+ging | đã đi (gehen) |  | gehen → ich/er ging · wir/sie gingen · Perfekt: ist gegangen
+kam | đã đến (kommen) |  | kommen → ich/er kam · wir/sie kamen · Perfekt: ist gekommen
+sah | đã thấy (sehen) |  | sehen → ich/er sah · wir/sie sahen · Perfekt: hat gesehen
+fand | đã tìm thấy (finden) |  | finden → ich/er fand · wir/sie fanden · Perfekt: hat gefunden
+konnte | đã có thể (können) |  | können → ich/er konnte · wir/sie konnten (không có Umlaut)
+musste | đã phải (müssen) |  | müssen → ich/er musste · wir/sie mussten (không có Umlaut)
+wollte | đã muốn (wollen) |  | wollen → ich/er wollte · wir/sie wollten
+früher | trước đây |  | trạng từ · cũng là so sánh hơn của früh (sớm hơn)
+damals | hồi đó |  | trạng từ · chỉ một thời điểm đã qua
+die Kindheit | tuổi thơ |  | thường không có số nhiều
+das Dorf | làng | 🏡 | die Dörfer
+die Zeitung | báo | 📰 | die Zeitungen
+der Bericht | bản tin / báo cáo |  | die Berichte
+gründen | thành lập |  | er gründet · hat gegründet
+erzählen | kể |  | er erzählt · hat erzählt (không có ge-)
+plötzlich | đột nhiên |  | trạng từ / tính từ
+endlich | cuối cùng |  | trạng từ · Endlich! = Cuối cùng cũng xong!
+das Märchen | truyện cổ tích | 📚 | die Märchen
 
 # easy
 Gestern ___ ich krank. | Hôm qua tôi ốm. | war | bin; hatte | sein → war.
