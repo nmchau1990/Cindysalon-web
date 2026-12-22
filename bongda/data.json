@@ -62,11 +62,10 @@
     "ot": true
    },
    "live": {
-    "score": "37-52",
-    "min": "nghỉ giữa hiệp",
-    "at": "18:51",
-    "state": "live",
-    "now": "good"
+    "score": "71-90",
+    "at": "19:59",
+    "state": "end",
+    "result": "win"
    }
   },
   {
@@ -489,11 +488,10 @@
     "ot": true
    },
    "live": {
-    "score": "37-52",
-    "min": "nghỉ giữa hiệp",
-    "at": "18:51",
-    "state": "live",
-    "now": "good"
+    "score": "71-90",
+    "at": "19:59",
+    "state": "end",
+    "result": "win"
    }
   }
  ],
