@@ -1,151 +1,54 @@
 {
  "date": "2026-12-22",
- "updated": "11:57 22.12.2026",
+ "updated": "12:06 22.12.2026",
  "status": "ok",
  "message": "",
  "note": "",
  "picks": [
   {
-   "id": "hapoel-partizan",
-   "time": "19:45",
+   "id": "besiktas-fenerbahce-25",
+   "time": "18:00",
    "sport": "Bóng rổ",
-   "league": "EuroLeague",
-   "match": "Hapoel Tel Aviv – Partizan",
-   "selection": "Hapoel thắng sau 40 phút",
+   "league": "EuroLeague, vòng 19",
+   "match": "Beşiktaş – Fenerbahçe",
+   "selection": "Fenerbahçe chấp -2.5 (gồm hiệp phụ)",
    "market": [
-    1.49,
-    15,
-    3.05
+    1.51,
+    2.6
    ],
    "bet": {
-    "u": "https://www.ifortuna.cz/sazeni/basketbal/mezinarodni/euroliga-muzi/hapoel-tel-aviv-partizan-beograd?tab=offer",
-    "cz": "Výsledek zápasu → Hapoel Tel Aviv"
-   },
-   "reason": "Hapoel thắng Partizan 2 trong 3 lần gặp, nhưng phong độ đang kém và vừa đổi huấn luyện viên.",
-   "checks": {
-    "h2h": "no",
-    "form": "no",
-    "venue": "no",
-    "goals": "ok",
-    "squad": "na",
-    "motive": "ok"
-   },
-   "h2h": "Hapoel thắng 2 trong 3 lần: 97-84 (sân Hapoel) và 104-101 (sân Partizan mùa trước). Partizan thắng 1. Mức 67%, chưa tới 70%.",
-   "form": "Hapoel thua 2 trận EuroLeague liền (65-75 Fenerbahçe, 109-110 Žalgiris), cuối tuần thắng Maccabi Rishon 86-78 trong nước. Partizan cũng thua 2 trận liền (76-89 Efes, 71-80 Olympiacos). Sân nhà Hapoel 5 thắng 4 thua; sân khách Partizan 4 thắng 6 thua.",
-   "goals": "Hapoel ghi trung bình 89,6 điểm/trận, đứng thứ 3 giải. Partizan ghi 79,6, thuộc nhóm thấp nhất giải.",
-   "squad": "Partizan thiếu Vildoza và Marinkovic. Hapoel thiếu Blatt, Caboclo, Ennis; HLV Itoudis rời đội 18.12. Hapoel hạng 12 (8-10), cần thắng để đuổi nhóm play-in.",
-   "risk": "Kèo tính 40 phút: hòa sau 40 phút (phải đá hiệp phụ) là trượt. Đội vừa thay HLV nên khó đoán. Hapoel chưa nộp báo cáo chấn thương lúc cập nhật.",
-   "sources": [
-    {
-     "n": "Fortuna",
-     "u": "https://www.ifortuna.cz/sazeni/basketbal/mezinarodni/euroliga-muzi/hapoel-tel-aviv-partizan-beograd"
-    },
-    {
-     "n": "Dailysports",
-     "u": "https://dailysports.net/predictions/can-hapoel-use-their-home-advantage-against-partizan-hapoel-tel-aviv-vs-partizan-prediction-december-22-2026/"
-    },
-    {
-     "n": "Eurohoops",
-     "u": "https://www.eurohoops.net/en/euroleague/2053537/injury-report-round-19-zizic-returns-alston-marinkovic-out/"
-    }
-   ],
-   "grade": "A"
-  },
-  {
-   "id": "sparta-boleslav-hokej",
-   "time": "18:30",
-   "sport": "Khúc côn cầu",
-   "league": "Extraliga Séc",
-   "match": "Sparta Praha – Mladá Boleslav",
-   "selection": "Sparta thắng trong 60 phút",
-   "market": [
-    1.49,
-    4.75,
-    5.4
-   ],
-   "bet": {
-    "u": "https://www.ifortuna.cz/sazeni/hokej/cesko-3/1-cesko-1/sparta-praha-mlada-boleslav-1?tab=offer",
-    "cz": "Výsledek zápasu → Sparta Praha"
+    "u": "https://www.ifortuna.cz/sazeni/basketbal/mezinarodni/euroliga-muzi/besiktas-jk-fenerbahce-1?tab=offer",
+    "cz": "Handicap v zápasu (včetně prodloužení) → Fenerbahce (-2.5)"
    },
    "grade": "A",
-   "reason": "Boleslav thua 4 trận liền và thiếu một thủ môn, nhưng Sparta đá sân nhà không tốt.",
+   "reason": "Fenerbahçe thắng 8 trận liền, Beşiktaş thua 6 trận EuroLeague liền; chỉ cần thắng cách 3 điểm.",
    "checks": {
-    "h2h": "na",
-    "form": "no",
-    "venue": "no",
+    "h2h": "no",
+    "form": "ok",
+    "venue": "na",
     "goals": "ok",
     "squad": "ok",
     "motive": "ok"
    },
-   "h2h": "Mùa 2025/26 tìm được 3 trận, Sparta thắng cả 3: 7-2, 2-0, 4-1. Hai lần gặp sau đó (22.02.26 và 22.09.26) nguồn không ghi tỷ số nên chấm Thiếu dữ liệu.",
-   "form": "Sparta vừa thắng 2 trận liền. Boleslav thua 4 trận liền, lần thắng cuối là 29.11 (Třinec 3-0). Nhưng 3 trong 4 trận thua đó hòa sau 60 phút, mà kèo này hòa 60 phút là trượt. Sân nhà: Sparta chỉ được 15 điểm sau 12 trận.",
-   "goals": "Sau 28 trận: Sparta ghi 73, thủng 74; Boleslav ghi 60, thủng 87. Ước tính Sparta hơn khoảng nửa bàn.",
-   "squad": "Boleslav thiếu thủ môn Vojtěch Mokrý (chấn thương). Sparta đứng thứ 9 với 40 điểm, cần điểm. Chưa có số ngày nghỉ chính xác.",
-   "risk": "Kèo chỉ tính 60 phút, không tính hiệp phụ và luân lưu. Boleslav hay kéo trận đấu tới hiệp phụ.",
+   "h2h": "5 lần gặp gần nhất Fenerbahçe thắng 4: 93-68, 82-71, 77-75, 72-59, và thua 88-92 ngày 22.11.2026. 3 trong 5 trận thắng cách từ 3 điểm (60%, chưa tới 70%).",
+   "form": "Fenerbahçe 13-5, 5 trận EuroLeague gần nhất đều thắng cách từ 6 điểm: 75-65, 86-79, 95-85, 83-77, 98-85. Beşiktaş 6-12, vừa thua 73-113 và 77-84.",
+   "goals": "Fenerbahçe ghi 85,2, để thủng 78,6 điểm mỗi trận. Beşiktaş ghi 84,6.",
+   "squad": "Beşiktaş thiếu Walker (trung bình 14,3 điểm), Ugurlu, Birsen, Gabriel. Fenerbahçe thiếu Melli và Key.",
+   "risk": "Trận derby Istanbul. Lần gặp gần nhất Beşiktaş thắng. Fenerbahçe thắng cách 1-2 điểm là trượt.",
    "sources": [
     {
-     "n": "Fortuna",
-     "u": "https://www.ifortuna.cz/sazeni/hokej/cesko-3/1-cesko-1/sparta-praha-mlada-boleslav-1"
+     "n": "Eurohoops",
+     "u": "https://www.eurohoops.net/en/euroleague/2053537/injury-report-round-19-zizic-returns-alston-marinkovic-out/"
     },
     {
-     "n": "ČeskéNoviny",
-     "u": "https://www.ceskenoviny.cz/zpravy/extraliga-se-po-olympijske-pauze-rozjede-predehravkou-mezi-boleslavi-a-spartou/2789306"
-    },
-    {
-     "n": "ŽivéPřenosy",
-     "u": "https://www.ziveprenosyzdarma.cz/zivy-prenos/23c0b68533/sparta-praha-mlada-boleslav-22-12-2026"
-    }
-   ]
-  },
-  {
-   "id": "neptunas-buducnost",
-   "time": "18:00",
-   "sport": "Bóng rổ",
-   "league": "EuroCup",
-   "match": "Neptūnas – Budućnost",
-   "selection": "Budućnost thắng sau 40 phút",
-   "market": [
-    1.49,
-    14,
-    3.05
-   ],
-   "bet": {
-    "u": "https://www.ifortuna.cz/sazeni/basketbal/mezinarodni/eurocup-muzi/neptunas-klaipeda-buducnost-voli?tab=offer",
-    "cz": "Výsledek zápasu → Buducnost VOLI"
-   },
-   "reason": "Budućnost thắng lượt đi 104-89 và xếp trên hẳn, nhưng đá sân khách.",
-   "checks": {
-    "h2h": "na",
-    "form": "no",
-    "venue": "na",
-    "goals": "ok",
-    "squad": "na",
-    "motive": "ok"
-   },
-   "h2h": "Chỉ tìm được 1 trận: Budućnost thắng 104-89 (20.10.2026). Dưới 3 trận nên chấm Thiếu dữ liệu.",
-   "form": "EuroCup sau 10 vòng: Budućnost 6 thắng 4 thua, Neptūnas 2 thắng 8 thua. Budućnost vừa thắng Tofaş 103-90. Neptūnas vừa thua Bourg 84-91 và Chemnitz 78-82, nhưng thắng Tauragė 103-71 trong nước.",
-   "goals": "Hiệu số EuroCup: Budućnost +29, Neptūnas -63. Lượt đi cách 15 điểm.",
-   "squad": "Không tìm được tin vắng mặt chắc chắn. Budućnost hạng 3 bảng C, cần giữ chỗ.",
-   "risk": "Kèo tính 40 phút: hòa sau 40 phút (phải đá hiệp phụ) là trượt. Cả 2 trận Neptūnas thắng ở EuroCup đều trên sân nhà (sân nhà 2 thắng 3 thua).",
-   "sources": [
-    {
-     "n": "Fortuna",
-     "u": "https://www.ifortuna.cz/sazeni/basketbal/mezinarodni/eurocup-muzi/neptunas-klaipeda-buducnost-voli"
-    },
-    {
-     "n": "BasketNews (bảng điểm)",
-     "u": "https://basketnews.com/leagues/79-eurocup/standings.html"
-    },
-    {
-     "n": "Eurobasket",
-     "u": "https://www.eurobasket.com/Eurocup/news/1047488/Results-and-Stats-from-Eurocup-Round-10-of-Regular-Season"
+     "n": "Dailysports",
+     "u": "https://dailysports.net/predictions/istanbul-derby-two-different-objectives-euroleague-prediction-for-besiktas-vs-fenerbahce/"
     },
     {
      "n": "Scores24",
-     "u": "https://scores24.live/en/basketball/t-kk-buducnost-voli"
+     "u": "https://scores24.live/en/basketball/m-22-12-2026-besiktas-fenerbahce-istanbul-prediction"
     }
-   ],
-   "grade": "A"
+   ]
   },
   {
    "id": "inter-lazio",
@@ -189,101 +92,6 @@
    "sport": "Bóng đá"
   },
   {
-   "id": "slask-chemnitz",
-   "time": "19:00",
-   "sport": "Bóng rổ",
-   "league": "EuroCup",
-   "match": "Śląsk Wrocław – Chemnitz",
-   "selection": "Chemnitz thắng sau 40 phút",
-   "market": [
-    1.49,
-    14,
-    3.0
-   ],
-   "bet": {
-    "u": "https://www.ifortuna.cz/sazeni/basketbal/mezinarodni/eurocup-muzi/slask-wroclaw-chemnitz?tab=offer",
-    "cz": "Výsledek zápasu → Chemnitz"
-   },
-   "reason": "Śląsk thua 8 trận EuroCup liền; lượt đi Chemnitz thắng 95-67.",
-   "checks": {
-    "h2h": "na",
-    "form": "no",
-    "venue": "no",
-    "goals": "ok",
-    "squad": "na",
-    "motive": "ok"
-   },
-   "h2h": "Chỉ có 1 trận: Chemnitz thắng 95-67 trên sân nhà (21.10.2026). Dưới 3 trận nên chấm Thiếu dữ liệu.",
-   "form": "Chemnitz 5 trận gần nhất thắng 3: thắng Oldenburg 92-73, thua Trento 123-129, thắng Vechta 97-62, thắng Neptūnas 82-78, thua Rostock 87-88. Śląsk 5 trận thắng 1: thắng Słupsk 102-73, thua Napoli 75-77, Wałbrzych 73-75, Trento 77-89, Lublin 95-100.",
-   "goals": "EuroCup: Śląsk ghi 80, thủng 89 mỗi trận, chưa thắng trận sân nhà nào (0-5). Chemnitz ghi khoảng 95, thủng 89 ở mọi giải.",
-   "squad": "Nguồn không nêu ai vắng mặt. Chemnitz hạng 4 bảng C (5-5), cần thắng.",
-   "risk": "Kèo tính 40 phút: hòa sau 40 phút (phải đá hiệp phụ) là trượt. Chemnitz chỉ thắng 2 trong 4 trận EuroCup sân khách; Śląsk vừa thua đội đầu bảng Napoli đúng 2 điểm.",
-   "sources": [
-    {
-     "n": "Fortuna",
-     "u": "https://www.ifortuna.cz/sazeni/basketbal/mezinarodni/eurocup-muzi/slask-wroclaw-chemnitz"
-    },
-    {
-     "n": "Scores24",
-     "u": "https://scores24.live/en/basketball/m-22-12-2026-wks-slask-ii-wroclaw-bv-chemnitz-99--prediction"
-    },
-    {
-     "n": "BasketNews (bảng điểm)",
-     "u": "https://basketnews.com/leagues/79-eurocup/standings.html"
-    },
-    {
-     "n": "Eurobasket",
-     "u": "https://www.eurobasket.com/Eurocup/news/1047488/Results-and-Stats-from-Eurocup-Round-10-of-Regular-Season"
-    }
-   ],
-   "grade": "A"
-  },
-  {
-   "id": "gurney-suljovic",
-   "time": "13:45",
-   "sport": "Phi tiêu",
-   "league": "Giải vô địch thế giới PDC",
-   "match": "Gurney – Suljović",
-   "selection": "Gurney chấp +1.5 set",
-   "market": [
-    1.49,
-    2.45
-   ],
-   "bet": {
-    "u": "https://www.ifortuna.cz/sazeni/sipky/mezinarodni-13/pdc-mistrovstvi-sveta/gurney-d-suljovic-m?tab=offer",
-    "cz": "Handicap setů v zápasu → Gurney D. +1.5"
-   },
-   "reason": "Gurney chỉ cần thắng hoặc thua 2-3; đã thắng cả 3 lần gặp Suljović gần nhất.",
-   "checks": {
-    "h2h": "no",
-    "form": "no",
-    "venue": "na",
-    "goals": "ok",
-    "squad": "na",
-    "motive": "ok"
-   },
-   "h2h": "Gurney dẫn 11-10 sau 21 lần gặp và thắng 3 lần gần nhất. Mức 52% tính theo trận thắng.",
-   "form": "Vòng 1 cả hai đều thắng 3-0. Gurney 5 trận gần nhất thắng 3, thua 2.",
-   "goals": "Đánh 5 set, ai được 3 set trước là thắng. Darts News dự đoán Suljović thắng 3-2, vẫn trúng kèo này.",
-   "squad": "Không có tin chấn thương. Trận loại trực tiếp. Gurney hạng 31, Suljović hạng 53 thế giới.",
-   "risk": "Nhà cái đánh giá Suljović nhỉnh hơn. Suljović thắng 3-0 hoặc 3-1 là trượt.",
-   "sources": [
-    {
-     "n": "Fortuna",
-     "u": "https://www.ifortuna.cz/sazeni/sipky/mezinarodni-13/pdc-mistrovstvi-sveta/gurney-d-suljovic-m"
-    },
-    {
-     "n": "Darts News",
-     "u": "https://dartsnews.com/pdc/world-darts-championship-preview-bunting-bids-to-shine-hood-eyes-more-glory-and-suljovic-returns"
-    },
-    {
-     "n": "DartScores",
-     "u": "https://dartscores.co.uk/events/2027/pdc-world-darts-championship"
-    }
-   ],
-   "grade": "A"
-  },
-  {
    "id": "abuqair-degla",
    "time": "16:00",
    "league": "VĐQG Ai Cập",
@@ -325,181 +133,101 @@
    "sport": "Bóng đá"
   },
   {
-   "id": "bunting-wenig",
-   "time": "16:45",
-   "sport": "Phi tiêu",
-   "league": "Giải vô địch thế giới PDC",
-   "match": "Bunting – Wenig",
-   "selection": "Wenig chấp +2.5 set (được ít nhất 1 set)",
+   "id": "bayern-olympiacos-35",
+   "time": "20:00",
+   "sport": "Bóng rổ",
+   "league": "EuroLeague, vòng 19",
+   "match": "Bayern Munich – Olympiacos",
+   "selection": "Olympiacos chấp -3.5 (gồm hiệp phụ)",
    "market": [
-    1.5,
-    2.42
+    1.54,
+    2.5
    ],
    "bet": {
-    "u": "https://www.ifortuna.cz/sazeni/sipky/mezinarodni-13/pdc-mistrovstvi-sveta/bunting-s-wenig-l?tab=offer",
-    "cz": "Handicap setů v zápasu → Wenig L. +2.5"
+    "u": "https://www.ifortuna.cz/sazeni/basketbal/mezinarodni/euroliga-muzi/bayern-munchen-olympiakos-piraeus?tab=offer",
+    "cz": "Handicap v zápasu (včetně prodloužení) → Olympiakos Piraeus (-3.5)"
    },
-   "reason": "Wenig chỉ cần thắng 1 set; Bunting vòng 1 ném không tốt, nhưng hai trang đều đoán Bunting thắng 3-0.",
+   "reason": "Đội đầu bảng thắng 4 trong 5 trận gần nhất, Bayern thua 4 trong 5; cần thắng cách từ 4 điểm.",
    "checks": {
     "h2h": "na",
-    "form": "na",
+    "form": "ok",
     "venue": "na",
-    "goals": "no",
-    "squad": "na",
-    "motive": "ok"
-   },
-   "h2h": "Hai người chưa từng gặp nhau.",
-   "form": "Vòng 1: Bunting thắng Sakai 3-0, trung bình 86,20 và trượt 21 mũi kết thúc. Wenig thắng Pruim 3-0, trung bình 82,42.",
-   "goals": "Đánh 5 set, ai được 3 set trước là thắng. Chỉ 3-0 mới trượt.",
-   "squad": "Không có tin chấn thương. Trận loại trực tiếp. Bunting hạng 10, Wenig hạng 65 thế giới.",
-   "risk": "Chênh lệch trình độ lớn. Darts News và The Stats Zone cùng dự đoán Bunting 3-0. Số liệu không ủng hộ kèo này, chỉ có tỷ lệ nhà cái.",
-   "sources": [
-    {
-     "n": "Fortuna",
-     "u": "https://www.ifortuna.cz/sazeni/sipky/mezinarodni-13/pdc-mistrovstvi-sveta/bunting-s-wenig-l"
-    },
-    {
-     "n": "Darts News",
-     "u": "https://dartsnews.com/pdc/world-darts-championship-preview-bunting-bids-to-shine-hood-eyes-more-glory-and-suljovic-returns"
-    },
-    {
-     "n": "The Stats Zone",
-     "u": "https://www.thestatszone.com/stephen-bunting-vs-lukas-wenig-preview-prediction-2026-27-pdc-world-darts-championship-second-round-253999"
-    }
-   ],
-   "grade": "B"
-  },
-  {
-   "id": "bologna-real",
-   "time": "20:30",
-   "sport": "Bóng rổ",
-   "league": "EuroLeague",
-   "match": "Virtus Bologna – Real Madrid",
-   "selection": "Real Madrid thắng sau 40 phút",
-   "market": [
-    1.53,
-    15,
-    2.9
-   ],
-   "bet": {
-    "u": "https://www.ifortuna.cz/sazeni/basketbal/mezinarodni/euroliga-muzi/virtus-bologna-real-madrid?tab=offer",
-    "cz": "Výsledek zápasu → Real Madrid"
-   },
-   "reason": "Real thắng 4 trong 5 lần gặp gần nhất, nhưng sân khách mùa này kém và Bologna đang tốt.",
-   "checks": {
-    "h2h": "ok",
-    "form": "no",
-    "venue": "no",
     "goals": "ok",
     "squad": "no",
     "motive": "ok"
    },
-   "h2h": "Real thắng 4/5: 92-84 (05.03.26), thua 68-74 (30.09.25), thắng 80-67 (13.03.25), 98-86 (12.11.24), 89-74 (15.03.24).",
-   "form": "Real 5 trận gần nhất thắng 3: Valencia 107-101, Barcelona 89-77, Žalgiris 108-93; thua Bayern 99-100, Paris 75-80. Bologna thắng 4/5. Real sân khách 3 thắng 6 thua; Bologna sân nhà 5 thắng 4 thua.",
-   "goals": "Real ghi 95,3, thủng 89,8 mỗi trận. Bologna ghi 89,5.",
-   "squad": "Real thiếu Deck và Garuba, Luwawu-Cabarrot chưa chắc. Bologna thiếu Casarin và Ferrari. Hai đội sát nhau: hạng 7 (10-8) và hạng 11 (9-9).",
-   "risk": "Kèo tính 40 phút: hòa sau 40 phút (phải đá hiệp phụ) là trượt. Phong độ gần đây nghiêng về Bologna.",
+   "h2h": "Olympiacos thắng 4 trong 5 lần gặp gần nhất. Nguồn không ghi tỷ số nên chưa tính được cách biệt.",
+   "form": "Olympiacos 14-4, sân khách 7-2. 5 trận gần nhất: 104-79, 97-81, 76-83, 71-64, 80-71; 4 trong 5 trận thắng cách từ 7 điểm. Bayern 5-13, thua 4 trong 5 trận gần nhất.",
+   "goals": "Olympiacos ghi 88,3, để thủng 79,8 điểm mỗi trận.",
+   "squad": "Olympiacos thiếu Papanikolaou, Dorsey, Montero. Bayern thiếu Beauchamp; Washington và Hollatz nghỉ trận cuối tuần. Olympiacos chỉ hơn hai đội sau một trận thắng.",
+   "risk": "Olympiacos thiếu 3 người. Thắng cách 1-3 điểm là trượt. Bayern từng thắng Real Madrid 100-99 trên sân khách mùa này.",
    "sources": [
     {
-     "n": "Fortuna",
-     "u": "https://www.ifortuna.cz/sazeni/basketbal/mezinarodni/euroliga-muzi/virtus-bologna-real-madrid"
+     "n": "Eurohoops",
+     "u": "https://www.eurohoops.net/en/euroleague/2053537/injury-report-round-19-zizic-returns-alston-marinkovic-out/"
     },
     {
-     "n": "Tipsterio",
-     "u": "https://tipsterio.de/sportwetten-tipps/virtus-bologna-vs-real-madrid-wett-tipp-prognose-22-12-2026"
+     "n": "BasketNews",
+     "u": "https://basketnews.com/leagues/25-euroleague/standings.html"
     },
     {
-     "n": "Dailysports",
-     "u": "https://dailysports.net/predictions/another-high-scoring-thriller-virtus-bologna-vs-real-madrid-prediction-22122026/"
+     "n": "BasketballSphere",
+     "u": "https://basketballsphere.com/en/bayern-vs-olympiacos-prediction-odds-euroleague-december-22-2026/"
+    },
+    {
+     "n": "News Minimalist",
+     "u": "https://www.newsminimalist.com/articles/olympiacos-visits-bayern-munich-to-keep-euroleague-top-spot-8552bf7f"
     }
    ],
    "grade": "B"
   },
   {
-   "id": "noppert-hood",
-   "time": "15:45",
-   "sport": "Phi tiêu",
-   "league": "Giải vô địch thế giới PDC",
-   "match": "Noppert – Hood",
-   "selection": "Hood chấp +1.5 set",
+   "id": "sporting-estoril",
+   "time": "21:45",
+   "league": "VĐQG Bồ Đào Nha",
+   "match": "Sporting CP – Estoril",
+   "selection": "Sporting chấp -1.5",
    "market": [
-    1.51,
-    2.39
+    1.54,
+    2.43
    ],
-   "bet": {
-    "u": "https://www.ifortuna.cz/sazeni/sipky/mezinarodni-13/pdc-mistrovstvi-sveta/noppert-d-hood-j?tab=offer",
-    "cz": "Handicap setů v zápasu → Hood J. +1.5"
-   },
-   "reason": "Hood chỉ cần thắng hoặc thua 2-3; đang dẫn đối đầu 3-2 và loại Noppert ở giải này năm ngoái.",
+   "grade": "B",
+   "reason": "Sporting thắng cả 6 lần đối đầu gần nhất, nhưng chỉ 4 lần cách từ 2 bàn.",
    "checks": {
     "h2h": "no",
-    "form": "na",
-    "venue": "na",
-    "goals": "ok",
+    "form": "ok",
+    "venue": "ok",
+    "goals": "no",
     "squad": "na",
     "motive": "ok"
    },
-   "h2h": "Hood dẫn 3-2 sau 5 lần gặp. Năm ngoái Hood loại Noppert ở vòng 2 giải này. Đầu năm nay Noppert thắng 6-3. Mức 60%, chưa tới 70%.",
-   "form": "Vòng 1: Hood thắng Larsson 3-1. Noppert phải đánh đủ 5 set mới thắng Hall.",
-   "goals": "Đánh 5 set, ai được 3 set trước là thắng. Darts News dự đoán Noppert thắng 3-2, vẫn trúng kèo này.",
-   "squad": "Không có tin chấn thương. Trận loại trực tiếp.",
-   "risk": "Noppert được đánh giá cao hơn. Noppert thắng 3-0 hoặc 3-1 là trượt.",
+   "h2h": "27.02.26 Sporting 3-0; 27.09.25 Estoril 0-1; 03.03.25 Sporting 3-1; 27.09.24 Estoril 0-3; 11.05.24 Estoril 0-1; 05.01.24 Sporting 5-1. Sporting thắng 6/6, trong đó 4 trận cách từ 2 bàn. Cả 3 trận trên sân Sporting đều cách từ 2 bàn. Tỷ lệ 4/6 (67%), dưới ngưỡng 70%.",
+   "form": "Sporting: thắng Gil Vicente 4-0 (khách), thắng Marítimo 3-2 (nhà), thua Porto 0-2 (khách), thắng Moreirense 1-0 (nhà), thắng Casa Pia 2-0 (khách). Estoril: thắng Santa Clara 2-0 (nhà), thua Gil Vicente 1-4 (khách), thua Porto 0-4 (khách), thua Moreirense 1-3 (nhà), thua Viseu 1-2 (khách).",
+   "goals": "5 trận: Sporting ghi 2,0, thủng 0,8 bàn/trận; Estoril ghi 1,0, thủng 2,6. Cách biệt ước tính 1,4 bàn, hơi thấp hơn mức chấp 1.5 nên chấm Không đạt. 10 trận gần nhất trên 2.5 bàn: Sporting 5/10, Estoril 6/10.",
+   "squad": "Nguồn không có tin chấn thương của Sporting; Estoril không báo ca vắng quan trọng. Sporting được đánh giá phải lấy đủ 3 điểm. Chưa có số ngày nghỉ chính xác.",
+   "risk": "Hai trận sân nhà gần nhất Sporting chỉ thắng cách 1 bàn. Phải thắng từ 2 bàn mới trúng.",
    "sources": [
     {
      "n": "Fortuna",
-     "u": "https://www.ifortuna.cz/sazeni/sipky/mezinarodni-13/pdc-mistrovstvi-sveta/noppert-d-hood-j"
+     "u": "https://www.ifortuna.cz/sazeni/fotbal/portugalsko-4/1-portugalsko-1/sporting-cp-estoril-praia"
     },
     {
-     "n": "Darts News",
-     "u": "https://dartsnews.com/pdc/world-darts-championship-preview-bunting-bids-to-shine-hood-eyes-more-glory-and-suljovic-returns"
-    }
-   ],
-   "grade": "B"
-  }
- ],
- "mid": [
-  {
-   "id": "inter-lazio-1",
-   "time": "21:00",
-   "league": "Siêu cúp Ý",
-   "match": "Inter – Lazio",
-   "selection": "Inter thắng trong 90 phút",
-   "market": [
-    1.76,
-    4.2,
-    4.3
-   ],
-   "grade": "M",
-   "reason": "Inter thắng 5, hòa 1 trong 6 lần gặp Lazio gần nhất và đang ghi 3 bàn/trận ở Serie A.",
-   "checks": {
-    "h2h": "ok",
-    "form": "no",
-    "venue": "na",
-    "goals": "ok",
-    "squad": "ok",
-    "motive": "ok"
-   },
-   "h2h": "6 trận gần nhất: Inter thắng 5, hòa 1, tổng tỷ số 17-2. Lazio thắng Inter lần cuối tháng 8.2022.",
-   "form": "Inter 6 trận: thắng Genoa 4-0 và 1-0, hòa Frosinone 4-4, thua Dortmund 1-2, hòa Torino 3-3, thắng Lecce 5-1. Lazio 6 trận: hòa Napoli 1-1, thắng Lecce 3-0, thắng Torino 2-1, hòa Atalanta 2-2, thắng Roma 2-1, thắng Frosinone 6-2. Lazio bất bại ở Serie A; ngoài Rome thắng 7, hòa 1. Nguồn không tách sân cho 12 trận này.",
-   "goals": "Inter ghi trung bình 3 bàn/trận ở Serie A. 6 trận gần nhất: Inter ghi 18, thủng 10; Lazio ghi 16, thủng 7.",
-   "squad": "Inter chỉ chắc chắn thiếu Carlos Augusto; Thuram và Bastoni đã trở lại. Lazio có thể thiếu Sutalo. Cả hai đá trận gần nhất thứ Sáu 18.12, nghỉ 3 ngày. Trận tranh cúp, cả hai đều cần thắng.",
-   "risk": "Lazio bất bại ở Serie A. Inter chỉ thắng 3 trong 6 trận gần nhất. Hòa sau 90 phút là trượt, dù Inter thắng ở hiệp phụ hay luân lưu.",
-   "sources": [
-    {
-     "n": "Fortuna",
-     "u": "https://www.ifortuna.cz/sazeni/fotbal/italie-1/italie-superpohar/inter-milano-lazio"
+     "n": "Gainblers",
+     "u": "https://gainblers.com/us/bets/football/portugal/primeira-liga/sporting-estorilpraia/"
     },
     {
-     "n": "Sports Mole",
-     "u": "https://sportsmole.co.uk/football/inter-milan/preview/inter-milan-vs-lazio-prediction-team-news-lineups_611557.html"
+     "n": "RatingBet",
+     "u": "https://ratingbet.com/predictions/sporting-lisbon-vs-estoril-praia-prediction-expert-analysis-possible-lineups-december-22-2026/"
     }
    ],
    "bet": {
-    "u": "https://www.ifortuna.cz/sazeni/fotbal/italie-1/italie-superpohar/inter-milano-lazio?tab=offer",
-    "cz": "Výsledek zápasu → Inter Milano"
+    "u": "https://www.ifortuna.cz/sazeni/fotbal/portugalsko-4/1-portugalsko-1/sporting-cp-estoril-praia?tab=offer",
+    "cz": "Handicap v zápasu → Sporting CP (-1.5)"
    },
    "sport": "Bóng đá"
-  },
+  }
+ ],
+ "mid": [
   {
    "id": "sporting-estoril-2",
    "time": "21:45",
@@ -638,77 +366,28 @@
      "u": "https://scores24.live/en/basketball/m-22-12-2026-besiktas-fenerbahce-istanbul-prediction"
     }
    ]
-  },
-  {
-   "id": "pardubice-vary",
-   "time": "18:00",
-   "sport": "Khúc côn cầu",
-   "league": "Extraliga Séc",
-   "match": "Pardubice – Karlovy Vary",
-   "selection": "Pardubice chấp -1.5 (60 phút)",
-   "market": [
-    2.0,
-    1.78
-   ],
-   "bet": {
-    "u": "https://www.ifortuna.cz/sazeni/hokej/cesko-3/1-cesko-1/pardubice-karlovy-vary?tab=offer",
-    "cz": "Handicap v zápasu → 1 (-1.5)"
-   },
-   "grade": "M",
-   "reason": "Đội đầu bảng thắng 7 trận sân nhà liền và mùa này thắng Vary cả 2 lần, đều cách từ 2 bàn.",
-   "checks": {
-    "h2h": "na",
-    "form": "ok",
-    "venue": "no",
-    "goals": "no",
-    "squad": "na",
-    "motive": "ok"
-   },
-   "h2h": "Mùa này Pardubice thắng cả hai: 5-2 (20.9) và 4-2 (30.10). Pardubice có điểm 17 lần gặp liền.",
-   "form": "Pardubice có điểm 9 trận liền, thắng 8 trận trước khi thua Litvínov 3-4 hiệp phụ hôm Chủ nhật. Karlovy Vary thắng 4 trong 5 trận gần nhất.",
-   "goals": "Pardubice 105:64, Vary 67:57, đều sau 28 trận. Ước tính Pardubice hơn khoảng nửa bàn, thấp hơn mức chấp.",
-   "squad": "Không tìm được tin vắng mặt. Pardubice chỉ hơn Třinec 1 điểm nên cần thắng.",
-   "risk": "Vary thủ rất chắc, thủ môn Frodl cản 94,97% cú sút. 3 trận sân nhà gần đây của Pardubice có 2 trận chỉ thắng cách 1 bàn hoặc luân lưu.",
-   "sources": [
-    {
-     "n": "ČTK / České noviny",
-     "u": "https://www.ceskenoviny.cz/zpravy/pardubice-se-v-predvanocnim-kole-utkaji-s-vary-liberec-privita-kladno/2918429"
-    },
-    {
-     "n": "iSport",
-     "u": "https://isport.blesk.cz/clanek/hokej-tipsport-extraliga/483533/online-pardubice-proti-varum-kladno-celi-liberci-na-spartu-prijede-boleslav.html"
-    },
-    {
-     "n": "HC Dynamo Pardubice",
-     "u": "https://www.hcdynamo.cz/matches/MUZ"
-    },
-    {
-     "n": "Hokej.cz",
-     "u": "https://www.hokej.cz/klub/hc-dynamo-pardubice/12/zapasy"
-    }
-   ]
   }
  ],
  "tickets": [
   {
    "ids": [
-    "hapoel-partizan",
-    "sparta-boleslav-hokej"
-   ]
-  },
-  {
-   "ids": [
-    "hapoel-partizan",
-    "sparta-boleslav-hokej",
-    "neptunas-buducnost"
-   ]
-  },
-  {
-   "ids": [
-    "hapoel-partizan",
-    "sparta-boleslav-hokej",
-    "neptunas-buducnost",
+    "besiktas-fenerbahce-25",
     "inter-lazio"
+   ]
+  },
+  {
+   "ids": [
+    "besiktas-fenerbahce-25",
+    "inter-lazio",
+    "abuqair-degla"
+   ]
+  },
+  {
+   "ids": [
+    "besiktas-fenerbahce-25",
+    "inter-lazio",
+    "abuqair-degla",
+    "bayern-olympiacos-35"
    ]
   }
  ],
