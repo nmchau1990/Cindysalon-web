@@ -1,9 +1,9 @@
 {
  "date": "2026-12-22",
- "updated": "11:33 22.12.2026",
+ "updated": "11:46 22.12.2026",
  "status": "ok",
  "message": "",
- "note": "Từ hôm nay chọn kèo theo xác suất trúng cao nhất. Hạng A giờ là từ 62%, B từ 58%, C từ 55%.",
+ "note": "Mới: có thêm mục kèo 1.70-2.20 bên dưới, nâng kèo chấp cho đội mạnh, phong độ tốt.",
  "picks": [
   {
    "id": "inter-lazio",
@@ -316,6 +316,196 @@
     "cz": "Počet gólů v zápasu → Více než 2.5"
    },
    "sport": "Bóng đá"
+  }
+ ],
+ "mid": [
+  {
+   "id": "sporting-estoril-2",
+   "time": "21:45",
+   "league": "VĐQG Bồ Đào Nha",
+   "match": "Sporting CP – Estoril",
+   "selection": "Sporting chấp -2 (thắng cách đúng 2 bàn: hoàn tiền)",
+   "market": [
+    1.81,
+    1.97
+   ],
+   "grade": "M",
+   "reason": "Sporting thắng cả 6 lần đối đầu gần nhất và 4 trong 5 trận mới đây, Estoril thua 4 trong 5.",
+   "checks": {
+    "h2h": "no",
+    "form": "ok",
+    "venue": "ok",
+    "goals": "no",
+    "squad": "na",
+    "motive": "ok"
+   },
+   "h2h": "27.02.26 Sporting 3-0; 27.09.25 Estoril 0-1; 03.03.25 Sporting 3-1; 27.09.24 Estoril 0-3; 11.05.24 Estoril 0-1; 05.01.24 Sporting 5-1. Sporting thắng 6/6, trong đó 4 trận cách từ 2 bàn. Cả 3 trận trên sân Sporting đều cách từ 2 bàn. Tỷ lệ 4/6 (67%), dưới ngưỡng 70%.",
+   "form": "Sporting: thắng Gil Vicente 4-0 (khách), thắng Marítimo 3-2 (nhà), thua Porto 0-2 (khách), thắng Moreirense 1-0 (nhà), thắng Casa Pia 2-0 (khách). Estoril: thắng Santa Clara 2-0 (nhà), thua Gil Vicente 1-4 (khách), thua Porto 0-4 (khách), thua Moreirense 1-3 (nhà), thua Viseu 1-2 (khách).",
+   "goals": "5 trận: Sporting ghi 2,0, thủng 0,8 bàn/trận; Estoril ghi 1,0, thủng 2,6. Cách biệt ước tính 1,4 bàn, hơi thấp hơn mức chấp 1.5 nên chấm Không đạt. 10 trận gần nhất trên 2.5 bàn: Sporting 5/10, Estoril 6/10.",
+   "squad": "Nguồn không có tin chấn thương của Sporting; Estoril không báo ca vắng quan trọng. Sporting được đánh giá phải lấy đủ 3 điểm. Chưa có số ngày nghỉ chính xác.",
+   "risk": "Hai trận sân nhà gần nhất Sporting chỉ thắng cách 1 bàn. Phải thắng từ 3 bàn mới ăn, cách 2 bàn thì hoàn tiền.",
+   "sources": [
+    {
+     "n": "Fortuna",
+     "u": "https://www.ifortuna.cz/sazeni/fotbal/portugalsko-4/1-portugalsko-1/sporting-cp-estoril-praia"
+    },
+    {
+     "n": "Gainblers",
+     "u": "https://gainblers.com/us/bets/football/portugal/primeira-liga/sporting-estorilpraia/"
+    },
+    {
+     "n": "RatingBet",
+     "u": "https://ratingbet.com/predictions/sporting-lisbon-vs-estoril-praia-prediction-expert-analysis-possible-lineups-december-22-2026/"
+    }
+   ],
+   "bet": {
+    "u": "https://www.ifortuna.cz/sazeni/fotbal/portugalsko-4/1-portugalsko-1/sporting-cp-estoril-praia?tab=offer",
+    "cz": "Handicap v zápasu → Sporting CP (-2)"
+   },
+   "sport": "Bóng đá"
+  },
+  {
+   "id": "bayern-olympiacos",
+   "time": "20:00",
+   "sport": "Bóng rổ",
+   "league": "EuroLeague, vòng 19",
+   "match": "Bayern Munich – Olympiacos",
+   "selection": "Olympiacos chấp -6.5 (gồm hiệp phụ)",
+   "market": [
+    1.9,
+    1.91
+   ],
+   "bet": {
+    "u": "https://www.ifortuna.cz/sazeni/basketbal/mezinarodni/euroliga-muzi/bayern-munchen-olympiakos-piraeus?tab=offer",
+    "cz": "Handicap v zápasu (včetně prodloužení) → Olympiakos Piraeus (-6.5)"
+   },
+   "reason": "Đội đầu bảng gặp đội 5 thắng 13 thua, nhưng phải thắng cách từ 7 điểm.",
+   "checks": {
+    "h2h": "na",
+    "form": "ok",
+    "venue": "na",
+    "goals": "ok",
+    "squad": "no",
+    "motive": "ok"
+   },
+   "h2h": "Olympiacos thắng 4 trong 5 lần gặp gần nhất. Nguồn không ghi tỷ số nên chưa tính được cách biệt.",
+   "form": "Olympiacos 14-4, sân khách 7-2. 5 trận gần nhất: 104-79, 97-81, 76-83, 71-64, 80-71; 4 trong 5 trận thắng cách từ 7 điểm. Bayern 5-13, thua 4 trong 5 trận gần nhất.",
+   "goals": "Olympiacos ghi 88,3, để thủng 79,8 điểm mỗi trận.",
+   "squad": "Olympiacos thiếu Papanikolaou, Dorsey, Montero. Bayern thiếu Beauchamp; Washington và Hollatz nghỉ trận cuối tuần. Olympiacos chỉ hơn hai đội sau một trận thắng.",
+   "risk": "Olympiacos thắng nhưng cách dưới 7 điểm thì kèo vẫn trượt. Bayern từng thắng Real Madrid 100-99 trên sân khách mùa này.",
+   "sources": [
+    {
+     "n": "Eurohoops",
+     "u": "https://www.eurohoops.net/en/euroleague/2053537/injury-report-round-19-zizic-returns-alston-marinkovic-out/"
+    },
+    {
+     "n": "BasketNews",
+     "u": "https://basketnews.com/leagues/25-euroleague/standings.html"
+    },
+    {
+     "n": "BasketballSphere",
+     "u": "https://basketballsphere.com/en/bayern-vs-olympiacos-prediction-odds-euroleague-december-22-2026/"
+    },
+    {
+     "n": "News Minimalist",
+     "u": "https://www.newsminimalist.com/articles/olympiacos-visits-bayern-munich-to-keep-euroleague-top-spot-8552bf7f"
+    }
+   ],
+   "grade": "M"
+  },
+  {
+   "id": "besiktas-fenerbahce",
+   "time": "18:00",
+   "sport": "Bóng rổ",
+   "league": "EuroLeague, vòng 19",
+   "match": "Beşiktaş – Fenerbahçe",
+   "selection": "Fenerbahçe chấp -6.5 (gồm hiệp phụ)",
+   "market": [
+    1.97,
+    1.84
+   ],
+   "bet": {
+    "u": "https://www.ifortuna.cz/sazeni/basketbal/mezinarodni/euroliga-muzi/besiktas-jk-fenerbahce-1?tab=offer",
+    "cz": "Handicap v zápasu (včetně prodloužení) → Fenerbahce (-6.5)"
+   },
+   "grade": "M",
+   "reason": "Fenerbahçe thắng 8 trận liền, Beşiktaş thua 6 trận EuroLeague liền.",
+   "checks": {
+    "h2h": "no",
+    "form": "ok",
+    "venue": "na",
+    "goals": "no",
+    "squad": "ok",
+    "motive": "ok"
+   },
+   "h2h": "5 lần gặp gần nhất Fenerbahçe thắng 4: 93-68, 82-71, 77-75, 72-59, và thua 88-92 ngày 22.11.2026. 3 trong 5 trận thắng cách từ 7 điểm.",
+   "form": "Fenerbahçe 13-5, 5 trận EuroLeague gần nhất đều thắng: 75-65, 86-79, 95-85, 83-77, 98-85; 4 trong 5 trận cách từ 7 điểm. Beşiktaş 6-12, vừa thua 73-113 và 77-84.",
+   "goals": "Fenerbahçe ghi 85,2, để thủng 78,6 điểm mỗi trận. Beşiktaş ghi 84,6.",
+   "squad": "Beşiktaş thiếu Walker (trung bình 14,3 điểm), Ugurlu, Birsen, Gabriel. Fenerbahçe thiếu Melli và Key.",
+   "risk": "Trận derby Istanbul. Lần gặp gần nhất Beşiktaş thắng. Fenerbahçe thắng cách dưới 7 điểm là trượt.",
+   "sources": [
+    {
+     "n": "Eurohoops",
+     "u": "https://www.eurohoops.net/en/euroleague/2053537/injury-report-round-19-zizic-returns-alston-marinkovic-out/"
+    },
+    {
+     "n": "Dailysports",
+     "u": "https://dailysports.net/predictions/istanbul-derby-two-different-objectives-euroleague-prediction-for-besiktas-vs-fenerbahce/"
+    },
+    {
+     "n": "Scores24",
+     "u": "https://scores24.live/en/basketball/m-22-12-2026-besiktas-fenerbahce-istanbul-prediction"
+    }
+   ]
+  },
+  {
+   "id": "pardubice-vary",
+   "time": "18:00",
+   "sport": "Khúc côn cầu",
+   "league": "Extraliga Séc",
+   "match": "Pardubice – Karlovy Vary",
+   "selection": "Pardubice chấp -1.5 (60 phút)",
+   "market": [
+    2.0,
+    1.78
+   ],
+   "bet": {
+    "u": "https://www.ifortuna.cz/sazeni/hokej/cesko-3/1-cesko-1/pardubice-karlovy-vary?tab=offer",
+    "cz": "Handicap v zápasu → 1 (-1.5)"
+   },
+   "grade": "M",
+   "reason": "Đội đầu bảng thắng 7 trận sân nhà liền và mùa này thắng Vary cả 2 lần, đều cách từ 2 bàn.",
+   "checks": {
+    "h2h": "na",
+    "form": "ok",
+    "venue": "no",
+    "goals": "no",
+    "squad": "na",
+    "motive": "ok"
+   },
+   "h2h": "Mùa này Pardubice thắng cả hai: 5-2 (20.9) và 4-2 (30.10). Pardubice có điểm 17 lần gặp liền.",
+   "form": "Pardubice có điểm 9 trận liền, thắng 8 trận trước khi thua Litvínov 3-4 hiệp phụ hôm Chủ nhật. Karlovy Vary thắng 4 trong 5 trận gần nhất.",
+   "goals": "Pardubice 105:64, Vary 67:57, đều sau 28 trận. Ước tính Pardubice hơn khoảng nửa bàn, thấp hơn mức chấp.",
+   "squad": "Không tìm được tin vắng mặt. Pardubice chỉ hơn Třinec 1 điểm nên cần thắng.",
+   "risk": "Vary thủ rất chắc, thủ môn Frodl cản 94,97% cú sút. 3 trận sân nhà gần đây của Pardubice có 2 trận chỉ thắng cách 1 bàn hoặc luân lưu.",
+   "sources": [
+    {
+     "n": "ČTK / České noviny",
+     "u": "https://www.ceskenoviny.cz/zpravy/pardubice-se-v-predvanocnim-kole-utkaji-s-vary-liberec-privita-kladno/2918429"
+    },
+    {
+     "n": "iSport",
+     "u": "https://isport.blesk.cz/clanek/hokej-tipsport-extraliga/483533/online-pardubice-proti-varum-kladno-celi-liberci-na-spartu-prijede-boleslav.html"
+    },
+    {
+     "n": "HC Dynamo Pardubice",
+     "u": "https://www.hcdynamo.cz/matches/MUZ"
+    },
+    {
+     "n": "Hokej.cz",
+     "u": "https://www.hokej.cz/klub/hc-dynamo-pardubice/12/zapasy"
+    }
+   ]
   }
  ],
  "tickets": [
