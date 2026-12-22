@@ -125,6 +125,13 @@
    "rule": {
     "t": "over",
     "line": 2.5
+   },
+   "live": {
+    "score": "0-1",
+    "min": "nghỉ giữa hiệp",
+    "at": "21:58",
+    "state": "live",
+    "now": "even"
    }
   },
   {
@@ -240,11 +247,10 @@
     "ot": true
    },
    "live": {
-    "score": "31-47",
-    "min": "nghỉ giữa hiệp",
-    "at": "20:44",
-    "state": "live",
-    "now": "good"
+    "score": "71-94",
+    "at": "21:58",
+    "state": "end",
+    "result": "win"
    }
   },
   {
@@ -309,6 +315,13 @@
     "t": "hcap",
     "side": "home",
     "line": -1.5
+   },
+   "live": {
+    "score": "0-0",
+    "min": "phút 9",
+    "at": "21:58",
+    "state": "live",
+    "now": "bad"
    }
   }
  ],
@@ -375,6 +388,13 @@
     "t": "hcap",
     "side": "home",
     "line": -2
+   },
+   "live": {
+    "score": "0-0",
+    "min": "phút 9",
+    "at": "21:58",
+    "state": "live",
+    "now": "bad"
    }
   },
   {
@@ -438,11 +458,10 @@
     "ot": true
    },
    "live": {
-    "score": "31-47",
-    "min": "nghỉ giữa hiệp",
-    "at": "20:44",
-    "state": "live",
-    "now": "good"
+    "score": "71-94",
+    "at": "21:58",
+    "state": "end",
+    "result": "win"
    }
   },
   {
