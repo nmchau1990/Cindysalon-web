@@ -103,7 +103,7 @@ const RES={win:['ok','Trúng'],loss:['no','Trượt'],void:['na','Hoàn tiền']
 let D,chosen=new Set();
 // Fortuna không có link mở sẵn vé: mở đúng trang trận, khách tự bấm cửa ghi ở dòng nhỏ
 // app iPhone của Fortuna chỉ bắt link có tham số deeplink (theo apple-app-site-association của ifortuna.cz)
-const app=u=>{const x=new URL(u);x.searchParams.set('deeplink',x.pathname);return x.href};
+const app=u=>{const x=new URL(u);return x.origin+x.pathname+'?deeplink=1'}; // kiểu 1: đã thử chạy trên iPhone 22.12.2026
 const fo=(p,t)=>p.bet&&/^https:\/\/www\.ifortuna\.cz\//.test(p.bet.u)?`<a class="fo" href="${esc(app(p.bet.u))}" rel="nofollow">${t}<small>Bấm: ${esc(p.bet.cz)} (${odds(p).toFixed(2)})</small></a>`:'';
 function pickHTML(p){
  const n=Object.values(p.checks).filter(x=>x==='ok').length;
