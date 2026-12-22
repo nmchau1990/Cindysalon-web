@@ -3,7 +3,7 @@
  "updated": "10:24 22.12.2026",
  "status": "ok",
  "message": "",
- "note": "Hôm nay 3 kèo đạt chuẩn (hạng C), thêm 3 kèo bù hạng D.",
+ "note": "Từ hôm nay lấy kèo mọi môn, không chỉ bóng đá. 3 kèo đạt chuẩn (hạng C), thêm 4 kèo bù hạng D.",
  "picks": [
   {
    "id": "abuqair-degla",
@@ -43,7 +43,8 @@
    "bet": {
     "u": "https://www.ifortuna.cz/sazeni/fotbal/egypt-3/1-egypt-1/abo-qair-semads-wadi-degla?tab=offer",
     "cz": "Počet gólů v zápasu → Méně než 2.5"
-   }
+   },
+   "sport": "Bóng đá"
   },
   {
    "id": "inter-lazio",
@@ -83,7 +84,8 @@
    "bet": {
     "u": "https://www.ifortuna.cz/sazeni/fotbal/italie-1/italie-superpohar/inter-milano-lazio?tab=offer",
     "cz": "Počet gólů v zápasu → Více než 2.5"
-   }
+   },
+   "sport": "Bóng đá"
   },
   {
    "id": "braga-viseu",
@@ -127,7 +129,8 @@
    "bet": {
     "u": "https://www.ifortuna.cz/sazeni/fotbal/portugalsko-4/1-portugalsko-1/sc-braga-academico-viseu?tab=offer",
     "cz": "Počet gólů v zápasu → Více než 2.5"
-   }
+   },
+   "sport": "Bóng đá"
   },
   {
    "id": "sporting-estoril",
@@ -171,7 +174,8 @@
    "bet": {
     "u": "https://www.ifortuna.cz/sazeni/fotbal/portugalsko-4/1-portugalsko-1/sporting-cp-estoril-praia?tab=offer",
     "cz": "Handicap v zápasu → Sporting CP (-1.5)"
-   }
+   },
+   "sport": "Bóng đá"
   },
   {
    "id": "barnet-leicester",
@@ -215,7 +219,8 @@
    "bet": {
     "u": "https://www.ifortuna.cz/sazeni/fotbal/anglie-4/anglie-efl-trophy/barnet-leicester?tab=offer",
     "cz": "Počet gólů v zápasu → Více než 2.5"
-   }
+   },
+   "sport": "Bóng đá"
   },
   {
    "id": "basaksehir-bursaspor",
@@ -263,7 +268,54 @@
    "bet": {
     "u": "https://www.ifortuna.cz/sazeni/fotbal/turecko-1/turecko-pohar/istanbul-basaksehir-bursaspor?tab=offer",
     "cz": "Počet gólů v zápasu → Více než 2.5"
-   }
+   },
+   "sport": "Bóng đá"
+  },
+  {
+   "id": "sparta-boleslav-hokej",
+   "time": "18:30",
+   "sport": "Khúc côn cầu",
+   "league": "Extraliga Séc",
+   "match": "Sparta Praha – Mladá Boleslav",
+   "selection": "Sparta thắng trong 60 phút",
+   "market": [
+    1.51,
+    4.9,
+    5.1
+   ],
+   "bet": {
+    "u": "https://www.ifortuna.cz/sazeni/hokej/cesko-3/1-cesko-1/sparta-praha-mlada-boleslav-1?tab=offer",
+    "cz": "Výsledek zápasu → Sparta Praha"
+   },
+   "grade": "D",
+   "reason": "Boleslav thua 4 trận liền và thiếu một thủ môn, nhưng Sparta đá sân nhà không tốt.",
+   "checks": {
+    "h2h": "na",
+    "form": "no",
+    "venue": "no",
+    "goals": "ok",
+    "squad": "ok",
+    "motive": "ok"
+   },
+   "h2h": "Mùa 2025/26 tìm được 3 trận, Sparta thắng cả 3: 7-2, 2-0, 4-1. Hai lần gặp sau đó (22.02.26 và 22.09.26) nguồn không ghi tỷ số nên chấm Thiếu dữ liệu.",
+   "form": "Sparta vừa thắng 2 trận liền. Boleslav thua 4 trận liền, lần thắng cuối là 29.11 (Třinec 3-0). Nhưng 3 trong 4 trận thua đó hòa sau 60 phút, mà kèo này hòa 60 phút là trượt. Sân nhà: Sparta chỉ được 15 điểm sau 12 trận.",
+   "goals": "Sau 28 trận: Sparta ghi 73, thủng 74; Boleslav ghi 60, thủng 87. Ước tính Sparta hơn khoảng nửa bàn.",
+   "squad": "Boleslav thiếu thủ môn Vojtěch Mokrý (chấn thương). Sparta đứng thứ 9 với 40 điểm, cần điểm. Chưa có số ngày nghỉ chính xác.",
+   "risk": "Kèo chỉ tính 60 phút, không tính hiệp phụ và luân lưu. Boleslav hay kéo trận đấu tới hiệp phụ.",
+   "sources": [
+    {
+     "n": "Fortuna",
+     "u": "https://www.ifortuna.cz/sazeni/hokej/cesko-3/1-cesko-1/sparta-praha-mlada-boleslav-1"
+    },
+    {
+     "n": "ČeskéNoviny",
+     "u": "https://www.ceskenoviny.cz/zpravy/extraliga-se-po-olympijske-pauze-rozjede-predehravkou-mezi-boleslavi-a-spartou/2789306"
+    },
+    {
+     "n": "ŽivéPřenosy",
+     "u": "https://www.ziveprenosyzdarma.cz/zivy-prenos/23c0b68533/sparta-praha-mlada-boleslav-22-12-2026"
+    }
+   ]
   }
  ],
  "tickets": [],

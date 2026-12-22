@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light dark">
-<title>Kèo bóng đá hôm nay</title>
+<title>Kèo hôm nay</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚽</text></svg>">
 <style>
 :root{--bg:#f3f5f2;--card:#fff;--ink:#14201a;--mut:#5b6a61;--line:#dde3de;--acc:#0f6b42;--accbg:#e3f1e9;--a:#0f6b42;--b:#1d5fa8;--c:#8a5a00;--d:#5b6a61;--win:#0f7a3d;--loss:#b3261e;--warn:#fff3d6;--warnink:#6b4700}
@@ -67,7 +67,7 @@ footer{margin-top:28px;border-top:1px solid var(--line);padding-top:14px}
 </head>
 <body>
 <header>
-<h1>Kèo bóng đá hôm nay</h1>
+<h1>Kèo hôm nay</h1>
 <p class="mut" id="upd">Đang tải…</p>
 <p class="mut"><b>Không có kèo chắc thắng, 18+</b></p>
 <div id="ban"></div>
@@ -79,7 +79,7 @@ footer{margin-top:28px;border-top:1px solid var(--line);padding-top:14px}
 <footer class="mut">
 <p>Xác suất = (1/tỷ lệ) chia tổng (1/tỷ lệ) các cửa cùng kèo trên Fortuna. Xác suất vé = nhân các kèo với nhau.</p>
 <p>Hạng A: từ 55%, đạt 6/6. B: từ 55%, đạt 5/6. C: từ 50%, đạt 4/6. Mỗi tiêu chí đạt khi từ 70%. Tỷ lệ từng kèo từ 1.49.</p>
-<p>Hạng D là kèo bù cho đủ 5 kèo mỗi ngày: không đủ tiêu chí, chỉ lấy theo xác suất cao nhất.</p>
+<p>Hạng D là kèo bù cho đủ 5 kèo mỗi ngày: chưa đủ tiêu chí, ưu tiên kèo đạt nhiều tiêu chí hơn rồi tới xác suất.</p>
 <p>Tỷ lệ có thể đổi sau giờ cập nhật. <b>Không có kèo chắc thắng, 18+.</b></p>
 </footer>
 </main>
@@ -96,7 +96,7 @@ pct=p=>num(p*100,1)+'%', kc=n=>num(Math.round(n))+' Kč', sg=n=>(n>0?'+':'')+kc(
 vd=s=>s.split('-').reverse().join('.');
 // market = tỷ lệ mọi cửa cùng kèo, cửa đã chọn đứng đầu
 const prob=p=>(1/p.market[0])/p.market.reduce((a,o)=>a+1/o,0), odds=p=>p.market[0];
-const LAB={h2h:'Đối đầu',form:'Phong độ',venue:'Sân bãi',goals:'Bàn thắng',squad:'Lực lượng',motive:'Động lực'};
+const LAB={h2h:'Đối đầu',form:'Phong độ',venue:'Sân bãi',goals:'Bàn/điểm',squad:'Lực lượng',motive:'Động lực'};
 const ST={ok:['ok','Đạt'],no:['no','Không đạt'],na:['na','Thiếu dữ liệu']};
 const RES={win:['ok','Trúng'],loss:['no','Trượt'],void:['na','Hoàn tiền'],pending:['na','Chờ kết quả']};
 let D,chosen=new Set();
@@ -105,12 +105,12 @@ const fo=(p,t)=>p.bet&&/^https:\/\/www\.ifortuna\.cz\//.test(p.bet.u)?`<a class=
 function pickHTML(p){
  const n=Object.values(p.checks).filter(x=>x==='ok').length;
  return `<div class="card pick"><label class="tick"><input type="checkbox" data-id="${esc(p.id)}" aria-label="Ghép kèo ${esc(p.match)}"></label>
- <details><summary><div class="top"><span>${esc(p.time)} · ${esc(p.league)}</span><span class="g g${esc(p.grade)}">Hạng ${esc(p.grade)}</span></div>
+ <details><summary><div class="top"><span>${esc(p.time)} · ${esc(p.sport||'Bóng đá')} · ${esc(p.league)}</span><span class="g g${esc(p.grade)}">Hạng ${esc(p.grade)}</span></div>
  <div>${esc(p.match)}</div><div class="sel">${esc(p.selection)}</div>
  <div class="nums"><span>Tỷ lệ <b style="color:var(--ink)">${odds(p).toFixed(2)}</b></span><span>Xác suất <b style="color:var(--ink)">${pct(prob(p))}</b></span></div>
  <div>${esc(p.reason)}</div><div class="more"><span class="o">Xem phân tích ▾</span><span class="x">Thu gọn ▴</span></div></summary>
  <div class="det" style="margin-left:-48px">${fo(p,'Mở trận trên Fortuna ↗')}<div class="chk">${Object.keys(LAB).map(k=>`<span>${LAB[k]}</span><span class="${ST[p.checks[k]][0]}">${ST[p.checks[k]][1]}</span>`).join('')}<span><b>Tổng</b></span><b>${n}/6</b></div>
- ${[['Đối đầu',p.h2h],['Phong độ, sân nhà/khách',p.form],['Bàn thắng',p.goals],['Lực lượng, động lực, ngày nghỉ',p.squad],['Rủi ro',p.risk]].map(([a,b])=>`<h3>${a}</h3><p>${esc(b)}</p>`).join('')}
+ ${[['Đối đầu',p.h2h],['Phong độ, sân nhà/khách',p.form],['Bàn thắng/điểm số',p.goals],['Lực lượng, động lực, ngày nghỉ',p.squad],['Rủi ro',p.risk]].map(([a,b])=>`<h3>${a}</h3><p>${esc(b)}</p>`).join('')}
  <h3>Nguồn</h3><div class="src">${p.sources.filter(s=>/^https:\/\//.test(s.u)).map(s=>`<a href="${esc(s.u)}" target="_blank" rel="noopener noreferrer nofollow">${esc(s.n)}</a>`).join('')}</div></div></details></div>`}
 function tixHTML(){
  const by=Object.fromEntries(D.picks.map(p=>[p.id,p]));
@@ -125,9 +125,10 @@ function hisHTML(){
  const H=[...D.history].sort((a,b)=>b.date.localeCompare(a.date)),P=H.flatMap(d=>d.picks),T=H.flatMap(d=>d.tickets||[]);
  const head='<tr><th>Loại</th><th>Trúng</th><th>Trượt</th><th>Tỷ lệ trúng</th><th>Lãi/lỗ</th></tr>';
  return `<div class="card"><table>${head}${['A','B','C','D'].map(g=>stat('Kèo hạng '+g,P.filter(p=>p.grade===g))).join('')}${stat('Tất cả kèo',P)}</table></div>
+ ${P.length?`<div class="card"><table>${head}${[...new Set(P.map(p=>p.sport||'Bóng đá'))].map(s=>stat(esc(s),P.filter(p=>(p.sport||'Bóng đá')===s))).join('')}</table></div>`:''}
  <div class="card"><table>${head}${stat('Vé 2 kèo',T.filter(t=>t.n===2))}${stat('Vé 3 kèo',T.filter(t=>t.n===3))}${stat('Vé 4-5 kèo',T.filter(t=>t.n>=4))}</table></div>
  <p class="mut">Lãi/lỗ tính nếu cược đều 100 Kč mỗi kèo, mỗi vé. Kèo trượt được giữ nguyên.</p>`+
- (H.length?H.map(d=>`<details class="card"><summary class="pad"><b>${vd(d.date)}</b> <span class="mut">· ${d.picks.length} kèo · trúng ${d.picks.filter(p=>p.result==='win').length}, trượt ${d.picks.filter(p=>p.result==='loss').length}${d.picks.some(p=>p.result==='pending')?', còn chờ '+d.picks.filter(p=>p.result==='pending').length:''}</span></summary>${d.picks.map(p=>`<div class="h">${esc(p.match)}${p.score?' <b>'+esc(p.score)+'</b>':''}<br>${esc(p.selection)} · ${Number(p.odds).toFixed(2)} · hạng ${esc(p.grade)} · <span class="${RES[p.result][0]}">${RES[p.result][1]}</span></div>`).join('')}${(d.tickets||[]).map(t=>`<div class="h">Vé ${t.n} kèo · ${Number(t.odds).toFixed(2)} · <span class="${RES[t.result][0]}">${RES[t.result][1]}</span></div>`).join('')}</details>`).join(''):'<p class="mut">Chưa có ngày nào được chấm. Kết quả hôm nay sẽ có vào sáng mai.</p>')}
+ (H.length?H.map(d=>`<details class="card"><summary class="pad"><b>${vd(d.date)}</b> <span class="mut">· ${d.picks.length} kèo · trúng ${d.picks.filter(p=>p.result==='win').length}, trượt ${d.picks.filter(p=>p.result==='loss').length}${d.picks.some(p=>p.result==='pending')?', còn chờ '+d.picks.filter(p=>p.result==='pending').length:''}</span></summary>${d.picks.map(p=>`<div class="h">${esc(p.match)}${p.score?' <b>'+esc(p.score)+'</b>':''}<br>${esc(p.selection)} · ${Number(p.odds).toFixed(2)} · ${esc(p.sport||'Bóng đá')} · hạng ${esc(p.grade)} · <span class="${RES[p.result][0]}">${RES[p.result][1]}</span></div>`).join('')}${(d.tickets||[]).map(t=>`<div class="h">Vé ${t.n} kèo · ${Number(t.odds).toFixed(2)} · <span class="${RES[t.result][0]}">${RES[t.result][1]}</span></div>`).join('')}</details>`).join(''):'<p class="mut">Chưa có ngày nào được chấm. Kết quả hôm nay sẽ có vào sáng mai.</p>')}
 // một nút duy nhất: mỗi lần bấm mở trận kế tiếp (app Fortuna nếu máy bắt link, không thì trình duyệt)
 let step=0;
 function goBtn(){
