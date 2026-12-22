@@ -42,7 +42,8 @@ function flopSpot(fmt){for(let k=0;k<30;k++){const m=pick(MATCH[fmt]),bd=deal(3)
   const z={board:bd,title:m.t,ag:m.ag,df:m.df,ip:!!m.ip,eq:e,nutA:s(A),nutD:s(D)};if(Math.abs(e-.53)<.03&&R()<.45)continue;return z}return null}
 function eqSpot(){const bd=deal(pick([0,3,3,4])),dead=bd,rs=[['Top 5%',5],['Top 10%',10],['Top 20%',20],['Top 35%',35],['Top 50%',50]],r=pick(rs);
   const w=P.topRange(r[1]),mine=P.topRange(30),L=P.expand(mine,dead),h=pick(L),V=P.expand(w,[...bd,h.a,h.b]);
-  return{board:bd,hero:[h.a,h.b],range:r[0],rw:Array.from(w),eq:P.equity([{...h,w:1}],V,bd,40000)}}
+  const up=[],dn=[];for(let i=0;i<169;i++)if(w[i]){const o=V.filter(q=>q.h===i);if(!o.length)continue;(P.equity([{...h,w:1}],o,bd,1500)>=.5?up:dn).push([i,o.length])}
+  return{board:bd,hero:[h.a,h.b],p:r[1],rw:Array.from(w),up,dn,eq:P.equity([{...h,w:1}],V,bd,40000)}}
 const clean=o=>o;
 self.onmessage=e=>{const{id,fn,a}=e.data;let r,err;try{
   if(fn==='river')r=riverSpot(a);else if(fn==='flop')r=flopSpot(a);else if(fn==='eqspot')r=eqSpot();
