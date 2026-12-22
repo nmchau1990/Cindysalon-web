@@ -43,6 +43,7 @@ details[open] .more .o,details:not([open]) .more .x{display:none}
 .det{border-top:1px solid var(--line);padding:4px 16px 16px;font-size:15px}
 .det p{overflow-wrap:anywhere}
 .chk{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:12px 0 0}
+.out{margin-top:6px;padding-left:10px;border-left:3px solid var(--loss)}
 .ok{color:var(--win);font-weight:600}.no{color:var(--loss);font-weight:600}.na{color:var(--mut);font-weight:600}
 a{color:var(--acc)}.src a{display:inline-block;padding:6px 14px 6px 0}
 .pad{padding:14px 16px}
@@ -114,7 +115,7 @@ function pickHTML(p){
  <details><summary><div class="top"><span>${esc(p.time)} · ${esc(p.sport||'Bóng đá')} · ${esc(p.league)}</span><span class="g g${esc(p.grade)}">${esc(gn(p.grade))}</span></div>
  <div>${esc(p.match)}</div><div class="sel">${esc(p.selection)}</div>
  <div class="nums"><span>Tỷ lệ <b style="color:var(--ink)">${odds(p).toFixed(2)}</b></span><span>Xác suất <b style="color:var(--ink)">${pct(prob(p))}</b></span></div>
- <div>${esc(p.reason)}</div><div class="more"><span class="o">Xem phân tích ▾</span><span class="x">Thu gọn ▴</span></div></summary>
+ <div>${esc(p.reason)}</div>${p.out?`<div class="out"><b>Vắng mặt:</b> ${esc(p.out)}</div>`:''}<div class="more"><span class="o">Xem phân tích ▾</span><span class="x">Thu gọn ▴</span></div></summary>
  <div class="det" style="margin-left:-48px">${p.bet?`<a class="fo" href="${esc(web(p))}" target="_blank" rel="nofollow noopener">Mở kèo này trên Fortuna<small>Bấm: ${esc(p.bet.cz)}</small></a>`:''}<div class="chk">${Object.keys(LAB).map(k=>`<span>${LAB[k]}</span><span class="${ST[p.checks[k]][0]}">${ST[p.checks[k]][1]}</span>`).join('')}<span><b>Tổng</b></span><b>${n}/6</b></div>
  ${[['Đối đầu',p.h2h],['Phong độ, sân nhà/khách',p.form],['Bàn thắng/điểm số',p.goals],['Lực lượng, động lực, ngày nghỉ',p.squad],['Rủi ro',p.risk]].map(([a,b])=>`<h3>${a}</h3><p>${esc(b)}</p>`).join('')}
  <h3>Nguồn</h3><div class="src">${p.sources.filter(s=>/^https:\/\//.test(s.u)).map(s=>`<a href="${esc(s.u)}" target="_blank" rel="noopener noreferrer nofollow">${esc(s.n)}</a>`).join('')}</div></div></details></div>`}
