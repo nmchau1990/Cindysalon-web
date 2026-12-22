@@ -145,7 +145,14 @@
     "cz": "Počet gólů v zápasu → Méně než 2.5"
    },
    "sport": "Bóng đá",
-   "out": ""
+   "out": "",
+   "live": {
+    "score": "0-0",
+    "min": "phút 20",
+    "at": "16:22",
+    "state": "live",
+    "now": "good"
+   }
   },
   {
    "id": "bayern-olympiacos-35",

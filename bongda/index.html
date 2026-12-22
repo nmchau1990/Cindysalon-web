@@ -43,6 +43,7 @@ details[open] .more .o,details:not([open]) .more .x{display:none}
 .det{border-top:1px solid var(--line);padding:4px 16px 16px;font-size:15px}
 .det p{overflow-wrap:anywhere}
 .chk{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:12px 0 0}
+.lv{margin-top:6px;font-weight:600}.lv span{font-weight:400}
 .out{margin-top:6px;padding-left:10px;border-left:3px solid var(--loss)}
 .ok{color:var(--win);font-weight:600}.no{color:var(--loss);font-weight:600}.na{color:var(--mut);font-weight:600}
 a{color:var(--acc)}.src a{display:inline-block;padding:6px 14px 6px 0}
@@ -106,6 +107,10 @@ const prob=p=>(1/p.market[0])/p.market.reduce((a,o)=>a+1/o,0), odds=p=>p.market[
 const LAB={h2h:'Đối đầu',form:'Phong độ',venue:'Sân bãi',goals:'Bàn/điểm',squad:'Lực lượng',motive:'Động lực'};
 const ST={ok:['ok','Đạt'],no:['no','Không đạt'],na:['na','Thiếu dữ liệu']};
 const RES={win:['ok','Trúng'],loss:['no','Trượt'],void:['na','Hoàn tiền'],pending:['na','Chờ kết quả']};
+// tỷ số do bản cập nhật ghi vào live: {score,min,at,state:'live'|'end',now:'good'|'bad'|'even',result:'win'|'loss'|'void'}
+const LV={good:['ok','đang thuận'],bad:['no','đang bất lợi'],even:['na','còn chờ']};
+const lvHTML=p=>{const l=p.live;if(!l)return '';const e=l.state==='end',x=e?RES[l.result]||RES.pending:LV[l.now]||LV.even;
+ return `<div class="lv">${e?'Kết thúc':'Đang đá'} ${esc(l.score)}${!e&&l.min?` · ${esc(l.min)}`:''} · <b class="${x[0]}">${x[1]}</b> <span class="mut">(lúc ${esc(l.at)})</span></div>`};
 let D,chosen=new Set();
 const all=()=>[...D.picks,...(D.mid||[])],gn=g=>g==='M'?'Hợp lý':'Hạng '+g;
 // Fortuna không có link mở sẵn vé: mở đúng trang trận, khách tự bấm cửa ghi ở dòng nhỏ
@@ -115,7 +120,7 @@ function pickHTML(p){
  <details><summary><div class="top"><span>${esc(p.time)} · ${esc(p.sport||'Bóng đá')} · ${esc(p.league)}</span><span class="g g${esc(p.grade)}">${esc(gn(p.grade))}</span></div>
  <div>${esc(p.match)}</div><div class="sel">${esc(p.selection)}</div>
  <div class="nums"><span>Tỷ lệ <b style="color:var(--ink)">${odds(p).toFixed(2)}</b></span><span>Xác suất <b style="color:var(--ink)">${pct(prob(p))}</b></span></div>
- <div>${esc(p.reason)}</div>${p.out?`<div class="out"><b>Vắng mặt:</b> ${esc(p.out)}</div>`:''}<div class="more"><span class="o">Xem phân tích ▾</span><span class="x">Thu gọn ▴</span></div></summary>
+ <div data-lv="${esc(p.id)}">${lvHTML(p)}</div><div>${esc(p.reason)}</div>${p.out?`<div class="out"><b>Vắng mặt:</b> ${esc(p.out)}</div>`:''}<div class="more"><span class="o">Xem phân tích ▾</span><span class="x">Thu gọn ▴</span></div></summary>
  <div class="det" style="margin-left:-48px">${p.bet?`<a class="fo" href="${esc(web(p))}" target="_blank" rel="nofollow noopener">Mở kèo này trên Fortuna<small>Bấm: ${esc(p.bet.cz)}</small></a>`:''}<div class="chk">${Object.keys(LAB).map(k=>`<span>${LAB[k]}</span><span class="${ST[p.checks[k]][0]}">${ST[p.checks[k]][1]}</span>`).join('')}<span><b>Tổng</b></span><b>${n}/6</b></div>
  ${[['Đối đầu',p.h2h],['Phong độ, sân nhà/khách',p.form],['Bàn thắng/điểm số',p.goals],['Lực lượng, động lực, ngày nghỉ',p.squad],['Rủi ro',p.risk]].map(([a,b])=>`<h3>${a}</h3><p>${esc(b)}</p>`).join('')}
  <h3>Nguồn</h3><div class="src">${p.sources.filter(s=>/^https:\/\//.test(s.u)).map(s=>`<a href="${esc(s.u)}" target="_blank" rel="noopener noreferrer nofollow">${esc(s.n)}</a>`).join('')}</div></div></details></div>`}
@@ -168,6 +173,8 @@ function slip(){
  const o=L.reduce((a,p)=>a*odds(p),1),q=L.reduce((a,p)=>a*prob(p),1);
  $('s1').textContent=`Vé của sếp: ${L.length} kèo · tỷ lệ ${o.toFixed(2)}`;
  $('s2').innerHTML=`Xác suất <b>${pct(q)}</b><br>Trúng nhận <b>${kc(o*st)}</b>`}
+// trang đang mở thì mỗi phút đọc lại tỷ số, giữ nguyên các kèo đã tick
+setInterval(()=>{if(document.hidden||!D)return;fetch('data.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(d=>{if(d.date!==D.date)return;const by=Object.fromEntries([...d.picks,...(d.mid||[])].map(p=>[p.id,p]));document.querySelectorAll('[data-lv]').forEach(x=>{const p=by[x.dataset.lv];if(p)x.innerHTML=lvHTML(p)})}).catch(()=>{})},60000);
 fetch('data.json?t='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
  D=d;const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Prague',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
  $('upd').textContent=`Ngày ${vd(d.date)} · Cập nhật ${d.updated} (giờ Praha)`;
