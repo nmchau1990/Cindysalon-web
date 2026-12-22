@@ -55,12 +55,9 @@ tr:last-child td{border-bottom:0}th{color:var(--mut);font-weight:600;font-size:1
 .slip>div{max-width:648px;margin:0 auto}
 .slip .t{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .slip label{font-size:14px;color:var(--mut)}
-.go{display:flex;flex-direction:column;gap:8px;max-height:40vh;overflow:auto;margin:10px 0 0}
-.go[hidden]{display:none}
 .fo{display:block;text-decoration:none;background:#ffdb01;color:#14201a;border-radius:10px;padding:10px 14px;min-height:44px;font-weight:700}
 .fo small{display:block;font-weight:400;font-size:14px}
-.go .fo:visited{opacity:.65}
-.big{width:100%;margin-top:10px;background:var(--acc);color:var(--bg)}
+.slip .fo{margin-top:10px;text-align:center}
 .det .fo{margin-top:12px}
 .slip input{width:92px;font:inherit;font-size:16px;padding:8px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);text-align:right}
 button{font:inherit;color:var(--acc);background:var(--accbg);border:0;border-radius:9px;padding:10px 14px;min-height:44px;font-weight:600;cursor:pointer}
@@ -89,8 +86,7 @@ footer{margin-top:28px;border-top:1px solid var(--line);padding-top:14px}
 <div class="slip" id="slip" hidden><div>
 <div class="t"><b id="s1"></b><button id="clr" type="button">Bỏ chọn</button></div>
 <div class="t"><label>Cược <input id="stake" type="number" inputmode="numeric" min="1" step="1" value="100"> Kč</label><span id="s2" aria-live="polite" style="text-align:right"></span></div>
-<button id="bet" class="big" type="button" aria-expanded="false">Đánh trên Fortuna</button>
-<div id="go" class="go" hidden></div>
+<div id="go"></div>
 </div></div>
 <script>
 const $=i=>document.getElementById(i),
@@ -132,11 +128,18 @@ function hisHTML(){
  <div class="card"><table>${head}${stat('Vé 2 kèo',T.filter(t=>t.n===2))}${stat('Vé 3 kèo',T.filter(t=>t.n===3))}${stat('Vé 4-5 kèo',T.filter(t=>t.n>=4))}</table></div>
  <p class="mut">Lãi/lỗ tính nếu cược đều 100 Kč mỗi kèo, mỗi vé. Kèo trượt được giữ nguyên.</p>`+
  (H.length?H.map(d=>`<details class="card"><summary class="pad"><b>${vd(d.date)}</b> <span class="mut">· ${d.picks.length} kèo · trúng ${d.picks.filter(p=>p.result==='win').length}, trượt ${d.picks.filter(p=>p.result==='loss').length}${d.picks.some(p=>p.result==='pending')?', còn chờ '+d.picks.filter(p=>p.result==='pending').length:''}</span></summary>${d.picks.map(p=>`<div class="h">${esc(p.match)}${p.score?' <b>'+esc(p.score)+'</b>':''}<br>${esc(p.selection)} · ${Number(p.odds).toFixed(2)} · hạng ${esc(p.grade)} · <span class="${RES[p.result][0]}">${RES[p.result][1]}</span></div>`).join('')}${(d.tickets||[]).map(t=>`<div class="h">Vé ${t.n} kèo · ${Number(t.odds).toFixed(2)} · <span class="${RES[t.result][0]}">${RES[t.result][1]}</span></div>`).join('')}</details>`).join(''):'<p class="mut">Chưa có ngày nào được chấm. Kết quả hôm nay sẽ có vào sáng mai.</p>')}
-function openGo(v){$('go').hidden=!v;$('bet').setAttribute('aria-expanded',v);$('bet').textContent=v?'Ẩn danh sách':'Đánh trên Fortuna'}
+// một nút duy nhất: mỗi lần bấm mở trận kế tiếp (app Fortuna nếu máy bắt link, không thì trình duyệt)
+let step=0;
+function goBtn(){
+ try{sessionStorage.bongda=JSON.stringify({d:D.date,ids:[...chosen],step})}catch(e){}
+ const L=D.picks.filter(p=>chosen.has(p.id)&&p.bet&&/^https:\/\/www\.ifortuna\.cz\//.test(p.bet.u));if(!L.length){$('go').innerHTML='';return}
+ const p=L[Math.min(step,L.length-1)],done=step>=L.length;
+ $('go').innerHTML=done?`<a class="fo" href="${esc(p.bet.u)}" target="_blank" rel="noopener noreferrer nofollow">Đủ ${L.length} trận, sang Fortuna đặt vé ↗<small>Nhập tiền rồi xác nhận trên Fortuna</small></a>`
+ :`<a class="fo" href="${esc(p.bet.u)}" target="_blank" rel="noopener noreferrer nofollow">Sang Fortuna${L.length>1?` · trận ${step+1}/${L.length}`:''}: ${esc(p.match)} ↗<small>Bấm: ${esc(p.bet.cz)} (${odds(p).toFixed(2)})</small></a>`;
+ $('go').firstChild.addEventListener('click',()=>{if(!done){step++;setTimeout(goBtn,400)}})}
 function slip(){
  const L=D.picks.filter(p=>chosen.has(p.id)),st=Math.max(0,Number($('stake').value)||0);
- $('slip').hidden=!L.length;if(!L.length){openGo(false);return}
- $('go').innerHTML='<span class="mut">Mở từng trận, bấm đúng cửa. Fortuna tự gom vào một vé, xong thì sếp nhập tiền.</span>'+L.map((p,i)=>fo(p,`${i+1}. ${esc(p.match)} ↗`)).join('');
+ $('slip').hidden=!L.length;if(!L.length)return;
  const o=L.reduce((a,p)=>a*odds(p),1),q=L.reduce((a,p)=>a*prob(p),1);
  $('s1').textContent=`Vé của sếp: ${L.length} kèo · tỷ lệ ${o.toFixed(2)}`;
  $('s2').innerHTML=`Xác suất <b>${pct(q)}</b><br>Trúng nhận <b>${kc(o*st)}</b>`}
@@ -148,10 +151,10 @@ fetch('data.json?t='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;re
  const r={A:0,B:1,C:2,D:3};d.picks.sort((x,y)=>r[x.grade]-r[y.grade]||prob(y)-prob(x));
  $('picks').innerHTML=d.picks.length?d.picks.map(pickHTML).join('')+'<p class="mut">Tick các kèo để tự ghép vé.</p>':'<div class="card pad">Hôm nay không có kèo nào đạt chuẩn.</div>';
  $('tix').innerHTML=tixHTML();$('his').innerHTML=hisHTML();
- $('picks').addEventListener('change',e=>{const i=e.target.dataset.id;if(!i)return;e.target.checked?chosen.add(i):chosen.delete(i);slip()});
- $('bet').addEventListener('click',()=>openGo($('go').hidden));
+ $('picks').addEventListener('change',e=>{const i=e.target.dataset.id;if(!i)return;e.target.checked?chosen.add(i):chosen.delete(i);step=0;slip();goBtn()});
+ try{const s=JSON.parse(sessionStorage.bongda||'null');if(s&&s.d===d.date){document.querySelectorAll('[data-id]').forEach(x=>{if(s.ids.includes(x.dataset.id)){x.checked=true;chosen.add(x.dataset.id)}});step=s.step||0;slip();goBtn()}}catch(e){}
  $('stake').addEventListener('input',slip);
- $('clr').addEventListener('click',()=>{chosen.clear();document.querySelectorAll('[data-id]').forEach(x=>x.checked=false);slip()});
+ $('clr').addEventListener('click',()=>{chosen.clear();step=0;document.querySelectorAll('[data-id]').forEach(x=>x.checked=false);slip();goBtn()});
 }).catch(()=>{$('upd').textContent='Chưa cập nhật. Không tải được dữ liệu, thử mở lại trang sau.'});
 </script>
 </body>
