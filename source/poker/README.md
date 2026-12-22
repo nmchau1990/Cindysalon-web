@@ -4,3 +4,9 @@ Không cần build. Mã chạy nằm thẳng trong `/poker`:
 - `eq.js` bảng equity 169x169, tạo từ `source/poker/eqmatrix.c`
 - `charts.js` bảng preflop, `content.js` bài học + ca khó, `worker.js` tính nền + sinh ván, `app.js` giao diện
 Sửa file nào thì tăng `?v=` trong `index.html`, `worker.js` và chỗ gọi `worker.js` trong `app.js`.
+
+## Thêm bài mới hằng tuần
+- Bài học: thêm vào CUỐI phần mtt hoặc cash trong mảng L của `content.js`, id mới (mt12, ca11…), kèm `n:'YYYY-MM-DD'` để hiện nhãn "Mới".
+- Ca khó: chỉ thêm vào CUỐI mảng S, không chèn, không đổi thứ tự (tiến độ lưu theo số thứ tự). Cũng có `n`.
+- Mọi con số phải tính lại bằng `engine.js` (cần nạp `eq.js` trước). Tăng `content.js?v=` trong index.html.
+- Kiểm tra: `node source/poker/test/content.test.js`, `node source/poker/test/play.test.js`, và chạy `python3 -m http.server 8123` ở gốc repo rồi `python3 source/poker/test/e2e.py light`.

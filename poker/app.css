@@ -83,3 +83,4 @@ button,a{touch-action:manipulation}
  .lst{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}.lst>:not(.row):not(.door){grid-column:1/-1}.door{min-height:150px}
  .play{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;align-items:start}.play.solo{display:block;max-width:560px;margin:0 auto}.pl{position:sticky;top:12px}
  #nx{bottom:12px}.grid{max-width:min(100%,max(330px,calc(100dvh - 200px)))}}
+.new{background:var(--r);color:#fff;border-radius:6px;padding:2px 7px;font-size:12px;font-weight:600;vertical-align:1px}
