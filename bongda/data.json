@@ -60,6 +60,13 @@
     "side": "away",
     "line": -2.5,
     "ot": true
+   },
+   "live": {
+    "score": "37-52",
+    "min": "nghỉ giữa hiệp",
+    "at": "18:51",
+    "state": "live",
+    "now": "good"
    }
   },
   {
@@ -168,10 +175,9 @@
    "out": "",
    "live": {
     "score": "0-0",
-    "min": "phút 90+1",
-    "at": "17:54",
-    "state": "live",
-    "now": "good"
+    "at": "18:54",
+    "state": "end",
+    "result": "win"
    }
   },
   {
@@ -481,6 +487,13 @@
     "side": "away",
     "line": -6.5,
     "ot": true
+   },
+   "live": {
+    "score": "37-52",
+    "min": "nghỉ giữa hiệp",
+    "at": "18:51",
+    "state": "live",
+    "now": "good"
    }
   }
  ],
