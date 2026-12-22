@@ -74,7 +74,7 @@
    "h2h": "6 trận gần nhất: Inter thắng 5, hòa 1, tổng tỷ số 17-2 (3,2 bàn/trận). Lazio thắng Inter lần cuối tháng 8.2022. Nguồn không ghi tỷ số từng trận nên chấm Thiếu dữ liệu.",
    "form": "Inter 6 trận: thắng Genoa 4-0 và 1-0, hòa Frosinone 4-4, thua Dortmund 1-2, hòa Torino 3-3, thắng Lecce 5-1. Lazio 6 trận: hòa Napoli 1-1, thắng Lecce 3-0, thắng Torino 2-1, hòa Atalanta 2-2, thắng Roma 2-1, thắng Frosinone 6-2. Lazio bất bại ở Serie A; ngoài Rome thắng 7, hòa 1. Nguồn không tách sân cho 12 trận này.",
    "goals": "Trên 2.5 bàn: Inter 5/6, Lazio 5/6. Trung bình 4,7 bàn/trận (Inter) và 3,8 (Lazio). Hai đội cùng ghi bàn: Inter 4/6, Lazio 5/6. Inter ghi trung bình 3 bàn/trận ở Serie A.",
-   "squad": "Inter chỉ thiếu Carlos Augusto; Calhanoglu, Zielinski, Diouf trở lại. Lazio thiếu trung vệ Šutalo và Doekhi, chưa chắc có Dele-Bashiru và Pedraza. Không ai bị treo giò. Hàng thủ Lazio yếu đi, có lợi cho kèo tài. Cả hai nghỉ 3 ngày. Trận tranh cúp.",
+   "squad": "Inter chỉ thiếu Carlos Augusto; Calhanoglu, Zielinski, Diouf trở lại. Lazio thiếu trung vệ Šutalo và Doekhi, chưa chắc có Dele-Bashiru và Pedraza. Inter không có ai bị treo giò, Lazio không thấy báo ai. Hàng thủ Lazio yếu đi, có lợi cho kèo tài. Cả hai nghỉ 3 ngày. Trận tranh cúp.",
    "risk": "Chung kết hay đá chặt. Kèo thường chỉ tính 90 phút, không tính hiệp phụ.",
    "sources": [
     {
@@ -99,7 +99,7 @@
     "cz": "Počet gólů v zápasu → Více než 2.5"
    },
    "sport": "Bóng đá",
-   "out": "Lazio mất 2 trung vệ Šutalo và Doekhi (chấn thương). Inter mất Carlos Augusto. Không ai bị treo giò."
+   "out": "Lazio mất 2 trung vệ Šutalo và Doekhi (chấn thương). Inter mất Carlos Augusto, không ai bị treo giò."
   },
   {
    "id": "abuqair-degla",
