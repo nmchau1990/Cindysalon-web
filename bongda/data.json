@@ -238,6 +238,13 @@
     "side": "away",
     "line": -3.5,
     "ot": true
+   },
+   "live": {
+    "score": "31-47",
+    "min": "nghỉ giữa hiệp",
+    "at": "20:44",
+    "state": "live",
+    "now": "good"
    }
   },
   {
@@ -429,6 +436,13 @@
     "side": "away",
     "line": -6.5,
     "ot": true
+   },
+   "live": {
+    "score": "31-47",
+    "min": "nghỉ giữa hiệp",
+    "at": "20:44",
+    "state": "live",
+    "now": "good"
    }
   },
   {
