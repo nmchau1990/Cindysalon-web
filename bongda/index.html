@@ -110,7 +110,7 @@ const RES={win:['ok','Trúng'],loss:['no','Trượt'],void:['na','Hoàn tiền']
 // tỷ số do bản cập nhật ghi vào live: {score,min,at,state:'live'|'end',now:'good'|'bad'|'even',result:'win'|'loss'|'void'}
 const LV={good:['ok','đang thuận'],bad:['no','đang bất lợi'],even:['na','còn chờ']};
 const lvHTML=p=>{const l=p.live;if(!l)return '';const e=l.state==='end',x=e?RES[l.result]||RES.pending:LV[l.now]||LV.even;
- return `<div class="lv">${e?'Kết thúc':'Đang đá'} ${esc(l.score)}${!e&&l.min?` · ${esc(l.min)}`:''} · <b class="${x[0]}">${x[1]}</b> <span class="mut">(lúc ${esc(l.at)})</span></div>`};
+ return `<div class="lv">${e?'Kết thúc':'Đang đá'} ${esc(l.score)}${!e&&l.min?` · ${esc(l.min)}`:''} · <b class="${x[0]}">${x[1]}</b> <span class="mut">(${l.tt?'trực tiếp, ':''}lúc ${esc(l.at)})</span></div>`};
 let D,chosen=new Set();
 const all=()=>[...D.picks,...(D.mid||[])],gn=g=>g==='M'?'Hợp lý':'Hạng '+g;
 // Fortuna không có link mở sẵn vé: mở đúng trang trận, khách tự bấm cửa ghi ở dòng nhỏ
@@ -173,8 +173,40 @@ function slip(){
  const o=L.reduce((a,p)=>a*odds(p),1),q=L.reduce((a,p)=>a*prob(p),1);
  $('s1').textContent=`Vé của sếp: ${L.length} kèo · tỷ lệ ${o.toFixed(2)}`;
  $('s2').innerHTML=`Xác suất <b>${pct(q)}</b><br>Trúng nhận <b>${kc(o*st)}</b>`}
-// trang đang mở thì mỗi phút đọc lại tỷ số, giữ nguyên các kèo đã tick
-setInterval(()=>{if(document.hidden||!D)return;fetch('data.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(d=>{if(d.date!==D.date)return;const by=Object.fromEntries([...d.picks,...(d.mid||[])].map(p=>[p.id,p]));document.querySelectorAll('[data-lv]').forEach(x=>{const p=by[x.dataset.lv];if(p)x.innerHTML=lvHTML(p)})}).catch(()=>{})},60000);
+// TỶ SỐ TRỰC TIẾP: kèo có feed + rule thì trang tự đọc ESPN / EuroLeague mỗi 30 giây khi đang mở; không đọc được thì dùng live trong data.json
+// feed {src:'espn',path:'soccer/por.1',id} hoặc {src:'el',season:'E2026',id}; rule {t:'over|under|hcap|win',side:'home|away',line,ot:true nếu tính hiệp phụ}
+const FEED={};
+const prg=()=>{const o=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Prague',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,x.value]));return{d:`${o.year}-${o.month}-${o.day}`,m:+o.hour*60+ +o.minute,t:`${o.hour}:${o.minute}`}};
+const since=p=>{const n=prg(),[h,m]=p.time.split(':').map(x=>parseInt(x));return (Date.parse(n.d)-Date.parse(D.date))/6e4+n.m-(h*60+m+(/mai/.test(p.time)?1440:0))};
+function judge(r,h,a){const t=h+a,d=(r.side==='away'?a-h:h-a);
+ if(r.t==='over')return t>r.line?1:t===r.line?0:-1;if(r.t==='under')return t<r.line?1:t===r.line?0:-1;
+ if(r.t==='win')return d>0?1:-1;if(r.t==='hcap')return Math.sign(d+r.line);return null}
+function setFeed(p,h,a,end,min){
+ const j=judge(p.rule,h,a);if(j===null||isNaN(j))return;
+ FEED[p.id]={score:h+'-'+a,min,at:prg().t,tt:1,state:end?'end':'live',now:p.rule.t==='over'&&j<1||j===0?'even':j>0?'good':'bad',result:j>0?'win':j<0?'loss':'void'}}
+const getJ=u=>fetch(u,{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>t?JSON.parse(t):null);
+function espn(p,j){
+ const e=j&&(j.events||[]).find(x=>String(x.id)===String(p.feed.id)),c=e&&e.competitions&&e.competitions[0];if(!c)return;
+ const s=c.status||e.status,st=s.type.state,end=st==='post'&&s.type.completed;if(st!=='in'&&!end)return;
+ const reg=(c.format&&c.format.regulation&&c.format.regulation.periods)||({soccer:2,hockey:3}[p.feed.path.split('/')[0]]||4);
+ if((s.period||0)>reg&&!p.rule.ot)return; // có hiệp phụ mà kèo chỉ tính giờ chính: để bản cập nhật chấm
+ const g=w=>Number((c.competitors.find(x=>x.homeAway===w)||{}).score),soc=/^soccer/.test(p.feed.path);
+ setFeed(p,g('home'),g('away'),end,/HALFTIME/.test(s.type.name)?'nghỉ giữa hiệp':soc?'phút '+String(s.displayClock||'').replace(/'/g,''):`hiệp ${s.period}, còn ${s.displayClock}`)}
+function euro(p,j){
+ if(!j)return;const a=+j.ScoreA,b=+j.ScoreB,gt=parseInt(j.GameTime)||0;if(!j.Live&&!(gt>=40&&a!==b))return;
+ if(!p.rule.ot&&gt>=40&&(+j.ScoreExtraTimeA||+j.ScoreExtraTimeB||gt>40))return setFeed(p,+j.ScoreQuarter4A,+j.ScoreQuarter4B,true);
+ setFeed(p,a,b,!j.Live,'phút '+(j.GameTime||'').trim())}
+const liveOf=p=>p.live&&p.live.state==='end'?p.live:FEED[p.id]||p.live;
+const draw=()=>{const by=Object.fromEntries(all().map(p=>[p.id,p]));document.querySelectorAll('[data-lv]').forEach(x=>{const p=by[x.dataset.lv];if(p)x.innerHTML=lvHTML({live:liveOf(p)})})};
+async function poll(){
+ if(document.hidden||!D)return;
+ const L=all().filter(p=>{const l=liveOf(p),m=since(p);return p.feed&&p.rule&&!(l&&l.state==='end')&&m>=-2&&m<300}),G={};
+ for(const p of L){const f=p.feed,u=f.src==='espn'&&/^[a-z]+\/[\w.-]+$/.test(f.path)?`https://site.api.espn.com/apis/site/v2/sports/${f.path}/scoreboard?dates=${D.date.replace(/-/g,'')}&limit=300`:f.src==='el'?`https://live.euroleague.net/api/Header?gamecode=${encodeURIComponent(f.id)}&seasoncode=${encodeURIComponent(f.season)}`:'';if(u)(G[u]=G[u]||[]).push(p)}
+ await Promise.all(Object.entries(G).map(([u,P])=>getJ(u).then(j=>P.forEach(p=>{try{(p.feed.src==='el'?euro:espn)(p,j)}catch(e){}})).catch(()=>{})));
+ draw()}
+setInterval(poll,30000);document.addEventListener('visibilitychange',poll);
+// bản cập nhật mỗi giờ: đọc lại data.json mỗi phút, giữ nguyên các kèo đã tick
+setInterval(()=>{if(document.hidden||!D)return;fetch('data.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(d=>{if(d.date!==D.date)return;const by=Object.fromEntries([...d.picks,...(d.mid||[])].map(p=>[p.id,p]));all().forEach(p=>{if(by[p.id])p.live=by[p.id].live});draw()}).catch(()=>{})},60000);
 fetch('data.json?t='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
  D=d;const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Prague',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
  $('upd').textContent=`Ngày ${vd(d.date)} · Cập nhật ${d.updated} (giờ Praha)`;
@@ -183,7 +215,7 @@ fetch('data.json?t='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;re
  const r={A:0,B:1,C:2,D:3};d.picks.sort((x,y)=>r[x.grade]-r[y.grade]||prob(y)-prob(x));
  $('picks').innerHTML=d.picks.length?d.picks.map(pickHTML).join('')+'<p class="mut">Tick các kèo để tự ghép vé.</p>':'<div class="card pad">Hôm nay không có kèo nào đạt chuẩn.</div>';
  if(d.mid&&d.mid.length){$('mid').innerHTML=d.mid.sort((x,y)=>prob(y)-prob(x)).map(pickHTML).join('');$('midw').hidden=false}
- $('tix').innerHTML=tixHTML();$('his').innerHTML=hisHTML();
+ $('tix').innerHTML=tixHTML();$('his').innerHTML=hisHTML();poll();
  for(const s of ['picks','mid'])$(s).addEventListener('change',e=>{const i=e.target.dataset.id;if(!i)return;if(e.target.checked){const m=all().find(p=>p.id===i).match;all().filter(p=>p.match===m&&p.id!==i&&chosen.has(p.id)).forEach(p=>{chosen.delete(p.id);opened.delete(p.id);document.querySelectorAll('[data-id]').forEach(x=>{if(x.dataset.id===p.id)x.checked=false})});chosen.add(i)}else{chosen.delete(i);opened.delete(i)}slip();goBtn()});
  try{const s=JSON.parse(sessionStorage.bongda||'null');if(s&&s.d===d.date){document.querySelectorAll('[data-id]').forEach(x=>{if(s.ids.includes(x.dataset.id)){x.checked=true;chosen.add(x.dataset.id)}});opened=new Set((s.opened||[]).filter(i=>chosen.has(i)));slip();goBtn()}}catch(e){}
  $('stake').addEventListener('input',slip);

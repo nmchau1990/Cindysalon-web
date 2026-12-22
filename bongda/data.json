@@ -49,7 +49,18 @@
      "u": "https://scores24.live/en/basketball/m-22-12-2026-besiktas-fenerbahce-istanbul-prediction"
     }
    ],
-   "out": "Beşiktaş mất Walker (trung bình 14,3 điểm), Ugurlu, Birsen, Gabriel. Fenerbahçe mất Melli, Key."
+   "out": "Beşiktaş mất Walker (trung bình 14,3 điểm), Ugurlu, Birsen, Gabriel. Fenerbahçe mất Melli, Key.",
+   "feed": {
+    "src": "el",
+    "season": "E2026",
+    "id": 181
+   },
+   "rule": {
+    "t": "hcap",
+    "side": "away",
+    "line": -2.5,
+    "ot": true
+   }
   },
   {
    "id": "inter-lazio",
@@ -99,7 +110,16 @@
     "cz": "Počet gólů v zápasu → Více než 2.5"
    },
    "sport": "Bóng đá",
-   "out": "Lazio mất 2 trung vệ Šutalo và Doekhi (chấn thương). Inter mất Carlos Augusto, không ai bị treo giò."
+   "out": "Lazio mất 2 trung vệ Šutalo và Doekhi (chấn thương). Inter mất Carlos Augusto, không ai bị treo giò.",
+   "feed": {
+    "src": "espn",
+    "path": "soccer/ita.super_cup",
+    "id": "401928184"
+   },
+   "rule": {
+    "t": "over",
+    "line": 2.5
+   }
   },
   {
    "id": "abuqair-degla",
@@ -202,7 +222,18 @@
     }
    ],
    "grade": "B",
-   "out": "Olympiacos mất Papanikolaou, Dorsey (bị CLB treo giò), Montero. Bayern mất Beauchamp; Washington, Hollatz chưa chắc."
+   "out": "Olympiacos mất Papanikolaou, Dorsey (bị CLB treo giò), Montero. Bayern mất Beauchamp; Washington, Hollatz chưa chắc.",
+   "feed": {
+    "src": "el",
+    "season": "E2026",
+    "id": 184
+   },
+   "rule": {
+    "t": "hcap",
+    "side": "away",
+    "line": -3.5,
+    "ot": true
+   }
   },
   {
    "id": "sporting-estoril",
@@ -256,7 +287,17 @@
     "cz": "Handicap v zápasu → Sporting CP (-1.5)"
    },
    "sport": "Bóng đá",
-   "out": "Sporting mất Maxi Araújo (treo giò, đủ 5 thẻ vàng). Suárez đang có 4 thẻ vàng, có thể được cho nghỉ."
+   "out": "Sporting mất Maxi Araújo (treo giò, đủ 5 thẻ vàng). Suárez đang có 4 thẻ vàng, có thể được cho nghỉ.",
+   "feed": {
+    "src": "espn",
+    "path": "soccer/por.1",
+    "id": "401885358"
+   },
+   "rule": {
+    "t": "hcap",
+    "side": "home",
+    "line": -1.5
+   }
   }
  ],
  "mid": [
@@ -312,7 +353,17 @@
     "cz": "Handicap v zápasu → Sporting CP (-2)"
    },
    "sport": "Bóng đá",
-   "out": "Sporting mất Maxi Araújo (treo giò, đủ 5 thẻ vàng). Suárez đang có 4 thẻ vàng, có thể được cho nghỉ."
+   "out": "Sporting mất Maxi Araújo (treo giò, đủ 5 thẻ vàng). Suárez đang có 4 thẻ vàng, có thể được cho nghỉ.",
+   "feed": {
+    "src": "espn",
+    "path": "soccer/por.1",
+    "id": "401885358"
+   },
+   "rule": {
+    "t": "hcap",
+    "side": "home",
+    "line": -2
+   }
   },
   {
    "id": "bayern-olympiacos",
@@ -362,7 +413,18 @@
     }
    ],
    "grade": "M",
-   "out": "Olympiacos mất Papanikolaou, Dorsey (bị CLB treo giò), Montero. Bayern mất Beauchamp; Washington, Hollatz chưa chắc."
+   "out": "Olympiacos mất Papanikolaou, Dorsey (bị CLB treo giò), Montero. Bayern mất Beauchamp; Washington, Hollatz chưa chắc.",
+   "feed": {
+    "src": "el",
+    "season": "E2026",
+    "id": 184
+   },
+   "rule": {
+    "t": "hcap",
+    "side": "away",
+    "line": -6.5,
+    "ot": true
+   }
   },
   {
    "id": "besiktas-fenerbahce",
@@ -408,7 +470,18 @@
      "u": "https://scores24.live/en/basketball/m-22-12-2026-besiktas-fenerbahce-istanbul-prediction"
     }
    ],
-   "out": "Beşiktaş mất Walker (trung bình 14,3 điểm), Ugurlu, Birsen, Gabriel. Fenerbahçe mất Melli, Key."
+   "out": "Beşiktaş mất Walker (trung bình 14,3 điểm), Ugurlu, Birsen, Gabriel. Fenerbahçe mất Melli, Key.",
+   "feed": {
+    "src": "el",
+    "season": "E2026",
+    "id": 181
+   },
+   "rule": {
+    "t": "hcap",
+    "side": "away",
+    "line": -6.5,
+    "ot": true
+   }
   }
  ],
  "tickets": [
