@@ -6,7 +6,11 @@
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light dark">
-<meta name="apple-itunes-app" content="app-id=806260257, app-argument=https://www.ifortuna.cz/sazeni?deeplink=sazeni">
+<script>
+// Chỉ thanh "Mở" của Apple vào được app Fortuna (thử trên iPhone 22.12.2026), nên mỗi trận nạp lại trang với link riêng
+{const g=new URLSearchParams(location.search).get('go')||'',p=/^\/sazeni\/[a-z0-9\/-]+$/.test(g)?g:'/sazeni';
+document.write('<meta name="apple-itunes-app" content="app-id=806260257, app-argument=https://www.ifortuna.cz'+p+'?deeplink=1">')}
+</script>
 <title>Kèo hôm nay</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚽</text></svg>">
 <style>
@@ -104,7 +108,6 @@ let D,chosen=new Set();
 // Fortuna không có link mở sẵn vé: mở đúng trang trận, khách tự bấm cửa ghi ở dòng nhỏ
 // app iPhone của Fortuna chỉ bắt link có tham số deeplink (theo apple-app-site-association của ifortuna.cz)
 const app=u=>{const x=new URL(u);return x.origin+x.pathname+'?deeplink=1'}; // kiểu 1: đã thử chạy trên iPhone 22.12.2026
-const fo=(p,t)=>p.bet&&/^https:\/\/www\.ifortuna\.cz\//.test(p.bet.u)?`<a class="fo" href="${esc(app(p.bet.u))}" rel="nofollow">${t}<small>Bấm: ${esc(p.bet.cz)} (${odds(p).toFixed(2)})</small></a>`:'';
 function pickHTML(p){
  const n=Object.values(p.checks).filter(x=>x==='ok').length;
  return `<div class="card pick"><label class="tick"><input type="checkbox" data-id="${esc(p.id)}" aria-label="Ghép kèo ${esc(p.match)}"></label>
@@ -112,7 +115,7 @@ function pickHTML(p){
  <div>${esc(p.match)}</div><div class="sel">${esc(p.selection)}</div>
  <div class="nums"><span>Tỷ lệ <b style="color:var(--ink)">${odds(p).toFixed(2)}</b></span><span>Xác suất <b style="color:var(--ink)">${pct(prob(p))}</b></span></div>
  <div>${esc(p.reason)}</div><div class="more"><span class="o">Xem phân tích ▾</span><span class="x">Thu gọn ▴</span></div></summary>
- <div class="det" style="margin-left:-48px">${fo(p,'Mở trận trên Fortuna ↗')}<div class="chk">${Object.keys(LAB).map(k=>`<span>${LAB[k]}</span><span class="${ST[p.checks[k]][0]}">${ST[p.checks[k]][1]}</span>`).join('')}<span><b>Tổng</b></span><b>${n}/6</b></div>
+ <div class="det" style="margin-left:-48px">${p.bet?`<a class="fo" href="${esc(goUrl(p))}" rel="nofollow">Đánh kèo này trên app Fortuna</a>`:''}<div class="chk">${Object.keys(LAB).map(k=>`<span>${LAB[k]}</span><span class="${ST[p.checks[k]][0]}">${ST[p.checks[k]][1]}</span>`).join('')}<span><b>Tổng</b></span><b>${n}/6</b></div>
  ${[['Đối đầu',p.h2h],['Phong độ, sân nhà/khách',p.form],['Bàn thắng/điểm số',p.goals],['Lực lượng, động lực, ngày nghỉ',p.squad],['Rủi ro',p.risk]].map(([a,b])=>`<h3>${a}</h3><p>${esc(b)}</p>`).join('')}
  <h3>Nguồn</h3><div class="src">${p.sources.filter(s=>/^https:\/\//.test(s.u)).map(s=>`<a href="${esc(s.u)}" target="_blank" rel="noopener noreferrer nofollow">${esc(s.n)}</a>`).join('')}</div></div></details></div>`}
 function tixHTML(){
@@ -132,17 +135,23 @@ function hisHTML(){
  <div class="card"><table>${head}${stat('Vé 2 kèo',T.filter(t=>t.n===2))}${stat('Vé 3 kèo',T.filter(t=>t.n===3))}${stat('Vé 4-5 kèo',T.filter(t=>t.n>=4))}</table></div>
  <p class="mut">Lãi/lỗ tính nếu cược đều 100 Kč mỗi kèo, mỗi vé. Kèo trượt được giữ nguyên.</p>`+
  (H.length?H.map(d=>`<details class="card"><summary class="pad"><b>${vd(d.date)}</b> <span class="mut">· ${d.picks.length} kèo · trúng ${d.picks.filter(p=>p.result==='win').length}, trượt ${d.picks.filter(p=>p.result==='loss').length}${d.picks.some(p=>p.result==='pending')?', còn chờ '+d.picks.filter(p=>p.result==='pending').length:''}</span></summary>${d.picks.map(p=>`<div class="h">${esc(p.match)}${p.score?' <b>'+esc(p.score)+'</b>':''}<br>${esc(p.selection)} · ${Number(p.odds).toFixed(2)} · ${esc(p.sport||'Bóng đá')} · hạng ${esc(p.grade)} · <span class="${RES[p.result][0]}">${RES[p.result][1]}</span></div>`).join('')}${(d.tickets||[]).map(t=>`<div class="h">Vé ${t.n} kèo · ${Number(t.odds).toFixed(2)} · <span class="${RES[t.result][0]}">${RES[t.result][1]}</span></div>`).join('')}</details>`).join(''):'<p class="mut">Chưa có ngày nào được chấm. Kết quả hôm nay sẽ có vào sáng mai.</p>')}
-// một nút duy nhất: mỗi lần bấm mở trận kế tiếp (app Fortuna nếu máy bắt link, không thì trình duyệt)
-let step=0;
-const save=()=>{try{sessionStorage.bongda=JSON.stringify({d:D.date,ids:[...chosen],step})}catch(e){}};
+const save=()=>{try{sessionStorage.bongda=JSON.stringify({d:D.date,ids:[...chosen]})}catch(e){}};
 addEventListener('pageshow',e=>{if(e.persisted&&D)goBtn()});
+const picked=()=>D.picks.filter(p=>chosen.has(p.id)&&p.bet&&/^https:\/\/www\.ifortuna\.cz\/sazeni\//.test(p.bet.u));
+const goUrl=p=>'?go='+new URL(p.bet.u).pathname;
 function goBtn(){
- save();
- const L=D.picks.filter(p=>chosen.has(p.id)&&p.bet&&/^https:\/\/www\.ifortuna\.cz\//.test(p.bet.u));if(!L.length){$('go').innerHTML='';return}
- const p=L[Math.min(step,L.length-1)],done=step>=L.length;
- $('go').innerHTML=done?`<a class="fo" href="${esc(app(p.bet.u))}" rel="nofollow">Đủ ${L.length} trận, sang Fortuna đặt vé ↗<small>Nhập tiền rồi xác nhận trên Fortuna</small></a>`
- :`<a class="fo" href="${esc(app(p.bet.u))}" rel="nofollow">Sang Fortuna${L.length>1?` · trận ${step+1}/${L.length}`:''}: ${esc(p.match)} ↗<small>Bấm: ${esc(p.bet.cz)} (${odds(p).toFixed(2)})</small></a>`;
- $('go').firstChild.addEventListener('click',()=>{if(!done){step++;save();setTimeout(goBtn,400)}})}
+ save();const L=picked();if(!L.length){$('go').innerHTML='';return}
+ $('go').innerHTML=`<a class="fo" href="${esc(goUrl(L[0]))}" rel="nofollow">Đánh ${L.length} kèo trên app Fortuna<small>Đi lần lượt từng trận</small></a>`}
+// trang của một trận: hướng dẫn bấm thanh Mở
+function goPage(path){
+ let L=picked(),i=L.findIndex(p=>new URL(p.bet.u).pathname===path);
+ if(i<0){const p=D.picks.find(p=>p.bet&&new URL(p.bet.u).pathname===path);if(!p)return;L=[p];i=0}
+ const p=L[i],n=L[i+1],[muc,cua]=p.bet.cz.split(' → ');
+ document.querySelectorAll('main>*').forEach(x=>x.hidden=true);$('slip').hidden=true;document.querySelector('h1').textContent=`Trận ${i+1}/${L.length}`;
+ $('ban').innerHTML=`<div class="card pad"><div class="top"><span>${esc(p.time)} · ${esc(p.sport||'Bóng đá')}</span><span>${odds(p).toFixed(2)}</span></div><div>${esc(p.match)}</div><div class="sel">${esc(p.selection)}</div>
+ <ol class="legs"><li>Bấm <b>Mở</b> ở thanh Fortuna trên cùng. Không thấy thì kéo trang xuống.</li><li>Trong app, tìm mục <b>${esc(muc)}</b></li><li>Bấm <b>${esc(cua||'')}</b></li><li>Quay lại đây</li></ol>
+ ${n?`<a class="fo" href="${esc(goUrl(n))}">Trận kế: ${esc(n.match)} →</a>`:`<div class="box">Đây là trận cuối. Bấm cửa xong, mở vé trong app, kiểm tra đủ ${L.length} kèo rồi nhập tiền.</div>`}
+ <p style="margin:14px 0 0"><a href="./">← Danh sách kèo</a> &nbsp;·&nbsp; <a href="${esc(app(p.bet.u))}" rel="nofollow">Mở bằng web</a></p></div>`}
 function slip(){
  const L=D.picks.filter(p=>chosen.has(p.id)),st=Math.max(0,Number($('stake').value)||0);
  $('slip').hidden=!L.length;if(!L.length)return;
@@ -157,15 +166,11 @@ fetch('data.json?t='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;re
  const r={A:0,B:1,C:2,D:3};d.picks.sort((x,y)=>r[x.grade]-r[y.grade]||prob(y)-prob(x));
  $('picks').innerHTML=d.picks.length?d.picks.map(pickHTML).join('')+'<p class="mut">Tick các kèo để tự ghép vé.</p>':'<div class="card pad">Hôm nay không có kèo nào đạt chuẩn.</div>';
  $('tix').innerHTML=tixHTML();$('his').innerHTML=hisHTML();
- $('picks').addEventListener('change',e=>{const i=e.target.dataset.id;if(!i)return;e.target.checked?chosen.add(i):chosen.delete(i);step=0;slip();goBtn()});
- try{const s=JSON.parse(sessionStorage.bongda||'null');if(s&&s.d===d.date){document.querySelectorAll('[data-id]').forEach(x=>{if(s.ids.includes(x.dataset.id)){x.checked=true;chosen.add(x.dataset.id)}});step=s.step||0;slip();goBtn()}}catch(e){}
+ $('picks').addEventListener('change',e=>{const i=e.target.dataset.id;if(!i)return;e.target.checked?chosen.add(i):chosen.delete(i);slip();goBtn()});
+ try{const s=JSON.parse(sessionStorage.bongda||'null');if(s&&s.d===d.date){document.querySelectorAll('[data-id]').forEach(x=>{if(s.ids.includes(x.dataset.id)){x.checked=true;chosen.add(x.dataset.id)}});slip();goBtn()}}catch(e){}
  $('stake').addEventListener('input',slip);
- $('clr').addEventListener('click',()=>{chosen.clear();step=0;document.querySelectorAll('[data-id]').forEach(x=>x.checked=false);slip();goBtn()});
- // ?thu=1: trang thử các kiểu link mở app Fortuna
- if(/[?&]thu=1/.test(location.search)){
-  const u=new URL(d.picks[0].bet.u),P=u.pathname,O=u.origin,s=P.replace('/sazeni/','/sport/');
-  const V=[['Kiểu 1',O+P+'?deeplink=1'],['Kiểu 2',O+'/?deeplink='+encodeURIComponent(P)],['Kiểu 3',O+s],['Kiểu 4',O+P+'?deeplink='+encodeURIComponent(O+P)]];
-  $('ban').innerHTML=`<div class="card pad"><b>Thử mở app Fortuna</b><p class="mut">Bấm từng nút, xem nút nào mở app. Trận thử: ${esc(d.picks[0].match)}.</p>${V.map(([n,l])=>`<a class="fo" style="margin-top:10px" href="${esc(l)}" rel="nofollow">${n} ↗</a>`).join('')}</div>`}
+ $('clr').addEventListener('click',()=>{chosen.clear();document.querySelectorAll('[data-id]').forEach(x=>x.checked=false);slip();goBtn()});
+ const go=new URLSearchParams(location.search).get('go');if(go)goPage(go);
 }).catch(()=>{$('upd').textContent='Chưa cập nhật. Không tải được dữ liệu, thử mở lại trang sau.'});
 </script>
 </body>
