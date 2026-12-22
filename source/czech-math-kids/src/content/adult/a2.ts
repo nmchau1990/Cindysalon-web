@@ -22,30 +22,30 @@ const akuz = adultLesson({
   mistakes: ['„Mám sestra“ → đúng „Mám sestru“.', '„Vidím pes“ → đúng „Vidím psa“ (con vật = sống).'],
 }, `
 # words
-hledat | tìm
-potřebovat | cần
-vidět | nhìn thấy | 👀
-slyšet | nghe thấy | 👂
-mít rád | thích (nam nói)
-mít ráda | thích (nữ nói)
-čekat na | đợi (ai/cái gì)
-dárek | quà | 🎁
-práce | công việc | 💼
-lékař | bác sĩ | 🩺
-zubař | nha sĩ | 🦷
-pes | con chó | 🐕
-kočka | con mèo | 🐈
-počítač | máy tính | 💻
-telefon | điện thoại | 📱
-kniha | sách | 📕
-noviny | báo | 📰
-peníze | tiền | 💶
-potvrzení | giấy xác nhận
-smlouva | hợp đồng | 📄
-kamarád | bạn (nam)
-kamarádka | bạn (nữ)
-pozvat | mời
-navštívit | thăm
+hledat | tìm |  | nedok. · hledám · dok. najít
+potřebovat | cần |  | nedok. · potřebuju/potřebuji
+vidět | nhìn thấy | 👀 | nedok. · vidím · dok. uvidět
+slyšet | nghe thấy | 👂 | nedok. · slyším · dok. uslyšet
+mít rád | thích (nam nói) |  | nedok. · mám rád
+mít ráda | thích (nữ nói) |  | nedok. · mám ráda
+čekat na | đợi (ai/cái gì) |  | nedok. · čekám · dok. počkat
+dárek | quà | 🎁 | m. · cách 2 dárku · dárky
+práce | công việc | 💼 | ž. · práce · cách 2 sn. prací
+lékař | bác sĩ | 🩺 | m. · cách 2 lékaře · lékaři · nữ: lékařka
+zubař | nha sĩ | 🦷 | m. · cách 2 zubaře · zubaři · nữ: zubařka
+pes | con chó | 🐕 | m. · cách 2 psa · psi
+kočka | con mèo | 🐈 | ž. · kočky · cách 2 sn. koček
+počítač | máy tính | 💻 | m. · cách 2 počítače · počítače
+telefon | điện thoại | 📱 | m. · cách 2 telefonu · telefony
+kniha | sách | 📕 | ž. · knihy · cách 2 sn. knih
+noviny | báo | 📰 | chỉ số nhiều (ž.) · cách 2 novin
+peníze | tiền | 💶 | chỉ số nhiều (m.) · cách 2 peněz
+potvrzení | giấy xác nhận |  | s. · potvrzení
+smlouva | hợp đồng | 📄 | ž. · smlouvy · cách 2 sn. smluv
+kamarád | bạn (nam) |  | m. · cách 2 kamaráda · kamarádi
+kamarádka | bạn (nữ) |  | ž. · kamarádky · cách 2 sn. kamarádek
+pozvat | mời |  | dok. · pozvu · nedok. zvát
+navštívit | thăm |  | dok. · navštívím · nedok. navštěvovat
 # easy
 Mám ___. (sestra) | Tôi có ___. (chị gái) | sestru | sestra; sestry | -a → -u.
 Piju ___. (voda) | Tôi uống ___. | vodu | voda; vody | voda → vodu.
