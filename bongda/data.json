@@ -1,50 +1,10 @@
 {
  "date": "2026-12-22",
- "updated": "09:56 22.12.2026",
+ "updated": "10:09 22.12.2026",
  "status": "ok",
  "message": "",
- "note": "Hôm nay chỉ có 4 kèo đạt chuẩn, chưa đủ 5. Không lấy kèo dưới hạng C cho đủ số.",
+ "note": "Từ hôm nay mỗi tiêu chí phải đạt từ 70% (trước là 60%). Chỉ còn 3 kèo đạt chuẩn, chưa đủ 5.",
  "picks": [
-  {
-   "id": "braga-viseu",
-   "time": "19:45",
-   "league": "VĐQG Bồ Đào Nha",
-   "match": "Braga – Académico Viseu",
-   "selection": "Tài 2.5 bàn",
-   "market": [
-    1.65,
-    2.25
-   ],
-   "grade": "B",
-   "reason": "Bốn trận sân nhà gần nhất có tỷ số của Braga đều trên 2.5 bàn, và cả hai đội đều thiếu trụ cột phòng ngự.",
-   "checks": {
-    "h2h": "na",
-    "form": "ok",
-    "venue": "ok",
-    "goals": "ok",
-    "squad": "ok",
-    "motive": "ok"
-   },
-   "h2h": "Thiếu dữ liệu. Từ thập niên 1980 hai đội chỉ gặp nhau một, hai trận.",
-   "form": "Braga 9 trận gần nhất tìm được: thua Nacional 0-1, thắng Famalicão 3-0, thắng Rio Ave 1-0, hòa Casa Pia 1-1, thắng Arouca 3-2, thua Benfica 2-3, thắng Egnatia 4-2, thua Brann 0-1, thắng KuPS 4-0. Sân nhà: thắng 5 trong 6 trận gần đây. Viseu 6 trận giải gần nhất: thắng 2, hòa 1, thua 3. Sân khách: thua 4 trong 5 trận gần đây.",
-   "goals": "Trên 2.5 bàn: Braga 5/9 trận, trung bình 3,1 bàn/trận; Viseu 4/6 trận, trung bình 2,7 bàn/trận. Gộp hai đội 9/15 (60%). Hai đội cùng ghi bàn: Braga 4/9, Viseu 5/6. Viseu ghi 18, thủng 19 sau 14 vòng.",
-   "squad": "Braga thiếu trung vệ Niakaté và Lagerbielke, Barisic còn bỏ ngỏ. Viseu mất đội trưởng Luís Silva vì đủ thẻ. Braga kém hạng 5 ba điểm. Chưa có số ngày nghỉ chính xác.",
-   "risk": "Không có lịch sử đối đầu để so. 4/9 trận gần nhất của Braga chỉ có 1-2 bàn. Tiền đạo Jonas Wind chưa rõ có đá không.",
-   "sources": [
-    {
-     "n": "Fortuna",
-     "u": "https://www.ifortuna.cz/sazeni/fotbal/portugalsko-4/1-portugalsko-1/sc-braga-academico-viseu"
-    },
-    {
-     "n": "Sports Mole",
-     "u": "https://www.sportsmole.co.uk/football/braga/preview/braga-vs-viseu-prediction-team-news-lineups_611573.html"
-    },
-    {
-     "n": "RatingBet",
-     "u": "https://ratingbet.com/predictions/braga-vs-academico-de-viseu-prediction-team-news-lineups-expert-analysis-december-22-2026/"
-    }
-   ]
-  },
   {
    "id": "abuqair-degla",
    "time": "16:00",
@@ -118,47 +78,47 @@
    ]
   },
   {
-   "id": "sporting-estoril",
-   "time": "21:45",
+   "id": "braga-viseu",
+   "time": "19:45",
    "league": "VĐQG Bồ Đào Nha",
-   "match": "Sporting CP – Estoril",
-   "selection": "Sporting chấp -1.5",
+   "match": "Braga – Académico Viseu",
+   "selection": "Tài 2.5 bàn",
    "market": [
-    1.53,
-    2.47
+    1.65,
+    2.25
    ],
    "grade": "C",
-   "reason": "Sporting thắng cả 6 lần đối đầu gần nhất, 4 lần cách từ 2 bàn, còn Estoril thua 4 trong 5 trận gần đây.",
+   "reason": "Bốn trận sân nhà gần nhất có tỷ số của Braga đều trên 2.5 bàn, và cả hai đội đều thiếu trụ cột phòng ngự.",
    "checks": {
-    "h2h": "ok",
-    "form": "ok",
+    "h2h": "na",
+    "form": "no",
     "venue": "ok",
-    "goals": "no",
-    "squad": "na",
+    "goals": "ok",
+    "squad": "ok",
     "motive": "ok"
    },
-   "h2h": "27.02.26 Sporting 3-0; 27.09.25 Estoril 0-1; 03.03.25 Sporting 3-1; 27.09.24 Estoril 0-3; 11.05.24 Estoril 0-1; 05.01.24 Sporting 5-1. Sporting thắng 6/6, trong đó 4 trận cách từ 2 bàn. Cả 3 trận trên sân Sporting đều cách từ 2 bàn.",
-   "form": "Sporting: thắng Gil Vicente 4-0 (khách), thắng Marítimo 3-2 (nhà), thua Porto 0-2 (khách), thắng Moreirense 1-0 (nhà), thắng Casa Pia 2-0 (khách). Estoril: thắng Santa Clara 2-0 (nhà), thua Gil Vicente 1-4 (khách), thua Porto 0-4 (khách), thua Moreirense 1-3 (nhà), thua Viseu 1-2 (khách).",
-   "goals": "5 trận: Sporting ghi 2,0, thủng 0,8 bàn/trận; Estoril ghi 1,0, thủng 2,6. Cách biệt ước tính 1,4 bàn, hơi thấp hơn mức chấp 1.5 nên chấm Không đạt. 10 trận gần nhất trên 2.5 bàn: Sporting 5/10, Estoril 6/10.",
-   "squad": "Nguồn không có tin chấn thương của Sporting; Estoril không báo ca vắng quan trọng. Sporting được đánh giá phải lấy đủ 3 điểm. Chưa có số ngày nghỉ chính xác.",
-   "risk": "Hai trận sân nhà gần nhất Sporting chỉ thắng cách 1 bàn. Phải thắng từ 2 bàn mới trúng.",
+   "h2h": "Thiếu dữ liệu. Từ thập niên 1980 hai đội chỉ gặp nhau một, hai trận.",
+   "form": "Braga 9 trận gần nhất tìm được: thua Nacional 0-1, thắng Famalicão 3-0, thắng Rio Ave 1-0, hòa Casa Pia 1-1, thắng Arouca 3-2, thua Benfica 2-3, thắng Egnatia 4-2, thua Brann 0-1, thắng KuPS 4-0. Sân nhà: thắng 5 trong 6 trận gần đây. Viseu 6 trận giải gần nhất: thắng 2, hòa 1, thua 3. Sân khách: thua 4 trong 5 trận gần đây.",
+   "goals": "Trên 2.5 bàn: Braga 5/9 trận, trung bình 3,1 bàn/trận; Viseu 4/6 trận, trung bình 2,7 bàn/trận. Gộp hai đội 9/15 (60%, dưới ngưỡng 70%). Hai đội cùng ghi bàn: Braga 4/9, Viseu 5/6. Viseu ghi 18, thủng 19 sau 14 vòng.",
+   "squad": "Braga thiếu trung vệ Niakaté và Lagerbielke, Barisic còn bỏ ngỏ. Viseu mất đội trưởng Luís Silva vì đủ thẻ. Braga kém hạng 5 ba điểm. Chưa có số ngày nghỉ chính xác.",
+   "risk": "Không có lịch sử đối đầu để so. 4/9 trận gần nhất của Braga chỉ có 1-2 bàn. Tiền đạo Jonas Wind chưa rõ có đá không.",
    "sources": [
     {
      "n": "Fortuna",
-     "u": "https://www.ifortuna.cz/sazeni/fotbal/portugalsko-4/1-portugalsko-1/sporting-cp-estoril-praia"
+     "u": "https://www.ifortuna.cz/sazeni/fotbal/portugalsko-4/1-portugalsko-1/sc-braga-academico-viseu"
     },
     {
-     "n": "Gainblers",
-     "u": "https://gainblers.com/us/bets/football/portugal/primeira-liga/sporting-estorilpraia/"
+     "n": "Sports Mole",
+     "u": "https://www.sportsmole.co.uk/football/braga/preview/braga-vs-viseu-prediction-team-news-lineups_611573.html"
     },
     {
      "n": "RatingBet",
-     "u": "https://ratingbet.com/predictions/sporting-lisbon-vs-estoril-praia-prediction-expert-analysis-possible-lineups-december-22-2026/"
+     "u": "https://ratingbet.com/predictions/braga-vs-academico-de-viseu-prediction-team-news-lineups-expert-analysis-december-22-2026/"
     }
    ]
   }
  ],
  "tickets": [],
- "ticketNote": "Hôm nay chỉ có 1 kèo hạng B và không có hạng A nên không đủ để gợi ý vé. Sếp vẫn có thể tick các kèo ở trên để tự ghép.",
+ "ticketNote": "Hôm nay không có kèo hạng A, B nên không gợi ý vé. Sếp vẫn có thể tick các kèo ở trên để tự ghép.",
  "history": []
 }
