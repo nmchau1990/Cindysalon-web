@@ -44,7 +44,7 @@ function eqSpot(){const bd=deal(pick([0,3,3,4])),dead=bd,rs=[['Top 5%',5],['Top 
   const w=P.topRange(r[1]),mine=P.topRange(30),L=P.expand(mine,dead),h=pick(L),V=P.expand(w,[...bd,h.a,h.b]);
   const up=[],dn=[];for(let i=0;i<169;i++)if(w[i]){const o=V.filter(q=>q.h===i);if(!o.length)continue;(P.equity([{...h,w:1}],o,bd,1500)>=.5?up:dn).push([i,o.length])}
   return{board:bd,hero:[h.a,h.b],p:r[1],rw:Array.from(w),up,dn,eq:P.equity([{...h,w:1}],V,bd,40000)}}
-self.MATCH=MATCH;self.deal=deal;importScripts('play.js?v=3');
+self.MATCH=MATCH;self.deal=deal;importScripts('play.js?v=4');
 self.onmessage=e=>{const{id,fn,a}=e.data;let r,err;try{
   if(fn==='river')r=riverSpot(a);else if(fn==='flop')r=flopSpot(a);else if(fn==='eqspot')r=eqSpot();else if(fn==='pstart')r=PLAY.start(a.f,a.t);else if(fn==='pact')r=PLAY.act(a.k,a.amt);else if(fn==='analyze')r=PLAY.analyze(a);
   else if(fn==='pushfold')r=P.pushfold(a);else if(fn==='reshove')r=P.reshove(a);
