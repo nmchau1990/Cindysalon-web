@@ -133,21 +133,22 @@ function hisHTML(){
  <div class="card"><table>${head}${stat('Vé 2 kèo',T.filter(t=>t.n===2))}${stat('Vé 3 kèo',T.filter(t=>t.n===3))}${stat('Vé 4-5 kèo',T.filter(t=>t.n>=4))}</table></div>
  <p class="mut">Lãi/lỗ tính nếu cược đều 100 Kč mỗi kèo, mỗi vé. Kèo trượt được giữ nguyên.</p>`+
  (H.length?H.map(d=>`<details class="card"><summary class="pad"><b>${vd(d.date)}</b> <span class="mut">· ${d.picks.length} kèo · trúng ${d.picks.filter(p=>p.result==='win').length}, trượt ${d.picks.filter(p=>p.result==='loss').length}${d.picks.some(p=>p.result==='pending')?', còn chờ '+d.picks.filter(p=>p.result==='pending').length:''}</span></summary>${d.picks.map(p=>`<div class="h">${esc(p.match)}${p.score?' <b>'+esc(p.score)+'</b>':''}<br>${esc(p.selection)} · ${Number(p.odds).toFixed(2)} · ${esc(p.sport||'Bóng đá')} · hạng ${esc(p.grade)} · <span class="${RES[p.result][0]}">${RES[p.result][1]}</span></div>`).join('')}${(d.tickets||[]).map(t=>`<div class="h">Vé ${t.n} kèo · ${Number(t.odds).toFixed(2)} · <span class="${RES[t.result][0]}">${RES[t.result][1]}</span></div>`).join('')}</details>`).join(''):'<p class="mut">Chưa có ngày nào được chấm. Kết quả hôm nay sẽ có vào sáng mai.</p>')}
-const save=()=>{try{sessionStorage.bongda=JSON.stringify({d:D.date,ids:[...chosen],step})}catch(e){}};
+const save=()=>{try{sessionStorage.bongda=JSON.stringify({d:D.date,ids:[...chosen],opened:[...opened]})}catch(e){}};
 addEventListener('pageshow',e=>{if(e.persisted&&D)goBtn()});
 const picked=()=>D.picks.filter(p=>chosen.has(p.id)&&p.bet&&/^https:\/\/www\.ifortuna\.cz\/sazeni\//.test(p.bet.u));
 const goUrl=p=>'?go='+new URL(p.bet.u).pathname;
 // web Fortuna: mở thẳng nhóm kèo (bóng đá), bảng tỷ lệ hiện sẵn, vé tự gom trong Safari
 const web=p=>{const x=new URL(p.bet.u),m=p.bet.cz,t=(p.sport||'Bóng đá')!=='Bóng đá'?'':/gól/i.test(m)?'00004':/^Handicap/.test(m)?'0000a':'';return x.origin+x.pathname+'?tab=offer'+(t?'&market_filter=ufo:tag:'+t:'')};
-let step=0;
+// các trận đã mở bên Fortuna; tick thêm kèo thì nút nhảy tới trận chưa mở
+let opened=new Set();
 function goBtn(){
  save();const L=picked();if(!L.length){$('go').innerHTML='';return}
- const done=step>=L.length,p=L[Math.min(step,L.length-1)],[muc,cua]=p.bet.cz.split(' → ');
+ const next=L.find(p=>!opened.has(p.id)),done=!next,p=next||L[L.length-1],step=L.filter(p=>opened.has(p.id)).length,[muc,cua]=p.bet.cz.split(' → ');
  $('go').innerHTML=done?`<a class="fo" href="${esc(web(p))}" target="_blank" rel="nofollow noopener">Đủ ${L.length} kèo, sang Fortuna đặt vé<small>Mở vé, kiểm tra số kèo và tỷ lệ, rồi nhập tiền</small></a>`
  :`<a class="fo" href="${esc(web(p))}" target="_blank" rel="nofollow noopener">${step+1}/${L.length} · ${esc(p.match)}<small>${esc(muc)}: bấm <b>${esc(cua||'')}</b>, rồi về lại tab này</small></a>`;
  $('go').innerHTML+=`<p class="mut" style="margin:8px 0 0;text-align:center">${step?'<a href="#" id="again">Làm lại từ đầu</a> &nbsp;·&nbsp; ':''}<a href="${esc(goUrl(L[0]))}" rel="nofollow">Dùng app</a></p>`;
- if(!done)$('go').firstChild.addEventListener('click',()=>{step++;save();setTimeout(goBtn,600)});
- if(step)$('again').addEventListener('click',e=>{e.preventDefault();step=0;goBtn()})}
+ if(!done)$('go').firstChild.addEventListener('click',()=>{opened.add(p.id);save();setTimeout(goBtn,600)});
+ if(step)$('again').addEventListener('click',e=>{e.preventDefault();opened.clear();goBtn()})}
 // trang của một trận: hướng dẫn bấm thanh Mở
 function goPage(path){
  let L=picked(),i=L.findIndex(p=>new URL(p.bet.u).pathname===path);
@@ -172,10 +173,10 @@ fetch('data.json?t='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;re
  const r={A:0,B:1,C:2,D:3};d.picks.sort((x,y)=>r[x.grade]-r[y.grade]||prob(y)-prob(x));
  $('picks').innerHTML=d.picks.length?d.picks.map(pickHTML).join('')+'<p class="mut">Tick các kèo để tự ghép vé.</p>':'<div class="card pad">Hôm nay không có kèo nào đạt chuẩn.</div>';
  $('tix').innerHTML=tixHTML();$('his').innerHTML=hisHTML();
- $('picks').addEventListener('change',e=>{const i=e.target.dataset.id;if(!i)return;e.target.checked?chosen.add(i):chosen.delete(i);step=0;slip();goBtn()});
- try{const s=JSON.parse(sessionStorage.bongda||'null');if(s&&s.d===d.date){document.querySelectorAll('[data-id]').forEach(x=>{if(s.ids.includes(x.dataset.id)){x.checked=true;chosen.add(x.dataset.id)}});step=s.step||0;slip();goBtn()}}catch(e){}
+ $('picks').addEventListener('change',e=>{const i=e.target.dataset.id;if(!i)return;e.target.checked?chosen.add(i):(chosen.delete(i),opened.delete(i));slip();goBtn()});
+ try{const s=JSON.parse(sessionStorage.bongda||'null');if(s&&s.d===d.date){document.querySelectorAll('[data-id]').forEach(x=>{if(s.ids.includes(x.dataset.id)){x.checked=true;chosen.add(x.dataset.id)}});opened=new Set((s.opened||[]).filter(i=>chosen.has(i)));slip();goBtn()}}catch(e){}
  $('stake').addEventListener('input',slip);
- $('clr').addEventListener('click',()=>{chosen.clear();step=0;document.querySelectorAll('[data-id]').forEach(x=>x.checked=false);slip();goBtn()});
+ $('clr').addEventListener('click',()=>{chosen.clear();opened.clear();document.querySelectorAll('[data-id]').forEach(x=>x.checked=false);slip();goBtn()});
  const go=new URLSearchParams(location.search).get('go');if(go)goPage(go);
 }).catch(()=>{$('upd').textContent='Chưa cập nhật. Không tải được dữ liệu, thử mở lại trang sau.'});
 </script>
