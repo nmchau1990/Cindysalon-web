@@ -44,17 +44,20 @@ details[open] .more .o,details:not([open]) .more .x{display:none}
 .det p{overflow-wrap:anywhere}
 .chk{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:12px 0 0}
 .lv{margin-top:6px;font-weight:600}.lv span{font-weight:400}
-.bd{border:2px solid var(--acc)}.bd a{display:block;color:inherit;text-decoration:none;padding:12px 16px;border-top:1px solid var(--line)}.bd>:first-child{border-top:0}
-.bd .cap{padding:10px 16px 0;font-size:14px;font-weight:700;color:var(--mut);border-top:1px solid var(--line)}.bd .cap+a{border-top:0}
+.bd{border:2px solid #46524b}.bd a{display:block;color:inherit;text-decoration:none;padding:12px 16px;border-top:1px solid var(--line)}.bd>:first-child{border-top:0}
+.bd .cap{padding:7px 16px;font-size:15px;font-weight:700}.bd .cap+a{border-top:0}
+.cL{background:#ffc62e;color:#1c1600}.cN{background:#1d5fa8;color:#fff}.cE{background:#46524b;color:#fff}
+.tg{display:inline-block;padding:3px 10px;border-radius:7px;font-size:14px;font-weight:700;line-height:1.35;white-space:nowrap}
+.tg.ok{background:#0f7a3d;color:#fff}.tg.no{background:#c0271d;color:#fff}.tg.na{background:#dfe5e0;color:#26312b}
 .bm{display:flex;justify-content:space-between;align-items:center;gap:12px}.bm b{font-size:26px;line-height:1.1;white-space:nowrap;font-variant-numeric:tabular-nums}.bm.s b{font-size:18px}
-.bs{display:flex;justify-content:space-between;gap:12px;font-size:15px;margin-top:4px}.bs b{white-space:nowrap}
+.bs{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:15px;margin-top:7px}.bs b{white-space:nowrap}
 .hit{animation:hit 6s}@keyframes hit{0%,60%{background:var(--accbg)}}@media(prefers-reduced-motion:reduce){.hit{animation:none;background:var(--accbg)}}
 [data-pk]{scroll-margin-top:12px}
 .out{margin-top:6px;padding-left:10px;border-left:3px solid var(--loss)}
 .ok{color:var(--win);font-weight:600}.no{color:var(--loss);font-weight:600}.na{color:var(--mut);font-weight:600}
 a{color:var(--acc)}.src a{display:inline-block;padding:6px 14px 6px 0}
 .pad{padding:14px 16px}
-.legs{margin:8px 0;padding-left:20px}
+.legs{margin:8px 0;padding-left:20px}.legs li{margin:6px 0}
 .row{display:flex;justify-content:space-between;gap:12px;padding:3px 0;font-variant-numeric:tabular-nums}
 .row b{text-align:right}
 table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
@@ -116,8 +119,9 @@ const ST={ok:['ok','Đạt'],no:['no','Không đạt'],na:['na','Thiếu dữ li
 const RES={win:['ok','Trúng'],loss:['no','Trượt'],void:['na','Hoàn tiền'],pending:['na','Chờ kết quả']};
 // tỷ số do bản cập nhật ghi vào live: {score,min,at,state:'live'|'end',now:'good'|'bad'|'even',result:'win'|'loss'|'void'}
 const LV={good:['ok','đang thuận'],bad:['no','đang bất lợi'],even:['na','còn chờ']};
+const up=t=>t[0].toUpperCase()+t.slice(1);
 const lvHTML=p=>{const l=p.live;if(!l)return '';const e=l.state==='end',x=e?RES[l.result]||RES.pending:LV[l.now]||LV.even;
- return `<div class="lv">${e?'Kết thúc':'Đang đá'} ${esc(l.score)}${!e&&l.min?` · ${esc(l.min)}`:''} · <b class="${x[0]}">${x[1]}</b> <span class="mut">(${l.tt?'trực tiếp, ':''}lúc ${esc(l.at)})</span></div>`};
+ return `<div class="lv">${e?'Kết thúc':'Đang đá'} ${esc(l.score)}${!e&&l.min?` · ${esc(l.min)}`:''} · <b class="tg ${x[0]}">${up(x[1])}</b> <span class="mut">(${l.tt?'trực tiếp, ':''}lúc ${esc(l.at)})</span></div>`};
 let D,chosen=new Set();
 const all=()=>[...D.picks,...(D.mid||[])],gn=g=>g==='M'?'Hợp lý':'Hạng '+g;
 // Fortuna không có link mở sẵn vé: mở đúng trang trận, khách tự bấm cửa ghi ở dòng nhỏ
@@ -205,7 +209,7 @@ function euro(p,j){
  setFeed(p,a,b,!j.Live,'phút '+(j.GameTime||'').trim())}
 const liveOf=p=>p.live&&p.live.state==='end'?p.live:FEED[p.id]||p.live;
 const draw=()=>{const by=Object.fromEntries(all().map(p=>[p.id,p]));document.querySelectorAll('[data-lv]').forEach(x=>{const p=by[x.dataset.lv];if(p)x.innerHTML=lvHTML({live:liveOf(p)})});
- document.querySelectorAll('[data-tk]').forEach(x=>{const l=by[x.dataset.tk]&&liveOf(by[x.dataset.tk]);if(!l){x.innerHTML='';return}const [c,t]=word(l);x.innerHTML=`<b class="${c}">${esc(l.score)} ${t}</b>`});board()};
+ document.querySelectorAll('[data-tk]').forEach(x=>{const l=by[x.dataset.tk]&&liveOf(by[x.dataset.tk]);if(!l){x.innerHTML='';return}const [c,t]=word(l);x.innerHTML=`<b class="tg ${c}">${esc(l.score)} · ${up(t)}</b>`});board()};
 const word=l=>l.state==='end'?RES[l.result]||RES.pending:LV[l.now]||LV.even;
 // BẢNG THEO DÕI trên cùng: trận đang đá, trận kế tiếp, trận đã xong; gộp các kèo cùng trận
 let seen={};
@@ -214,11 +218,11 @@ function board(){
  const L=Object.values(g).map(P=>{const l=P.map(liveOf).find(Boolean),m=since(P[0]);return{P,l,m,k:l?l.state==='end'?2:0:m>=0&&m<240?0:m<0?1:3}}).sort((a,b)=>b.m-a.m);
  const now=L.filter(x=>x.k===0),nx=L.filter(x=>x.k===1),end=L.filter(x=>x.k===2);
  const row=(x,sm)=>{const p=x.P[0],l=x.l,hit=l&&seen[p.match]!==undefined&&seen[p.match]!==l.score;if(l)seen[p.match]=l.score;
-  return `<a href="#" data-to="${esc(p.id)}" class="${hit?'hit':''}"><div class="bm${sm?' s':''}"><span>${esc(p.match)}${sm?'':`<br><span class="mut">${l?esc(l.min||'Đang đá')+' · '+(l.tt?'trực tiếp':'lúc '+esc(l.at)):'Đã tới giờ, chờ tỷ số'}</span>`}</span><b>${l?esc(l.score):'–'}</b></div>${x.P.map(q=>{const k=liveOf(q),[c,t]=k?word(k):['na','Chờ'];return `<div class="bs"><span>${esc(q.selection.replace(/ \(.*\)$/,''))}</span><b class="${c}">${t[0].toUpperCase()+t.slice(1)}</b></div>`}).join('')}</a>`};
+  return `<a href="#" data-to="${esc(p.id)}" class="${hit?'hit':''}"><div class="bm${sm?' s':''}"><span>${esc(p.match)}${sm?'':`<br><span class="mut">${l?esc(l.min||'Đang đá')+' · '+(l.tt?'trực tiếp':'lúc '+esc(l.at)):'Đã tới giờ, chờ tỷ số'}</span>`}</span><b>${l?esc(l.score):'–'}</b></div>${x.P.map(q=>{const k=liveOf(q),[c,t]=k?word(k):['na','Chờ'];return `<div class="bs"><span>${esc(q.selection.replace(/ \(.*\)$/,''))}</span><b class="tg ${c}">${up(t)}</b></div>`}).join('')}</a>`};
  let h='';
- if(now.length)h+='<div class="cap">Đang đá</div>'+now.map(x=>row(x)).join('');
- if(nx.length){h+='<div class="cap">Sắp đá</div>'+nx.slice(0,now.length?2:3).map(x=>`<a href="#" data-to="${esc(x.P[0].id)}"><div class="bm s"><span>${esc(x.P[0].match)}</span><b>${esc(x.P[0].time)}</b></div></a>`).join('')}
- if(end.length)h+='<div class="cap">Đã xong</div>'+end.map(x=>row(x,1)).join('');
+ if(now.length)h+='<div class="cap cL">Đang đá</div>'+now.map(x=>row(x)).join('');
+ if(nx.length){h+='<div class="cap cN">Sắp đá</div>'+nx.slice(0,now.length?2:3).map(x=>`<a href="#" data-to="${esc(x.P[0].id)}"><div class="bm s"><span>${esc(x.P[0].match)}</span><b>${esc(x.P[0].time)}</b></div></a>`).join('')}
+ if(end.length)h+='<div class="cap cE">Đã xong</div>'+end.map(x=>row(x,1)).join('');
  $('board').innerHTML=h?`<div class="card bd">${h}</div>`:''}
 async function poll(){
  if(document.hidden||!D)return;
