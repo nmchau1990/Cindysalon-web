@@ -126,13 +126,7 @@
     "t": "over",
     "line": 2.5
    },
-   "live": {
-    "score": "0-1",
-    "min": "nghỉ giữa hiệp",
-    "at": "21:58",
-    "state": "live",
-    "now": "even"
-   }
+   "live": {"score": "1-2", "at": "22:59", "state": "end", "result": "win"}
   },
   {
    "id": "abuqair-degla",
