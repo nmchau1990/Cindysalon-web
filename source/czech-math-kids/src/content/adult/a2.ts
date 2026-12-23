@@ -185,30 +185,30 @@ const past = adultLesson({
   mistakes: ['„On je byl“ → đúng „On byl“.', 'Nữ nói „Já jsem byl“ → đúng „Já jsem byla“.'],
 }, `
 # words
-byl | đã là, đã ở (nam)
-byla | đã là, đã ở (nữ)
-měl | đã có (nam)
-šel | đã đi bộ (nam)
-jel | đã đi xe (nam)
-přijel | đã đến (bằng xe)
-viděl | đã thấy
-koupil | đã mua
-zaplatil | đã trả tiền
-zapomněl | đã quên
-ztratil | đã đánh mất
-našel | đã tìm thấy
-narodil se | đã sinh ra
-studoval | đã học (đại học)
-bydlel | đã sống
-pracoval | đã làm việc
+byl | đã là, đã ở (nam) |  | quá khứ của být · nữ: byla · sn.: byli
+byla | đã là, đã ở (nữ) |  | quá khứ của být · nam: byl · sn. (nữ): byly
+měl | đã có (nam) |  | quá khứ của mít · nữ: měla · sn.: měli
+šel | đã đi bộ (nam) |  | quá khứ của jít · nữ: šla · sn.: šli
+jel | đã đi xe (nam) |  | quá khứ của jet · nữ: jela · sn.: jeli
+přijel | đã đến (bằng xe) |  | quá khứ của přijet (dok.) · nữ: přijela · nedok. přijíždět
+viděl | đã thấy |  | quá khứ của vidět · nữ: viděla
+koupil | đã mua |  | quá khứ của koupit (dok.) · nữ: koupila · nedok. kupovat
+zaplatil | đã trả tiền |  | quá khứ của zaplatit (dok.) · nữ: zaplatila · nedok. platit
+zapomněl | đã quên |  | quá khứ của zapomenout (dok.) · nữ: zapomněla · nedok. zapomínat
+ztratil | đã đánh mất |  | quá khứ của ztratit (dok.) · nữ: ztratila · nedok. ztrácet
+našel | đã tìm thấy |  | quá khứ của najít (dok.) · nữ: našla · nedok. nacházet
+narodil se | đã sinh ra |  | quá khứ của narodit se (dok.) · nữ: narodila se
+studoval | đã học (đại học) |  | quá khứ của studovat · nữ: studovala
+bydlel | đã sống |  | quá khứ của bydlet · nữ: bydlela
+pracoval | đã làm việc |  | quá khứ của pracovat · nữ: pracovala
 včera | hôm qua
 předevčírem | hôm kia
 loni | năm ngoái
 minulý týden | tuần trước
 před rokem | một năm trước
 o víkendu | vào cuối tuần
-dovolená | kỳ nghỉ | 🏖️
-výlet | chuyến đi chơi | 🎒
+dovolená | kỳ nghỉ | 🏖️ | ž. · cách 2 dovolené (đuôi như tính từ) · dovolené
+výlet | chuyến đi chơi | 🎒 | m. · cách 2 výletu · výlety
 # easy
 Včera ___ doma. (já – muž, být) | Hôm qua tôi ___ ở nhà. (nam) | jsem byl | jsem byla; byl jsem byl | Nam: byl jsem.
 Včera ___ doma. (já – žena, být) | Hôm qua tôi ___ ở nhà. (nữ) | jsem byla | jsem byl; byla je | Nữ: byla jsem.

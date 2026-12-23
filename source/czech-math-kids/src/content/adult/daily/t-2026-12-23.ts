@@ -1,0 +1,18 @@
+// Lý thuyết bổ sung 2026-12-23 – mỗi bài thêm 3 ý, có bản dịch tr
+export default {
+  'czb1-r-kultura': [
+    { cs: 'Leoš Janáček pocházel z Moravy, jeho nejznámější opera je Její pastorkyňa.', tr: 'Leoš Janáček xuất thân từ Moravia, vở opera nổi tiếng nhất của ông là Její pastorkyňa.', vi: 'Nhà soạn nhạc thứ ba hay gặp trong đề: Leoš Janáček (1854–1928), quê Hukvaldy ở Moravia, sống và làm việc ở Brno. Ông viết opera „Její pastorkyňa“ (tên quốc tế: Jenůfa) và „Příhody lišky Bystroušky“ (Cô cáo Bystrouška). Mẹo nhớ: Smetana, Dvořák – xứ Bohemia; Janáček – Moravia.' },
+    { cs: 'Festival Pražské jaro začíná každý rok 12. května skladbou Má vlast.', tr: 'Liên hoan Mùa xuân Praha khai mạc hằng năm vào ngày 12 tháng Năm bằng tác phẩm Má vlast.', vi: 'Pražské jaro (Mùa xuân Praha) là liên hoan nhạc cổ điển quốc tế lớn nhất Séc, có từ năm 1946. Ngày 12/5 là ngày mất của Smetana, nên đêm khai mạc theo truyền thống chơi „Má vlast“ của ông. Đừng nhầm với „Pražské jaro“ năm 1968 – phong trào cải cách chính trị trong bài lịch sử.' },
+    { cs: 'Dvořákova Rusalka a Smetanova Prodaná nevěsta patří k nejhranějším českým operám.', tr: 'Rusalka của Dvořák và Cô dâu bị bán của Smetana thuộc số những vở opera Séc được diễn nhiều nhất.', vi: 'Nói tác phẩm „của ai“, tiếng Séc hay biến họ người thành tính từ: Dvořák → Dvořákova Rusalka, Smetana → Smetanova Má vlast, Čapek → Čapkova hra. Đuôi theo giống của tác phẩm: -ův (giống đực: Dvořákův koncert), -ova (giống cái), -ovo (giống trung). Cũng có thể nói: opera od Dvořáka.' },
+  ],
+  'cza2-akuz': [
+    { cs: 'Mám dva syny a tři dcery.', tr: 'Tôi có hai con trai và ba con gái.', vi: 'Số nhiều ở cách 4 (người/vật bị tác động): từ chỉ đàn ông số nhiều thường đổi sang đuôi -y: synové → syny, bratři → bratry, kamarádi → kamarády. Nói „Mám dva syny“, không nói „mám dva synové“. Giống cái đuôi -a số nhiều vẫn là -y như cũ: dcery, ženy.' },
+    { cs: 'Čekal jsem celou hodinu. Cvičím každý den.', tr: 'Tôi đã đợi cả một tiếng. Tôi tập thể dục mỗi ngày.', vi: 'Nói kéo dài bao lâu, hoặc bao lâu một lần, thì dùng cách 4 mà KHÔNG cần giới từ: celou hodinu (cả tiếng), celý týden (cả tuần), každou sobotu (mỗi thứ Bảy), jednu noc (một đêm). Người Việt hay thêm giới từ thừa „v celou hodinu“ – bỏ đi.' },
+    { cs: 'Dám si jednu kávu a jeden čaj, prosím.', tr: 'Cho tôi một cà phê và một trà nhé.', vi: 'Gọi món ở quán: „Dám si…“ + cách 4. Số „một“ cũng đổi theo: jedna káva → jednu kávu; jeden čaj và jedno pivo giữ nguyên (đồ vật giống đực, giống trung). Khi mua hàng nói tương tự: „Vezmu si…“ (tôi lấy…).' },
+  ],
+  'cza2-past': [
+    { cs: 'Už jste byla v Brně? – Ještě ne, ještě jsem tam nebyla.', tr: 'Chị đã đến Brno bao giờ chưa? – Chưa, tôi chưa đến đó lần nào.', vi: 'Hỏi „đã… chưa?“: thêm „už“ vào câu quá khứ: Už jste jedl? (Anh ăn chưa?). Trả lời „rồi“: Ano, už jsem jedl. Trả lời „chưa“: Ještě ne + động từ phủ định: Ještě jsem nejedl.' },
+    { cs: 'Otevřel jsem okno. Četla jsem knihu. Pil jsem čaj.', tr: 'Tôi đã mở cửa sổ. Tôi (nữ) đã đọc sách. Tôi đã uống trà.', vi: 'Thêm vài động từ không theo kiểu „bỏ -t thêm -l“ đơn giản: otevřít → otevřel, zavřít → zavřel (đuôi -řít thành -řel); číst → četl, plést → pletl. Còn pít → pil, mýt → myl, žít → žil thì vẫn đúng quy tắc.' },
+    { cs: 'Musela jsem čekat dvě hodiny, protože jsem nebyla objednaná.', tr: 'Tôi đã phải đợi hai tiếng vì tôi không đặt lịch trước.', vi: 'Quá khứ của „phải, có thể, muốn“: musel, mohl, chtěl (nữ: musela, mohla, chtěla) + động từ nguyên dạng, không đổi: Musel jsem čekat. Chtěla jsem zaplatit kartou. Rất hay dùng khi kể chuyện ở cơ quan, ở bác sĩ.' },
+  ],
+}
