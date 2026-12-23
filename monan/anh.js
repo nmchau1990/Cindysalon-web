@@ -15,7 +15,6 @@ var ANH={
 "ca-kho-to": "b/b4/Cá_kho_tộ.JPG",
 "suon-xao-chua-ngot": "7/7c/Suon_xao_chua_ngot_bac_ninh.jpg",
 "ga-kho-gung": "9/9b/Nhà_mình_dịp_Lễ_2th9n2023_(gà_kho_sả)_(1).jpg",
-"tom-rim": "c/c0/Nấu_tôm_rim_(đảo_tôm_cho_chín)._T4_năm_2018_(5).jpg",
 "dau-nhoi-thit": "f/f5/Món_ăn_cúng_Tất_Niên_nhà_mình,_Tết_Nhâm_Dần_2022_(đậu_hũ_sốt_cà)_(1).jpg",
 "bo-xao-can-toi": "6/68/Bò_tơ_Nhân_Phát_LVQ_ng25th4n2021_(món_bò_xào)_(2).jpg",
 "bo-luc-lac": "7/78/Product_Shots_of_Food-Bo_Luc_Lac.jpg",
@@ -35,11 +34,9 @@ var ANH={
 "mien-xao-tom": "2/27/Mũi_Né_th7n2023,_Khu_ND_(miến_xào_chay)_(1).jpg",
 "cha-la-lot": "7/74/Bò_nướng_lá_lốt.jpg",
 "canh-ga-chien-mam": "c/c7/Cánh_gà_chiên_nước_mắm,_tháng_8_năm_2018_(1).JPG",
-"muc-xao-dua": "6/65/Mực_xào_tôm_bò_(2).jpg",
 "cha-trung-hap": "6/67/Cơm_tấm_sườn_chả_(chả_trứng)_tại_quán_cơm_bình_dân_đường_NS_ng25th9n2022_(miếng_chả_trứng)_(2).jpg",
 "ga-luoc": "a/ae/BeiQieJi-WhiteCutChicken.jpg",
 "ga-xao-sa-ot": "d/d8/Lemongrass_Chicken_(7491346796).jpg",
-"bo-sot-vang": "b/b1/Bò_sốt_vang_ngày_21_tháng_1_năm_2019_(2).jpg",
 "canh-bi-ngoi-tom": "8/86/Bữa_cơm_nhà_Mheo,_ng19th1n2020_(nồi_canh_bí_đao).jpg",
 "canh-ngao": "7/7b/DZ3_0598_Fresh_clams_and_greens_simmering_in_a_clear_flavorful_Thai_seafood_soup_ready_to_be_enjoyed.jpg",
 "gia-xao-he": "7/7f/Stir-fry_Bean_Sprouts_in_Indonesia_Restaurant.jpg",
@@ -80,8 +77,6 @@ var ANH={
 "pad-woon-sen": "9/95/Fried_cellophane_noodles_with_shrimp_Pad_woon_sen_kung.jpg",
 "khao-soi": "c/cf/Khao_Soi_Northern_Thai_food_ข้าวซอย_ผักดอง.jpg",
 "kai-jeow": "9/92/Khao_khai_chiao_songkhrueng.jpg",
-"gai-yang": "e/ec/Gaiyangtaladdonwai06.jpg",
-"pad-prik-king": "8/89/Mu_phat_phrik_khing.jpg",
 "tom-jued": "e/e3/Tom_chuet_taohu.jpg",
 "pad-pak": "0/0e/2008-06-14ThaiRestaurant03.jpg",
 "yum-woon-sen": "1/1e/Yam_wun_sen.JPG",
@@ -102,7 +97,6 @@ var ANH={
 "bolognese": "4/4d/Tagliatelle_al_ragù_(image_modified).jpg",
 "margherita": "5/57/Neapolitan_pizza_at_Trappica_(48701940197).jpg",
 "schnitzel": "a/ae/Wiener-Schnitzel02.jpg",
-"salat-khoai": "e/e9/Potato_salad_(1).jpg",
 "gulas": "6/60/GulasKnedlik.jpg",
 "svickova": "f/fd/Svíčková_na_smetaně.JPG",
 "vepro-knedlo-zelo": "7/7a/Knedlo_vepro_zelo_czech_food.jpg",
@@ -128,7 +122,6 @@ var ANH={
 "sup-lo-xao": "4/4d/Stir-fried_broccoli.jpg",
 "tom-xao-toi-tieu": "f/fb/Deep_fried_prawns_with_garlic_and_pepper,_Chung_Borikan_2.jpg",
 "com-rang-dua-bo": "5/57/Cơm_chiên_2015.jpg",
-"ca-hoi-chanh-bo": "2/24/2022-01-29_20_53_20_Blackened_Cajun_Salmon_(6_oz._blackened_and_grilled_salmon_fillet_with_garlic_mashed_potatoes_and_steamed_broccoli)_at_the_Applebee's_in_Fair_Lakes,_Fairfax_County,_Virginia.jpg",
-"dau-que-xao-toi": "3/3c/Ejotes_verdes_cocidos_en_seco_con_pimienta_de_Sichuán.jpg"
+"ca-hoi-chanh-bo": "2/24/2022-01-29_20_53_20_Blackened_Cajun_Salmon_(6_oz._blackened_and_grilled_salmon_fillet_with_garlic_mashed_potatoes_and_steamed_broccoli)_at_the_Applebee's_in_Fair_Lakes,_Fairfax_County,_Virginia.jpg"
 };
 if(typeof module!=="undefined")module.exports=ANH;

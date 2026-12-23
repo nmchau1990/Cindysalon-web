@@ -74,3 +74,7 @@ details{margin-top:24px;border-top:1px solid var(--line);padding-top:6px}summary
 @media(min-width:960px){.grid{grid-template-columns:repeat(4,1fr)}}
 @media(max-width:350px){.meal li{grid-template-columns:84px 1fr auto;gap:9px}.meal .ph{width:84px;height:76px}.nm{font-size:17px}.sw{padding:0 10px}nav a{font-size:14px}}
 @media(prefers-reduced-motion:reduce){#toast{transition:none}}
+/* món chưa có ảnh */
+.ph.no:not(.hero){background:var(--b,#e7ecdf)}.ph.no:not(.hero) svg{color:var(--f,#4d6636);opacity:1}
+.k-man{--b:#f8e0d6;--f:#a23c20}.k-canh{--b:#fbeac4;--f:#8a5a00}.k-rau{--b:#dcecd2;--f:#38702a}.k-to{--b:#fde3cc;--f:#9a4a10}
+@media(prefers-color-scheme:dark){.k-man{--b:#43261d;--f:#ffb49f}.k-canh{--b:#40341a;--f:#f2cf82}.k-rau{--b:#23381f;--f:#a9d79a}.k-to{--b:#44301f;--f:#ffc394}}
