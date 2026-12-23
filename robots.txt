@@ -7,5 +7,6 @@ Disallow: /stock/
 Disallow: /stock-scanner/
 Disallow: /bongda/
 Disallow: /poker/
+Disallow: /monan/
 
 Sitemap: https://cindysalon.at/sitemap.xml

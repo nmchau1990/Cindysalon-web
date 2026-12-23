@@ -1,0 +1,15 @@
+const C=require(__dirname+'/../../monan/core.js'),fs=require('fs');
+const A=['viet','thai-trung','au'].flatMap(f=>C.parse(fs.readFileSync(''+__dirname+'/../../monan/'+f+'.txt','utf8')));
+const ids=new Set;let e=0;const bad=(...x)=>{e++;console.log('LỖI',...x)};
+for(const r of A){if(ids.has(r.id))bad('trùng',r.id);ids.add(r.id);
+ if(!C.CUI[r.cui]||!C.KIND[r.kind]||!C.PRO[r.pro]||!(r.min>0)||!(r.hot>=0)||!r.tip||r.steps.length<2||r.ing[0].items.length<3)bad('thiếu',r.id,r.min,r.steps.length)}
+const cnt={};A.forEach(r=>{cnt[r.cui]=(cnt[r.cui]||0)+1});console.log(A.length,cnt);
+for(const o of[{},{mild:1},{max:30},{max:60},{max:30,mild:1}]){const n=1500,s=C.schedule(A,n,o);const P={};C.SLOTS.forEach(k=>P[k]=C.daily(A,o).filter(r=>r.kind===C.KOF[k]).length);
+ let eu=0,same=0,rep=0,mg={},used={};C.SLOTS.forEach(k=>{const l={};mg[k]=99;used[k]=new Set;s.forEach((d,i)=>{const r=d[k];if(r.cui==='E')eu++;used[k].add(r.id);if(l[r.id]!=null)mg[k]=Math.min(mg[k],i-l[r.id]);l[r.id]=i})});
+ s.forEach((d,i)=>{if(d.trua.pro===d.man.pro)same++;if(i&&s[i-1].man.pro===d.man.pro)rep++});
+ console.log(JSON.stringify(o),'pool',P,'món Âu',eu,'trưa=tối đạm',same,'mặn 2 ngày liền cùng đạm',rep,'gap nhỏ nhất',mg,'dùng',Object.fromEntries(Object.entries(used).map(([k,v])=>[k,v.size])));if(eu)bad('món Âu trong gợi ý')}
+const s=C.schedule(A,8,{});s.slice(0,8).forEach((d,i)=>console.log(i,C.SLOTS.map(k=>d[k].name).join(' | ')));
+console.log(JSON.stringify(C.shopping(C.SLOTS.map(k=>({r:s[2][k],k:1}))),null,0));
+console.log(A.find(r=>r.id==='bun-cha').ing.flatMap(g=>g.items).map(l=>C.scale(l,1.5)));
+console.log('lỗi:',e)
+process.exit(e?1:0)
