@@ -135,7 +135,7 @@ const up=t=>t[0].toUpperCase()+t.slice(1);
 const lvHTML=p=>{const l=p.live;if(!l)return '';const e=l.state==='end',x=e?RES[l.result]||RES.pending:LV[l.now]||LV.even;
  return `<div class="lv">${e?'Kết thúc':'Đang đá'} ${esc(l.score)}${!e&&l.min?` · ${esc(l.min)}`:''} · <b class="tg ${x[0]}">${up(x[1])}</b> <span class="mut">(${l.tt?'trực tiếp, ':''}lúc ${esc(l.at)})</span></div>`};
 let D,chosen=new Set();
-// LIVESPORT: livesport.json do GitHub tạo mỗi sáng, khóa là đường dẫn trận trên Fortuna; không ghép được thì mở trang môn đó
+// LIVESPORT: chỉ gắn link, không lấy dữ liệu tự động (điều khoản Livesport 2.10 cấm); không có link trận thì mở trang môn đó
 let LS={};
 const LSP={'Bóng đá':'','Bóng rổ':'basketbal/','Khúc côn cầu':'hokej/','Quần vợt':'tenis/','Tennis':'tenis/','Bóng ném':'hazena/','Bóng chuyền':'volejbal/','Phi tiêu':'sipky/'};
 const lsHTML=p=>{let i='';try{i=LS[new URL(p.bet.u).pathname]||''}catch(e){}const ok=/^\w{8}$/.test(i);
