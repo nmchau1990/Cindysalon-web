@@ -2,7 +2,6 @@ Thịt kho tiêu|Thit-kho-tieu-1.jpg
 Thịt heo quay giòn bì|RoastPig.jpg
 Gà chiên giòn|Fried-Chicken-Set.jpg
 Cơm rang hải sản|Koh Mak, Thailand, Fried rice with seafood, Thai fried rice.jpg
-Cơm rang gà|Fried rice with chicken and egg.jpg
 Cơm rang kim chi|Kimchi fried rice.jpg
 Bánh canh tôm thịt|Banh-Canh-Noodle-Soup.jpg
 Bánh mì thịt nướng|Bánh mì thịt nướng.png
@@ -20,13 +19,11 @@ Gà ớt Trùng Khánh|Laziji at Beijing Yibin Hostel (20210625111300).jpg
 Gà chanh Quảng Đông|Lemonchicken.jpg
 Bò xào ớt xanh|Pepper steak.jpg
 Thịt Đông Pha|BCfood12.JPG
-Kiến leo cây|Mayishangshu.jpg
 Tôm xào Long Tỉnh kiểu nhà|Longjing prawns in Hangzhou Restaurant 2015-07.JPG
 Trứng Phù Dung tôm|Efy.JPG
 Vịt quay Bắc Kinh làm tại nhà|Peking Duck, 2014 (02).jpg
 Canh gà nhân sâm táo đỏ|Samgye-tang 2.jpg
 Lẩu Tứ Xuyên|Hot Pot.jpg
-Mì xào mềm bò Quảng Đông|Real lo mein.jpg
 Hủ tiếu xào bò Quảng Đông|Chow fun beef.jpg
 Bún xào Singapore|R5 2023 08 02 0147-singapore-noodles.jpg
 Mì hoành thánh Hồng Kông|Wonton egg noodle soup.jpg
@@ -75,7 +72,6 @@ Salad Niçoise|Nizza-Salat an der F Mittelmeerküste.JPG
 Caprese|Caprese-1 (tigher crop).jpg
 Salad bắp cải|2015-12-20 Spitzkohlsalat mit Möhren anagoria.JPG
 Salad dưa chuột kem|Cucumber Salad (30974695127).jpg
-Măng tây sốt Hollandaise|Hollandaise sauce.jpg
 Khoai tây nghiền|Sous vide mashed potatoes.jpg
 Gratin dauphinois|Gratin dauphinois.jpg
 Quiche Lorraine|Quiche de Lorraine.jpg
@@ -101,7 +97,6 @@ Bò cuộn Đức Áo|Rindsroulade-01.jpg
 Segedínský guláš|Segedínský guláš.jpg
 Zelňačka|Zelnacka 20220701 113112.jpg
 Goulash súp|Gulyásleves bográcsban tálalva.jpg
-Salad khoai tây Giáng sinh Séc|Kartoffelsalat.jpg
 Schnitzel gà|Backhendl mit Salat-01.jpg
 Šišky s mákem|Mohnnudeln z01.JPG
 Khoai tây nướng hương thảo|Bratkartoffeln 1024 768.jpg
@@ -116,7 +111,6 @@ Chuối nấu nước cốt dừa Thái|Kluai buat chi.jpg
 Gà xào gừng Thái|Kai phat khing.jpg
 Bánh cá Thái|Thanin market tod man pla.jpg
 Cơm rang dứa Thái|Thai-style Fried Rice in Pineapple.jpg
-Tôm xào cà ri trứng Thái|Pu Phat Phong Kari.jpg
 Rau muống xào Thái|Tumis kangkung Makassar.JPG
 Trứng con rể|Khai luk khoei.jpg
 Chả cá Lã Vọng|Chả cá Lã Vọng Hà Nội tháng 2 năm 2018 (1).jpg

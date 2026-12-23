@@ -127,7 +127,6 @@ var ANH={
 "thit-heo-quay-gion-bi": "1/12/RoastPig.jpg",
 "ga-chien-gion": "2/2c/Fried-Chicken-Set.jpg",
 "com-rang-hai-san": "c/c3/Koh_Mak,_Thailand,_Fried_rice_with_seafood,_Thai_fried_rice.jpg",
-"com-rang-ga": "3/30/Fried_rice_with_chicken_and_egg.jpg",
 "com-rang-kim-chi": "6/6a/Kimchi_fried_rice.jpg",
 "banh-canh-tom-thit": "c/c4/Banh-Canh-Noodle-Soup.jpg",
 "banh-mi-thit-nuong": "0/0c/Bánh_mì_thịt_nướng.png",
@@ -145,13 +144,11 @@ var ANH={
 "ga-chanh-quang-dong": "7/7e/Lemonchicken.jpg",
 "bo-xao-ot-xanh": "9/9d/Pepper_steak.jpg",
 "thit-dong-pha": "f/fd/BCfood12.JPG",
-"kien-leo-cay": "f/fe/Mayishangshu.jpg",
 "tom-xao-long-tinh-kieu-nha": "8/8d/Longjing_prawns_in_Hangzhou_Restaurant_2015-07.JPG",
 "trung-phu-dung-tom": "d/d1/Efy.JPG",
 "vit-quay-bac-kinh-lam-tai-nha": "8/81/Peking_Duck,_2014_(02).jpg",
 "canh-ga-nhan-sam-tao-do": "e/e8/Samgye-tang_2.jpg",
 "lau-tu-xuyen": "9/91/Hot_Pot.jpg",
-"mi-xao-mem-bo-quang-dong": "8/8b/Real_lo_mein.jpg",
 "hu-tieu-xao-bo-quang-dong": "7/7d/Chow_fun_beef.jpg",
 "bun-xao-singapore": "4/4a/R5_2023_08_02_0147-singapore-noodles.jpg",
 "mi-hoanh-thanh-hong-kong": "3/3b/Wonton_egg_noodle_soup.jpg",
@@ -200,7 +197,6 @@ var ANH={
 "caprese": "b/b1/Caprese-1_(tigher_crop).jpg",
 "salad-bap-cai": "2/29/2015-12-20_Spitzkohlsalat_mit_Möhren_anagoria.JPG",
 "salad-dua-chuot-kem": "7/7f/Cucumber_Salad_(30974695127).jpg",
-"mang-tay-sot-hollandaise": "e/ef/Hollandaise_sauce.jpg",
 "khoai-tay-nghien": "5/51/Sous_vide_mashed_potatoes.jpg",
 "gratin-dauphinois": "2/2a/Gratin_dauphinois.jpg",
 "quiche-lorraine": "4/43/Quiche_de_Lorraine.jpg",
@@ -226,7 +222,6 @@ var ANH={
 "segedinsky-gulas": "1/18/Segedínský_guláš.jpg",
 "zelnacka": "1/13/Zelnacka_20220701_113112.jpg",
 "goulash-sup": "9/97/Gulyásleves_bográcsban_tálalva.jpg",
-"salad-khoai-tay-giang-sinh-sec": "5/5e/Kartoffelsalat.jpg",
 "schnitzel-ga": "9/9f/Backhendl_mit_Salat-01.jpg",
 "sisky-s-makem": "9/9e/Mohnnudeln_z01.JPG",
 "khoai-tay-nuong-huong-thao": "c/cd/Bratkartoffeln_1024_768.jpg",
@@ -241,7 +236,6 @@ var ANH={
 "ga-xao-gung-thai": "0/09/Kai_phat_khing.jpg",
 "banh-ca-thai": "e/ec/Thanin_market_tod_man_pla.jpg",
 "com-rang-dua-thai": "f/fd/Thai-style_Fried_Rice_in_Pineapple.jpg",
-"tom-xao-ca-ri-trung-thai": "4/43/Pu_Phat_Phong_Kari.jpg",
 "rau-muong-xao-thai": "0/0f/Tumis_kangkung_Makassar.JPG",
 "trung-con-re": "4/41/Khai_luk_khoei.jpg",
 "cha-ca-la-vong": "b/b7/Chả_cá_Lã_Vọng_Hà_Nội_tháng_2_năm_2018_(1).jpg",
@@ -341,10 +335,6 @@ var ANH={
 "6/63/Leek_on_white_background_-_0947.jpg",
 "tỏi tây"
 ],
-"bo-xao-mang-tuoi": [
-"1/1d/Bamboo_sprout2.JPG",
-"măng tươi"
-],
 "thit-heo-xao-dau-que": [
 "a/a0/Heaps_of_beans.jpg",
 "đậu que"
@@ -364,10 +354,6 @@ var ANH={
 "thit-heo-xao-cai-thao": [
 "9/95/Napa_cabbages.png",
 "cải thảo"
-],
-"thit-heo-xao-mang-tuoi": [
-"1/1d/Bamboo_sprout2.JPG",
-"măng tươi"
 ],
 "thit-heo-xao-ot-chuong": [
 "8/85/Green-Yellow-Red-Pepper-2009.jpg",
@@ -400,10 +386,6 @@ var ANH={
 "ga-xao-dau-ha-lan-qua": [
 "b/b7/Snow_Pea_on_Plant.JPG",
 "đậu Hà Lan quả"
-],
-"ga-xao-mang-tuoi": [
-"1/1d/Bamboo_sprout2.JPG",
-"măng tươi"
 ],
 "ga-xao-can-tay": [
 "0/0d/Celery_1.jpg",
