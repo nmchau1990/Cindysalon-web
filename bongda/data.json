@@ -1,6 +1,6 @@
 {
  "date": "2026-12-23",
- "updated": "10:18 23.12.2026",
+ "updated": "10:36 23.12.2026",
  "status": "ok",
  "message": "",
  "note": "",
@@ -398,6 +398,48 @@
     {
      "n": "Bet Experts",
      "u": "https://www.bet-experts.com/picks/accumulators/betlabel-acca-of-the-day-for-23-12-2026"
+    }
+   ]
+  },
+  {
+   "id": "vangerwen-barry-15",
+   "time": "22:15",
+   "sport": "Phi tiêu",
+   "league": "Giải vô địch thế giới PDC, vòng 2",
+   "match": "Van Gerwen – Barry",
+   "selection": "Van Gerwen chấp -1.5 set",
+   "market": [
+    1.5,
+    2.37
+   ],
+   "bet": {
+    "u": "https://www.ifortuna.cz/sazeni/sipky/mezinarodni-13/pdc-mistrovstvi-sveta/van-gerwen-m-barry-k?tab=offer",
+    "cz": "Handicap setů v zápasu → Van Gerwen M. -1.5"
+   },
+   "grade": "B",
+   "reason": "Van Gerwen thắng cả 3 lần gặp Barry và thắng 4 trong 5 trận gần nhất, trong khi Barry thua 4 trong 5.",
+   "out": "Không tìm được tin về chấn thương của hai tay ném.",
+   "checks": {
+    "h2h": "na",
+    "form": "ok",
+    "venue": "na",
+    "goals": "ok",
+    "squad": "na",
+    "motive": "na"
+   },
+   "h2h": "Van Gerwen thắng 3/3, nhưng chỉ 1 trận tính theo set (3-0), hai trận kia tính theo leg (6-2, 6-4) nên chưa đủ để chấm.",
+   "form": "5 trận gần nhất: Van Gerwen thắng 4, thua 1, vòng 1 thắng 3-0. Barry thắng 1, thua 4, vòng 1 thắng 3-1.",
+   "goals": "Điểm trung bình tại giải thế giới: Van Gerwen 99,9, Barry 90,3. Số lần ném 180 mỗi trận: 7,6 so với 2,8.",
+   "squad": "Không tìm được tin.",
+   "risk": "Đánh tối đa 5 set, phải thắng 3-0 hoặc 3-1. Thắng 3-2 là trượt. Trận này không có tỷ số tự động, web cập nhật mỗi giờ.",
+   "sources": [
+    {
+     "n": "Andy's Bet Club",
+     "u": "https://andysbetclub.co.uk/predictions/michael-van-gerwen-v-keane-barry/"
+    },
+    {
+     "n": "DartScores",
+     "u": "https://dartscores.co.uk/"
     }
    ]
   },
