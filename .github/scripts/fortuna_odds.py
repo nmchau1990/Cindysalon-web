@@ -1,6 +1,6 @@
 """Lay ty le cong khai tren ifortuna.cz cho cindysalon.at/bongda. Chi doc, khong dang nhap, khong dat cuoc.
 Nghi 20 giay giua moi lan doc (dung Crawl-delay trong robots.txt cua Fortuna), doc du moi tran (tru bong ban), giai lon truoc phong khi het gio.
-Ghi odds.json o thu muc goc, KHONG dua len web. Bi chan hoac thieu du lieu thi thoat loi."""
+Ghi odds.json o thu muc goc (workflow day vao nhanh tam), KHONG dua len web. Bi chan hoac thieu du lieu thi thoat loi."""
 import json, os, re, sys, time, datetime as dt, zoneinfo, collections, urllib.request
 from playwright.sync_api import sync_playwright
 Z = zoneinfo.ZoneInfo('Europe/Prague'); now = dt.datetime.now(Z)
