@@ -19,4 +19,4 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
       - run: pip install -q playwright && playwright install --with-deps chromium
-      - run: python .github/scripts/probe.py
+      - run: python .github/scripts/livesport.py --test && cat bongda/livesport.json | grep -i "wasl\|smouha\|jerusalem\|tenerife\|gerwen\|heat\|nuggets\|spurs\|rockets\|celtics"
