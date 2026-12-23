@@ -13,8 +13,15 @@ for k,n in rd('anh-500.txt'):
     s=slug(k)
     if s not in ids:raise SystemExit('Không có món: '+k)
     a[s]=path(n)
-v={k:path(n) for k,n in rd('anh-nguyen-lieu.txt')};nl=json.load(open(d+'/nguyen-lieu.json'))
-nl.update({'bi-ngoi-xao-toi':'bí ngòi','su-hao-xao':'su hào','khoai-tay-xao':'khoai tây','khoai-tay-soi':'khoai tây','cai-thao-xao-giam':'cải thảo','suplo-ca-chua':'súp lơ trắng','canh-bi-do':'bí đỏ','bap-cai-luoc':'bắp cải','canh-bap-cai-ca-chua':'bắp cải','dau-que-xao-toi':'đậu que','canh-cai-thit':'cải ngọt','nom-ga-bap-cai':'bắp cải','canh-suon-khoai':'khoai tây','kho-quet-rau-luoc':'súp lơ xanh','sup-lo-kem-pho-mai':'súp lơ trắng'})
-b={i:[path_v:=v[x],x][0:2] for i,x in nl.items() if x in v and i in ids and i not in a}
-open(d+'/../../monan/anh.js','w',encoding='utf8').write('var ANH='+json.dumps(a,ensure_ascii=False,indent=0)+',ANHNL='+json.dumps(b,ensure_ascii=False,indent=0)+';\nif(typeof module!=="undefined")module.exports=ANH;\n')
-print(len(a),'ảnh món,',len(b),'ảnh nguyên liệu,',len(ids)-len(a)-len(b),'chưa có ảnh')
+tt={}
+for l in open(d+'/anh-them.txt',encoding='utf8'):
+    if l.startswith('#') or '|=' not in l:continue
+    n,e,t=l.rstrip('\n').split('|');e=e[1:].split();t=t[1:].split()
+    for k in e+t:
+        if k not in ids:raise SystemExit('Không có món: '+k)
+        if k in a or k in tt:raise SystemExit('Trùng món: '+k)
+        if k in e:a[k]=path(n)
+        else:tt[k]=[path(n),'Ảnh món tương tự']
+thieu=sorted(ids-set(a)-set(tt))
+open(d+'/../../monan/anh.js','w',encoding='utf8').write('var ANH='+json.dumps(a,ensure_ascii=False,indent=0)+',ANHNL='+json.dumps(tt,ensure_ascii=False,indent=0)+';\nif(typeof module!=="undefined")module.exports=ANH;\n')
+print(len(a),'ảnh món,',len(tt),'ảnh món tương tự, chưa có ảnh:',thieu)

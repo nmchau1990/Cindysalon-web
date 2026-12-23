@@ -9,5 +9,5 @@ Bản chạy nằm ở `/monan`, không cần build.
 
 ## Bản 500 món
 - `python3 source/monan/tao.py` tạo `monan/mon-500.txt` (372 món) từ `source/monan/mon/*.txt` và các khuôn món nhà. Đừng sửa tay `mon-500.txt`.
-- `python3 source/monan/anh.py` tạo `monan/anh.js` từ `anh.txt`, `anh-500.txt` (theo tên món) và `anh-nguyen-lieu.txt` (ảnh nguyên liệu chính, trang món ghi rõ là ảnh nguyên liệu).
+- `python3 source/monan/anh.py` tạo `monan/anh.js` từ `anh.txt`, `anh-500.txt`, `anh-them.txt` (dòng cuối: `=` món đúng ảnh, `~` món dùng ảnh món tương tự, trang món ghi rõ).
 - Đổi dữ liệu thì tăng `V` trong `app.js` và `?v=` trong `index.html`.

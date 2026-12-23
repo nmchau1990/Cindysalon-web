@@ -245,319 +245,842 @@ var ANH={
 "bun-dau-mam-tom": "1/11/Bún_đậu_mắm_tôm_(2019).jpg",
 "nom-hoa-chuoi-ga": "c/ce/Nộm_hoa_chuối.png",
 "che-dau-xanh": "6/60/Chè_đỗ_xanh.jpg",
-"chao-thit-bam": "6/67/Vietnamese_chao.JPG"
+"chao-thit-bam": "6/67/Vietnamese_chao.JPG",
+"tom-rang-thit-ba-chi": "2/2c/Tết_2024_nhà_mình_(rim_tôm_thịt)_(6).jpg",
+"trung-chien-nam": "e/e3/Mushrooms_omelette_-_Streets_cafe_2025-01-02.jpg",
+"ca-sot-ca-chua": "5/5d/Cá_thu_kho_cà_ở_Đông_Hà,P1_(1).jpg",
+"canh-suon-dua-cai-chua": "b/be/Tom_phak_kat_dong_mu.JPG",
+"canh-muop-dang-nhoi-thit": "a/a5/Canh_khổ_qua_nhồi_thịt.png",
+"canh-mang-chan-gio": "2/2f/Canh_măng_hầm_thịt_heo.jpg",
+"canh-suon-cu-sen": "f/f4/Lotus_Root_Soup.jpg",
+"lau-ga-nam": "0/02/Newone_-_lẩu_gà,_sườn_và_rượu_đinh_lăng.jpg",
+"cai-thia-xao-toi": "6/65/Stir_Fried_Bok_Choy,_Aug_2025.jpg",
+"ngong-cai-xao-toi": "8/8c/Greens_with_garlic_-_San_Francisco,_CA.jpg",
+"cai-xoan-xao-toi": "8/86/Sauteed_kale_-_Cambridge,_MA.jpg",
+"cai-thao-xao-toi": "1/16/Stir-fried_Chinese_cabbage_with_garlic.jpg",
+"dau-que-xao-toi": "a/ae/Food_清炒四季豆,_曉琳食堂,_台北_(19814404836).jpg",
+"dau-ha-lan-qua-xao-toi": "a/a3/Liat_Portal_for_Foodie_Disorder_-_Stir_Fried_Snow_Peas.jpg",
+"dau-ha-lan-xao-toi-trung-hoa": "a/a3/Liat_Portal_for_Foodie_Disorder_-_Stir_Fried_Snow_Peas.jpg",
+"mang-tay-xao-toi": "b/b6/Asparagus_Stir_Fry_(49765791966).jpg",
+"bap-cai-ti-hon-xao-toi": "d/df/Roasted_Brussels_sprouts_(49931073552).jpg",
+"bo-xao-hanh-tay": "7/7a/Ginger_and_Onion_Beef_薑蔥牛肉_(Golden_Dynasty_Chinese_Restaurant).jpg",
+"bo-xao-sa-ot": "2/25/Nhà_mình_Lễ_30th4n2023_(món_bò_xào).jpg",
+"pad-prik-king": "f/f7/Pad_Prik_King.jpg",
+"ga-xao-mang-tay": "a/a5/Chicken_stir_fry_with_asparagus_and_carrots_(4924060833).jpg",
+"ga-xao-dau-ha-lan-qua": "5/5d/Chicken_and_snow_peas_with_stir_fried_green_beans_(15666974844).jpg",
+"tom-xao-sup-lo-xanh": "a/a9/DSCF1008_A_colorful_stir-fry_of_shrimp_broccoli_cauliflower_carrots_and_mushrooms_in_a_savory_sauce.jpg",
+"tom-xao-hat-dieu-thai": "1/1b/HK_Food_Cashew_腰果_芹菜_炒_蝦仁_Shrimp.JPG",
+"tom-xao-mang-tay": "8/86/Shrimp-asparagus_stir_fry_(4768616585).jpg",
+"nom-cu-cai-ca-rot": "4/4c/Julienned,_sliced_carrot_and_daikon_do_chua.jpg",
+"com-rang-bo": "c/ca/Shacha_Beef_Fried_Rice_(Taichung).jpg",
+"thit-vien-sot-ca-chua": "e/e7/Meatballs_with_tomato_sauce_(Spain).jpg",
+"suon-nuong-mat-ong": "a/a7/Pork_ribs.jpg",
+"thit-xien-nuong-sa": "9/92/Thit-Xien-Nuong-Lao-Cai.jpg",
+"ga-sot-chua-ngot": "4/4e/Sweet_and_Sour_Chicken_(28825811693).jpg",
+"ca-ri-ga": "5/5a/Cà_Ri_Gà_Vietnamese_Chicken_Curry_2019-1600.jpg",
+"vit-quay-lo": "2/26/Vịt_quay_thất_khê.jpg",
+"tom-hap-sa": "c/cd/A_Plate_of_Steamed_Shrimps.jpg",
+"tom-chien-xu": "7/7f/Birra_&_Blues_4.jpg",
+"muc-nhoi-thit": "9/98/Ojingeo_sundae_(stuffed_squid).jpg",
+"muc-hap-gung": "2/26/Palais_Imperial,_Ottawa_-_Steamed_Squid_with_Ginger_(6454558375).jpg",
+"ca-chien-gion-mam-gung": "a/a3/Cá_diêu_hồng_chiên_(con_nhỏ)_(1).jpg",
+"ca-hap-chanh-thai": "e/e4/Thai_steamed_fish_with_lime_juice.jpg",
+"dau-phu-sot-nam-huong": "7/72/HK_SKD_TKO_將軍澳_Tseung_Kwan_O_PopCorn_mall_Pop_Deli_shop_稻香超級漁港_Tao_Heung_Chinese_Restaurant_food_紅燒豆腐_braised_tofu_July_2024_R12S_01.jpg",
+"bo-cuon-nam-kim-cham": "f/f4/Beef_Rolls_with_Enoki_Mushrooms.JPG",
+"banh-mi-chao": "4/4d/Một_phần_bánh_mì_chảo_với_trứng_và_chả_(38657217774).jpg",
+"xoi-lap-xuong": "7/7c/Xôi_Gà_Trứng_Non_Lạp_Xướng_(Sticky_rice_with_chicken_and_eggs,_and_chinese_sausages).jpg",
+"com-ga-hoi-an": "c/c5/Com_ga_Viet_Nam_voi_ga_luoc_com_vang_va_nuoc_cham.jpg",
+"nui-xao-bo": "e/e7/MC_澳門_Macau_澳門_Macao_賈伯樂提督街_55_Rua_do_Almirante_Costa_Cabral_富明樓_Fu_Ming_Lau_新鴻發美食_XinHongFa_Cuisine_Restaurant_早餐_breakfast_牛肉炒通粉_Stir-fried_macaroni_n_beef_beef_November_2024_R12S_01.jpg",
+"che-chuoi-nuoc-cot-dua": "5/52/Chè_chuối_20201125.jpg",
+"che-troi-nuoc": "e/e3/Bánh_Trôi_Nước.png",
+"gai-yang": "8/85/Kai_yang_CM.jpg",
+"com-ga-hung-que-thai": "f/fc/Kao_Rad_Pad_Kra-pao_with_chicken_and_fried_egg_-_Unithai_2025-07-30.jpg",
+"bo-xao-hung-que-thai": "c/cb/Siam_Garden_Phat_kaphrao_ac.jpg",
+"ca-ri-do-vit-quay": "e/e2/Red_roast_duck_curry.jpg",
+"ca-ri-xanh-bo": "8/88/Thai_Style_Green_Curry_Beef_Brisket_in_Hong_Kong.jpg",
+"ca-ri-panang-bo": "1/13/Phanaeng_beef_curry.jpg",
+"nom-bo-thai": "b/b9/Yam_nuea_yang.jpg",
+"larb-ga": "9/97/Day_224-_Chicken_Larb_(7947748382).jpg",
+"ga-satay": "9/94/DFC_2193_Sticky_char-grilled_skewers_of_savory_satay_glazed_in_a_rich_peanut_sauce_resting_on_a_banana_leaf.jpg",
+"tom-hap-toi-mien": "4/43/Llagostí_amb_all_al_vapor.jpg",
+"muc-xao-trung-muoi-kieu-thai": "e/e0/Stir-fried_Squid_with_Salted_Egg.jpg",
+"tom-yum-ca": "9/93/Tom_Yam_Pla_Buek.jpg",
+"mi-tom-tom-yum": "7/70/Tom_yam_noodles_-_Bangkok_-_2017-08-07.jpg",
+"nom-hai-san-thai": "1/13/Yam_thale.jpg",
+"pad-thai-ga": "2/27/Chicken_Pad_Thai_dish_served_at_Indooroopilly_Shopping_Centre,_Brisbane.jpg",
+"com-rang-cua-kieu-thai": "b/b0/Crab_meat_fried_rice_-_Me_Dee_Thai.jpg",
+"nem-cuon-thai-ran": "9/94/Spring_Rolls_2018-05-18.jpg",
+"ga-nuoc-mieng-tu-xuyen": "a/a6/Koushuiji.jpg",
+"bo-xao-tieu-den": "b/b0/黑椒牛肉饭_Black_Pepper_Beef_on_rice_-_Hongyun_Chinese_Restaurant_AUD8.50_(3450250738).jpg",
+"thit-vien-dau-su-tu": "4/47/Gusu_Impressions_-_Food_2nd_-_Red-fried_meat-balls.jpg",
+"thit-bam-hap-trung-muoi": "d/d6/Steamed_Meat_Patty_with_Salted_Egg.jpg",
+"kien-leo-cay": "d/d8/蚂蚁上树01.jpg",
+"ca-chua-ngot-trung-hoa": "b/b2/Deep_fried_fish_in_a_sweet_&_sour_sauce.jpg",
+"dau-phu-ran-muoi-tieu": "c/c7/Salt_and_Pepper_Tofu.jpg",
+"dau-phu-lanh-trung-bac-thao": "8/8c/Century_egg_&_tofu.jpg",
+"mi-lanh-ga-xe": "8/84/Food_涼麵,_貢丸蛋花湯,_餛飩蛋花湯,_謝家川味涼麵,_台北_(21732703852).jpg",
+"mi-xao-mem-bo-quang-dong": "7/75/Beef_Lo_Mein.jpg",
+"cu-sen-xao-chua-ngot": "6/6f/HK_SYP_西環_Sai_Ying_Pun_明星海鮮酒家_Star_Seafood_Restaurant_晚餐_diner_food_乳香蓮藕片_Fried_lotus_root_slice_July_2023_Px3_01.jpg",
+"nom-rong-bien-vung": "6/65/Liat_Portal_for_Foodie_Disorder_-_Seaweed_Salad.jpg",
+"salat-khoai": "f/fe/Warm_kipfler_potato_salad.jpg",
+"mi-y-sot-ca-chua-hung-que": "3/33/Spaghettata.JPG",
+"pasta-ga-nam-sot-kem": "d/d9/Pollo_Funghi_-_Bella_Italia_2025-07-11.jpg",
+"risotto-milano": "8/83/Risotto_alla_Milanese.JPG",
+"risotto-hai-san": "8/8a/San_Benedetto_del_Tronto_Risotto_ai_frutti_di_mare.jpg",
+"ga-sot-kem-nam-phap": "f/f0/Creamy_Mushroom_Chicken_Steak.jpg",
+"ca-hoi-nuong-rau-cu": "a/a6/Steckenroth,_salmon_on_baked_vegetables.jpg",
+"ca-chep-chien-giang-sinh": "d/d6/Stedrovecerni_smazeny_kapr_s_bramborovym_salatem.jpg",
+"drstkova-z-hlivy": "b/b2/Dršťková_polévka_z_hlívy_ústřičné.jpg",
+"sup-lo-kem-pho-mai": "2/21/Cauliflower_and_potato_soup_-_T_@_Hove_2023-10-22.jpg",
+"cocka-na-kyselo": "6/6d/Čočka_na_kyselo_s_vejcem_01.jpg",
+"salad-khoai-tay-giang-sinh-sec": "5/55/Bramborový_salát_-_detail.jpg",
+"mang-tay-sot-hollandaise": "1/1a/Spargel_sauce_hollandaise.jpg",
+"dui-cuu-nuong": "a/a6/Roast_leg_of_lamb.jpg",
+"banh-tao-sec": "0/04/Jablečný_koláč_z_Remosky.jpg"
 },ANHNL={
-"cai-ngot-xao-toi": [
-"3/37/Choi_Sum_stalks.JPG",
-"cải ngọt"
+"tom-rim": [
+"2/2c/Tết_2024_nhà_mình_(rim_tôm_thịt)_(6).jpg",
+"Ảnh món tương tự"
 ],
-"cai-thia-xao-toi": [
-"9/99/Bok_Choy_(49553125456).jpg",
-"cải thìa"
+"thit-rang-chay-canh": [
+"2/2c/Tết_2024_nhà_mình_(rim_tôm_thịt)_(6).jpg",
+"Ảnh món tương tự"
 ],
-"cai-xoan-xao-toi": [
-"2/20/Boerenkool.jpg",
-"cải xoăn"
+"trung-duc-thit": [
+"e/e3/Mushrooms_omelette_-_Streets_cafe_2025-01-02.jpg",
+"Ảnh món tương tự"
 ],
-"ngong-cai-xao-toi": [
-"9/90/Gailan.jpg",
-"ngồng cải"
+"trung-cuon-hanh": [
+"e/e3/Mushrooms_omelette_-_Streets_cafe_2025-01-02.jpg",
+"Ảnh món tương tự"
 ],
-"bap-cai-xao-toi": [
-"6/6f/Cabbage_and_cross_section_on_white.jpg",
-"bắp cải"
+"trung-chien-he-trung-hoa": [
+"e/e3/Mushrooms_omelette_-_Streets_cafe_2025-01-02.jpg",
+"Ảnh món tương tự"
 ],
-"bap-cai-ti-hon-xao-toi": [
-"2/23/Brussels_sprout_closeup.jpg",
-"bắp cải tí hon"
+"trung-sot-ca-chua": [
+"e/e3/Mushrooms_omelette_-_Streets_cafe_2025-01-02.jpg",
+"Ảnh món tương tự"
 ],
-"dau-ha-lan-qua-xao-toi": [
-"b/b7/Snow_Pea_on_Plant.JPG",
-"đậu Hà Lan quả"
+"ca-kho-rieng": [
+"e/e9/Phú_Quốc_2022_(cá_kho_tộ)_(1).jpg",
+"Ảnh món tương tự"
 ],
-"su-su-xao-toi": [
-"f/f1/Chayote_BNC.jpg",
-"su su"
+"ca-kho-nghe": [
+"e/e9/Phú_Quốc_2022_(cá_kho_tộ)_(1).jpg",
+"Ảnh món tương tự"
 ],
-"cai-thao-xao-toi": [
-"9/95/Napa_cabbages.png",
-"cải thảo"
+"ca-hoi-kho-tieu": [
+"d/dd/Món_cá_rô_kho_ng4th8n2023_(1).jpg",
+"Ảnh món tương tự"
 ],
-"bi-do-xao-toi": [
-"5/5c/FrenchMarketPumpkinsB.jpg",
-"bí đỏ"
+"ca-kho-dua-chua": [
+"5/53/Món_ăn_Tết_2023_(lát_cá_kho)_(4).jpg",
+"Ảnh món tương tự"
 ],
-"nam-dui-ga-xao-toi": [
-"f/f6/Seta_de_cardo_(Pleurotus_eryngii),_2012-10-03,_DD_01.JPG",
-"nấm đùi gà"
-],
-"ca-rot-xao-toi": [
-"a/a2/Vegetable-Carrot-Bundle-wStalks.jpg",
-"cà rốt"
-],
-"bo-xao-dau-que": [
-"a/a0/Heaps_of_beans.jpg",
-"đậu que"
-],
-"bo-xao-nam-mo": [
-"0/01/ChampignonMushroom.jpg",
-"nấm mỡ"
-],
-"bo-xao-ot-chuong": [
-"8/85/Green-Yellow-Red-Pepper-2009.jpg",
-"ớt chuông"
-],
-"bo-xao-bi-ngoi": [
-"9/92/CSA-Striped-Zucchini.jpg",
-"bí ngòi"
-],
-"bo-xao-sup-lo-trang": [
-"2/2f/Chou-fleur_02.jpg",
-"súp lơ trắng"
-],
-"bo-xao-su-su": [
-"f/f1/Chayote_BNC.jpg",
-"su su"
-],
-"bo-xao-dua-cai-chua": [
-"c/cb/Zaub_quab_at_supermarket.jpg",
-"dưa cải chua"
-],
-"bo-xao-hanh-tay": [
-"a/a2/Mixed_onions.jpg",
-"hành tây"
-],
-"bo-xao-khoai-tay": [
-"a/ab/Patates.jpg",
-"khoai tây"
-],
-"bo-xao-toi-tay": [
-"6/63/Leek_on_white_background_-_0947.jpg",
-"tỏi tây"
-],
-"thit-heo-xao-dau-que": [
-"a/a0/Heaps_of_beans.jpg",
-"đậu que"
-],
-"thit-heo-xao-su-hao": [
-"9/98/Brassica_oleracea_var._gongylodes_(kohlrabi).jpg",
-"su hào"
-],
-"thit-heo-xao-dua-cai-chua": [
-"c/cb/Zaub_quab_at_supermarket.jpg",
-"dưa cải chua"
-],
-"thit-heo-xao-nam-huong-tuoi": [
-"6/64/Shiitakegrowing.jpg",
-"nấm hương tươi"
-],
-"thit-heo-xao-cai-thao": [
-"9/95/Napa_cabbages.png",
-"cải thảo"
-],
-"thit-heo-xao-ot-chuong": [
-"8/85/Green-Yellow-Red-Pepper-2009.jpg",
-"ớt chuông"
-],
-"thit-heo-xao-sup-lo-xanh": [
-"0/03/Broccoli_and_cross_section_edit.jpg",
-"súp lơ xanh"
-],
-"thit-heo-xao-can-tay": [
-"0/0d/Celery_1.jpg",
-"cần tây"
-],
-"ga-xao-nam-mo": [
-"0/01/ChampignonMushroom.jpg",
-"nấm mỡ"
-],
-"ga-xao-ot-chuong": [
-"8/85/Green-Yellow-Red-Pepper-2009.jpg",
-"ớt chuông"
-],
-"ga-xao-sup-lo-xanh": [
-"0/03/Broccoli_and_cross_section_edit.jpg",
-"súp lơ xanh"
-],
-"ga-xao-bi-ngoi": [
-"9/92/CSA-Striped-Zucchini.jpg",
-"bí ngòi"
-],
-"ga-xao-dau-ha-lan-qua": [
-"b/b7/Snow_Pea_on_Plant.JPG",
-"đậu Hà Lan quả"
-],
-"ga-xao-can-tay": [
-"0/0d/Celery_1.jpg",
-"cần tây"
-],
-"ga-xao-hanh-tay": [
-"a/a2/Mixed_onions.jpg",
-"hành tây"
-],
-"tom-xao-sup-lo-xanh": [
-"0/03/Broccoli_and_cross_section_edit.jpg",
-"súp lơ xanh"
-],
-"tom-xao-dau-ha-lan-qua": [
-"b/b7/Snow_Pea_on_Plant.JPG",
-"đậu Hà Lan quả"
-],
-"tom-xao-bi-ngoi": [
-"9/92/CSA-Striped-Zucchini.jpg",
-"bí ngòi"
-],
-"tom-xao-nam-dui-ga": [
-"f/f6/Seta_de_cardo_(Pleurotus_eryngii),_2012-10-03,_DD_01.JPG",
-"nấm đùi gà"
-],
-"tom-xao-su-su": [
-"f/f1/Chayote_BNC.jpg",
-"su su"
-],
-"tom-xao-ot-chuong": [
-"8/85/Green-Yellow-Red-Pepper-2009.jpg",
-"ớt chuông"
-],
-"tom-xao-cai-thia": [
-"9/99/Bok_Choy_(49553125456).jpg",
-"cải thìa"
-],
-"canh-cai-thao-thit-bam": [
-"9/95/Napa_cabbages.png",
-"cải thảo"
+"canh-rau-ngot-thit-bam": [
+"2/2c/Canh_rau_sắng_nấu_thịt_nạc.jpg",
+"Ảnh món tương tự"
 ],
 "canh-mong-toi-thit-bam": [
-"a/ab/Basella_alba-2.JPG",
-"mồng tơi"
+"2/2c/Canh_rau_sắng_nấu_thịt_nạc.jpg",
+"Ảnh món tương tự"
 ],
-"canh-bi-xanh-thit-bam": [
-"d/d2/Benincasa_hispida_compose.jpg",
-"bí xanh"
+"canh-cai-bo-xoi-thit-bam": [
+"2/2c/Canh_rau_sắng_nấu_thịt_nạc.jpg",
+"Ảnh món tương tự"
 ],
-"canh-bap-cai-thit-bam": [
-"6/6f/Cabbage_and_cross_section_on_white.jpg",
-"bắp cải"
-],
-"canh-khoai-tay-thit-bam": [
-"a/ab/Patates.jpg",
-"khoai tây"
-],
-"canh-su-su-thit-bam": [
-"f/f1/Chayote_BNC.jpg",
-"su su"
-],
-"canh-nam-mo-thit-bam": [
-"0/01/ChampignonMushroom.jpg",
-"nấm mỡ"
-],
-"canh-sup-lo-trang-thit-bam": [
-"2/2f/Chou-fleur_02.jpg",
-"súp lơ trắng"
-],
-"canh-mong-toi-tom": [
-"a/ab/Basella_alba-2.JPG",
-"mồng tơi"
-],
-"canh-bi-xanh-tom": [
-"d/d2/Benincasa_hispida_compose.jpg",
-"bí xanh"
-],
-"canh-su-su-tom": [
-"f/f1/Chayote_BNC.jpg",
-"su su"
-],
-"canh-cai-thao-tom": [
-"9/95/Napa_cabbages.png",
-"cải thảo"
-],
-"canh-suon-su-hao": [
-"9/98/Brassica_oleracea_var._gongylodes_(kohlrabi).jpg",
-"su hào"
-],
-"canh-suon-bi-xanh": [
-"d/d2/Benincasa_hispida_compose.jpg",
-"bí xanh"
-],
-"canh-suon-bi-do": [
-"5/5c/FrenchMarketPumpkinsB.jpg",
-"bí đỏ"
-],
-"canh-suon-cu-den": [
-"a/ae/Detroitdarkredbeets.png",
-"củ dền"
-],
-"canh-suon-ngo-ngot": [
-"7/79/VegCorn.jpg",
-"ngô ngọt"
-],
-"canh-suon-dua-cai-chua": [
-"c/cb/Zaub_quab_at_supermarket.jpg",
-"dưa cải chua"
-],
-"canh-suon-su-su": [
-"f/f1/Chayote_BNC.jpg",
-"su su"
-],
-"canh-suon-dau-trang": [
-"9/93/Phaseolus_vulgaris_white_beans,_witte_boon.jpg",
-"đậu trắng"
-],
-"bi-ngoi-xao-toi": [
-"9/92/CSA-Striped-Zucchini.jpg",
-"bí ngòi"
-],
-"su-hao-xao": [
-"9/98/Brassica_oleracea_var._gongylodes_(kohlrabi).jpg",
-"su hào"
-],
-"khoai-tay-xao": [
-"a/ab/Patates.jpg",
-"khoai tây"
-],
-"khoai-tay-soi": [
-"a/ab/Patates.jpg",
-"khoai tây"
-],
-"cai-thao-xao-giam": [
-"9/95/Napa_cabbages.png",
-"cải thảo"
-],
-"suplo-ca-chua": [
-"2/2f/Chou-fleur_02.jpg",
-"súp lơ trắng"
-],
-"canh-bi-do": [
-"5/5c/FrenchMarketPumpkinsB.jpg",
-"bí đỏ"
-],
-"bap-cai-luoc": [
-"6/6f/Cabbage_and_cross_section_on_white.jpg",
-"bắp cải"
-],
-"canh-bap-cai-ca-chua": [
-"6/6f/Cabbage_and_cross_section_on_white.jpg",
-"bắp cải"
-],
-"dau-que-xao-toi": [
-"a/a0/Heaps_of_beans.jpg",
-"đậu que"
+"canh-cai-cuc-thit-bam": [
+"2/2c/Canh_rau_sắng_nấu_thịt_nạc.jpg",
+"Ảnh món tương tự"
 ],
 "canh-cai-thit": [
-"3/37/Choi_Sum_stalks.JPG",
-"cải ngọt"
+"3/36/Nhà_mình_Lễ_30th4n2023_(tô_canh_rau)_(1).jpg",
+"Ảnh món tương tự"
 ],
-"nom-ga-bap-cai": [
-"6/6f/Cabbage_and_cross_section_on_white.jpg",
-"bắp cải"
+"canh-cai-thao-tom": [
+"3/36/Nhà_mình_Lễ_30th4n2023_(tô_canh_rau)_(1).jpg",
+"Ảnh món tương tự"
+],
+"canh-rau-ngot-tom": [
+"3/36/Nhà_mình_Lễ_30th4n2023_(tô_canh_rau)_(1).jpg",
+"Ảnh món tương tự"
+],
+"canh-mong-toi-tom": [
+"3/36/Nhà_mình_Lễ_30th4n2023_(tô_canh_rau)_(1).jpg",
+"Ảnh món tương tự"
+],
+"canh-cai-bo-xoi-tom": [
+"3/36/Nhà_mình_Lễ_30th4n2023_(tô_canh_rau)_(1).jpg",
+"Ảnh món tương tự"
+],
+"canh-muop-tom": [
+"3/36/Nhà_mình_Lễ_30th4n2023_(tô_canh_rau)_(1).jpg",
+"Ảnh món tương tự"
+],
+"canh-cai-thao-thit-bam": [
+"e/e1/Napa_Cabbage_&_Tofu_soup_(白菜豆腐湯).jpg",
+"Ảnh món tương tự"
+],
+"canh-bap-cai-thit-bam": [
+"e/e1/Napa_Cabbage_&_Tofu_soup_(白菜豆腐湯).jpg",
+"Ảnh món tương tự"
+],
+"canh-bap-cai-ca-chua": [
+"e/e1/Napa_Cabbage_&_Tofu_soup_(白菜豆腐湯).jpg",
+"Ảnh món tương tự"
+],
+"canh-dau-phu-rong-bien": [
+"e/e1/Napa_Cabbage_&_Tofu_soup_(白菜豆腐湯).jpg",
+"Ảnh món tương tự"
 ],
 "canh-suon-khoai": [
-"a/ab/Patates.jpg",
-"khoai tây"
+"b/b2/Tô_canh_xương_hầm,_tháng_4_năm_2018_(1).jpg",
+"Ảnh món tương tự"
 ],
-"sup-lo-kem-pho-mai": [
-"2/2f/Chou-fleur_02.jpg",
-"súp lơ trắng"
+"canh-suon-su-hao": [
+"b/b2/Tô_canh_xương_hầm,_tháng_4_năm_2018_(1).jpg",
+"Ảnh món tương tự"
+],
+"canh-suon-bi-do": [
+"b/b2/Tô_canh_xương_hầm,_tháng_4_năm_2018_(1).jpg",
+"Ảnh món tương tự"
+],
+"canh-suon-cu-den": [
+"b/b2/Tô_canh_xương_hầm,_tháng_4_năm_2018_(1).jpg",
+"Ảnh món tương tự"
+],
+"canh-suon-ngo-ngot": [
+"b/b2/Tô_canh_xương_hầm,_tháng_4_năm_2018_(1).jpg",
+"Ảnh món tương tự"
+],
+"canh-suon-su-su": [
+"b/b2/Tô_canh_xương_hầm,_tháng_4_năm_2018_(1).jpg",
+"Ảnh món tương tự"
+],
+"canh-suon-dau-trang": [
+"b/b2/Tô_canh_xương_hầm,_tháng_4_năm_2018_(1).jpg",
+"Ảnh món tương tự"
+],
+"canh-ngo-suon-ca-rot-quang-dong": [
+"b/b2/Tô_canh_xương_hầm,_tháng_4_năm_2018_(1).jpg",
+"Ảnh món tương tự"
+],
+"canh-khoai-tay-thit-bam": [
+"b/b2/Tô_canh_xương_hầm,_tháng_4_năm_2018_(1).jpg",
+"Ảnh món tương tự"
+],
+"canh-bi-do": [
+"b/b2/Tô_canh_xương_hầm,_tháng_4_năm_2018_(1).jpg",
+"Ảnh món tương tự"
+],
+"canh-bi-xanh-thit-bam": [
+"7/7f/Winter_melon_soup.jpg",
+"Ảnh món tương tự"
+],
+"canh-bi-xanh-tom": [
+"7/7f/Winter_melon_soup.jpg",
+"Ảnh món tương tự"
+],
+"canh-suon-bi-xanh": [
+"7/7f/Winter_melon_soup.jpg",
+"Ảnh món tương tự"
+],
+"canh-muop-thit-bam": [
+"7/7f/Winter_melon_soup.jpg",
+"Ảnh món tương tự"
+],
+"canh-ga-nam": [
+"0/04/Chicken_tinola_with_kalamunggay_(moringa_leaves)_and_chayote_(Philippines).jpg",
+"Ảnh món tương tự"
+],
+"canh-su-su-thit-bam": [
+"0/04/Chicken_tinola_with_kalamunggay_(moringa_leaves)_and_chayote_(Philippines).jpg",
+"Ảnh món tương tự"
+],
+"canh-su-su-tom": [
+"0/04/Chicken_tinola_with_kalamunggay_(moringa_leaves)_and_chayote_(Philippines).jpg",
+"Ảnh món tương tự"
+],
+"canh-dau-he": [
+"1/12/Chả_ram_tôm_đất_ở_Tân_Phú,_ng12th12n2020_(tô_canh_hành_hẹ)_(1).jpg",
+"Ảnh món tương tự"
+],
+"canh-sup-lo-trang-thit-bam": [
+"1/12/Chả_ram_tôm_đất_ở_Tân_Phú,_ng12th12n2020_(tô_canh_hành_hẹ)_(1).jpg",
+"Ảnh món tương tự"
+],
+"canh-nam-mo-thit-bam": [
+"1/12/Chả_ram_tôm_đất_ở_Tân_Phú,_ng12th12n2020_(tô_canh_hành_hẹ)_(1).jpg",
+"Ảnh món tương tự"
+],
+"canh-cu-cai-suon": [
+"c/c9/Soegogimuguk_(beef_radish_soup).jpg",
+"Ảnh món tương tự"
+],
+"canh-bo-xoi-bo": [
+"c/c9/Soegogimuguk_(beef_radish_soup).jpg",
+"Ảnh món tương tự"
+],
+"canh-sui-cao-tom": [
+"4/40/Gfp-noodle-soup-with-shrimp-dumplings.jpg",
+"Ảnh món tương tự"
+],
+"canh-ca-dau-phu-trung-hoa": [
+"1/18/4月18日_番茄豆腐魚湯.jpg",
+"Ảnh món tương tự"
+],
+"canh-rieu-ca": [
+"1/18/4月18日_番茄豆腐魚湯.jpg",
+"Ảnh món tương tự"
+],
+"canh-ca-hoi-thi-la": [
+"1/18/4月18日_番茄豆腐魚湯.jpg",
+"Ảnh món tương tự"
+],
+"bo-nhung-giam": [
+"0/02/Newone_-_lẩu_gà,_sườn_và_rượu_đinh_lăng.jpg",
+"Ảnh món tương tự"
+],
+"suplo-ca-chua": [
+"6/61/Món_cải_xúp_lơ_xào.jpg",
+"Ảnh món tương tự"
+],
+"sup-lo-kho-xao-thit-ho-nam": [
+"6/61/Món_cải_xúp_lơ_xào.jpg",
+"Ảnh món tương tự"
+],
+"cai-ngot-xao-toi": [
+"9/9e/Fried_chinese_green_vegetable_(5673670357).jpg",
+"Ảnh món tương tự"
+],
+"rau-lang-xao-toi": [
+"9/9e/Fried_chinese_green_vegetable_(5673670357).jpg",
+"Ảnh món tương tự"
+],
+"cai-bo-xoi-xao-toi": [
+"1/1d/Stir-fried_spinach_and_ground_pork(1).jpg",
+"Ảnh món tương tự"
+],
+"xa-lach-dau-hao": [
+"6/65/Stir_Fried_Bok_Choy,_Aug_2025.jpg",
+"Ảnh món tương tự"
+],
+"bap-cai-xao-toi": [
+"6/6f/Stir_Fried_Cabbage_and_Bacon_培根高丽菜.jpg",
+"Ảnh món tương tự"
+],
+"bap-cai-luoc": [
+"6/6f/Stir_Fried_Cabbage_and_Bacon_培根高丽菜.jpg",
+"Ảnh món tương tự"
+],
+"thit-heo-xao-cai-thao": [
+"6/6f/Stir_Fried_Cabbage_and_Bacon_培根高丽菜.jpg",
+"Ảnh món tương tự"
+],
+"cai-thao-xao-giam": [
+"6/6f/Stir_Fried_Cabbage_and_Bacon_培根高丽菜.jpg",
+"Ảnh món tương tự"
+],
+"cai-thao-xao-trung-thai": [
+"1/16/Stir-fried_Chinese_cabbage_with_garlic.jpg",
+"Ảnh món tương tự"
+],
+"bi-ngoi-xao-toi": [
+"0/07/Smoked_and_sauteed_squash_and_zucchini_with_tomatoes.jpg",
+"Ảnh món tương tự"
+],
+"su-su-xao-toi": [
+"0/07/Smoked_and_sauteed_squash_and_zucchini_with_tomatoes.jpg",
+"Ảnh món tương tự"
+],
+"muop-xao-toi": [
+"0/07/Smoked_and_sauteed_squash_and_zucchini_with_tomatoes.jpg",
+"Ảnh món tương tự"
+],
+"bi-do-xao-toi": [
+"0/07/Smoked_and_sauteed_squash_and_zucchini_with_tomatoes.jpg",
+"Ảnh món tương tự"
+],
+"ca-rot-xao-toi": [
+"3/37/Stir-fried_carrot_and_Japanese_radish_with_miso_paste_(2234109827).jpg",
+"Ảnh món tương tự"
+],
+"su-hao-xao": [
+"3/37/Stir-fried_carrot_and_Japanese_radish_with_miso_paste_(2234109827).jpg",
+"Ảnh món tương tự"
+],
+"khoai-tay-xao": [
+"a/a7/Tortilla_Resteverwertung02.jpg",
+"Ảnh món tương tự"
+],
+"khoai-tay-soi": [
+"a/a7/Tortilla_Resteverwertung02.jpg",
+"Ảnh món tương tự"
+],
+"nam-dui-ga-xao-toi": [
+"c/cc/Món_ăn_cúng_đưa,_Tết_2022_(món_nấm_xào_chay)_(1).jpg",
+"Ảnh món tương tự"
+],
+"moc-nhi-tron-giam": [
+"c/cc/Món_ăn_cúng_đưa,_Tết_2022_(món_nấm_xào_chay)_(1).jpg",
+"Ảnh món tương tự"
+],
+"bo-xao-sup-lo-trang": [
+"a/ae/Ginger_beef_stir_fry.jpg",
+"Ảnh món tương tự"
+],
+"bo-xao-bi-ngoi": [
+"a/ae/Ginger_beef_stir_fry.jpg",
+"Ảnh món tương tự"
+],
+"bo-xao-su-su": [
+"a/ae/Ginger_beef_stir_fry.jpg",
+"Ảnh món tương tự"
+],
+"bo-xao-dau-que": [
+"9/98/2016-08-20_Stir_fried_beef_slices_with_celery_in_a_Beijing_Restaurant_anagoria.jpg",
+"Ảnh món tương tự"
+],
+"bo-xao-mang-tay": [
+"9/98/2016-08-20_Stir_fried_beef_slices_with_celery_in_a_Beijing_Restaurant_anagoria.jpg",
+"Ảnh món tương tự"
+],
+"bo-xao-ot-chuong": [
+"9/98/2016-08-20_Stir_fried_beef_slices_with_celery_in_a_Beijing_Restaurant_anagoria.jpg",
+"Ảnh món tương tự"
+],
+"bo-xao-toi-tay": [
+"9/98/2016-08-20_Stir_fried_beef_slices_with_celery_in_a_Beijing_Restaurant_anagoria.jpg",
+"Ảnh món tương tự"
+],
+"bo-xao-nam-mo": [
+"7/7a/Ginger_and_Onion_Beef_薑蔥牛肉_(Golden_Dynasty_Chinese_Restaurant).jpg",
+"Ảnh món tương tự"
+],
+"bo-xao-gia": [
+"7/7a/Ginger_and_Onion_Beef_薑蔥牛肉_(Golden_Dynasty_Chinese_Restaurant).jpg",
+"Ảnh món tương tự"
+],
+"bo-xao-khoai-tay": [
+"2/25/Nhà_mình_Lễ_30th4n2023_(món_bò_xào).jpg",
+"Ảnh món tương tự"
+],
+"bo-xao-dua-cai-chua": [
+"b/b8/Món_xào_Việt_Nam_năm_2019.jpg",
+"Ảnh món tương tự"
+],
+"bo-xao-mang-tuoi": [
+"b/b8/Món_xào_Việt_Nam_năm_2019.jpg",
+"Ảnh món tương tự"
+],
+"thit-heo-xao-mang-tuoi": [
+"b/b8/Món_xào_Việt_Nam_năm_2019.jpg",
+"Ảnh món tương tự"
+],
+"thit-heo-xao-dua-cai-chua": [
+"b/b8/Món_xào_Việt_Nam_năm_2019.jpg",
+"Ảnh món tương tự"
+],
+"thit-heo-xao-dau-que": [
+"7/71/Món_thịt_xào_hành_hẹ,_ng19th7n2019.jpg",
+"Ảnh món tương tự"
+],
+"thit-heo-xao-gia": [
+"7/71/Món_thịt_xào_hành_hẹ,_ng19th7n2019.jpg",
+"Ảnh món tương tự"
+],
+"thit-bam-rang-hanh": [
+"7/71/Món_thịt_xào_hành_hẹ,_ng19th7n2019.jpg",
+"Ảnh món tương tự"
+],
+"thit-heo-xao-ot-chuong": [
+"5/5a/Stir-fried_ginger_pork_(8486598866).jpg",
+"Ảnh món tương tự"
+],
+"heo-xao-mang-tu-xuyen": [
+"5/5a/Stir-fried_ginger_pork_(8486598866).jpg",
+"Ảnh món tương tự"
+],
+"thit-heo-xao-su-hao": [
+"5/5a/Stir-fried_ginger_pork_(8486598866).jpg",
+"Ảnh món tương tự"
+],
+"thit-heo-xao-sup-lo-xanh": [
+"a/aa/Stir-fried_kale_vegetable_with_crispy_pork.jpg",
+"Ảnh món tương tự"
+],
+"thit-heo-xao-can-tay": [
+"a/aa/Stir-fried_kale_vegetable_with_crispy_pork.jpg",
+"Ảnh món tương tự"
+],
+"thit-heo-xao-muop": [
+"a/aa/Stir-fried_kale_vegetable_with_crispy_pork.jpg",
+"Ảnh món tương tự"
+],
+"thit-heo-xao-nam-huong-tuoi": [
+"f/f7/Pad_Prik_King.jpg",
+"Ảnh món tương tự"
+],
+"ga-xao-ot-chuong": [
+"5/5c/Healthy_Chicken_and_Vegetables_Stir_Fry.jpg",
+"Ảnh món tương tự"
+],
+"ga-xao-nam-mo": [
+"5/5c/Healthy_Chicken_and_Vegetables_Stir_Fry.jpg",
+"Ảnh món tương tự"
+],
+"ga-xao-hanh-tay": [
+"7/79/Chicken_and_Vegetable_Stir-Fry_(15914100572).jpg",
+"Ảnh món tương tự"
+],
+"ga-xao-mang-tuoi": [
+"7/79/Chicken_and_Vegetable_Stir-Fry_(15914100572).jpg",
+"Ảnh món tương tự"
+],
+"ga-xao-sup-lo-xanh": [
+"7/7d/Asian_Chicken_and_Veggie_Stir_Fry_(36963101024).jpg",
+"Ảnh món tương tự"
+],
+"ga-xao-bi-ngoi": [
+"7/7d/Asian_Chicken_and_Veggie_Stir_Fry_(36963101024).jpg",
+"Ảnh món tương tự"
+],
+"ga-xao-can-tay": [
+"7/7d/Asian_Chicken_and_Veggie_Stir_Fry_(36963101024).jpg",
+"Ảnh món tương tự"
+],
+"ga-xao-hat-tieu-den": [
+"8/8a/DSCF0812_Savory_cashew_chicken_stir-fry_with_bell_peppers_and_tender_pieces_of_meat_glazed_in_a_glossy_sauce.jpg",
+"Ảnh món tương tự"
+],
+"ga-rang-muoi": [
+"8/8a/DSCF0812_Savory_cashew_chicken_stir-fry_with_bell_peppers_and_tender_pieces_of_meat_glazed_in_a_glossy_sauce.jpg",
+"Ảnh món tương tự"
+],
+"ga-om-nam": [
+"8/8a/DSCF0812_Savory_cashew_chicken_stir-fry_with_bell_peppers_and_tender_pieces_of_meat_glazed_in_a_glossy_sauce.jpg",
+"Ảnh món tương tự"
+],
+"tom-xao-nam-dui-ga": [
+"a/a9/DSCF1008_A_colorful_stir-fry_of_shrimp_broccoli_cauliflower_carrots_and_mushrooms_in_a_savory_sauce.jpg",
+"Ảnh món tương tự"
+],
+"tom-xao-ot-chuong": [
+"9/91/DFC_2196_Close-up_of_a_stir-fry_featuring_shrimp_tossed_with_sliced_green_beans_and_carrots_in_a_savory_sauce.jpg",
+"Ảnh món tương tự"
+],
+"tom-xao-dau-ha-lan-qua": [
+"9/91/DFC_2196_Close-up_of_a_stir-fry_featuring_shrimp_tossed_with_sliced_green_beans_and_carrots_in_a_savory_sauce.jpg",
+"Ảnh món tương tự"
+],
+"tom-xao-bi-ngoi": [
+"1/1b/HK_Food_Cashew_腰果_芹菜_炒_蝦仁_Shrimp.JPG",
+"Ảnh món tương tự"
+],
+"tom-xao-su-su": [
+"1/1b/HK_Food_Cashew_腰果_芹菜_炒_蝦仁_Shrimp.JPG",
+"Ảnh món tương tự"
+],
+"tom-xao-muop": [
+"1/1b/HK_Food_Cashew_腰果_芹菜_炒_蝦仁_Shrimp.JPG",
+"Ảnh món tương tự"
+],
+"tom-xao-cai-thia": [
+"8/86/Shrimp-asparagus_stir_fry_(4768616585).jpg",
+"Ảnh món tương tự"
+],
+"muc-xao-dua": [
+"e/e9/Món_mực_xào,_tháng_4_năm_2018_(1).jpg",
+"Ảnh món tương tự"
+],
+"muc-xao-can-sa-te": [
+"e/e9/Món_mực_xào,_tháng_4_năm_2018_(1).jpg",
+"Ảnh món tương tự"
+],
+"muc-chien-nuoc-mam": [
+"e/e9/Món_mực_xào,_tháng_4_năm_2018_(1).jpg",
+"Ảnh món tương tự"
+],
+"nom-ga-bap-cai": [
+"c/ce/Nộm_hoa_chuối.png",
+"Ảnh món tương tự"
+],
+"nom-su-hao-tom-thit": [
+"c/ce/Nộm_hoa_chuối.png",
+"Ảnh món tương tự"
+],
+"nom-rau-muong": [
+"c/ce/Nộm_hoa_chuối.png",
+"Ảnh món tương tự"
+],
+"nom-du-du-bo-kho": [
+"0/0a/Som_tam_thai.JPG",
+"Ảnh món tương tự"
+],
+"nom-xoai-xanh-tom-kho": [
+"0/0a/Som_tam_thai.JPG",
+"Ảnh món tương tự"
+],
+"som-tam-ngo": [
+"0/0a/Som_tam_thai.JPG",
+"Ảnh món tương tự"
+],
+"dua-gop-su-hao": [
+"4/4c/Julienned,_sliced_carrot_and_daikon_do_chua.jpg",
+"Ảnh món tương tự"
+],
+"com-rang-ga": [
+"c/c0/Cơm_chiên.jpg",
+"Ảnh món tương tự"
+],
+"com-rang-chay-nam": [
+"c/c0/Cơm_chiên.jpg",
+"Ảnh món tương tự"
+],
+"com-rang-trung": [
+"4/46/Cơm_Chiên,_Da_Nang,_Vietnam.jpg",
+"Ảnh món tương tự"
+],
+"com-rang-lap-xuong": [
+"4/46/Cơm_Chiên,_Da_Nang,_Vietnam.jpg",
+"Ảnh món tương tự"
+],
+"mi-xao-bo": [
+"d/dc/Mì_xào_khô_Việt_Nam.jpg",
+"Ảnh món tương tự"
+],
+"mi-xao-tom": [
+"d/dc/Mì_xào_khô_Việt_Nam.jpg",
+"Ảnh món tương tự"
+],
+"mi-xao-ga": [
+"b/b6/Mì_xào_Đài_Loan_3.jpg",
+"Ảnh món tương tự"
+],
+"mi-xao-chay": [
+"b/b6/Mì_xào_Đài_Loan_3.jpg",
+"Ảnh món tương tự"
+],
+"pho-xao-ga": [
+"1/18/Kuai-tiao_rat_na_mu.JPG",
+"Ảnh món tương tự"
+],
+"pho-xao-chay": [
+"5/5b/Sen_yai_phat_khi_mao.jpg",
+"Ảnh món tương tự"
+],
+"pho-xao-tom": [
+"5/5b/Sen_yai_phat_khi_mao.jpg",
+"Ảnh món tương tự"
+],
+"mien-xao-bo": [
+"6/6f/Japchae,_Noodles_with_Sauteed_Vegetables.jpg",
+"Ảnh món tương tự"
+],
+"mien-xao-chay": [
+"6/6f/Japchae,_Noodles_with_Sauteed_Vegetables.jpg",
+"Ảnh món tương tự"
+],
+"mien-xao-ga": [
+"6/6f/Japchae,_Noodles_with_Sauteed_Vegetables.jpg",
+"Ảnh món tương tự"
+],
+"mien-tron-ca-ran-gion": [
+"6/6f/Japchae,_Noodles_with_Sauteed_Vegetables.jpg",
+"Ảnh món tương tự"
+],
+"chao-bo": [
+"6/67/Vietnamese_chao.JPG",
+"Ảnh món tương tự"
+],
+"chao-nam-ga": [
+"6/67/Vietnamese_chao.JPG",
+"Ảnh món tương tự"
+],
+"chao-tom-bi-do": [
+"6/67/Vietnamese_chao.JPG",
+"Ảnh món tương tự"
+],
+"chao-ca": [
+"5/58/Chinese_rice_congee.jpg",
+"Ảnh món tương tự"
+],
+"chao-trung": [
+"5/58/Chinese_rice_congee.jpg",
+"Ảnh món tương tự"
+],
+"chao-dau-xanh": [
+"5/58/Chinese_rice_congee.jpg",
+"Ảnh món tương tự"
+],
+"chao-ca-trieu-chau": [
+"5/58/Chinese_rice_congee.jpg",
+"Ảnh món tương tự"
+],
+"thit-kho-trung-cut": [
+"f/f8/Vietnamese_thit_kho,_braised_pork_belly_and_boiled_eggs.jpg",
+"Ảnh món tương tự"
+],
+"thit-kho-cu-cai": [
+"7/72/Nồi_thịt_heo_kho_ng4th7n2022.jpg",
+"Ảnh món tương tự"
+],
+"mam-ruoc-xao-thit-sa": [
+"2/21/Nồi_thịt_heo_kho_sả_ng10th7n2022_(1).jpg",
+"Ảnh món tương tự"
+],
+"suon-ram-man": [
+"b/bf/Tángcù_páigǔ.jpg",
+"Ảnh món tương tự"
+],
+"suon-rang-toi": [
+"b/bf/Tángcù_páigǔ.jpg",
+"Ảnh món tương tự"
+],
+"gia-cay-chan-gio": [
+"6/6a/Braised_pork_trotters.jpg",
+"Ảnh món tương tự"
+],
+"chan-gio-ham-dau-trang": [
+"6/6a/Braised_pork_trotters.jpg",
+"Ảnh món tương tự"
+],
+"ga-nuong-sa": [
+"5/52/Món_gà_nướng_lò_đất_trên_đường_NKKN_ở_Q1_ng20th7n2023_(1).jpg",
+"Ảnh món tương tự"
+],
+"bo-ham-khoai-tay": [
+"5/5a/Cà_Ri_Gà_Vietnamese_Chicken_Curry_2019-1600.jpg",
+"Ảnh món tương tự"
+],
+"vit-kho-gung": [
+"8/88/Thịt_vịt_chao_-_panoramio.jpg",
+"Ảnh món tương tự"
+],
+"ca-ran-sot-ba-vi": [
+"a/a3/Cá_diêu_hồng_chiên_(con_nhỏ)_(1).jpg",
+"Ảnh món tương tự"
+],
+"ca-nuong-giay-bac": [
+"e/e4/Thai_steamed_fish_with_lime_juice.jpg",
+"Ảnh món tương tự"
+],
+"dau-phu-kho-nam": [
+"6/6b/Main_course_(5619750922).jpg",
+"Ảnh món tương tự"
+],
+"dau-phu-xao-gia-thai": [
+"7/72/HK_SKD_TKO_將軍澳_Tseung_Kwan_O_PopCorn_mall_Pop_Deli_shop_稻香超級漁港_Tao_Heung_Chinese_Restaurant_food_紅燒豆腐_braised_tofu_July_2024_R12S_01.jpg",
+"Ảnh món tương tự"
+],
+"bun-ga-mang": [
+"0/0f/Bún_măng_thịt_vịt.jpg",
+"Ảnh món tương tự"
+],
+"bun-suon-chua": [
+"0/0f/Bún_măng_thịt_vịt.jpg",
+"Ảnh món tương tự"
+],
+"xoi-ga": [
+"1/16/Xoi_thap_cam.jpg",
+"Ảnh món tương tự"
+],
+"pho-cuon": [
+"0/02/Gỏi_Cuốn_Chay_Vietnamese_Fresh_Vegetarian_Spring_Roll_2019-1599.jpg",
+"Ảnh món tương tự"
+],
+"bo-sot-vang": [
+"2/29/Beef_bourguignon_NYT.jpg",
+"Ảnh món tương tự"
+],
+"pho-tron-ga": [
+"1/16/Phở_vịt_quay.jpg",
+"Ảnh món tương tự"
+],
+"bun-chay-nam": [
+"1/16/Phở_vịt_quay.jpg",
+"Ảnh món tương tự"
+],
+"che-khoai-lang-gung": [
+"5/52/Chè_chuối_20201125.jpg",
+"Ảnh món tương tự"
+],
+"banh-chuoi-nuong": [
+"a/a4/Best_banana_pancake_Hoi_An,_Vietnam.jpg",
+"Ảnh món tương tự"
+],
+"heo-xao-toi-tieu-thai": [
+"7/74/Stir-fried_beef,_Fire_Town,_Montparnasse,_Paris_002.jpg",
+"Ảnh món tương tự"
+],
+"heo-xao-nam-huong-trung-hoa": [
+"7/74/Stir-fried_beef,_Fire_Town,_Montparnasse,_Paris_002.jpg",
+"Ảnh món tương tự"
+],
+"ca-ri-do-dau-phu-rau-cu": [
+"e/e2/Red_roast_duck_curry.jpg",
+"Ảnh món tương tự"
+],
+"ca-ri-rung-ga": [
+"e/e2/Red_roast_duck_curry.jpg",
+"Ảnh món tương tự"
+],
+"ca-ri-xanh-tom": [
+"0/09/Rongros_-_Thai_green_curry.jpg",
+"Ảnh món tương tự"
+],
+"bo-nuong-tron-kieu-thai": [
+"c/c5/Phla_nuea_makhuea_on.jpg",
+"Ảnh món tương tự"
+],
+"tom-xao-ca-ri-trung-thai": [
+"4/43/Pu_Phat_Phong_Kari.jpg",
+"Ảnh món tương tự"
+],
+"tom-mien-nuong-noi-dat": [
+"4/43/Llagostí_amb_all_al_vapor.jpg",
+"Ảnh món tương tự"
+],
+"tom-yum-ga": [
+"9/9c/Tom_Yum_Soup.JPG",
+"Ảnh món tương tự"
+],
+"tom-kha-tom": [
+"5/50/Tom_kha_kai_at_a_restaurant.jpg",
+"Ảnh món tương tự"
+],
+"nom-xoai-thai": [
+"d/d8/Yum_pladook_foo.jpg",
+"Ảnh món tương tự"
+],
+"ga-hap-nam-huong": [
+"d/de/Steamed_Rice_with_Chicken_and_Chinese_Sausage_-_Soup_Restaurant_(2500744954).jpg",
+"Ảnh món tương tự"
+],
+"bo-ham-cu-cai-quang-dong": [
+"2/2c/牛腩河_牛腩米_炸魚皮跟上湯_-_標記.jpg",
+"Ảnh món tương tự"
+],
+"ca-kho-xi-dau-trung-hoa": [
+"8/82/Food_紅燒豆瓣鳟魚,_香香飲食店,_三灣,_苗栗_(14297848426).jpg",
+"Ảnh món tương tự"
+],
+"tom-sot-cay-tu-xuyen": [
+"e/e9/Ebi_Chili_Mayo_(3470640774).jpg",
+"Ảnh món tương tự"
+],
+"com-bo-trung-hong-kong": [
+"c/cc/HK_TST_尖沙咀_Tsim_Sha_Tsui_緬甸臺_3_Minden_Row_恆星樓_Star_Mansion_稻香集團_Tao_Heung_Restaurant_food_steamed_beef_minced_cake_rice_n_pan-fried_egg_December_2022_Px3_01.jpg",
+"Ảnh món tương tự"
+],
+"pasta-ca-hoi-sot-kem": [
+"d/d9/Pollo_Funghi_-_Bella_Italia_2025-07-11.jpg",
+"Ảnh món tương tự"
+],
+"ca-tuyet-bo-chanh": [
+"a/a6/Steckenroth,_salmon_on_baked_vegetables.jpg",
+"Ảnh món tương tự"
 ]
 };
 if(typeof module!=="undefined")module.exports=ANH;

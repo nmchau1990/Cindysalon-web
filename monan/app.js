@@ -1,5 +1,5 @@
 (async()=>{
-const C=Core,K=Calo,$=document.getElementById('app'),V='8';
+const C=Core,K=Calo,$=document.getElementById('app'),V='9';
 const mem={};const get=(k,d)=>{try{const v=localStorage.getItem('monan.'+k);return v?JSON.parse(v):d}catch(e){return k in mem?mem[k]:d}};
 const set=(k,v)=>{mem[k]=v;try{localStorage.setItem('monan.'+k,JSON.stringify(v))}catch(e){}};
 let ALL;
@@ -30,10 +30,13 @@ function swap(slot,i){const o=opt(),{days,i0}=menus(),k=keyOf(dateAt(i)),ov=get(
   (ov[k]=ov[k]||{})[slot]=b[0].id;set('ov',ov);set('seen',seen);render(true);toast('Đổi sang '+b[0].name)}
 const bowl=r=>{const p={to:'<path d="M6 26h48c0 14-9 22-18 24v4H24v-4C15 48 6 40 6 26Z"/><path d="M14 26c3-8 8-6 10-2 3-7 9-7 12 0 3-4 7-4 10 2M40 22 54 6M45 23 58 9"/>',man:'<ellipse cx="30" cy="36" rx="25" ry="13"/><ellipse cx="30" cy="35" rx="17" ry="8"/><path d="M20 33c3-7 9-8 12-3 3-3 7-2 8 3M22 16c-3-4 3-5 0-9M31 15c-3-4 3-5 0-9M40 16c-3-4 3-5 0-9"/>',canh:'<path d="M8 24h44c0 15-9 25-22 25S8 39 8 24Z"/><path d="M21 53h18M8 24c5 5 9 5 14 0 5 5 11 5 16 0 5 5 9 5 14 0M44 22 52 8"/>',rau:'<path d="M5 36h50c-3 10-12 15-25 15S8 46 5 36Z"/><path d="M30 35C20 28 19 16 30 7c11 9 10 21 0 28ZM30 14v21M20 35C11 32 8 25 10 18c8 1 12 6 13 12M40 35c9-3 12-10 10-17-8 1-12 6-13 12"/>',khac:'<path d="M10 34h40l-5 16H15Z"/><path d="M14 34c0-10 7-15 16-15s16 5 16 15M30 19V9"/>'}[r.kind];
   return`<svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`};
-const pic=(r,cls,w,inner)=>{const f=ANH[r.id]||(ANHNL[r.id]||[])[0],n=f&&f.slice(5);const src=f&&'https://upload.wikimedia.org/wikipedia/commons/thumb/'+f.split('/').map(encodeURIComponent).join('/')+'/'+w+'px-'+encodeURIComponent(n);
+const pic=(r,cls,w,inner)=>{const f=ANH[r.id]||(ANHNL[r.id]||[])[0],n=f&&f.slice(5);const src=f&&'https://upload.wikimedia.org/wikipedia/commons/thumb/'+f.split('/').map(encodeURIComponent).join('/')+'/'+w+'px-'+encodeURIComponent(new Blob([n]).size>160?'thumbnail'+n.slice(n.lastIndexOf('.')):n);
   return`class="ph k-${r.kind} ${cls||''}${f?'':' no'}"${inner&&inner.at||''}>${bowl(r)}${f?`<img src="${src}" data-alt="https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(n)}?width=${w}" alt="${r.name}" loading="${w>500?'eager':'lazy'}" decoding="async">`:''}${inner&&inner.html||''}`};
 const img=(r,cls,w)=>`<span ${pic(r,cls,w)}</span>`;
-document.addEventListener('error',e=>{const t=e.target;if(t.tagName!=='IMG'||!t.dataset)return;if(t.dataset.alt){t.src=t.dataset.alt;delete t.dataset.alt}else{t.parentNode.classList.add('no');t.remove()}},true);
+// Wikimedia nghẽn thì thử nguồn kia, rồi chờ và tải lại tối đa 4 lần trước khi dùng hình vẽ
+document.addEventListener('error',e=>{const t=e.target;if(t.tagName!=='IMG'||!t.dataset.alt)return;const k=+t.dataset.k||0,s=t.src;t.style.opacity=0;if(k>5){t.parentNode.classList.add('no');t.remove();return}
+  t.dataset.k=k+1;const next=t.dataset.alt;t.dataset.alt=s;setTimeout(()=>{t.loading='eager';t.src=next},k?[0,4000,9000,16000,25000,40000][k]*(.7+Math.random()*.6):0)},true);
+document.addEventListener('load',e=>{if(e.target.tagName==='IMG')e.target.style.opacity=''},true);
 const picOf=id=>ANH[id]||(ANHNL[id]||[])[0];
 const kc=k=>k.toLocaleString('de-DE');
 const time=m=>m<60?m+' phút':Math.floor(m/60)+' giờ'+(m%60?' '+m%60:'');
@@ -69,7 +72,7 @@ function store(){const b=(k,v,t)=>`<button data-f="${k}" data-v="${v}" aria-pres
 
 function dish(r){if(!r)return'<h1>Không thấy món này</h1><p><a href="#/kho">Về kho món</a></p>';
   const own=r.y!==4||r.yu!=='phần',n=ser||(own?r.y:opt().n),k=n/r.y,fav=get('fav',[]).includes(r.id),bad=get('bad',[]).includes(r.id);
-  return`<button class="back" data-back>‹ Quay lại</button>${img(r,'top',960)}${picOf(r.id)?`<p class="cred" id="cred"><a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(picOf(r.id).slice(5))}">${ANHNL[r.id]?'Ảnh nguyên liệu: '+ANHNL[r.id][1]:'Ảnh minh họa'}, Wikimedia Commons</a></p>`:''}<h1>${r.name}</h1><p class="mut" style="margin-top:6px">${r.sub}${hot(r)}</p>
+  return`<button class="back" data-back>‹ Quay lại</button>${img(r,'top',960)}${picOf(r.id)?`<p class="cred" id="cred"><a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(picOf(r.id).slice(5))}">${ANHNL[r.id]?ANHNL[r.id][1]:'Ảnh minh họa'}, Wikimedia Commons</a></p>`:''}<h1>${r.name}</h1><p class="mut" style="margin-top:6px">${r.sub}${hot(r)}</p>
   <div class="facts"><div><b>${time(r.min)}</b><span>nấu</span></div><div><b>≈ ${kc(r.k)} kcal</b><span>mỗi ${r.yu}${r.kind==='man'?', chưa tính cơm':''}</span></div><div><b>${r.p} g</b><span>đạm</span></div><div><b>${C.CUI[r.cui]}</b><span>ẩm thực</span></div></div>
   <div class="row"><button class="btn${fav?'':' g'}" data-fav aria-pressed="${fav}">${fav?'Đã lưu':'Lưu món'}</button><a class="btn g" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent('cách nấu '+r.name)}">Xem video</a><button class="btn g" data-eat="${r.id}">Tôi đã ăn</button></div>
   <div class="two"><section><h2>Nguyên liệu</h2><div class="step"><button data-n="-1" aria-label="Bớt một phần">−</button><output>${n} ${r.yu}</output><button data-n="1" aria-label="Thêm một phần">+</button></div>
@@ -130,7 +133,7 @@ function render(keep){const g=go(),y=scrollY;
   document.title=g.v==='mon'&&BY[g.id]?BY[g.id].name:'Hôm nay ăn gì';
   document.querySelectorAll('#nav a').forEach((a,i)=>{const on=['nay','kho','kieng','cho'][i]===g.v;on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
   scrollTo(0,keep?y:0);wake(g.v==='mon');if(g.v==='mon'&&BY[g.id]&&picOf(g.id))credit(g.id)}
-async function credit(id){try{const n=picOf(id).slice(5),j=await(await fetch('https://commons.wikimedia.org/w/api.php?action=query&prop=imageinfo&iiprop=extmetadata&iiextmetadatafilter=Artist|LicenseShortName&format=json&formatversion=2&origin=*&titles='+encodeURIComponent('File:'+n))).json(),m=j.query.pages[0].imageinfo[0].extmetadata,t=new DOMParser().parseFromString((m.Artist||{}).value||'','text/html').body.textContent.trim().replace(/\s+/g,' ').slice(0,60),e=document.querySelector('#cred a');if(e&&go().id===id)e.textContent=(ANHNL[id]?'Ảnh nguyên liệu: '+ANHNL[id][1]+'. ':'Ảnh minh họa: ')+(t||'Wikimedia Commons')+(m.LicenseShortName?', '+m.LicenseShortName.value:'')+', Wikimedia Commons'}catch(e){}}
+async function credit(id){try{const n=picOf(id).slice(5),j=await(await fetch('https://commons.wikimedia.org/w/api.php?action=query&prop=imageinfo&iiprop=extmetadata&iiextmetadatafilter=Artist|LicenseShortName&format=json&formatversion=2&origin=*&titles='+encodeURIComponent('File:'+n))).json(),m=j.query.pages[0].imageinfo[0].extmetadata,t=new DOMParser().parseFromString((m.Artist||{}).value||'','text/html').body.textContent.trim().replace(/\s+/g,' ').slice(0,60),e=document.querySelector('#cred a');if(e&&go().id===id)e.textContent=(ANHNL[id]?ANHNL[id][1]+': ':'Ảnh minh họa: ')+(t||'Wikimedia Commons')+(m.LicenseShortName?', '+m.LicenseShortName.value:'')+', Wikimedia Commons'}catch(e){}}
 const pos={};let was=location.hash,moved=false;
 addEventListener('scroll',()=>{pos[location.hash]=scrollY},{passive:true});
 addEventListener('hashchange',()=>{const back=pos[location.hash]||0,from=was;was=location.hash;moved=true;ser=null;render();if(/#\/mon\//.test(from)&&go().v!=='mon')scrollTo(0,back)});
