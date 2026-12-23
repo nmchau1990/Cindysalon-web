@@ -2,13 +2,13 @@
 (function(root){
 const CUI={V:'Việt',T:'Thái',C:'Trung',E:'Âu'};
 const KIND={to:'Bún, mì, cơm',man:'Món mặn',canh:'Canh, súp',rau:'Rau, nộm',khac:'Món ngọt'};
-const PRO={heo:'Thịt heo',bo:'Thịt bò',ga:'Thịt gà',ca:'Cá',tom:'Tôm, cua',trung:'Trứng',dau:'Đậu phụ',rau:'Rau củ'};
+const PRO={heo:'Thịt heo',bo:'Thịt bò',ga:'Thịt gà',ca:'Cá',tom:'Hải sản',trung:'Trứng',dau:'Đậu phụ',rau:'Rau củ'};
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
 const full=s=>s.replace(/(\d) tc(?= |$)/g,'$1 thìa canh').replace(/(\d) tp(?= |$)/g,'$1 thìa cà phê');
 function parse(txt){
   return txt.split(/^# /m).slice(1).map(b=>{
     const L=b.trim().split('\n'),h=L[0].split('|').map(x=>x.trim());
-    const r={id:h[0],name:h[1],sub:h[2],cui:h[3],kind:h[4],pro:h[5],min:+h[6],hot:+h[7],ing:[{t:'',items:[]}],steps:[],tip:''};
+    const r={id:h[0],name:h[1],sub:h[2],cui:h[3],kind:h[4],pro:h[5],min:+h[6],hot:+h[7],from:h[8]?Math.round(Date.parse(h[8])/864e5-Date.UTC(2026,11,21)/864e5):0,ing:[{t:'',items:[]}],steps:[],tip:''};
     for(const l of L.slice(1)){
       if(l.startsWith('- '))r.ing.at(-1).items.push(l.slice(2).trim());
       else if(l.startsWith('= '))r.ing.push({t:l.slice(2).trim(),items:[]});
@@ -55,8 +55,8 @@ function schedule(all,upto,o){
   for(const s of SLOTS){pool[s]=P.filter(r=>r.kind===KOF[s]);for(const r of pool[s])last[r.id]=-20-Math.floor(hash(r.id)*20)}
   for(let i=0;i<=upto;i++){const day={};
     for(const s of ['man','trua','canh','rau']){
-      const n=pool[s].length;let best=null,bs=-1e9;
-      for(const r of pool[s]){const gap=i-last[r.id];
+      const now=pool[s].filter(r=>r.from<=i),n=now.length;let best=null,bs=-1e9;
+      for(const r of now){const gap=i-last[r.id];
         const v=Math.min(gap,n*2)+(gap<Math.min(5,n-2)?-60:0)+hash(i+r.id)*3-clash(s,r,day,out[i-1])*3;
         if(v>bs){bs=v;best=r}}
       day[s]=best;last[best.id]=i}
@@ -68,7 +68,7 @@ function alternatives(all,slot,days,idx,o,bad){
   const f=P.filter(r=>!near.has(r.id));
   return (f.length?f:P).sort((a,b)=>clash(slot,a,days[idx],days[idx-1])-clash(slot,b,days[idx],days[idx-1])||hash(idx+slot+a.id)-hash(idx+slot+b.id))}
 // ----- tên tiếng Séc để đi siêu thị -----
-const CZ=[['giấm gạo','rýžový ocet'],['giấm trắng','bílý ocet'],['thính',''],['hạt điều màu',''],['tương cà ri','kari pasta'],['tương ớt',''],['bột gạo','rýžová mouka'],['gạo nếp','lepkavá rýže'],['mì trứng','vaječné nudle'],['ớt khô','sušené chilli'],['ớt bột ngọt','sladká paprika'],['ớt bột','mleté chilli'],['củ cần tây','celer (bulva)'],['củ mùi tây','petržel (kořen)'],['cá cắt khoanh','kapr / losos'],['thịt bê','telecí řízek'],['mỡ hun khói','špek'],['thịt hun khói','slanina'],['giăm bông','šunka'],['nạm hoặc bắp bò','hovězí hruď / kližka'],['bắp hoặc gầu bò','hovězí kližka / hruď'],['bắp hoặc vai bò','hovězí kližka / plec'],['bắp bò','hovězí kližka'],['thăn lưng bò','hovězí roštěná'],['thăn bò','hovězí svíčková / roštěná'],['xương ống bò','hovězí morkové kosti'],['nước dùng bò','hovězí vývar'],['nước dùng gà','kuřecí vývar'],['nước dùng rau','zeleninový vývar'],['bò xay','mleté hovězí'],['thịt bò mềm','hovězí roštěná / rump steak'],['thịt bò','hovězí maso'],
+const CZ=[['lá chanh',''],['thịt cừu xay','mleté jehněčí'],['cánh gà','kuřecí křídla'],['kg gà','kuře'],['vai bò','hovězí plec'],['tương cà ri đỏ','červená kari pasta'],['súp lơ trắng','květák'],['củ cải trắng','bílá ředkev'],['cải trắng','bílá ředkev'],['mực','kalamáry'],['ngao','slávky / vongole'],['ngô ngọt','sladká kukuřice'],['rong biển','mořská řasa'],['dưa chuột muối','kyselé okurky'],['cần tây lá nhỏ','řapíkatý celer'],['ô liu',''],['bánh đa',''],['bánh sâm panh','cukrářské piškoty'],['trứng bắc thảo',''],['lòng trắng','vejce'],['giấm gạo','rýžový ocet'],['giấm trắng','bílý ocet'],['thính',''],['hạt điều màu',''],['tương cà ri','kari pasta'],['tương ớt',''],['bột gạo','rýžová mouka'],['gạo nếp','lepkavá rýže'],['mì trứng','vaječné nudle'],['ớt khô','sušené chilli'],['ớt bột ngọt','sladká paprika'],['ớt bột','mleté chilli'],['củ cần tây','celer (bulva)'],['củ mùi tây','petržel (kořen)'],['cá cắt khoanh','kapr / losos'],['thịt bê','telecí řízek'],['mỡ hun khói','špek'],['thịt hun khói','slanina'],['giăm bông','šunka'],['nạm hoặc bắp bò','hovězí hruď / kližka'],['bắp hoặc gầu bò','hovězí kližka / hruď'],['bắp hoặc vai bò','hovězí kližka / plec'],['bắp bò','hovězí kližka'],['thăn lưng bò','hovězí roštěná'],['thăn bò','hovězí svíčková / roštěná'],['xương ống bò','hovězí morkové kosti'],['nước dùng bò','hovězí vývar'],['nước dùng gà','kuřecí vývar'],['nước dùng rau','zeleninový vývar'],['bò xay','mleté hovězí'],['thịt bò mềm','hovězí roštěná / rump steak'],['thịt bò','hovězí maso'],
 ['cốt lết','vepřová kotleta s kostí'],['sườn non','vepřová žebra'],['chân giò','vepřové koleno'],['xương heo','vepřové kosti'],['xương ống heo','vepřové kosti'],['nạc vai xay','mletá vepřová plec'],['thịt heo xay','mleté vepřové'],['thịt nạc xay','mleté libové vepřové'],['heo hoặc gà băm','mleté vepřové / kuřecí'],['heo băm','mleté vepřové'],['ba chỉ','vepřový bok'],['nạc vai','vepřová plec / krkovice'],['cổ heo','vepřová krkovice'],['thăn heo','vepřová kýta / pečeně'],['thăn hoặc','vepřová pečeně / plec'],['thịt heo','vepřové maso'],['mỡ heo','sádlo'],
 ['đùi gà rút xương','kuřecí stehenní řízky'],['đùi gà góc tư','kuřecí čtvrtky'],['đùi gà','kuřecí stehna'],['ức hoặc đùi gà','kuřecí prsa / stehna'],['ức gà','kuřecí prsa'],['con gà','celé kuře'],['gà chặt','kuřecí díly'],['trứng','vejce'],['cá hồi','losos'],['cá vược','mořský vlk / pražma'],['cá trắng','filé z tresky / tilápie'],['cá cắt khoanh','kapr / losos'],['tôm khô','sušené krevety'],['mắm tôm',''],['bóc vỏ','loupané krevety'],['tôm','krevety'],
 ['đậu phụ non','jemné (silken) tofu'],['đậu phụ','tofu natural'],['bông cải non','brokolice baby'],['súp lơ xanh','brokolice'],['bắp cải hoặc cải thảo','zelí / pekingské zelí'],['dưa bắp cải','kysané zelí'],['bắp cải','bílé zelí'],['cải thảo','pekingské zelí'],['cải thìa','pak choi'],['bó xôi','špenát'],['đậu que','zelené fazolky'],['đậu trắng','bílé fazole'],['đậu hà lan','hrášek'],['su hào','kedlubna'],['cà rốt','mrkev'],['khoai tây','brambory'],['cà chua cô đặc','rajčatový protlak'],['cà chua nghiền','drcená rajčata'],['cà chua bi','cherry rajčata'],['tương cà','kečup'],['cà chua','rajčata'],['cà tím','lilek'],['bí ngòi','cuketa'],['bí đỏ','dýně hokkaido'],['dưa chuột','okurka'],['xà lách','hlávkový salát'],['ớt chuông','paprika'],['ớt bột ngọt','sladká paprika'],['nấm mỡ','žampiony'],['nấm hương tươi','houby shiitake'],['nấm porcini','sušené hřiby'],['nấm rừng','sušené houby'],['nấm hương','sušené shiitake'],['nấm tươi','žampiony / hlíva'],['tỏi tây','pórek'],['cần tây','řapíkatý celer'],['củ cần','celer'],['hành tây','cibule'],['hành tím','červená cibule'],['hành hoa','jarní cibulka'],['hành khô','šalotka'],['tỏi','česnek'],['gừng','zázvor'],['thì là ba tư','kmín'],['thì là','kopr'],['hẹ tây','pažitka'],['chanh vàng','citron'],['chanh thái',''],['cốt chanh','limetka'],['quả chanh','limetka'],['dứa','ananas'],['xoài','mango'],['giá','mungo klíčky'],
@@ -78,9 +78,9 @@ const czech=l=>{const s=l.replace(/\(.*?\)/g,'').split(', ')[0].toLowerCase();fo
 const W=a=>new RegExp('(^| )('+a+')( |$)','i');
 const FRESH=W('gừng|sả|tỏi|hành|chanh|ớt chuông|ớt hiểm|ớt đỏ|cà chua|húng quế ý|húng quế thái|mùi|mùi tây|cần tây');
 const FNOT=/^(hạt|cà chua (cô đặc|nghiền|san)|tương|hành phi|nước cốt me|muối|bột|giấm)/i;
-const SPICE=W('nước mắm|mắm tôm|mắm ruốc|xì dầu|dầu|muối|đường|tiêu|giấm|bột năng|bột mì|bột nghệ|nước hàng|ớt bột|ớt khô|mật ong|rượu|hoa hồi|quế|thảo quả|đinh hương|hạt mùi|ngũ vị|hoa tiêu|hạt điều màu|vừng|tương|đậu xị|doubanjiang|thính|nam prik pao|nước me|nước cốt me|men|paprika|nghệ tây|koření|đậu khấu|nguyệt quế|mù tạt|kinh giới khô|sốt vừng|cải muối|nụ bạch hoa|kmín|thì là ba tư');
-const DRY=W('bún|bánh|miến|gạo|mì|nước cốt dừa|nước dừa|lạc|hạt điều|me|nước dùng|quẩy|mộc nhĩ|khô|cơm|tôm khô|bơ|sữa|kem|phô mai|pecorino|parmigiano|mozzarella|spaghetti|tagliatelle|vỏ sủi cảo|vỏ hoành thánh|vang|cà chua cô đặc|cà chua nghiền|cà chua san|knedlík|dưa bắp cải|đậu trắng|mứt|đường bột|hành phi|củ cải muối|măng');
-const MEAT=W('thịt|sườn|xương|bò|gà|heo|ba chỉ|nạc vai|chân giò|cá|tôm|cua|trứng|xá xíu|đậu phụ|guanciale|pancetta|mỡ hun khói|thăn');
+const SPICE=W('nước mắm|mắm tôm|mắm ruốc|xì dầu|dầu|muối|đường|tiêu|giấm|bột năng|bột mì|bột nghệ|nước hàng|ớt bột|ớt khô|mật ong|rượu|hoa hồi|quế|thảo quả|đinh hương|hạt mùi|ngũ vị|hoa tiêu|hạt điều màu|vừng|tương|đậu xị|doubanjiang|thính|nam prik pao|nước me|nước cốt me|men|paprika|nghệ tây|koření|đậu khấu|nguyệt quế|mù tạt|kinh giới khô|sốt vừng|cải muối|nụ bạch hoa|kmín|thì là ba tư|bột cà ri|oregano|nhục đậu khấu|sốt worcestershire|bột ca cao');
+const DRY=W('bún|bánh|miến|gạo|mì|nước cốt dừa|nước dừa|lạc|hạt điều|me|nước dùng|quẩy|mộc nhĩ|khô|cơm|tôm khô|bơ|sữa|kem|phô mai|pecorino|parmigiano|mozzarella|spaghetti|tagliatelle|vỏ sủi cảo|vỏ hoành thánh|vang|cà chua cô đặc|cà chua nghiền|cà chua san|knedlík|dưa bắp cải|đậu trắng|mứt|đường bột|mascarpone|mayonnaise|feta|eidam|bucatini|lasagne|savoiardi|vụn bánh|rong biển|ngô ngọt|cà phê|hủ tiếu|hành phi|củ cải muối|măng');
+const MEAT=W('thịt|mực|ngao|giò sống|lòng trắng|cánh gà|sườn|xương|bò|gà|heo|ba chỉ|nạc vai|chân giò|cá|tôm|cua|trứng|xá xíu|đậu phụ|guanciale|pancetta|mỡ hun khói|thăn');
 const SKIP=/^(nước|nước (ấm|lạnh|nóng|luộc thịt)|nước cho .*)$/i;
 const PREP=/^(thái|cắt|chặt|băm|đập|đã|tùy|ăn|còn|nếu|đ[ểe]) ?/;
 const base=l=>l.replace(/ (băm|thái|đập|nguyên|cắt|chặt|rang giã|bào|dày|giã|ngâm nở|để nguyên|đã|40 g|chần|tách)( .*)?$/,'').replace(/(?<!sợi|bản|đậu trắng) (to|nhỏ|chín)$/,'').trim();
