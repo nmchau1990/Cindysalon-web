@@ -556,7 +556,14 @@
      "n": "Egypt Telegraph",
      "u": "https://www.egypttelegraph.com/news/307700"
     }
-   ]
+   ],
+   "live": {
+    "score": "0-0",
+    "min": "phút 35",
+    "at": "19:54",
+    "state": "live",
+    "now": "bad"
+   }
   }
  ],
  "mid": [
