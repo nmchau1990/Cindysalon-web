@@ -53,6 +53,14 @@ details[open] .more .o,details:not([open]) .more .x{display:none}
 .bs{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:15px;margin-top:7px}.bs b{white-space:nowrap}
 .hit{animation:hit 6s}@keyframes hit{0%,60%{background:var(--accbg)}}@media(prefers-reduced-motion:reduce){.hit{animation:none;background:var(--accbg)}}
 [data-pk]{scroll-margin-top:12px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 4px}.tabs a,.flt button{display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:11px;font-weight:700;text-decoration:none;background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.tabs a[aria-current],.flt button[aria-pressed=true]{background:#0f6b42;color:#fff;border-color:#0f6b42}
+.flt{display:flex;gap:8px;margin:12px 0}.flt button{flex:1;padding:8px 4px}
+.dh{padding:12px 16px;background:#46524b;color:#fff;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.sub{padding:12px 16px 0;font-size:14px;font-weight:700;color:var(--mut)}
+.hr{border-top:1px solid var(--line)}.sub+.hr{border-top:0}.hr>summary,.hr.t{padding:11px 16px}.hr summary{cursor:pointer;list-style:none}.hr summary::-webkit-details-marker{display:none}
+.ht{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.ht>:last-child{flex:none}
+.hd{padding:0 16px 14px;font-size:15px}.hd h3{margin:12px 0 2px}.hd p{margin:0;overflow-wrap:anywhere}
 .out{margin-top:6px;padding-left:10px;border-left:3px solid var(--loss)}
 .ok{color:var(--win);font-weight:600}.no{color:var(--loss);font-weight:600}.na{color:var(--mut);font-weight:600}
 a{color:var(--acc)}.src a{display:inline-block;padding:6px 14px 6px 0}
@@ -89,11 +97,14 @@ footer{margin-top:28px;border-top:1px solid var(--line);padding-top:14px}
 <div id="ban"></div>
 </header>
 <main>
+<nav class="tabs" aria-label="Mục"><a href="#homnay" id="tT">Hôm nay</a><a href="#lichsu" id="tH">Lịch sử</a></nav>
+<div id="vT">
 <section id="board" aria-label="Theo dõi trực tiếp"></section>
 <section id="picks" aria-label="Kèo hôm nay"></section>
 <div id="midw" hidden><h2>Kèo 1.70-2.20</h2><p class="mut">Kèo giá hợp lý, có phong độ và đối đầu ủng hộ, không đánh ngược. Dễ trượt hơn kèo ở trên: thử 10 năm bóng đá, giá này trúng khoảng một nửa.</p><section id="mid" aria-label="Kèo 1.70-2.20"></section></div>
 <h2>Vé ghép gợi ý</h2><section id="tix"></section>
-<h2>Lịch sử trúng/trượt</h2><section id="his"></section>
+</div>
+<div id="vH" hidden><section id="his"></section></div>
 <footer class="mut">
 <p>Xác suất = (1/tỷ lệ) chia tổng (1/tỷ lệ) các cửa cùng kèo trên Fortuna. Xác suất vé = nhân các kèo với nhau.</p>
 <p>Mỗi ngày lấy 5-10 kèo, tỷ lệ từ 1.49, ưu tiên kèo có phong độ Đạt rồi tới xác suất cao. Hạng A: xác suất từ 62%, phong độ Đạt và ít nhất 4/6 tiêu chí. B: từ 58%, phong độ Đạt. C: từ 55%, hoặc phong độ chưa Đạt. D: dưới 55%. Hạng C, D chỉ lấy khi chưa đủ 5 kèo. Mỗi tiêu chí đạt khi từ 70%.</p>
@@ -144,14 +155,27 @@ function tixHTML(){
 const profit=r=>r.result==='win'?((r.paid||r.odds)-1)*100:r.result==='loss'?-100:0;
 function stat(name,a){const w=a.filter(x=>x.result==='win').length,l=a.filter(x=>x.result==='loss').length,m=a.reduce((s,x)=>s+profit(x),0);
  return `<tr><td>${name}</td><td>${w}</td><td>${l}</td><td>${w+l?num(w/(w+l)*100)+'%':'–'}</td><td class="${m>0?'ok':m<0?'no':''}">${w+l?sg(m):'–'}</td></tr>`}
+let hf='all';
+const rtag=x=>{const [c,t]=RES[x.result]||RES.pending;return `<b class="tg ${c}">${t}</b>`};
+function hrow(p){
+ const T=[['Vắng mặt',p.out],['Đối đầu',p.h2h],['Phong độ, sân nhà/khách',p.form],['Bàn thắng/điểm số',p.goals],['Lực lượng, động lực, ngày nghỉ',p.squad],['Rủi ro',p.risk]].filter(x=>x[1]),m=profit(p),pr=p.market?' · xác suất '+pct(prob(p)):'';
+ const top=`<div class="ht"><div>${esc(p.match)}${p.score?` <b style="white-space:nowrap">${esc(p.score)}</b>`:''}<br><b>${esc(p.selection)}</b><br><span class="mut">${esc([p.time,p.sport||'Bóng đá',gn(p.grade)].filter(Boolean).join(' · '))}<br>Tỷ lệ ${Number(p.odds).toFixed(2)}${pr}</span></div>${rtag(p)}</div>`;
+ return p.reason||T.length?`<details class="hr"><summary>${top}<div class="more"><span class="o">Xem lại phân tích ▾</span><span class="x">Thu gọn ▴</span></div></summary><div class="hd">${p.reason?`<h3>Lý do chọn</h3><p>${esc(p.reason)}</p>`:''}${T.map(([a,b])=>`<h3>${a}</h3><p>${esc(b)}</p>`).join('')}${p.checks?`<h3>Tiêu chí đạt</h3><p>${Object.values(p.checks).filter(x=>x==='ok').length}/6</p>`:''}</div></details>`:`<div class="hr t">${top}</div>`}
+function dayHTML(d){
+ const ok=x=>hf==='all'||x.result===hf,by=Object.fromEntries(d.picks.map(p=>[p.id,p])),A=d.picks.filter(p=>p.grade!=='M'&&ok(p)),M=d.picks.filter(p=>p.grade==='M'&&ok(p)),T=(d.tickets||[]).filter(ok);
+ if(!A.length&&!M.length&&!T.length)return '';
+ const c=k=>d.picks.filter(p=>p.result===k).length,cs=[['win','trúng'],['loss','trượt'],['void','hoàn tiền'],['pending','chờ']].filter(x=>c(x[0])).map(x=>c(x[0])+' '+x[1]).join(', ');
+ return `<div class="card"><div class="dh"><b>Ngày ${vd(d.date)}</b><span>${cs}</span></div>${A.length?'<div class="sub">Kèo chính</div>'+A.map(hrow).join(''):''}${M.length?'<div class="sub">Kèo 1.70-2.20</div>'+M.map(hrow).join(''):''}${T.length?'<div class="sub">Vé ghép</div>'+T.map(t=>`<div class="hr t"><div class="ht"><div><b>Vé ${t.n} kèo</b> · tỷ lệ ${Number(t.paid||t.odds).toFixed(2)}<br><span class="mut">${(t.ids||[]).map(i=>by[i]?esc(by[i].match):'').filter(Boolean).join('<br>')}</span></div>${rtag(t)}</div></div>`).join(''):''}</div>`}
+function days(){const H=[...D.history].sort((a,b)=>b.date.localeCompare(a.date)),h=H.map(dayHTML).join('');$('days').innerHTML=h||`<div class="card pad">${H.length?'Chưa có kèo nào thuộc mục này.':'Chưa có ngày nào được chấm.'}</div>`}
+function tab(){const h=location.hash==='#lichsu';$('vT').hidden=h;$('vH').hidden=!h;$(h?'tH':'tT').setAttribute('aria-current','page');$(h?'tT':'tH').removeAttribute('aria-current');document.querySelector('h1').textContent=h?'Lịch sử kèo':'Kèo hôm nay'}
 function hisHTML(){
  const H=[...D.history].sort((a,b)=>b.date.localeCompare(a.date)),P=H.flatMap(d=>d.picks),T=H.flatMap(d=>d.tickets||[]);
  const head='<tr><th>Loại</th><th>Trúng</th><th>Trượt</th><th>Tỷ lệ trúng</th><th>Lãi/lỗ</th></tr>';
- return `<div class="card"><table>${head}${['A','B','C','D'].map(g=>stat('Kèo hạng '+g,P.filter(p=>p.grade===g))).join('')}${stat('Kèo 1.70-2.20',P.filter(p=>p.grade==='M'))}${stat('Tất cả kèo',P)}</table></div>
+ return `<div class="flt" role="group" aria-label="Lọc kết quả">${[['all','Tất cả'],['win','Trúng'],['loss','Trượt']].map(([k,t])=>`<button type="button" data-f="${k}" aria-pressed="${k===hf}">${t}</button>`).join('')}</div><div id="days"></div><h2>Thống kê từ đầu</h2><div class="card"><table>${head}${['A','B','C','D'].map(g=>stat('Kèo hạng '+g,P.filter(p=>p.grade===g))).join('')}${stat('Kèo 1.70-2.20',P.filter(p=>p.grade==='M'))}${stat('Tất cả kèo',P)}</table></div>
  ${P.length?`<div class="card"><table>${head}${[...new Set(P.map(p=>p.sport||'Bóng đá'))].map(s=>stat(esc(s),P.filter(p=>(p.sport||'Bóng đá')===s))).join('')}</table></div>`:''}
  <div class="card"><table>${head}${stat('Vé 2 kèo',T.filter(t=>t.n===2))}${stat('Vé 3 kèo',T.filter(t=>t.n===3))}${stat('Vé 4-5 kèo',T.filter(t=>t.n>=4))}</table></div>
  <p class="mut">Lãi/lỗ tính nếu cược đều 100 Kč mỗi kèo, mỗi vé. Kèo trượt được giữ nguyên.</p>`+
- (H.length?H.map(d=>`<details class="card"><summary class="pad"><b>${vd(d.date)}</b> <span class="mut">· ${d.picks.length} kèo · trúng ${d.picks.filter(p=>p.result==='win').length}, trượt ${d.picks.filter(p=>p.result==='loss').length}${d.picks.some(p=>p.result==='pending')?', còn chờ '+d.picks.filter(p=>p.result==='pending').length:''}</span></summary>${d.picks.map(p=>`<div class="h">${esc(p.match)}${p.score?' <b>'+esc(p.score)+'</b>':''}<br>${esc(p.selection)} · ${Number(p.odds).toFixed(2)} · ${esc(p.sport||'Bóng đá')} · ${esc(gn(p.grade).toLowerCase())} · <span class="${RES[p.result][0]}">${RES[p.result][1]}</span></div>`).join('')}${(d.tickets||[]).map(t=>`<div class="h">Vé ${t.n} kèo · ${Number(t.odds).toFixed(2)} · <span class="${RES[t.result][0]}">${RES[t.result][1]}</span></div>`).join('')}</details>`).join(''):'<p class="mut">Chưa có ngày nào được chấm. Kết quả hôm nay sẽ có vào sáng mai.</p>')}
+''}
 const save=()=>{try{sessionStorage.bongda=JSON.stringify({d:D.date,ids:[...chosen],opened:[...opened]})}catch(e){}};
 addEventListener('pageshow',e=>{if(e.persisted&&D)goBtn()});
 const picked=()=>all().filter(p=>chosen.has(p.id)&&p.bet&&/^https:\/\/www\.ifortuna\.cz\/sazeni\//.test(p.bet.u));
@@ -236,12 +260,13 @@ setInterval(()=>{if(document.hidden||!D)return;fetch('data.json?t='+Date.now(),{
 fetch('data.json?t='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
  D=d;const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Prague',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
  $('upd').textContent=`Ngày ${vd(d.date)} · Cập nhật ${d.updated} (giờ Praha)`;
- let b='';if(d.status!=='ok'||d.date!==today)b+=`<div class="box"><b>Chưa cập nhật.</b> Đang hiện kèo ngày ${vd(d.date)}. ${esc(d.message||'')}</div>`;
+ let b='';const pv=d.status==='ok'&&prg().m<570&&Date.parse(today)-Date.parse(d.date)===864e5;if(pv)b+=`<div class="box">Kèo hôm nay có vào khoảng 9:00. Dưới đây là kèo hôm qua.</div>`;else if(d.status!=='ok'||d.date!==today)b+=`<div class="box"><b>Chưa cập nhật.</b> Đang hiện kèo ngày ${vd(d.date)}. ${esc(d.message||'')}</div>`;
  if(d.note)b+=`<div class="box">${esc(d.note)}</div>`;$('ban').innerHTML=b;
  const r={A:0,B:1,C:2,D:3};d.picks.sort((x,y)=>r[x.grade]-r[y.grade]||prob(y)-prob(x));
  $('picks').innerHTML=d.picks.length?d.picks.map(pickHTML).join('')+'<p class="mut">Tick các kèo để tự ghép vé.</p>':'<div class="card pad">Hôm nay không có kèo nào đạt chuẩn.</div>';
  if(d.mid&&d.mid.length){$('mid').innerHTML=d.mid.sort((x,y)=>prob(y)-prob(x)).map(pickHTML).join('');$('midw').hidden=false}
- $('tix').innerHTML=tixHTML();$('his').innerHTML=hisHTML();draw();poll();
+ $('tix').innerHTML=tixHTML();$('his').innerHTML=hisHTML();days();if(!new URLSearchParams(location.search).get('go')){tab();addEventListener('hashchange',()=>{tab();scrollTo(0,0)})}draw();poll();
+ $('his').addEventListener('click',e=>{const f=e.target.dataset.f;if(!f)return;hf=f;document.querySelectorAll('[data-f]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===f));days()});
  $('board').addEventListener('click',e=>{const a=e.target.closest('[data-to]');if(!a)return;e.preventDefault();const x=[...document.querySelectorAll('[data-pk]')].find(x=>x.dataset.pk===a.dataset.to);if(x)x.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
  for(const s of ['picks','mid'])$(s).addEventListener('change',e=>{const i=e.target.dataset.id;if(!i)return;if(e.target.checked){const m=all().find(p=>p.id===i).match;all().filter(p=>p.match===m&&p.id!==i&&chosen.has(p.id)).forEach(p=>{chosen.delete(p.id);opened.delete(p.id);document.querySelectorAll('[data-id]').forEach(x=>{if(x.dataset.id===p.id)x.checked=false})});chosen.add(i)}else{chosen.delete(i);opened.delete(i)}slip();goBtn()});
  try{const s=JSON.parse(sessionStorage.bongda||'null');if(s&&s.d===d.date){document.querySelectorAll('[data-id]').forEach(x=>{if(s.ids.includes(x.dataset.id)){x.checked=true;chosen.add(x.dataset.id)}});opened=new Set((s.opened||[]).filter(i=>chosen.has(i)));slip();goBtn()}}catch(e){}

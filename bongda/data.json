@@ -126,7 +126,12 @@
     "t": "over",
     "line": 2.5
    },
-   "live": {"score": "1-2", "at": "22:59", "state": "end", "result": "win"}
+   "live": {
+    "score": "1-2",
+    "at": "22:59",
+    "state": "end",
+    "result": "win"
+   }
   },
   {
    "id": "abuqair-degla",
@@ -544,5 +549,291 @@
   }
  ],
  "ticketNote": "",
- "history": []
+ "history": [
+  {
+   "date": "2026-12-22",
+   "picks": [
+    {
+     "id": "besiktas-fenerbahce-25",
+     "time": "18:00",
+     "sport": "Bóng rổ",
+     "league": "EuroLeague, vòng 19",
+     "match": "Beşiktaş – Fenerbahçe",
+     "selection": "Fenerbahçe chấp -2.5 (gồm hiệp phụ)",
+     "grade": "A",
+     "market": [
+      1.51,
+      2.6
+     ],
+     "reason": "Fenerbahçe thắng 8 trận liền, Beşiktaş thua 6 trận EuroLeague liền; chỉ cần thắng cách 3 điểm.",
+     "out": "Beşiktaş mất Walker (trung bình 14,3 điểm), Ugurlu, Birsen, Gabriel. Fenerbahçe mất Melli, Key.",
+     "checks": {
+      "h2h": "no",
+      "form": "ok",
+      "venue": "na",
+      "goals": "ok",
+      "squad": "ok",
+      "motive": "ok"
+     },
+     "h2h": "5 lần gặp gần nhất Fenerbahçe thắng 4: 93-68, 82-71, 77-75, 72-59, và thua 88-92 ngày 22.11.2026. 3 trong 5 trận thắng cách từ 3 điểm (60%, chưa tới 70%).",
+     "form": "Fenerbahçe 13-5, 5 trận EuroLeague gần nhất đều thắng cách từ 6 điểm: 75-65, 86-79, 95-85, 83-77, 98-85. Beşiktaş 6-12, vừa thua 73-113 và 77-84.",
+     "goals": "Fenerbahçe ghi 85,2, để thủng 78,6 điểm mỗi trận. Beşiktaş ghi 84,6.",
+     "squad": "Beşiktaş thiếu Walker (trung bình 14,3 điểm), Ugurlu, Birsen, Gabriel. Fenerbahçe thiếu Melli và Key.",
+     "risk": "Trận derby Istanbul. Lần gặp gần nhất Beşiktaş thắng. Fenerbahçe thắng cách 1-2 điểm là trượt.",
+     "odds": 1.51,
+     "result": "win",
+     "score": "71-90"
+    },
+    {
+     "id": "inter-lazio",
+     "time": "21:00",
+     "sport": "Bóng đá",
+     "league": "Siêu cúp Ý",
+     "match": "Inter – Lazio",
+     "selection": "Tài 2.5 bàn",
+     "grade": "A",
+     "market": [
+      1.52,
+      2.55
+     ],
+     "reason": "10 trong 12 trận gần nhất của hai đội có trên 2.5 bàn.",
+     "out": "Lazio mất 2 trung vệ Šutalo và Doekhi (chấn thương). Inter mất Carlos Augusto, không ai bị treo giò.",
+     "checks": {
+      "h2h": "na",
+      "form": "ok",
+      "venue": "na",
+      "goals": "ok",
+      "squad": "ok",
+      "motive": "ok"
+     },
+     "h2h": "6 trận gần nhất: Inter thắng 5, hòa 1, tổng tỷ số 17-2 (3,2 bàn/trận). Lazio thắng Inter lần cuối tháng 8.2022. Nguồn không ghi tỷ số từng trận nên chấm Thiếu dữ liệu.",
+     "form": "Inter 6 trận: thắng Genoa 4-0 và 1-0, hòa Frosinone 4-4, thua Dortmund 1-2, hòa Torino 3-3, thắng Lecce 5-1. Lazio 6 trận: hòa Napoli 1-1, thắng Lecce 3-0, thắng Torino 2-1, hòa Atalanta 2-2, thắng Roma 2-1, thắng Frosinone 6-2. Lazio bất bại ở Serie A; ngoài Rome thắng 7, hòa 1. Nguồn không tách sân cho 12 trận này.",
+     "goals": "Trên 2.5 bàn: Inter 5/6, Lazio 5/6. Trung bình 4,7 bàn/trận (Inter) và 3,8 (Lazio). Hai đội cùng ghi bàn: Inter 4/6, Lazio 5/6. Inter ghi trung bình 3 bàn/trận ở Serie A.",
+     "squad": "Inter chỉ thiếu Carlos Augusto; Calhanoglu, Zielinski, Diouf trở lại. Lazio thiếu trung vệ Šutalo và Doekhi, chưa chắc có Dele-Bashiru và Pedraza. Inter không có ai bị treo giò, Lazio không thấy báo ai. Hàng thủ Lazio yếu đi, có lợi cho kèo tài. Cả hai nghỉ 3 ngày. Trận tranh cúp.",
+     "risk": "Chung kết hay đá chặt. Kèo thường chỉ tính 90 phút, không tính hiệp phụ.",
+     "odds": 1.52,
+     "result": "win",
+     "score": "1-2"
+    },
+    {
+     "id": "abuqair-degla",
+     "time": "16:00",
+     "sport": "Bóng đá",
+     "league": "VĐQG Ai Cập",
+     "match": "Abo Qair Semad – Wadi Degla",
+     "selection": "Xỉu 2.5 bàn",
+     "grade": "A",
+     "market": [
+      1.49,
+      2.45
+     ],
+     "reason": "9 trong 10 trận gần nhất của hai đội có dưới 2.5 bàn.",
+     "out": "",
+     "checks": {
+      "h2h": "no",
+      "form": "ok",
+      "venue": "ok",
+      "goals": "ok",
+      "squad": "na",
+      "motive": "ok"
+     },
+     "h2h": "3 trận, đều ở giải hạng Nhì: 15.02.25 Degla 3-1 Abo Qair; 20.10.24 Abo Qair 1-2 Degla; 17.10.23 Abo Qair 1-1 Degla. Degla thắng 2, hòa 1. Chỉ 1/3 trận dưới 2.5 bàn.",
+     "form": "Abo Qair: hòa El Gouna 1-1 (khách), thắng Smouha 1-0 (nhà), thắng Petrojet 2-0 (khách), hòa Masr 0-0 (khách), thua Ceramica 2-3 (khách). Degla hòa cả 5 trận: 1-1 Ceramica (nhà), 1-1 El Geish (khách), 1-1 Masr (khách), 1-1 Al Ittihad (nhà), 0-0 Kahraba Ismailia (nhà).",
+     "goals": "Dưới 2.5 bàn: Abo Qair 4/5, Degla 5/5. Hai đội cùng ghi bàn: Abo Qair 2/5, Degla 4/5. Cả giải sau 11 vòng: Abo Qair ghi 5, thủng 13; Degla ghi 11, thủng 13.",
+     "squad": "Wadi Degla không có ai chấn thương, nhưng HLV bỏ 5 cầu thủ vì lý do chuyên môn. Không tìm được tin vắng mặt của Abo Qair. Cả hai đều cần điểm: Degla hạng 14 (10 điểm), Abo Qair hạng 17 (9 điểm). Nghỉ 6 ngày.",
+     "risk": "Cả ba lần đối đầu hai đội đều cùng ghi bàn, hai lần có từ 3 bàn. Chưa biết đội hình. Số trận theo sân còn ít.",
+     "odds": 1.49,
+     "result": "win",
+     "score": "0-0"
+    },
+    {
+     "id": "bayern-olympiacos-35",
+     "time": "20:00",
+     "sport": "Bóng rổ",
+     "league": "EuroLeague, vòng 19",
+     "match": "Bayern Munich – Olympiacos",
+     "selection": "Olympiacos chấp -3.5 (gồm hiệp phụ)",
+     "grade": "B",
+     "market": [
+      1.54,
+      2.5
+     ],
+     "reason": "Đội đầu bảng thắng 4 trong 5 trận gần nhất, Bayern thua 4 trong 5; cần thắng cách từ 4 điểm.",
+     "out": "Olympiacos mất Papanikolaou, Dorsey (bị CLB treo giò), Montero. Bayern mất Beauchamp; Washington, Hollatz chưa chắc.",
+     "checks": {
+      "h2h": "na",
+      "form": "ok",
+      "venue": "na",
+      "goals": "ok",
+      "squad": "no",
+      "motive": "ok"
+     },
+     "h2h": "Olympiacos thắng 4 trong 5 lần gặp gần nhất. Nguồn không ghi tỷ số nên chưa tính được cách biệt.",
+     "form": "Olympiacos 14-4, sân khách 7-2. 5 trận gần nhất: 104-79, 97-81, 76-83, 71-64, 80-71; 4 trong 5 trận thắng cách từ 7 điểm. Bayern 5-13, thua 4 trong 5 trận gần nhất.",
+     "goals": "Olympiacos ghi 88,3, để thủng 79,8 điểm mỗi trận.",
+     "squad": "Olympiacos thiếu Papanikolaou, Dorsey, Montero. Bayern thiếu Beauchamp; Washington và Hollatz nghỉ trận cuối tuần. Olympiacos chỉ hơn hai đội sau một trận thắng.",
+     "risk": "Olympiacos thiếu 3 người. Thắng cách 1-3 điểm là trượt. Bayern từng thắng Real Madrid 100-99 trên sân khách mùa này.",
+     "odds": 1.54,
+     "result": "win",
+     "score": "71-94"
+    },
+    {
+     "id": "sporting-estoril",
+     "time": "21:45",
+     "sport": "Bóng đá",
+     "league": "VĐQG Bồ Đào Nha",
+     "match": "Sporting CP – Estoril",
+     "selection": "Sporting chấp -1.5",
+     "grade": "B",
+     "market": [
+      1.54,
+      2.43
+     ],
+     "reason": "Sporting thắng cả 6 lần đối đầu gần nhất, nhưng chỉ 4 lần cách từ 2 bàn.",
+     "out": "Sporting mất Maxi Araújo (treo giò, đủ 5 thẻ vàng). Suárez đang có 4 thẻ vàng, có thể được cho nghỉ.",
+     "checks": {
+      "h2h": "no",
+      "form": "ok",
+      "venue": "ok",
+      "goals": "no",
+      "squad": "no",
+      "motive": "ok"
+     },
+     "h2h": "27.02.26 Sporting 3-0; 27.09.25 Estoril 0-1; 03.03.25 Sporting 3-1; 27.09.24 Estoril 0-3; 11.05.24 Estoril 0-1; 05.01.24 Sporting 5-1. Sporting thắng 6/6, trong đó 4 trận cách từ 2 bàn. Cả 3 trận trên sân Sporting đều cách từ 2 bàn. Tỷ lệ 4/6 (67%), dưới ngưỡng 70%.",
+     "form": "Sporting: thắng Gil Vicente 4-0 (khách), thắng Marítimo 3-2 (nhà), thua Porto 0-2 (khách), thắng Moreirense 1-0 (nhà), thắng Casa Pia 2-0 (khách). Estoril: thắng Santa Clara 2-0 (nhà), thua Gil Vicente 1-4 (khách), thua Porto 0-4 (khách), thua Moreirense 1-3 (nhà), thua Viseu 1-2 (khách).",
+     "goals": "5 trận: Sporting ghi 2,0, thủng 0,8 bàn/trận; Estoril ghi 1,0, thủng 2,6. Cách biệt ước tính 1,4 bàn, hơi thấp hơn mức chấp 1.5 nên chấm Không đạt. 10 trận gần nhất trên 2.5 bàn: Sporting 5/10, Estoril 6/10.",
+     "squad": "Sporting thiếu Maxi Araújo vì đủ 5 thẻ vàng, không có ca chấn thương nào khác. Tiền đạo Suárez có 4 thẻ vàng, thêm 1 thẻ là nghỉ trận gặp Benfica 29.12; HLV nói vẫn cho đá, nhưng vài báo đoán Ioannidis thay. Estoril không báo ca vắng quan trọng.",
+     "risk": "Hai trận sân nhà gần nhất Sporting chỉ thắng cách 1 bàn. Phải thắng từ 2 bàn mới trúng.",
+     "odds": 1.54,
+     "result": "win",
+     "score": "3-1"
+    },
+    {
+     "id": "sporting-estoril-2",
+     "time": "21:45",
+     "sport": "Bóng đá",
+     "league": "VĐQG Bồ Đào Nha",
+     "match": "Sporting CP – Estoril",
+     "selection": "Sporting chấp -2 (thắng cách đúng 2 bàn: hoàn tiền)",
+     "grade": "M",
+     "market": [
+      1.83,
+      1.94
+     ],
+     "reason": "Sporting thắng cả 6 lần đối đầu gần nhất và 4 trong 5 trận mới đây, Estoril thua 4 trong 5.",
+     "out": "Sporting mất Maxi Araújo (treo giò, đủ 5 thẻ vàng). Suárez đang có 4 thẻ vàng, có thể được cho nghỉ.",
+     "checks": {
+      "h2h": "no",
+      "form": "ok",
+      "venue": "ok",
+      "goals": "no",
+      "squad": "no",
+      "motive": "ok"
+     },
+     "h2h": "27.02.26 Sporting 3-0; 27.09.25 Estoril 0-1; 03.03.25 Sporting 3-1; 27.09.24 Estoril 0-3; 11.05.24 Estoril 0-1; 05.01.24 Sporting 5-1. Sporting thắng 6/6, trong đó 4 trận cách từ 2 bàn. Cả 3 trận trên sân Sporting đều cách từ 2 bàn. Tỷ lệ 4/6 (67%), dưới ngưỡng 70%.",
+     "form": "Sporting: thắng Gil Vicente 4-0 (khách), thắng Marítimo 3-2 (nhà), thua Porto 0-2 (khách), thắng Moreirense 1-0 (nhà), thắng Casa Pia 2-0 (khách). Estoril: thắng Santa Clara 2-0 (nhà), thua Gil Vicente 1-4 (khách), thua Porto 0-4 (khách), thua Moreirense 1-3 (nhà), thua Viseu 1-2 (khách).",
+     "goals": "5 trận: Sporting ghi 2,0, thủng 0,8 bàn/trận; Estoril ghi 1,0, thủng 2,6. Cách biệt ước tính 1,4 bàn, hơi thấp hơn mức chấp 1.5 nên chấm Không đạt. 10 trận gần nhất trên 2.5 bàn: Sporting 5/10, Estoril 6/10.",
+     "squad": "Sporting thiếu Maxi Araújo vì đủ 5 thẻ vàng, không có ca chấn thương nào khác. Tiền đạo Suárez có 4 thẻ vàng, thêm 1 thẻ là nghỉ trận gặp Benfica 29.12; HLV nói vẫn cho đá, nhưng vài báo đoán Ioannidis thay. Estoril không báo ca vắng quan trọng.",
+     "risk": "Hai trận sân nhà gần nhất Sporting chỉ thắng cách 1 bàn. Phải thắng từ 3 bàn mới ăn, cách 2 bàn thì hoàn tiền.",
+     "odds": 1.83,
+     "result": "void",
+     "score": "3-1"
+    },
+    {
+     "id": "bayern-olympiacos",
+     "time": "20:00",
+     "sport": "Bóng rổ",
+     "league": "EuroLeague, vòng 19",
+     "match": "Bayern Munich – Olympiacos",
+     "selection": "Olympiacos chấp -6.5 (gồm hiệp phụ)",
+     "grade": "M",
+     "market": [
+      1.9,
+      1.91
+     ],
+     "reason": "Đội đầu bảng gặp đội 5 thắng 13 thua, nhưng phải thắng cách từ 7 điểm.",
+     "out": "Olympiacos mất Papanikolaou, Dorsey (bị CLB treo giò), Montero. Bayern mất Beauchamp; Washington, Hollatz chưa chắc.",
+     "checks": {
+      "h2h": "na",
+      "form": "ok",
+      "venue": "na",
+      "goals": "ok",
+      "squad": "no",
+      "motive": "ok"
+     },
+     "h2h": "Olympiacos thắng 4 trong 5 lần gặp gần nhất. Nguồn không ghi tỷ số nên chưa tính được cách biệt.",
+     "form": "Olympiacos 14-4, sân khách 7-2. 5 trận gần nhất: 104-79, 97-81, 76-83, 71-64, 80-71; 4 trong 5 trận thắng cách từ 7 điểm. Bayern 5-13, thua 4 trong 5 trận gần nhất.",
+     "goals": "Olympiacos ghi 88,3, để thủng 79,8 điểm mỗi trận.",
+     "squad": "Olympiacos thiếu Papanikolaou, Dorsey, Montero. Bayern thiếu Beauchamp; Washington và Hollatz nghỉ trận cuối tuần. Olympiacos chỉ hơn hai đội sau một trận thắng.",
+     "risk": "Olympiacos thắng nhưng cách dưới 7 điểm thì kèo vẫn trượt. Bayern từng thắng Real Madrid 100-99 trên sân khách mùa này.",
+     "odds": 1.9,
+     "result": "win",
+     "score": "71-94"
+    },
+    {
+     "id": "besiktas-fenerbahce",
+     "time": "18:00",
+     "sport": "Bóng rổ",
+     "league": "EuroLeague, vòng 19",
+     "match": "Beşiktaş – Fenerbahçe",
+     "selection": "Fenerbahçe chấp -6.5 (gồm hiệp phụ)",
+     "grade": "M",
+     "market": [
+      1.97,
+      1.84
+     ],
+     "reason": "Fenerbahçe thắng 8 trận liền, Beşiktaş thua 6 trận EuroLeague liền.",
+     "out": "Beşiktaş mất Walker (trung bình 14,3 điểm), Ugurlu, Birsen, Gabriel. Fenerbahçe mất Melli, Key.",
+     "checks": {
+      "h2h": "no",
+      "form": "ok",
+      "venue": "na",
+      "goals": "no",
+      "squad": "ok",
+      "motive": "ok"
+     },
+     "h2h": "5 lần gặp gần nhất Fenerbahçe thắng 4: 93-68, 82-71, 77-75, 72-59, và thua 88-92 ngày 22.11.2026. 3 trong 5 trận thắng cách từ 7 điểm.",
+     "form": "Fenerbahçe 13-5, 5 trận EuroLeague gần nhất đều thắng: 75-65, 86-79, 95-85, 83-77, 98-85; 4 trong 5 trận cách từ 7 điểm. Beşiktaş 6-12, vừa thua 73-113 và 77-84.",
+     "goals": "Fenerbahçe ghi 85,2, để thủng 78,6 điểm mỗi trận. Beşiktaş ghi 84,6.",
+     "squad": "Beşiktaş thiếu Walker (trung bình 14,3 điểm), Ugurlu, Birsen, Gabriel. Fenerbahçe thiếu Melli và Key.",
+     "risk": "Trận derby Istanbul. Lần gặp gần nhất Beşiktaş thắng. Fenerbahçe thắng cách dưới 7 điểm là trượt.",
+     "odds": 1.97,
+     "result": "win",
+     "score": "71-90"
+    }
+   ],
+   "tickets": [
+    {
+     "n": 2,
+     "ids": [
+      "besiktas-fenerbahce-25",
+      "inter-lazio"
+     ],
+     "odds": 2.2952,
+     "result": "win"
+    },
+    {
+     "n": 3,
+     "ids": [
+      "besiktas-fenerbahce-25",
+      "inter-lazio",
+      "abuqair-degla"
+     ],
+     "odds": 3.4198,
+     "result": "win"
+    },
+    {
+     "n": 4,
+     "ids": [
+      "besiktas-fenerbahce-25",
+      "inter-lazio",
+      "abuqair-degla",
+      "bayern-olympiacos-35"
+     ],
+     "odds": 5.2666,
+     "result": "win"
+    }
+   ]
+  }
+ ]
 }
