@@ -1,0 +1,344 @@
+Úvod
+Live
+Sporty
+Tikety
+Casino
+Promo
+Menu
+Všechny sporty
+Navýšené kurzy
+Fotbal
+Hokej
+Tenis
+Basketbal
+Vše
+LIVE
+DNES
+DO 1 H
+DO 3 H
+ZÍTRA
+VŠE
+Výsledek zápasu
+Kdo postoupí
+Vítěz zápasu do rozhodnutí
+Výsledek zápasu - dvojtip
+Výsledek zápasu bez remízy
+Každý z týmů dá gól nebo padne více než 2.5 gólů v zápasu
+Počet gólů v zápasu
+
+Fotbal
+
+Všechny soutěže
+Všechny ligy pro vybrané časové období
+Klepnutím rychle vyberte více lig
+Nejsázenější zápasy
+dnes 19:00
+Olympiakos
+AEK Atheny
+Výsledek zápasu
+Olympiakos
+1.91
+dnes 18:00
+PAOK Thessaloniki
+AE Larissa
+Výsledek zápasu
+PAOK Thessaloniki
+1.12
+dnes 18:30
+Galatasaray
+Mus 1984 Musspor
+Výsledek zápasu
+Galatasaray
+1.10
+dnes 14:00
+Aris Thessaloniki
+Niki Volos
+Výsledek zápasu
+Aris Thessaloniki
+1.13
+dnes 20:45
+Ross County
+Montrose
+Výsledek zápasu
+Ross County
+1.10
+dnes 17:00
+Al Hussein Irbid
+Shabab Al Ordon
+Výsledek zápasu
+Al Hussein Irbid
+1.23
+dnes 10:30
+Hiroshima
+Gamba Osaka
+Výsledek zápasu
+Hiroshima
+1.57
+dnes 13:00
+Persib Bandung
+Bhayangkara Presisi Lampung FC
+Výsledek zápasu
+Persib Bandung
+1.46
+dnes 19:00
+Smouha
+Pyramids
+Výsledek zápasu
+Pyramids
+1.54
+dnes 21:15
+CD Tondela
+Benfica B
+Výsledek zápasu
+CD Tondela
+1.95
+dnes 19:00
+Portimonense
+Lusitania FC Lourosa
+Výsledek zápasu
+Remíza
+3.05
+dnes 16:00
+Al Masry Club
+El Gounah
+Výsledek zápasu
+Al Masry Club
+1.58
+dnes 13:30
+Laci
+Skenderbeu Korce
+Výsledek zápasu
+Laci
+2.14
+dnes 17:00
+Al Ahli Saudi
+Al Nassr
+Výsledek zápasu
+Remíza
+3.55
+dnes 19:00
+Zamalek SC
+Talaea El Gaish
+Výsledek zápasu
+Zamalek SC
+1.87
+dnes 16:00
+OFI Kreta
+Asteras Tripolis
+Výsledek zápasu
+OFI Kreta
+2.09
+dnes 11:00
+Shimizu
+Kashima
+Výsledek zápasu
+Kashima
+1.73
+dnes 13:30
+Partizani Tirana
+Af Elbasani
+Výsledek zápasu
+Partizani Tirana
+2.06
+dnes 10:30
+Machida Zelvia
+Kashiwa
+Výsledek zápasu
+Remíza
+3.20
+dnes 11:00
+Bandirmaspor
+Genclerbirligi
+Výsledek zápasu
+Genclerbirligi
+1.24
+ZÁPASY
+DLOUHODOBÉ
+1. Albánie
+dnes 13:30
+Laci
+-
+Skenderbeu Korce
+Výsledek zápasu
+Laci
+2.14
+Remíza
+3.00
+Skenderbeu Korce
+3.35
+Výsledek zápasu - dvojtip
+Neprohra Laci
+1.25
+Nebude remíza
+1.30
+Neprohra Skenderbeu Korce
+1.51
+Počet gólů v zápasu
+Méně než 1.5
+2.30
+Více než 1.5
+1.53
+dnes 13:30
+Partizani Tirana
+-
+Af Elbasani
+Výsledek zápasu
+Partizani Tirana
+2.06
+Remíza
+3.20
+Af Elbasani
+3.35
+Výsledek zápasu - dvojtip
+Neprohra Partizani Tirana
+1.25
+Nebude remíza
+1.27
+Neprohra Af Elbasani
+1.55
+Počet gólů v zápasu
+Méně než 2.5
+1.60
+Více než 2.5
+2.15
+dnes 18:30
+Vllaznia Shkodar
+-
+FK Vora
+Výsledek zápasu
+Vllaznia Shkodar
+1.85
+Remíza
+3.30
+FK Vora
+3.95
+Výsledek zápasu - dvojtip
+Neprohra Vllaznia Shkodar
+1.20
+Nebude remíza
+1.25
+Neprohra FK Vora
+1.68
+Počet gólů v zápasu
+Méně než 2.5
+1.69
+Více než 2.5
+2.01
+1. Řecko
+dnes 19:00
+BB
+Olympiakos
+-
+AEK Atheny
+Výsledek zápasu
+Olympiakos
+1.91
+Remíza
+3.45
+AEK Atheny
+3.75
+Výsledek zápasu - dvojtip
+Neprohra Olympiakos
+1.25
+Nebude remíza
+1.28
+Neprohra AEK Atheny
+1.75
+Počet gólů v zápasu
+Méně než 2.5
+1.83
+Více než 2.5
+1.87
+Řecko - pohár
+dnes 14:00
+BB
+Aris Thessaloniki
+-
+Niki Volos
+dnes 16:00
+BB
+AE Kifisia
+-
+Kalamata
+dnes 16:00
+BB
+OFI Kreta
+-
+Asteras Tripolis
+dnes 18:00
+BB
+PAOK Thessaloniki
+-
+AE Larissa
+Saudská Arábie - Superpohár
+dnes 17:00
+Al Ahli Saudi
+-
+Al Nassr
+2. Portugalsko
+Přátelská utkání klubů
+2. Bahrajn
+1. Egypt
+1. Etiopie
+1. Indonésie
+1. Írán
+1. Jamajka
+Japonsko - pohár
+1. Jordánsko
+1. Kamerun
+1. Kostarika
+1. Libanon
+1. Malajsie
+1. Mali
+1. Maroko
+1. Rwanda
+Řecko (U19)
+1. SAE
+2. Saudská Arábie
+2. Skotsko
+3. Skotsko
+4. Skotsko
+1. Thajsko
+1. Tunisko
+Turecko - pohár
+1. Uganda
+Vietnam (U19)
+1. Zambie
+Esports Battle - Liga Mistrů (2x6 min.)
+Esports Battle - Volta World Cup B (2x3 min.)
+Esports Battle - Champions League AFC (2x4 min.)
+Esports Battle - Ligue 1 (2x4 min.)
+Esports Battle - MLS (2x4 min.)
+Esports Battle - Serie A (2x4 min.)
+ZÁKLADY SÁZENÍ NA FOTBAL
+
+Kurzy a sázení na fotbal
+
+Nejpopulárnější sport na světě je pochopitelně i nejoblíbenějším mezi sázkaři Fortuny! Je to prostě jednoznačné – fotbal, sázky a Fortuna, to jde úžasně dohromady. Denně se hrají stovky zápasů a každý fanoušek si tak přijde na své. Velké množství soutěží znamená velké množství různých sázek, a to přesně ti u nás nabízíme. I kurzy a MEGAkurzy, které naši bookmakeři pravidelně na fotbal vypisují. Může u tebe panovat jistota, že vše je u nás naprosto bezpečné a skvěle nastavené, a to nejen proto, že máme licenci na organizované sázení jak na pobočkách, tak v online prostředí. Vyzkoušet můžeš například naší skvělou aplikaci.
+
+Aplikace Sport
+
+Začni sázet na sport jen dvěma dotyky! Ve FORTUNA přinášíme na hřiště emoce z velkých zápasů, kdekoli budeš.
+
+O nás
+Partnerský program
+Ochrana osobních údajů
+Soubory cookie
+Spravovat soubory cookie
+Prohlášení o přístupnosti
+Ochrana oznamovatelů
+Loterie
+Pobočky
+Herní plány, povolení, pravidla
+Vklady a výběry
+Hrajme zodpovědně
+Kariéra
+Nápověda
+Chat
+Kontaktní formulář
+Naši partneři
+Platební metody
+
+Provozovatelem webových stránek je společnost FORTUNA GAME a.s. na základě licence MF-24215/2023/73-34 vydané Ministerstvem financí ČR dne 23.01.2024, licence MF-21348/2022/73-80 vydané Ministerstvem financí ČR dne 03.10.2024, licence MF-21362/2022/73-46 vydané Ministerstvem financí ČR dne 22.01.2024. a licence MF-22244/2022/73-73 vydané Ministerstvem financí ČR dne 9.02.2024. © 2009 - 2026 FORTUNA GAME a.s. Účast na hazardní hře může být škodlivá.
+
+© 2009 - 2026 FORTUNA GAME a.s.
