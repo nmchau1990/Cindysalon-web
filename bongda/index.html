@@ -45,6 +45,7 @@ details[open] .more .o,details:not([open]) .more .x{display:none}
 .chk{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:12px 0 0}
 .lv{margin-top:6px;font-weight:600}.lv span{font-weight:400}
 .bd{border:2px solid #46524b}.bd a{display:block;color:inherit;text-decoration:none;padding:12px 16px;border-top:1px solid var(--line)}.bd>:first-child{border-top:0}
+a.ls{display:flex;align-items:center;justify-content:center;min-height:44px;padding:8px 14px;border-radius:10px;background:#1d5fa8;color:#fff;font-weight:700;text-decoration:none}.bd a.ls{margin:0 16px 14px;border:0;display:flex;padding:8px 14px}.lv+a.ls,.lsw a.ls{margin:8px 0}
 .bd .cap{padding:7px 16px;font-size:15px;font-weight:700}.bd .cap+a{border-top:0}
 .cL{background:#ffc62e;color:#1c1600}.cN{background:#1d5fa8;color:#fff}.cE{background:#46524b;color:#fff}
 .tg{display:inline-block;padding:3px 10px;border-radius:7px;font-size:14px;font-weight:700;line-height:1.35;white-space:nowrap}
@@ -134,6 +135,12 @@ const up=t=>t[0].toUpperCase()+t.slice(1);
 const lvHTML=p=>{const l=p.live;if(!l)return '';const e=l.state==='end',x=e?RES[l.result]||RES.pending:LV[l.now]||LV.even;
  return `<div class="lv">${e?'Kết thúc':'Đang đá'} ${esc(l.score)}${!e&&l.min?` · ${esc(l.min)}`:''} · <b class="tg ${x[0]}">${up(x[1])}</b> <span class="mut">(${l.tt?'trực tiếp, ':''}lúc ${esc(l.at)})</span></div>`};
 let D,chosen=new Set();
+// LIVESPORT: livesport.json do GitHub tạo mỗi sáng, khóa là đường dẫn trận trên Fortuna; không ghép được thì mở trang môn đó
+let LS={};
+const LSP={'Bóng đá':'','Bóng rổ':'basketbal/','Khúc côn cầu':'hokej/','Quần vợt':'tenis/','Tennis':'tenis/','Bóng ném':'hazena/','Bóng chuyền':'volejbal/','Phi tiêu':'sipky/'};
+const lsHTML=p=>{let i='';try{i=LS[new URL(p.bet.u).pathname]||''}catch(e){}const ok=/^\w{8}$/.test(i);
+ return `<a class="ls" href="https://www.livesport.cz/${ok?`zapas/${i}/`:LSP[p.sport||'Bóng đá']||''}" target="_blank" rel="nofollow noopener noreferrer">${ok?'Theo dõi trên Livesport':'Mở Livesport, tìm trận này'}</a>`};
+const isLive=p=>{const l=liveOf(p),m=since(p);return l?l.state!=='end':m>=0&&m<240};
 const all=()=>[...D.picks,...(D.mid||[])],gn=g=>g==='M'?'Hợp lý':'Hạng '+g;
 // Fortuna không có link mở sẵn vé: mở đúng trang trận, khách tự bấm cửa ghi ở dòng nhỏ
 function pickHTML(p){
@@ -232,7 +239,7 @@ function euro(p,j){
  if(!p.rule.ot&&gt>=40&&(+j.ScoreExtraTimeA||+j.ScoreExtraTimeB||gt>40))return setFeed(p,+j.ScoreQuarter4A,+j.ScoreQuarter4B,true);
  setFeed(p,a,b,!j.Live,'phút '+(j.GameTime||'').trim())}
 const liveOf=p=>p.live&&p.live.state==='end'?p.live:FEED[p.id]||p.live;
-const draw=()=>{const by=Object.fromEntries(all().map(p=>[p.id,p]));document.querySelectorAll('[data-lv]').forEach(x=>{const p=by[x.dataset.lv];if(p)x.innerHTML=lvHTML({live:liveOf(p)})});
+const draw=()=>{const by=Object.fromEntries(all().map(p=>[p.id,p]));document.querySelectorAll('[data-lv]').forEach(x=>{const p=by[x.dataset.lv];if(p)x.innerHTML=lvHTML({live:liveOf(p)})+(isLive(p)?`<div class="lsw">${lsHTML(p)}</div>`:'')});
  document.querySelectorAll('[data-tk]').forEach(x=>{const l=by[x.dataset.tk]&&liveOf(by[x.dataset.tk]);if(!l){x.innerHTML='';return}const [c,t]=word(l);x.innerHTML=`<b class="tg ${c}">${esc(l.score)} · ${up(t)}</b>`});board()};
 const word=l=>l.state==='end'?RES[l.result]||RES.pending:LV[l.now]||LV.even;
 // BẢNG THEO DÕI trên cùng: trận đang đá, trận kế tiếp, trận đã xong; gộp các kèo cùng trận
@@ -244,7 +251,7 @@ function board(){
  const row=(x,sm)=>{const p=x.P[0],l=x.l,hit=l&&seen[p.match]!==undefined&&seen[p.match]!==l.score;if(l)seen[p.match]=l.score;
   return `<a href="#" data-to="${esc(p.id)}" class="${hit?'hit':''}"><div class="bm${sm?' s':''}"><span>${esc(p.match)}${sm?'':`<br><span class="mut">${l?esc(l.min||'Đang đá')+' · '+(l.tt?'trực tiếp':'lúc '+esc(l.at)):'Đã tới giờ, chờ tỷ số'}</span>`}</span><b>${l?esc(l.score):'–'}</b></div>${x.P.map(q=>{const k=liveOf(q),[c,t]=k?word(k):['na','Chờ'];return `<div class="bs"><span>${esc(q.selection.replace(/ \(.*\)$/,''))}</span><b class="tg ${c}">${up(t)}</b></div>`}).join('')}</a>`};
  let h='';
- if(now.length)h+='<div class="cap cL">Đang đá</div>'+now.map(x=>row(x)).join('');
+ if(now.length)h+='<div class="cap cL">Đang đá</div>'+now.map(x=>row(x)+lsHTML(x.P[0])).join('');
  if(nx.length){h+='<div class="cap cN">Sắp đá</div>'+nx.slice(0,now.length?2:3).map(x=>`<a href="#" data-to="${esc(x.P[0].id)}"><div class="bm s"><span>${esc(x.P[0].match)}</span><b>${esc(x.P[0].time)}</b></div></a>`).join('')}
  if(end.length)h+='<div class="cap cE">Đã xong</div>'+end.map(x=>row(x,1)).join('');
  $('board').innerHTML=h?`<div class="card bd">${h}</div>`:''}
@@ -266,6 +273,7 @@ fetch('data.json?t='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;re
  $('picks').innerHTML=d.picks.length?d.picks.map(pickHTML).join('')+'<p class="mut">Tick các kèo để tự ghép vé.</p>':'<div class="card pad">Hôm nay không có kèo nào đạt chuẩn.</div>';
  if(d.mid&&d.mid.length){$('mid').innerHTML=d.mid.sort((x,y)=>prob(y)-prob(x)).map(pickHTML).join('');$('midw').hidden=false}
  $('tix').innerHTML=tixHTML();$('his').innerHTML=hisHTML();days();if(!new URLSearchParams(location.search).get('go')){tab();addEventListener('hashchange',()=>{tab();scrollTo(0,0)})}draw();poll();
+ fetch('livesport.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.date===D.date){LS=j.links||{};draw()}}).catch(()=>{});
  $('his').addEventListener('click',e=>{const f=e.target.dataset.f;if(!f)return;hf=f;document.querySelectorAll('[data-f]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===f));days()});
  $('board').addEventListener('click',e=>{const a=e.target.closest('[data-to]');if(!a)return;e.preventDefault();const x=[...document.querySelectorAll('[data-pk]')].find(x=>x.dataset.pk===a.dataset.to);if(x)x.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
  for(const s of ['picks','mid'])$(s).addEventListener('change',e=>{const i=e.target.dataset.id;if(!i)return;if(e.target.checked){const m=all().find(p=>p.id===i).match;all().filter(p=>p.match===m&&p.id!==i&&chosen.has(p.id)).forEach(p=>{chosen.delete(p.id);opened.delete(p.id);document.querySelectorAll('[data-id]').forEach(x=>{if(x.dataset.id===p.id)x.checked=false})});chosen.add(i)}else{chosen.delete(i);opened.delete(i)}slip();goBtn()});
