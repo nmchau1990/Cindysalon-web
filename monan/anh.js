@@ -246,7 +246,7 @@ var ANH={
 "nom-hoa-chuoi-ga": "c/ce/Nộm_hoa_chuối.png",
 "che-dau-xanh": "6/60/Chè_đỗ_xanh.jpg",
 "chao-thit-bam": "6/67/Vietnamese_chao.JPG",
-"tom-rang-thit-ba-chi": "2/2c/Tết_2024_nhà_mình_(rim_tôm_thịt)_(6).jpg",
+"tom-rang-thit-ba-chi": "5/5b/Tết_2020,_món_tôm_kho_thịt_nhà_mình_(ng5th2n2020)_(3).jpg",
 "trung-chien-nam": "e/e3/Mushrooms_omelette_-_Streets_cafe_2025-01-02.jpg",
 "ca-sot-ca-chua": "5/5d/Cá_thu_kho_cà_ở_Đông_Hà,P1_(1).jpg",
 "canh-suon-dua-cai-chua": "b/be/Tom_phak_kat_dong_mu.JPG",
@@ -339,11 +339,11 @@ var ANH={
 "banh-tao-sec": "0/04/Jablečný_koláč_z_Remosky.jpg"
 },ANHNL={
 "tom-rim": [
-"2/2c/Tết_2024_nhà_mình_(rim_tôm_thịt)_(6).jpg",
+"5/5b/Tết_2020,_món_tôm_kho_thịt_nhà_mình_(ng5th2n2020)_(3).jpg",
 "Ảnh món tương tự"
 ],
 "thit-rang-chay-canh": [
-"2/2c/Tết_2024_nhà_mình_(rim_tôm_thịt)_(6).jpg",
+"5/5b/Tết_2020,_món_tôm_kho_thịt_nhà_mình_(ng5th2n2020)_(3).jpg",
 "Ảnh món tương tự"
 ],
 "trung-duc-thit": [
@@ -391,6 +391,10 @@ var ANH={
 "Ảnh món tương tự"
 ],
 "canh-cai-cuc-thit-bam": [
+"2/2c/Canh_rau_sắng_nấu_thịt_nạc.jpg",
+"Ảnh món tương tự"
+],
+"canh-muop-thit-bam": [
 "2/2c/Canh_rau_sắng_nấu_thịt_nạc.jpg",
 "Ảnh món tương tự"
 ],
@@ -474,22 +478,6 @@ var ANH={
 "b/b2/Tô_canh_xương_hầm,_tháng_4_năm_2018_(1).jpg",
 "Ảnh món tương tự"
 ],
-"canh-bi-xanh-thit-bam": [
-"7/7f/Winter_melon_soup.jpg",
-"Ảnh món tương tự"
-],
-"canh-bi-xanh-tom": [
-"7/7f/Winter_melon_soup.jpg",
-"Ảnh món tương tự"
-],
-"canh-suon-bi-xanh": [
-"7/7f/Winter_melon_soup.jpg",
-"Ảnh món tương tự"
-],
-"canh-muop-thit-bam": [
-"7/7f/Winter_melon_soup.jpg",
-"Ảnh món tương tự"
-],
 "canh-ga-nam": [
 "0/04/Chicken_tinola_with_kalamunggay_(moringa_leaves)_and_chayote_(Philippines).jpg",
 "Ảnh món tương tự"
@@ -499,6 +487,18 @@ var ANH={
 "Ảnh món tương tự"
 ],
 "canh-su-su-tom": [
+"0/04/Chicken_tinola_with_kalamunggay_(moringa_leaves)_and_chayote_(Philippines).jpg",
+"Ảnh món tương tự"
+],
+"canh-bi-xanh-thit-bam": [
+"0/04/Chicken_tinola_with_kalamunggay_(moringa_leaves)_and_chayote_(Philippines).jpg",
+"Ảnh món tương tự"
+],
+"canh-bi-xanh-tom": [
+"0/04/Chicken_tinola_with_kalamunggay_(moringa_leaves)_and_chayote_(Philippines).jpg",
+"Ảnh món tương tự"
+],
+"canh-suon-bi-xanh": [
 "0/04/Chicken_tinola_with_kalamunggay_(moringa_leaves)_and_chayote_(Philippines).jpg",
 "Ảnh món tương tự"
 ],
@@ -966,11 +966,11 @@ var ANH={
 "e/e4/Thai_steamed_fish_with_lime_juice.jpg",
 "Ảnh món tương tự"
 ],
-"dau-phu-kho-nam": [
-"6/6b/Main_course_(5619750922).jpg",
+"dau-phu-xao-gia-thai": [
+"7/72/HK_SKD_TKO_將軍澳_Tseung_Kwan_O_PopCorn_mall_Pop_Deli_shop_稻香超級漁港_Tao_Heung_Chinese_Restaurant_food_紅燒豆腐_braised_tofu_July_2024_R12S_01.jpg",
 "Ảnh món tương tự"
 ],
-"dau-phu-xao-gia-thai": [
+"dau-phu-kho-nam": [
 "7/72/HK_SKD_TKO_將軍澳_Tseung_Kwan_O_PopCorn_mall_Pop_Deli_shop_稻香超級漁港_Tao_Heung_Chinese_Restaurant_food_紅燒豆腐_braised_tofu_July_2024_R12S_01.jpg",
 "Ảnh món tương tự"
 ],
@@ -987,7 +987,7 @@ var ANH={
 "Ảnh món tương tự"
 ],
 "pho-cuon": [
-"0/02/Gỏi_Cuốn_Chay_Vietnamese_Fresh_Vegetarian_Spring_Roll_2019-1599.jpg",
+"1/1a/Homemade_spring_rolls_(7010969349).jpg",
 "Ảnh món tương tự"
 ],
 "bo-sot-vang": [
@@ -1059,7 +1059,7 @@ var ANH={
 "Ảnh món tương tự"
 ],
 "bo-ham-cu-cai-quang-dong": [
-"2/2c/牛腩河_牛腩米_炸魚皮跟上湯_-_標記.jpg",
+"2/2b/Bo_Kho.jpg",
 "Ảnh món tương tự"
 ],
 "ca-kho-xi-dau-trung-hoa": [
