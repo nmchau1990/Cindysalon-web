@@ -1,0 +1,31 @@
+KẾT QUẢ THỬ TRÌNH DUYỆT - 23.12.2026 (giờ Praha, mốc gần đúng theo phút)
+Phiên: tác vụ theo lịch, chạy trên đám mây, không nối máy tính.
+
+BƯỚC 1 (09:15) - mcp__remote-browser__*: KHÔNG THẤY Ở ĐÂU.
+  Không có sẵn ngay, cũng không có trong danh sách công cụ hoãn.
+  Lúc đầu 4 máy chủ còn đang kết nối (Microsoft_365, Supabase, Windsor_ai, n8n); không có remote-browser trong số đó.
+
+BƯỚC 2 - ToolSearch select 3 công cụ (navigate, snapshot, resize):
+  Lần 1  09:15  không có
+  Lần 2  09:16  không có
+  Lần 3  09:18  không có
+  Lần 4  09:23  không có (trễ vì WebFetch ở bước 3 treo 5 phút)
+  Lần 5  09:24  không có
+  ToolSearch "browser navigate" (09:24): không ra công cụ trình duyệt nào, chỉ ra công cụ không liên quan
+  (claude-artifacts create_folder, 4 công cụ Windsor_ai).
+
+BƯỚC 3 - không có trình duyệt nên thử WebFetch:
+  a) https://www.ifortuna.cz/sazeni/basketbal/usa-1/nba (09:18-09:23): KHÔNG ĐỌC ĐƯỢC.
+     Lỗi PROVENANCE_REQUIRED: chờ người bấm cho phép, không ai trả lời nên hết hạn. Chưa tới được trang.
+  b) Thử thêm (ngoài đề bài): WebSearch giới hạn ifortuna.cz, không trả về đúng địa chỉ trên,
+     có trả về https://www.ifortuna.cz/sazeni/basketbal. WebFetch trang đó (09:24) mở được
+     nhưng chỉ có bài hướng dẫn cược, KHÔNG có trận NBA hay tỷ lệ nào.
+  Đọc được tỷ lệ Boston Celtics: KHÔNG.
+
+BƯỚC 4 (09:24) - công cụ add_repo: KHÔNG CÓ trong phiên này (ToolSearch không thấy).
+  Không cần tới: kho cindysalon-web đã được gắn và clone sẵn. Dùng bản đó, tạo nhánh từ origin/main 604f185.
+
+NHẬN XÉT
+  - Phiên này không được cấp trình duyệt đám mây; chờ khoảng 8 phút vẫn không có, nên không giống lỗi kết nối chậm.
+  - Đây là quan sát ở phiên thử này. Chưa xem nhật ký phiên 8:40 nên chưa chứng minh được nó hỏng vì đúng lý do này.
+  - Chưa rõ vì sao phiên không được cấp trình duyệt.
