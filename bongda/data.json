@@ -488,7 +488,14 @@
      "n": "Al Bayan",
      "u": "https://www.albayan.ae/sports/uae-stadiums/1573623"
     }
-   ]
+   ],
+   "live": {
+    "score": "1-0",
+    "min": "phút 18",
+    "at": "16:54",
+    "state": "live",
+    "now": "bad"
+   }
   },
   {
    "id": "smouha-pyramids",
