@@ -1,6 +1,6 @@
 {
  "date": "2026-12-23",
- "updated": "09:02 23.12.2026",
+ "updated": "10:13 23.12.2026",
  "status": "ok",
  "message": "",
  "note": "",
@@ -22,7 +22,7 @@
    },
    "grade": "A",
    "reason": "Miami thắng 8 trong 10 trận gần nhất, sân nhà 13-3; chỉ cần thắng cách 5 điểm.",
-   "out": "Bulls mất Caleb Wilson (chấn thương tay), Jalen Smith chưa chắc đá (bắp chân). Miami đủ người.",
+   "out": "Bulls mất Jalen Smith (bắp chân); Caleb Wilson khó đá (gãy xương bàn tay), Essengue chưa chắc đá (hông). Miami không có ai trong danh sách chấn thương.",
    "checks": {
     "h2h": "ok",
     "form": "ok",
@@ -34,7 +34,7 @@
    "h2h": "4 lần gần nhất có tỷ số: Miami thắng 128-122 (21.12.26), 125-120 (14.12.26), 134-91 (01.02.26), thua 118-125 (31.01.26). 3 trong 4 trận thắng cách từ 5 điểm (75%).",
    "form": "Miami 20-9, 10 trận gần nhất 8-2, đang thắng 3 trận liền. Bulls 12-17, 10 trận gần nhất 5-5, vừa thua 2 trận liền. Trên sân nhà Miami thắng cách từ 5 điểm 12 trong 16 trận (75%).",
    "goals": "Miami ghi 118,8, để thủng 115,9 điểm. Bulls ghi 114,9, để thủng 119,2. Tính cả lợi thế sân nhà, Miami hơn khoảng 9-10 điểm.",
-   "squad": "Miami không có ai trong danh sách chấn thương, Giannis và Adebayo đều đá. Bulls: Caleb Wilson nghỉ tới đầu tháng 1, Jalen Smith chưa chắc.",
+   "squad": "Tin 22-23.12: Bulls đã loại Jalen Smith, Wilson được báo khó đá, Essengue chưa chắc. Miami không có ai trong danh sách chấn thương, nhưng chiều 22.12 vẫn chưa nộp báo cáo chính thức.",
    "risk": "Hai lần gặp trong tháng này Miami chỉ thắng cách 5 và 6 điểm, rất sát mức chấp.",
    "sources": [
     {
@@ -48,6 +48,10 @@
     {
      "n": "Báo cáo chấn thương",
      "u": "https://foxsports940.iheart.com/content/2026-12-23-bulls-vs-heat-injury-report-dec-23/"
+    },
+    {
+     "n": "On Tap Sports Net",
+     "u": "https://ontapsportsnet.com/nba/chicago-bulls/caleb-wilson-doubtful-bulls-heat-december-23-2026/"
     }
    ],
    "feed": {
@@ -79,7 +83,7 @@
    },
    "grade": "A",
    "reason": "Spurs đứng đầu miền Tây 25-6, thắng 8 trong 10 trận gần nhất; 3 lần gặp Nets gần nhất đều thắng cách từ 11 điểm.",
-   "out": "Spurs mất De’Aaron Fox và Keldon Johnson (gân kheo). Wembanyama trở lại sau 1 trận nghỉ. Nets mất Traore, Sharpe chưa chắc đá.",
+   "out": "Spurs mất De’Aaron Fox và Keldon Johnson (gân kheo), Quaintance (gối). Wembanyama trở lại sau 1 trận nghỉ. Nets mất Traore (gân kheo), Sharpe chưa chắc đá (hông).",
    "checks": {
     "h2h": "ok",
     "form": "ok",
@@ -91,7 +95,7 @@
    "h2h": "Spurs thắng cả 3 lần gần nhất: 126-110 (26.02.26), 118-107 (26.10.25), 127-113 (04.03.25). Cả 3 đều cách từ 8 điểm.",
    "form": "Spurs 25-6, sân khách 13-2, 10 trận gần nhất 8-2. Nets 11-18, 10 trận gần nhất 6-4, vừa thắng 2 trận liền. Trên sân khách Spurs thắng cách từ 8 điểm 9 trong 15 trận (60%, chưa tới 70%).",
    "goals": "Spurs ghi 116,3, để thủng 106,2 điểm. Nets ghi 110,5, để thủng 114,9. Trừ lợi thế sân nhà của Nets, Spurs hơn khoảng 12 điểm.",
-   "squad": "Fox và Keldon Johnson nghỉ tới đầu tháng 1, Spurs đã quen đá thiếu họ. Wembanyama và Vassell không còn trong danh sách chấn thương.",
+   "squad": "Fox và Keldon Johnson nghỉ tới đầu tháng 1, Spurs đã quen đá thiếu họ. Wembanyama và Vassell không còn trong danh sách chấn thương. Nets: Traore nghỉ, Sharpe chưa chắc; Trey Murphy và Mikel Brown nghỉ trận trước nhưng không còn trong danh sách.",
    "risk": "Nets đang khá lên. Spurs gặp Knicks ngày Giáng sinh, dẫn xa có thể cho trụ cột nghỉ sớm.",
    "sources": [
     {
@@ -105,6 +109,10 @@
     {
      "n": "Bang The Book",
      "u": "https://bangthebook.com/san-antonio-spurs-vs-brooklyn-nets-prediction-2026-12-23/"
+    },
+    {
+     "n": "Athlon Sports",
+     "u": "https://athlonsports.com/nba/brooklyn-nets/day-ron-sharpe-injury-status-nets-spurs-december-23-2026"
     }
    ],
    "feed": {
@@ -148,7 +156,7 @@
    "h2h": "4 lần gần nhất Lakers thắng 3: 114-106 (19.12.26), 127-125 (14.03.26), 115-107 (20.01.26), thua 113-120 (05.03.26). Tính 10 lần thì hai bên 5-5, nên chấm Không đạt.",
    "form": "Lakers 23-6, sân nhà 10-3, 10 trận gần nhất 8-2. Denver 15-12, 10 trận gần nhất 4-6, vừa thắng Clippers 126-88.",
    "goals": "Hiệu số cả mùa: Lakers +163 điểm, Denver -25 điểm. Tính cả sân nhà, Lakers hơn khoảng 9 điểm.",
-   "squad": "Dončić đá lại và ghi 39 điểm trận gặp Indiana. Denver còn Jokić và Murray, chỉ thiếu Brazile.",
+   "squad": "Tin 22.12: Lakers chỉ có Thiero chưa chắc, Grimes đá được dù phải nẹp ngón tay. Dončić không có trong danh sách. Denver chỉ mất Brazile.",
    "risk": "Lakers hay thắng sát nút, trận trước chỉ 109-108. Denver sân khách 10-6, khá hơn sân nhà.",
    "sources": [
     {
@@ -162,6 +170,10 @@
     {
      "n": "Heavy",
      "u": "https://heavy.com/sports/nba/los-angeles-lakers/injury-report-vs-nuggets-december-23/"
+    },
+    {
+     "n": "Athlon Sports",
+     "u": "https://athlonsports.com/nba/los-angeles-lakers/denver-nuggets-vs-los-angeles-lakers-injury-report-december-23-2026"
     }
    ],
    "feed": {
@@ -192,7 +204,7 @@
    },
    "grade": "B",
    "reason": "Boston thắng 9 trận liền và Portland thiếu nhiều hậu vệ, nhưng trên sân nhà Boston hay thắng sít sao.",
-   "out": "Portland mất Lillard, Sharpe, Krejčí; Morant và Robert Williams chưa chắc đá. Boston: Queta chưa chắc đá (gối).",
+   "out": "Portland mất Lillard (bắp chân), Sharpe (gối), Krejčí (cổ chân); Morant khó đá (gãy mũi), Robert Williams chưa chắc đá (gối). Boston: Queta nhiều khả năng đá lại.",
    "checks": {
     "h2h": "na",
     "form": "ok",
@@ -204,7 +216,7 @@
    "h2h": "Thiếu dữ liệu: chỉ tìm được 2 trận mùa trước. Boston thắng 102-94 (26.01.26), thua 108-114 (28.12.25).",
    "form": "Boston 21-8, 10 trận gần nhất 9-1, trong đó 7 trận thắng cách từ 6 điểm. Portland 17-12, 10 trận gần nhất 4-6. Trên sân nhà Boston thắng cách từ 6 điểm chỉ 7 trong 13 trận (54%).",
    "goals": "Boston ghi 113,8, để thủng 104,5 điểm (ít nhất giải). Portland ghi 113,2, để thủng 110,5. Tính cả sân nhà, Boston hơn khoảng 9 điểm.",
-   "squad": "Boston chỉ có Queta chưa chắc. Portland thiếu Lillard, Sharpe, Krejčí; Morant (mũi) và Williams III (gối) chưa chắc.",
+   "squad": "Tin 23.12: Queta (gối) đã tập lại, nhiều khả năng đá. Portland thiếu Lillard, Sharpe, Krejčí; Morant khó đá, Williams III chưa chắc.",
    "risk": "Portland sân khách 10-6. Hai trong ba trận sân nhà gần nhất Boston chỉ thắng cách 3 và 5 điểm.",
    "sources": [
     {
@@ -218,6 +230,10 @@
     {
      "n": "Báo cáo chấn thương",
      "u": "https://550thezone.iheart.com/content/2026-12-23-trail-blazers-vs-celtics-injury-report-dec-23/"
+    },
+    {
+     "n": "Roundtable Celtics",
+     "u": "https://roundtable.io/sports/nba/celtics/news/boston-celtics-injury-report-team-issues-update-on-neemias-queta"
     }
    ],
    "feed": {
@@ -249,7 +265,7 @@
    },
    "grade": "B",
    "reason": "76ers thiếu cả LeBron James và Embiid, thua 5 trong 6 trận gần nhất; Houston lại đá sân khách không đều.",
-   "out": "76ers mất LeBron James (lưng) và Embiid (cổ chân). Houston mất Jabari Smith (cổ chân), Steven Adams chưa chắc đá (lưng).",
+   "out": "76ers mất LeBron James (lưng) và Embiid (cổ chân). Houston mất Jabari Smith (cổ chân); Marcus Smart (lưng) và Tari Eason (ngón chân) chưa chắc đá. Steven Adams đá được.",
    "checks": {
     "h2h": "no",
     "form": "ok",
@@ -261,7 +277,7 @@
    "h2h": "3 lần gần nhất Houston thắng 2: 131-93 (28.11.26), 113-102 (09.04.26), thua 122-128 (22.01.26). 67%, chưa tới 70%.",
    "form": "Houston 21-8, 10 trận gần nhất 7-3 nhưng 5 trận gần nhất chỉ 2-3. 76ers 19-10, 5 trận gần nhất 1-4. Trên sân khách Houston thắng cách từ 3 điểm 7 trong 13 trận (54%).",
    "goals": "Houston ghi 118,0, để thủng 109,4 điểm. 76ers ghi 110,7, để thủng 112,0. Trừ lợi thế sân nhà của 76ers, Houston hơn khoảng 7 điểm.",
-   "squad": "LeBron James và Embiid đã được xác nhận nghỉ. Houston cũng thiếu Jabari Smith, Adams chưa chắc; Durant và Şengün không có trong danh sách nghỉ.",
+   "squad": "LeBron James và Embiid đã được xác nhận nghỉ. Houston thiếu Jabari Smith, Smart và Eason chưa chắc, Adams đã hết đau lưng và đá được; Durant và Şengün không có trong danh sách nghỉ.",
    "risk": "Mùa này 76ers vẫn thắng 5 trong 6 trận thiếu LeBron và rất giỏi các trận sát nút.",
    "sources": [
     {
@@ -279,6 +295,14 @@
     {
      "n": "SportsCalendar",
      "u": "https://sportscalendar.io/article/177660"
+    },
+    {
+     "n": "Hoops Rumors",
+     "u": "https://www.hoopsrumors.com/2026/12/injury-notes-warriors-rockets-lebron-brunson-blazers-wolves.html"
+    },
+    {
+     "n": "Heavy",
+     "u": "https://heavy.com/sports/nba/philadelphia-76ers/philadelphia-76ers-injury-report-houston-rockets/"
     }
    ],
    "feed": {
@@ -311,7 +335,7 @@
    },
    "grade": "B",
    "reason": "Pyramids thắng cả 11 trận ở giải và 4 trong 5 lần gặp Smouha gần nhất, nhưng hôm nay thiếu nhiều trung vệ.",
-   "out": "Pyramids mất hai trung vệ Marei và Ahmed Sami (treo giò), thêm Lasheen, Fakhoury, Osama Galal.",
+   "out": "Pyramids mất hai trung vệ Marei và Ahmed Sami (treo giò), thêm Lasheen (lưng), Fakhoury (cổ chân), Osama Galal (gãy xương chân).",
    "checks": {
     "h2h": "ok",
     "form": "ok",
@@ -323,7 +347,7 @@
    "h2h": "5 lần gần nhất Pyramids thắng 4: 1-0 (03.11.26), 2-1 (20.05.26), 1-0 (07.02.25), 3-2 (02.07.24), thua 1-2 (04.02.26).",
    "form": "Pyramids thắng 11/11 trận ở giải; trận gần nhất hòa Al Hilal Omdurman 1-1 (18.12). Smouha 10 trận gần nhất thắng 4, hòa 3, thua 3.",
    "goals": "Ở giải: Pyramids ghi 25, thủng 4 bàn sau 11 trận. Smouha ghi 7, thủng 7.",
-   "squad": "Pyramids thiếu 5 người, trong đó có hai trung vệ bị treo giò, nên chấm Không đạt. Smouha: Không tìm được tin.",
+   "squad": "Tin 22-23.12: Pyramids thiếu 5 người, trong đó có hai trung vệ bị treo giò vì thẻ vàng thứ 3, nên chấm Không đạt. Smouha: Không tìm được tin.",
    "risk": "Hàng thủ Pyramids chắp vá. Smouha ít thủng lưới, vừa thắng Zamalek 1-0. Trận này không có tỷ số tự động, web cập nhật mỗi giờ.",
    "sources": [
     {
@@ -337,6 +361,14 @@
     {
      "n": "Al-Ahram",
      "u": "https://gate.ahram.org.eg/News/6037897.aspx"
+    },
+    {
+     "n": "Vetogate",
+     "u": "https://www.vetogate.com/5797077"
+    },
+    {
+     "n": "Egypt Telegraph",
+     "u": "https://www.egypttelegraph.com/news/307700"
     }
    ]
   }
@@ -359,7 +391,7 @@
    },
    "grade": "M",
    "reason": "Spurs mạnh hơn rõ và 3 lần gặp gần nhất đều thắng cách từ 11 điểm; mức chấp cao hơn kèo chính.",
-   "out": "Spurs mất De’Aaron Fox và Keldon Johnson (gân kheo). Wembanyama trở lại sau 1 trận nghỉ. Nets mất Traore, Sharpe chưa chắc đá.",
+   "out": "Spurs mất De’Aaron Fox và Keldon Johnson (gân kheo), Quaintance (gối). Wembanyama trở lại sau 1 trận nghỉ. Nets mất Traore (gân kheo), Sharpe chưa chắc đá (hông).",
    "checks": {
     "h2h": "ok",
     "form": "ok",
@@ -371,7 +403,7 @@
    "h2h": "Spurs thắng cả 3 lần gần nhất: 126-110 (26.02.26), 118-107 (26.10.25), 127-113 (04.03.25). Cả 3 đều cách từ 10 điểm.",
    "form": "Spurs 25-6, sân khách 13-2, 10 trận gần nhất 8-2. Nets 11-18, 10 trận gần nhất 6-4, vừa thắng 2 trận liền. Trên sân khách Spurs thắng cách từ 10 điểm 8 trong 15 trận (53%).",
    "goals": "Spurs ghi 116,3, để thủng 106,2 điểm. Nets ghi 110,5, để thủng 114,9. Trừ lợi thế sân nhà của Nets, Spurs hơn khoảng 12 điểm.",
-   "squad": "Fox và Keldon Johnson nghỉ tới đầu tháng 1, Spurs đã quen đá thiếu họ. Wembanyama và Vassell không còn trong danh sách chấn thương.",
+   "squad": "Fox và Keldon Johnson nghỉ tới đầu tháng 1, Spurs đã quen đá thiếu họ. Wembanyama và Vassell không còn trong danh sách chấn thương. Nets: Traore nghỉ, Sharpe chưa chắc; Trey Murphy và Mikel Brown nghỉ trận trước nhưng không còn trong danh sách.",
    "risk": "Nets đang khá lên. Spurs gặp Knicks ngày Giáng sinh, dẫn xa có thể cho trụ cột nghỉ sớm.",
    "sources": [
     {
@@ -385,6 +417,10 @@
     {
      "n": "Bang The Book",
      "u": "https://bangthebook.com/san-antonio-spurs-vs-brooklyn-nets-prediction-2026-12-23/"
+    },
+    {
+     "n": "Athlon Sports",
+     "u": "https://athlonsports.com/nba/brooklyn-nets/day-ron-sharpe-injury-status-nets-spurs-december-23-2026"
     }
    ],
    "feed": {
@@ -416,7 +452,7 @@
    },
    "grade": "M",
    "reason": "Boston thắng 9 trận liền, 6 trong 10 trận gần nhất cách từ 9 điểm; Portland thiếu nhiều người.",
-   "out": "Portland mất Lillard, Sharpe, Krejčí; Morant và Robert Williams chưa chắc đá. Boston: Queta chưa chắc đá (gối).",
+   "out": "Portland mất Lillard (bắp chân), Sharpe (gối), Krejčí (cổ chân); Morant khó đá (gãy mũi), Robert Williams chưa chắc đá (gối). Boston: Queta nhiều khả năng đá lại.",
    "checks": {
     "h2h": "na",
     "form": "ok",
@@ -428,7 +464,7 @@
    "h2h": "Thiếu dữ liệu: chỉ tìm được 2 trận mùa trước. Boston thắng 102-94 (26.01.26), thua 108-114 (28.12.25).",
    "form": "Boston 21-8, 10 trận gần nhất 9-1, trong đó 6 trận thắng cách từ 9 điểm. Portland 17-12, 10 trận gần nhất 4-6. Trên sân nhà Boston thắng cách từ 9 điểm chỉ 5 trong 13 trận (38%).",
    "goals": "Boston ghi 113,8, để thủng 104,5 điểm (ít nhất giải). Portland ghi 113,2, để thủng 110,5. Tính cả sân nhà, Boston hơn khoảng 9 điểm.",
-   "squad": "Boston chỉ có Queta chưa chắc. Portland thiếu Lillard, Sharpe, Krejčí; Morant (mũi) và Williams III (gối) chưa chắc.",
+   "squad": "Tin 23.12: Queta (gối) đã tập lại, nhiều khả năng đá. Portland thiếu Lillard, Sharpe, Krejčí; Morant khó đá, Williams III chưa chắc.",
    "risk": "Đối đầu thiếu dữ liệu, sân nhà Boston hay thắng sít sao. Cách biệt ước tính chỉ vừa bằng mức chấp.",
    "sources": [
     {
@@ -442,6 +478,10 @@
     {
      "n": "Báo cáo chấn thương",
      "u": "https://550thezone.iheart.com/content/2026-12-23-trail-blazers-vs-celtics-injury-report-dec-23/"
+    },
+    {
+     "n": "Roundtable Celtics",
+     "u": "https://roundtable.io/sports/nba/celtics/news/boston-celtics-injury-report-team-issues-update-on-neemias-queta"
     }
    ],
    "feed": {
@@ -473,7 +513,7 @@
    },
    "grade": "M",
    "reason": "76ers thiếu cả LeBron và Embiid, Houston hơn khoảng 7 điểm theo số liệu cả mùa.",
-   "out": "76ers mất LeBron James (lưng) và Embiid (cổ chân). Houston mất Jabari Smith (cổ chân), Steven Adams chưa chắc đá (lưng).",
+   "out": "76ers mất LeBron James (lưng) và Embiid (cổ chân). Houston mất Jabari Smith (cổ chân); Marcus Smart (lưng) và Tari Eason (ngón chân) chưa chắc đá. Steven Adams đá được.",
    "checks": {
     "h2h": "no",
     "form": "ok",
@@ -485,7 +525,7 @@
    "h2h": "3 lần gần nhất Houston thắng 2: 131-93 (28.11.26), 113-102 (09.04.26), thua 122-128 (22.01.26). 67%, chưa tới 70%.",
    "form": "Houston 21-8, 10 trận gần nhất 7-3 nhưng 5 trận gần nhất chỉ 2-3. 76ers 19-10, 5 trận gần nhất 1-4. Trên sân khách Houston thắng cách từ 6 điểm 6 trong 13 trận (46%).",
    "goals": "Houston ghi 118,0, để thủng 109,4 điểm. 76ers ghi 110,7, để thủng 112,0. Trừ lợi thế sân nhà của 76ers, Houston hơn khoảng 7 điểm.",
-   "squad": "LeBron James và Embiid đã được xác nhận nghỉ. Houston cũng thiếu Jabari Smith, Adams chưa chắc; Durant và Şengün không có trong danh sách nghỉ.",
+   "squad": "LeBron James và Embiid đã được xác nhận nghỉ. Houston thiếu Jabari Smith, Smart và Eason chưa chắc, Adams đã hết đau lưng và đá được; Durant và Şengün không có trong danh sách nghỉ.",
    "risk": "Mùa này 76ers vẫn thắng 5 trong 6 trận thiếu LeBron và rất giỏi các trận sát nút.",
    "sources": [
     {
@@ -503,6 +543,14 @@
     {
      "n": "SportsCalendar",
      "u": "https://sportscalendar.io/article/177660"
+    },
+    {
+     "n": "Hoops Rumors",
+     "u": "https://www.hoopsrumors.com/2026/12/injury-notes-warriors-rockets-lebron-brunson-blazers-wolves.html"
+    },
+    {
+     "n": "Heavy",
+     "u": "https://heavy.com/sports/nba/philadelphia-76ers/philadelphia-76ers-injury-report-houston-rockets/"
     }
    ],
    "feed": {
