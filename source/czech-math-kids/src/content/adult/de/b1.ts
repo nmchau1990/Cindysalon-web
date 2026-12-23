@@ -246,26 +246,26 @@ const konjunktiv = adultLesson({
   mistakes: ['„Wenn ich würde Zeit haben“ → đúng: „Wenn ich Zeit hätte“.', '„Ich würde gern haben“ → tự nhiên hơn: „Ich hätte gern“.', '„Wenn ich reich bin, würde ich …“ → đúng: „Wenn ich reich wäre, …“.'],
 }, `
 # words
-würde | sẽ (giả định)
-hätte | sẽ có (giả định)
-wäre | sẽ là (giả định)
-könnte | có thể (lịch sự / giả định)
-sollte | nên
-der Wunsch | mong ước
-der Rat | lời khuyên
-der Traum | giấc mơ | 💭
+würde | sẽ (giả định) | | Konjunktiv II của werden · ich/er würde, du würdest, wir/sie würden
+hätte | sẽ có (giả định) | | Konjunktiv II của haben · ich/er hätte, du hättest, wir/sie hätten
+wäre | sẽ là (giả định) | | Konjunktiv II của sein · ich/er wäre, du wärst, wir/sie wären
+könnte | có thể (lịch sự / giả định) | | Konjunktiv II của können · ich/er könnte, du könntest, wir/sie könnten
+sollte | nên | | của sollen · ich/er sollte, du solltest, wir/sie sollten
+der Wunsch | mong ước | | die Wünsche
+der Rat | lời khuyên | | thường không có số nhiều · nhiều lời khuyên: die Ratschläge
+der Traum | giấc mơ | 💭 | die Träume
 an Ihrer Stelle | nếu ở vị trí của anh/chị
 höflich | lịch sự
 reich | giàu
-gewinnen | thắng / trúng | 🏆
-das Lotto | xổ số | 🎰
-die Weltreise | chuyến du lịch vòng quanh thế giới | 🌍
+gewinnen | thắng / trúng | 🏆 | er gewinnt · hat gewonnen
+das Lotto | xổ số | 🎰 | thường không có số nhiều · im Lotto gewinnen = trúng xổ số
+die Weltreise | chuyến du lịch vòng quanh thế giới | 🌍 | die Weltreisen
 leider | tiếc là
 eigentlich | thật ra
-lieber | thích … hơn
-sich leisten | đủ tiền cho
+lieber | thích … hơn | | so sánh của gern: gern · lieber · am liebsten
+sich leisten | đủ tiền cho | | er leistet sich · hat sich geleistet · mir (Dativ): Das kann ich mir nicht leisten.
 ehrlich gesagt | thành thật mà nói
-vorschlagen | đề xuất
+vorschlagen | đề xuất | | er schlägt vor · hat vorgeschlagen (động từ tách)
 
 # easy
 Ich ___ gern nach Italien fahren. | Tôi muốn đi Ý. | würde | werde; wäre | würde + nguyên mẫu.
