@@ -290,11 +290,10 @@
     }
    ],
    "live": {
-    "score": "49-37",
-    "min": "nghỉ giữa hiệp",
-    "at": "21:59",
-    "state": "live",
-    "now": "bad"
+    "score": "89-76",
+    "at": "22:59",
+    "state": "end",
+    "result": "win"
    }
   },
   {
@@ -454,7 +453,13 @@
      "n": "DartScores",
      "u": "https://dartscores.co.uk/"
     }
-   ]
+   ],
+   "live": {
+    "score": "3-1",
+    "at": "22:59",
+    "state": "end",
+    "result": "win"
+   }
   },
   {
    "id": "ajman-alwasl",
