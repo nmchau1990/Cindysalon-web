@@ -401,11 +401,10 @@
     }
    ],
    "live": {
-    "score": "36-36",
-    "min": "nghỉ giữa hiệp",
-    "at": "18:59",
-    "state": "live",
-    "now": "bad"
+    "score": "58-75",
+    "at": "20:59",
+    "state": "end",
+    "result": "win"
    }
   },
   {
@@ -559,8 +558,8 @@
    ],
    "live": {
     "score": "0-0",
-    "min": "phút 35",
-    "at": "19:54",
+    "min": "phút 94",
+    "at": "20:59",
     "state": "live",
     "now": "bad"
    }
