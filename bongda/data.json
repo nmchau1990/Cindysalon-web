@@ -288,7 +288,14 @@
      "n": "Basketball Sphere",
      "u": "https://basketballsphere.com/tenerife-vs-frankfurt-23-12-2026-analiza-i-tip-za-kladjenje"
     }
-   ]
+   ],
+   "live": {
+    "score": "49-37",
+    "min": "nghỉ giữa hiệp",
+    "at": "21:59",
+    "state": "live",
+    "now": "bad"
+   }
   },
   {
    "sport": "Bóng rổ",
@@ -558,10 +565,9 @@
    ],
    "live": {
     "score": "0-0",
-    "min": "phút 94",
-    "at": "20:59",
-    "state": "live",
-    "now": "bad"
+    "at": "21:59",
+    "state": "end",
+    "result": "loss"
    }
   }
  ],
