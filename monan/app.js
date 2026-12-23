@@ -1,17 +1,17 @@
 (async()=>{
-const C=Core,K=Calo,$=document.getElementById('app'),V='4';
+const C=Core,K=Calo,$=document.getElementById('app'),V='7';
 const mem={};const get=(k,d)=>{try{const v=localStorage.getItem('monan.'+k);return v?JSON.parse(v):d}catch(e){return k in mem?mem[k]:d}};
 const set=(k,v)=>{mem[k]=v;try{localStorage.setItem('monan.'+k,JSON.stringify(v))}catch(e){}};
 let ALL;
-try{ALL=(await Promise.all(['viet','them-1','thai-trung','them-2','au'].map(f=>fetch(f+'.txt?v='+V).then(r=>{if(!r.ok)throw 0;return r.text()})))).flatMap(C.parse)}
+try{ALL=(await Promise.all(['viet','them-1','thai-trung','them-2','au','mon-500'].map(f=>fetch(f+'.txt?v='+V).then(r=>{if(!r.ok)throw 0;return r.text()})))).flatMap(C.parse)}
 catch(e){$.innerHTML='<h1>Chưa mở được</h1><p>Kiểm tra mạng rồi tải lại trang.</p><button class="btn" onclick="location.reload()">Tải lại</button>';return}
-for(const r of ALL)Object.assign(r,(d=>({k:d.k,p:d.p}))(K.dish(r)));
+for(const r of ALL)Object.assign(r,(d=>({k:d.k,p:d.p,y:d.y,yu:d.yu}))(K.dish(r)));
 const BY=Object.fromEntries(ALL.map(r=>[r.id,r]));
 const opt=()=>Object.assign({max:100,mild:false,n:4},get('opt',{}));
 const pad=n=>String(n).padStart(2,'0'),keyOf=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const dateAt=i=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+i);return d};
 const TH=['Chủ nhật','Thứ hai','Thứ ba','Thứ tư','Thứ năm','Thứ sáu','Thứ bảy'],TS=['CN','T2','T3','T4','T5','T6','T7'];
-let sel=0,filt={q:'',cui:'',kind:'',fav:false},buyDays=1,ser=null,lock=null;
+let shown=48,sel=0,filt={q:'',cui:'',kind:'',fav:false},buyDays=1,ser=null,lock=null;
 const NAME={trua:'Bữa trưa',man:'Mặn',canh:'Canh',rau:'Rau'};
 function menus(){ // 7 ngày tới, đã tính món đổi tay và món bỏ qua
   const o=opt(),i0=Math.max(0,C.dayNo(dateAt(0))),days=C.schedule(ALL,i0+10,o),bad=get('bad',[]),ov=get('ov',{});
@@ -30,10 +30,11 @@ function swap(slot,i){const o=opt(),{days,i0}=menus(),k=keyOf(dateAt(i)),ov=get(
   (ov[k]=ov[k]||{})[slot]=b[0].id;set('ov',ov);set('seen',seen);render(true);toast('Đổi sang '+b[0].name)}
 const bowl=r=>{const p={to:'<path d="M6 26h48c0 14-9 22-18 24v4H24v-4C15 48 6 40 6 26Z"/><path d="M14 26c3-8 8-6 10-2 3-7 9-7 12 0 3-4 7-4 10 2M40 22 54 6M45 23 58 9"/>',man:'<ellipse cx="30" cy="36" rx="25" ry="13"/><ellipse cx="30" cy="35" rx="17" ry="8"/><path d="M20 33c3-7 9-8 12-3 3-3 7-2 8 3M22 16c-3-4 3-5 0-9M31 15c-3-4 3-5 0-9M40 16c-3-4 3-5 0-9"/>',canh:'<path d="M8 24h44c0 15-9 25-22 25S8 39 8 24Z"/><path d="M21 53h18M8 24c5 5 9 5 14 0 5 5 11 5 16 0 5 5 9 5 14 0M44 22 52 8"/>',rau:'<path d="M5 36h50c-3 10-12 15-25 15S8 46 5 36Z"/><path d="M30 35C20 28 19 16 30 7c11 9 10 21 0 28ZM30 14v21M20 35C11 32 8 25 10 18c8 1 12 6 13 12M40 35c9-3 12-10 10-17-8 1-12 6-13 12"/>',khac:'<path d="M10 34h40l-5 16H15Z"/><path d="M14 34c0-10 7-15 16-15s16 5 16 15M30 19V9"/>'}[r.kind];
   return`<svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`};
-const pic=(r,cls,w,inner)=>{const f=ANH[r.id],n=f&&f.slice(5);const src=f&&'https://upload.wikimedia.org/wikipedia/commons/thumb/'+f.split('/').map(encodeURIComponent).join('/')+'/'+w+'px-'+encodeURIComponent(n);
+const pic=(r,cls,w,inner)=>{const f=ANH[r.id]||(ANHNL[r.id]||[])[0],n=f&&f.slice(5);const src=f&&'https://upload.wikimedia.org/wikipedia/commons/thumb/'+f.split('/').map(encodeURIComponent).join('/')+'/'+w+'px-'+encodeURIComponent(n);
   return`class="ph k-${r.kind} ${cls||''}${f?'':' no'}"${inner&&inner.at||''}>${bowl(r)}${f?`<img src="${src}" data-alt="https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(n)}?width=${w}" alt="${r.name}" loading="${w>500?'eager':'lazy'}" decoding="async">`:''}${inner&&inner.html||''}`};
 const img=(r,cls,w)=>`<span ${pic(r,cls,w)}</span>`;
 document.addEventListener('error',e=>{const t=e.target;if(t.tagName!=='IMG'||!t.dataset)return;if(t.dataset.alt){t.src=t.dataset.alt;delete t.dataset.alt}else{t.parentNode.classList.add('no');t.remove()}},true);
+const picOf=id=>ANH[id]||(ANHNL[id]||[])[0];
 const kc=k=>k.toLocaleString('de-DE');
 const time=m=>m<60?m+' phút':Math.floor(m/60)+' giờ'+(m%60?' '+m%60:'');
 const hot=r=>r.hot?` · <span class="hot">${r.hot>1?'cay':'cay nhẹ'}</span>`:'';
@@ -58,8 +59,8 @@ function home(){
   <p class="mut">Gợi ý chỉ lấy món Việt, Thái, Trung. Món Âu và món hầm lâu nằm trong Kho món.</p></details>`}
 
 function results(){const q=C.norm(filt.q.trim()).split(/\s+/).filter(Boolean),fav=get('fav',[]);
-  const L=ALL.slice().sort((x,y)=>'VTCE'.indexOf(x.cui)-'VTCE'.indexOf(y.cui)).filter(r=>(!filt.cui||r.cui===filt.cui)&&(!filt.kind||r.kind===filt.kind)&&(!filt.fav||fav.includes(r.id))&&q.every(w=>(' '+r.key).includes(' '+w)||r.key.includes('('+w)));
-  return`<p class="mut">${L.length} món</p>`+(L.length?`<ul class="grid">${L.map(r=>`<li><a href="#/mon/${r.id}">${img(r,'',330)}<span class="nm">${r.name}</span><span class="mut">${line(r)}</span></a></li>`).join('')}</ul>`:`<p>${filt.fav&&!fav.length?'Chưa lưu món nào. Mở một món rồi bấm Lưu món.':'Không có món khớp. Thử bớt chữ hoặc bỏ bộ lọc.'}</p>`)}
+  const L=ALL.slice().sort((x,y)=>'VTCE'.indexOf(x.cui)-'VTCE'.indexOf(y.cui)||!ANH[x.id]-!ANH[y.id]).filter(r=>(!filt.cui||r.cui===filt.cui)&&(!filt.kind||r.kind===filt.kind)&&(!filt.fav||fav.includes(r.id))&&q.every(w=>(' '+r.key).includes(' '+w)||r.key.includes('('+w)));
+  return`<p class="mut">${L.length} món</p>`+(L.length?`<ul class="grid">${L.slice(0,shown).map(r=>`<li><a href="#/mon/${r.id}">${img(r,'',330)}<span class="nm">${r.name}</span><span class="mut">${line(r)}</span></a></li>`).join('')}</ul>`+(L.length>shown?`<div class="row" style="justify-content:center"><button class="btn" data-more>Xem thêm ${Math.min(48,L.length-shown)} món</button></div>`:''):`<p>${filt.fav&&!fav.length?'Chưa lưu món nào. Mở một món rồi bấm Lưu món.':'Không có món khớp. Thử bớt chữ hoặc bỏ bộ lọc.'}</p>`)}
 const FACE={V:'pho-bo',T:'pad-thai',C:'kung-pao',E:'margherita'};
 function store(){const b=(k,v,t)=>`<button data-f="${k}" data-v="${v}" aria-pressed="${filt[k]===v}">${t}</button>`;
   return`<h1>Kho món</h1><input type="search" id="q" placeholder="Tên món hoặc nguyên liệu" aria-label="Tìm món" value="${filt.q.replace(/"/g,'&quot;')}">
@@ -67,19 +68,19 @@ function store(){const b=(k,v,t)=>`<button data-f="${k}" data-v="${v}" aria-pres
   <div class="chips"><button data-f="fav" aria-pressed="${filt.fav}">Đã lưu</button>${Object.entries(C.KIND).map(([k,t])=>b('kind',k,t)).join('')}</div><div id="res">${results()}</div>`}
 
 function dish(r){if(!r)return'<h1>Không thấy món này</h1><p><a href="#/kho">Về kho món</a></p>';
-  const n=ser||opt().n,k=n/4,fav=get('fav',[]).includes(r.id),bad=get('bad',[]).includes(r.id);
-  return`<button class="back" data-back>‹ Quay lại</button>${img(r,'top',960)}${ANH[r.id]?`<p class="cred" id="cred"><a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(ANH[r.id].slice(5))}">Ảnh minh họa: Wikimedia Commons</a></p>`:''}<h1>${r.name}</h1><p class="mut" style="margin-top:6px">${r.sub}${hot(r)}</p>
-  <div class="facts"><div><b>${time(r.min)}</b><span>nấu</span></div><div><b>≈ ${kc(r.k)} kcal</b><span>mỗi phần${r.kind==='man'?', chưa tính cơm':''}</span></div><div><b>${r.p} g</b><span>đạm</span></div><div><b>${C.CUI[r.cui]}</b><span>ẩm thực</span></div></div>
+  const own=r.y!==4||r.yu!=='phần',n=ser||(own?r.y:opt().n),k=n/r.y,fav=get('fav',[]).includes(r.id),bad=get('bad',[]).includes(r.id);
+  return`<button class="back" data-back>‹ Quay lại</button>${img(r,'top',960)}${picOf(r.id)?`<p class="cred" id="cred"><a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(picOf(r.id).slice(5))}">${ANHNL[r.id]?'Ảnh nguyên liệu: '+ANHNL[r.id][1]:'Ảnh minh họa'}, Wikimedia Commons</a></p>`:''}<h1>${r.name}</h1><p class="mut" style="margin-top:6px">${r.sub}${hot(r)}</p>
+  <div class="facts"><div><b>${time(r.min)}</b><span>nấu</span></div><div><b>≈ ${kc(r.k)} kcal</b><span>mỗi ${r.yu}${r.kind==='man'?', chưa tính cơm':''}</span></div><div><b>${r.p} g</b><span>đạm</span></div><div><b>${C.CUI[r.cui]}</b><span>ẩm thực</span></div></div>
   <div class="row"><button class="btn${fav?'':' g'}" data-fav aria-pressed="${fav}">${fav?'Đã lưu':'Lưu món'}</button><a class="btn g" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent('cách nấu '+r.name)}">Xem video</a><button class="btn g" data-eat="${r.id}">Tôi đã ăn</button></div>
-  <div class="two"><section><h2>Nguyên liệu</h2><div class="step"><button data-n="-1" aria-label="Bớt một phần">−</button><output>${n} phần</output><button data-n="1" aria-label="Thêm một phần">+</button></div>
+  <div class="two"><section><h2>Nguyên liệu</h2><div class="step"><button data-n="-1" aria-label="Bớt một phần">−</button><output>${n} ${r.yu}</output><button data-n="1" aria-label="Thêm một phần">+</button></div>
   ${r.ing.map(g=>(g.t?`<h3>${g.t}</h3>`:'')+`<ul class="ing">${g.items.map(l=>{const z=C.czech(l);return`<li>${C.scale(l,k)}${z?`<span class="cz" lang="cs">${z}</span>`:''}</li>`}).join('')}</ul>`).join('')}</section>
-  <section><h2>Cách làm</h2>${n!==4?'<p class="mut">Lượng nước, gia vị nhắc trong các bước là cho 4 phần.</p>':''}<ol class="steps">${r.steps.map((s,i)=>`<li><label><input type="checkbox" data-n="${i+1}" aria-label="Xong bước ${i+1}"><span>${s}</span></label></li>`).join('')}</ol>
+  <section><h2>Cách làm</h2>${n!==r.y?`<p class="mut">Lượng nước, gia vị nhắc trong các bước là cho ${r.y} ${r.yu}.</p>`:''}<ol class="steps">${r.steps.map((s,i)=>`<li><label><input type="checkbox" data-n="${i+1}" aria-label="Xong bước ${i+1}"><span>${s}</span></label></li>`).join('')}</ol>
   <p class="tip"><b>Mẹo:</b> ${r.tip}</p>
   <details><summary>Nhiệt độ chín an toàn</summary><p>Đo ở giữa miếng thịt: gà 74°C, thịt xay 71°C, bò và heo nguyên miếng 63°C rồi để nghỉ 3 phút, cá 63°C. Đồ thừa hâm lại tới 74°C.</p><p class="mut">Theo foodsafety.gov và USDA (Mỹ).</p></details>
   ${r.cui!=='E'?`<div class="row"><button class="btn g" data-bad>${bad?'Cho gợi ý lại món này':'Đừng gợi ý món này'}</button></div>`:''}</section></div>`}
 
 const CAT={meat:'Thịt, cá, trứng, đậu',veg:'Rau củ',dry:'Bún, gạo, đồ khô, đồ hộp',spice:'Gia vị, xem nhà còn không'};
-function buyList(){const{days,i0}=menus(),k=opt().n/4,it=[];for(let i=sel;i<Math.min(7,sel+buyDays);i++)for(const s of C.SLOTS)it.push({r:days[i0+i][s],k});return C.shopping(it)}
+function buyList(){const{days,i0}=menus(),n=opt().n,it=[];for(let i=sel;i<Math.min(7,sel+buyDays);i++)for(const s of C.SLOTS)it.push({r:days[i0+i][s],k:n/days[i0+i][s].y});return C.shopping(it)}
 const buyKey=()=>keyOf(dateAt(sel))+'x'+buyDays;
 function buy(){const L=buyList(),dn=(get('buy',{})[buyKey()])||[],dt=dateAt(sel),left=7-sel;
   return`<h1>Đi chợ</h1><p class="mut">Từ ${TH[dt.getDay()].toLowerCase()} ${dt.getDate()}/${dt.getMonth()+1}, theo thực đơn gợi ý.</p>
@@ -128,8 +129,8 @@ function render(keep){const g=go(),y=scrollY;
   $.innerHTML=g.v==='kho'?store():g.v==='mon'?dish(BY[g.id]):g.v==='cho'?buy():g.v==='kieng'?diet():home();
   document.title=g.v==='mon'&&BY[g.id]?BY[g.id].name:'Hôm nay ăn gì';
   document.querySelectorAll('#nav a').forEach((a,i)=>{const on=['nay','kho','kieng','cho'][i]===g.v;on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
-  scrollTo(0,keep?y:0);wake(g.v==='mon');if(g.v==='mon'&&ANH[g.id])credit(g.id)}
-async function credit(id){try{const n=ANH[id].slice(5),j=await(await fetch('https://commons.wikimedia.org/w/api.php?action=query&prop=imageinfo&iiprop=extmetadata&iiextmetadatafilter=Artist|LicenseShortName&format=json&formatversion=2&origin=*&titles='+encodeURIComponent('File:'+n))).json(),m=j.query.pages[0].imageinfo[0].extmetadata,t=new DOMParser().parseFromString((m.Artist||{}).value||'','text/html').body.textContent.trim().replace(/\s+/g,' ').slice(0,60),e=document.querySelector('#cred a');if(e&&go().id===id)e.textContent='Ảnh minh họa: '+(t||'Wikimedia Commons')+(m.LicenseShortName?', '+m.LicenseShortName.value:'')+', Wikimedia Commons'}catch(e){}}
+  scrollTo(0,keep?y:0);wake(g.v==='mon');if(g.v==='mon'&&BY[g.id]&&picOf(g.id))credit(g.id)}
+async function credit(id){try{const n=picOf(id).slice(5),j=await(await fetch('https://commons.wikimedia.org/w/api.php?action=query&prop=imageinfo&iiprop=extmetadata&iiextmetadatafilter=Artist|LicenseShortName&format=json&formatversion=2&origin=*&titles='+encodeURIComponent('File:'+n))).json(),m=j.query.pages[0].imageinfo[0].extmetadata,t=new DOMParser().parseFromString((m.Artist||{}).value||'','text/html').body.textContent.trim().replace(/\s+/g,' ').slice(0,60),e=document.querySelector('#cred a');if(e&&go().id===id)e.textContent=(ANHNL[id]?'Ảnh nguyên liệu: '+ANHNL[id][1]+'. ':'Ảnh minh họa: ')+(t||'Wikimedia Commons')+(m.LicenseShortName?', '+m.LicenseShortName.value:'')+', Wikimedia Commons'}catch(e){}}
 const pos={};let was=location.hash,moved=false;
 addEventListener('scroll',()=>{pos[location.hash]=scrollY},{passive:true});
 addEventListener('hashchange',()=>{const back=pos[location.hash]||0,from=was;was=location.hash;moved=true;ser=null;render();if(/#\/mon\//.test(from)&&go().v!=='mon')scrollTo(0,back)});
@@ -140,8 +141,9 @@ $.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;c
   if(d.day){sel=+d.day;buyDays=Math.min(buyDays,7-sel);if(![1,2,3,7].includes(buyDays))buyDays=1;return render(true)}
   if(d.share)return share(d.share);
   if('back'in d)return moved?history.back():location.hash='#/kho';
-  if(d.f){if(d.f==='fav')filt.fav=!filt.fav;else filt[d.f]=filt[d.f]===d.v?'':d.v;return render(true)}
-  if(d.n){ser=Math.min(20,Math.max(1,(ser||opt().n)+ +d.n));const done=[...$.querySelectorAll('.steps input')].map(x=>x.checked);render(true);$.querySelectorAll('.steps input').forEach((x,i)=>x.checked=done[i]);return}
+  if('more'in d){shown+=48;document.getElementById('res').innerHTML=results();return}
+  if(d.f){shown=48;if(d.f==='fav')filt.fav=!filt.fav;else filt[d.f]=filt[d.f]===d.v?'':d.v;return render(true)}
+  if(d.n){ser=Math.min(24,Math.max(1,(ser||(r.y!==4||r.yu!=='phần'?r.y:opt().n))+ +d.n));const done=[...$.querySelectorAll('.steps input')].map(x=>x.checked);render(true);$.querySelectorAll('.steps input').forEach((x,i)=>x.checked=done[i]);return}
   if(d.on){const o=opt();o.n=Math.min(20,Math.max(1,o.n+ +d.on));set('opt',o);return render(true)}
   if(d.buy){buyDays=+d.buy;return render(true)}
   if('clear'in d){set('bad',[]);render(true);return toast('Đã cho gợi ý lại tất cả')}
@@ -162,6 +164,6 @@ $.addEventListener('submit',e=>{e.preventDefault();const f=e.target,v=Object.fro
   if(f.id==='fk'){set('diet',Object.assign(dk(),{kcal:Math.round(+document.getElementById('kcal').value)}));document.activeElement.blur();render(true);toast('Đã chia lại bữa ăn')}
   if(f.id==='fa'){addLog(v.n.trim()||'Món khác',Math.round(+v.k),0);render(true)}
   if(f.id==='fb'){set('body',{sex:v.sex,a:+v.a,h:+v.h,w:+v.w,act:+v.act,cut:+v.cut});document.getElementById('need').innerHTML=need()}});
-$.addEventListener('input',e=>{if(e.target.id==='q'){filt.q=e.target.value;document.getElementById('res').innerHTML=results()}});
+$.addEventListener('input',e=>{if(e.target.id==='q'){filt.q=e.target.value;shown=48;document.getElementById('res').innerHTML=results()}});
 render();
 })();

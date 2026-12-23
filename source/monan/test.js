@@ -1,5 +1,5 @@
 const C=require(__dirname+'/../../monan/core.js'),fs=require('fs');
-const A=['viet','them-1','thai-trung','them-2','au'].flatMap(f=>C.parse(fs.readFileSync(''+__dirname+'/../../monan/'+f+'.txt','utf8')));
+const A=['viet','them-1','thai-trung','them-2','au','mon-500'].flatMap(f=>C.parse(fs.readFileSync(''+__dirname+'/../../monan/'+f+'.txt','utf8')));
 const ids=new Set;let e=0;const bad=(...x)=>{e++;console.log('LỖI',...x)};
 for(const r of A){if(ids.has(r.id))bad('trùng',r.id);ids.add(r.id);
  if(!C.CUI[r.cui]||!C.KIND[r.kind]||!C.PRO[r.pro]||!(r.min>0)||!(r.hot>=0)||!r.tip||r.steps.length<2||r.ing[0].items.length<3)bad('thiếu',r.id,r.min,r.steps.length)}

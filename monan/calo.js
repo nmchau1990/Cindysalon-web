@@ -2,6 +2,11 @@
 (function(root){
 // [từ khóa, kcal, đạm, gram mỗi quả/củ/cái, phần ăn được] – dòng đứng trước được ưu tiên
 const T=[
+['bột ớt|lá gelatin|trà|bột nở|vani|dưa muối khô|nụ bạch hoa|cải ngựa|sherry|cà phê',5,0,2],['trứng cút',158,13,10],['trứng muối',185,13,60],['trứng luộc',143,12.6,50],['trứng bắc thảo',170,13,60],['lòng đỏ trứng',320,16,18],['lòng trắng trứng',50,11,33],
+['vịt quay',330,19,0,.65],['ức vịt',250,17,250],['con vịt',330,13,2000,.6],['vịt',330,13,0,.6],['con gà',215,18,1500,.6],['đùi cừu',230,18,2000,.7],['chân giò rút xương',215,18],['xúc xích',300,13,80],['lạp xưởng',480,22],['chả cốm|giò lụa',230,14],['pate',310,11],['bò khô',330,45],['bao tử',90,16],
+['cá cơm',210,29,4],['hộp cá ngừ',115,25,150],['cá tuyết',82,18,170],['ốc|thịt cua',85,15],['kg ngao|vẹm|ngao',80,12,0,.25],['con tôm',85,20,25,.6],
+['đậu hà lan quả',42,2.8],['củ dền',43,1.6,120],['mướp đắng|mướp|su su|mồng tơi|bí xanh',20,1,150],['đậu lăng',350,25],['đậu xanh',345,24],['đậu đỏ|đậu trắng',110,8],['hạt thông',670,14],['hạt anh túc',525,18],['hạt bí',560,30],['bột báng',350,0],['bột nếp|bột gạo|bột tàn mì|bột strudel|bột nở',355,6],['bột ngàn lớp|cuộn bột',430,6,260],['bánh mì sandwich',265,9],['bánh mì',265,9,120],['bánh burger',270,9,70],['bánh pita',270,9,80],['bánh canh',130,2.5],['nui|penne|linguine',365,13],['khoai lang',86,1.6],['táo đỏ',280,3,3],['quả táo|kg táo|táo',52,.3,170,.9],['chuối',89,1.1,110],['quả mơ',48,1,40],['nho khô|kỷ tử',300,3],['nho',69,.7],['dâu tây',33,.7],['xoài',60,.8,250],['sốt táo',70,.2],
+['mascarpone',430,5],['kem chua',190,3],['sữa chua hy lạp',97,9],['sữa chua|mẻ',61,3.5],['sữa đặc',320,8],['tvaroh',100,12],['emmental|bergkäse',380,28],['sô cô la',550,6],['kim chi',20,1],['nấm kim châm',37,2.7],['củ sen',74,2.6],['hoa chuối',35,1.6],['ngô ngọt|ngô non',86,3.2],['bắp ngô',86,3.2,150],['dưa chuột muối',15,.5,50],['cải ngựa',50,1],['dầu rán',884,0,0,.12],
 ['đùi gà rút xương',150,19],['mỡ rán',884,0,0,.1],['eidam',310,28,120],['dầu rán',884,0,0,.12],['xương|gốc mùi|lá chanh|lá lốt|riềng|sả|hoa hồi|quế|thảo quả|đinh hương|nguyệt quế|gia vị|koření|tiêu|muối|ớt khô|ớt bột|hạt mùi|kmín|men|nghệ|rong biển|hoa tiêu|ngũ vị|oregano|bột cà ri|paprika|nhục đậu khấu|xạ hương|hương thảo|kinh giới khô',0,0,5],
 ['củ cải trắng|cải trắng',18,.6,300],['nước dừa',19,.7],['nước cốt dừa',197,2],['nước dùng',5,.6],['nước me|nước cốt me|me vắt|me',90,1],['nước cốt chanh|quả chanh|chanh',25,.4,30],['nước hàng',200,0],['nước mắm',45,6],['mắm tôm|mắm ruốc',90,12],['giấm',20,0],
 ['dầu hào',90,2],['dầu vừng|dầu ô liu|dầu hướng dương|dầu ớt|dầu ăn|dầu|bơ trong',884,0],['xì dầu',55,8],['tương cà',101,1],['tương cà ri|nam prik pao',150,3],['tương đen|tương ngọt',220,3],['tương|doubanjiang|đậu xị|cải muối',160,9],['mù tạt',66,4],['sốt vừng',595,17],['mayonnaise',680,1],['worcestershire',78,0],
@@ -10,7 +15,7 @@ const T=[
 ['miến',350,.3],['hủ tiếu khô|bánh phở khô',360,6],['bánh phở|mì quảng|hủ tiếu',140,2.5],['bún',110,1.8],['mì trứng|mì sợi',280,10],['spaghetti|tagliatelle|bucatini|lasagne|mì',365,13],['cơm',130,2.7],['gạo',360,7],
 ['lạc|hạt điều|bơ lạc',570,25],['vừng',570,18],['đậu trắng',110,8],['nho khô',300,3],
 ['mỡ heo|sádlo',890,0],['mỡ hun khói|guanciale',600,10],['pancetta|thịt hun khói',420,13],['mỡ gà',890,0],
-['ba chỉ',520,9],['sườn non',280,16,0,.65],['chân giò',215,18,0,.55],['cốt lết',210,20,180,.85],['giò sống',180,14],['nạc vai xay|thịt heo xay|heo xay',240,17],['nạc xay|thịt nạc heo|nạc heo|thăn heo|thịt thăn heo|thịt nạc',145,21],['thịt cừu',280,17],['bò xay',215,19],['thịt bê',110,21,150],['bắp bò',130,21],['gầu bò|nạm|vai bò|vai heo hoặc cổ|bắp hoặc',190,20],['thăn lưng bò',170,21,220],['thăn bò|thịt bò|bò',145,21],['nạc vai|cổ heo|vai heo|vai hoặc cổ|thịt heo|heo',200,18],
+['ba chỉ',520,9],['sườn non',280,16,0,.65],['chân giò',215,18,1000,.55],['cốt lết',210,20,180,.85],['giò sống',180,14],['nạc vai xay|thịt heo xay|heo xay',240,17],['nạc xay|thịt nạc heo|nạc heo|thăn heo|thịt thăn heo|thịt nạc',145,21],['thịt cừu',280,17],['bò xay',215,19],['thịt bê',110,21,150],['bắp bò',130,21],['gầu bò|nạm|vai bò|vai heo hoặc cổ|bắp hoặc',190,20],['thăn lưng bò',170,21,220],['thăn bò|thịt bò|bò',145,21],['nạc vai|cổ heo|vai heo|vai hoặc cổ|thịt heo|heo',200,18],
 ['con gà',215,18,1500,.6],['cánh gà',200,18,0,.6],['đùi gà rút xương',150,19],['đùi gà',200,18,0,.7],['ức gà',115,23],['ức hoặc đùi',135,21],['gà',200,18,0,.7],
 ['cá hồi',208,20,170],['cá trắng|phi lê cá',85,18],['con cá',100,19,900,.5],['cá',125,18,0,.65],['tôm khô',290,60],['tôm bóc|tôm băm',85,20],['tôm',85,20,0,.6],['mực',92,16],['ngao',74,13,0,.25],['cua đồng|cua',85,12],
 ['bắc thảo',170,13,60],['lòng trắng',50,11,33],['lòng đỏ',320,16,18],['trứng',143,12.6,50],['đậu phụ non',60,6],['đậu phụ|đậu',125,13],
@@ -19,7 +24,7 @@ const T=[
 const L='a-zà-ỹđ';
 const X=T.map(r=>[new RegExp('(^|[^'+L+'])('+r[0]+')(?=[^'+L+']|$)','i'),...r.slice(1)]);
 // đậu que/bắp/đũa/Hà Lan là rau, không phải đậu phụ
-const fix=s=>/đậu (que|bắp|đũa)/i.test(s)?'rau':/đậu hà lan/i.test(s)?'đậu hà lan':/nước cốt dừa/i.test(s)?'nước cốt dừa':/cải bó xôi/i.test(s)?'rau':/ớt chuông/i.test(s)?'ớt chuông':s;
+const fix=s=>/đậu hà lan (quả|cả)/i.test(s)?'đậu hà lan quả':/nấm (?!.*khô)/i.test(s)&&!/hương khô|mèo/i.test(s)&&!/kim châm/i.test(s)?'nấm':/đậu (trắng|đỏ|xanh|lăng)/i.test(s)?s:/đậu (que|bắp|đũa)/i.test(s)?'rau':/đậu hà lan/i.test(s)?'đậu hà lan':/nước cốt dừa/i.test(s)?'nước cốt dừa':/cải bó xôi/i.test(s)?'rau':/ớt chuông/i.test(s)?'ớt chuông':s;
 const SPOON=s=>/dầu|mỡ|bơ/i.test(s)&&!/dầu hào|xì dầu/i.test(s)?13.5:/đường/i.test(s)?12.5:/bột|thính/i.test(s)?8:/mật ong|dầu hào|tương|sốt/i.test(s)?18:/lạc|vừng|hành|tỏi|sả|gừng|tôm khô/i.test(s)?9:/tiêu|muối|ớt|nghệ|hạt|kmín/i.test(s)?0:16;
 function one(raw){
   let s=raw.replace(/ ?\(.*?\)/g,'').split(', ')[0];const m=s.match(/^(\d+(?:,\d+)?) (.+)$/);if(!m)return null;
@@ -29,11 +34,12 @@ function one(raw){
   const g={kg:1000,g:1,ml:1,'lít':1000,tc:SPOON(n),tp:SPOON(n)/3,'bó':/hẹ|cần|cải|rau/i.test(n)?150:60,'đĩa':150,'nắm':20,'gói':/knedl/i.test(n)?500:8,'nhúm':0,'miếng':10,'lát':/bánh mì đen/i.test(n)?40:/baguette/i.test(n)?25:4,'lá':/bắp cải/i.test(n)?60:1,'gốc':3,'nhánh':/hành/i.test(n)?12:3,'cây':/sả/i.test(n)?0:/tỏi tây/i.test(n)?80:/súp lơ/i.test(n)?500:/xà lách/i.test(n)?300:/riềng/i.test(n)?0:80,'cọng':20,'thanh':0,'bát':100}[u]??(r[3]||20);
   const w=q*g*(r[4]||1);return{n,g:w,k:w*r[1]/100,p:w*r[2]/100}}
 const parts=raw=>raw.replace(/ ?\(.*?\)/g,'').split(', ').filter((p,i)=>!i||/^\d/.test(p));
-function dish(r){let k=0,p=0;const miss=[];for(const g of r.ing)for(const l of g.items)for(const x of parts(l)){const e=one(x);if(!e)continue;if(e.miss){miss.push(e.n);continue}
+const Y={'sachertorte-kieu-nha':[12,'miếng'],'babovka':[12,'miếng'],'banh-tao-sec':[12,'miếng'],'apfelstrudel':[8,'miếng'],'banh-chuoi-nuong':[8,'miếng'],'germknodel':[8,'cái'],'banh-trung-hong-kong':[12,'cái'],'banh-flan':[6,'cái'],'banh-bao-nhan-thit':[12,'cái'],'banh-bao-xa-xiu':[10,'cái'],'salad-khoai-tay-giang-sinh-sec':[8,'phần'],'che-troi-nuoc':[6,'phần'],'sekana':[6,'phần'],'ba-chi-hap-dua-muoi':[6,'phần'],'thit-dong-pha':[8,'phần'],'thit-heo-quay-gion-bi':[6,'phần'],'dui-cuu-nuong':[8,'phần'],'lasagne':[6,'phần'],'moussaka':[6,'phần'],'gratin-dauphinois':[6,'phần'],'quiche-lorraine':[6,'phần'],'com-ga-hoi-an':[4,'phần']};
+function dish(r){const y=(Y[r.id]||[4])[0];let k=0,p=0;const miss=[];for(const g of r.ing)for(const l of g.items)for(const x of parts(l)){const e=one(x);if(!e)continue;if(e.miss){miss.push(e.n);continue}
     const wet=r.id==='ga-xi-dau'&&/xì dầu|đường|rượu/i.test(e.n)?.15:/chấm|chan|trộn/i.test(g.t)&&!/tương|jaew/i.test(g.t)?.5:1; // nước chấm không ăn hết
     k+=e.k*wet;p+=e.p*wet}
-  if(r.cui==='E'&&/salad khoai/i.test(r.name))k*=.95;
-  return{k:Math.round(k/4/10)*10,p:Math.round(p/4),miss}}
+  if(r.cui==='E'&&/salad khoai tây Áo/i.test(r.name))k*=.95;
+  return{k:Math.round(k/y/10)*10,p:Math.round(p/y),y,yu:(Y[r.id]||[0,'phần'])[1],miss}}
 // ----- ăn kiêng: cân SAU khi nấu chín -----
 const F={ga:['Ức gà',165,31],bo:['Thịt bò nạc',185,28],heo:['Thăn heo nạc',143,26],hoi:['Cá hồi',206,22],ca:['Cá trắng',105,23],tom:['Tôm bóc vỏ',99,24],dau:['Đậu phụ',140,15],trung:['Trứng luộc',155,12.6],com:['Cơm trắng',130,2.7],lut:['Cơm gạo lứt',123,2.7],bun:['Bún',110,1.8],pho:['Bánh phở',110,1.8],lang:['Khoai lang luộc',80,1.6],tay:['Khoai tây luộc',87,1.9],yen:['Yến mạch khô',379,13],den:['Bánh mì đen',250,8.5],rau:['Rau chín',30,2],song:['Rau sống, dưa chuột',16,1],dau_an:['Dầu ăn',884,0],chuoi:['Chuối',89,1.1],tao:['Táo',52,.3],skyr:['Sữa chua skyr',62,10.5],hat:['Hạt điều, lạc không muối',580,20]};
 const M=[ // [mã, loại, tên, đạm, gram gốc, tinh bột, món kèm cố định, cách làm]
