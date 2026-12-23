@@ -399,7 +399,14 @@
      "n": "Bet Experts",
      "u": "https://www.bet-experts.com/picks/accumulators/betlabel-acca-of-the-day-for-23-12-2026"
     }
-   ]
+   ],
+   "live": {
+    "score": "36-36",
+    "min": "nghỉ giữa hiệp",
+    "at": "18:59",
+    "state": "live",
+    "now": "bad"
+   }
   },
   {
    "id": "vangerwen-barry-15",
@@ -490,11 +497,10 @@
     }
    ],
    "live": {
-    "score": "1-1",
-    "min": "phút 56",
-    "at": "17:54",
-    "state": "live",
-    "now": "bad"
+    "score": "2-2",
+    "at": "18:59",
+    "state": "end",
+    "result": "loss"
    }
   },
   {
