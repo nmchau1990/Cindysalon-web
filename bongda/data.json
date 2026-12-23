@@ -1,6 +1,6 @@
 {
  "date": "2026-12-23",
- "updated": "10:13 23.12.2026",
+ "updated": "10:18 23.12.2026",
  "status": "ok",
  "message": "",
  "note": "",
@@ -249,6 +249,48 @@
    }
   },
   {
+   "id": "tenerife-frankfurt-125",
+   "time": "21:00",
+   "sport": "Bóng rổ",
+   "league": "EuroCup, vòng 11",
+   "match": "Tenerife – Frankfurt",
+   "selection": "Tenerife chấp -12.5 (gồm hiệp phụ)",
+   "market": [
+    1.49,
+    2.49
+   ],
+   "bet": {
+    "u": "https://www.ifortuna.cz/sazeni/basketbal/mezinarodni/eurocup-muzi/tenerife-frankfurt?tab=offer",
+    "cz": "Handicap v zápasu (včetně prodloužení) → Tenerife (-12.5)"
+   },
+   "grade": "B",
+   "reason": "Tenerife đầu bảng 9-1, thắng 8 trận EuroCup liền; Frankfurt thua 4 trong 5 trận gần nhất, nhưng mức chấp khá cao.",
+   "out": "Tenerife mất Ethan Happ và Rokas Giedraitis, vừa có thêm Max Shulga. Frankfurt mất Race Thompson; Christmas và Caisin chưa chắc đá.",
+   "checks": {
+    "h2h": "na",
+    "form": "ok",
+    "venue": "na",
+    "goals": "ok",
+    "squad": "no",
+    "motive": "na"
+   },
+   "h2h": "Thiếu dữ liệu: chỉ có 1 trận, Tenerife thắng trên sân Frankfurt 104-94 (21.10.26), cách 10 điểm.",
+   "form": "EuroCup: Tenerife 9-1, thắng 8 trận liền, sân nhà 5-0. Frankfurt 4-6, sân khách 2-2, 5 trận gần nhất thắng 1.",
+   "goals": "EuroCup: Tenerife ghi 90,6, để thủng 79,0 điểm. Frankfurt ghi 88,3, để thủng 94,4. Tính cả sân nhà, Tenerife hơn khoảng 20 điểm.",
+   "squad": "Tenerife thiếu hai người là Happ và Giedraitis nên chấm Không đạt. Frankfurt thiếu Race Thompson, hai người nữa chưa chắc.",
+   "risk": "Không phải trận sân nhà nào Tenerife cũng thắng đậm: từng chỉ hơn Venezia 2 điểm và Türk Telekom 3 điểm. Phải thắng cách 13 điểm.",
+   "sources": [
+    {
+     "n": "Solobasket",
+     "u": "https://www.solobasket.com/internacional/la-laguna-tenerife-skyliners-lakovic-tranquilidad-eurocup"
+    },
+    {
+     "n": "Basketball Sphere",
+     "u": "https://basketballsphere.com/tenerife-vs-frankfurt-23-12-2026-analiza-i-tip-za-kladjenje"
+    }
+   ]
+  },
+  {
    "sport": "Bóng rổ",
    "league": "NBA",
    "id": "sixers-rockets-25",
@@ -316,6 +358,95 @@
     "line": -2.5,
     "ot": true
    }
+  },
+  {
+   "id": "zelli-jerusalem-95",
+   "time": "18:00",
+   "sport": "Bóng rổ",
+   "league": "EuroCup, vòng 11",
+   "match": "Rīgas Zeļļi – Hapoel Jerusalem",
+   "selection": "Hapoel Jerusalem chấp -9.5 (gồm hiệp phụ)",
+   "market": [
+    1.51,
+    2.44
+   ],
+   "bet": {
+    "u": "https://www.ifortuna.cz/sazeni/basketbal/mezinarodni/eurocup-muzi/rigas-zelli-hap-jerusalem?tab=offer",
+    "cz": "Handicap v zápasu (včetně prodloužení) → Hap.Jerusalem (-9.5)"
+   },
+   "grade": "B",
+   "reason": "Hapoel toàn thắng 10-0 ở EuroCup, 5 trận gần nhất đều thắng cách từ 11 điểm; lượt đi thắng đối thủ này 36 điểm.",
+   "out": "Hapoel mất Jared Harper dài hạn (ngón tay cái). Rīgas Zeļļi: không tìm được tin.",
+   "checks": {
+    "h2h": "na",
+    "form": "ok",
+    "venue": "na",
+    "goals": "ok",
+    "squad": "ok",
+    "motive": "no"
+   },
+   "h2h": "Thiếu dữ liệu: chỉ có 1 trận, Hapoel thắng 100-64 (21.10.26).",
+   "form": "Hapoel thắng 19 trận liền trên mọi giải, sân khách EuroCup 5-0. Rīgas Zeļļi 4-6 ở EuroCup, vừa thua 48-76 và 81-93, nhưng ở giải trong nước thắng 3 trận gần nhất.",
+   "goals": "Hiệu số EuroCup sau 10 trận: Hapoel +155, Rīgas Zeļļi -83. Trừ lợi thế sân nhà của Riga, Hapoel hơn khoảng 21 điểm.",
+   "squad": "Harper nghỉ dài hạn, Hapoel vẫn chưa thua trận nào khi thiếu anh. Rīgas Zeļļi: Không tìm được tin.",
+   "risk": "Hapoel đã chắc suất đi tiếp nên có thể xoay tua, cho trụ cột nghỉ.",
+   "sources": [
+    {
+     "n": "Scores24",
+     "u": "https://scores24.live/en/basketball/m-23-12-2026-rigas-zelli-hapoel-jerusalem-prediction"
+    },
+    {
+     "n": "Bet Experts",
+     "u": "https://www.bet-experts.com/picks/accumulators/betlabel-acca-of-the-day-for-23-12-2026"
+    }
+   ]
+  },
+  {
+   "id": "ajman-alwasl",
+   "time": "16:35",
+   "sport": "Bóng đá",
+   "league": "VĐQG UAE, vòng 12",
+   "match": "Ajman – Al Wasl",
+   "selection": "Al Wasl thắng",
+   "market": [
+    1.49,
+    4.9,
+    4.5
+   ],
+   "bet": {
+    "u": "https://www.ifortuna.cz/sazeni/fotbal/sae-3/1-sae/ajman-club-al-wasl?tab=offer",
+    "cz": "Výsledek zápasu → Al Wasl"
+   },
+   "grade": "B",
+   "reason": "Al Wasl nhì bảng, thắng 8 trong 10 trận gần nhất; Ajman mới thắng 1 trong 6 trận giải gần nhất.",
+   "out": "Ajman: Walid Azaro khó đá (chấn thương), Ismail Moumen trở lại. Al Wasl: không tìm được tin.",
+   "checks": {
+    "h2h": "no",
+    "form": "ok",
+    "venue": "na",
+    "goals": "ok",
+    "squad": "na",
+    "motive": "ok"
+   },
+   "h2h": "6 lần gần nhất Al Wasl không thua, nhưng thắng và hòa xen kẽ, tức chỉ thắng 3 (50%).",
+   "form": "Al Wasl thắng 8 trong 10 trận gần nhất, vừa hòa Sharjah. Ajman 6 trận giải gần nhất: thua 3, hòa 2, thắng 1 (5-4 trước Khorfakkan).",
+   "goals": "Al Wasl ghi 2,45, thủng 1,18 bàn mỗi trận. Ajman ghi 2,0, thủng 2,4.",
+   "squad": "Al Wasl: Không tìm được tin về người vắng, đội hình dự đoán có Taremi. Ajman có thể thiếu tiền đạo Azaro.",
+   "risk": "Hai đội hay hòa nhau. Ajman đang lên tinh thần sau trận thắng gần nhất. Trận này không có tỷ số tự động, web cập nhật mỗi giờ.",
+   "sources": [
+    {
+     "n": "RatingBet",
+     "u": "https://ratingbet.com/predictions/ajman-vs-al-wasl-prediction-expert-analysis-possible-lineups-december-23-2026/"
+    },
+    {
+     "n": "Emarat Al Youm",
+     "u": "https://www.emaratalyoum.com/sports/local/YSQE7OI3QZILLDBSVJLZR3VUWM/"
+    },
+    {
+     "n": "Al Bayan",
+     "u": "https://www.albayan.ae/sports/uae-stadiums/1573623"
+    }
+   ]
   },
   {
    "id": "smouha-pyramids",
