@@ -77,3 +77,18 @@ details{margin-top:24px;border-top:1px solid var(--line);padding-top:6px}summary
 /* món chưa có ảnh */
 .ph.no:not(.hero){background:var(--b,#e7ecdf)}.ph.no:not(.hero) svg{color:var(--f,#4d6636);opacity:1}
 .k-man{--b:#f8e0d6;--f:#a23c20}.k-canh{--b:#fbeac4;--f:#8a5a00}.k-rau{--b:#dcecd2;--f:#38702a}.k-to{--b:#fde3cc;--f:#9a4a10}
+/* nền web: xanh lá chuối nhạt, họa tiết bếp; nội dung nằm trên thẻ trắng */
+:root{--page:#edf4e4;--soft:#f3f6ee;--line:#dbe3d1;--mut:#535d4e}
+html{background:var(--page)}
+body{background:var(--page) url(nen.svg) 0 0/300px}
+.grid{gap:14px}.grid a{background:var(--bg);border-radius:18px;padding:8px 8px 11px;height:100%}.grid .ph{border-radius:12px}.grid .nm,.grid .mut{padding:0 3px}
+.meal{gap:10px}.meal li{background:var(--bg);border-radius:18px;padding:8px 10px 8px 8px}.meal .ph{border-radius:12px}
+.chips button,.days button{background:var(--bg)}.days{gap:5px}
+input[type=search]{background:var(--bg);border-color:var(--line)}
+.btn.g{background:var(--bg);border:1px solid var(--line)}
+.cats .ph{border-color:var(--bg)}
+.two>section,.facts,.tip,.dm,.panel,details{background:var(--bg);border:0;border-radius:20px;padding:4px 16px 16px;margin-top:16px}
+.two>section h2:first-child{margin-top:14px}.facts{padding:14px 16px}.tip{background:var(--soft);padding:13px 16px}.dm{padding:15px 16px}details{padding:4px 16px}details[open]{padding-bottom:16px}.two details{padding:0;margin-top:10px}
+.buy{background:var(--bg);border-radius:20px;padding:4px 16px}.buy li:last-child label,.log li:last-child{border:0}.log{background:var(--bg);border-radius:18px;padding:0 14px}.meter{background:var(--bg)}
+.step button,.goal .btn+.x{background:var(--soft)}.goal{background:#d9ebc9}
+.facts{gap:6px 16px}.facts b{font-size:18px}
