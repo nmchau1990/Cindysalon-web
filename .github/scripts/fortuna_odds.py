@@ -1,17 +1,18 @@
 """Lay ty le cong khai tren ifortuna.cz cho cindysalon.at/bongda. Chi doc, khong dang nhap, khong dat cuoc.
-Nghi 20 giay giua moi lan doc (dung Crawl-delay trong robots.txt cua Fortuna), chi lay giai dang tin, toi da MAXM tran.
+Nghi 20 giay giua moi lan doc (dung Crawl-delay trong robots.txt cua Fortuna), doc du moi tran (tru bong ban), giai lon truoc phong khi het gio.
 Ghi odds.json o thu muc goc, KHONG dua len web. Bi chan hoac thieu du lieu thi thoat loi."""
 import json, os, re, sys, time, datetime as dt, zoneinfo, collections, urllib.request
 from playwright.sync_api import sync_playwright
 Z = zoneinfo.ZoneInfo('Europe/Prague'); now = dt.datetime.now(Z)
 end = (now + dt.timedelta(days=1)).replace(hour=6, minute=0, second=0, microsecond=0)
-DELAY, MAXT, MAXM = 20, 60, 160
+DELAY = 20
 stop = now + dt.timedelta(minutes=float(os.environ['MINUTES'])) if os.environ.get('MINUTES') else now.replace(hour=8, minute=15, second=0)
 if (stop - now).total_seconds() < 180: sys.exit('Qua gio, khong chay')
 SPORTS = ('Fotbal', 'Basketbal', 'Hokej', 'Házená', 'Tenis', 'Šipky', 'Volejbal', 'Americký fotbal', 'Baseball')
 NIGHT = ('USA', 'Kanada', 'Mexiko', 'Brazílie', 'Argentina', 'Kolumbie', 'Chile', 'Ekvádor', 'Peru', 'Uruguay', 'Mezinárodní', 'Svět', 'ATP', 'WTA')
 TOP = re.compile(r'NBA$|NHL$|NFL$|MLB$|Euroliga|Eurocup|Liga Mistrů|Evropská liga|Konferenční|PDC|^(ATP|WTA)|Mistrovství|^(Anglie|Španělsko|Itálie|Německo|Francie|Česko) – 1\.', re.I)
 LOW = re.compile(r'MHL|ITF|UTR|RHL|Liga Pro|– [3-9]\.', re.I)
+def so(n): return SPORTS.index(n) if n in SPORTS else len(SPORTS)
 def rank(c): return 9 if LOW.search(c) else 0 if TOP.search(c) else 2 if 'ženy' in c.lower() or re.search(r'– 2\.', c) else 1
 W, A = 'https://www.ifortuna.cz/', 'https://api.ifortuna.cz/offer/'
 SKIP_SPORT = ('esport', 'duel', 'specialni', 'politika', 'spolec')
@@ -39,7 +40,7 @@ with sync_playwright() as p:
         if s != 200: raise RuntimeError(f'{s} {u}')
         return json.loads(t)
     sports = [s for s in f('structure/api/v1_0/sports?timeFilter=all') if 'MATCHES' in s['features'] and not s['seoName'].startswith(SKIP_SPORT)]
-    sports = sorted((s for s in sports if s['name'] in SPORTS), key=lambda s: SPORTS.index(s['name']))
+    sports = sorted((s for s in sports if s['name'] != 'Stolní tenis'), key=lambda s: so(s['name']))
     left = lambda: (stop - dt.datetime.now(Z)).total_seconds()
     tours, total = {}, left()
     for s in sports:
@@ -50,11 +51,11 @@ with sync_playwright() as p:
             cats = {c['id']: c['name'] for c in d.get('categories', [])}
             for t in d.get('tournaments', []):
                 cat = cats.get(t.get('categoryId'), ''); comp = f"{cat} – {t['name']}"
-                if any(x in comp.lower() for x in SKIP_COMP) or tf not in t.get('filters', []) or (tf == 'tomorrow' and not cat.startswith(NIGHT)): continue
-                if rank(comp) < 9: tours[t['id'], tf] = (rank(comp), SPORTS.index(s['name']), s['name'], comp)
+                if any(x in comp.lower() for x in SKIP_COMP) or tf not in t.get('filters', []): continue
+                tours[t['id'], tf] = (rank(comp) + 10 * (tf == 'tomorrow' and not cat.startswith(NIGHT)), so(s['name']), s['name'], comp)
     todo = sorted(tours.items(), key=lambda x: x[1][:2])
     print('giai', len(todo))
-    for (tid, tf), (rk, _, sp, comp) in todo[:MAXT]:
+    for (tid, tf), (rk, _, sp, comp) in todo:
         if left() < total * .5: break
         try: d = f(f'structure/api/v1_0/tournament/{tid}/matches?timeFilter={tf}')
         except RuntimeError as e: errs.append(str(e)); continue
@@ -63,8 +64,8 @@ with sync_playwright() as p:
             if m['kind'] != 'PREMATCH' or not now < ko < end or not m.get('hasMarkets'): continue
             matches[m['id']] = dict(sport=sp, comp=comp, match=m['name'], ko=ko.strftime('%d.%m. %H:%M'), utc=ko.astimezone(dt.timezone.utc).strftime('%Y-%m-%dT%H:%MZ'),
                 u=f"{W}sazeni/{m['sportSeoName']}/{m['categorySeoName']}/{m['tournamentSeoName']}/{m['seoName']}?tab=offer", markets={})
-    print('tran tim thay', len(matches))
-    for mid, m in list(matches.items())[:MAXM]:
+    print('tran tim thay', len(matches), 'con', round(left() / 60), 'phut')
+    for mid, m in matches.items():
         if left() < 60: print('het gio, dung som'); break
         try: ms = f(f'markets/api/v1_0/fixture/{mid}/markets')
         except RuntimeError as e: errs.append(str(e)); continue

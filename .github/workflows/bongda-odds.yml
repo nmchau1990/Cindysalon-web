@@ -23,20 +23,20 @@ jobs:
         if: github.event_name == 'schedule'
         env: {GH_TOKEN: '${{ github.token }}'}
         run: |
-          n=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=odds-$(TZ=Europe/Prague date +%F)" -q '[.artifacts[]|select(.expired|not)]|length')
+          n=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=odds-$(TZ=Europe/Prague date +%F)" -q '[.artifacts[]|select(.expired|not)]|length' || echo 0)
           echo "n=$n" >> "$GITHUB_OUTPUT"; echo "da co: $n"
       - uses: actions/checkout@v4
-        if: steps.co.outputs.n != '1'
+        if: steps.co.outputs.n == '' || steps.co.outputs.n == '0'
       - uses: actions/setup-python@v5
-        if: steps.co.outputs.n != '1'
+        if: steps.co.outputs.n == '' || steps.co.outputs.n == '0'
         with: {python-version: '3.12'}
-      - if: steps.co.outputs.n != '1'
+      - if: steps.co.outputs.n == '' || steps.co.outputs.n == '0'
         run: pip install -q playwright && playwright install --with-deps chromium
-      - if: steps.co.outputs.n != '1'
+      - if: steps.co.outputs.n == '' || steps.co.outputs.n == '0'
         env: {MINUTES: '${{ inputs.minutes }}'}
         run: |
           python .github/scripts/fortuna_odds.py
           echo "D=$(TZ=Europe/Prague date +%F)" >> "$GITHUB_ENV"
-      - if: steps.co.outputs.n != '1'
+      - if: steps.co.outputs.n == '' || steps.co.outputs.n == '0'
         uses: actions/upload-artifact@v4
         with: {name: 'odds-${{ env.D }}', path: odds.json, retention-days: 1, overwrite: true}
