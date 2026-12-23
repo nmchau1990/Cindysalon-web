@@ -1,0 +1,22 @@
+# Lay ty le cong khai tren Fortuna moi sang cho cindysalon.at/bongda (chi doc, khong dang nhap, khong dat cuoc)
+name: bongda-odds
+on:
+  workflow_dispatch:
+  push:
+    branches: [bongda-odds-test]
+permissions:
+  contents: write
+concurrency: bongda-odds
+jobs:
+  odds:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -q playwright && playwright install --with-deps chromium
+      - run: python .github/scripts/fortuna_probe.py
+      - run: |
+          git config user.name "Claude"; git config user.email "noreply@anthropic.com"
+          git add -A probe && git commit -qm "probe [skip ci]" && git push
