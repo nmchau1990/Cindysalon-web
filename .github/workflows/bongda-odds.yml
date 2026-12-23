@@ -1,27 +1,46 @@
-# Moi sang lay ty le cong khai tren Fortuna cho cindysalon.at/bongda (chi doc, khong dang nhap, khong dat cuoc).
-# Chay 3 lan phong khi GitHub cham gio; gio duoi day la UTC (Praha mua dong +1, mua he +2).
+# Moi sang doc ty le cong khai tren Fortuna cho cindysalon.at/bongda (chi doc, khong dang nhap, khong dat cuoc).
+# Doc cham 20 giay/lan theo robots.txt. Ket qua nam o nhanh tam odds-tam (khong len web), tu xoa luc 10:07 UTC.
+# Chay lai 2 lan phong khi GitHub tre; da co ket qua hom nay thi bo qua. Gio duoi day la UTC (Praha mua dong +1, mua he +2).
 name: bongda-odds
 on:
   schedule:
-    - cron: '7 6 * * *'
-    - cron: '37 6 * * *'
-    - cron: '7 7 * * *'
+    - cron: '7 2 * * *'
+    - cron: '7 3 * * *'
+    - cron: '37 4 * * *'
+    - cron: '7 10 * * *'
   workflow_dispatch:
+    inputs:
+      minutes: {description: 'Chay toi da bao nhieu phut', default: '35'}
+      xoa: {description: 'Chi xoa nhanh tam', type: boolean, default: false}
 permissions:
   contents: write
 concurrency: bongda-odds
 jobs:
-  odds:
+  xoa:
+    if: github.event.schedule == '7 10 * * *' || inputs.xoa
     runs-on: ubuntu-latest
-    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+      - run: git ls-remote --exit-code origin refs/heads/odds-tam && git push origin --delete odds-tam || echo "khong co nhanh tam"
+  odds:
+    if: github.event.schedule != '7 10 * * *' && !inputs.xoa
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+      - id: co
+        if: github.event_name == 'schedule'
+        run: |
+          if git fetch -q origin odds-tam && git show FETCH_HEAD:odds.json | head -1 | grep -q "\"date\": \"$(TZ=Europe/Prague date +%F)\""; then echo "x=1" >> "$GITHUB_OUTPUT"; echo "hom nay da co"; fi
       - uses: actions/setup-python@v5
+        if: steps.co.outputs.x != '1'
         with: {python-version: '3.12'}
-      - run: pip install -q playwright && playwright install --with-deps chromium
-      - run: python .github/scripts/fortuna_odds.py
-      - run: |
+      - if: steps.co.outputs.x != '1'
+        run: pip install -q playwright && playwright install --with-deps chromium
+      - if: steps.co.outputs.x != '1'
+        env: {MINUTES: '${{ inputs.minutes }}'}
+        run: |
+          python .github/scripts/fortuna_odds.py
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add bongda/odds.json && git diff --cached --quiet && exit 0
-          git commit -qm "bongda: ty le Fortuna $(TZ=Europe/Prague date '+%F %H:%M')"
-          for i in 1 2 3; do git pull -q --rebase && git push -q && exit 0; sleep 5; done; exit 1
+          git checkout -q --orphan odds-tam && git rm -rqf --cached . && git add -f odds.json && git commit -qm "ty le tam"
+          for i in 1 2 3; do git push -qf origin odds-tam && exit 0; sleep 5; done; exit 1
