@@ -209,11 +209,10 @@
     "cz": "Počet gólů v zápasu → Méně než 2.5"
    },
    "live": {
-    "score": "2-2",
-    "min": "nghỉ giữa hiệp",
-    "at": "19:58",
-    "state": "live",
-    "now": "bad"
+    "score": "3-2",
+    "at": "21:53",
+    "state": "end",
+    "result": "loss"
    }
   },
   {
@@ -311,10 +310,9 @@
    },
    "live": {
     "score": "2-2",
-    "min": "phút 70",
-    "at": "20:36",
-    "state": "live",
-    "now": "bad"
+    "at": "21:53",
+    "state": "end",
+    "result": "loss"
    }
   },
   {
