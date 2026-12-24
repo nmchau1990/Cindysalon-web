@@ -1,5 +1,5 @@
 (async()=>{
-const C=Core,K=Calo,$=document.getElementById('app'),V='12';
+const C=Core,K=Calo,$=document.getElementById('app'),V='13';
 const mem={};const get=(k,d)=>{try{const v=localStorage.getItem('monan.'+k);return v?JSON.parse(v):d}catch(e){return k in mem?mem[k]:d}};
 const set=(k,v)=>{mem[k]=v;try{localStorage.setItem('monan.'+k,JSON.stringify(v))}catch(e){}};
 let ALL;
@@ -51,10 +51,11 @@ function home(){
   const row=(s,l)=>`<li><a href="#/mon/${d[s].id}" tabindex="-1" aria-hidden="true">${img(d[s],'',330)}</a>${link(d[s],l)}<button class="sw" data-swap="${s}" aria-label="Đổi ${NAME[s].toLowerCase()}, đang là ${d[s].name}">Đổi</button></li>`;
   return`<h1>${sel===0?'Hôm nay ăn gì':sel===1?'Ngày mai ăn gì':TH[dt.getDay()]+' ăn gì'}</h1>
   <div class="days">${[0,1,2,3,4,5,6].map(i=>{const x=dateAt(i);return`<button data-day="${i}" aria-pressed="${i===sel}" aria-label="${TH[x.getDay()]} ${x.getDate()}/${x.getMonth()+1}">${TS[x.getDay()]}<b>${x.getDate()}</b></button>`}).join('')}</div>
-  <div class="ppl"><div><b>Số người ăn</b><span class="mut">Công thức và đồ cần mua tính theo số này</span></div><div class="step"><button data-on="-1" aria-label="Bớt một người">−</button><output>${o.n} người</output><button data-on="1" aria-label="Thêm một người">+</button></div></div>
+  <div class="ppl"><div><b>Số người ăn</b><span class="mut">Công thức và đồ cần mua tính theo số này</span></div><div class="step"><button data-on="-1" aria-label="Bớt một người">−</button><output>${o.n} người</output><button data-on="1" aria-label="Thêm một người">+</button></div>
+  <div><b>Số món bữa tối</b><span class="mut">${['Một món mặn, ăn với cơm','Món mặn và canh hoặc rau','Món mặn, canh và rau'][dishes()-1]}</span></div><div class="nm3" role="group" aria-label="Số món bữa tối">${[1,2,3].map(x=>`<button data-om="${x}" aria-label="${x} món" aria-pressed="${dishes()===x}">${x}</button>`).join('')}</div></div>
   <div class="home"><section><div class="bar" style="margin-top:14px"><h2>Trưa</h2><button class="sw" data-swap="trua" aria-label="Đổi bữa trưa, đang là ${d.trua.name}">Đổi món</button></div>
   <a ${pic(d.trua,'hero',960,{at:` href="#/mon/${d.trua.id}"`,html:`<div><strong>${d.trua.name}</strong>${C.CUI[d.trua.cui]} · ${time(d.trua.min)} · ${kc(d.trua.k)} kcal/phần</div>`})}</a></section>
-  <section><div class="bar" style="margin-top:14px"><h2>Tối, ăn với cơm</h2></div><ul class="meal">${row('man','Mặn')}${row('canh','Canh')}${row('rau','Rau')}</ul>
+  <section><div class="bar" style="margin-top:14px"><h2>Tối, ăn với cơm</h2></div><ul class="meal">${night(i0+sel).map(s=>row(s,NAME[s])).join('')}</ul>
   <div class="row"><a class="btn" href="#/cho">Đồ cần mua</a><button class="btn g" data-share="menu">Gửi thực đơn</button></div></section></div>
   <details><summary>Cài đặt gợi ý</summary><div class="set">
   <label>Nấu tối đa mỗi món<select data-opt="max">${[[30,'30 phút'],[60,'1 giờ'],[100,'Khoảng 1 giờ rưỡi']].map(([v,t])=>`<option value="${v}"${o.max===v?' selected':''}>${t}</option>`).join('')}</select></label>
@@ -85,7 +86,10 @@ function dish(r){if(!r)return'<h1>Không thấy món này</h1><p><a href="#/kho"
   ${r.cui!=='E'?`<div class="row"><button class="btn g" data-bad>${bad?'Cho gợi ý lại món này':'Đừng gợi ý món này'}</button></div>`:''}</section></div>`}
 
 const CAT={meat:'Thịt, cá, trứng, đậu',veg:'Rau củ',dry:'Bún, gạo, đồ khô, đồ hộp',spice:'Gia vị, xem nhà còn không'};
-function buyList(){const{days,i0}=menus(),n=opt().n,it=[];for(let i=sel;i<Math.min(7,sel+buyDays);i++)for(const s of C.SLOTS)it.push({r:days[i0+i][s],k:n/days[i0+i][s].y});return C.shopping(it)}
+// số món bữa tối: chưa chọn thì theo số người (1 người 1 món, 2 người 2 món, từ 3 người 3 món); 2 món thì canh và rau luân phiên theo ngày
+const dishes=()=>{const o=opt();return o.m||Math.min(3,o.n)};
+const night=i=>[['man'],['man',i%2?'rau':'canh'],['man','canh','rau']][dishes()-1];
+function buyList(){const{days,i0}=menus(),n=opt().n,it=[];for(let i=sel;i<Math.min(7,sel+buyDays);i++)for(const s of ['trua',...night(i0+i)])it.push({r:days[i0+i][s],k:n/days[i0+i][s].y});return C.shopping(it)}
 const buyKey=()=>keyOf(dateAt(sel))+'x'+buyDays;
 function buy(){const L=buyList(),dn=(get('buy',{})[buyKey()])||[],dt=dateAt(sel),left=7-sel;
   return`<h1>Đi chợ</h1><p class="mut">Từ ${TH[dt.getDay()].toLowerCase()} ${dt.getDate()}/${dt.getMonth()+1}, theo thực đơn gợi ý.</p>
@@ -124,7 +128,7 @@ function need(){const b=get('body',{});if(!b.w)return'';const r=K.need(b);
   return`<p style="margin-top:14px">Cơ thể tiêu hao khoảng <b>${kc(r.tdee)} kcal/ngày</b>. ${r.low&&b.cut>0?`Cân nặng của bạn đang ở phần thấp của mức bình thường (BMI ${String(r.bmi).replace('.',',')}), trang không tính mức giảm cân. Nên hỏi bác sĩ hoặc chuyên gia dinh dưỡng.`:`Nên ăn khoảng <b>${kc(r.kcal)} kcal/ngày</b>.`}</p><button class="btn v" data-use="${r.kcal}">Dùng ${kc(r.kcal)} kcal</button><p class="mut" style="margin-top:8px">Theo công thức Mifflin-St Jeor. Số đo chỉ lưu trên điện thoại này.</p>`}
 
 async function share(kind){let t;
-  if(kind==='menu'){const{days,i0}=menus(),d=days[i0+sel],x=dateAt(sel);t=`${TH[x.getDay()]} ${x.getDate()}/${x.getMonth()+1} · ${opt().n} người\nTrưa: ${d.trua.name}\nTối: ${d.man.name}, ${d.canh.name}, ${d.rau.name}`}
+  if(kind==='menu'){const{days,i0}=menus(),d=days[i0+sel],x=dateAt(sel);t=`${TH[x.getDay()]} ${x.getDate()}/${x.getMonth()+1} · ${opt().n} người\nTrưa: ${d.trua.name}\nTối, ăn với cơm: ${night(i0+sel).map(s=>d[s].name).join(', ')}`}
   else{const L=buyList();t='Đi chợ ('+opt().n+' người)\n'+Object.entries(CAT).filter(([c])=>L[c].length).map(([c,n])=>'\n'+n+'\n'+L[c].map(x=>'- '+x.text+(x.cz?' ('+x.cz+')':'')).join('\n')).join('\n')}
   if(navigator.share)try{await navigator.share({text:t});return}catch(e){if(e.name==='AbortError')return}
   try{await navigator.clipboard.writeText(t);toast('Đã chép, dán vào tin nhắn là gửi được')}catch(e){toast('Máy không cho chép tự động')}}
@@ -150,6 +154,7 @@ $.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;c
   if(d.f){shown=48;if(d.f==='fav')filt.fav=!filt.fav;else filt[d.f]=filt[d.f]===d.v?'':d.v;return render(true)}
   if(d.n){ser=Math.min(24,Math.max(1,(ser||(r.yu!=='phần'?r.y:opt().n))+ +d.n));const done=[...$.querySelectorAll('.steps input')].map(x=>x.checked);render(true);$.querySelectorAll('.steps input').forEach((x,i)=>x.checked=done[i]);return}
   if(d.on){const o=opt();o.n=Math.min(20,Math.max(1,o.n+ +d.on));set('opt',o);return render(true)}
+  if(d.om){const o=opt();o.m=+d.om;set('opt',o);return render(true)}
   if(d.buy){buyDays=+d.buy;return render(true)}
   if('clear'in d){set('bad',[]);render(true);return toast('Đã cho gợi ý lại tất cả')}
   const flip=k=>{const L=get(k,[]),i=L.indexOf(r.id);i<0?L.push(r.id):L.splice(i,1);set(k,L);render(true);return i<0};

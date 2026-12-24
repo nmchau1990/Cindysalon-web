@@ -51,27 +51,30 @@
 
 # mi-quang-ga | Mì Quảng gà | nước xâm xấp, nghệ, lạc | V | to | ga | 60 | 0 | 2026-12-24
 - 1 kg đùi gà chặt miếng
-- 200 g tôm
+- 200 g ba chỉ thái miếng
 - 700 g mì Quảng (hoặc bánh phở bản to)
+- 2 cây sả đập dập
 - 4 củ hành khô băm
 - 4 tép tỏi băm
 - 1,5 tp bột nghệ
 - 3 tc nước mắm
+- 1 tp muối
 - 1 tc đường
 - 0,5 tp tiêu
 - 4 tc dầu ăn
-- 4 quả trứng
+- 20 quả trứng cút
 - 60 g lạc rang giã
 - 4 cái bánh đa vừng
 - 1 đĩa rau sống
 - 1 lít nước
-1. Ướp gà với nửa hành tỏi, nghệ, 2 thìa canh nước mắm, đường, tiêu 20 phút.
-2. Luộc trứng 9 phút, bóc vỏ.
-3. Phi hành tỏi còn lại, xào gà săn vàng 6–7 phút. Đổ nước, đun sôi rồi nấu nhỏ lửa 25 phút tới khi gà chín mềm.
-4. Cho tôm vào nấu 2–3 phút, nêm nốt nước mắm. Nước phải đậm vì chỉ chan ít.
-5. Trụng mì, đặt lên rau sống, xếp gà, tôm, trứng, chan nước xâm xấp nửa bát.
+1. Ướp gà và ba chỉ với nửa hành tỏi, nghệ, 2 thìa canh nước mắm, muối, đường, tiêu 20 phút.
+2. Luộc trứng cút 5 phút, bóc vỏ.
+3. Phi hành tỏi còn lại, xào sả, gà, ba chỉ săn vàng 6–7 phút. Đổ nước, đun sôi rồi nấu nhỏ lửa 25 phút tới khi gà chín mềm.
+4. Cho trứng cút vào đun 5 phút, nêm nốt nước mắm. Nước phải đậm vì chỉ chan ít.
+5. Trụng mì, đặt lên rau sống, xếp gà, thịt, trứng, chan nước xâm xấp nửa bát.
 6. Rắc lạc, hành hoa, bẻ bánh đa vào ăn.
 ! Mì Quảng không chan ngập như phở, nước chỉ vừa đủ trộn.
+@ VnExpress Cooking, Mì Quảng gà | https://vnexpress.net/doi-song-cooking-cach-nau-mi-quang-ga-4520523.html
 
 # hu-tieu | Hủ tiếu Nam Vang | tôm, thịt băm, nước ngọt xương | V | to | heo | 95 | 0 | 2026-12-24
 - 1 kg xương heo
@@ -99,27 +102,29 @@
 
 # bun-ca | Bún cá rán | cà chua, dứa, thì là | V | to | ca | 60 | 0 | 2026-12-24
 - 700 g phi lê cá trắng
-- 600 g xương heo
-- 5 quả cà chua
+- 500 g xương heo
+- 1 củ hành tây
+- 1 miếng gừng
+- 4 quả cà chua
 - 150 g dứa
 - 200 g cần tây
 - 800 g bún tươi
 - 3 củ hành khô
-- 1 tp bột nghệ
-- 3 tc bột năng
 - 3 tc nước mắm
-- 2 tc nước me hoặc giấm bỗng
+- 2 tc giấm bỗng hoặc nước me
 - 6 tc dầu ăn
-- 1 bó thì là, hành hoa
+- 30 g thì là
+- 30 g hành hoa
 - 2 lít nước
 - 0,5 tp tiêu
-1. Chần xương, ninh với nước 45 phút, lọc lấy nước dùng.
-2. Cắt cá miếng vừa ăn, ướp nghệ, tiêu, 1 thìa canh nước mắm 15 phút. Áo mỏng bột năng.
+1. Chần xương, ninh với nước cùng hành tây, gừng nướng 60 phút, hớt bọt, lọc lấy nước dùng.
+2. Cắt cá miếng vừa ăn, ướp tiêu, 1 thìa canh nước mắm 15 phút, rồi thấm thật khô.
 3. Rán cá lửa vừa to tới khi vàng giòn và chín hẳn, khoảng 3–4 phút mỗi mặt.
-4. Phi hành, xào cà chua và dứa 4 phút, đổ nước dùng, đun sôi 5 phút. Nêm nước mắm, nước me.
+4. Phi hành, xào cà chua và dứa 4 phút, đổ nước dùng, đun sôi 5 phút. Nêm nước mắm, giấm bỗng.
 5. Cho cần cắt khúc và thì là vào, tắt bếp.
 6. Trụng bún, xếp cá, chan nước.
-! Xếp cá lên sau khi chan nước để giữ độ giòn.
+! Xếp cá lên sau khi chan nước để giữ độ giòn. Cá thật khô thì tự vàng giòn, không cần áo bột.
+@ VnExpress Cooking, Bún cá | https://vnexpress.net/doi-song/cooking/mon-an/bun-ca-27299
 
 # chao-ga | Cháo gà | ấm bụng, dễ ăn | V | to | ga | 75 | 0 | 2026-12-24
 - 1 kg gà (đùi hoặc nửa con)
@@ -196,17 +201,19 @@
 ! Nồi chiên không dầu: 190°C khoảng 22 phút, lật giữa chừng.
 
 # thit-rang-chay-canh | Thịt rang cháy cạnh | đơn giản, tốn cơm | V | man | heo | 25 | 0 | 2026-12-24
-- 600 g ba chỉ thái miếng mỏng
-- 3 củ hành khô băm
+- 600 g ba chỉ thái miếng dày 5 mm
+- 3 củ hành khô thái lát
 - 2 tc nước mắm
 - 1 tc đường
+- 1 tc nước hàng
 - 0,5 tp tiêu
 - 3 nhánh hành hoa
 1. Cho thịt vào chảo nguội, đun lửa vừa 10–12 phút, đảo đều cho ra mỡ và vàng cạnh.
 2. Gạn bớt mỡ, cho hành khô vào phi thơm.
-3. Thêm đường, đảo cho tan, rồi rưới nước mắm quanh chảo.
+3. Thêm đường, đảo cho tan, rồi rưới nước mắm, nước hàng quanh chảo.
 4. Rang tiếp 3–4 phút tới khi thịt săn và áo màu cánh gián. Rắc tiêu, hành hoa.
 ! Không cần cho thêm dầu.
+@ VnExpress Cooking, Ba chỉ rang cháy cạnh | https://vnexpress.net/doi-song-cooking-ba-chi-rang-chay-canh-4446759.html
 
 # ca-kho-rieng | Cá kho riềng | kiểu Bắc, thịt chắc | V | man | ca | 80 | 0 | 2026-12-24
 - 1 kg cá trắm hoặc cá chép cắt khúc
@@ -314,26 +321,31 @@
 4. Mở vung, cho hành tây và ớt, đảo lửa to tới khi cạn nước, gà chín hẳn.
 ! Trẻ ăn cùng thì bỏ ớt, vẫn thơm nhờ sả.
 
-# bo-sot-vang | Bò sốt vang | kiểu Hà Nội, ăn bánh mì | V | man | bo | 150 | 0 | 2026-12-24
-- 1 kg nạm hoặc gầu bò, cắt miếng to
-- 300 ml vang đỏ
-- 4 củ cà rốt
+# bo-sot-vang | Bò sốt vang | kiểu Hà Nội, không cà rốt | V | man | bo | 150 | 0 | 2026-12-24
+- 1 kg dẻ sườn hoặc nạm bò, cắt miếng to
+- 150 ml vang đỏ
 - 4 quả cà chua
-- 5 tép tỏi băm
-- 1 miếng gừng
+- 25 g gừng băm
+- 8 tép tỏi băm
+- 5 g thảo quả (mỗi quả khoảng 5 g)
 - 3 cái hoa hồi
 - 1 thanh quế
+- 3 lá nguyệt quế
 - 2 tc nước mắm
-- 1 tc đường
-- 1 tc cà chua cô đặc
-- 1 tc bột năng
+- 1 tp muối
+- 2 tp tiêu
+- 2 tp ớt bột ngọt
 - 3 tc dầu ăn
-1. Ướp bò với nửa phần vang, nửa tỏi, gừng, nước mắm trong 1 giờ.
-2. Phi tỏi, xào bò săn đều, thêm cà chua thái nhỏ và cà chua cô đặc, xào 5 phút.
-3. Đổ nước ướp, vang còn lại và nước nóng ngập thịt, thả hồi, quế. Hầm nhỏ lửa 90 phút.
-4. Cho cà rốt, hầm thêm 20–25 phút tới khi mềm.
-5. Nêm đường, hòa bột năng rót vào cho sánh nhẹ.
-! Ăn với bánh mì, hoặc chan phở thành phở sốt vang.
+- 20 g bơ
+- 1 tc bột mì
+1. Bóp thịt với 10 g gừng, chần 2 phút, rửa sạch. Rang thơm quế, hồi, thảo quả.
+2. Ướp bò với nước mắm, muối, tiêu, ớt bột ngọt, gừng còn lại, nửa phần tỏi, vang và gia vị rang ít nhất 1 giờ, để qua đêm càng ngon.
+3. Phi tỏi còn lại với dầu, xào cà chua thái nhỏ tới khi nhừ, cho bò vào xào săn 7–8 phút.
+4. Đổ nước ướp và 1 lít nước nóng cho ngập thịt, thêm nguyệt quế. Hầm nhỏ lửa 90–120 phút tới khi thịt mềm.
+5. Rang bột mì với bơ tới khi vàng nhạt, khuấy vào nồi, đun thêm 5 phút cho sánh.
+! Ăn với bánh mì, hoặc chan phở thành phở sốt vang. Bò sốt vang Hà Nội không cho cà rốt, khoai tây.
+@ VnExpress Cooking, Bò sốt vang kiểu Hà Nội | https://vnexpress.net/doi-song-cooking-bo-sot-vang-kieu-ha-noi-4401248.html
+@ VnExpress Cooking, Phở bò sốt vang Hà Nội | https://vnexpress.net/doi-song-cooking-pho-bo-sot-vang-ha-noi-4641011.html
 
 # canh-cu-cai-suon | Canh sườn củ cải trắng | ngọt mát | V | canh | heo | 60 | 0 | 2026-12-24
 - 500 g sườn non
