@@ -17,10 +17,7 @@ def rank(c): return 9 if LOW.search(c) else 0 if TOP.search(c) else 2 if 'ženy'
 W, A = 'https://www.ifortuna.cz/', 'https://api.ifortuna.cz/offer/'
 SKIP_SPORT = ('esport', 'duel', 'specialni', 'politika', 'spolec')
 SKIP_COMP = ('efotbal', 'esport', 'e-sport', 'virtu', 'cyber', 'simul', 'u19', 'u20', 'u21', 'u23', 'přátel', 'rezerv', 'junior')
-KEEP = ('Výsledek zápasu', 'Vítěz zápasu', 'Handicap', 'Počet gólů v zápasu', 'Počet bodů', 'Počet gemů', 'Počet gamů', 'Počet setů',
-        'Počet legů', 'Každý z týmů dá gól')
-DROP = ('poločas', 'čtvrtin', 'třetin', 'hráč', ' setu', 'dvojtip', ' a počet', 'nebo ', 'minut', 'rohů', 'karet', 'střel', 'náskok', 'inning')
-def keep(n): return n.startswith(KEEP) and not any(d in n for d in DROP)
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from chung import outs
 matches = {}; errs = []
 def get(u):
     with urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'Mozilla/5.0'}), timeout=40) as r: return json.load(r)
@@ -62,23 +59,19 @@ with sync_playwright() as p:
         for m in d.get('fixtures', []):
             ko = dt.datetime.fromtimestamp(m['startDatetime'] / 1000, Z)
             if m['kind'] != 'PREMATCH' or not now < ko < end or not m.get('hasMarkets'): continue
-            matches[m['id']] = dict(sport=sp, comp=comp, match=m['name'], ko=ko.strftime('%d.%m. %H:%M'), utc=ko.astimezone(dt.timezone.utc).strftime('%Y-%m-%dT%H:%MZ'),
+            matches[m['id']] = dict(id=m['id'], sport=sp, comp=comp, match=m['name'], ko=ko.strftime('%d.%m. %H:%M'), utc=ko.astimezone(dt.timezone.utc).strftime('%Y-%m-%dT%H:%MZ'),
                 u=f"{W}sazeni/{m['sportSeoName']}/{m['categorySeoName']}/{m['tournamentSeoName']}/{m['seoName']}?tab=offer", markets={})
     print('tran tim thay', len(matches), 'con', round(left() / 60), 'phut')
     for mid, m in matches.items():
         if left() < 60: print('het gio, dung som'); break
         try: ms = f(f'markets/api/v1_0/fixture/{mid}/markets')
         except RuntimeError as e: errs.append(str(e)); continue
-        for k in ms:
-            n = (k.get('marketTypeName') or k['name']).replace('\xa0', ' ').strip()
-            if not keep(n): continue
-            o = [[x['name'].replace('\xa0', ' ').strip(), x['odds']] for x in sorted(k['outcomes'], key=lambda x: (x['order'].get('rowOrder') or 0, x['order'].get('columnOrder') or 0)) if x.get('displayType') == 'OPEN' and x.get('odds')]
-            if len(o) == len(k['outcomes']) and len(o) > 1 and (len(o) == 3 or any(1.4 <= q <= 2.3 for _, q in o)): m['markets'].setdefault(n, []).append(o)
+        m['markets'] = outs(ms)
     b.close()
 ms = sorted((m for m in matches.values() if m['markets']), key=lambda m: (m['sport'], m['utc']))
 espn = {}
 D = now.strftime('%Y%m%d')
-for path in ('soccer/all', 'basketball/nba', 'hockey/nhl'):
+for path in ('soccer/all', 'basketball/nba', 'hockey/nhl', 'football/nfl'):
     try:
         ev = get(f'https://site.api.espn.com/apis/site/v2/sports/{path}/scoreboard?dates={D}&limit=400')['events']; espn[path] = []
         for e in ev:

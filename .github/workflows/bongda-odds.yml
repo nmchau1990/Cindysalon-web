@@ -14,6 +14,7 @@ on:
       xoa: {description: 'Chi xoa nhanh tam', type: boolean, default: false}
 permissions:
   contents: write
+  pages: write
 concurrency: bongda-odds
 jobs:
   xoa:
@@ -44,3 +45,25 @@ jobs:
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -q --orphan odds-tam && git rm -rqf --cached . && git add -f odds.json && git commit -qm "ty le tam"
           for i in 1 2 3; do git push -qf origin odds-tam && exit 0; sleep 5; done; exit 1
+  # Tab "Kieu moi": so gia Fortuna voi Pinnacle, ghi bongda/moi.json. Loi o day khong anh huong tab "Kieu cu".
+  moi:
+    needs: odds
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main}
+      - run: git fetch -q origin odds-tam && git show FETCH_HEAD:odds.json > odds.json
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - env: {K: '${{ secrets.ODDS_API_KEY }}'}
+        run: if [ -n "$K" ]; then pip install -q playwright && playwright install --with-deps chromium; fi
+      - env: {ODDS_API_KEY: '${{ secrets.ODDS_API_KEY }}'}
+        run: python .github/scripts/moi.py
+      - env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add bongda/moi.json; git diff --cached --quiet && exit 0
+          git commit -qm "bongda: keo kieu moi"
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" >/dev/null || echo "web se len cung ban cap nhat sau"
