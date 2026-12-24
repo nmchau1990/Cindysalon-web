@@ -338,6 +338,13 @@
    "bet": {
     "u": "https://www.ifortuna.cz/sazeni/fotbal/turecko-1/turecko-pohar/keciorengucu-kocaelispor?tab=offer",
     "cz": "Výsledek zápasu → Kocaelispor"
+   },
+   "live": {
+    "score": "1-3",
+    "min": "nghỉ giữa hiệp",
+    "at": "13:59",
+    "state": "live",
+    "now": "good"
    }
   }
  ],
