@@ -1,5 +1,5 @@
 (async()=>{
-const C=Core,K=Calo,$=document.getElementById('app'),V='14';
+const C=Core,K=Calo,$=document.getElementById('app'),V='15';
 const mem={};const get=(k,d)=>{try{const v=localStorage.getItem('monan.'+k);return v?JSON.parse(v):d}catch(e){return k in mem?mem[k]:d}};
 const set=(k,v)=>{mem[k]=v;try{localStorage.setItem('monan.'+k,JSON.stringify(v))}catch(e){}};
 let ALL;
@@ -103,6 +103,21 @@ function buy(){const L=buyList(),dn=(get('buy',{})[buyKey()])||[],dt=dateAt(sel)
   ${Object.entries(CAT).map(([c,t])=>L[c].length?`<h2>${t}</h2><ul class="buy">${L[c].map(x=>`<li><label><input type="checkbox" data-got="${x.text.replace(/"/g,'')}"${dn.includes(x.text)?' checked':''}><span><b>${x.text}</b>${x.cz?`<span class="cz" lang="cs">${x.cz}</span>`:''}</span></label></li>`).join('')}</ul>`:'').join('')}
   <div class="row"><button class="btn" data-share="buy">Gửi danh sách</button></div>`}
 
+// ----- nhà có gì nấu nấy -----
+const GRP={m:'Thịt, cá, trứng',r:'Rau củ',k:'Bún, gạo, đồ khô'};
+let more={};
+function pantry(){const H=get('have',[]);
+  return`<h1>Nhà có gì nấu nấy</h1><p class="mut" style="margin-top:6px">Bấm những thứ đang có sẵn. Hành, tỏi, gừng, rau thơm và gia vị coi như nhà đã có.</p>
+  ${Object.entries(GRP).map(([g,t])=>`<h3>${t}</h3><div class="chips wrap" role="group" aria-label="${t}">${C.HAVE.filter(h=>h[2]===g).map(h=>`<button data-have="${h[0]}" aria-pressed="${H.includes(h[0])}">${h[1]}</button>`).join('')}</div>`).join('')}
+  <div id="can">${canCook()}</div><button class="btn go" data-jump hidden></button>`}
+function showCan(){const e=document.getElementById('can');if(!e)return;e.innerHTML=canCook();jump()}
+function jump(){const g=document.querySelector('.go'),e=document.getElementById('can');if(!g||!e)return;const n=get('have',[]).length?canList().length:0;g.textContent=`Xem ${n} món gợi ý`;g.hidden=!n||e.getBoundingClientRect().top<innerHeight*.7}
+const canList=()=>{const bad=get('bad',[]);return C.cook(ALL,get('have',[]),{mild:own().mild}).filter(x=>!bad.includes(x.r.id))};
+function canCook(){const H=get('have',[]);if(!H.length)return'<p class="mut" style="margin-top:22px">Chưa chọn thứ nào.</p>';
+  const L=canList(),T=['Nấu được ngay','Thiếu 1 thứ','Thiếu 2 thứ'];
+  const row=x=>`<li><a href="#/mon/${x.r.id}" tabindex="-1" aria-hidden="true">${img(x.r,'',330)}</a><a href="#/mon/${x.r.id}"><span class="nm">${x.r.name}</span><span class="mut">${line(x.r,C.KIND[x.r.kind])}</span>${x.miss.length?`<span class="miss">Mua thêm: ${x.miss.join(', ')}</span>`:''}${x.sub.length?`<span class="mut sub">${x.sub.map(z=>`Thay ${z[0]} bằng ${z[1].toLowerCase()}${/xay/.test(z[0])?' băm nhỏ':''}`).join('. ')}</span>`:''}</a></li>`;
+  return`<div class="bar" style="margin-top:26px"><p style="margin:0"><b>Đã chọn ${H.length} thứ</b></p><button class="sw" data-nohave>Bỏ chọn hết</button></div>`+(L.length?T.map((t,m)=>{const Z=L.filter(x=>x.miss.length===m),n=more[m]||8;return Z.length?`<h2 id="m${m}">${t} <span class="mut">${Z.length} món</span></h2><ul class="meal have">${Z.slice(0,n).map(row).join('')}</ul>${Z.length>n?`<div class="row"><button class="btn g" data-moreh="${m}">Xem thêm ${Math.min(12,Z.length-n)} món</button></div>`:''}`:''}).join(''):'<p style="margin-top:14px">Chưa có món nào hợp. Chọn thêm một thứ nữa.</p>')}
+
 // ----- ăn kiêng -----
 const dk=()=>Object.assign({kcal:2100,n:3},get('diet',{}));
 const logOf=()=>get('log',{})[keyOf(dateAt(0))]||[];
@@ -140,19 +155,23 @@ async function share(kind){let t;
 
 async function wake(on){try{if(on&&!lock&&'wakeLock'in navigator){lock=await navigator.wakeLock.request('screen');lock.addEventListener('release',()=>lock=null);if(go().v!=='mon')lock&&lock.release()}else if(!on&&lock)lock.release()}catch(e){}}
 function render(keep){const g=go(),y=scrollY;
-  $.innerHTML=g.v==='kho'?store():g.v==='mon'?dish(BY[g.id]):g.v==='cho'?buy():g.v==='kieng'?diet():home();
+  $.innerHTML=g.v==='kho'?store():g.v==='mon'?dish(BY[g.id]):g.v==='cho'?buy():g.v==='kieng'?diet():g.v==='cosan'?pantry():home();
   document.title=g.v==='mon'&&BY[g.id]?BY[g.id].name:'Hôm nay ăn gì';
-  document.querySelectorAll('#nav a').forEach((a,i)=>{const on=['nay','kho','kieng','cho'][i]===g.v;on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
-  scrollTo(0,keep?y:0);wake(g.v==='mon');if(g.v==='mon'&&BY[g.id]&&picOf(g.id))credit(g.id)}
+  document.querySelectorAll('#nav a').forEach((a,i)=>{const on=['nay','cosan','kho','kieng','cho'][i]===g.v;on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+  scrollTo(0,keep?y:0);jump();wake(g.v==='mon');if(g.v==='mon'&&BY[g.id]&&picOf(g.id))credit(g.id)}
 async function credit(id){try{const n=picOf(id).slice(5),j=await(await fetch('https://commons.wikimedia.org/w/api.php?action=query&prop=imageinfo&iiprop=extmetadata&iiextmetadatafilter=Artist|LicenseShortName&format=json&formatversion=2&origin=*&titles='+encodeURIComponent('File:'+n))).json(),m=j.query.pages[0].imageinfo[0].extmetadata,t=new DOMParser().parseFromString((m.Artist||{}).value||'','text/html').body.textContent.trim().replace(/\s+/g,' ').slice(0,60),e=document.querySelector('#cred a');if(e&&go().id===id)e.textContent=(ANHNL[id]?ANHNL[id][1]+': ':'Ảnh minh họa: ')+(t||'Wikimedia Commons')+(m.LicenseShortName?', '+m.LicenseShortName.value:'')+', Wikimedia Commons'}catch(e){}}
 const pos={};let was=location.hash,moved=false;
-addEventListener('scroll',()=>{pos[location.hash]=scrollY},{passive:true});
+addEventListener('scroll',()=>{pos[location.hash]=scrollY;const g=document.querySelector('.go');if(g&&get('have',[]).length)g.hidden=document.getElementById('can').getBoundingClientRect().top<innerHeight*.7},{passive:true});
 addEventListener('hashchange',()=>{const back=pos[location.hash]||0,from=was;was=location.hash;moved=true;ser=null;render();if(/#\/mon\//.test(from)&&go().v!=='mon')scrollTo(0,back)});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(go().v==='mon')wake(true);else if(today!==keyOf(new Date())){today=keyOf(new Date());sel=0;render()}}});
 let today=keyOf(new Date());
 $.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,r=BY[go().id];
   if(d.swap)return swap(d.swap,sel);
   if(d.day){sel=+d.day;buyDays=Math.min(buyDays,7-sel);if(![1,2,3,7].includes(buyDays))buyDays=1;return render(true)}
+  if(d.have){const H=get('have',[]),i=H.indexOf(d.have);i<0?H.push(d.have):H.splice(i,1);set('have',H);more={};b.setAttribute('aria-pressed',i<0);return showCan()}
+  if('nohave'in d){set('have',[]);more={};render(true);return showCan()}
+  if(d.moreh){more[d.moreh]=(more[d.moreh]||8)+12;document.getElementById('can').innerHTML=canCook();return}
+  if('jump'in d)return document.getElementById('can').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
   if(d.share)return share(d.share);
   if('back'in d)return moved?history.back():location.hash='#/kho';
   if('more'in d){shown+=48;document.getElementById('res').innerHTML=results();return}

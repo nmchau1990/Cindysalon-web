@@ -132,6 +132,31 @@ function shopping(items){ // [{r,k}] → {nhóm:[{text,cz,from}]}
     out[c]=all.filter(e=>{if(e.q)return true;const t=qty.find(x=>x.name.toLowerCase()===e.name.toLowerCase());if(t)for(const f of e.from)if(!t.from.includes(f))t.from.push(f);return !t})
       .map(e=>({text:(e.q?(e.u==='g'&&e.q>=1000?nice(e.q/1000,'kg')+' kg ':e.u==='ml'&&e.q>=1000?nice(e.q/1000,'lít')+' lít ':nice(e.q,e.u)+' '+(e.u?e.u+' ':'')):'')+(e.q?e.name:e.name[0].toUpperCase()+e.name.slice(1)),cz:e.cz,from:e.from}))}
   return out}
-const api={CUI,KIND,PRO,SLOTS,KOF,norm,full,parse,scale,step,dens,schedule,alternatives,daily,dayNo,czech,shopping,EPOCH};
+// ----- nhà có gì nấu nấy -----
+// [mã, tên trên nút, nhóm, mẫu khớp, mẫu loại trừ]
+const HAVE=[['bachi','Thịt ba chỉ','m',/ba chỉ(?! xay)|pancetta|guanciale/],['heo','Thịt heo nạc','m',/nạc vai(?! xay)|thịt (nạc |thăn |vai )?heo(?! xay)|thịt nạc(?! (xay|vai xay))|thăn heo|cổ heo|vai hoặc cổ/],['heoxay','Thịt heo xay','m',/(heo|nạc|vai).*xay/],['suon','Sườn heo','m',/sườn/,/bò/],['gio','Chân giò','m',/chân giò/],['bo','Thịt bò','m',/bò(?! xay)|thịt bê/,/nước dùng|xay|khô|xương/],['boxay','Thịt bò xay','m',/bò xay|cừu.*xay/],['ga','Thịt gà','m',/gà/,/nước|^xương|trứng|mỡ|nấm/],['vit','Vịt','m',/vịt/,/trứng/],['ca','Cá','m',/^cá( |$)|phi lê cá|cá (chép|vược|tuyết)/,/hồi|ngừ|cơm/],['hoi','Cá hồi','m',/cá hồi/],['tom','Tôm','m',/^tôm/,/khô/],['muc','Mực','m',/mực/],['ngao','Ngao, vẹm','m',/ngao|vẹm/],['trung','Trứng','m',/trứng|lòng (đỏ|trắng)/,/cút|muối|bắc thảo/],['dau','Đậu phụ','m',/đậu phụ/],['xuong','Xương hầm','m',/^xương/],['xuc','Xúc xích, giăm bông, thịt hun khói','m',/xúc xích|lạp xưởng|giăm bông|hun khói|giò lụa|xá xíu/],
+['cai','Rau cải ngọt, cải thìa','r',/cải (ngọt|thìa|rổ|bẹ|xoăn|cúc)|ngồng cải/],['bapcai','Bắp cải','r',/bắp cải/,/dưa|tí hon/],['thao','Cải thảo','r',/cải thảo/],['xoi','Cải bó xôi','r',/bó xôi/],['muong','Rau muống','r',/rau muống/],['cachua','Cà chua','r',/cà chua/,/cô đặc/],['khoai','Khoai tây','r',/khoai tây/],['carot','Cà rốt','r',/cà rốt/],['suhao','Su hào','r',/su hào/],['suplo','Súp lơ','r',/súp lơ/],['dauque','Đậu que','r',/đậu (que|đũa)/],['halan','Đậu Hà Lan','r',/đậu hà lan/],['duachuot','Dưa chuột','r',/dưa chuột/,/muối/],['bingoi','Bí ngòi, bí xanh','r',/bí (ngòi|xanh)|mướp/,/đắng/],['bido','Bí đỏ','r',/bí đỏ/],['catim','Cà tím','r',/cà tím/],['otchuong','Ớt chuông','r',/ớt chuông/],['nam','Nấm tươi','r',/nấm/,/khô/],['gia','Giá đỗ','r',/^giá/],['can','Cần tây','r',/cần tây/,/củ/],['he','Hẹ','r',/^hẹ/,/tây/],['susu','Su su','r',/su su/],['cucai','Củ cải trắng','r',/^(củ )?cải trắng/],['dua','Dứa','r',/^dứa/],['duachua','Dưa cải chua','r',/dưa (cải|bắp)|kim chi/],['mang','Măng','r',/^măng/,/tây/],['xalach','Xà lách','r',/xà lách/],
+['com','Cơm nguội, gạo','k',/cơm nguội|^gạo/,/nếp/],['bun','Bún','k',/bún/],['pho','Bánh phở, hủ tiếu','k',/bánh phở|hủ tiếu|mì quảng/],['mi','Mì sợi, mì trứng','k',/^mì (trứng|sợi|tươi)/],['mien','Miến','k',/miến/],['y','Mì Ý, nui','k',/spaghetti|tagliatelle|penne|linguine|bucatini|^nui|mì ống|lasagne/],['nep','Gạo nếp','k',/gạo nếp/],['cotdua','Nước cốt dừa','k',/cốt dừa/],['lac','Lạc, hạt điều','k',/^lạc|hạt điều/,/màu/],['phomai','Phô mai','k',/phô mai|parmigiano|pecorino|mozzarella|gruyère|cheddar|eidam|feta|mascarpone/],['bo_','Bơ','k',/^bơ(?! lạc)/],['mocnhi','Mộc nhĩ, nấm hương khô','k',/mộc nhĩ|nấm hương khô/],['kem','Sữa, kem','k',/^(sữa|kem)/,/chua|đặc/],['banhmi','Bánh mì','k',/bánh mì/]];
+// thịt gần giống dùng thay được
+const SWAP={heoxay:['heo','bachi'],heo:['bachi'],bachi:['heo'],boxay:['bo'],hoi:['ca'],ca:['hoi']};
+const LEFT=/^(củ hành|hành|tỏi|gừng|chanh|ớt(?! chuông)|sả|mùi|rau (thơm|răm|sống|mùi)|rễ mùi|gốc|thì là|tía tô|kinh giới|húng|ngổ|rau ngổ|xạ hương|hương thảo|lá|chanh thái|chanh vàng|hẹ tây|hành phi|mùi tây|nước|bột|vani|quẩy|bạc hà|ớt|mỡ|xô thơm|nguyệt quế|dầu)/i;
+const RARE=/tương cà ri|doubanjiang|nam prik|nước cốt me|mắm tôm|mắm ruốc|đậu xị|hoa tiêu|tương đen|tương ngọt|trứng muối|mei cai|cải muối|thính|bạch hoa|cá cơm muối/i;
+function needs(r){ // những thứ chính phải có → [{k:[mã],n:tên}]
+  if(r.need)return r.need;const o=[];
+  for(const g of r.ing)for(const raw of g.items){if(/tùy ý|nếu (có|thích)/.test(raw))continue;
+    for(const part of split(raw)){const m=part.match(/^(?:\d+(?:,\d+)?) (.+)$/);let n=base((m?m[1]:part).replace(/^(kg|g|ml|lít|tc|tp|con|quả|củ(?= (hành|cà|su|khoai|gừng|cải|dền|củ))|tép|bó|cây|nhánh|cái|lá|nắm|lát|miếng|nhúm|thanh|gói|đĩa|gốc|cọng|bát|hộp) /,''));if(!n)continue;const s=n.toLowerCase();
+      const k=/^(nước|bột|dầu|mỡ|hành phi)/.test(s)&&!/cốt dừa/.test(s)?[]:HAVE.filter(h=>h[3].test(s)&&!(h[4]&&h[4].test(s.replace(/ hoặc .*/,'')))).map(h=>h[0]);
+      if(!k.length&&!RARE.test(s)&&(LEFT.test(s)||SPICE.test(n)))continue;
+      if(!o.some(x=>k.length?x.k.join()===k.join():x.n===n))o.push({k,n})}}
+  return r.need=o}
+function cook(all,have,o={}){ // have: mã đã chọn → món xếp theo số thứ còn thiếu
+  const H=new Set(have);
+  return all.filter(r=>r.kind!=='khac'&&!(o.mild&&r.hot>1)).map(r=>{const miss=[],sub=[],use=new Set;
+    for(const x of needs(r)){const a=x.k.filter(k=>H.has(k));if(a.length){a.forEach(k=>use.add(k));continue}
+      const b=x.k.flatMap(k=>SWAP[k]||[]).find(k=>H.has(k));if(b){use.add(b);sub.push([x.n,HAVE.find(h=>h[0]===b)[1]]);continue}
+      miss.push(x.n)}
+    return{r,miss,sub,use:use.size}}).filter(x=>x.use&&x.miss.length<3&&x.use>=x.miss.length)
+    .sort((a,b)=>a.miss.length-b.miss.length||b.use-a.use||a.sub.length-b.sub.length||(a.r.cui==='E')-(b.r.cui==='E')||a.r.min-b.r.min)}
+const api={HAVE,needs,cook,CUI,KIND,PRO,SLOTS,KOF,norm,full,parse,scale,step,dens,schedule,alternatives,daily,dayNo,czech,shopping,EPOCH};
 if(typeof module!=='undefined')module.exports=api;else root.Core=api;
 })(this);

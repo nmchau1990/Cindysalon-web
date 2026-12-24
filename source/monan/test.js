@@ -15,5 +15,10 @@ for(const o of[{},{mild:1},{max:30},{max:60},{max:30,mild:1}]){const n=1500,s=C.
 const s=C.schedule(A,8,{});s.slice(0,8).forEach((d,i)=>console.log(i,C.SLOTS.map(k=>d[k].name).join(' | ')));
 console.log(JSON.stringify(C.shopping(C.SLOTS.map(k=>({r:s[2][k],k:1}))),null,0));
 console.log(A.find(r=>r.id==='bun-cha').ing.flatMap(g=>g.items).map(l=>C.scale(l,1.5)));
+// nhà có gì nấu nấy: món phải có đúng nguyên liệu chính
+const nd=id=>C.needs(A.find(r=>r.id===id)).flatMap(x=>x.k);
+for(const[id,...k]of[['pho-bo','bo','pho','xuong'],['ga-xao-sa-ot','ga'],['thit-kho-tau','bachi','trung'],['muc-xao-dua','muc','dua','cachua'],['nom-ga-bap-cai','ga','bapcai','carot'],['canh-ngao','ngao','cachua']])for(const x of k)if(!nd(id).includes(x))bad('nguyên liệu chính',id,x,nd(id).join());
+for(const h of C.HAVE)if(!A.some(r=>C.needs(r).some(x=>x.k.includes(h[0]))))bad('nút không khớp món nào',h[1]);
+const ck=C.cook(A,['bachi','trung','cai']);if(!ck.length||ck[0].miss.length||!ck.some(x=>x.r.id==='thit-kho-tau'&&!x.miss.length)||ck.some(x=>x.miss.length>2))bad('gợi ý theo đồ có sẵn');
 console.log('lỗi:',e)
 process.exit(e?1:0)
