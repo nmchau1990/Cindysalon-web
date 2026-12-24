@@ -51,11 +51,10 @@
     "cz": "Počet gólů v zápasu → Více než 1.5"
    },
    "live": {
-    "score": "0-0",
-    "min": "nghỉ giữa hiệp",
-    "at": "17:36",
-    "state": "live",
-    "now": "even"
+    "score": "2-0",
+    "at": "19:04",
+    "state": "end",
+    "result": "win"
    }
   },
   {
