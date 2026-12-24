@@ -1,55 +1,74 @@
-# pho-bo | Phở bò Hà Nội | tái chín, nước trong | V | to | bo | 420 | 0
-- 2 kg xương ống bò, chặt khúc
-- 600 g nạm hoặc bắp bò
+# pho-bo | Phở bò Hà Nội | tái nạm, nước trong, kiểu Bắc | V | to | bo | 480 | 0
+- 1 kg xương ống bò, chặt khúc
+- 500 g xương sườn hoặc đuôi bò
+- 500 g nạm bò
 - 300 g thăn bò (ăn tái)
 - 800 g bánh phở tươi (hoặc 400 g khô)
-- 5 lít nước
-- 1 củ gừng to (80 g)
-- 2 củ hành tây
-- 5 củ hành khô
-- 4 cái hoa hồi
-- 1 thanh quế (5 cm)
-- 1 quả thảo quả
-- 3 nụ đinh hương
-- 1 tc hạt mùi
-- 1 tc muối
-- 4 tc nước mắm
-- 20 g đường phèn
-- 1 bó hành hoa, mùi
-- Chanh, ớt, tiêu, giấm tỏi
-1. Ngâm xương trong nước muối loãng 1–2 giờ cho ra hết máu. Cho vào nồi nước lạnh, đun sôi mạnh 10 phút, đổ nước đi, rửa sạch từng khúc xương.
-2. Nướng gừng, hành tây, hành khô trên bếp hoặc trong lò 220°C tới khi xém vỏ. Cạo sạch lớp cháy, đập dập gừng.
-3. Cho xương vào nồi với 5 lít nước lạnh và muối. Đun sôi rồi hạ lửa thật nhỏ, chỉ sôi lăn tăn, mở hé vung. Hớt bọt liên tục trong 30 phút đầu.
-4. Thả gừng, hành nướng và nạm bò vào. Sau khoảng 90 phút, nạm mềm thì vớt ra, ngâm nước lạnh 10 phút cho khỏi thâm rồi để ráo.
-5. Ninh xương tiếp, tổng cộng khoảng 6 giờ. Hụt nước thì châm thêm nước sôi.
-6. Rang hồi, quế, thảo quả đập dập, đinh hương, hạt mùi trên chảo khô lửa nhỏ 2–3 phút cho dậy mùi. Bỏ vào túi vải, thả vào nồi trong 45 phút cuối rồi vớt ra.
-7. Lọc nước dùng, hớt bớt mỡ. Nêm nước mắm và đường phèn. Nước phải hơi đậm hơn canh một chút vì còn chan vào bánh.
-8. Thái nạm mỏng ngang thớ. Thăn bò để ngăn đá 20 phút cho dễ thái, thái thật mỏng.
-9. Chần bánh phở vài giây, cho vào bát, xếp nạm, thịt tái, hành mùi. Đun nước dùng sôi sùng sục rồi chan thẳng lên thịt tái.
-! Nước đục là do đun to lửa. Trẻ nhỏ và bà bầu nên ăn thịt chín, nhúng thăn vào nước sôi tới khi hết đỏ. Nấu một nồi to, chia hộp cấp đông nước dùng được khoảng 3 tháng.
-
-# pho-ga | Phở gà | nước thanh, không quế hồi | V | to | ga | 100 | 0
-- 1 con gà ta hoặc gà thả vườn (1,6 kg)
-- 800 g bánh phở tươi (hoặc 400 g khô)
-- 3 lít nước
-- 1 củ gừng (50 g)
+- 4 lít nước
+- 15 g sá sùng khô (hoặc tôm khô)
+- 60 g gừng
 - 1 củ hành tây
 - 4 củ hành khô
-- 1 nắm gốc mùi, gốc hành
-- 3 tc nước mắm
-- 1 tp muối
-- 15 g đường phèn
-- 1 bó hành hoa, mùi
+- 10 g rễ mùi
+- 12 g muối
+- 10 g đường phèn
+- 45 g nước mắm
+- 60 g hành hoa
+- 20 g mùi
+- 10 g húng Láng
+= Gia vị khô
+- 3 g hoa hồi (mỗi cái khoảng 1 g)
+- 4 g quế (thanh dài 5 cm khoảng 4 g)
+- 5 g thảo quả (mỗi quả khoảng 5 g)
+- 3 g hạt mùi
+- 1 g tiêu sọ
+= Ăn kèm
+- 30 g giấm tỏi
+- 1 quả chanh
+- 2 quả ớt
+1. Ngâm xương trong nước muối loãng (10 g muối mỗi lít) 2 giờ, thay nước một lần. Cho vào nồi nước lạnh, đun sôi 10 phút, đổ nước đi, rửa sạch từng khúc. Chần nạm riêng 3 phút, rửa sạch.
+2. Nướng gừng, hành tây, hành khô cả vỏ tới khi xém thơm, 15–20 phút. Cạo sạch lớp cháy, đập dập gừng. Rửa kỹ sá sùng cho hết cát, nướng hoặc rang vàng.
+3. Cho xương, nạm, sá sùng vào nồi với 4 lít nước lạnh, muối và đường phèn. Sôi thì hớt sạch bọt, hạ lửa thật nhỏ, chỉ để sôi lăn tăn, mở vung.
+4. Sau 45–60 phút, xiên đũa qua nạm dễ dàng thì vớt ra, ngâm nước lạnh 10 phút cho khỏi thâm, để ráo.
+5. Thả gừng, hành nướng vào, ninh tiếp, tổng cộng 5–6 giờ. Hụt nước thì châm nước sôi.
+6. Rang gia vị khô trên chảo lửa nhỏ 2 phút cho dậy mùi, đập dập thảo quả, bỏ hết vào túi vải. Thả vào nồi trong 45 phút cuối cùng rễ mùi, rồi vớt ra.
+7. Lọc nước dùng, hớt bớt mỡ. Lúc này mới nêm nước mắm: cho sớm nước sẽ chua. Nếm thấy hơi đậm hơn canh là vừa.
+8. Thái nạm mỏng ngang thớ. Thăn để ngăn đá 20 phút cho dễ thái, thái thật mỏng. Chẻ hành hoa, thái nhỏ mùi và húng Láng.
+9. Chần bánh phở 5–10 giây, cho vào bát, xếp nạm, thịt tái, hành, mùi. Chan nước dùng đang sôi sùng sục lên thịt tái. Ăn với giấm tỏi, ớt, chanh, thêm quẩy nếu thích.
+! Phở Bắc không ăn kèm giá, tương đen, tương ớt. Không có sá sùng thì dùng tôm khô. Trẻ nhỏ và bà bầu nên ăn thịt chín, nhúng thăn vào nước sôi tới khi hết đỏ.
+@ VnExpress Cooking, Cách nấu phở bò tại nhà | https://vnexpress.net/cach-nau-pho-bo-tai-nha-4298429.html
+@ Báo Văn Hóa, Phở Hà Nội xưa của nghệ nhân Lê Văn Khánh | https://baovanhoa.vn/cach-nau-pho-ha-noi-xua-chuan-vi-ha-thanh-80-nam-ve-truoc-54228.html
+
+# pho-ga | Phở gà Hà Nội | nước thanh, lá chanh, kiểu Bắc | V | to | ga | 150 | 0
+- 1 con gà ta hoặc gà thả vườn (1,6 kg)
+- 800 g xương gà
+- 800 g bánh phở tươi (hoặc 400 g khô)
+- 3 lít nước
+- 15 g sá sùng khô (hoặc tôm khô)
+- 50 g gừng
+- 4 củ hành khô
+- 1 củ hành tây
+- 6 g hạt mùi
+- 10 g rễ mùi
+- 10 g muối
+- 10 g đường phèn
+- 36 g nước mắm
+- 60 g hành hoa
+- 20 g mùi
 - 6 lá chanh
-- Chanh, ớt, tiêu
-1. Xát gà với muối và ít gừng giã, rửa sạch.
-2. Nướng xém gừng, hành tây, hành khô rồi cạo sạch vỏ cháy.
-3. Cho gà vào nồi, ức úp xuống, đổ nước lạnh ngập. Thêm gừng, hành nướng và muối. Đun tới khi sôi thì hạ lửa nhỏ, hớt bọt, để sôi lăn tăn 35 phút.
-4. Tắt bếp, đậy vung ngâm thêm 15 phút. Xiên vào đùi thấy nước trong, không hồng (tâm thịt 74°C) là chín. Vớt gà ra nhúng nước lạnh cho da giòn.
-5. Gỡ thịt, thái miếng cả da. Bỏ xương trở lại nồi, thêm gốc mùi, ninh nhỏ lửa thêm 40 phút.
-6. Lọc nước, nêm nước mắm, đường phèn.
-7. Chần bánh phở vài giây, xếp thịt gà, hành mùi, lá chanh thái chỉ. Chan nước thật sôi.
-! Phở gà Hà Nội xưa không dùng quế, hồi; thơm nhờ hành gừng nướng và gốc mùi.
+= Ăn kèm
+- 30 g giấm tỏi
+- 1 quả chanh
+- 2 quả ớt
+1. Xát gà với 10 g muối và 10 g gừng giã, rửa sạch. Chần xương gà 3 phút, rửa sạch.
+2. Nướng xém gừng, hành tây, hành khô rồi cạo sạch vỏ cháy. Rang thơm hạt mùi. Nướng vàng sá sùng.
+3. Cho gà vào nồi, ức úp xuống, đổ 3 lít nước. Thêm nửa phần gừng, hành khô và muối. Sôi thì hạ lửa nhỏ, hớt bọt, để sôi lăn tăn 20 phút.
+4. Tắt bếp, đậy vung ngâm 30 phút. Đo giữa đùi đủ 74°C, xiên vào thấy nước trong là chín; chưa đủ thì đun thêm. Vớt gà ra ngâm nước đá cho da giòn, treo ráo.
+5. Gỡ thịt, thái miếng cả da. Bỏ xương vừa gỡ và xương gà vào nồi, thêm sá sùng, gừng còn lại, túi hạt mùi, ninh nhỏ lửa mở vung 60 phút. Cho hành tây nướng và rễ mùi vào 20 phút cuối.
+6. Lọc nước, nêm đường phèn, nước mắm vào sau cùng.
+7. Chần bánh phở 5–10 giây, xếp thịt gà, hành, mùi, lá chanh thái chỉ. Chan nước thật sôi. Ăn với giấm tỏi, ớt, chanh, thêm quẩy nếu thích.
+! Phở gà Hà Nội không dùng quế, hồi; thơm nhờ hành gừng nướng, hạt mùi và lá chanh.
+@ VnExpress Cooking, Phở gà Hà Nội truyền thống | https://vnexpress.net/pho-ga-ha-noi-truyen-thong-4643362.html
 
 # bun-cha | Bún chả Hà Nội | chả miếng và chả viên | V | to | heo | 75 | 0
 - 400 g thịt ba chỉ, thái mỏng 3–4 mm
@@ -66,8 +85,8 @@
 = Nước chấm và dưa góp
 - 100 ml nước mắm
 - 100 g đường
-- 90 ml giấm gạo
-- 600 ml nước ấm
+- 100 ml giấm gạo
+- 500 ml nước ấm
 - 4 tép tỏi băm
 - 1 quả ớt băm
 - 1 củ su hào nhỏ (hoặc nửa quả đu đủ xanh)
@@ -78,7 +97,8 @@
 4. Khuấy tan đường trong nước ấm, thêm giấm, nước mắm. Nếm vị chua ngọt nhẹ, húp được. Cho tỏi ớt vào cuối để nổi lên trên.
 5. Nướng than hoa là ngon nhất. Dùng lò thì bật nướng trên 230°C, đặt vỉ cao, mỗi mặt 6–8 phút tới khi xém cạnh. Chả viên phải chín hẳn bên trong.
 6. Hâm ấm nước chấm, thả chả nướng nóng và dưa góp vào bát. Ăn với bún và rau sống.
-! Bún chả xưa không ướp sả, tỏi, dầu hào. Nồi chiên không dầu: 200°C khoảng 12–14 phút, lật một lần.
+! Bún chả xưa chỉ ướp nước mắm, đường, tiêu, hành; không sả, dầu hào. Nước chấm theo tỷ lệ mắm 1, đường 1, giấm 1, nước 5. Nồi chiên không dầu: 200°C khoảng 12–14 phút, lật một lần.
+@ VnExpress Cooking, Bún chả Hà Nội hương vị xưa | https://vnexpress.net/doi-song-cooking-bun-cha-ha-noi-4594150.html
 
 # bun-bo-hue | Bún bò Huế | mắm ruốc, sả, ớt màu | V | to | bo | 210 | 2
 - 1 kg xương ống heo hoặc xương bò
@@ -97,7 +117,11 @@
 - 2 tc ớt bột
 - 3 tc sả băm, tỏi băm
 - 800 g bún sợi to
-- Rau sống, giá, hành, chanh, rau răm
+- 200 g rau sống
+- 150 g giá
+- 20 g hành hoa
+- 1 quả chanh
+- 10 g rau răm
 1. Chần xương, chân giò trong nước sôi 5 phút, rửa sạch.
 2. Hòa mắm ruốc với 500 ml nước lạnh, để lắng 20 phút, chỉ lấy phần nước trong.
 3. Cho xương, bắp bò, sả đập dập, gừng, hành tây và muối vào nồi nước, ninh nhỏ lửa, hớt bọt.
@@ -106,6 +130,7 @@
 6. Phi hạt điều với dầu lửa nhỏ, vớt hạt bỏ. Cho sả tỏi băm vào phi vàng, tắt bếp rồi mới cho ớt bột. Đổ phần lớn vào nồi nước dùng.
 7. Chần bún, xếp thịt, chan nước nóng, thêm hành và rau răm. Phần sa tế còn lại để riêng ai ăn cay thì thêm.
 ! Muốn cho trẻ ăn, múc nước dùng ra trước khi đổ sa tế.
+@ VnExpress Cooking, Bún bò Huế chuẩn vị truyền thống | https://vnexpress.net/doi-song-cooking-cach-nau-bun-bo-hue-chuan-vi-truyen-thong-5068345.html
 
 # bun-rieu | Bún riêu cua | cua, cà chua, đậu rán | V | to | tom | 70 | 0
 - 500 g cua đồng xay đông lạnh (hoặc 1 lọ gạch cua 160 g)
@@ -120,7 +145,11 @@
 - 1 tp đường
 - 4 củ hành khô
 - 800 g bún tươi
-- Hành hoa, tía tô, rau muống chẻ, giá
+- 20 g hành hoa
+- 10 g tía tô
+- 100 g rau muống chẻ
+- 150 g giá
+- 0,5 tp muối
 1. Chần xương, ninh với 2 lít nước khoảng 45 phút. Lọc lấy nước.
 2. Hòa cua xay với 700 ml nước và nửa thìa cà phê muối, bóp kỹ, lọc qua rây lấy nước cua. Đun lửa vừa, khuấy nhẹ tới khi ấm thì ngừng khuấy cho gạch nổi thành mảng.
 3. Trộn thịt xay, trứng, 1 thìa canh mắm tôm. Nếu dùng gạch cua lọ thì trộn luôn vào đây.
@@ -129,6 +158,7 @@
 6. Thêm cà chua, đậu rán, nêm nước mắm, nước me, đường, phần mắm tôm còn lại.
 7. Trụng bún, chan nước và riêu, ăn kèm rau sống.
 ! Tìm cua đông lạnh và gạch cua lọ ở chợ Việt (Sapa).
+@ VnExpress Cooking, Bún riêu cua đồng | https://vnexpress.net/tro-tai-nau-mon-bun-rieu-cua-dong-4339393.html
 
 # bun-bo-nam-bo | Bún bò Nam Bộ | trộn, làm nhanh | V | to | bo | 35 | 0
 - 500 g thịt bò mềm, thái mỏng
@@ -198,7 +228,9 @@
 - 2 tc nước mắm
 - 1 tp muối
 - 1 bó hành hoa, rau răm
-- Tiêu, chanh, ớt
+- 0,5 tp tiêu
+- 1 quả chanh
+- 1 quả ớt
 1. Ngâm nấm, mộc nhĩ nước ấm 20 phút, thái sợi. Ngâm miến nước lạnh 15 phút.
 2. Luộc gà với 2 lít nước lạnh, gừng, muối. Sôi thì hạ nhỏ lửa 30 phút tới khi chín hẳn, vớt ra xé thịt, bỏ xương lại nồi ninh thêm 15 phút.
 3. Phi hành khô, xào nấm và mộc nhĩ với 1 thìa canh nước mắm 3 phút.
@@ -234,7 +266,9 @@
 - 1 tp muối
 - 1 tc nước mắm
 - 2 củ hành khô
-- Hành hoa, tía tô, tiêu
+- 20 g hành hoa
+- 10 g tía tô
+- 0,5 tp tiêu
 - 2 cái quẩy
 1. Vo gạo, ngâm 1 giờ nếu có thời gian. Chần sườn 3 phút, rửa sạch.
 2. Ninh sườn với 2 lít nước và muối 40 phút, hớt bọt. Vớt sườn, gỡ thịt xé nhỏ.
@@ -278,7 +312,7 @@
 - 100 ml nước luộc thịt
 - 2 tép tỏi băm
 - 2 tc lạc rang giã
-1. Luộc thịt với ít muối và hành khoảng 25–30 phút tới khi chín hẳn, để nguội trong nước rồi thái mỏng.
+1. Luộc thịt với 2 g muối và hành khoảng 25–30 phút tới khi chín hẳn, để nguội trong nước rồi thái mỏng.
 2. Luộc tôm 2 phút tới khi đỏ và cong, bóc vỏ, bổ đôi theo sống lưng, bỏ chỉ đen.
 3. Phi tỏi, cho tương đen, bơ lạc, nước luộc thịt, đun nhỏ lửa 2 phút cho sánh. Rắc lạc.
 4. Nhúng nhanh bánh tráng vào nước, trải ra thớt ẩm.
@@ -306,28 +340,30 @@
 - 150 ml nước ấm
 - 2 tép tỏi, 1 quả ớt băm
 1. Khuấy bột gạo, bột năng, nghệ, muối với nước cốt dừa và nước lạnh. Nghỉ 30 phút, thêm hành hoa.
-2. Xào sơ ba chỉ và tôm với chút nước mắm cho chín.
+2. Xào sơ ba chỉ và tôm với 5 g nước mắm cho chín.
 3. Chảo chống dính thật nóng, 1 thìa canh dầu, cho ít hành tây, thịt, tôm. Khuấy bột, múc một muôi đổ vào, nghiêng chảo cho lan mỏng; phải nghe tiếng xèo.
-4. Rải giá, đậy vung 2 phút. Mở vung, rưới ít dầu quanh mép, để lửa vừa 3–4 phút cho giòn.
+4. Rải giá, đậy vung 2 phút. Mở vung, rưới 5 g dầu quanh mép, để lửa vừa 3–4 phút cho giòn.
 5. Gập đôi, ăn ngay với rau và nước mắm.
 ! Bột loãng và chảo nóng thì vỏ mới giòn. Dùng 2 chảo cho nhanh.
 
-# thit-kho-tau | Thịt kho tàu | trứng, nước dừa | V | man | heo | 100 | 0
-- 800 g ba chỉ, cắt miếng 4 cm
-- 6 quả trứng
-- 500 ml nước dừa
-- 4 tc nước mắm
-- 2 tc đường
-- 4 tép tỏi
+# thit-kho-tau | Thịt kho tàu | trứng, nước dừa, kiểu Nam Bộ | V | man | heo | 160 | 0
+- 1 kg ba chỉ, cắt miếng 5 cm
+- 6 quả trứng vịt hoặc trứng gà
+- 600 ml nước dừa
+- 2 tc nước mắm
+- 1 tp muối
+- 1 tc đường
+- 5 tép tỏi
 - 3 củ hành khô
-- 1 quả ớt để nguyên
-- Tiêu
-1. Chần thịt 2 phút, rửa sạch. Ướp với nước mắm, 1 thìa canh đường, tỏi hành đập dập, tiêu trong 30 phút.
-2. Luộc trứng 8–10 phút, bóc vỏ.
-3. Đun 1 thìa canh đường với 1 thìa canh nước tới khi thành màu cánh gián, cho thịt vào đảo săn 5 phút.
-4. Đổ nước dừa và thêm nước cho ngập thịt. Sôi thì hớt bọt, hạ lửa nhỏ, không đậy kín vung.
-5. Kho 45 phút, cho trứng và ớt vào, kho thêm 20–30 phút tới khi thịt mềm, nước sánh nhẹ màu hổ phách.
-! Hôm sau hâm lại ngon hơn. Dùng nước dừa đóng hộp loại không đường (coconut water), không phải nước cốt dừa.
+- 2 quả ớt
+- 0,5 tp tiêu
+1. Chần thịt 2–3 phút, rửa sạch, thấm khô.
+2. Giã tỏi, hành, ớt. Ướp thịt với hỗn hợp này cùng nước mắm, muối, đường, tiêu trong 1 giờ.
+3. Luộc trứng 10 phút, bóc vỏ.
+4. Đun sôi nước dừa cho bay bớt vị chua, cho thịt ướp vào, nước vừa xâm xấp. Sôi lại thì hớt bọt, hạ lửa liu riu, mở vung.
+5. Kho 60–70 phút tới khi thịt mềm, cho trứng vào kho thêm 20 phút tới khi nước trong, màu hổ phách. Nếm lại rồi tắt bếp.
+! Kiểu Nam Bộ không cần nước hàng, màu có từ nước dừa. Dùng nước dừa (coconut water) không đường, không phải nước cốt dừa.
+@ VnExpress Cooking, Thịt kho tàu kiểu miền Tây | https://vnexpress.net/doi-song-cooking-thit-kho-tau-kieu-mien-tay-4641845.html
 
 # ca-kho-to | Cá kho tộ | sẫm màu, đậm đà | V | man | ca | 55 | 1
 - 800 g cá cắt khoanh (cá chép, cá tra hoặc cá hồi)
@@ -342,7 +378,7 @@
 - 200 ml nước dừa hoặc nước
 - 1 tp tiêu
 - 3 nhánh hành hoa
-1. Xát cá với muối và ít giấm, rửa sạch, thấm khô.
+1. Xát cá với 10 g muối và 10 g giấm, rửa sạch, thấm khô.
 2. Ướp cá với nước mắm, 2 thìa canh đường, nước hàng, nửa số hành tỏi, nửa số tiêu trong 20 phút.
 3. Lót ba chỉ và gừng xuống đáy nồi đất hoặc nồi dày, rán cho ra mỡ, phi thơm hành tỏi còn lại.
 4. Xếp cá vào, đổ nước ướp và nước dừa xâm xấp mặt cá. Đun sôi, hạ lửa nhỏ.
@@ -365,7 +401,7 @@
 - 2 tc tương cà
 - 100 ml nước
 - 1 tp bột năng
-1. Luộc sườn 20 phút với ít muối cho mềm, vớt ra thấm khô. Ướp nước mắm và tiêu 10 phút.
+1. Luộc sườn 20 phút với 2 g muối cho mềm, vớt ra thấm khô. Ướp nước mắm và tiêu 10 phút.
 2. Khuấy đều các thứ trong phần sốt.
 3. Rán sườn lửa vừa tới khi vàng đều các mặt, khoảng 8 phút. Gạn bớt dầu.
 4. Cho tỏi vào phi thơm, đổ sốt, đun nhỏ lửa 6–8 phút, đảo cho sốt bám bóng quanh sườn.
@@ -420,7 +456,7 @@
 1. Trộn thịt, nấm băm, trứng, một nửa hành khô, 1 thìa canh nước mắm, tiêu.
 2. Cắt đậu miếng 4×5 cm, xẻ giữa, nhồi thịt vào.
 3. Rán mặt có thịt trước, rồi rán vàng các mặt, khoảng 8 phút.
-4. Phi hành còn lại, xào cà chua thái nhỏ với chút muối tới khi nhừ. Thêm nước mắm, đường, 150 ml nước.
+4. Phi hành còn lại, xào cà chua thái nhỏ với 2 g muối tới khi nhừ. Thêm nước mắm, đường, 150 ml nước.
 5. Thả đậu vào, om nhỏ lửa 12–15 phút, thịt bên trong phải chín hẳn. Rắc hành hoa.
 ! Ở siêu thị Séc, chọn tofu natural, không lấy loại hun khói.
 
@@ -435,7 +471,7 @@
 2. Đun dầu nóng già, đổ trứng vào, hạ lửa vừa nhỏ, đậy vung 5–6 phút tới khi mặt trên se.
 3. Lật mặt, rán thêm 3–4 phút, thịt chín hẳn và hai mặt vàng.
 4. Cắt miếng, chấm nước mắm hoặc tương ớt.
-! Thêm chút nước vào trứng thì mềm hơn.
+! Thêm 15 ml nước vào trứng thì mềm hơn.
 
 # bo-xao-can-toi | Bò xào cần tỏi | lửa to, ăn ngay | V | man | bo | 25 | 0
 - 500 g thịt bò mềm, thái mỏng ngang thớ
@@ -448,7 +484,7 @@
 - 1 tp đường
 - 1 tp bột năng
 - 4 tc dầu ăn
-- Tiêu
+- 0,5 tp tiêu
 1. Ướp bò với dầu hào, một nửa tỏi, bột năng, tiêu, 1 thìa canh dầu trong 15 phút.
 2. Cần, tỏi tây cắt khúc 4 cm. Cà chua bổ múi.
 3. Chảo nóng bốc khói, xào bò thành 2 mẻ, mỗi mẻ 1 phút, múc ra.
@@ -479,16 +515,21 @@
 4. Cho bò trở lại, lắc 30 giây. Dọn trên xà lách, chấm muối tiêu chanh.
 ! Cho trẻ nhỏ thì xào thêm 1–2 phút cho chín kỹ.
 
-# nem-ran | Nem rán | vỏ giòn, nhân đầy | V | man | heo | 75 | 0
-- 500 g thịt nạc vai xay
-- 200 g tôm bóc vỏ, băm thô
+# nem-ran | Nem rán Hà Nội | vỏ giòn, nhân đầy | V | man | heo | 75 | 0
+- 600 g thịt nạc vai xay
+- 200 g tôm bóc vỏ, thái hạt lựu
 - 50 g miến khô
-- 20 g mộc nhĩ khô
-- 1 củ cà rốt
+- 5 g mộc nhĩ khô
+- 3 g nấm hương khô
 - 1 củ hành tây nhỏ
-- 200 g giá
+- 125 g su hào
+- 50 g cà rốt
+- 20 g hành hoa
+- 10 g mùi
 - 2 quả trứng
-- 1 tc nước mắm
+- 1 tc dầu ăn
+- 1 tp nước mắm
+- 1 tp muối
 - 1 tp tiêu
 - 25 cái bánh đa nem
 - 600 ml dầu rán
@@ -496,15 +537,16 @@
 - 5 tc nước mắm
 - 5 tc đường
 - 5 tc giấm hoặc chanh
-- 250 ml nước ấm
+- 350 ml nước ấm
 - 3 tép tỏi, 1 quả ớt băm
-1. Ngâm miến và mộc nhĩ cho mềm, cắt nhỏ. Bào cà rốt, băm hành tây, thái nhỏ giá; vắt thật ráo.
-2. Trộn tất cả với thịt, tôm, trứng, nước mắm, tiêu.
+1. Ngâm miến, mộc nhĩ, nấm hương cho mềm, vắt ráo, thái nhỏ. Hành tây, su hào, cà rốt thái sợi mỏng, vắt thật ráo.
+2. Trộn đều thịt, tôm, rau củ, miến, trứng, dầu ăn, nước mắm, muối, tiêu.
 3. Làm ẩm bánh đa nem bằng khăn, đặt 2 thìa canh nhân, cuộn vừa tay, đừng chặt quá kẻo nứt.
-4. Rán lần 1 lửa vừa khoảng 160°C, 6–8 phút cho nhân chín, vớt ra để ráo.
+4. Rán lần 1 lửa vừa khoảng 160°C, 6–8 phút cho nhân chín, vớt ra để nguội.
 5. Trước khi ăn rán lần 2 ở 180°C, 2–3 phút cho giòn vàng.
 6. Pha nước chấm, ăn với bún và rau sống.
 ! Rán xong lần 1 có thể cấp đông, khi ăn rán lại hoặc nướng nồi chiên không dầu 180°C tới khi nóng hẳn bên trong.
+@ VnExpress Cooking, Nem rán Hà Nội | https://vnexpress.net/doi-song-cooking-nem-ran-4419689.html
 
 # ca-sot-ca-chua | Cá sốt cà chua | cá trắng, sốt sánh | V | man | ca | 35 | 0
 - 700 g phi lê cá trắng (cá tuyết, cá rô phi)
@@ -516,10 +558,11 @@
 - 2 tc bột mì
 - 5 tc dầu ăn
 - 1 nắm thì là, hành hoa
-- Muối, tiêu
+- 1 tp muối
+- 0,5 tp tiêu
 1. Thấm khô cá, rắc muối tiêu, áo mỏng bột mì.
 2. Rán cá lửa vừa to, mỗi mặt 3–4 phút cho vàng, gắp ra.
-3. Phi hành tỏi, xào cà chua thái nhỏ với chút muối 6–8 phút cho nhừ. Thêm nước mắm, đường, 150 ml nước.
+3. Phi hành tỏi, xào cà chua thái nhỏ với 2 g muối 6–8 phút cho nhừ. Thêm nước mắm, đường, 150 ml nước.
 4. Đặt cá vào, om 5–6 phút, rưới sốt lên trên. Cá tách thớ dễ dàng là chín.
 5. Rắc thì là, hành hoa.
 ! Thì là ở Séc là kopr, bán quanh năm.
@@ -602,9 +645,11 @@
 - 1 củ hành khô
 - 1,2 lít nước
 - 1,5 tc nước mắm
-- Hành hoa, mùi, tiêu
+- 20 g hành hoa
+- 10 g mùi
+- 0,5 tp tiêu
 1. Bí bổ miếng vuông 2–3 cm. Hokkaido có thể để nguyên vỏ.
-2. Phi hành, xào thịt với ít nước mắm cho tơi, cho bí vào đảo 1 phút.
+2. Phi hành, xào thịt với 5 g nước mắm cho tơi, cho bí vào đảo 1 phút.
 3. Đổ nước, đun sôi, hớt bọt, nấu 10–12 phút tới khi bí mềm mà chưa nát.
 4. Nêm lại, rắc hành mùi, tiêu.
 ! Bí dễ nát, đừng khuấy mạnh.
@@ -616,8 +661,9 @@
 - 1,2 lít nước
 - 1,5 tc nước mắm
 - 1 tc dầu ăn
-- Hành hoa, mùi
-1. Phi hành, xào cà chua bổ múi với chút muối 4 phút cho ra nước đỏ.
+- 20 g hành hoa
+- 10 g mùi
+1. Phi hành, xào cà chua bổ múi với 2 g muối 4 phút cho ra nước đỏ.
 2. Đổ nước, đun sôi 5 phút, nêm nước mắm.
 3. Hạ lửa nhỏ, rót trứng đánh tan thành dòng mảnh, vừa rót vừa khuấy nhẹ một chiều.
 4. Trứng nổi thành vân là tắt bếp, rắc hành mùi.
@@ -632,7 +678,8 @@
 - 1,5 lít nước
 - 1,5 tc nước mắm
 - 0,5 tp muối
-- Hành hoa, mùi
+- 20 g hành hoa
+- 10 g mùi
 1. Chần sườn 3 phút, rửa sạch.
 2. Phi hành, xào sườn với nước mắm 3 phút. Đổ nước, hầm nhỏ lửa 30–35 phút, hớt bọt.
 3. Cho cà rốt, 5 phút sau cho khoai tây, nấu thêm 12–15 phút tới khi mềm.
@@ -648,7 +695,7 @@
 - 2 tc nước mắm
 - 12 cọng hành hoa
 - 1,3 lít nước
-- Tiêu
+- 0,5 tp tiêu
 1. Chần lá bắp cải 2 phút cho mềm, gọt mỏng gân. Chần hành hoa vài giây để buộc.
 2. Trộn thịt, nấm và cà rốt băm, hành khô, 1 thìa canh nước mắm, tiêu.
 3. Đặt thịt lên lá, cuộn lại, buộc bằng hành hoa.
@@ -662,7 +709,7 @@
 - 1 củ hành khô
 - 1,2 lít nước
 - 1,5 tc nước mắm
-- Tiêu
+- 0,5 tp tiêu
 1. Trộn thịt với nửa thìa canh nước mắm, tiêu, vo viên nhỏ bằng đầu ngón tay.
 2. Đun sôi nước với hành khô, thả viên thịt, nấu 5 phút, hớt bọt.
 3. Cho đậu phụ cắt vuông, đun nhẹ 3 phút, nêm nước mắm.
@@ -676,7 +723,7 @@
 - 1,5 lít nước
 - 2 tc nước mắm
 - 1 nắm rau rút, ngổ hoặc mùi tàu
-1. Gọt khoai (đeo găng cho khỏi ngứa), cắt miếng, ngâm nước muối 10 phút.
+1. Gọt khoai (đeo găng cho khỏi ngứa), cắt miếng, ngâm nước muối (10 g muối mỗi lít) 10 phút.
 2. Chần sườn, rửa sạch, xào với hành và 1 thìa canh nước mắm.
 3. Đổ nước, hầm 35 phút, hớt bọt.
 4. Cho khoai, nấu 15–20 phút tới khi khoai chín bở, hoàn toàn mềm. Nêm lại, rắc rau thơm.
@@ -690,7 +737,7 @@
 - 1 tp dầu hào
 - 0,5 tp muối
 1. Nhặt rau, rửa sạch. Đập dập tỏi.
-2. Chần rau trong nước sôi có muối 30 giây, vớt ngay vào nước lạnh, vắt ráo.
+2. Chần rau trong nước sôi pha muối (10 g mỗi lít) 30 giây, vớt ngay vào nước lạnh, vắt ráo.
 3. Chảo thật nóng, phi nửa số tỏi, cho rau vào lửa to, thêm nước mắm, dầu hào, đảo 1–2 phút.
 4. Cho nốt tỏi, đảo vài lần rồi múc ra.
 ! Thay bằng cải bó xôi (špenát) thì bỏ bước chần.
@@ -713,7 +760,7 @@
 - 2 tc dầu ăn
 - 1 tc dầu hào
 - 1 tp nước mắm
-1. Tước xơ, cắt khúc 5 cm. Luộc nước sôi có muối 4–5 phút tới khi chín tới, xả lạnh, để ráo.
+1. Tước xơ, cắt khúc 5 cm. Luộc nước sôi pha muối (10 g mỗi lít) 4–5 phút tới khi chín tới, xả lạnh, để ráo.
 2. Phi tỏi, cho đậu vào đảo lửa to 2 phút, nêm dầu hào, nước mắm.
 ! Đậu que phải chín hẳn, không ăn sống.
 
@@ -723,7 +770,9 @@
 - 4 tép tỏi băm
 - 2 tc dầu ăn
 - 1 tc nước mắm
-- Hành hoa, mùi, tiêu
+- 20 g hành hoa
+- 10 g mùi
+- 0,5 tp tiêu
 1. Thái sợi su hào, cà rốt dày khoảng 3 mm.
 2. Phi tỏi, cho cà rốt vào xào 1 phút rồi cho su hào.
 3. Nêm nước mắm, thêm 3 thìa canh nước, đảo lửa to 4–5 phút, còn hơi giòn.
@@ -736,7 +785,7 @@
 - 2 tc dầu ăn
 - 1 tc dầu hào
 - 1 tp nước mắm
-1. Cắt bông nhỏ, gọt vỏ cuống thái lát. Ngâm nước muối 5 phút, rửa.
+1. Cắt bông nhỏ, gọt vỏ cuống thái lát. Ngâm nước muối (10 g muối mỗi lít) 5 phút, rửa.
 2. Chần nước sôi 1 phút, xả lạnh, để thật ráo.
 3. Phi tỏi, xào súp lơ lửa to 2 phút với dầu hào, nước mắm.
 ! Để ráo kỹ thì rau không bị sũng nước.
@@ -748,6 +797,7 @@
 - 1 củ hành tây nhỏ
 - 1 nắm rau răm, mùi
 - 60 g lạc rang giã dập
+- 1 tp muối
 = Nước trộn
 - 3 tc nước mắm
 - 3 tc đường

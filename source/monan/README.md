@@ -11,3 +11,8 @@ Bản chạy nằm ở `/monan`, không cần build.
 - `python3 source/monan/tao.py` tạo `monan/mon-500.txt` (372 món) từ `source/monan/mon/*.txt` và các khuôn món nhà. Đừng sửa tay `mon-500.txt`.
 - `python3 source/monan/anh.py` tạo `monan/anh.js` từ `anh.txt`, `anh-500.txt`, `anh-them.txt` (dòng cuối: `=` món đúng ảnh, `~` món dùng ảnh món tương tự, trang món ghi rõ).
 - Đổi dữ liệu thì tăng `V` trong `app.js` và `?v=` trong `index.html`.
+
+## Định lượng và nguồn (24/12/2026)
+- Dữ liệu vẫn ghi `tc`/`tp`; trang tự hiện gram trước, thìa sau (bảng `DENS`, `UNIT` trong `core.js`; `step()` đổi thìa trong các bước). `test.js` báo lỗi nếu còn gia vị không ra gram hoặc ghi "chút muối", "1 thìa canh…".
+- `gam.py` thêm số lượng cho dòng chưa ghi lượng; `tao.py` tự gọi, món soạn tay đã chạy một lần.
+- Dòng `@ tên nguồn | https://…` = nguồn đã đối chiếu, hiện ở cuối món. Chỉ ghi khi đã mở nguồn thật. Quy tắc chủ tiệm: món nước nào lấy nguồn của nước đó; phở theo kiểu Bắc.

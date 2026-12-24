@@ -3,6 +3,10 @@ const A=['viet','them-1','thai-trung','them-2','au','mon-500'].flatMap(f=>C.pars
 const ids=new Set;let e=0;const bad=(...x)=>{e++;console.log('LỖI',...x)};
 for(const r of A){if(ids.has(r.id))bad('trùng',r.id);ids.add(r.id);
  if(!C.CUI[r.cui]||!C.KIND[r.kind]||!C.PRO[r.pro]||!(r.min>0)||!(r.hot>=0)||!r.tip||r.steps.length<2||r.ing[0].items.length<3)bad('thiếu',r.id,r.min,r.steps.length)}
+// mọi gia vị phải ra gram, không được ghi chung chung
+for(const r of A){for(const g of r.ing)for(const l of g.items){if(!/^\d/.test(l))bad('không có số lượng',r.id,l);if(/^\S+ t[cp] /.test(l)&&!/^nước( |$)(?!mắm|cốt|hàng|me|dưa)/.test(l.replace(/^\S+ t[cp] /,''))&&!/^\S+ g /.test(C.scale(l,1)))bad('chưa quy ra gram',r.id,l)}
+ for(const s of[...r.steps,r.tip]){const x=C.step(s).match(/(chút|nhúm|\d) ?(muối|nước mắm|mắm|xì dầu|dầu|đường|tiêu|bột năng|giấm|rượu|gia vị)(?= |[,.;]|$)|(\d|nửa|một|vài) thìa (canh|cà phê|nước).*/);if(x)bad('gia vị chung chung',r.id,x[0])}
+ for(const s of r.src)if(s.length!==2||!/^https:/.test(s[1]))bad('nguồn',r.id)}
 const cnt={};A.forEach(r=>{cnt[r.cui]=(cnt[r.cui]||0)+1});console.log(A.length,cnt);
 for(const o of[{},{mild:1},{max:30},{max:60},{max:30,mild:1}]){const n=1500,s=C.schedule(A,n,o);const P={};C.SLOTS.forEach(k=>P[k]=C.daily(A,o).filter(r=>r.kind===C.KOF[k]).length);
  let eu=0,same=0,rep=0,mg={},used={};C.SLOTS.forEach(k=>{const l={};mg[k]=99;used[k]=new Set;s.forEach((d,i)=>{const r=d[k];if(r.cui==='E')eu++;used[k].add(r.id);if(l[r.id]!=null)mg[k]=Math.min(mg[k],i-l[r.id]);l[r.id]=i})});

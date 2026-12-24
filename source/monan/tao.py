@@ -1,5 +1,6 @@
 # Tạo monan/mon-500.txt từ các món cơm nhà (công thức theo kỹ thuật) và source/monan/mon/*.txt (dạng gọn)
 import os,re,unicodedata,glob,json
+from gam import mon as chuan,buoc
 D=os.path.dirname(os.path.abspath(__file__));OUT=D+'/../../monan/'
 NGAY='2026-12-24'
 def slug(s):
@@ -45,7 +46,7 @@ for n,p,meat,cook,x,nl in [('gà','ga','400 g ức gà, cắt hạt lựu','Xào
 for sợi,đl,sc,mm in [('Mì','300 g mì trứng khô','Trụng mì bớt 1 phút so với bao bì, xả lạnh, trộn chút dầu',30),('Phở','700 g bánh phở tươi bản to','Tách rời bánh phở, áp chảo với dầu 3 phút cho xém nhẹ',30),('Miến','250 g miến dong','Ngâm miến nước lạnh 15 phút, để ráo, cắt ngắn',35)]:
     for n,p,meat,ck in [('gà','ga','450 g đùi gà rút xương, thái mỏng','Xào gà 5–6 phút tới khi chín hẳn'),('bò','bo','400 g thịt bò mềm, thái mỏng','Xào bò lửa to 1–2 phút'),('tôm','tom','400 g tôm bóc vỏ','Xào tôm 2–3 phút tới khi đỏ và chín'),('chay','rau','300 g đậu phụ; 200 g nấm hương tươi','Rán vàng đậu phụ, xào nấm 4 phút')]:
         if (sợi,n) in [('Phở','bò'),('Miến','tôm')]:continue
-        R(f'{sợi} xào {n}','sợi dai, nhiều rau','V','to',p,mm,0,P(f'{đl}; {meat}; 300 g cải ngọt; 1 củ cà rốt; 1 củ hành tây; 4 tép tỏi băm; 2 tc {"xì dầu" if n=="chay" else "dầu hào"}; 1 tc {"dầu vừng" if n=="chay" else "nước mắm"}; 1 tp đường; 5 tc dầu ăn; Hành hoa, tiêu'),[sc+'.',ck+', nêm chút gia vị, múc ra.','Phi tỏi, xào cà rốt, hành tây 2 phút, cho cải vào đảo 1 phút.',f'Cho {sợi.lower()} vào cùng gia vị'+(' và khoảng 100 ml nước, đảo tới khi miến trong mềm.' if sợi=='Miến' else ', đảo lửa to 2 phút cho ngấm.'),'Cho phần đã xào trở lại, đảo đều, rắc hành, tiêu.'],'Xào 2 phần một mẻ để sợi không bị nát.')
+        R(f'{sợi} xào {n}','sợi dai, nhiều rau','V','to',p,mm,0,P(f'{đl}; {meat}; 300 g cải ngọt; 1 củ cà rốt; 1 củ hành tây; 4 tép tỏi băm; 2 tc {"xì dầu" if n=="chay" else "dầu hào"}; 1 tc {"dầu vừng" if n=="chay" else "nước mắm"}; 1 tp đường; 5 tc dầu ăn; Hành hoa, tiêu'),[sc+'.',ck+f', nêm 5 g {"xì dầu" if n=="chay" else "dầu hào"}, múc ra.','Phi tỏi, xào cà rốt, hành tây 2 phút, cho cải vào đảo 1 phút.',f'Cho {sợi.lower()} vào cùng gia vị'+(' và khoảng 100 ml nước, đảo tới khi miến trong mềm.' if sợi=='Miến' else ', đảo lửa to 2 phút cho ngấm.'),'Cho phần đã xào trở lại, đảo đều, rắc hành, tiêu.'],'Xào 2 phần một mẻ để sợi không bị nát.')
 for n,p,sub,meat,st,m in [('cá','ca','thì là, gừng','500 g phi lê cá trắng','Hấp cá với gừng 8–10 phút tới khi tách thớ, gỡ kỹ xương, ướp nước mắm và tiêu',60),('bò','bo','ấm bụng, nhiều đạm','300 g thịt bò xay','Xào bò với hành khô tới khi chín tơi',55),('tôm bí đỏ','tom','ngọt tự nhiên cho trẻ','250 g tôm bóc vỏ; 400 g bí đỏ','Hấp bí mềm rồi nghiền. Xào tôm băm tới khi chín đỏ',55),('thịt băm','heo','dễ ăn khi mệt','250 g thịt nạc xay','Xào thịt với hành khô tới khi chín tơi',50),('nấm gà','ga','thơm nấm hương','350 g ức gà; 200 g nấm hương tươi','Luộc gà trong nồi cháo 15 phút tới khi chín hẳn, xé nhỏ. Xào nấm 4 phút',60),('đậu xanh','dau','mát, ăn chay','150 g đậu xanh cà vỏ','Ngâm đậu 1 giờ, cho vào nấu cùng gạo ngay từ đầu',55),('trứng','trung','tía tô, giải cảm','4 quả trứng','Chuẩn bị tía tô thái chỉ, đập trứng ra bát',45)]:
     R(f'Cháo {n}',sub,'V','to',p,m,0,P(f'150 g gạo tẻ; 40 g gạo nếp; 2 lít nước; {meat}; 2 củ hành khô; 1 miếng gừng; 1 tc nước mắm; 0,5 tp muối; Hành hoa, tía tô, tiêu'),['Vo gạo, rang khô 3 phút cho thơm, đổ nước, đun sôi rồi nấu nhỏ lửa 35–40 phút, khuấy đáy thường xuyên.',st+'.',('Đập trứng vào cháo đang sôi, khuấy đều, đun thêm 2 phút cho trứng chín.' if n=='trứng' else 'Cho vào nồi cháo, đun sôi lại 3–5 phút, nêm nước mắm và muối.'),'Múc ra, rắc hành, tía tô, tiêu.'],'Cháo đặc quá thì thêm nước sôi, không thêm nước lạnh.')
 # món soạn riêng
@@ -66,7 +67,9 @@ for f in ['viet','them-1','thai-trung','them-2','au']:
 out=[];seen=set();bo=[]
 for r in rows:
     if r[0] in old or r[0] in names or r[0] in seen:bo.append(r[1]);continue
-    seen.add(r[0]);out.append(f'# {r[0]} | {r[1]} | {r[2]} | {r[3]} | {r[4]} | {r[5]} | {r[6]} | {r[7]} | {NGAY}\n'+'\n'.join(('= '+x[1:]) if x[0]=='=' else '- '+x for x in r[8])+'\n'+'\n'.join(f'{i+1}. {s if s[-1] in ".!)" else s+"."}' for i,s in enumerate(r[9]))+'\n! '+r[10]+'\n')
+    seen.add(r[0]);r=list(r);r[8],r[9],moi=chuan(r[0],r[8],r[9]);r[10]=buoc(r[10])
+    if moi:print('   +',r[0],moi)
+    out.append(f'# {r[0]} | {r[1]} | {r[2]} | {r[3]} | {r[4]} | {r[5]} | {r[6]} | {r[7]} | {NGAY}\n'+'\n'.join(('= '+x[1:]) if x[0]=='=' else '- '+x for x in r[8])+'\n'+'\n'.join(f'{i+1}. {s if s[-1] in ".!)" else s+"."}' for i,s in enumerate(r[9]))+'\n! '+r[10]+'\n')
 open(OUT+'mon-500.txt','w',encoding='utf8').write('\n'.join(out))
 json.dump({k:v for k,v in NL.items() if k in seen},open(D+'/nguyen-lieu.json','w'),ensure_ascii=False)
 print('món mới',len(out),'· tổng',len(out)+len(old),'· trùng tên bỏ:',bo)

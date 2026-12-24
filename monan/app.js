@@ -70,15 +70,16 @@ function store(){const b=(k,v,t)=>`<button data-f="${k}" data-v="${v}" aria-pres
   <div class="cats" style="margin-top:16px">${Object.entries(C.CUI).map(([k,t])=>`<button data-f="cui" data-v="${k}" aria-pressed="${filt.cui===k}">${img(BY[FACE[k]],'',330)}${t}</button>`).join('')}</div>
   <div class="chips"><button data-f="fav" aria-pressed="${filt.fav}">Đã lưu</button>${Object.entries(C.KIND).map(([k,t])=>b('kind',k,t)).join('')}</div><div id="res">${results()}</div>`}
 
+const qty=s=>s.replace(/^(\S+(?: (?:kg|g|ml|lít))?) (.*?)(?: · (.+))?$/,(m,a,b,c)=>`<b>${a}</b> ${b}`+(c?` <span class="alt">${/ g$/.test(c)?"≈ ":""}${c}</span>`:''));
 function dish(r){if(!r)return'<h1>Không thấy món này</h1><p><a href="#/kho">Về kho món</a></p>';
   const own=r.y!==4||r.yu!=='phần',n=ser||(own?r.y:opt().n),k=n/r.y,fav=get('fav',[]).includes(r.id),bad=get('bad',[]).includes(r.id);
   return`<button class="back" data-back>‹ Quay lại</button>${img(r,'top',960)}${picOf(r.id)?`<p class="cred" id="cred"><a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(picOf(r.id).slice(5))}">${ANHNL[r.id]?ANHNL[r.id][1]:'Ảnh minh họa'}, Wikimedia Commons</a></p>`:''}<h1>${r.name}</h1><p class="mut" style="margin-top:6px">${r.sub}${hot(r)}</p>
   <div class="facts"><div><b>${time(r.min)}</b><span>nấu</span></div><div><b>≈ ${kc(r.k)} kcal</b><span>mỗi ${r.yu}${r.kind==='man'?', chưa tính cơm':''}</span></div><div><b>${r.p} g</b><span>đạm</span></div><div><b>${C.CUI[r.cui]}</b><span>ẩm thực</span></div></div>
   <div class="row"><button class="btn${fav?'':' g'}" data-fav aria-pressed="${fav}">${fav?'Đã lưu':'Lưu món'}</button><a class="btn g" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent('cách nấu '+r.name)}">Xem video</a><button class="btn g" data-eat="${r.id}">Tôi đã ăn</button></div>
   <div class="two"><section><h2>Nguyên liệu</h2><div class="step"><button data-n="-1" aria-label="Bớt một phần">−</button><output>${n} ${r.yu}</output><button data-n="1" aria-label="Thêm một phần">+</button></div>
-  ${r.ing.map(g=>(g.t?`<h3>${g.t}</h3>`:'')+`<ul class="ing">${g.items.map(l=>{const z=C.czech(l);return`<li>${C.scale(l,k)}${z?`<span class="cz" lang="cs">${z}</span>`:''}</li>`}).join('')}</ul>`).join('')}</section>
-  <section><h2>Cách làm</h2>${n!==r.y?`<p class="mut">Lượng nước, gia vị nhắc trong các bước là cho ${r.y} ${r.yu}.</p>`:''}<ol class="steps">${r.steps.map((s,i)=>`<li><label><input type="checkbox" data-n="${i+1}" aria-label="Xong bước ${i+1}"><span>${s}</span></label></li>`).join('')}</ol>
-  <p class="tip"><b>Mẹo:</b> ${r.tip}</p>
+  ${r.ing.map(g=>(g.t?`<h3>${g.t}</h3>`:'')+`<ul class="ing">${g.items.map(l=>{const z=C.czech(l);return`<li>${qty(C.scale(l,k))}${z?`<span class="cz" lang="cs">${z}</span>`:''}</li>`}).join('')}</ul>`).join('')}</section>
+  <section><h2>Cách làm</h2>${n!==r.y?`<p class="mut">Lượng nước, gia vị nhắc trong các bước là cho ${r.y} ${r.yu}.</p>`:''}<ol class="steps">${r.steps.map((s,i)=>`<li><label><input type="checkbox" data-n="${i+1}" aria-label="Xong bước ${i+1}"><span>${C.step(s)}</span></label></li>`).join('')}</ol>
+  <p class="tip"><b>Mẹo:</b> ${C.step(r.tip)}</p>${r.src.length?`<p class="src"><b>Đối chiếu với:</b> ${r.src.map(s=>`<a target="_blank" rel="noopener" href="${s[1]}">${s[0]}</a>`).join('; ')}</p>`:''}
   <details><summary>Nhiệt độ chín an toàn</summary><p>Đo ở giữa miếng thịt: gà 74°C, thịt xay 71°C, bò và heo nguyên miếng 63°C rồi để nghỉ 3 phút, cá 63°C. Đồ thừa hâm lại tới 74°C.</p><p class="mut">Theo foodsafety.gov và USDA (Mỹ).</p></details>
   ${r.cui!=='E'?`<div class="row"><button class="btn g" data-bad>${bad?'Cho gợi ý lại món này':'Đừng gợi ý món này'}</button></div>`:''}</section></div>`}
 

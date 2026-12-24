@@ -38,7 +38,9 @@
 - 2 tc nước mắm
 - 1 tp muối
 - 1 bó hành hoa, mùi
-- Tiêu, chanh, ớt
+- 0,5 tp tiêu
+- 1 quả chanh
+- 1 quả ớt
 1. Chần sườn 3 phút, rửa sạch, ninh với nước và muối nhỏ lửa 40 phút, hớt bọt.
 2. Ngâm nấm, mộc nhĩ cho mềm, băm nhỏ một nửa, thái sợi nửa còn lại.
 3. Trộn giò sống với nấm mộc nhĩ băm, tiêu, một ít hành hoa. Vo viên nhỏ.
@@ -89,9 +91,9 @@
 - 1 bó cần tây lá nhỏ
 1. Chần xương 5 phút, rửa sạch, ninh với nước, củ cải, tôm khô nhỏ lửa 75 phút, hớt bọt.
 2. Cho miếng thịt nạc vào nồi luộc 25 phút tới khi chín hẳn, vớt ra thái mỏng.
-3. Phi vàng tỏi với dầu, vớt để riêng. Xào thịt xay với chút nước mắm tới khi chín tơi.
+3. Phi vàng tỏi với dầu, vớt để riêng. Xào thịt xay với 5 g nước mắm tới khi chín tơi.
 4. Lọc nước dùng, nêm nước mắm, muối, đường phèn. Chần tôm trong nước dùng 2 phút.
-5. Trụng hủ tiếu tới khi mềm dai, trộn ngay với chút dầu tỏi.
+5. Trụng hủ tiếu tới khi mềm dai, trộn ngay với 5 g dầu tỏi.
 6. Xếp hủ tiếu, thịt, tôm, giá, hẹ, cần, tỏi phi rồi chan nước. Hoặc để nước riêng ăn khô.
 ! Trộn dầu tỏi thì sợi không dính vào nhau.
 
@@ -110,6 +112,7 @@
 - 6 tc dầu ăn
 - 1 bó thì là, hành hoa
 - 2 lít nước
+- 0,5 tp tiêu
 1. Chần xương, ninh với nước 45 phút, lọc lấy nước dùng.
 2. Cắt cá miếng vừa ăn, ướp nghệ, tiêu, 1 thìa canh nước mắm 15 phút. Áo mỏng bột năng.
 3. Rán cá lửa vừa to tới khi vàng giòn và chín hẳn, khoảng 3–4 phút mỗi mặt.
@@ -127,7 +130,9 @@
 - 2 củ hành khô
 - 1 tp muối
 - 1 tc nước mắm
-- Hành hoa, tía tô, tiêu
+- 20 g hành hoa
+- 10 g tía tô
+- 0,5 tp tiêu
 1. Luộc gà với nước, gừng, hành khô đập dập, muối, nhỏ lửa 30–35 phút tới khi chín hẳn.
 2. Vớt gà, xé thịt, trộn với nước mắm và tiêu.
 3. Rang gạo trên chảo khô 3–4 phút cho thơm, cho vào nước luộc gà.
@@ -204,21 +209,25 @@
 ! Không cần cho thêm dầu.
 
 # ca-kho-rieng | Cá kho riềng | kiểu Bắc, thịt chắc | V | man | ca | 80 | 0 | 2026-12-24
-- 1 kg cá chép cắt khúc
+- 1 kg cá trắm hoặc cá chép cắt khúc
 - 200 g ba chỉ
 - 80 g riềng thái lát
+- 1 miếng gừng thái lát
 - 4 củ hành khô
-- 4 tc nước mắm
-- 2 tc nước hàng
-- 1,5 tc đường
+- 3 tc nước mắm
+- 3 tc nước hàng
+- 1 tc tương Bần (tùy ý)
+- 2 tp đường
+- 1 tp muối
 - 1 tp tiêu
-- 2 quả ớt
-1. Xát cá với muối, rửa sạch, thấm khô. Rán sơ cho săn mặt.
-2. Lót một nửa riềng và ba chỉ dưới đáy nồi, xếp cá, phủ riềng, hành khô và ớt.
-3. Hòa nước mắm, nước hàng, đường, tiêu với 300 ml nước nóng, đổ vào xâm xấp cá.
+- 2 quả ớt khô
+1. Xát cá với 10 g muối, rửa sạch, thấm khô. Rán sơ cho săn mặt.
+2. Lót một nửa riềng, gừng và ba chỉ dưới đáy nồi, xếp cá, phủ riềng, hành khô và ớt.
+3. Hòa nước mắm, nước hàng, tương, đường, muối, tiêu với 300 ml nước sôi, đổ vào xâm xấp cá.
 4. Đun sôi, hạ lửa nhỏ, kho 55–60 phút, hé vung, thỉnh thoảng rưới nước lên mặt cá.
 5. Nước cạn sánh lại là được.
 ! Kho lại lần hai hôm sau cá chắc và ngon hơn.
+@ VnExpress Cooking, Cá kho | https://vnexpress.net/doi-song/cooking/mon-an/ca-kho-27174
 
 # muc-xao-dua | Mực xào dứa cần tỏi | giòn, chua nhẹ | V | man | tom | 25 | 0 | 2026-12-24
 - 700 g mực ống
@@ -232,7 +241,8 @@
 - 1 tp đường
 - 1 tp bột năng
 - 3 tc dầu ăn
-- Tiêu, thì là
+- 0,5 tp tiêu
+- 15 g thì là
 1. Làm sạch mực, khía vảy rồng mặt trong, cắt miếng.
 2. Chần mực trong nước sôi có gừng 20–30 giây, vớt vào nước lạnh, để thật ráo.
 3. Phi tỏi, xào cà chua, dứa 2 phút, cho dưa chuột và cần đảo 1 phút.
@@ -332,12 +342,14 @@
 - 1 củ hành khô
 - 1,5 lít nước
 - 1,5 tc nước mắm
-- Hành hoa, mùi, tiêu
+- 20 g hành hoa
+- 10 g mùi
+- 0,5 tp tiêu
 1. Chần sườn 3 phút, rửa sạch.
 2. Hầm sườn với nước và hành khô nhỏ lửa 35 phút, hớt bọt.
 3. Cho củ cải, cà rốt cắt miếng, nấu 15 phút tới khi củ cải trong và mềm.
 4. Nêm nước mắm, rắc hành mùi, tiêu.
-! Xóc củ cải với chút muối 10 phút rồi rửa sẽ bớt hăng.
+! Xóc củ cải với 2 g muối 10 phút rồi rửa sẽ bớt hăng.
 
 # canh-bi-ngoi-tom | Canh bí tôm | dùng bí ngòi thay bí xanh | V | canh | tom | 20 | 0 | 2026-12-24
 - 600 g bí ngòi hoặc bí xanh
@@ -346,8 +358,10 @@
 - 1,2 lít nước
 - 1,5 tc nước mắm
 - 1 tc dầu ăn
-- Hành hoa, mùi, tiêu
-1. Đập dập tôm, băm thô, ướp chút nước mắm và tiêu.
+- 20 g hành hoa
+- 10 g mùi
+- 0,5 tp tiêu
+1. Đập dập tôm, băm thô, ướp 5 g nước mắm và tiêu.
 2. Phi hành, xào tôm tới khi đỏ, đổ nước, đun sôi, hớt bọt.
 3. Cho bí thái miếng, nấu 4–6 phút tới khi vừa trong.
 4. Nêm nước mắm, rắc hành mùi.
@@ -361,8 +375,8 @@
 - 1,2 lít nước
 - 1,5 tc nước mắm
 - 1 tc dầu ăn
-- Tiêu
-1. Phi tỏi, xào bò với chút nước mắm tới khi chín tơi.
+- 0,5 tp tiêu
+1. Phi tỏi, xào bò với 5 g nước mắm tới khi chín tơi.
 2. Đổ nước, gừng, đun sôi, hớt bọt, nấu 4 phút.
 3. Cho cải vào, sôi lại 1 phút, nêm nước mắm, tiêu, tắt bếp.
 ! Rửa cải thật kỹ vì hay có cát.
@@ -374,7 +388,9 @@
 - 1 miếng gừng
 - 1,4 lít nước
 - 1,5 tc nước mắm
-- Hành hoa, mùi, tiêu
+- 20 g hành hoa
+- 10 g mùi
+- 0,5 tp tiêu
 1. Chần gà 2 phút, rửa sạch.
 2. Nấu gà với nước, gừng nhỏ lửa 20 phút, hớt bọt.
 3. Cho cà rốt nấu 6 phút, cho nấm nấu 5 phút nữa. Gà phải chín hẳn.
@@ -389,7 +405,7 @@
 - 2 tc nước cốt chanh
 - 1 tc nước mắm
 - 1 nắm thì là, hành hoa
-1. Ngâm ngao trong nước muối 1–2 giờ, rửa sạch. Bỏ con vỡ hoặc há miệng mà gõ không khép lại.
+1. Ngâm ngao trong nước muối (30 g muối mỗi lít) 1–2 giờ, rửa sạch. Bỏ con vỡ hoặc há miệng mà gõ không khép lại.
 2. Cho ngao vào nồi với nước, đun sôi tới khi mở miệng, 4–5 phút. Bỏ những con không mở.
 3. Vớt ngao, gỡ ruột. Gạn lấy nước trong, bỏ cặn.
 4. Phi hành, xào cà chua, đổ nước ngao, đun sôi 5 phút, nêm nước mắm.
@@ -403,11 +419,12 @@
 - 1,2 lít nước
 - 1,5 tc nước mắm
 - 1 tc dầu ăn
-- Hành hoa, mùi
+- 20 g hành hoa
+- 10 g mùi
 1. Phi hành, xào cà chua bổ múi 3 phút.
 2. Đổ nước, đun sôi, cho bắp cải thái sợi to, nấu 5 phút.
 3. Nêm nước mắm, rắc hành mùi.
-! Thêm một thìa tôm khô ngâm mềm nếu muốn nước đậm hơn.
+! Thêm 10 g tôm khô ngâm mềm nếu muốn nước đậm hơn.
 
 # suplo-ca-chua | Súp lơ trắng xào cà chua | mềm, đẹp màu | V | rau | rau | 20 | 0 | 2026-12-24
 - 1 cây súp lơ trắng
@@ -415,8 +432,9 @@
 - 4 tép tỏi băm
 - 2 tc dầu ăn
 - 1 tc nước mắm
-- Hành hoa, tiêu
-1. Cắt bông nhỏ, chần nước sôi có muối 2 phút, để ráo.
+- 20 g hành hoa
+- 0,5 tp tiêu
+1. Cắt bông nhỏ, chần nước sôi pha muối (10 g mỗi lít) 2 phút, để ráo.
 2. Phi tỏi, xào cà chua 3 phút cho mềm.
 3. Cho súp lơ, nước mắm, 3 thìa canh nước, đảo 3–4 phút. Rắc hành, tiêu.
 ! Thêm 100 g thịt bò xào riêng là thành món mặn.
@@ -451,7 +469,9 @@
 - 4 tép tỏi băm
 - 4 tc dầu ăn
 - 1,5 tc nước mắm
-- Hành hoa, mùi, tiêu
+- 20 g hành hoa
+- 10 g mùi
+- 0,5 tp tiêu
 1. Thái khoai thanh dày 5 mm, rửa hết bột, để ráo.
 2. Rán khoai lửa vừa 8–10 phút tới khi vàng nhạt và gần chín.
 3. Cho tỏi, cà chua, nước mắm, 5 thìa canh nước, đảo nhẹ 4–5 phút tới khi khoai chín mềm.

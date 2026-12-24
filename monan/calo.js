@@ -25,11 +25,13 @@ const L='a-zà-ỹđ';
 const X=T.map(r=>[new RegExp('(^|[^'+L+'])('+r[0]+')(?=[^'+L+']|$)','i'),...r.slice(1)]);
 // đậu que/bắp/đũa/Hà Lan là rau, không phải đậu phụ
 const fix=s=>/đậu hà lan (quả|cả)/i.test(s)?'đậu hà lan quả':/nấm (?!.*khô)/i.test(s)&&!/hương khô|mèo/i.test(s)&&!/kim châm/i.test(s)?'nấm':/đậu (trắng|đỏ|xanh|lăng)/i.test(s)?s:/đậu (que|bắp|đũa)/i.test(s)?'rau':/đậu hà lan/i.test(s)?'đậu hà lan':/nước cốt dừa/i.test(s)?'nước cốt dừa':/cải bó xôi/i.test(s)?'rau':/ớt chuông/i.test(s)?'ớt chuông':s;
-const SPOON=s=>/dầu|mỡ|bơ/i.test(s)&&!/dầu hào|xì dầu/i.test(s)?13.5:/đường/i.test(s)?12.5:/bột|thính/i.test(s)?8:/mật ong|dầu hào|tương|sốt/i.test(s)?18:/lạc|vừng|hành|tỏi|sả|gừng|tôm khô/i.test(s)?9:/tiêu|muối|ớt|nghệ|hạt|kmín/i.test(s)?0:16;
+const Core=typeof module!=='undefined'?require('./core.js'):root.Core;
+const SPOON=s=>/^(tiêu|muối|ớt|bột nghệ|hạt điều|hạt mùi|hoa tiêu|kmín|thì là|kinh giới|oregano|nước( |$)(?!mắm|cốt|hàng|me))/i.test(s)?0:Core.dens(s)||12;
 function one(raw){
   let s=raw.replace(/ ?\(.*?\)/g,'').split(', ')[0];const m=s.match(/^(\d+(?:,\d+)?) (.+)$/);if(!m)return null;
   const q=parseFloat(m[1].replace(',','.'));let n=m[2],u='';const um=n.match(/^(kg|g|ml|lít|tc|tp|bó|đĩa|nắm|gói|nhúm|miếng|lát|lá|gốc|nhánh|cây|cọng|thanh|bát) (.+)$/);if(um&&!/^miếng (sườn|thăn|phi lê|thịt|eidam)/i.test(n)){u=um[1];n=um[2]}
   if(/^nước( |$)(?!mắm|cốt|dừa|dùng|hàng|me)/i.test(n))return null;
+  if(/^xương/i.test(n))return null; // xương ninh lấy nước
   const f=fix(n),r=X.find(x=>x[0].test(f));if(!r)return{n,miss:true};
   const g={kg:1000,g:1,ml:1,'lít':1000,tc:SPOON(n),tp:SPOON(n)/3,'bó':/hẹ|cần|cải|rau/i.test(n)?150:60,'đĩa':150,'nắm':20,'gói':/knedl/i.test(n)?500:8,'nhúm':0,'miếng':10,'lát':/bánh mì đen/i.test(n)?40:/baguette/i.test(n)?25:4,'lá':/bắp cải/i.test(n)?60:1,'gốc':3,'nhánh':/hành/i.test(n)?12:3,'cây':/sả/i.test(n)?0:/tỏi tây/i.test(n)?80:/súp lơ/i.test(n)?500:/xà lách/i.test(n)?300:/riềng/i.test(n)?0:80,'cọng':20,'thanh':0,'bát':100}[u]??(r[3]||20);
   const w=q*g*(r[4]||1);return{n,g:w,k:w*r[1]/100,p:w*r[2]/100}}
@@ -49,18 +51,18 @@ const M=[ // [mã, loại, tên, đạm, gram gốc, tinh bột, món kèm cố 
 ['s4','s','Bánh mì đen, trứng, cà chua','trung',100,'den',[['song',150]],'Rán hoặc luộc trứng không dầu trong chảo chống dính, ăn với bánh mì đen và rau.'],
 ['s5','s','Bún thịt nạc rau cải','heo',100,'bun',[['rau',120]],'Luộc thăn heo chín hẳn, thái mỏng. Trụng bún, cải, chan nước luộc thịt nêm mắm, hành, tiêu.'],
 ['s6','s','Khoai lang, ức gà xé, rau sống','ga',100,'lang',[['song',150]],'Ức gà luộc từ tối hôm trước để tủ lạnh, sáng hâm nóng kỹ rồi ăn cùng khoai lang.'],
-['c1','c','Ức gà áp chảo, súp lơ xanh','ga',160,'com',[['rau',200],['dau_an',5]],'Ướp gà với tỏi, tiêu, 1 thìa cà phê dầu hào 15 phút. Áp chảo 5–6 phút mỗi mặt tới khi tâm thịt 74°C. Súp lơ luộc 3 phút.'],
-['c2','c','Bò xào cần tỏi ít dầu','bo',140,'com',[['rau',200],['dau_an',5]],'Chảo thật nóng, xào bò lửa to 1–2 phút, múc ra. Xào cần, cà chua với vài thìa nước, cho bò lại, nêm mắm.'],
-['c3','c','Cá hồi áp chảo, cải thìa','hoi',130,'lut',[['rau',200]],'Áp chảo mặt da trước 5–6 phút, lật 2–3 phút, không cần thêm dầu. Cải thìa chần, rưới chút xì dầu.'],
+['c1','c','Ức gà áp chảo, súp lơ xanh','ga',160,'com',[['rau',200],['dau_an',5]],'Ướp gà với tỏi, tiêu, 6 g dầu hào 15 phút. Áp chảo 5–6 phút mỗi mặt tới khi tâm thịt 74°C. Súp lơ luộc 3 phút.'],
+['c2','c','Bò xào cần tỏi ít dầu','bo',140,'com',[['rau',200],['dau_an',5]],'Chảo thật nóng, xào bò lửa to 1–2 phút, múc ra. Xào cần, cà chua với 30–45 ml nước, cho bò lại, nêm mắm.'],
+['c3','c','Cá hồi áp chảo, cải thìa','hoi',130,'lut',[['rau',200]],'Áp chảo mặt da trước 5–6 phút, lật 2–3 phút, không cần thêm dầu. Cải thìa chần, rưới 5 g xì dầu.'],
 ['c4','c','Tôm hấp gừng, rau luộc','tom',180,'com',[['rau',250],['dau_an',5]],'Hấp tôm với gừng, sả 5–6 phút tới khi đỏ và chín đục. Chấm muối tiêu chanh.'],
 ['c5','c','Bún bò trộn rau','bo',130,'bun',[['song',200],['dau_an',5],['hat',10]],'Xào bò với sả tỏi. Trộn bún, rau sống, giá chần, mắm chanh pha loãng ít đường, rắc lạc.'],
 ['c6','c','Thăn heo luộc, bắp cải luộc','heo',160,'com',[['rau',250]],'Luộc thăn heo nhỏ lửa 20–25 phút, thái mỏng. Bắp cải luộc, chấm mắm tỏi ớt.'],
-['c7','c','Cá hấp hành gừng','ca',200,'com',[['rau',200],['dau_an',5]],'Hấp phi lê cá 7–9 phút tới khi tách thớ. Rắc hành gừng, rưới xì dầu pha loãng và chút dầu nóng.'],
-['c8','c','Đậu phụ sốt cà chua, trứng luộc','dau',200,'com',[['trung',50],['rau',200],['dau_an',5]],'Áp chảo đậu với 1 thìa cà phê dầu, om cà chua 10 phút, nêm mắm. Ăn kèm 1 quả trứng luộc.'],
+['c7','c','Cá hấp hành gừng','ca',200,'com',[['rau',200],['dau_an',5]],'Hấp phi lê cá 7–9 phút tới khi tách thớ. Rắc hành gừng, rưới xì dầu pha loãng và 5 g dầu nóng.'],
+['c8','c','Đậu phụ sốt cà chua, trứng luộc','dau',200,'com',[['trung',50],['rau',200],['dau_an',5]],'Áp chảo đậu với 5 g dầu, om cà chua 10 phút, nêm mắm. Ăn kèm 1 quả trứng luộc.'],
 ['c9','c','Nộm ức gà bắp cải, khoai lang','ga',150,'lang',[['song',250],['hat',10]],'Luộc ức gà 15 phút, xé sợi. Trộn bắp cải, cà rốt, mắm chanh ít đường, rau răm, rắc lạc.'],
 ['c10','c','Bò áp chảo, khoai tây, salad','bo',150,'tay',[['song',200],['dau_an',5]],'Áp chảo miếng bò nạc 2–3 phút mỗi mặt, nghỉ 5 phút. Salad trộn giấm, dầu, tiêu.'],
 ['c11','c','Canh chua cá, cơm','ca',200,'com',[['rau',250]],'Nấu canh cà chua, dứa, giá với me, cho cá vào nấu 8 phút. Ít đường, không rán cá.'],
-['c12','c','Gà xào nấm, gạo lứt','ga',150,'lut',[['rau',220],['dau_an',5]],'Xào gà thái mỏng tới khi chín hẳn, cho nấm, ớt chuông, vài thìa nước, nêm xì dầu.'],
+['c12','c','Gà xào nấm, gạo lứt','ga',150,'lut',[['rau',220],['dau_an',5]],'Xào gà thái mỏng tới khi chín hẳn, cho nấm, ớt chuông, 30–45 ml nước, nêm xì dầu.'],
 ['c13','c','Tôm xào bí ngòi, bún','tom',170,'bun',[['rau',220],['dau_an',7]],'Xào tôm với tỏi 3 phút tới khi chín đục, cho bí ngòi đảo 3 phút, ăn với bún.'],
 ['c14','c','Heo xào đậu que ít dầu','heo',150,'com',[['rau',220],['dau_an',5]],'Luộc đậu que 5 phút cho chín hẳn. Xào thăn heo thái mỏng chín kỹ, cho đậu, nêm mắm, tiêu.'],
 ['p1','p','Skyr và táo','skyr',150,'tao',[],'Ăn lạnh, không thêm đường.'],

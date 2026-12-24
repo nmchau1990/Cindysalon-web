@@ -4,36 +4,40 @@
 - 5 lòng đỏ trứng
 - 100 g phô mai Pecorino Romano bào mịn
 - 2 tp tiêu đen đập thô
-- Muối (cho nước luộc mì)
+- 30 g muối (pha 3 lít nước luộc mì)
 1. Cắt guanciale thanh dày 5 mm. Cho vào chảo nguội, bật lửa vừa nhỏ 8–10 phút cho ra mỡ và giòn. Tắt bếp.
 2. Trộn lòng đỏ, Pecorino và tiêu thành hỗn hợp đặc.
-3. Luộc mì trong nước sôi có muối, vớt sớm 1 phút so với bao bì. Giữ lại một cốc nước luộc.
+3. Luộc mì trong nước sôi pha muối (10 g mỗi lít), vớt sớm 1 phút so với bao bì. Giữ lại một cốc nước luộc.
 4. Cho mì vào chảo guanciale cùng một ít nước luộc, đảo lửa vừa 1 phút.
-5. Nhấc chảo khỏi bếp, chờ 30 giây, đổ hỗn hợp trứng vào đảo thật nhanh, thêm từng thìa nước luộc tới khi sốt sánh mịn.
+5. Nhấc chảo khỏi bếp, chờ 30 giây, đổ hỗn hợp trứng vào đảo thật nhanh, thêm từng thìa (15 ml) nước luộc tới khi sốt sánh mịn.
 6. Rắc thêm Pecorino, tiêu, ăn ngay.
 ! Bản gốc Roma không có kem, tỏi hay hành. Trứng chỉ chín nhẹ, nên trẻ nhỏ và bà bầu dùng trứng đã tiệt trùng.
+@ GialloZafferano (Ý), Spaghetti alla carbonara | https://blog.giallozafferano.it/lericettedisimo/spaghetti-alla-carbonara/
 
-# bolognese | Tagliatelle sốt Bolognese | ragù hầm kỹ | E | to | bo | 180 | 0
-- 400 g thịt bò xay
-- 150 g pancetta băm
-- 1 củ hành tây
-- 1 củ cà rốt
-- 1 cọng cần tây
-- 200 ml rượu vang trắng hoặc đỏ
-- 400 g cà chua nghiền
-- 2 tc cà chua cô đặc
+# bolognese | Tagliatelle sốt Bolognese | ragù bản đăng ký ở Bologna | E | to | bo | 180 | 0
+- 400 g thịt bò xay thô
+- 150 g pancetta tươi băm
+- 60 g hành tây
+- 60 g cà rốt
+- 60 g cần tây
+- 120 ml rượu vang trắng hoặc đỏ
+- 200 g cà chua nghiền
+- 1 tc cà chua cô đặc
 - 300 ml nước dùng bò
-- 150 ml sữa tươi
+- 120 ml sữa tươi (tùy ý)
 - 3 tc dầu ô liu
+- 1 tp muối
+- 0,5 tp tiêu
 - 400 g tagliatelle
 - 60 g phô mai Parmigiano
-1. Băm nhỏ đều hành, cà rốt, cần. Đun pancetta cho ra mỡ, thêm dầu, xào rau nhỏ lửa 10 phút.
-2. Tăng lửa, cho thịt bò, đánh tơi, xào tới khi khô nước và vàng.
-3. Đổ rượu, đun cạn hẳn.
-4. Cho cà chua cô đặc, cà chua nghiền, nước dùng, đậy hé vung, hầm thật nhỏ lửa 2 giờ, thỉnh thoảng khuấy.
-5. Cho sữa vào, hầm thêm 20–30 phút tới khi sánh. Nêm muối tiêu.
-6. Luộc mì, trộn thẳng vào sốt với ít nước luộc, rắc Parmigiano.
-! Người Bologna ăn với tagliatelle, không phải spaghetti. Sốt cấp đông rất tốt.
+1. Đun pancetta với dầu cho ra mỡ. Băm nhỏ đều hành, cà rốt, cần tây, cho vào xào lửa vừa nhỏ tới khi mềm, không để vàng.
+2. Tăng lửa, cho thịt bò, đánh tơi, xào khoảng 10 phút tới khi xèo và xém.
+3. Đổ rượu, đun cạn hẳn hơi rượu.
+4. Cho cà chua cô đặc, cà chua nghiền, 200 ml nước dùng nóng. Đậy vung, hầm thật nhỏ lửa 2–3 giờ, cạn thì châm nước dùng.
+5. Hầm được nửa thời gian thì cho sữa vào, để cạn hết. Cuối cùng nêm muối, tiêu.
+6. Luộc mì, trộn thẳng vào sốt với 30–45 ml nước luộc, rắc Parmigiano.
+! Người Bologna ăn với tagliatelle, không phải spaghetti. Sốt đủ cho 6 người ăn vừa, thừa thì cấp đông rất tốt.
+@ Viện Ẩm thực Ý, bản gửi Phòng Thương mại Bologna 20/4/2023 (báo Il Resto del Carlino) | https://www.ilrestodelcarlino.it/bologna/cultura/ragu-bolognese-ricetta-camera-di-commercio-p04w1fsk
 
 # margherita | Pizza Margherita | đế mỏng kiểu Napoli | E | to | rau | 90 | 0
 - 500 g bột mì loại 00 (hoặc bột làm bánh mì)
@@ -46,26 +50,26 @@
 - 3 tc dầu ô liu
 1. Hòa men với nước, trộn bột, cuối cùng cho muối. Nhồi 10 phút tới khi mịn.
 2. Ủ 1 giờ ở nhiệt độ phòng, chia 4 viên, ủ tiếp ít nhất 1 giờ. Ngon nhất là ủ ngăn mát 24 giờ.
-3. Bóp nát cà chua với chút muối, không nấu. Mozzarella xé nhỏ, để ráo.
+3. Bóp nát cà chua với 2 g muối, không nấu. Mozzarella xé nhỏ, để ráo.
 4. Làm nóng lò tối đa 250–280°C với khay hoặc đá nướng ít nhất 40 phút.
 5. Kéo bột bằng tay thành đế tròn 28 cm, giữ viền. Phết cà chua, rải mozzarella, dầu ô liu.
 6. Nướng 6–9 phút tới khi viền phồng xém. Rắc húng quế.
 ! Thời gian ghi trên trang chưa tính lúc ủ bột. Mozzarella ráo thì pizza không sũng.
 
 # schnitzel | Schnitzel Viên | Wiener Schnitzel | E | man | bo | 30 | 0
-- 4 miếng thịt bê (mỗi miếng 150 g; heo thì gọi là Schnitzel kiểu Viên)
-- 100 g bột mì
+- 4 miếng thịt bê (mỗi miếng 160 g; heo thì gọi là Schnitzel kiểu Viên)
+- 150 g bột mì
 - 2 quả trứng
-- 2 tc sữa
-- 150 g vụn bánh mì khô mịn
-- 400 ml mỡ rán (mỡ heo hoặc Butterschmalz)
+- 200 g vụn bánh mì khô mịn
+- 500 g mỡ rán (Butterschmalz hoặc dầu)
 - 1 quả chanh vàng
-- Muối
+- 4 g muối
 1. Đập thịt mỏng 4–5 mm, rắc muối hai mặt.
-2. Lăn bột mì, rũ sạch, nhúng trứng đánh với sữa, rồi lăn vụn bánh mì. Không ấn mạnh.
-3. Đun mỡ sâu khoảng 2 cm tới 170–175°C. Rán mỗi mặt 2–3 phút, vừa rán vừa lắc chảo cho mỡ tràn lên mặt thì vỏ phồng sóng.
+2. Lăn bột mì, rũ sạch, nhúng trứng đánh tan, rồi lăn vụn bánh mì. Không ấn mạnh.
+3. Đun mỡ sâu khoảng 2 ngón tay tới 170–175°C. Rán mỗi mặt 2–3 phút, vừa rán vừa lắc chảo cho mỡ tràn lên mặt thì vỏ phồng sóng.
 4. Vớt ra thấm dầu, ăn ngay với chanh, salad khoai tây hoặc khoai rắc mùi tây.
 ! Áo bột xong rán ngay, để lâu vỏ sẽ dính vào thịt.
+@ GuteKueche.at (Áo), Wiener Schnitzel | https://www.gutekueche.at/wiener-schnitzel-rezept-170
 
 # salat-khoai | Salad khoai tây Áo | Erdäpfelsalat, không mayonnaise | E | rau | rau | 45 | 0
 - 1 kg khoai tây loại A (không bở)
@@ -75,60 +79,69 @@
 - 1 tc mù tạt Estragon
 - 1 tp đường
 - 5 tc dầu hướng dương
-- Muối, tiêu, hẹ tây
+- 1 tp muối
+- 0,5 tp tiêu
+- 10 g hẹ tây
 1. Luộc khoai cả vỏ 20–25 phút tới khi chín, bóc vỏ lúc còn nóng, thái lát.
 2. Trộn nước dùng nóng với giấm, mù tạt, đường, muối, tiêu, đổ lên khoai và hành băm.
 3. Để ngấm 15 phút, trộn nhẹ tới khi sánh kem.
 4. Trộn dầu cuối cùng, rắc hẹ. Ăn hơi ấm.
 ! Khoai nóng gặp nước dùng nóng thì mới ra độ sánh.
 
-# gulas | Guláš bò Séc | hành nhiều, sốt sánh | E | man | bo | 150 | 0
+# gulas | Guláš bò Séc | hành nhiều, sốt sánh | E | man | bo | 210 | 0
 - 1 kg bắp bò (kližka), cắt 3 cm
-- 700 g hành tây
-- 4 tc mỡ heo
-- 3 tc ớt bột ngọt (paprika)
-- 1 tp thì là Ba Tư (kmín)
+- 800 g hành tây
+- 40 g mỡ heo
+- 16 g ớt bột ngọt (paprika)
+- 3 g ớt bột cay (tùy ý)
+- 2 g thì là Ba Tư (kmín)
 - 4 tép tỏi
-- 2 tc cà chua cô đặc
-- 1 tp kinh giới khô (majoránka)
-- 1 lít nước dùng bò
-- 1 lát bánh mì đen
-- Muối, tiêu
-1. Thái nhỏ hành, xào với mỡ lửa vừa nhỏ 15–20 phút tới khi vàng nâu.
-2. Cho thịt vào đảo săn. Nhấc khỏi bếp, cho paprika vào đảo đều để khỏi cháy đắng.
-3. Thêm cà chua cô đặc, kmín, một ít nước dùng, đun lại.
-4. Đổ nước dùng ngập nửa thịt, hầm nhỏ lửa 2 giờ, châm dần nước.
-5. Bẻ vụn bánh mì đen cho vào, đun 10 phút cho sánh. Nêm tỏi giã, kinh giới, muối, tiêu.
+- 110 g cà chua cô đặc
+- 8 g muối
+- 3 g kinh giới khô (majoránka)
+- 1 g tiêu
+- 700 ml nước dùng bò
+1. Thái nhỏ hành, xào với mỡ lửa vừa khoảng 10–15 phút tới khi vàng nâu.
+2. Cho thịt vào đảo tới khi xém cạnh, có thể mất 20 phút.
+3. Thêm tỏi, cà chua cô đặc, hai loại ớt bột, kmín, đảo vài giây rồi đổ nước dùng ngay để ớt bột không cháy đắng. Cho muối.
+4. Đậy vung, hầm nhỏ lửa khoảng 3 giờ tới khi thịt mềm. Sốt loãng thì mở vung đun cạn bớt.
+5. Vò kinh giới, rắc tiêu, đun thêm vài phút.
 6. Ăn với knedlík, rắc hành tây sống.
-! Sốt sánh nhờ hành và bánh mì, không cần nhiều bột.
+! Nấu trước một ngày thì ngon hơn. Sốt sánh nhờ nhiều hành, không cần bột.
+@ Forbes.cz (Séc), Jak na ten nejlepší guláš | https://forbes.cz/ultimatni-cesky-comfort-food-jak-na-ten-nejlepsi-gulas-pustte-se-do-nej-o-den-driv-a-nesetrete-s-cibuli/
 
 # svickova | Svíčková | bò sốt kem rau củ, món Séc | E | man | bo | 210 | 0
-- 1 kg thịt bò (falešná svíčková hoặc zadní)
-- 70 g mỡ hun khói (špek) cắt thanh
-- 2 củ cà rốt
-- 2 củ mùi tây (petržel)
-- 0,5 củ cần tây (celer)
+- 800 g thịt bò (falešná svíčková hoặc zadní)
+- 100 g mỡ hun khói (špek) cắt thanh
+- 200 g cà rốt
+- 200 g củ cần tây (celer)
+- 150 g củ mùi tây (petržel)
 - 2 củ hành tây
-- 60 g bơ
-- 4 lá nguyệt quế
-- 6 hạt tiêu đen
+- 2 tc mỡ heo
+- 25 g bơ
+- 25 g bột mì
+- 3 lá nguyệt quế
+- 5 hạt tiêu đen
 - 5 hạt nové koření
-- 1 nhánh xạ hương
 - 1 tc mù tạt
-- 1 tc đường
-- 2 tc giấm hoặc nước cốt chanh
-- 700 ml nước dùng bò
-- 250 ml kem béo 33%
-- 1 tc bột mì
-- Mứt việt quất đỏ (brusinky), chanh, knedlík
-1. Rạch thịt nhét thanh mỡ hun khói, xát muối tiêu. Áp chảo với bơ cho vàng đều, gắp ra.
-2. Xào rau củ thái miếng trong nồi đó 10–15 phút cho vàng cạnh, thêm đường, mù tạt, giấm.
-3. Đặt thịt lại, cho gói gia vị (nguyệt quế, tiêu, nové koření, xạ hương) và nước dùng tới nửa miếng thịt.
-4. Đậy vung, hầm lò 160°C khoảng 2,5 giờ tới khi thịt mềm.
+- 35 g đường
+- 2,5 tc giấm
+- 0,5 quả chanh vàng
+- 500 ml nước dùng bò
+- 200 ml kem béo 33%
+- 8 g muối
+- 0,5 tp tiêu
+- 80 g mứt việt quất đỏ (brusinky)
+- 500 g knedlík
+1. Rạch thịt nhét thanh mỡ hun khói, xát muối tiêu. Áp chảo với mỡ heo lửa to cho vàng đều, gắp ra khay.
+2. Xào cà rốt, cần tây, mùi tây trong chảo đó tới khi vàng, rồi mới cho hành tây. Thêm đường cho xém nhẹ, đổ giấm, mù tạt.
+3. Cho gói gia vị (nguyệt quế, tiêu, nové koření) và nước dùng, đun sôi, đổ vào khay thịt.
+4. Đậy kín, hầm lò 160°C khoảng 2,5 giờ tới khi thịt mềm.
 5. Lấy thịt và gói gia vị ra. Xay mịn rau củ với nước hầm, lọc qua rây.
-6. Hòa bột mì vào kem, đổ vào sốt, đun nhẹ 10 phút. Nêm chua, ngọt, mặn cân bằng.
+6. Đun chảy bơ, xào bột mì 1–2 phút, đổ sốt vào khuấy, đun nhẹ 15 phút. Cho kem, đun nóng lại. Nêm chanh, đường, muối cho chua ngọt mặn cân bằng.
 7. Thái thịt, chan sốt, ăn với knedlík, brusinky, lát chanh.
-! Các loại rau củ nên bằng nhau, nhiều cà rốt quá sốt sẽ ngọt gắt.
+! Đừng cho quá nhiều cà rốt, sốt sẽ ngọt gắt.
+@ Kuchařka pro dceru (Séc), Svíčková | https://www.kucharkaprodceru.cz/wp-content/uploads/2025/01/Svickova-Hovory-s-reznikem.pdf
 
 # vepro-knedlo-zelo | Vepřo knedlo zelo | heo quay, bắp cải, bánh hấp | E | man | heo | 150 | 0
 - 1,2 kg vai hoặc cổ heo (plec, krkovice)
@@ -158,7 +171,8 @@
 - 50 g bơ
 - 5 tép tỏi đập dập
 - 3 nhánh xạ hương hoặc hương thảo
-- Muối, tiêu
+- 1 tp muối
+- 0,5 tp tiêu
 1. Bỏ thịt khỏi tủ lạnh 30 phút, thấm thật khô, rắc muối.
 2. Chảo gang nóng bốc khói, cho dầu, áp thịt 2–3 phút mỗi mặt, áp cả viền mỡ. Làm 2 mẻ.
 3. Hạ lửa vừa, cho bơ, tỏi, xạ hương, nghiêng chảo múc bơ rưới lên thịt 1 phút.
@@ -180,6 +194,8 @@
 - 200 g hành củ nhỏ
 - 40 g bơ
 - 1 bó xạ hương, nguyệt quế
+- 1 tp muối
+- 0,5 tp tiêu
 1. Rán thịt hun khói cho ra mỡ, vớt ra. Áp chảo bò từng mẻ cho vàng sậm.
 2. Xào cà rốt, hành tây 5 phút, rắc bột mì đảo 1 phút, thêm cà chua cô đặc, tỏi.
 3. Đổ vang và nước dùng, cạo đáy nồi, cho bò, thịt hun khói, bó thơm.
@@ -198,7 +214,7 @@
 - 1 nhánh hương thảo
 - 80 ml dầu ô liu
 - 1,1 lít nước dùng gà
-- Muối
+- 1 tp muối
 1. Rán gà với dầu ô liu trên chảo rộng 15 phút tới khi vàng sậm. Cho đậu que xào 5 phút.
 2. Cho cà chua, đun sẫm lại, thêm paprika đảo 10 giây, đổ nước dùng, nghệ tây, đậu trắng.
 3. Nấu 15 phút, nếm hơi mặn.
@@ -216,7 +232,9 @@
 - 60 g bơ
 - 70 g Parmigiano bào
 - 2 tc dầu ô liu
-- Muối, tiêu, mùi tây
+- 1 tp muối
+- 0,5 tp tiêu
+- 10 g mùi tây
 1. Ngâm porcini nước ấm 20 phút, lọc lấy nước trộn vào nước dùng.
 2. Xào nấm lửa to cho vàng, để riêng.
 3. Xào hành với dầu và một ít bơ 5 phút, cho gạo rang 2 phút tới khi nóng và trong viền. Đổ vang, đun cạn.
@@ -231,8 +249,9 @@
 - 3 tép tỏi băm
 - 1 quả chanh vàng
 - 1 tc nụ bạch hoa (kapary), tùy ý
-- Mùi tây hoặc thì là
-- Muối, tiêu
+- 10 g mùi tây hoặc thì là
+- 1 tp muối
+- 0,5 tp tiêu
 1. Thấm khô cá, nhất là phần da, rắc muối tiêu.
 2. Chảo nóng vừa, cho dầu, đặt mặt da xuống, ấn nhẹ 15 giây. Rán 5–6 phút tới khi da giòn.
 3. Lật, rán thêm 2–3 phút tới khi thịt tách thớ (63°C). Gắp ra.
@@ -249,7 +268,8 @@
 - 100 ml dầu ô liu
 - 2 nhánh xạ hương, 1 lá nguyệt quế
 - 1 nắm húng quế Ý
-- Muối, tiêu
+- 1 tp muối
+- 0,5 tp tiêu
 1. Cắt tất cả thành miếng 2 cm. Xào riêng cà tím, bí ngòi, ớt chuông với dầu ô liu cho vàng, múc ra.
 2. Xào hành 8 phút, thêm tỏi, cà chua, xạ hương, nguyệt quế, nấu 15 phút cho sánh.
 3. Trộn rau vào, đun nhỏ lửa 15–20 phút, nêm muối tiêu.
@@ -267,7 +287,7 @@
 - 2 nhánh xạ hương, 1 lá nguyệt quế
 - 8 lát bánh mì baguette nướng
 - 200 g phô mai Gruyère bào
-1. Xào hành với bơ, dầu, chút muối lửa vừa nhỏ 40–50 phút, khuấy đều, tới khi nâu sẫm và ngọt. Thêm đường ở giữa chừng.
+1. Xào hành với bơ, dầu, 2 g muối lửa vừa nhỏ 40–50 phút, khuấy đều, tới khi nâu sẫm và ngọt. Thêm đường ở giữa chừng.
 2. Rắc bột mì đảo 1 phút, đổ vang, cạo đáy nồi, đun cạn bớt.
 3. Đổ nước dùng, xạ hương, nguyệt quế, nấu 25 phút. Nêm lại.
 4. Múc ra bát chịu nhiệt, đặt bánh mì, rải phô mai, nướng mặt trên 220°C tới khi chảy và xém.
@@ -286,7 +306,8 @@
 - 3 tép tỏi giã
 - 1 tc kinh giới khô (majoránka)
 - 0,5 tp kmín
-- Muối, tiêu
+- 1 tp muối
+- 0,5 tp tiêu
 1. Ngâm nấm trong nước ấm 20 phút, giữ lại nước lọc.
 2. Xào hành với bơ, cho rau củ hạt lựu xào 5 phút. Rắc bột mì, đảo 2 phút.
 3. Đổ nước dùng và nước ngâm nấm, khuấy tan. Cho khoai, nấm, kmín.
@@ -295,18 +316,19 @@
 ! Để 10 phút cho kinh giới ra mùi rồi hãy ăn.
 
 # kaiserschmarrn | Kaiserschmarrn | bánh kếp xé kiểu Áo | E | khac | trung | 30 | 0
-- 6 quả trứng
-- 200 g bột mì
-- 350 ml sữa
-- 30 g đường
-- 1 gói đường vani
-- 1 nhúm muối
-- 40 g nho khô (tùy ý)
-- 60 g bơ
-- Đường bột, mứt mận (Zwetschkenröster)
-1. Tách trứng. Khuấy lòng đỏ, sữa, bột, vani, muối cho mịn.
+- 4 quả trứng
+- 220 g bột mì
+- 375 ml sữa
+- 20 g đường
+- 1 g muối
+- 30 g nho khô (tùy ý)
+- 40 g bơ
+- 2 tc đường bột
+- 120 g mứt mận (Zwetschkenröster)
+1. Tách trứng. Khuấy lòng đỏ với muối, đổ sữa, cho dần bột vào khuấy mịn.
 2. Đánh bông lòng trắng với đường tới khi đứng chóp mềm, trộn nhẹ vào bột.
 3. Đun chảy một nửa bơ trong chảo to, đổ bột, rắc nho khô, lửa vừa nhỏ 4–5 phút tới khi đáy vàng.
 4. Chia làm 4, lật từng miếng, rán thêm 3 phút tới khi chín.
-5. Dùng hai nĩa xé miếng, thêm bơ còn lại và ít đường, đảo cho xém caramel. Rắc đường bột.
-! Ăn kèm mứt mận hoặc sốt táo.
+5. Dùng hai nĩa xé miếng, thêm bơ còn lại và 5 g đường, đảo cho xém caramel. Rắc đường bột.
+! Bột đặc quá thì thêm 15–30 ml sữa. Ăn kèm mứt mận hoặc sốt táo.
+@ GuteKueche.at (Áo), Kaiserschmarrn | https://www.gutekueche.at/kaiserschmarrn-rezept-3977
