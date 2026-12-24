@@ -1,798 +1,355 @@
 {
- "date": "2026-12-23",
- "updated": "10:36 23.12.2026",
+ "date": "2026-12-24",
+ "updated": "08:48 24.12.2026",
  "status": "ok",
  "message": "",
  "note": "",
  "picks": [
   {
-   "sport": "Bóng rổ",
-   "league": "NBA",
-   "id": "heat-bulls-45",
-   "time": "01:30 (mai)",
-   "match": "Miami Heat – Chicago Bulls",
-   "selection": "Miami Heat chấp -4.5 (gồm hiệp phụ)",
-   "market": [
-    1.5,
-    2.6
-   ],
-   "bet": {
-    "u": "https://www.ifortuna.cz/sazeni/basketbal/usa-1/nba/miami-heat-chicago-bulls?tab=offer",
-    "cz": "Handicap v zápasu (včetně prodloužení) → Miami Heat (-4.5)"
-   },
-   "grade": "A",
-   "reason": "Miami thắng 8 trong 10 trận gần nhất, sân nhà 13-3; chỉ cần thắng cách 5 điểm.",
-   "out": "Bulls mất Jalen Smith (bắp chân); Caleb Wilson khó đá (gãy xương bàn tay), Essengue chưa chắc đá (hông). Miami không có ai trong danh sách chấn thương.",
-   "checks": {
-    "h2h": "ok",
-    "form": "ok",
-    "venue": "ok",
-    "goals": "ok",
-    "squad": "ok",
-    "motive": "na"
-   },
-   "h2h": "4 lần gần nhất có tỷ số: Miami thắng 128-122 (21.12.26), 125-120 (14.12.26), 134-91 (01.02.26), thua 118-125 (31.01.26). 3 trong 4 trận thắng cách từ 5 điểm (75%).",
-   "form": "Miami 20-9, 10 trận gần nhất 8-2, đang thắng 3 trận liền. Bulls 12-17, 10 trận gần nhất 5-5, vừa thua 2 trận liền. Trên sân nhà Miami thắng cách từ 5 điểm 12 trong 16 trận (75%).",
-   "goals": "Miami ghi 118,8, để thủng 115,9 điểm. Bulls ghi 114,9, để thủng 119,2. Tính cả lợi thế sân nhà, Miami hơn khoảng 9-10 điểm.",
-   "squad": "Tin 22-23.12: Bulls đã loại Jalen Smith, Wilson được báo khó đá, Essengue chưa chắc. Miami không có ai trong danh sách chấn thương, nhưng chiều 22.12 vẫn chưa nộp báo cáo chính thức.",
-   "risk": "Hai lần gặp trong tháng này Miami chỉ thắng cách 5 và 6 điểm, rất sát mức chấp.",
-   "sources": [
-    {
-     "n": "Hoops Nightly",
-     "u": "https://hoopsnightly.com/games/2026-12-23-chi-at-mia"
-    },
-    {
-     "n": "ESPN lịch Miami",
-     "u": "https://www.espn.com/nba/team/schedule/_/name/mia"
-    },
-    {
-     "n": "Báo cáo chấn thương",
-     "u": "https://foxsports940.iheart.com/content/2026-12-23-bulls-vs-heat-injury-report-dec-23/"
-    },
-    {
-     "n": "On Tap Sports Net",
-     "u": "https://ontapsportsnet.com/nba/chicago-bulls/caleb-wilson-doubtful-bulls-heat-december-23-2026/"
-    }
-   ],
-   "feed": {
-    "src": "espn",
-    "path": "basketball/nba",
-    "id": "401910177"
-   },
-   "rule": {
-    "t": "hcap",
-    "side": "home",
-    "line": -4.5,
-    "ot": true
-   }
-  },
-  {
-   "sport": "Bóng rổ",
-   "league": "NBA",
-   "id": "nets-spurs-75",
-   "time": "01:30 (mai)",
-   "match": "Brooklyn Nets – San Antonio Spurs",
-   "selection": "San Antonio Spurs chấp -7.5 (gồm hiệp phụ)",
-   "market": [
-    1.53,
-    2.55
-   ],
-   "bet": {
-    "u": "https://www.ifortuna.cz/sazeni/basketbal/usa-1/nba/brooklyn-nets-san-antonio-spurs?tab=offer",
-    "cz": "Handicap v zápasu (včetně prodloužení) → San Antonio Spurs (-7.5)"
-   },
-   "grade": "A",
-   "reason": "Spurs đứng đầu miền Tây 25-6, thắng 8 trong 10 trận gần nhất; 3 lần gặp Nets gần nhất đều thắng cách từ 11 điểm.",
-   "out": "Spurs mất De’Aaron Fox và Keldon Johnson (gân kheo), Quaintance (gối). Wembanyama trở lại sau 1 trận nghỉ. Nets mất Traore (gân kheo), Sharpe chưa chắc đá (hông).",
-   "checks": {
-    "h2h": "ok",
-    "form": "ok",
-    "venue": "no",
-    "goals": "ok",
-    "squad": "ok",
-    "motive": "na"
-   },
-   "h2h": "Spurs thắng cả 3 lần gần nhất: 126-110 (26.02.26), 118-107 (26.10.25), 127-113 (04.03.25). Cả 3 đều cách từ 8 điểm.",
-   "form": "Spurs 25-6, sân khách 13-2, 10 trận gần nhất 8-2. Nets 11-18, 10 trận gần nhất 6-4, vừa thắng 2 trận liền. Trên sân khách Spurs thắng cách từ 8 điểm 9 trong 15 trận (60%, chưa tới 70%).",
-   "goals": "Spurs ghi 116,3, để thủng 106,2 điểm. Nets ghi 110,5, để thủng 114,9. Trừ lợi thế sân nhà của Nets, Spurs hơn khoảng 12 điểm.",
-   "squad": "Fox và Keldon Johnson nghỉ tới đầu tháng 1, Spurs đã quen đá thiếu họ. Wembanyama và Vassell không còn trong danh sách chấn thương. Nets: Traore nghỉ, Sharpe chưa chắc; Trey Murphy và Mikel Brown nghỉ trận trước nhưng không còn trong danh sách.",
-   "risk": "Nets đang khá lên. Spurs gặp Knicks ngày Giáng sinh, dẫn xa có thể cho trụ cột nghỉ sớm.",
-   "sources": [
-    {
-     "n": "Báo cáo chấn thương",
-     "u": "https://khey1380.iheart.com/content/2026-12-23-spurs-vs-nets-injury-report-dec-23/"
-    },
-    {
-     "n": "ESPN lịch Spurs",
-     "u": "https://www.espn.com/nba/team/schedule/_/name/sa"
-    },
-    {
-     "n": "Bang The Book",
-     "u": "https://bangthebook.com/san-antonio-spurs-vs-brooklyn-nets-prediction-2026-12-23/"
-    },
-    {
-     "n": "Athlon Sports",
-     "u": "https://athlonsports.com/nba/brooklyn-nets/day-ron-sharpe-injury-status-nets-spurs-december-23-2026"
-    }
-   ],
-   "feed": {
-    "src": "espn",
-    "path": "basketball/nba",
-    "id": "401910176"
-   },
-   "rule": {
-    "t": "hcap",
-    "side": "away",
-    "line": -7.5,
-    "ot": true
-   }
-  },
-  {
-   "sport": "Bóng rổ",
-   "league": "NBA",
-   "id": "lakers-nuggets",
-   "time": "04:00 (mai)",
-   "match": "LA Lakers – Denver Nuggets",
-   "selection": "LA Lakers thắng (gồm hiệp phụ)",
-   "market": [
-    1.53,
-    2.5
-   ],
-   "bet": {
-    "u": "https://www.ifortuna.cz/sazeni/basketbal/usa-1/nba/la-lakers-denver-nuggets?tab=offer",
-    "cz": "Vítěz zápasu (včetně prodloužení) → LA Lakers"
-   },
-   "grade": "A",
-   "reason": "Lakers 23-6, thắng 5 trận liền; 4 ngày trước vừa thắng Denver ngay trên sân khách dù thiếu Dončić.",
-   "out": "Lakers: Thiero chưa chắc đá (mắt), Dončić đã trở lại. Denver mất Brazile (ngón tay cái).",
+   "id": "ittihad-zed-t15",
+   "time": "16:00",
+   "sport": "Bóng đá",
+   "league": "VĐQG Ai Cập",
+   "match": "Al Ittihad Alexandria – ZED FC",
+   "selection": "Tài 1.5 bàn",
+   "grade": "B",
+   "reason": "7 trong 10 trận gần nhất của hai đội có từ 2 bàn; chỉ cần 2 bàn là trúng.",
+   "out": "Al Ittihad: Mahmoud Dunga nghỉ dài hạn, Mohamed Mostafa Mido chưa chắc đá (chấn thương). ZED: Wajdi Nabhan, Mohamed Ashraf, Ahmed Castelo có tên trong danh sách chấn thương.",
    "checks": {
     "h2h": "no",
-    "form": "ok",
-    "venue": "ok",
-    "goals": "ok",
-    "squad": "ok",
-    "motive": "na"
-   },
-   "h2h": "4 lần gần nhất Lakers thắng 3: 114-106 (19.12.26), 127-125 (14.03.26), 115-107 (20.01.26), thua 113-120 (05.03.26). Tính 10 lần thì hai bên 5-5, nên chấm Không đạt.",
-   "form": "Lakers 23-6, sân nhà 10-3, 10 trận gần nhất 8-2. Denver 15-12, 10 trận gần nhất 4-6, vừa thắng Clippers 126-88.",
-   "goals": "Hiệu số cả mùa: Lakers +163 điểm, Denver -25 điểm. Tính cả sân nhà, Lakers hơn khoảng 9 điểm.",
-   "squad": "Tin 22.12: Lakers chỉ có Thiero chưa chắc, Grimes đá được dù phải nẹp ngón tay. Dončić không có trong danh sách. Denver chỉ mất Brazile.",
-   "risk": "Lakers hay thắng sát nút, trận trước chỉ 109-108. Denver sân khách 10-6, khá hơn sân nhà.",
-   "sources": [
-    {
-     "n": "Sports Mole",
-     "u": "https://www.sportsmole.co.uk/basketball/la-lakers/preview/denver-nuggets-vs-los-angeles-lakers-player-props-injury-report-and-prediction--nba_611630.html"
-    },
-    {
-     "n": "ESPN lịch Lakers",
-     "u": "https://www.espn.com/nba/team/schedule/_/name/lal"
-    },
-    {
-     "n": "Heavy",
-     "u": "https://heavy.com/sports/nba/los-angeles-lakers/injury-report-vs-nuggets-december-23/"
-    },
-    {
-     "n": "Athlon Sports",
-     "u": "https://athlonsports.com/nba/los-angeles-lakers/denver-nuggets-vs-los-angeles-lakers-injury-report-december-23-2026"
-    }
-   ],
-   "feed": {
-    "src": "espn",
-    "path": "basketball/nba",
-    "id": "401910184"
-   },
-   "rule": {
-    "t": "win",
-    "side": "home",
-    "ot": true
-   }
-  },
-  {
-   "sport": "Bóng rổ",
-   "league": "NBA",
-   "id": "celtics-blazers-55",
-   "time": "01:30 (mai)",
-   "match": "Boston Celtics – Portland Trail Blazers",
-   "selection": "Boston Celtics chấp -5.5 (gồm hiệp phụ)",
-   "market": [
-    1.49,
-    2.65
-   ],
-   "bet": {
-    "u": "https://www.ifortuna.cz/sazeni/basketbal/usa-1/nba/boston-celtics-portland-trail-blazers?tab=offer",
-    "cz": "Handicap v zápasu (včetně prodloužení) → Boston Celtics (-5.5)"
-   },
-   "grade": "B",
-   "reason": "Boston thắng 9 trận liền và Portland thiếu nhiều hậu vệ, nhưng trên sân nhà Boston hay thắng sít sao.",
-   "out": "Portland mất Lillard (bắp chân), Sharpe (gối), Krejčí (cổ chân); Morant khó đá (gãy mũi), Robert Williams chưa chắc đá (gối). Boston: Queta nhiều khả năng đá lại.",
-   "checks": {
-    "h2h": "na",
-    "form": "ok",
-    "venue": "no",
-    "goals": "ok",
-    "squad": "ok",
-    "motive": "na"
-   },
-   "h2h": "Thiếu dữ liệu: chỉ tìm được 2 trận mùa trước. Boston thắng 102-94 (26.01.26), thua 108-114 (28.12.25).",
-   "form": "Boston 21-8, 10 trận gần nhất 9-1, trong đó 7 trận thắng cách từ 6 điểm. Portland 17-12, 10 trận gần nhất 4-6. Trên sân nhà Boston thắng cách từ 6 điểm chỉ 7 trong 13 trận (54%).",
-   "goals": "Boston ghi 113,8, để thủng 104,5 điểm (ít nhất giải). Portland ghi 113,2, để thủng 110,5. Tính cả sân nhà, Boston hơn khoảng 9 điểm.",
-   "squad": "Tin 23.12: Queta (gối) đã tập lại, nhiều khả năng đá. Portland thiếu Lillard, Sharpe, Krejčí; Morant khó đá, Williams III chưa chắc.",
-   "risk": "Portland sân khách 10-6. Hai trong ba trận sân nhà gần nhất Boston chỉ thắng cách 3 và 5 điểm.",
-   "sources": [
-    {
-     "n": "Hoops Nightly",
-     "u": "https://hoopsnightly.com/games/2026-12-23-por-at-bos"
-    },
-    {
-     "n": "ESPN lịch Boston",
-     "u": "https://www.espn.com/nba/team/schedule/_/name/bos"
-    },
-    {
-     "n": "Báo cáo chấn thương",
-     "u": "https://550thezone.iheart.com/content/2026-12-23-trail-blazers-vs-celtics-injury-report-dec-23/"
-    },
-    {
-     "n": "Roundtable Celtics",
-     "u": "https://roundtable.io/sports/nba/celtics/news/boston-celtics-injury-report-team-issues-update-on-neemias-queta"
-    }
-   ],
-   "feed": {
-    "src": "espn",
-    "path": "basketball/nba",
-    "id": "401910175"
-   },
-   "rule": {
-    "t": "hcap",
-    "side": "home",
-    "line": -5.5,
-    "ot": true
-   }
-  },
-  {
-   "id": "tenerife-frankfurt-125",
-   "time": "21:00",
-   "sport": "Bóng rổ",
-   "league": "EuroCup, vòng 11",
-   "match": "Tenerife – Frankfurt",
-   "selection": "Tenerife chấp -12.5 (gồm hiệp phụ)",
-   "market": [
-    1.49,
-    2.49
-   ],
-   "bet": {
-    "u": "https://www.ifortuna.cz/sazeni/basketbal/mezinarodni/eurocup-muzi/tenerife-frankfurt?tab=offer",
-    "cz": "Handicap v zápasu (včetně prodloužení) → Tenerife (-12.5)"
-   },
-   "grade": "B",
-   "reason": "Tenerife đầu bảng 9-1, thắng 8 trận EuroCup liền; Frankfurt thua 4 trong 5 trận gần nhất, nhưng mức chấp khá cao.",
-   "out": "Tenerife mất Ethan Happ và Rokas Giedraitis, vừa có thêm Max Shulga. Frankfurt mất Race Thompson; Christmas và Caisin chưa chắc đá.",
-   "checks": {
-    "h2h": "na",
-    "form": "ok",
-    "venue": "na",
-    "goals": "ok",
-    "squad": "no",
-    "motive": "na"
-   },
-   "h2h": "Thiếu dữ liệu: chỉ có 1 trận, Tenerife thắng trên sân Frankfurt 104-94 (21.10.26), cách 10 điểm.",
-   "form": "EuroCup: Tenerife 9-1, thắng 8 trận liền, sân nhà 5-0. Frankfurt 4-6, sân khách 2-2, 5 trận gần nhất thắng 1.",
-   "goals": "EuroCup: Tenerife ghi 90,6, để thủng 79,0 điểm. Frankfurt ghi 88,3, để thủng 94,4. Tính cả sân nhà, Tenerife hơn khoảng 20 điểm.",
-   "squad": "Tenerife thiếu hai người là Happ và Giedraitis nên chấm Không đạt. Frankfurt thiếu Race Thompson, hai người nữa chưa chắc.",
-   "risk": "Không phải trận sân nhà nào Tenerife cũng thắng đậm: từng chỉ hơn Venezia 2 điểm và Türk Telekom 3 điểm. Phải thắng cách 13 điểm.",
-   "sources": [
-    {
-     "n": "Solobasket",
-     "u": "https://www.solobasket.com/internacional/la-laguna-tenerife-skyliners-lakovic-tranquilidad-eurocup"
-    },
-    {
-     "n": "Basketball Sphere",
-     "u": "https://basketballsphere.com/tenerife-vs-frankfurt-23-12-2026-analiza-i-tip-za-kladjenje"
-    }
-   ],
-   "live": {
-    "score": "89-76",
-    "at": "22:59",
-    "state": "end",
-    "result": "win"
-   }
-  },
-  {
-   "sport": "Bóng rổ",
-   "league": "NBA",
-   "id": "sixers-rockets-25",
-   "time": "01:30 (mai)",
-   "match": "Philadelphia 76ers – Houston Rockets",
-   "selection": "Houston Rockets chấp -2.5 (gồm hiệp phụ)",
-   "market": [
-    1.53,
-    2.5
-   ],
-   "bet": {
-    "u": "https://www.ifortuna.cz/sazeni/basketbal/usa-1/nba/philadelphia-76ers-houston-rockets?tab=offer",
-    "cz": "Handicap v zápasu (včetně prodloužení) → Houston Rockets (-2.5)"
-   },
-   "grade": "B",
-   "reason": "76ers thiếu cả LeBron James và Embiid, thua 5 trong 6 trận gần nhất; Houston lại đá sân khách không đều.",
-   "out": "76ers mất LeBron James (lưng) và Embiid (cổ chân). Houston mất Jabari Smith (cổ chân); Marcus Smart (lưng) và Tari Eason (ngón chân) chưa chắc đá. Steven Adams đá được.",
-   "checks": {
-    "h2h": "no",
-    "form": "ok",
-    "venue": "no",
-    "goals": "ok",
-    "squad": "ok",
-    "motive": "na"
-   },
-   "h2h": "3 lần gần nhất Houston thắng 2: 131-93 (28.11.26), 113-102 (09.04.26), thua 122-128 (22.01.26). 67%, chưa tới 70%.",
-   "form": "Houston 21-8, 10 trận gần nhất 7-3 nhưng 5 trận gần nhất chỉ 2-3. 76ers 19-10, 5 trận gần nhất 1-4. Trên sân khách Houston thắng cách từ 3 điểm 7 trong 13 trận (54%).",
-   "goals": "Houston ghi 118,0, để thủng 109,4 điểm. 76ers ghi 110,7, để thủng 112,0. Trừ lợi thế sân nhà của 76ers, Houston hơn khoảng 7 điểm.",
-   "squad": "LeBron James và Embiid đã được xác nhận nghỉ. Houston thiếu Jabari Smith, Smart và Eason chưa chắc, Adams đã hết đau lưng và đá được; Durant và Şengün không có trong danh sách nghỉ.",
-   "risk": "Mùa này 76ers vẫn thắng 5 trong 6 trận thiếu LeBron và rất giỏi các trận sát nút.",
-   "sources": [
-    {
-     "n": "Hoops Nightly",
-     "u": "https://hoopsnightly.com/games/2026-12-23-hou-at-phi"
-    },
-    {
-     "n": "PhillyVoice",
-     "u": "https://www.phillyvoice.com/sixers-news-76ers-analysis-vs-rockets-depth-chart-joel-embiid-injury-update-lebron-james-kevin-durant-nba/"
-    },
-    {
-     "n": "ESPN lịch Houston",
-     "u": "https://www.espn.com/nba/team/schedule/_/name/hou"
-    },
-    {
-     "n": "SportsCalendar",
-     "u": "https://sportscalendar.io/article/177660"
-    },
-    {
-     "n": "Hoops Rumors",
-     "u": "https://www.hoopsrumors.com/2026/12/injury-notes-warriors-rockets-lebron-brunson-blazers-wolves.html"
-    },
-    {
-     "n": "Heavy",
-     "u": "https://heavy.com/sports/nba/philadelphia-76ers/philadelphia-76ers-injury-report-houston-rockets/"
-    }
-   ],
-   "feed": {
-    "src": "espn",
-    "path": "basketball/nba",
-    "id": "401910179"
-   },
-   "rule": {
-    "t": "hcap",
-    "side": "away",
-    "line": -2.5,
-    "ot": true
-   }
-  },
-  {
-   "id": "zelli-jerusalem-95",
-   "time": "18:00",
-   "sport": "Bóng rổ",
-   "league": "EuroCup, vòng 11",
-   "match": "Rīgas Zeļļi – Hapoel Jerusalem",
-   "selection": "Hapoel Jerusalem chấp -9.5 (gồm hiệp phụ)",
-   "market": [
-    1.51,
-    2.44
-   ],
-   "bet": {
-    "u": "https://www.ifortuna.cz/sazeni/basketbal/mezinarodni/eurocup-muzi/rigas-zelli-hap-jerusalem?tab=offer",
-    "cz": "Handicap v zápasu (včetně prodloužení) → Hap.Jerusalem (-9.5)"
-   },
-   "grade": "B",
-   "reason": "Hapoel toàn thắng 10-0 ở EuroCup, 5 trận gần nhất đều thắng cách từ 11 điểm; lượt đi thắng đối thủ này 36 điểm.",
-   "out": "Hapoel mất Jared Harper dài hạn (ngón tay cái). Rīgas Zeļļi: không tìm được tin.",
-   "checks": {
-    "h2h": "na",
-    "form": "ok",
-    "venue": "na",
-    "goals": "ok",
-    "squad": "ok",
-    "motive": "no"
-   },
-   "h2h": "Thiếu dữ liệu: chỉ có 1 trận, Hapoel thắng 100-64 (21.10.26).",
-   "form": "Hapoel thắng 19 trận liền trên mọi giải, sân khách EuroCup 5-0. Rīgas Zeļļi 4-6 ở EuroCup, vừa thua 48-76 và 81-93, nhưng ở giải trong nước thắng 3 trận gần nhất.",
-   "goals": "Hiệu số EuroCup sau 10 trận: Hapoel +155, Rīgas Zeļļi -83. Trừ lợi thế sân nhà của Riga, Hapoel hơn khoảng 21 điểm.",
-   "squad": "Harper nghỉ dài hạn, Hapoel vẫn chưa thua trận nào khi thiếu anh. Rīgas Zeļļi: Không tìm được tin.",
-   "risk": "Hapoel đã chắc suất đi tiếp nên có thể xoay tua, cho trụ cột nghỉ.",
-   "sources": [
-    {
-     "n": "Scores24",
-     "u": "https://scores24.live/en/basketball/m-23-12-2026-rigas-zelli-hapoel-jerusalem-prediction"
-    },
-    {
-     "n": "Bet Experts",
-     "u": "https://www.bet-experts.com/picks/accumulators/betlabel-acca-of-the-day-for-23-12-2026"
-    }
-   ],
-   "live": {
-    "score": "58-75",
-    "at": "20:59",
-    "state": "end",
-    "result": "win"
-   }
-  },
-  {
-   "id": "vangerwen-barry-15",
-   "time": "22:15",
-   "sport": "Phi tiêu",
-   "league": "Giải vô địch thế giới PDC, vòng 2",
-   "match": "Van Gerwen – Barry",
-   "selection": "Van Gerwen chấp -1.5 set",
-   "market": [
-    1.5,
-    2.37
-   ],
-   "bet": {
-    "u": "https://www.ifortuna.cz/sazeni/sipky/mezinarodni-13/pdc-mistrovstvi-sveta/van-gerwen-m-barry-k?tab=offer",
-    "cz": "Handicap setů v zápasu → Van Gerwen M. -1.5"
-   },
-   "grade": "B",
-   "reason": "Van Gerwen thắng cả 3 lần gặp Barry và thắng 4 trong 5 trận gần nhất, trong khi Barry thua 4 trong 5.",
-   "out": "Không tìm được tin về chấn thương của hai tay ném.",
-   "checks": {
-    "h2h": "na",
     "form": "ok",
     "venue": "na",
     "goals": "ok",
     "squad": "na",
     "motive": "na"
    },
-   "h2h": "Van Gerwen thắng 3/3, nhưng chỉ 1 trận tính theo set (3-0), hai trận kia tính theo leg (6-2, 6-4) nên chưa đủ để chấm.",
-   "form": "5 trận gần nhất: Van Gerwen thắng 4, thua 1, vòng 1 thắng 3-0. Barry thắng 1, thua 4, vòng 1 thắng 3-1.",
-   "goals": "Điểm trung bình tại giải thế giới: Van Gerwen 99,9, Barry 90,3. Số lần ném 180 mỗi trận: 7,6 so với 2,8.",
-   "squad": "Không tìm được tin.",
-   "risk": "Đánh tối đa 5 set, phải thắng 3-0 hoặc 3-1. Thắng 3-2 là trượt. Trận này không có tỷ số tự động, web cập nhật mỗi giờ.",
+   "h2h": "6 lần gặp có tỷ số: 2-1 (14.04.26), 1-1 (06.01.26), 0-1 (22.09.25), 0-0 (06.05.25), 0-1 (11.01.25), 0-0 (20.05.24). Chỉ 2 trong 6 trận có từ 2 bàn (33%).",
+   "form": "Al Ittihad 5 trận gần nhất: 2-0, 2-2, 1-1, 1-1, 1-0 (4 trận có từ 2 bàn). ZED: 5-2, 2-0, 1-1, 0-0, 1-0 (3 trận). Gộp lại 7/10, vừa đủ 70%. Không đủ số trận để tách sân nhà/khách.",
+   "goals": "Sau 11 vòng: Al Ittihad ghi 14, thủng 9 (trung bình 2,1 bàn mỗi trận). ZED ghi 16, thủng 12 (trung bình 2,5 bàn mỗi trận).",
+   "squad": "Nguồn chỉ nêu danh sách chấn thương, không ghi mức độ. Không có tin treo giò. Al Ittihad hạng 5 (19 điểm), ZED hạng 6 (18 điểm).",
+   "risk": "Hai đội gặp nhau thường rất ít bàn: 4 trong 6 lần gần nhất chỉ có 0-1 bàn.",
    "sources": [
     {
-     "n": "Andy's Bet Club",
-     "u": "https://andysbetclub.co.uk/predictions/michael-van-gerwen-v-keane-barry/"
+     "n": "MightyTips",
+     "u": "https://www.mightytips.com/football-predictions/al-ittihad-alexandria-vs-zed-fc-prediction-24-12-2026/"
     },
     {
-     "n": "DartScores",
-     "u": "https://dartscores.co.uk/"
+     "n": "RatingBet",
+     "u": "https://ratingbet.com/predictions/al-ittihad-vs-zed-prediction-teams-form-analysis-possible-lineups-on-december-24-2026/"
+    },
+    {
+     "n": "Forebet (tỷ số ZED – Petrojet)",
+     "u": "https://www.forebet.com/en/football/matches/petrojet-suez-future-fc-2512816"
     }
    ],
-   "live": {
-    "score": "3-1",
-    "at": "22:59",
-    "state": "end",
-    "result": "win"
+   "market": [
+    1.51,
+    2.4
+   ],
+   "bet": {
+    "u": "https://www.ifortuna.cz/sazeni/fotbal/egypt-3/1-egypt-1/al-ittihad-al-sakandary-zed-fc?tab=offer",
+    "cz": "Počet gólů v zápasu → Více než 1.5"
    }
   },
   {
-   "id": "ajman-alwasl",
-   "time": "16:35",
+   "id": "nasr-khorfakkan-btts",
+   "time": "13:50",
    "sport": "Bóng đá",
    "league": "VĐQG UAE, vòng 12",
-   "match": "Ajman – Al Wasl",
-   "selection": "Al Wasl thắng",
-   "market": [
-    1.49,
-    4.9,
-    4.5
-   ],
-   "bet": {
-    "u": "https://www.ifortuna.cz/sazeni/fotbal/sae-3/1-sae/ajman-club-al-wasl?tab=offer",
-    "cz": "Výsledek zápasu → Al Wasl"
-   },
+   "match": "Al Nasr Dubai – Khorfakkan",
+   "selection": "Cả hai đội ghi bàn",
    "grade": "B",
-   "reason": "Al Wasl nhì bảng, thắng 8 trong 10 trận gần nhất; Ajman mới thắng 1 trong 6 trận giải gần nhất.",
-   "out": "Ajman: Walid Azaro khó đá (chấn thương), Ismail Moumen trở lại. Al Wasl: không tìm được tin.",
+   "reason": "Cả 5 trận gần nhất của Khorfakkan đều có bàn cho hai bên; hàng thủ Khorfakkan thủng nhiều.",
+   "out": "",
    "checks": {
     "h2h": "no",
+    "form": "ok",
+    "venue": "na",
+    "goals": "ok",
+    "squad": "na",
+    "motive": "na"
+   },
+   "h2h": "8 lần gặp gần nhất: 2-2, 0-0, 3-3, 3-1, 2-1, 1-0, 3-1, 1-0. Cả hai cùng ghi bàn 5/8 trận (63%, chưa tới 70%).",
+   "form": "Al Nasr 5 trận gần nhất: 0-1, 3-1, 0-1, 0-2, 1-2 (hai bên cùng ghi 2/5). Khorfakkan: 4-5, 2-2, 1-1, 1-3, 2-1 (5/5). Gộp lại 7/10, vừa đủ 70%. Không đủ số trận để tách sân nhà/khách.",
+   "goals": "Trong giải: Al Nasr ghi 13, thủng 12. Khorfakkan ghi 16, thủng 24, tức thủng hơn 2 bàn mỗi trận.",
+   "squad": "Không tìm được tin chấn thương hay treo giò của cả hai đội. Al Nasr 11 điểm, Khorfakkan 9 điểm, đều ở nửa dưới bảng.",
+   "risk": "Al Nasr thua 3 trận liền trong giải và không ghi bàn ở 2 trận giải gần nhất.",
+   "sources": [
+    {
+     "n": "FootballPredictions.ai",
+     "u": "https://footballpredictions.ai/football-predictions/al-nasr-vs-khorfakkan-predictions-tips-24-dec-2026/"
+    },
+    {
+     "n": "Emarat Al Youm",
+     "u": "https://www.emaratalyoum.com/sports/local/CD72TNTC6JKKVAYXTAZSUG2BXA/"
+    },
+    {
+     "n": "Scores24",
+     "u": "https://scores24.live/en/soccer/m-24-12-2026-al-nasr-dubai-csc-khor-fakkan-prediction"
+    },
+    {
+     "n": "RatingBet",
+     "u": "https://ratingbet.com/predictions/al-nasr-dubai-vs-khor-fakkan-prediction-teams-form-analysis-possible-lineups-on-december-24-2026/"
+    }
+   ],
+   "market": [
+    1.59,
+    2.22
+   ],
+   "bet": {
+    "u": "https://www.ifortuna.cz/sazeni/fotbal/sae-3/1-sae/al-nasr-dubai-khorfakkan?tab=offer",
+    "cz": "Každý z týmů dá gól v zápasu → Ano"
+   }
+  },
+  {
+   "id": "eagles-texans-u405",
+   "time": "02:15 (mai)",
+   "sport": "Bóng bầu dục Mỹ",
+   "league": "NFL, tuần 16",
+   "match": "Philadelphia Eagles – Houston Texans",
+   "selection": "Xỉu 40.5 điểm (gồm hiệp phụ)",
+   "grade": "C",
+   "reason": "Số liệu phong độ không ủng hộ (mới 50% trận trúng); chọn vì hai hàng công đang yếu và Eagles mất tiền vệ chính.",
+   "out": "Eagles mất QB Jalen Hurts, LB Zack Baun, EDGE Jonathan Greenard (danh sách chấn thương dài hạn), WR Darius Cooper (gối); QB Joe Milton khó đá (cổ chân), RB Saquon Barkley chưa chắc (cổ). Texans mất TE Marlin Klein (chấn động não).",
+   "checks": {
+    "h2h": "na",
+    "form": "no",
+    "venue": "no",
+    "goals": "ok",
+    "squad": "na",
+    "motive": "na"
+   },
+   "h2h": "Thiếu dữ liệu.",
+   "form": "Texans 10 trận gần nhất có tổng điểm 26, 41, 23, 49, 29, 51, 66, 48, 65, 29: 4 trận dưới 40.5. Eagles 8 trận tìm được tỷ số: 42, 77, 35, 30, 37, 59, 39, 36: 5 trận. Gộp lại 9/18 (50%). Thiếu tỷ số 2 trận tháng 12 của Eagles.",
+   "goals": "Eagles chỉ ghi trung bình 15 điểm trong 3 trận có QB Tanner McKee. Texans 3 trận gần nhất ghi 10, 19, 10 điểm. Dimers dự tính 20-13.",
+   "squad": "Tin 21-23.12. Eagles thiếu cả người công lẫn người thủ nên ảnh hưởng hai chiều. Texans: LB To’oTo’o, DT Togiai, G Ingram chưa chắc. Eagles 4-10, Texans 5-9. Dự báo mưa nhỏ, có gió.",
+   "risk": "Hàng thủ Eagles thiếu nhiều người. Một, hai pha ghi điểm nhanh là vượt mức 40.5.",
+   "sources": [
+    {
+     "n": "Covers",
+     "u": "https://www.covers.com/nfl/texans-vs-eagles-prediction-picks-odds-dec-24-2026"
+    },
+    {
+     "n": "Predictem",
+     "u": "https://www.predictem.com/nfl/houston-texans-at-philadelphia-eagles-thursday-night-preview/"
+    },
+    {
+     "n": "ESPN lịch Texans",
+     "u": "https://www.espn.com/nfl/team/schedule/_/name/hou"
+    },
+    {
+     "n": "ESPN lịch Eagles",
+     "u": "https://africa.espn.com/nfl/team/schedule/_/name/PHI/philadelphia-eagles"
+    },
+    {
+     "n": "Dimers",
+     "u": "https://www.dimers.com/nfl/predictions/2026_16_phi_hou"
+    }
+   ],
+   "market": [
+    1.49,
+    2.44
+   ],
+   "bet": {
+    "u": "https://www.ifortuna.cz/sazeni/americky-fotbal/usa-2/nfl/philadelphia-houston?tab=offer",
+    "cz": "Počet bodů včetně prodloužení → Méně než 40.5"
+   }
+  },
+  {
+   "id": "raja-wydad-u25",
+   "time": "19:00",
+   "sport": "Bóng đá",
+   "league": "VĐQG Maroc, vòng 11",
+   "match": "Raja Casablanca – Wydad Casablanca",
+   "selection": "Xỉu 2.5 bàn",
+   "grade": "C",
+   "reason": "Số liệu phong độ không ủng hộ (55% trận trúng); chọn vì derby này thường ít bàn.",
+   "out": "Raja mất hậu vệ Bouchaib Arrasi (treo giò sau thẻ đỏ) và Chams Eddine Knaidil (chấn thương). Wydad mất Nizar Al-Rashdan và Mouad Enzo (chấn thương).",
+   "checks": {
+    "h2h": "na",
+    "form": "no",
+    "venue": "no",
+    "goals": "ok",
+    "squad": "no",
+    "motive": "na"
+   },
+   "h2h": "12 lần gặp gần nhất: Raja thắng 3, hòa 5, Wydad thắng 4, tổng bàn 12-12, trung bình 2 bàn mỗi trận. Không tìm được tỷ số từng trận.",
+   "form": "Raja 6 trận tìm được: 1-3, 2-3, 2-0, 2-1, 0-2, 1-1 (3 trận dưới 2.5). Wydad 5 trận: 0-0, 3-1, 1-2, 1-0, 1-0 (3 trận). Gộp lại 6/11 (55%). Raja sân nhà 2/2 trận dưới 2.5, Wydad sân khách 1/3.",
+   "goals": "Raja sân nhà ghi 1,12, thủng 0,62 bàn mỗi trận. Wydad sân khách ghi 1,12, thủng 1,25.",
+   "squad": "Aymen Barkok (Raja) vừa hết hạn treo giò, chưa chắc đá. Raja đá cúp châu Phi ngày 20.12, Wydad nghỉ từ 13.12. Wydad 18 điểm sau 9 trận, Raja 12 điểm sau 8 trận.",
+   "risk": "Raja thủng 6 bàn trong 2 trận gần nhất và mất hậu vệ Arrasi.",
+   "sources": [
+    {
+     "n": "MediaPronos",
+     "u": "https://mediapronos.com/pronostic-raja-club-athletic-wydad-casablanca-compo-probable-24-12/"
+    },
+    {
+     "n": "Morocco World News",
+     "u": "https://www.moroccoworldnews.com/2026/12/352389/botola-pro-raja-lose-arrasi-for-casablanca-derby-against-wydad/"
+    }
+   ],
+   "market": [
+    1.49,
+    2.34
+   ],
+   "bet": {
+    "u": "https://www.ifortuna.cz/sazeni/fotbal/maroko-1/1-maroko/raja-casablanca-wydad-casablanca?tab=offer",
+    "cz": "Počet gólů v zápasu → Méně než 2.5"
+   }
+  },
+  {
+   "id": "zivinice-primorje",
+   "time": "18:00",
+   "sport": "Bóng rổ",
+   "league": "ABA League 2",
+   "match": "Basket Živinice – Primorje Herceg Novi",
+   "selection": "Primorje thắng (chỉ tính 40 phút, hòa là trượt)",
+   "grade": "C",
+   "reason": "Chưa đủ số liệu để ủng hộ chắc chắn; Primorje đã thắng Živinice 84-61 hồi tháng 11.",
+   "out": "",
+   "checks": {
+    "h2h": "na",
+    "form": "na",
+    "venue": "na",
+    "goals": "ok",
+    "squad": "na",
+    "motive": "na"
+   },
+   "h2h": "Thiếu dữ liệu. Chỉ có 1 trận: Primorje thắng 84-61 trên sân nhà (19.11.26).",
+   "form": "Mỗi đội chỉ tìm được 3 trận ABA 2. Primorje: 91-81, 98-101, 84-61 (thắng 2). Živinice: 80-99, 63-60, 61-84 (thắng 1). Chưa đủ 5 trận để đánh giá.",
+   "goals": "Qua 3 trận: Primorje ghi 91, thủng 81 điểm. Živinice ghi 68, thủng 81 điểm.",
+   "squad": "Không tìm được tin chấn thương hay treo giò của cả hai đội.",
+   "risk": "Ít số liệu, đá trên sân Živinice. Hết 40 phút mà hòa là trượt.",
+   "sources": [
+    {
+     "n": "ABA League 2",
+     "u": "https://druga.aba-liga.com/calendar/"
+    }
+   ],
+   "market": [
+    1.55,
+    2.6,
+    13.0
+   ],
+   "bet": {
+    "u": "https://www.ifortuna.cz/sazeni/basketbal/mezinarodni/aba-liga-2-x/kk-basket-zivinice-primorje-herceg-novi-1945-x?tab=offer",
+    "cz": "Výsledek zápasu → Primorje Herceg Novi 1945"
+   }
+  }
+ ],
+ "mid": [
+  {
+   "id": "ceramica-ahly",
+   "time": "19:00",
+   "sport": "Bóng đá",
+   "league": "VĐQG Ai Cập",
+   "match": "Ceramica Cleopatra – Al Ahly",
+   "selection": "Al Ahly thắng",
+   "grade": "M",
+   "reason": "Al Ahly thắng 9 trong 10 trận gần nhất và chưa từng thua Ceramica.",
+   "out": "Al Ahly thiếu Amr El Gazar, Youssef Belammari, Ahmed Khaled Kabaka (nguồn không ghi lý do). Ceramica mất Mohamed Reda Bobo (chấn thương mặt), Karim Nedved chưa chắc đá.",
+   "checks": {
+    "h2h": "ok",
     "form": "ok",
     "venue": "na",
     "goals": "ok",
     "squad": "na",
     "motive": "ok"
    },
-   "h2h": "6 lần gần nhất Al Wasl không thua, nhưng thắng và hòa xen kẽ, tức chỉ thắng 3 (50%).",
-   "form": "Al Wasl thắng 8 trong 10 trận gần nhất, vừa hòa Sharjah. Ajman 6 trận giải gần nhất: thua 3, hòa 2, thắng 1 (5-4 trước Khorfakkan).",
-   "goals": "Al Wasl ghi 2,45, thủng 1,18 bàn mỗi trận. Ajman ghi 2,0, thủng 2,4.",
-   "squad": "Al Wasl: Không tìm được tin về người vắng, đội hình dự đoán có Taremi. Ajman có thể thiếu tiền đạo Azaro.",
-   "risk": "Hai đội hay hòa nhau. Ajman đang lên tinh thần sau trận thắng gần nhất. Trận này không có tỷ số tự động, web cập nhật mỗi giờ.",
+   "h2h": "16 lần gặp: Al Ahly thắng 13, hòa 3. Gần nhất: 1-1 (07.04.26), Al Ahly thắng 1-0 (19.12.25), 2-1 (06.11.25), 1-0 (19.09.25), 1-0 (13.05.25), 5-2 (02.11.24).",
+   "form": "Al Ahly 10 trận gần nhất thắng 9, đang thắng 5 trận liền. Ceramica thắng 6, hòa 2, thua 2, hai trận giải gần nhất đều hòa (0-0, 1-1). Hai trận sân khách gần nhất Al Ahly thắng 2-1 và 2-0.",
+   "goals": "10 trận gần nhất: Al Ahly ghi 2,4, thủng 0,5 bàn mỗi trận. Ceramica ghi 1,7, thủng 1,1.",
+   "squad": "Al Ahly vừa đá cúp châu Phi ngày 20.12 (thắng Raja 3-1). Al Ahly 26 điểm, kém đội đầu bảng Pyramids 8 điểm và đá ít hơn 1 trận nên cần thắng. Ceramica hạng 4. Islam Issa (Ceramica) đã tập lại.",
+   "risk": "Al Ahly hay thắng sát nút Ceramica (3 lần chỉ 1-0), lần gặp gần nhất hòa.",
    "sources": [
     {
-     "n": "RatingBet",
-     "u": "https://ratingbet.com/predictions/ajman-vs-al-wasl-prediction-expert-analysis-possible-lineups-december-23-2026/"
+     "n": "Scores24",
+     "u": "https://scores24.live/en/soccer/m-24-12-2026-ceramica-cleopatra-ahly--prediction"
     },
     {
-     "n": "Emarat Al Youm",
-     "u": "https://www.emaratalyoum.com/sports/local/YSQE7OI3QZILLDBSVJLZR3VUWM/"
+     "n": "MightyTips",
+     "u": "https://www.mightytips.com/football-predictions/ceramica-cleopatra-vs-al-ahly-prediction-24-12-2026/"
     },
     {
-     "n": "Al Bayan",
-     "u": "https://www.albayan.ae/sports/uae-stadiums/1573623"
+     "n": "Forebet (bảng điểm)",
+     "u": "https://www.forebet.com/en/football/matches/petrojet-suez-future-fc-2512816"
     }
    ],
-   "live": {
-    "score": "2-2",
-    "at": "18:59",
-    "state": "end",
-    "result": "loss"
+   "market": [
+    1.74,
+    4.4,
+    3.5
+   ],
+   "bet": {
+    "u": "https://www.ifortuna.cz/sazeni/fotbal/egypt-3/1-egypt-1/ceramica-cleopatra-al-ahly-sc-egy?tab=offer",
+    "cz": "Výsledek zápasu → AL Ahly SC (EGY)"
    }
   },
   {
-   "id": "smouha-pyramids",
-   "time": "19:00",
+   "id": "keciorengucu-kocaelispor",
+   "time": "13:00",
    "sport": "Bóng đá",
-   "league": "VĐQG Ai Cập",
-   "match": "Smouha – Pyramids",
-   "selection": "Pyramids thắng",
-   "market": [
-    1.54,
-    3.6,
-    6.0
-   ],
-   "bet": {
-    "u": "https://www.ifortuna.cz/sazeni/fotbal/egypt-3/1-egypt-1/smouha-pyramids?tab=offer",
-    "cz": "Výsledek zápasu → Pyramids"
-   },
-   "grade": "B",
-   "reason": "Pyramids thắng cả 11 trận ở giải và 4 trong 5 lần gặp Smouha gần nhất, nhưng hôm nay thiếu nhiều trung vệ.",
-   "out": "Pyramids mất hai trung vệ Marei và Ahmed Sami (treo giò), thêm Lasheen (lưng), Fakhoury (cổ chân), Osama Galal (gãy xương chân).",
-   "checks": {
-    "h2h": "ok",
-    "form": "ok",
-    "venue": "ok",
-    "goals": "ok",
-    "squad": "no",
-    "motive": "na"
-   },
-   "h2h": "5 lần gần nhất Pyramids thắng 4: 1-0 (03.11.26), 2-1 (20.05.26), 1-0 (07.02.25), 3-2 (02.07.24), thua 1-2 (04.02.26).",
-   "form": "Pyramids thắng 11/11 trận ở giải; trận gần nhất hòa Al Hilal Omdurman 1-1 (18.12). Smouha 10 trận gần nhất thắng 4, hòa 3, thua 3.",
-   "goals": "Ở giải: Pyramids ghi 25, thủng 4 bàn sau 11 trận. Smouha ghi 7, thủng 7.",
-   "squad": "Tin 22-23.12: Pyramids thiếu 5 người, trong đó có hai trung vệ bị treo giò vì thẻ vàng thứ 3, nên chấm Không đạt. Smouha: Không tìm được tin.",
-   "risk": "Hàng thủ Pyramids chắp vá. Smouha ít thủng lưới, vừa thắng Zamalek 1-0. Trận này không có tỷ số tự động, web cập nhật mỗi giờ.",
-   "sources": [
-    {
-     "n": "Flashscore",
-     "u": "https://www.flashscoreusa.com/game/soccer/pyramids-zyHMiDZ6/smouha-t6WUYDaO/"
-    },
-    {
-     "n": "Telefootball",
-     "u": "https://www.telefootball.net/US/Smouha-Pyramids-FC--2026-12-23-688064.html"
-    },
-    {
-     "n": "Al-Ahram",
-     "u": "https://gate.ahram.org.eg/News/6037897.aspx"
-    },
-    {
-     "n": "Vetogate",
-     "u": "https://www.vetogate.com/5797077"
-    },
-    {
-     "n": "Egypt Telegraph",
-     "u": "https://www.egypttelegraph.com/news/307700"
-    }
-   ],
-   "live": {
-    "score": "0-0",
-    "at": "21:59",
-    "state": "end",
-    "result": "loss"
-   }
-  }
- ],
- "mid": [
-  {
-   "sport": "Bóng rổ",
-   "league": "NBA",
-   "id": "nets-spurs-95",
-   "time": "01:30 (mai)",
-   "match": "Brooklyn Nets – San Antonio Spurs",
-   "selection": "San Antonio Spurs chấp -9.5 (gồm hiệp phụ)",
-   "market": [
-    1.7,
-    2.16
-   ],
-   "bet": {
-    "u": "https://www.ifortuna.cz/sazeni/basketbal/usa-1/nba/brooklyn-nets-san-antonio-spurs?tab=offer",
-    "cz": "Handicap v zápasu (včetně prodloužení) → San Antonio Spurs (-9.5)"
-   },
+   "league": "Cúp Thổ Nhĩ Kỳ",
+   "match": "Keçiörengücü – Kocaelispor",
+   "selection": "Kocaelispor thắng (90 phút)",
    "grade": "M",
-   "reason": "Spurs mạnh hơn rõ và 3 lần gặp gần nhất đều thắng cách từ 11 điểm; mức chấp cao hơn kèo chính.",
-   "out": "Spurs mất De’Aaron Fox và Keldon Johnson (gân kheo), Quaintance (gối). Wembanyama trở lại sau 1 trận nghỉ. Nets mất Traore (gân kheo), Sharpe chưa chắc đá (hông).",
-   "checks": {
-    "h2h": "ok",
-    "form": "ok",
-    "venue": "no",
-    "goals": "ok",
-    "squad": "ok",
-    "motive": "na"
-   },
-   "h2h": "Spurs thắng cả 3 lần gần nhất: 126-110 (26.02.26), 118-107 (26.10.25), 127-113 (04.03.25). Cả 3 đều cách từ 10 điểm.",
-   "form": "Spurs 25-6, sân khách 13-2, 10 trận gần nhất 8-2. Nets 11-18, 10 trận gần nhất 6-4, vừa thắng 2 trận liền. Trên sân khách Spurs thắng cách từ 10 điểm 8 trong 15 trận (53%).",
-   "goals": "Spurs ghi 116,3, để thủng 106,2 điểm. Nets ghi 110,5, để thủng 114,9. Trừ lợi thế sân nhà của Nets, Spurs hơn khoảng 12 điểm.",
-   "squad": "Fox và Keldon Johnson nghỉ tới đầu tháng 1, Spurs đã quen đá thiếu họ. Wembanyama và Vassell không còn trong danh sách chấn thương. Nets: Traore nghỉ, Sharpe chưa chắc; Trey Murphy và Mikel Brown nghỉ trận trước nhưng không còn trong danh sách.",
-   "risk": "Nets đang khá lên. Spurs gặp Knicks ngày Giáng sinh, dẫn xa có thể cho trụ cột nghỉ sớm.",
-   "sources": [
-    {
-     "n": "Báo cáo chấn thương",
-     "u": "https://khey1380.iheart.com/content/2026-12-23-spurs-vs-nets-injury-report-dec-23/"
-    },
-    {
-     "n": "ESPN lịch Spurs",
-     "u": "https://www.espn.com/nba/team/schedule/_/name/sa"
-    },
-    {
-     "n": "Bang The Book",
-     "u": "https://bangthebook.com/san-antonio-spurs-vs-brooklyn-nets-prediction-2026-12-23/"
-    },
-    {
-     "n": "Athlon Sports",
-     "u": "https://athlonsports.com/nba/brooklyn-nets/day-ron-sharpe-injury-status-nets-spurs-december-23-2026"
-    }
-   ],
-   "feed": {
-    "src": "espn",
-    "path": "basketball/nba",
-    "id": "401910176"
-   },
-   "rule": {
-    "t": "hcap",
-    "side": "away",
-    "line": -9.5,
-    "ot": true
-   }
-  },
-  {
-   "sport": "Bóng rổ",
-   "league": "NBA",
-   "id": "celtics-blazers-85",
-   "time": "01:30 (mai)",
-   "match": "Boston Celtics – Portland Trail Blazers",
-   "selection": "Boston Celtics chấp -8.5 (gồm hiệp phụ)",
-   "market": [
-    1.76,
-    2.07
-   ],
-   "bet": {
-    "u": "https://www.ifortuna.cz/sazeni/basketbal/usa-1/nba/boston-celtics-portland-trail-blazers?tab=offer",
-    "cz": "Handicap v zápasu (včetně prodloužení) → Boston Celtics (-8.5)"
-   },
-   "grade": "M",
-   "reason": "Boston thắng 9 trận liền, 6 trong 10 trận gần nhất cách từ 9 điểm; Portland thiếu nhiều người.",
-   "out": "Portland mất Lillard (bắp chân), Sharpe (gối), Krejčí (cổ chân); Morant khó đá (gãy mũi), Robert Williams chưa chắc đá (gối). Boston: Queta nhiều khả năng đá lại.",
+   "reason": "Kocaelispor đá giải cao hơn, bất bại 5 trận và vừa thắng Trabzonspor 1-0 trên sân khách.",
+   "out": "Kocaelispor: Show, Dan Agyei, Massadio Haidara chưa chắc đá (chấn thương, tin 23.12). Keçiörengücü: không tìm được tin.",
    "checks": {
     "h2h": "na",
     "form": "ok",
-    "venue": "no",
+    "venue": "na",
     "goals": "ok",
-    "squad": "ok",
-    "motive": "na"
+    "squad": "na",
+    "motive": "ok"
    },
-   "h2h": "Thiếu dữ liệu: chỉ tìm được 2 trận mùa trước. Boston thắng 102-94 (26.01.26), thua 108-114 (28.12.25).",
-   "form": "Boston 21-8, 10 trận gần nhất 9-1, trong đó 6 trận thắng cách từ 9 điểm. Portland 17-12, 10 trận gần nhất 4-6. Trên sân nhà Boston thắng cách từ 9 điểm chỉ 5 trong 13 trận (38%).",
-   "goals": "Boston ghi 113,8, để thủng 104,5 điểm (ít nhất giải). Portland ghi 113,2, để thủng 110,5. Tính cả sân nhà, Boston hơn khoảng 9 điểm.",
-   "squad": "Tin 23.12: Queta (gối) đã tập lại, nhiều khả năng đá. Portland thiếu Lillard, Sharpe, Krejčí; Morant khó đá, Williams III chưa chắc.",
-   "risk": "Đối đầu thiếu dữ liệu, sân nhà Boston hay thắng sít sao. Cách biệt ước tính chỉ vừa bằng mức chấp.",
+   "h2h": "8 lần gặp gần nhất Kocaelispor thắng 5 hoặc 6 trận (các nguồn ghi khác nhau). Không có tỷ số từng trận.",
+   "form": "Kocaelispor 5 trận gần nhất: 1-0, 2-1, 2-2, 5-0, 1-0 (thắng 4, hòa 1). Keçiörengücü 10 trận gần nhất thắng 6, hòa 1, thua 3. Kocaelispor sân khách: thắng 2, hòa 1.",
+   "goals": "5 trận gần nhất Kocaelispor ghi 11, thủng 3. Keçiörengücü 5 trận gần nhất ghi 9, thủng 5, nhưng gặp đối thủ yếu hơn.",
+   "squad": "Báo địa phương nói Kocaelispor có thể xoay tua đội hình. Trận loại trực tiếp. Kocaelispor vừa đá ngày 21.12, Keçiörengücü đá ngày 20.12.",
+   "risk": "Kocaelispor có thể cho đội hình phụ đá cúp. Hòa sau 90 phút là trượt.",
    "sources": [
     {
-     "n": "Hoops Nightly",
-     "u": "https://hoopsnightly.com/games/2026-12-23-por-at-bos"
+     "n": "Puandurumu",
+     "u": "https://puandurumu.com/kocaelispor"
     },
     {
-     "n": "ESPN lịch Boston",
-     "u": "https://www.espn.com/nba/team/schedule/_/name/bos"
+     "n": "Canlı Skorlar",
+     "u": "https://canliskorlar.com.tr/takim/kectas-ankara-keciorengucu/fikstur"
     },
     {
-     "n": "Báo cáo chấn thương",
-     "u": "https://550thezone.iheart.com/content/2026-12-23-trail-blazers-vs-celtics-injury-report-dec-23/"
+     "n": "Kocaeli TV",
+     "u": "https://www.kocaelitv.com.tr/kocaelisporda-uc-futbolcunun-durumu-belirsiz-kupa-macinda-oynayacaklar-mi"
     },
     {
-     "n": "Roundtable Celtics",
-     "u": "https://roundtable.io/sports/nba/celtics/news/boston-celtics-injury-report-team-issues-update-on-neemias-queta"
+     "n": "DailySports",
+     "u": "https://dailysports.net/predictions/can-keciorengucu-upset-one-of-the-super-ligs-top-sides-prediction-for-the-match-against-kocaelispor-on-december-24/"
+    },
+    {
+     "n": "Scores24",
+     "u": "https://scores24.live/en/soccer/m-23-12-2026-ankara-keciorengucu-kocaelispor-prediction"
     }
    ],
-   "feed": {
-    "src": "espn",
-    "path": "basketball/nba",
-    "id": "401910175"
-   },
-   "rule": {
-    "t": "hcap",
-    "side": "home",
-    "line": -8.5,
-    "ot": true
-   }
-  },
-  {
-   "sport": "Bóng rổ",
-   "league": "NBA",
-   "id": "sixers-rockets-55",
-   "time": "01:30 (mai)",
-   "match": "Philadelphia 76ers – Houston Rockets",
-   "selection": "Houston Rockets chấp -5.5 (gồm hiệp phụ)",
    "market": [
-    1.79,
-    2.04
+    1.77,
+    3.8,
+    3.8
    ],
    "bet": {
-    "u": "https://www.ifortuna.cz/sazeni/basketbal/usa-1/nba/philadelphia-76ers-houston-rockets?tab=offer",
-    "cz": "Handicap v zápasu (včetně prodloužení) → Houston Rockets (-5.5)"
-   },
-   "grade": "M",
-   "reason": "76ers thiếu cả LeBron và Embiid, Houston hơn khoảng 7 điểm theo số liệu cả mùa.",
-   "out": "76ers mất LeBron James (lưng) và Embiid (cổ chân). Houston mất Jabari Smith (cổ chân); Marcus Smart (lưng) và Tari Eason (ngón chân) chưa chắc đá. Steven Adams đá được.",
-   "checks": {
-    "h2h": "no",
-    "form": "ok",
-    "venue": "no",
-    "goals": "ok",
-    "squad": "ok",
-    "motive": "na"
-   },
-   "h2h": "3 lần gần nhất Houston thắng 2: 131-93 (28.11.26), 113-102 (09.04.26), thua 122-128 (22.01.26). 67%, chưa tới 70%.",
-   "form": "Houston 21-8, 10 trận gần nhất 7-3 nhưng 5 trận gần nhất chỉ 2-3. 76ers 19-10, 5 trận gần nhất 1-4. Trên sân khách Houston thắng cách từ 6 điểm 6 trong 13 trận (46%).",
-   "goals": "Houston ghi 118,0, để thủng 109,4 điểm. 76ers ghi 110,7, để thủng 112,0. Trừ lợi thế sân nhà của 76ers, Houston hơn khoảng 7 điểm.",
-   "squad": "LeBron James và Embiid đã được xác nhận nghỉ. Houston thiếu Jabari Smith, Smart và Eason chưa chắc, Adams đã hết đau lưng và đá được; Durant và Şengün không có trong danh sách nghỉ.",
-   "risk": "Mùa này 76ers vẫn thắng 5 trong 6 trận thiếu LeBron và rất giỏi các trận sát nút.",
-   "sources": [
-    {
-     "n": "Hoops Nightly",
-     "u": "https://hoopsnightly.com/games/2026-12-23-hou-at-phi"
-    },
-    {
-     "n": "PhillyVoice",
-     "u": "https://www.phillyvoice.com/sixers-news-76ers-analysis-vs-rockets-depth-chart-joel-embiid-injury-update-lebron-james-kevin-durant-nba/"
-    },
-    {
-     "n": "ESPN lịch Houston",
-     "u": "https://www.espn.com/nba/team/schedule/_/name/hou"
-    },
-    {
-     "n": "SportsCalendar",
-     "u": "https://sportscalendar.io/article/177660"
-    },
-    {
-     "n": "Hoops Rumors",
-     "u": "https://www.hoopsrumors.com/2026/12/injury-notes-warriors-rockets-lebron-brunson-blazers-wolves.html"
-    },
-    {
-     "n": "Heavy",
-     "u": "https://heavy.com/sports/nba/philadelphia-76ers/philadelphia-76ers-injury-report-houston-rockets/"
-    }
-   ],
-   "feed": {
-    "src": "espn",
-    "path": "basketball/nba",
-    "id": "401910179"
-   },
-   "rule": {
-    "t": "hcap",
-    "side": "away",
-    "line": -5.5,
-    "ot": true
+    "u": "https://www.ifortuna.cz/sazeni/fotbal/turecko-1/turecko-pohar/keciorengucu-kocaelispor?tab=offer",
+    "cz": "Výsledek zápasu → Kocaelispor"
    }
   }
  ],
  "tickets": [
   {
    "ids": [
-    "heat-bulls-45",
-    "nets-spurs-75"
-   ]
-  },
-  {
-   "ids": [
-    "heat-bulls-45",
-    "nets-spurs-75",
-    "lakers-nuggets"
-   ]
-  },
-  {
-   "ids": [
-    "heat-bulls-45",
-    "nets-spurs-75",
-    "lakers-nuggets",
-    "celtics-blazers-55"
+    "ittihad-zed-t15",
+    "nasr-khorfakkan-btts"
    ]
   }
  ],
- "ticketNote": "",
+ "ticketNote": "Hôm nay chỉ có 2 kèo hạng A/B nên chỉ ghép được vé 2 kèo.",
  "history": [
   {
    "date": "2026-12-22",
@@ -1076,6 +633,448 @@
      ],
      "odds": 5.2666,
      "result": "win"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-23",
+   "picks": [
+    {
+     "id": "heat-bulls-45",
+     "time": "01:30 (mai)",
+     "sport": "Bóng rổ",
+     "league": "NBA",
+     "match": "Miami Heat – Chicago Bulls",
+     "selection": "Miami Heat chấp -4.5 (gồm hiệp phụ)",
+     "grade": "A",
+     "market": [
+      1.5,
+      2.6
+     ],
+     "reason": "Miami thắng 8 trong 10 trận gần nhất, sân nhà 13-3; chỉ cần thắng cách 5 điểm.",
+     "out": "Bulls mất Jalen Smith (bắp chân); Caleb Wilson khó đá (gãy xương bàn tay), Essengue chưa chắc đá (hông). Miami không có ai trong danh sách chấn thương.",
+     "checks": {
+      "h2h": "ok",
+      "form": "ok",
+      "venue": "ok",
+      "goals": "ok",
+      "squad": "ok",
+      "motive": "na"
+     },
+     "h2h": "4 lần gần nhất có tỷ số: Miami thắng 128-122 (21.12.26), 125-120 (14.12.26), 134-91 (01.02.26), thua 118-125 (31.01.26). 3 trong 4 trận thắng cách từ 5 điểm (75%).",
+     "form": "Miami 20-9, 10 trận gần nhất 8-2, đang thắng 3 trận liền. Bulls 12-17, 10 trận gần nhất 5-5, vừa thua 2 trận liền. Trên sân nhà Miami thắng cách từ 5 điểm 12 trong 16 trận (75%).",
+     "goals": "Miami ghi 118,8, để thủng 115,9 điểm. Bulls ghi 114,9, để thủng 119,2. Tính cả lợi thế sân nhà, Miami hơn khoảng 9-10 điểm.",
+     "squad": "Tin 22-23.12: Bulls đã loại Jalen Smith, Wilson được báo khó đá, Essengue chưa chắc. Miami không có ai trong danh sách chấn thương, nhưng chiều 22.12 vẫn chưa nộp báo cáo chính thức.",
+     "risk": "Hai lần gặp trong tháng này Miami chỉ thắng cách 5 và 6 điểm, rất sát mức chấp.",
+     "odds": 1.5,
+     "result": "loss",
+     "score": "110-143"
+    },
+    {
+     "id": "nets-spurs-75",
+     "time": "01:30 (mai)",
+     "sport": "Bóng rổ",
+     "league": "NBA",
+     "match": "Brooklyn Nets – San Antonio Spurs",
+     "selection": "San Antonio Spurs chấp -7.5 (gồm hiệp phụ)",
+     "grade": "A",
+     "market": [
+      1.53,
+      2.55
+     ],
+     "reason": "Spurs đứng đầu miền Tây 25-6, thắng 8 trong 10 trận gần nhất; 3 lần gặp Nets gần nhất đều thắng cách từ 11 điểm.",
+     "out": "Spurs mất De’Aaron Fox và Keldon Johnson (gân kheo), Quaintance (gối). Wembanyama trở lại sau 1 trận nghỉ. Nets mất Traore (gân kheo), Sharpe chưa chắc đá (hông).",
+     "checks": {
+      "h2h": "ok",
+      "form": "ok",
+      "venue": "no",
+      "goals": "ok",
+      "squad": "ok",
+      "motive": "na"
+     },
+     "h2h": "Spurs thắng cả 3 lần gần nhất: 126-110 (26.02.26), 118-107 (26.10.25), 127-113 (04.03.25). Cả 3 đều cách từ 8 điểm.",
+     "form": "Spurs 25-6, sân khách 13-2, 10 trận gần nhất 8-2. Nets 11-18, 10 trận gần nhất 6-4, vừa thắng 2 trận liền. Trên sân khách Spurs thắng cách từ 8 điểm 9 trong 15 trận (60%, chưa tới 70%).",
+     "goals": "Spurs ghi 116,3, để thủng 106,2 điểm. Nets ghi 110,5, để thủng 114,9. Trừ lợi thế sân nhà của Nets, Spurs hơn khoảng 12 điểm.",
+     "squad": "Fox và Keldon Johnson nghỉ tới đầu tháng 1, Spurs đã quen đá thiếu họ. Wembanyama và Vassell không còn trong danh sách chấn thương. Nets: Traore nghỉ, Sharpe chưa chắc; Trey Murphy và Mikel Brown nghỉ trận trước nhưng không còn trong danh sách.",
+     "risk": "Nets đang khá lên. Spurs gặp Knicks ngày Giáng sinh, dẫn xa có thể cho trụ cột nghỉ sớm.",
+     "odds": 1.53,
+     "result": "loss",
+     "score": "90-94"
+    },
+    {
+     "id": "lakers-nuggets",
+     "time": "04:00 (mai)",
+     "sport": "Bóng rổ",
+     "league": "NBA",
+     "match": "LA Lakers – Denver Nuggets",
+     "selection": "LA Lakers thắng (gồm hiệp phụ)",
+     "grade": "A",
+     "market": [
+      1.53,
+      2.5
+     ],
+     "reason": "Lakers 23-6, thắng 5 trận liền; 4 ngày trước vừa thắng Denver ngay trên sân khách dù thiếu Dončić.",
+     "out": "Lakers: Thiero chưa chắc đá (mắt), Dončić đã trở lại. Denver mất Brazile (ngón tay cái).",
+     "checks": {
+      "h2h": "no",
+      "form": "ok",
+      "venue": "ok",
+      "goals": "ok",
+      "squad": "ok",
+      "motive": "na"
+     },
+     "h2h": "4 lần gần nhất Lakers thắng 3: 114-106 (19.12.26), 127-125 (14.03.26), 115-107 (20.01.26), thua 113-120 (05.03.26). Tính 10 lần thì hai bên 5-5, nên chấm Không đạt.",
+     "form": "Lakers 23-6, sân nhà 10-3, 10 trận gần nhất 8-2. Denver 15-12, 10 trận gần nhất 4-6, vừa thắng Clippers 126-88.",
+     "goals": "Hiệu số cả mùa: Lakers +163 điểm, Denver -25 điểm. Tính cả sân nhà, Lakers hơn khoảng 9 điểm.",
+     "squad": "Tin 22.12: Lakers chỉ có Thiero chưa chắc, Grimes đá được dù phải nẹp ngón tay. Dončić không có trong danh sách. Denver chỉ mất Brazile.",
+     "risk": "Lakers hay thắng sát nút, trận trước chỉ 109-108. Denver sân khách 10-6, khá hơn sân nhà.",
+     "odds": 1.53,
+     "result": "loss",
+     "score": "110-132"
+    },
+    {
+     "id": "celtics-blazers-55",
+     "time": "01:30 (mai)",
+     "sport": "Bóng rổ",
+     "league": "NBA",
+     "match": "Boston Celtics – Portland Trail Blazers",
+     "selection": "Boston Celtics chấp -5.5 (gồm hiệp phụ)",
+     "grade": "B",
+     "market": [
+      1.49,
+      2.65
+     ],
+     "reason": "Boston thắng 9 trận liền và Portland thiếu nhiều hậu vệ, nhưng trên sân nhà Boston hay thắng sít sao.",
+     "out": "Portland mất Lillard (bắp chân), Sharpe (gối), Krejčí (cổ chân); Morant khó đá (gãy mũi), Robert Williams chưa chắc đá (gối). Boston: Queta nhiều khả năng đá lại.",
+     "checks": {
+      "h2h": "na",
+      "form": "ok",
+      "venue": "no",
+      "goals": "ok",
+      "squad": "ok",
+      "motive": "na"
+     },
+     "h2h": "Thiếu dữ liệu: chỉ tìm được 2 trận mùa trước. Boston thắng 102-94 (26.01.26), thua 108-114 (28.12.25).",
+     "form": "Boston 21-8, 10 trận gần nhất 9-1, trong đó 7 trận thắng cách từ 6 điểm. Portland 17-12, 10 trận gần nhất 4-6. Trên sân nhà Boston thắng cách từ 6 điểm chỉ 7 trong 13 trận (54%).",
+     "goals": "Boston ghi 113,8, để thủng 104,5 điểm (ít nhất giải). Portland ghi 113,2, để thủng 110,5. Tính cả sân nhà, Boston hơn khoảng 9 điểm.",
+     "squad": "Tin 23.12: Queta (gối) đã tập lại, nhiều khả năng đá. Portland thiếu Lillard, Sharpe, Krejčí; Morant khó đá, Williams III chưa chắc.",
+     "risk": "Portland sân khách 10-6. Hai trong ba trận sân nhà gần nhất Boston chỉ thắng cách 3 và 5 điểm.",
+     "odds": 1.49,
+     "result": "loss",
+     "score": "107-104"
+    },
+    {
+     "id": "tenerife-frankfurt-125",
+     "time": "21:00",
+     "sport": "Bóng rổ",
+     "league": "EuroCup, vòng 11",
+     "match": "Tenerife – Frankfurt",
+     "selection": "Tenerife chấp -12.5 (gồm hiệp phụ)",
+     "grade": "B",
+     "market": [
+      1.49,
+      2.49
+     ],
+     "reason": "Tenerife đầu bảng 9-1, thắng 8 trận EuroCup liền; Frankfurt thua 4 trong 5 trận gần nhất, nhưng mức chấp khá cao.",
+     "out": "Tenerife mất Ethan Happ và Rokas Giedraitis, vừa có thêm Max Shulga. Frankfurt mất Race Thompson; Christmas và Caisin chưa chắc đá.",
+     "checks": {
+      "h2h": "na",
+      "form": "ok",
+      "venue": "na",
+      "goals": "ok",
+      "squad": "no",
+      "motive": "na"
+     },
+     "h2h": "Thiếu dữ liệu: chỉ có 1 trận, Tenerife thắng trên sân Frankfurt 104-94 (21.10.26), cách 10 điểm.",
+     "form": "EuroCup: Tenerife 9-1, thắng 8 trận liền, sân nhà 5-0. Frankfurt 4-6, sân khách 2-2, 5 trận gần nhất thắng 1.",
+     "goals": "EuroCup: Tenerife ghi 90,6, để thủng 79,0 điểm. Frankfurt ghi 88,3, để thủng 94,4. Tính cả sân nhà, Tenerife hơn khoảng 20 điểm.",
+     "squad": "Tenerife thiếu hai người là Happ và Giedraitis nên chấm Không đạt. Frankfurt thiếu Race Thompson, hai người nữa chưa chắc.",
+     "risk": "Không phải trận sân nhà nào Tenerife cũng thắng đậm: từng chỉ hơn Venezia 2 điểm và Türk Telekom 3 điểm. Phải thắng cách 13 điểm.",
+     "odds": 1.49,
+     "result": "win",
+     "score": "89-76"
+    },
+    {
+     "id": "sixers-rockets-25",
+     "time": "01:30 (mai)",
+     "sport": "Bóng rổ",
+     "league": "NBA",
+     "match": "Philadelphia 76ers – Houston Rockets",
+     "selection": "Houston Rockets chấp -2.5 (gồm hiệp phụ)",
+     "grade": "B",
+     "market": [
+      1.53,
+      2.5
+     ],
+     "reason": "76ers thiếu cả LeBron James và Embiid, thua 5 trong 6 trận gần nhất; Houston lại đá sân khách không đều.",
+     "out": "76ers mất LeBron James (lưng) và Embiid (cổ chân). Houston mất Jabari Smith (cổ chân); Marcus Smart (lưng) và Tari Eason (ngón chân) chưa chắc đá. Steven Adams đá được.",
+     "checks": {
+      "h2h": "no",
+      "form": "ok",
+      "venue": "no",
+      "goals": "ok",
+      "squad": "ok",
+      "motive": "na"
+     },
+     "h2h": "3 lần gần nhất Houston thắng 2: 131-93 (28.11.26), 113-102 (09.04.26), thua 122-128 (22.01.26). 67%, chưa tới 70%.",
+     "form": "Houston 21-8, 10 trận gần nhất 7-3 nhưng 5 trận gần nhất chỉ 2-3. 76ers 19-10, 5 trận gần nhất 1-4. Trên sân khách Houston thắng cách từ 3 điểm 7 trong 13 trận (54%).",
+     "goals": "Houston ghi 118,0, để thủng 109,4 điểm. 76ers ghi 110,7, để thủng 112,0. Trừ lợi thế sân nhà của 76ers, Houston hơn khoảng 7 điểm.",
+     "squad": "LeBron James và Embiid đã được xác nhận nghỉ. Houston thiếu Jabari Smith, Smart và Eason chưa chắc, Adams đã hết đau lưng và đá được; Durant và Şengün không có trong danh sách nghỉ.",
+     "risk": "Mùa này 76ers vẫn thắng 5 trong 6 trận thiếu LeBron và rất giỏi các trận sát nút.",
+     "odds": 1.53,
+     "result": "win",
+     "score": "97-124"
+    },
+    {
+     "id": "zelli-jerusalem-95",
+     "time": "18:00",
+     "sport": "Bóng rổ",
+     "league": "EuroCup, vòng 11",
+     "match": "Rīgas Zeļļi – Hapoel Jerusalem",
+     "selection": "Hapoel Jerusalem chấp -9.5 (gồm hiệp phụ)",
+     "grade": "B",
+     "market": [
+      1.51,
+      2.44
+     ],
+     "reason": "Hapoel toàn thắng 10-0 ở EuroCup, 5 trận gần nhất đều thắng cách từ 11 điểm; lượt đi thắng đối thủ này 36 điểm.",
+     "out": "Hapoel mất Jared Harper dài hạn (ngón tay cái). Rīgas Zeļļi: không tìm được tin.",
+     "checks": {
+      "h2h": "na",
+      "form": "ok",
+      "venue": "na",
+      "goals": "ok",
+      "squad": "ok",
+      "motive": "no"
+     },
+     "h2h": "Thiếu dữ liệu: chỉ có 1 trận, Hapoel thắng 100-64 (21.10.26).",
+     "form": "Hapoel thắng 19 trận liền trên mọi giải, sân khách EuroCup 5-0. Rīgas Zeļļi 4-6 ở EuroCup, vừa thua 48-76 và 81-93, nhưng ở giải trong nước thắng 3 trận gần nhất.",
+     "goals": "Hiệu số EuroCup sau 10 trận: Hapoel +155, Rīgas Zeļļi -83. Trừ lợi thế sân nhà của Riga, Hapoel hơn khoảng 21 điểm.",
+     "squad": "Harper nghỉ dài hạn, Hapoel vẫn chưa thua trận nào khi thiếu anh. Rīgas Zeļļi: Không tìm được tin.",
+     "risk": "Hapoel đã chắc suất đi tiếp nên có thể xoay tua, cho trụ cột nghỉ.",
+     "odds": 1.51,
+     "result": "win",
+     "score": "58-75"
+    },
+    {
+     "id": "vangerwen-barry-15",
+     "time": "22:15",
+     "sport": "Phi tiêu",
+     "league": "Giải vô địch thế giới PDC, vòng 2",
+     "match": "Van Gerwen – Barry",
+     "selection": "Van Gerwen chấp -1.5 set",
+     "grade": "B",
+     "market": [
+      1.5,
+      2.37
+     ],
+     "reason": "Van Gerwen thắng cả 3 lần gặp Barry và thắng 4 trong 5 trận gần nhất, trong khi Barry thua 4 trong 5.",
+     "out": "Không tìm được tin về chấn thương của hai tay ném.",
+     "checks": {
+      "h2h": "na",
+      "form": "ok",
+      "venue": "na",
+      "goals": "ok",
+      "squad": "na",
+      "motive": "na"
+     },
+     "h2h": "Van Gerwen thắng 3/3, nhưng chỉ 1 trận tính theo set (3-0), hai trận kia tính theo leg (6-2, 6-4) nên chưa đủ để chấm.",
+     "form": "5 trận gần nhất: Van Gerwen thắng 4, thua 1, vòng 1 thắng 3-0. Barry thắng 1, thua 4, vòng 1 thắng 3-1.",
+     "goals": "Điểm trung bình tại giải thế giới: Van Gerwen 99,9, Barry 90,3. Số lần ném 180 mỗi trận: 7,6 so với 2,8.",
+     "squad": "Không tìm được tin.",
+     "risk": "Đánh tối đa 5 set, phải thắng 3-0 hoặc 3-1. Thắng 3-2 là trượt. Trận này không có tỷ số tự động, web cập nhật mỗi giờ.",
+     "odds": 1.5,
+     "result": "win",
+     "score": "3-1"
+    },
+    {
+     "id": "ajman-alwasl",
+     "time": "16:35",
+     "sport": "Bóng đá",
+     "league": "VĐQG UAE, vòng 12",
+     "match": "Ajman – Al Wasl",
+     "selection": "Al Wasl thắng",
+     "grade": "B",
+     "market": [
+      1.49,
+      4.9,
+      4.5
+     ],
+     "reason": "Al Wasl nhì bảng, thắng 8 trong 10 trận gần nhất; Ajman mới thắng 1 trong 6 trận giải gần nhất.",
+     "out": "Ajman: Walid Azaro khó đá (chấn thương), Ismail Moumen trở lại. Al Wasl: không tìm được tin.",
+     "checks": {
+      "h2h": "no",
+      "form": "ok",
+      "venue": "na",
+      "goals": "ok",
+      "squad": "na",
+      "motive": "ok"
+     },
+     "h2h": "6 lần gần nhất Al Wasl không thua, nhưng thắng và hòa xen kẽ, tức chỉ thắng 3 (50%).",
+     "form": "Al Wasl thắng 8 trong 10 trận gần nhất, vừa hòa Sharjah. Ajman 6 trận giải gần nhất: thua 3, hòa 2, thắng 1 (5-4 trước Khorfakkan).",
+     "goals": "Al Wasl ghi 2,45, thủng 1,18 bàn mỗi trận. Ajman ghi 2,0, thủng 2,4.",
+     "squad": "Al Wasl: Không tìm được tin về người vắng, đội hình dự đoán có Taremi. Ajman có thể thiếu tiền đạo Azaro.",
+     "risk": "Hai đội hay hòa nhau. Ajman đang lên tinh thần sau trận thắng gần nhất. Trận này không có tỷ số tự động, web cập nhật mỗi giờ.",
+     "odds": 1.49,
+     "result": "loss",
+     "score": "2-2"
+    },
+    {
+     "id": "smouha-pyramids",
+     "time": "19:00",
+     "sport": "Bóng đá",
+     "league": "VĐQG Ai Cập",
+     "match": "Smouha – Pyramids",
+     "selection": "Pyramids thắng",
+     "grade": "B",
+     "market": [
+      1.54,
+      3.6,
+      6.0
+     ],
+     "reason": "Pyramids thắng cả 11 trận ở giải và 4 trong 5 lần gặp Smouha gần nhất, nhưng hôm nay thiếu nhiều trung vệ.",
+     "out": "Pyramids mất hai trung vệ Marei và Ahmed Sami (treo giò), thêm Lasheen (lưng), Fakhoury (cổ chân), Osama Galal (gãy xương chân).",
+     "checks": {
+      "h2h": "ok",
+      "form": "ok",
+      "venue": "ok",
+      "goals": "ok",
+      "squad": "no",
+      "motive": "na"
+     },
+     "h2h": "5 lần gần nhất Pyramids thắng 4: 1-0 (03.11.26), 2-1 (20.05.26), 1-0 (07.02.25), 3-2 (02.07.24), thua 1-2 (04.02.26).",
+     "form": "Pyramids thắng 11/11 trận ở giải; trận gần nhất hòa Al Hilal Omdurman 1-1 (18.12). Smouha 10 trận gần nhất thắng 4, hòa 3, thua 3.",
+     "goals": "Ở giải: Pyramids ghi 25, thủng 4 bàn sau 11 trận. Smouha ghi 7, thủng 7.",
+     "squad": "Tin 22-23.12: Pyramids thiếu 5 người, trong đó có hai trung vệ bị treo giò vì thẻ vàng thứ 3, nên chấm Không đạt. Smouha: Không tìm được tin.",
+     "risk": "Hàng thủ Pyramids chắp vá. Smouha ít thủng lưới, vừa thắng Zamalek 1-0. Trận này không có tỷ số tự động, web cập nhật mỗi giờ.",
+     "odds": 1.54,
+     "result": "loss",
+     "score": "0-0"
+    },
+    {
+     "id": "nets-spurs-95",
+     "time": "01:30 (mai)",
+     "sport": "Bóng rổ",
+     "league": "NBA",
+     "match": "Brooklyn Nets – San Antonio Spurs",
+     "selection": "San Antonio Spurs chấp -9.5 (gồm hiệp phụ)",
+     "grade": "M",
+     "market": [
+      1.7,
+      2.16
+     ],
+     "reason": "Spurs mạnh hơn rõ và 3 lần gặp gần nhất đều thắng cách từ 11 điểm; mức chấp cao hơn kèo chính.",
+     "out": "Spurs mất De’Aaron Fox và Keldon Johnson (gân kheo), Quaintance (gối). Wembanyama trở lại sau 1 trận nghỉ. Nets mất Traore (gân kheo), Sharpe chưa chắc đá (hông).",
+     "checks": {
+      "h2h": "ok",
+      "form": "ok",
+      "venue": "no",
+      "goals": "ok",
+      "squad": "ok",
+      "motive": "na"
+     },
+     "h2h": "Spurs thắng cả 3 lần gần nhất: 126-110 (26.02.26), 118-107 (26.10.25), 127-113 (04.03.25). Cả 3 đều cách từ 10 điểm.",
+     "form": "Spurs 25-6, sân khách 13-2, 10 trận gần nhất 8-2. Nets 11-18, 10 trận gần nhất 6-4, vừa thắng 2 trận liền. Trên sân khách Spurs thắng cách từ 10 điểm 8 trong 15 trận (53%).",
+     "goals": "Spurs ghi 116,3, để thủng 106,2 điểm. Nets ghi 110,5, để thủng 114,9. Trừ lợi thế sân nhà của Nets, Spurs hơn khoảng 12 điểm.",
+     "squad": "Fox và Keldon Johnson nghỉ tới đầu tháng 1, Spurs đã quen đá thiếu họ. Wembanyama và Vassell không còn trong danh sách chấn thương. Nets: Traore nghỉ, Sharpe chưa chắc; Trey Murphy và Mikel Brown nghỉ trận trước nhưng không còn trong danh sách.",
+     "risk": "Nets đang khá lên. Spurs gặp Knicks ngày Giáng sinh, dẫn xa có thể cho trụ cột nghỉ sớm.",
+     "odds": 1.7,
+     "result": "loss",
+     "score": "90-94"
+    },
+    {
+     "id": "celtics-blazers-85",
+     "time": "01:30 (mai)",
+     "sport": "Bóng rổ",
+     "league": "NBA",
+     "match": "Boston Celtics – Portland Trail Blazers",
+     "selection": "Boston Celtics chấp -8.5 (gồm hiệp phụ)",
+     "grade": "M",
+     "market": [
+      1.76,
+      2.07
+     ],
+     "reason": "Boston thắng 9 trận liền, 6 trong 10 trận gần nhất cách từ 9 điểm; Portland thiếu nhiều người.",
+     "out": "Portland mất Lillard (bắp chân), Sharpe (gối), Krejčí (cổ chân); Morant khó đá (gãy mũi), Robert Williams chưa chắc đá (gối). Boston: Queta nhiều khả năng đá lại.",
+     "checks": {
+      "h2h": "na",
+      "form": "ok",
+      "venue": "no",
+      "goals": "ok",
+      "squad": "ok",
+      "motive": "na"
+     },
+     "h2h": "Thiếu dữ liệu: chỉ tìm được 2 trận mùa trước. Boston thắng 102-94 (26.01.26), thua 108-114 (28.12.25).",
+     "form": "Boston 21-8, 10 trận gần nhất 9-1, trong đó 6 trận thắng cách từ 9 điểm. Portland 17-12, 10 trận gần nhất 4-6. Trên sân nhà Boston thắng cách từ 9 điểm chỉ 5 trong 13 trận (38%).",
+     "goals": "Boston ghi 113,8, để thủng 104,5 điểm (ít nhất giải). Portland ghi 113,2, để thủng 110,5. Tính cả sân nhà, Boston hơn khoảng 9 điểm.",
+     "squad": "Tin 23.12: Queta (gối) đã tập lại, nhiều khả năng đá. Portland thiếu Lillard, Sharpe, Krejčí; Morant khó đá, Williams III chưa chắc.",
+     "risk": "Đối đầu thiếu dữ liệu, sân nhà Boston hay thắng sít sao. Cách biệt ước tính chỉ vừa bằng mức chấp.",
+     "odds": 1.76,
+     "result": "loss",
+     "score": "107-104"
+    },
+    {
+     "id": "sixers-rockets-55",
+     "time": "01:30 (mai)",
+     "sport": "Bóng rổ",
+     "league": "NBA",
+     "match": "Philadelphia 76ers – Houston Rockets",
+     "selection": "Houston Rockets chấp -5.5 (gồm hiệp phụ)",
+     "grade": "M",
+     "market": [
+      1.79,
+      2.04
+     ],
+     "reason": "76ers thiếu cả LeBron và Embiid, Houston hơn khoảng 7 điểm theo số liệu cả mùa.",
+     "out": "76ers mất LeBron James (lưng) và Embiid (cổ chân). Houston mất Jabari Smith (cổ chân); Marcus Smart (lưng) và Tari Eason (ngón chân) chưa chắc đá. Steven Adams đá được.",
+     "checks": {
+      "h2h": "no",
+      "form": "ok",
+      "venue": "no",
+      "goals": "ok",
+      "squad": "ok",
+      "motive": "na"
+     },
+     "h2h": "3 lần gần nhất Houston thắng 2: 131-93 (28.11.26), 113-102 (09.04.26), thua 122-128 (22.01.26). 67%, chưa tới 70%.",
+     "form": "Houston 21-8, 10 trận gần nhất 7-3 nhưng 5 trận gần nhất chỉ 2-3. 76ers 19-10, 5 trận gần nhất 1-4. Trên sân khách Houston thắng cách từ 6 điểm 6 trong 13 trận (46%).",
+     "goals": "Houston ghi 118,0, để thủng 109,4 điểm. 76ers ghi 110,7, để thủng 112,0. Trừ lợi thế sân nhà của 76ers, Houston hơn khoảng 7 điểm.",
+     "squad": "LeBron James và Embiid đã được xác nhận nghỉ. Houston thiếu Jabari Smith, Smart và Eason chưa chắc, Adams đã hết đau lưng và đá được; Durant và Şengün không có trong danh sách nghỉ.",
+     "risk": "Mùa này 76ers vẫn thắng 5 trong 6 trận thiếu LeBron và rất giỏi các trận sát nút.",
+     "odds": 1.79,
+     "result": "win",
+     "score": "97-124"
+    }
+   ],
+   "tickets": [
+    {
+     "n": 2,
+     "ids": [
+      "heat-bulls-45",
+      "nets-spurs-75"
+     ],
+     "odds": 2.295,
+     "result": "loss"
+    },
+    {
+     "n": 3,
+     "ids": [
+      "heat-bulls-45",
+      "nets-spurs-75",
+      "lakers-nuggets"
+     ],
+     "odds": 3.5113,
+     "result": "loss"
+    },
+    {
+     "n": 4,
+     "ids": [
+      "heat-bulls-45",
+      "nets-spurs-75",
+      "lakers-nuggets",
+      "celtics-blazers-55"
+     ],
+     "odds": 5.2319,
+     "result": "loss"
     }
    ]
   }
