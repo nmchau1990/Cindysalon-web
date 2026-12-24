@@ -1,5 +1,5 @@
 (async()=>{
-const C=Core,K=Calo,$=document.getElementById('app'),V='13';
+const C=Core,K=Calo,$=document.getElementById('app'),V='14';
 const mem={};const get=(k,d)=>{try{const v=localStorage.getItem('monan.'+k);return v?JSON.parse(v):d}catch(e){return k in mem?mem[k]:d}};
 const set=(k,v)=>{mem[k]=v;try{localStorage.setItem('monan.'+k,JSON.stringify(v))}catch(e){}};
 let ALL;
@@ -7,27 +7,30 @@ try{ALL=(await Promise.all(['viet','them-1','thai-trung','them-2','au','mon-500'
 catch(e){$.innerHTML='<h1>Chưa mở được</h1><p>Kiểm tra mạng rồi tải lại trang.</p><button class="btn" onclick="location.reload()">Tải lại</button>';return}
 for(const r of ALL)Object.assign(r,(d=>({k:d.k,p:d.p,y:d.y,yu:d.yu}))(K.dish(r)));
 const BY=Object.fromEntries(ALL.map(r=>[r.id,r]));
-const opt=()=>Object.assign({max:100,mild:false,n:4},get('opt',{}));
+const own=()=>Object.assign({max:100,mild:false,n:4},get('opt',{})); // cài đặt đã lưu (tab Gia đình)
+const solo=()=>!!own().solo; // tab 1 người: mỗi bữa một món nhanh, có thực đơn và lần đổi món riêng
+const opt=()=>{const o=own();return o.solo?Object.assign(o,{n:1,m:1,max:45}):o};
+const tab=k=>solo()?k+'1':k;
 const pad=n=>String(n).padStart(2,'0'),keyOf=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const dateAt=i=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+i);return d};
 const TH=['Chủ nhật','Thứ hai','Thứ ba','Thứ tư','Thứ năm','Thứ sáu','Thứ bảy'],TS=['CN','T2','T3','T4','T5','T6','T7'];
 let shown=48,sel=0,filt={q:'',cui:'',kind:'',fav:false},buyDays=1,ser=null,lock=null;
 const NAME={trua:'Bữa trưa',man:'Mặn',canh:'Canh',rau:'Rau'};
 function menus(){ // 7 ngày tới, đã tính món đổi tay và món bỏ qua
-  const o=opt(),i0=Math.max(0,C.dayNo(dateAt(0))),days=C.schedule(ALL,i0+10,o),bad=get('bad',[]),ov=get('ov',{});
+  const o=opt(),i0=Math.max(0,C.dayNo(dateAt(0))),days=C.schedule(ALL,i0+10,o),bad=get('bad',[]),ov=get(tab('ov'),{});
   for(let i=i0;i<i0+7;i++){const k=keyOf(dateAt(i-i0));
     for(const s of C.SLOTS){const x=BY[(ov[k]||{})[s]];
       if(x&&x.cui!=='E'&&!bad.includes(x.id))days[i][s]=x;
       else if(bad.includes(days[i][s].id)){const a=C.alternatives(ALL,s,days,i,o,bad)[0];if(a)days[i][s]=a}}}
   return{days,i0}}
-function swap(slot,i){const o=opt(),{days,i0}=menus(),k=keyOf(dateAt(i)),ov=get('ov',{}),seen=get('seen',{}),id=k+slot;
+function swap(slot,i){const o=opt(),{days,i0}=menus(),k=keyOf(dateAt(i)),ov=get(tab('ov'),{}),seen=get(tab('seen'),{}),id=k+slot;
   const cur=days[i0+i][slot].id,past=(seen[id]||[]).concat(cur);
   let a=C.alternatives(ALL,slot,days,i0+i,o,get('bad',[])).filter(r=>r.id!==cur),b=a.filter(r=>!past.includes(r.id));
   if(!a.length)return toast('Không còn món nào hợp cài đặt');
   if(!b.length){b=a;seen[id]=[cur]}else seen[id]=past;
   for(const x of Object.keys(ov))if(x<keyOf(dateAt(-1)))delete ov[x];
   for(const x of Object.keys(seen))if(x.slice(0,10)<keyOf(dateAt(-1)))delete seen[x];
-  (ov[k]=ov[k]||{})[slot]=b[0].id;set('ov',ov);set('seen',seen);render(true);toast('Đổi sang '+b[0].name)}
+  (ov[k]=ov[k]||{})[slot]=b[0].id;set(tab('ov'),ov);set(tab('seen'),seen);render(true);toast('Đổi sang '+b[0].name)}
 const bowl=r=>{const p={to:'<path d="M6 26h48c0 14-9 22-18 24v4H24v-4C15 48 6 40 6 26Z"/><path d="M14 26c3-8 8-6 10-2 3-7 9-7 12 0 3-4 7-4 10 2M40 22 54 6M45 23 58 9"/>',man:'<ellipse cx="30" cy="36" rx="25" ry="13"/><ellipse cx="30" cy="35" rx="17" ry="8"/><path d="M20 33c3-7 9-8 12-3 3-3 7-2 8 3M22 16c-3-4 3-5 0-9M31 15c-3-4 3-5 0-9M40 16c-3-4 3-5 0-9"/>',canh:'<path d="M8 24h44c0 15-9 25-22 25S8 39 8 24Z"/><path d="M21 53h18M8 24c5 5 9 5 14 0 5 5 11 5 16 0 5 5 9 5 14 0M44 22 52 8"/>',rau:'<path d="M5 36h50c-3 10-12 15-25 15S8 46 5 36Z"/><path d="M30 35C20 28 19 16 30 7c11 9 10 21 0 28ZM30 14v21M20 35C11 32 8 25 10 18c8 1 12 6 13 12M40 35c9-3 12-10 10-17-8 1-12 6-13 12"/>',khac:'<path d="M10 34h40l-5 16H15Z"/><path d="M14 34c0-10 7-15 16-15s16 5 16 15M30 19V9"/>'}[r.kind];
   return`<svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`};
 const pic=(r,cls,w,inner)=>{const f=ANH[r.id]||(ANHNL[r.id]||[])[0],n=f&&f.slice(5);const src=f&&'https://upload.wikimedia.org/wikipedia/commons/thumb/'+f.split('/').map(encodeURIComponent).join('/')+'/'+w+'px-'+encodeURIComponent(new Blob([n]).size>160?'thumbnail'+n.slice(n.lastIndexOf('.')):n);
@@ -46,19 +49,21 @@ const link=(r,lab)=>`<a href="#/mon/${r.id}"><span class="nm">${r.name}</span><s
 const go=()=>{const h=location.hash.replace(/^#\/?/,'').split('/');return{v:h[0]||'nay',id:h[1]}};
 let tt;function toast(s){const t=document.getElementById('toast');t.textContent=s;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200)}
 
+const seg=()=>`<div class="seg" role="group" aria-label="Thực đơn cho">${[[0,'Gia đình'],[1,'1 người']].map(([v,t])=>`<button data-solo="${v}" aria-pressed="${+solo()===v}">${t}</button>`).join('')}</div>`;
 function home(){
   const{days,i0}=menus(),d=days[i0+sel],dt=dateAt(sel),o=opt();
   const row=(s,l)=>`<li><a href="#/mon/${d[s].id}" tabindex="-1" aria-hidden="true">${img(d[s],'',330)}</a>${link(d[s],l)}<button class="sw" data-swap="${s}" aria-label="Đổi ${NAME[s].toLowerCase()}, đang là ${d[s].name}">Đổi</button></li>`;
   return`<h1>${sel===0?'Hôm nay ăn gì':sel===1?'Ngày mai ăn gì':TH[dt.getDay()]+' ăn gì'}</h1>
+  ${seg()}
   <div class="days">${[0,1,2,3,4,5,6].map(i=>{const x=dateAt(i);return`<button data-day="${i}" aria-pressed="${i===sel}" aria-label="${TH[x.getDay()]} ${x.getDate()}/${x.getMonth()+1}">${TS[x.getDay()]}<b>${x.getDate()}</b></button>`}).join('')}</div>
-  <div class="ppl"><div><b>Số người ăn</b><span class="mut">Công thức và đồ cần mua tính theo số này</span></div><div class="step"><button data-on="-1" aria-label="Bớt một người">−</button><output>${o.n} người</output><button data-on="1" aria-label="Thêm một người">+</button></div>
-  <div><b>Số món bữa tối</b><span class="mut">${['Một món mặn, ăn với cơm','Món mặn và canh hoặc rau','Món mặn, canh và rau'][dishes()-1]}</span></div><div class="nm3" role="group" aria-label="Số món bữa tối">${[1,2,3].map(x=>`<button data-om="${x}" aria-label="${x} món" aria-pressed="${dishes()===x}">${x}</button>`).join('')}</div></div>
+  ${solo()?`<p class="mut" style="margin:12px 0 0">Mỗi bữa một món, nấu tối đa 45 phút, lượng đã chia cho 1 người.</p>`:`<div class="ppl"><div><b>Số người ăn</b><span class="mut">Công thức và đồ cần mua tính theo số này</span></div><div class="step"><button data-on="-1" aria-label="Bớt một người">−</button><output>${o.n} người</output><button data-on="1" aria-label="Thêm một người">+</button></div>
+  <div><b>Số món bữa tối</b><span class="mut">${['Một món mặn, ăn với cơm','Món mặn và canh hoặc rau','Món mặn, canh và rau'][dishes()-1]}</span></div><div class="nm3" role="group" aria-label="Số món bữa tối">${[1,2,3].map(x=>`<button data-om="${x}" aria-label="${x} món" aria-pressed="${dishes()===x}">${x}</button>`).join('')}</div></div>`}
   <div class="home"><section><div class="bar" style="margin-top:14px"><h2>Trưa</h2><button class="sw" data-swap="trua" aria-label="Đổi bữa trưa, đang là ${d.trua.name}">Đổi món</button></div>
   <a ${pic(d.trua,'hero',960,{at:` href="#/mon/${d.trua.id}"`,html:`<div><strong>${d.trua.name}</strong>${C.CUI[d.trua.cui]} · ${time(d.trua.min)} · ${kc(d.trua.k)} kcal/phần</div>`})}</a></section>
   <section><div class="bar" style="margin-top:14px"><h2>Tối, ăn với cơm</h2></div><ul class="meal">${night(i0+sel).map(s=>row(s,NAME[s])).join('')}</ul>
   <div class="row"><a class="btn" href="#/cho">Đồ cần mua</a><button class="btn g" data-share="menu">Gửi thực đơn</button></div></section></div>
   <details><summary>Cài đặt gợi ý</summary><div class="set">
-  <label>Nấu tối đa mỗi món<select data-opt="max">${[[30,'30 phút'],[60,'1 giờ'],[100,'Khoảng 1 giờ rưỡi']].map(([v,t])=>`<option value="${v}"${o.max===v?' selected':''}>${t}</option>`).join('')}</select></label>
+  ${solo()?'':`<label>Nấu tối đa mỗi món<select data-opt="max">${[[30,'30 phút'],[60,'1 giờ'],[100,'Khoảng 1 giờ rưỡi']].map(([v,t])=>`<option value="${v}"${o.max===v?' selected':''}>${t}</option>`).join('')}</select></label>`}
   <label>Bỏ món cay<input type="checkbox" data-opt="mild"${o.mild?' checked':''}></label>
   ${get('bad',[]).length?`<label>Đang bỏ qua ${get('bad',[]).length} món<button class="sw" data-clear>Cho gợi ý lại</button></label>`:''}</div>
   <p class="mut">Gợi ý chỉ lấy món Việt, Thái, Trung. Món Âu và món hầm lâu nằm trong Kho món.</p></details>`}
@@ -74,11 +79,11 @@ function store(){const b=(k,v,t)=>`<button data-f="${k}" data-v="${v}" aria-pres
 
 const qty=s=>s.replace(/^(\S+(?: (?:kg|g|ml|lít))?) (.*?)(?: · (.+))?$/,(m,a,b,c)=>`<b>${a}</b> ${b}`+(c?` <span class="alt">${/ g$/.test(c)?"≈ ":""}${c}</span>`:''));
 function dish(r){if(!r)return'<h1>Không thấy món này</h1><p><a href="#/kho">Về kho món</a></p>';
-  const own=r.yu!=='phần',n=ser||(own?r.y:opt().n),k=n/r.y,fav=get('fav',[]).includes(r.id),bad=get('bad',[]).includes(r.id);
+  const cake=r.yu!=='phần',n=ser||(cake?r.y:opt().n),k=n/r.y,fav=get('fav',[]).includes(r.id),bad=get('bad',[]).includes(r.id);
   return`<button class="back" data-back>‹ Quay lại</button>${img(r,'top',960)}${picOf(r.id)?`<p class="cred" id="cred"><a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(picOf(r.id).slice(5))}">${ANHNL[r.id]?ANHNL[r.id][1]:'Ảnh minh họa'}, Wikimedia Commons</a></p>`:''}<h1>${r.name}</h1><p class="mut" style="margin-top:6px">${r.sub}${hot(r)}</p>
   <div class="facts"><div><b>${time(r.min)}</b><span>nấu</span></div><div><b>≈ ${kc(r.k)} kcal</b><span>mỗi ${r.yu}${r.kind==='man'?', chưa tính cơm':''}</span></div><div><b>${r.p} g</b><span>đạm</span></div><div><b>${C.CUI[r.cui]}</b><span>ẩm thực</span></div></div>
   <div class="row"><button class="btn${fav?'':' g'}" data-fav aria-pressed="${fav}">${fav?'Đã lưu':'Lưu món'}</button><a class="btn g" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent('cách nấu '+r.name)}">Xem video</a><button class="btn g" data-eat="${r.id}">Tôi đã ăn</button></div>
-  <div class="two"><section><h2>Nguyên liệu</h2><div class="step"><button data-n="-1" aria-label="Bớt một phần">−</button><output>${n} ${own?r.yu:'người'}</output><button data-n="1" aria-label="Thêm một phần">+</button></div>
+  <div class="two"><section><h2>Nguyên liệu</h2><div class="step"><button data-n="-1" aria-label="Bớt một phần">−</button><output>${n} ${cake?r.yu:'người'}</output><button data-n="1" aria-label="Thêm một phần">+</button></div>
   ${r.ing.map(g=>(g.t?`<h3>${g.t}</h3>`:'')+`<ul class="ing">${g.items.map(l=>{const z=C.czech(l);return`<li>${qty(C.scale(l,k))}${z?`<span class="cz" lang="cs">${z}</span>`:''}</li>`}).join('')}</ul>`).join('')}</section>
   <section><h2>Cách làm</h2>${n>r.y?`<p class="mut">Nấu nhiều hơn ${r.y} ${r.yu}: xào chia làm nhiều mẻ, hầm và nướng cần thêm thời gian.</p>`:''}<ol class="steps">${r.steps.map((s,i)=>`<li><label><input type="checkbox" data-n="${i+1}" aria-label="Xong bước ${i+1}"><span>${C.step(s,k)}</span></label></li>`).join('')}</ol>
   <p class="tip"><b>Mẹo:</b> ${C.step(r.tip,k)}</p>${r.src.length?`<p class="src"><b>Đối chiếu với:</b> ${r.src.map(s=>`<a target="_blank" rel="noopener" href="${s[1]}">${s[0]}</a>`).join('; ')}</p>`:''}
@@ -90,11 +95,11 @@ const CAT={meat:'Thịt, cá, trứng, đậu',veg:'Rau củ',dry:'Bún, gạo, 
 const dishes=()=>{const o=opt();return o.m||Math.min(3,o.n)};
 const night=i=>[['man'],['man',i%2?'rau':'canh'],['man','canh','rau']][dishes()-1];
 function buyList(){const{days,i0}=menus(),n=opt().n,it=[];for(let i=sel;i<Math.min(7,sel+buyDays);i++)for(const s of ['trua',...night(i0+i)])it.push({r:days[i0+i][s],k:n/days[i0+i][s].y});return C.shopping(it)}
-const buyKey=()=>keyOf(dateAt(sel))+'x'+buyDays;
+const buyKey=()=>keyOf(dateAt(sel))+'x'+buyDays+(solo()?'s':'');
 function buy(){const L=buyList(),dn=(get('buy',{})[buyKey()])||[],dt=dateAt(sel),left=7-sel;
   return`<h1>Đi chợ</h1><p class="mut">Từ ${TH[dt.getDay()].toLowerCase()} ${dt.getDate()}/${dt.getMonth()+1}, theo thực đơn gợi ý.</p>
   <div class="chips">${[1,2,3,7].filter(n=>n<=left||n===1).map(n=>`<button data-buy="${n}" aria-pressed="${n===buyDays}">${n} ngày</button>`).join('')}</div>
-  <div class="step"><button data-on="-1" aria-label="Bớt một người">−</button><output>${opt().n} người</output><button data-on="1" aria-label="Thêm một người">+</button></div>
+  ${seg()}${solo()?'':`<div class="step"><button data-on="-1" aria-label="Bớt một người">−</button><output>${opt().n} người</output><button data-on="1" aria-label="Thêm một người">+</button></div>`}
   ${Object.entries(CAT).map(([c,t])=>L[c].length?`<h2>${t}</h2><ul class="buy">${L[c].map(x=>`<li><label><input type="checkbox" data-got="${x.text.replace(/"/g,'')}"${dn.includes(x.text)?' checked':''}><span><b>${x.text}</b>${x.cz?`<span class="cz" lang="cs">${x.cz}</span>`:''}</span></label></li>`).join('')}</ul>`:'').join('')}
   <div class="row"><button class="btn" data-share="buy">Gửi danh sách</button></div>`}
 
@@ -153,8 +158,9 @@ $.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;c
   if('more'in d){shown+=48;document.getElementById('res').innerHTML=results();return}
   if(d.f){shown=48;if(d.f==='fav')filt.fav=!filt.fav;else filt[d.f]=filt[d.f]===d.v?'':d.v;return render(true)}
   if(d.n){ser=Math.min(24,Math.max(1,(ser||(r.yu!=='phần'?r.y:opt().n))+ +d.n));const done=[...$.querySelectorAll('.steps input')].map(x=>x.checked);render(true);$.querySelectorAll('.steps input').forEach((x,i)=>x.checked=done[i]);return}
-  if(d.on){const o=opt();o.n=Math.min(20,Math.max(1,o.n+ +d.on));set('opt',o);return render(true)}
-  if(d.om){const o=opt();o.m=+d.om;set('opt',o);return render(true)}
+  if(d.on){const o=own();o.n=Math.min(20,Math.max(1,o.n+ +d.on));set('opt',o);return render(true)}
+  if(d.om){const o=own();o.m=+d.om;set('opt',o);return render(true)}
+  if(d.solo){const o=own();o.solo=+d.solo;set('opt',o);return render(true)}
   if(d.buy){buyDays=+d.buy;return render(true)}
   if('clear'in d){set('bad',[]);render(true);return toast('Đã cho gợi ý lại tất cả')}
   const flip=k=>{const L=get(k,[]),i=L.indexOf(r.id);i<0?L.push(r.id):L.splice(i,1);set(k,L);render(true);return i<0};
@@ -168,7 +174,7 @@ $.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;c
   if('fav'in d)return toast(flip('fav')?'Đã lưu':'Đã bỏ lưu');
   if('bad'in d)return toast(flip('bad')?'Sẽ không gợi ý món này nữa':'Món này được gợi ý lại')});
 $.addEventListener('change',e=>{const d=e.target.dataset;
-  if(d.opt){const o=opt();o[d.opt]=d.opt==='max'?+e.target.value:e.target.checked;set('opt',o);set('ov',{});set('seen',{});render(true);$.querySelector('details').open=true;toast('Đã xếp lại thực đơn')}
+  if(d.opt){const o=own();o[d.opt]=d.opt==='max'?+e.target.value:e.target.checked;set('opt',o);for(const x of['ov','seen','ov1','seen1'])set(x,{});render(true);$.querySelector('details').open=true;toast('Đã xếp lại thực đơn')}
   if(d.got){const all=get('buy',{}),k=buyKey();for(const x of Object.keys(all))if(x.slice(0,10)<keyOf(dateAt(-1)))delete all[x];const L=new Set(all[k]||[]);e.target.checked?L.add(d.got):L.delete(d.got);all[k]=[...L];set('buy',all)}});
 $.addEventListener('submit',e=>{e.preventDefault();const f=e.target,v=Object.fromEntries(new FormData(f));
   if(f.id==='fk'){set('diet',Object.assign(dk(),{kcal:Math.round(+document.getElementById('kcal').value)}));document.activeElement.blur();render(true);toast('Đã chia lại bữa ăn')}
