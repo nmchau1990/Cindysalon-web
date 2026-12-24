@@ -22,30 +22,30 @@ const plural = adultLesson({
   tip: 'Viết danh sách đi chợ bằng tiếng Séc, luôn với số lượng: 2 rohlíky, 3 jablka, 1 kilo brambor.',
 }, `
 # words
-rohlíky | bánh mì que (nhiều)
-brambory | khoai tây
-rajčata | cà chua | 🍅
-okurky | dưa chuột | 🥒
-cibule | hành tây | 🧅
-mrkev | cà rốt | 🥕
-jablka | những quả táo
-hrušky | lê | 🍐
-jahody | dâu tây | 🍓
-vejce | trứng (nhiều)
-těstoviny | mì ống | 🍝
-knedlíky | bánh hấp Séc
-houby | nấm | 🍄
-ořechy | các loại hạt | 🥜
-koření | gia vị
-olej | dầu ăn
-mouka | bột mì
-nůž | con dao | 🔪
-hrnec | nồi | 🍲
-pánev | chảo | 🍳
-talíř | đĩa
-lžíce | thìa | 🥄
-vidlička | dĩa (nĩa)
-recept | công thức nấu ăn
+rohlíky | bánh mì que (nhiều) |  | số nhiều của rohlík (m.) · cách 2 sn. rohlíků
+brambory | khoai tây |  | số nhiều của brambora (ž.) · cách 2 sn. brambor
+rajčata | cà chua | 🍅 | số nhiều của rajče (s.) · cách 2 sn. rajčat
+okurky | dưa chuột | 🥒 | số nhiều của okurka (ž.) · cách 2 sn. okurek
+cibule | hành tây | 🧅 | ž. · cibule · cách 2 sn. cibulí
+mrkev | cà rốt | 🥕 | ž. · cách 2 mrkve · mrkve
+jablka | những quả táo |  | số nhiều của jablko (s.) · cách 2 sn. jablek
+hrušky | lê | 🍐 | số nhiều của hruška (ž.) · cách 2 sn. hrušek
+jahody | dâu tây | 🍓 | số nhiều của jahoda (ž.) · cách 2 sn. jahod
+vejce | trứng (nhiều) |  | s. · số ít vejce · cách 2 sn. vajec
+těstoviny | mì ống | 🍝 | chỉ số nhiều (ž.) · cách 2 těstovin
+knedlíky | bánh hấp Séc |  | số nhiều của knedlík (m.) · cách 2 sn. knedlíků
+houby | nấm | 🍄 | số nhiều của houba (ž.) · cách 2 sn. hub
+ořechy | các loại hạt | 🥜 | số nhiều của ořech (m.) · cách 2 sn. ořechů
+koření | gia vị |  | s. · cách 2 koření (thường chỉ số ít)
+olej | dầu ăn |  | m. · cách 2 oleje · oleje
+mouka | bột mì |  | ž. · cách 2 mouky (thường chỉ số ít)
+nůž | con dao | 🔪 | m. · cách 2 nože · nože
+hrnec | nồi | 🍲 | m. · cách 2 hrnce · hrnce
+pánev | chảo | 🍳 | ž. · cách 2 pánve · pánve
+talíř | đĩa |  | m. · cách 2 talíře · talíře
+lžíce | thìa | 🥄 | ž. · lžíce · cách 2 sn. lžic
+vidlička | dĩa (nĩa) |  | ž. · vidličky · cách 2 sn. vidliček
+recept | công thức nấu ăn |  | m. · cách 2 receptu · recepty
 # easy
 jeden rohlík → dva ___ | một bánh → hai ___ | rohlíky | rohlíka; rohlíků | đực vật → -y.
 jedno jablko → dvě ___ | một quả táo → hai ___ | jablka | jablky; jablek | trung -o → -a.
