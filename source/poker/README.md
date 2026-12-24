@@ -16,3 +16,9 @@ Sửa file nào thì tăng `?v=` trong `index.html`, `worker.js` và chỗ gọi
 - `node tune.js <vòng 3|4|5> <giây> <bảng.json> <ra.json>`: thử đổi cách chơi của Reg giỏi, chỉ giữ thay đổi làm người khai thác kiếm ít hơn; có mẫu kiểm tra riêng.
 - `node duel.js ../../../poker/play.js <kiểu> <số vòng nhìn trước> <số ván> <seed> [bảng.json]`: đo lãi mỗi ván và so với dự đoán của huấn luyện viên.
 - 22.12.2026: lãi trước Reg giảm 2,35 → 2,01 bb/ván (12.000 ván mỗi bên, ±0,2). Dự đoán 1,04 → 1,72 so với thực tế 2,01 khi nhìn trước 1 vòng.
+
+## Đánh trọn giải + báo cáo flop (24.12.2026)
+- `sng.js`: giải 6 người, 50/30/20, blind tăng 6 ván/level. Trước flop chấm bằng ICM (push/fold, call, 3-bet all-in) hoặc bảng bài; sau flop dùng `play.js`. Tối đa 2 người thấy flop.
+- `flops.js`: tạo bằng `node source/poker/lab/flops.js 0`, `... 1`, `... join`. Phải tạo lại khi đổi MATCH hoặc bảng bài.
+- `sw.js` lưu sẵn cả app để dùng không cần mạng: sửa file nào cũng phải đổi tên C.
+- Kiểm tra: `node source/poker/test/sng.test.js`, `python3 source/poker/test/sng_ui.py`.

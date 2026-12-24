@@ -44,9 +44,9 @@ function eqSpot(){const bd=deal(pick([0,3,3,4])),dead=bd,rs=[['Top 5%',5],['Top 
   const w=P.topRange(r[1]),mine=P.topRange(30),L=P.expand(mine,dead),h=pick(L),V=P.expand(w,[...bd,h.a,h.b]);
   const up=[],dn=[];for(let i=0;i<169;i++)if(w[i]){const o=V.filter(q=>q.h===i);if(!o.length)continue;(P.equity([{...h,w:1}],o,bd,1500)>=.5?up:dn).push([i,o.length])}
   return{board:bd,hero:[h.a,h.b],p:r[1],rw:Array.from(w),up,dn,eq:P.equity([{...h,w:1}],V,bd,40000)}}
-self.MATCH=MATCH;self.deal=deal;importScripts('play.js?v=4');
+self.MATCH=MATCH;self.deal=deal;importScripts('play.js?v=5','sng.js?v=1');
 self.onmessage=e=>{const{id,fn,a}=e.data;let r,err;try{
-  if(fn==='river')r=riverSpot(a);else if(fn==='flop')r=flopSpot(a);else if(fn==='eqspot')r=eqSpot();else if(fn==='pstart')r=PLAY.start(a.f,a.t);else if(fn==='pact')r=PLAY.act(a.k,a.amt);else if(fn==='analyze')r=PLAY.analyze(a);
+  if(fn==='river')r=riverSpot(a);else if(fn==='flop')r=flopSpot(a);else if(fn==='eqspot')r=eqSpot();else if(fn==='pstart')r=PLAY.start(a.f,a.t);else if(fn==='pact')r=PLAY.act(a.k,a.amt);else if(fn==='sstart')r=SNG.start();else if(fn==='sact')r=SNG.act(a.k,a.amt);else if(fn==='analyze')r=PLAY.analyze(a);
   else if(fn==='pushfold')r=P.pushfold(a);else if(fn==='reshove')r=P.reshove(a);
   else if(fn==='equity'){const D=a.board||[];const X=a.h1?[{a:a.h1[0],b:a.h1[1],w:1}]:P.expand(a.r1,D),Y=a.h2?[{a:a.h2[0],b:a.h2[1],w:1}]:P.expand(a.r2,[...D,...(a.h1||[])]);r=X.length&&Y.length?P.equity(X,Y,D,a.iters||120000):null}
  }catch(x){err=String(x&&x.stack||x)}postMessage({id,r,err})};

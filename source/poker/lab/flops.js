@@ -1,0 +1,15 @@
+// node source/poker/lab/flops.js <0|1> : equity cả range + tỷ lệ bài mạnh trên mọi flop khác chất nhau. Chạy 2 nửa rồi ghép: node flops.js join
+const fs=require('fs'),vm=require('vm'),D=require('path').join(__dirname,'../../../poker')+'/';
+if(process.argv[2]==='join'){const a=JSON.parse(fs.readFileSync('/tmp/fl0.json')),b=JSON.parse(fs.readFileSync('/tmp/fl1.json'));const m=[...a.m,...b.m];const buf=Buffer.alloc(a.f.length*3*m.length);m.forEach((x,k)=>x.d.forEach((r,i)=>r.forEach((v,j)=>buf[(k*a.f.length+i)*3+j]=v)));
+ fs.writeFileSync(D+'flops.js',`self.FLOPS=${JSON.stringify({m:m.map(x=>x.t),f:a.f.map(x=>x[0]).join(''),w:a.f.map(x=>x[1]).join(','),d:buf.toString('base64')})};\n`);console.log(a.f.length,m.length,fs.statSync(D+'flops.js').size);process.exit()}
+let s=7;const rnd=Math.random=()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+globalThis.self=globalThis;globalThis.importScripts=(...f)=>f.forEach(x=>vm.runInThisContext(fs.readFileSync(D+x.split('?')[0],'utf8')));globalThis.postMessage=()=>{};importScripts('worker.js');const P=PK;
+const seen=new Map();for(let a=0;a<52;a++)for(let b=a+1;b<52;b++)for(let c=b+1;c<52;c++){let best=null;const cs=[c,b,a];for(const p of [[0,1,2,3],[0,1,3,2],[0,2,1,3],[0,2,3,1],[0,3,1,2],[0,3,2,1],[1,0,2,3],[1,0,3,2],[1,2,0,3],[1,2,3,0],[1,3,0,2],[1,3,2,0],[2,0,1,3],[2,0,3,1],[2,1,0,3],[2,1,3,0],[2,3,0,1],[2,3,1,0],[3,0,1,2],[3,0,2,1],[3,1,0,2],[3,1,2,0],[3,2,0,1],[3,2,1,0]]){const k=cs.map(x=>(x>>2)*4+p[x&3]).sort((x,y)=>y-x).join();if(best===null||k<best)best=k}seen.set(best,(seen.get(best)||0)+1)}
+const F=[...seen].map(([k,w])=>[k.split(',').map(Number),w]);
+const all=[...MATCH.mtt,...MATCH.cash].slice(process.argv[2]==='0'?0:4,process.argv[2]==='0'?4:9);
+const eqR=(A,B,bd,n)=>{let S=0,W=0;for(let k=0;k<n;k++){let t,r;do t=rnd()*52|0;while(bd.includes(t));do r=rnd()*52|0;while(r===t||bd.includes(r));const b=[...bd,t,r],ok=q=>q.a!==t&&q.b!==t&&q.a!==r&&q.b!==r;const L=[];let ta=0,tb=0;for(const q of A)if(ok(q)){L.push([P.evalCards([q.a,q.b,...b]),q.w,0]);ta+=q.w}for(const q of B)if(ok(q)){L.push([P.evalCards([q.a,q.b,...b]),0,q.w]);tb+=q.w}
+ L.sort((x,y)=>x[0]-y[0]);let below=0,sc=0;for(let i=0;i<L.length;){let j=i,wa=0,wb=0;while(j<L.length&&L[j][0]===L[i][0]){wa+=L[j][1];wb+=L[j][2];j++}sc+=wa*(below+wb/2);below+=wb;i=j}S+=sc;W+=ta*tb}return S/W};
+const st=(L,bd)=>{let t=0,g=0;for(const q of L){t+=q.w;if(P.strength(q.a,q.b,bd)==='strong')g+=q.w}return g/t};
+const out={f:F.map(([c,w])=>[c.map(P.cardStr).join(''),w]),m:[]};
+for(const m of all){let chk=[];const d=F.map(([bd],i)=>{const A=P.expand(m.A(),bd),B=P.expand(m.D(),bd),e=eqR(A,B,bd,60);if(i%350===0)chk.push((e*100).toFixed(1)+'/'+(P.equity(A,B,bd,60000)*100).toFixed(1));return[Math.round(e*250),Math.min(255,Math.round(st(A,bd)*500)),Math.min(255,Math.round(st(B,bd)*500))]});out.m.push({t:m.t,d});console.log(m.t,'so voi cach tinh khac',chk.join(' '))}
+fs.writeFileSync(`/tmp/fl${process.argv[2]}.json`,JSON.stringify(out));

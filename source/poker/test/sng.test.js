@@ -1,0 +1,8 @@
+// node source/poker/test/sng.test.js [số giải] : đánh giải tự động, kiểm tra bảo toàn chip và so người chơi theo gợi ý với người bấm bừa
+const fs=require('fs'),vm=require('vm'),D=require('path').join(__dirname,'../../../poker')+'/';globalThis.self=globalThis;globalThis.importScripts=(...f)=>f.forEach(x=>vm.runInThisContext(fs.readFileSync(D+x.split('?')[0],'utf8')));let out;globalThis.postMessage=m=>out=m;importScripts('worker.js');
+const call=(fn,a)=>{const t=Date.now();self.onmessage({data:{id:1,fn,a}});if(out.err)throw Error(out.err);mx=Math.max(mx,Date.now()-t);return out.r};let mx=0;const N=+process.argv[2]||60;
+for(const mode of ['best','rand']){const pl=[0,0,0,0,0,0,0];let hands=0,dec=0,ok=0;const kinds={};for(let i=0;i<N;i++){let v=call('sstart'),g=0;while(!v.over){if(++g>4000)throw Error('lặp vô hạn');if(SNG.chk()!==9000)throw Error('mất chip '+SNG.chk());
+ if(v.phase==='next'){v=call('sact',{});continue}if(!v.opts.length||v.seats.some(s=>s.st<-.06||!isFinite(s.st)))throw Error('sai trạng thái '+JSON.stringify(v));
+ const before=v;let k;if(mode==='rand')k=v.opts[Math.random()*v.opts.length|0];else k=SNG.best();kinds[v.phase+(k.k)]=(kinds[v.phase+k.k]||0)+1;v=call('sact',{k:k.k,amt:k.amt})}
+ pl[v.over.pl]++;hands+=v.no;dec+=v.dec.length;ok+=v.dec.filter(d=>d.lv<=1).length;if(mode==='best'&&v.dec.some(d=>d.lv>1))throw Error('gợi ý tốt nhất bị chấm sai '+JSON.stringify(v.dec.find(d=>d.lv>1)))}
+ const pr=(pl[1]*50+pl[2]*30+pl[3]*20)/N;console.log(mode,'hạng 1..6',pl.slice(1).join(' '),'thưởng TB',pr.toFixed(1)+'% (hoà vốn 16,7%)','ván/giải',(hands/N).toFixed(0),'quyết định',(dec/N).toFixed(0),'đúng',(ok/dec*100).toFixed(0)+'%',JSON.stringify(kinds))}console.log('chậm nhất',mx,'ms');

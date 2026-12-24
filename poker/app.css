@@ -84,3 +84,4 @@ button,a{touch-action:manipulation}
  .play{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;align-items:start}.play.solo{display:block;max-width:560px;margin:0 auto}.pl{position:sticky;top:12px}
  #nx{bottom:12px}.grid{max-width:min(100%,max(330px,calc(100dvh - 200px)))}}
 .new{background:var(--r);color:#fff;border-radius:6px;padding:2px 7px;font-size:12px;font-weight:600;vertical-align:1px}
+.mfs{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:12px 10px}.mf .card{width:32px;height:42px;font-size:20px;border-radius:5px}.mf .card small{font-size:13px}.mf .cs{gap:2px}.mf .num{font:600 17px var(--hd)}

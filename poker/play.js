@@ -48,6 +48,9 @@ function start(fmt,type,dep){const m=G.MATCH[fmt][R()*G.MATCH[fmt].length|0],ag=
   const VR=P.expand(ag?m.D():m.A(),[...full.slice(0,3),h.a,h.b]);
   g={type,m,full,s:3,hero:[h.a,h.b],vil:v,V:VR,pot:m.pot,st:m.st,ip:ag?!!m.ip:!m.ip,me:ag?m.ag:m.df,op:ag?m.df:m.ag,log:[],inH:0,inV:0,st0:m.st,over:null,dep:dep??1};
   cat(g.V,bd());return go(g.ip?'v':'h')}
+// vào thẳng flop với ván cho trước (dùng cho đánh trọn giải)
+function startX(o){const V=P.expand(o.VR,[...o.full.slice(0,3),...o.hero]);const vil={a:o.vil[0],b:o.vil[1]};if(!V.some(q=>q.a===vil.a&&q.b===vil.b||q.a===vil.b&&q.b===vil.a))V.push({a:vil.a,b:vil.b,w:.5,h:P.classOf(vil.a,vil.b)});else V.forEach(q=>{if(q.a===vil.b&&q.b===vil.a){vil.a=q.a;vil.b=q.b}});
+  g={type:o.type,m:{t:o.title,pot:o.pot},full:o.full,s:3,hero:o.hero,vil,V,pot:o.pot,st:o.st,ip:o.ip,me:o.me,op:o.op,log:[],inH:0,inV:0,st0:o.st,over:null,dep:1};cat(g.V,bd());return go(g.ip?'v':'h')}
 const vc=()=>P.strength(g.vil.a,g.vil.b,bd());
 function vAct(){cat(g.V,bd());const T=at(TY[g.type],g.s),c=vc();if(R()<T.bet[c]&&g.st>0){let x=+Math.min(g.st,T.sz*g.pot).toFixed(1);if(x>g.st*.8)x=g.st;up(k=>T.bet[k]);g.pot+=x;g.inV+=x;g.b=x;log('v',x>=g.st?'allin':'bet',x);return true}up(k=>1-T.bet[k]);log('v','check');return false}
 function vFace(X){cat(g.V,bd());const z=(X-g.b0)/(g.pot-X+g.b0),can=!g.b0&&X<g.st1*.8,T=at(TY[g.type],g.s),rs=g.b0>0,[f,c,r]=face(T,vc(),z,can,rs),u=R();
@@ -69,5 +72,5 @@ function act(k,amt){const wasB=g.b||0;log('h',k,amt);g.again=false;
 // soi ván: dựng range đối thủ từ % preflop và cách họ chơi các vòng trước
 function analyze(o){let V=P.expand(P.topRange(o.pct),[...o.hero,...o.board]);const T0=TY[o.type];for(let s=3;s<o.board.length+(o.b?1:0);s++){const T=at(T0,s);const b=o.board.slice(0,s);cat(V,b);const cur=s===o.board.length;V.forEach(q=>q.w*=Math.max(.002,cur||o.line==='bet'?T.bet[q.c]:o.line==='call'?cont(T,q.c,.6):1-T.bet[q.c]*.6))}
   return coach({hero:o.hero,board:o.board,V,pot:o.pot+o.b,b:o.b,st:o.st,type:o.type,ip:o.ip},1)}
-G.PLAY={start,act,analyze,TY,coach,street,peek2:()=>({adj:g.m.pot/2}),peek:()=>({hero:g.hero,ip:g.ip,s:g.s,board:bd(),fresh:g.f0&&g.f0.s===g.s,V0:g.f0&&g.f0.V,pot0:g.f0&&g.f0.pot,stk0:g.f0&&g.f0.st})};
+G.PLAY={start,startX,sums:()=>({inH:g.inH,inV:g.inV,pot:g.pot}),act,analyze,TY,coach,street,peek2:()=>({adj:g.m.pot/2}),peek:()=>({hero:g.hero,ip:g.ip,s:g.s,board:bd(),fresh:g.f0&&g.f0.s===g.s,V0:g.f0&&g.f0.V,pot0:g.f0&&g.f0.pot,stk0:g.f0&&g.f0.st})};
 })(self);
