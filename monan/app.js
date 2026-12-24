@@ -1,5 +1,5 @@
 (async()=>{
-const C=Core,K=Calo,$=document.getElementById('app'),V='15';
+const C=Core,K=Calo,$=document.getElementById('app'),V='16';
 const mem={};const get=(k,d)=>{try{const v=localStorage.getItem('monan.'+k);return v?JSON.parse(v):d}catch(e){return k in mem?mem[k]:d}};
 const set=(k,v)=>{mem[k]=v;try{localStorage.setItem('monan.'+k,JSON.stringify(v))}catch(e){}};
 let ALL;
@@ -141,11 +141,19 @@ function diet(){const o=dk(),P=dplan(),t=P.reduce((s,m)=>s+m.k,0),pr=P.reduce((s
   <label>Giới tính<select name="sex"><option value="nam"${b.sex!=='nu'?' selected':''}>Nam</option><option value="nu"${b.sex==='nu'?' selected':''}>Nữ</option></select></label>
   ${f('a','Tuổi',[18,90],'từ 18')}${f('h','Chiều cao',[130,220],'cm')}${f('w','Cân nặng',[35,250],'kg')}
   <label>Vận động<select name="act">${[[1.2,'Ngồi nhiều'],[1.375,'Tập 1–3 buổi/tuần'],[1.55,'Tập 4–5 buổi/tuần'],[1.725,'Tập nặng hằng ngày']].map(([v,l])=>`<option value="${v}"${+b.act===v?' selected':''}>${l}</option>`).join('')}</select></label>
-  <label>Mục tiêu<select name="cut">${[[.1,'Giảm từ từ'],[.2,'Giảm rõ hơn'],[0,'Giữ cân']].map(([v,l])=>`<option value="${v}"${+b.cut===v?' selected':''}>${l}</option>`).join('')}</select></label>
+  <div class="lose"><label for="kg">Muốn giảm</label><span><input id="kg" name="kg" type="text" inputmode="decimal" pattern="[0-9]{1,2}([.,][0-9]{1,2})?" maxlength="5" value="${String(b.kg==null?.5:b.kg).replace('.',',')}" required aria-label="Số kg muốn giảm" title="Ví dụ 0,5 hoặc 2"> kg <select name="per" aria-label="Mỗi tuần hay mỗi tháng"><option value="tuan">mỗi tuần</option><option value="thang"${b.per==='thang'?' selected':''}>mỗi tháng</option></select></span></div>
+  <p class="mut" style="margin:0">Muốn giữ cân thì để 0.</p>
   <button class="btn v">Tính</button></form><div id="need">${need()}</div></details>
   <p class="mut" style="margin-top:20px">Calo là ước tính theo số liệu USDA, có thể lệch 10–20% tùy cách nấu. Người có bệnh, đang mang thai hoặc cho con bú nên hỏi bác sĩ trước.</p>`}
-function need(){const b=get('body',{});if(!b.w)return'';const r=K.need(b);
-  return`<p style="margin-top:14px">Cơ thể tiêu hao khoảng <b>${kc(r.tdee)} kcal/ngày</b>. ${r.low&&b.cut>0?`Cân nặng của bạn đang ở phần thấp của mức bình thường (BMI ${String(r.bmi).replace('.',',')}), trang không tính mức giảm cân. Nên hỏi bác sĩ hoặc chuyên gia dinh dưỡng.`:`Nên ăn khoảng <b>${kc(r.kcal)} kcal/ngày</b>.`}</p><button class="btn v" data-use="${r.kcal}">Dùng ${kc(r.kcal)} kcal</button><p class="mut" style="margin-top:8px">Theo công thức Mifflin-St Jeor. Số đo chỉ lưu trên điện thoại này.</p>`}
+const k1=x=>(Math.round(x*10)/10).toLocaleString('de-DE');
+function need(){const b=Object.assign({kg:.5,per:'tuan'},get('body',{}));if(!b.w)return'';const r=K.need(b),u=b.per==='thang'?'tháng':'tuần',ask=String(b.kg).replace('.',',');
+  const pace=`khoảng <b>${k1(r.week)} kg mỗi tuần</b>, tức ${k1(r.month)} kg mỗi tháng`;
+  return`<p style="margin-top:14px">Cơ thể tiêu hao khoảng <b>${kc(r.tdee)} kcal/ngày</b>.</p>${
+    r.low&&b.kg>0?`<p>Cân nặng của bạn đang ở phần thấp của mức bình thường (BMI ${k1(r.bmi)}), trang không tính mức giảm cân. Nên hỏi bác sĩ hoặc chuyên gia dinh dưỡng.</p>`
+    :!+b.kg?`<p>Muốn giữ cân thì ăn khoảng <b>${kc(r.kcal)} kcal/ngày</b>.</p>`
+    :`${r.why==='floor'?`<p><b>${ask} kg mỗi ${u} là quá nhanh với bạn.</b> Muốn được vậy phải ăn dưới ${kc(r.floor)} kcal/ngày, thấp quá.</p>`:r.why==='fast'?`<p><b>${ask} kg mỗi ${u} là quá nhanh.</b> Trang chỉ tính tối đa ${k1(r.top)} kg mỗi tuần.</p>`:''}
+    <p>${r.why?'Mức thấp nhất trang gợi ý là':'Nên ăn khoảng'} <b>${kc(r.kcal)} kcal/ngày</b>, bớt ${kc(r.tdee-r.kcal)} kcal so với mức tiêu hao. Giảm ${pace}.</p>${r.why?'<p>Muốn nhanh hơn thì tăng vận động, đừng ăn ít hơn.</p>':''}`}
+  <button class="btn v" data-use="${r.kcal}">Dùng ${kc(r.kcal)} kcal</button><p class="mut" style="margin-top:8px">Theo công thức Mifflin-St Jeor, 1 kg mỡ khoảng 7.700 kcal. Cân thực tế lên xuống theo nước, và càng nhẹ cân thì giảm càng chậm, nên cứ 2–4 tuần cân rồi tính lại. Số đo chỉ lưu trên điện thoại này.</p>`}
 
 async function share(kind){let t;
   if(kind==='menu'){const{days,i0}=menus(),d=days[i0+sel],x=dateAt(sel);t=`${TH[x.getDay()]} ${x.getDate()}/${x.getMonth()+1} · ${opt().n} người\nTrưa: ${d.trua.name}\nTối, ăn với cơm: ${night(i0+sel).map(s=>d[s].name).join(', ')}`}
@@ -198,7 +206,7 @@ $.addEventListener('change',e=>{const d=e.target.dataset;
 $.addEventListener('submit',e=>{e.preventDefault();const f=e.target,v=Object.fromEntries(new FormData(f));
   if(f.id==='fk'){set('diet',Object.assign(dk(),{kcal:Math.round(+document.getElementById('kcal').value)}));document.activeElement.blur();render(true);toast('Đã chia lại bữa ăn')}
   if(f.id==='fa'){addLog(v.n.trim()||'Món khác',Math.round(+v.k),0);render(true)}
-  if(f.id==='fb'){set('body',{sex:v.sex,a:+v.a,h:+v.h,w:+v.w,act:+v.act,cut:+v.cut});document.getElementById('need').innerHTML=need()}});
+  if(f.id==='fb'){set('body',{sex:v.sex,a:+v.a,h:+v.h,w:+v.w,act:+v.act,kg:+v.kg.replace(',','.'),per:v.per});document.getElementById('need').innerHTML=need()}});
 $.addEventListener('input',e=>{if(e.target.id==='q'){filt.q=e.target.value;shown=48;document.getElementById('res').innerHTML=results()}});
 render();
 })();

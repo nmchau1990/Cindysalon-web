@@ -85,10 +85,12 @@ function plan(kcal,meals,day,shift){const S=SPLIT[meals],out=[];let prev='';
     out.push(Object.assign({key,label,target:Math.round(kcal*share)},fit(m,kcal*share)))}
   return out}
 const MINK=1200;
-function need(o){ // Mifflin-St Jeor
-  const bmr=10*o.w+6.25*o.h-5*o.a+(o.sex==='nam'?5:-161),tdee=bmr*o.act,bmi=o.w/(o.h/100)**2,floor=Math.max(bmr,o.sex==='nam'?1500:1200);
-  const cut=bmi<20?0:Math.min(tdee*o.cut,o.cut>=.2?600:300);
-  return{bmr:Math.round(bmr),tdee:Math.round(tdee/10)*10,bmi:Math.round(bmi*10)/10,low:bmi<20,kcal:Math.round(Math.max(tdee-cut,Math.min(tdee,floor))/10)*10}}
+const KG=7700,MON=30.4; // 1 kg mỡ ≈ 7.700 kcal; số ngày trung bình một tháng
+function need(o){ // Mifflin-St Jeor; o.kg = số kg muốn giảm, o.per = 'tuan' | 'thang'
+  const bmr=10*o.w+6.25*o.h-5*o.a+(o.sex==='nu'?-161:5),tdee=bmr*o.act,bmi=o.w/(o.h/100)**2,low=bmi<20,floor=Math.min(tdee,o.sex==='nu'?1200:1500);
+  const ask=(o.kg||0)*(o.per==='thang'?7/MON:1),top=Math.min(1,o.w*.01),wk=low?0:Math.min(ask,top); // tối đa 1 kg và 1 % cân nặng mỗi tuần
+  const want=tdee-wk*KG/7,kcal=Math.round(Math.max(want,floor)/10)*10,gap=Math.max(0,tdee-kcal);
+  return{bmr:Math.round(bmr),tdee:Math.round(tdee/10)*10,bmi:Math.round(bmi*10)/10,low,floor:Math.round(floor/10)*10,top,kcal,week:gap*7/KG,month:gap*MON/KG,why:low||!ask?'':want<floor-5?'floor':ask>top+.005?'fast':''}}
 const api={dish,plan,need,fit,F,M,SPLIT,MINK};
 if(typeof module!=='undefined')module.exports=api;else root.Calo=api;
 })(this);

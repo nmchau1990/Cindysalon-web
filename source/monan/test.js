@@ -20,5 +20,8 @@ const nd=id=>C.needs(A.find(r=>r.id===id)).flatMap(x=>x.k);
 for(const[id,...k]of[['pho-bo','bo','pho','xuong'],['ga-xao-sa-ot','ga'],['thit-kho-tau','bachi','trung'],['muc-xao-dua','muc','dua','cachua'],['nom-ga-bap-cai','ga','bapcai','carot'],['canh-ngao','ngao','cachua']])for(const x of k)if(!nd(id).includes(x))bad('nguyên liệu chính',id,x,nd(id).join());
 for(const h of C.HAVE)if(!A.some(r=>C.needs(r).some(x=>x.k.includes(h[0]))))bad('nút không khớp món nào',h[1]);
 const ck=C.cook(A,['bachi','trung','cai']);if(!ck.length||ck[0].miss.length||!ck.some(x=>x.r.id==='thit-kho-tau'&&!x.miss.length)||ck.some(x=>x.miss.length>2))bad('gợi ý theo đồ có sẵn');
+// tính calo theo số kg muốn giảm
+const K=require(__dirname+'/../../monan/calo.js'),me={sex:'nam',a:36,h:180,w:92,act:1.2},nr=x=>K.need(Object.assign({},me,x));
+for(const[x,k,w]of[[{kg:.5,per:'tuan'},1690,''],[{kg:2,per:'thang'},1740,''],[{kg:0,per:'tuan'},2240,''],[{kg:1,per:'tuan'},1500,'floor'],[{kg:3,per:'tuan',act:1.725},2210,'fast'],[{kg:1,per:'tuan',w:62},null,'']]){const r=nr(x);if(k&&Math.abs(r.kcal-k)>10||r.why!==w||r.kcal<1500)bad('calo theo kg',JSON.stringify(x),r.kcal,r.why)}
 console.log('lỗi:',e)
 process.exit(e?1:0)

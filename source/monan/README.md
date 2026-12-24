@@ -25,3 +25,6 @@ Bản chạy nằm ở `/monan`, không cần build.
 - `core.js`: `HAVE` là các nút chọn `[mã, tên, nhóm, mẫu khớp, mẫu loại trừ]`; `needs(r)` lấy nguyên liệu chính của món; `cook(all, have)` xếp món theo số thứ còn thiếu (0, 1, 2).
 - `LEFT` là thứ coi như nhà có sẵn (hành, tỏi, gừng, rau thơm). `RARE` là gia vị phải tính là "thiếu". `SWAP` là thịt thay được cho nhau.
 - Thêm nguyên liệu mới: thêm một dòng vào `HAVE`. `test.js` báo lỗi nếu nút không khớp món nào.
+
+## Tính calo theo số kg muốn giảm
+- `calo.js` `need({..., kg, per})`: 1 kg ≈ 7.700 kcal; tối đa 1 kg và 1 % cân nặng mỗi tuần; sàn 1.500 kcal (nam), 1.200 kcal (nữ); BMI dưới 20 không tính giảm.
