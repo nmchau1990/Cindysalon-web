@@ -209,9 +209,9 @@
     "cz": "Počet gólů v zápasu → Méně než 2.5"
    },
    "live": {
-    "score": "1-2",
-    "min": "phút 37",
-    "at": "19:46",
+    "score": "2-2",
+    "min": "nghỉ giữa hiệp",
+    "at": "19:58",
     "state": "live",
     "now": "bad"
    }
@@ -253,6 +253,12 @@
    "bet": {
     "u": "https://www.ifortuna.cz/sazeni/basketbal/mezinarodni/aba-liga-2-x/kk-basket-zivinice-primorje-herceg-novi-1945-x?tab=offer",
     "cz": "Výsledek zápasu → Primorje Herceg Novi 1945"
+   },
+   "live": {
+    "score": "71-71",
+    "at": "20:56",
+    "state": "end",
+    "result": "loss"
    }
   }
  ],
@@ -304,9 +310,9 @@
     "cz": "Výsledek zápasu → AL Ahly SC (EGY)"
    },
    "live": {
-    "score": "2-0",
-    "min": "nghỉ giữa hiệp",
-    "at": "19:50",
+    "score": "2-2",
+    "min": "phút 70",
+    "at": "20:36",
     "state": "live",
     "now": "bad"
    }
