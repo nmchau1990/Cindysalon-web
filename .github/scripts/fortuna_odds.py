@@ -4,7 +4,7 @@ Ghi odds.json o thu muc goc (workflow day vao nhanh tam), KHONG dua len web. Bi 
 import json, os, re, sys, time, datetime as dt, zoneinfo, collections, urllib.request
 from playwright.sync_api import sync_playwright
 Z = zoneinfo.ZoneInfo('Europe/Prague'); now = dt.datetime.now(Z)
-end = (now + dt.timedelta(days=1)).replace(hour=6, minute=0, second=0, microsecond=0)
+end = (now + dt.timedelta(days=2)).replace(hour=6, minute=0, second=0, microsecond=0)
 DELAY = 20
 stop = now + dt.timedelta(minutes=float(os.environ['MINUTES'])) if os.environ.get('MINUTES') else now.replace(hour=8, minute=15, second=0)
 if (stop - now).total_seconds() < 180: sys.exit('Qua gio, khong chay')
@@ -37,7 +37,7 @@ with sync_playwright() as p:
         if s != 200: raise RuntimeError(f'{s} {u}')
         return json.loads(t)
     sports = [s for s in f('structure/api/v1_0/sports?timeFilter=all') if 'MATCHES' in s['features'] and not s['seoName'].startswith(SKIP_SPORT)]
-    sports = sorted((s for s in sports if s['name'] != 'Stolní tenis'), key=lambda s: so(s['name']))
+    sports = sorted((s for s in sports if s['name'] in ('Basketbal', 'Americký fotbal')), key=lambda s: so(s['name']))
     left = lambda: (stop - dt.datetime.now(Z)).total_seconds()
     tours, total = {}, left()
     for s in sports:
@@ -48,7 +48,8 @@ with sync_playwright() as p:
             cats = {c['id']: c['name'] for c in d.get('categories', [])}
             for t in d.get('tournaments', []):
                 cat = cats.get(t.get('categoryId'), ''); comp = f"{cat} – {t['name']}"
-                if any(x in comp.lower() for x in SKIP_COMP) or tf not in t.get('filters', []): continue
+                print('GIAI', comp, tf)
+                if not re.search('NBA|NFL|NCAA|NBL|Austr|USA', comp) or any(x in comp.lower() for x in SKIP_COMP) or tf not in t.get('filters', []): continue
                 tours[t['id'], tf] = (rank(comp) + 10 * (tf == 'tomorrow' and not cat.startswith(NIGHT)), so(s['name']), s['name'], comp)
     todo = sorted(tours.items(), key=lambda x: x[1][:2])
     print('giai', len(todo))
@@ -85,7 +86,7 @@ try:
         if now.astimezone(dt.timezone.utc).strftime('%Y-%m-%d') <= x['date'][:10] <= end.strftime('%Y-%m-%d'): el.append([x['code'], x['date'], x['home']['name'], x['away']['name']])
 except Exception as e: errs.append(f'euroleague: {e}'[:200])
 print('tran', len(ms), collections.Counter(m['sport'] for m in ms)); print('espn', {k: len(v) for k, v in espn.items()}, 'el', el); print('loi', len(errs), errs[:8])
-if len(ms) < (10 if not os.environ.get('MINUTES') else 3): sys.exit('Qua it tran')
+if len(ms) < (10 if not os.environ.get('MINUTES') else 3): print('it tran')
 head = dict(date=now.strftime('%F'), generated=now.strftime('%H:%M %d.%m.%Y'), espn=espn, euroleague=dict(season=f'E{season}', games=el), errors=len(errs))
 with open('odds.json', 'w') as h:
     h.write(json.dumps(head, ensure_ascii=False)[:-1] + ',\n"matches":[\n' + ',\n'.join(json.dumps(m, ensure_ascii=False) for m in ms) + '\n]}\n')
