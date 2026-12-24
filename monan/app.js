@@ -1,5 +1,5 @@
 (async()=>{
-const C=Core,K=Calo,$=document.getElementById('app'),V='10';
+const C=Core,K=Calo,$=document.getElementById('app'),V='12';
 const mem={};const get=(k,d)=>{try{const v=localStorage.getItem('monan.'+k);return v?JSON.parse(v):d}catch(e){return k in mem?mem[k]:d}};
 const set=(k,v)=>{mem[k]=v;try{localStorage.setItem('monan.'+k,JSON.stringify(v))}catch(e){}};
 let ALL;
@@ -51,6 +51,7 @@ function home(){
   const row=(s,l)=>`<li><a href="#/mon/${d[s].id}" tabindex="-1" aria-hidden="true">${img(d[s],'',330)}</a>${link(d[s],l)}<button class="sw" data-swap="${s}" aria-label="Đổi ${NAME[s].toLowerCase()}, đang là ${d[s].name}">Đổi</button></li>`;
   return`<h1>${sel===0?'Hôm nay ăn gì':sel===1?'Ngày mai ăn gì':TH[dt.getDay()]+' ăn gì'}</h1>
   <div class="days">${[0,1,2,3,4,5,6].map(i=>{const x=dateAt(i);return`<button data-day="${i}" aria-pressed="${i===sel}" aria-label="${TH[x.getDay()]} ${x.getDate()}/${x.getMonth()+1}">${TS[x.getDay()]}<b>${x.getDate()}</b></button>`}).join('')}</div>
+  <div class="ppl"><div><b>Số người ăn</b><span class="mut">Công thức và đồ cần mua tính theo số này</span></div><div class="step"><button data-on="-1" aria-label="Bớt một người">−</button><output>${o.n} người</output><button data-on="1" aria-label="Thêm một người">+</button></div></div>
   <div class="home"><section><div class="bar" style="margin-top:14px"><h2>Trưa</h2><button class="sw" data-swap="trua" aria-label="Đổi bữa trưa, đang là ${d.trua.name}">Đổi món</button></div>
   <a ${pic(d.trua,'hero',960,{at:` href="#/mon/${d.trua.id}"`,html:`<div><strong>${d.trua.name}</strong>${C.CUI[d.trua.cui]} · ${time(d.trua.min)} · ${kc(d.trua.k)} kcal/phần</div>`})}</a></section>
   <section><div class="bar" style="margin-top:14px"><h2>Tối, ăn với cơm</h2></div><ul class="meal">${row('man','Mặn')}${row('canh','Canh')}${row('rau','Rau')}</ul>
@@ -72,14 +73,14 @@ function store(){const b=(k,v,t)=>`<button data-f="${k}" data-v="${v}" aria-pres
 
 const qty=s=>s.replace(/^(\S+(?: (?:kg|g|ml|lít))?) (.*?)(?: · (.+))?$/,(m,a,b,c)=>`<b>${a}</b> ${b}`+(c?` <span class="alt">${/ g$/.test(c)?"≈ ":""}${c}</span>`:''));
 function dish(r){if(!r)return'<h1>Không thấy món này</h1><p><a href="#/kho">Về kho món</a></p>';
-  const own=r.y!==4||r.yu!=='phần',n=ser||(own?r.y:opt().n),k=n/r.y,fav=get('fav',[]).includes(r.id),bad=get('bad',[]).includes(r.id);
+  const own=r.yu!=='phần',n=ser||(own?r.y:opt().n),k=n/r.y,fav=get('fav',[]).includes(r.id),bad=get('bad',[]).includes(r.id);
   return`<button class="back" data-back>‹ Quay lại</button>${img(r,'top',960)}${picOf(r.id)?`<p class="cred" id="cred"><a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(picOf(r.id).slice(5))}">${ANHNL[r.id]?ANHNL[r.id][1]:'Ảnh minh họa'}, Wikimedia Commons</a></p>`:''}<h1>${r.name}</h1><p class="mut" style="margin-top:6px">${r.sub}${hot(r)}</p>
   <div class="facts"><div><b>${time(r.min)}</b><span>nấu</span></div><div><b>≈ ${kc(r.k)} kcal</b><span>mỗi ${r.yu}${r.kind==='man'?', chưa tính cơm':''}</span></div><div><b>${r.p} g</b><span>đạm</span></div><div><b>${C.CUI[r.cui]}</b><span>ẩm thực</span></div></div>
   <div class="row"><button class="btn${fav?'':' g'}" data-fav aria-pressed="${fav}">${fav?'Đã lưu':'Lưu món'}</button><a class="btn g" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent('cách nấu '+r.name)}">Xem video</a><button class="btn g" data-eat="${r.id}">Tôi đã ăn</button></div>
-  <div class="two"><section><h2>Nguyên liệu</h2><div class="step"><button data-n="-1" aria-label="Bớt một phần">−</button><output>${n} ${r.yu}</output><button data-n="1" aria-label="Thêm một phần">+</button></div>
+  <div class="two"><section><h2>Nguyên liệu</h2><div class="step"><button data-n="-1" aria-label="Bớt một phần">−</button><output>${n} ${own?r.yu:'người'}</output><button data-n="1" aria-label="Thêm một phần">+</button></div>
   ${r.ing.map(g=>(g.t?`<h3>${g.t}</h3>`:'')+`<ul class="ing">${g.items.map(l=>{const z=C.czech(l);return`<li>${qty(C.scale(l,k))}${z?`<span class="cz" lang="cs">${z}</span>`:''}</li>`}).join('')}</ul>`).join('')}</section>
-  <section><h2>Cách làm</h2>${n!==r.y?`<p class="mut">Lượng nước, gia vị nhắc trong các bước là cho ${r.y} ${r.yu}.</p>`:''}<ol class="steps">${r.steps.map((s,i)=>`<li><label><input type="checkbox" data-n="${i+1}" aria-label="Xong bước ${i+1}"><span>${C.step(s)}</span></label></li>`).join('')}</ol>
-  <p class="tip"><b>Mẹo:</b> ${C.step(r.tip)}</p>${r.src.length?`<p class="src"><b>Đối chiếu với:</b> ${r.src.map(s=>`<a target="_blank" rel="noopener" href="${s[1]}">${s[0]}</a>`).join('; ')}</p>`:''}
+  <section><h2>Cách làm</h2>${n>r.y?`<p class="mut">Nấu nhiều hơn ${r.y} ${r.yu}: xào chia làm nhiều mẻ, hầm và nướng cần thêm thời gian.</p>`:''}<ol class="steps">${r.steps.map((s,i)=>`<li><label><input type="checkbox" data-n="${i+1}" aria-label="Xong bước ${i+1}"><span>${C.step(s,k)}</span></label></li>`).join('')}</ol>
+  <p class="tip"><b>Mẹo:</b> ${C.step(r.tip,k)}</p>${r.src.length?`<p class="src"><b>Đối chiếu với:</b> ${r.src.map(s=>`<a target="_blank" rel="noopener" href="${s[1]}">${s[0]}</a>`).join('; ')}</p>`:''}
   <details><summary>Nhiệt độ chín an toàn</summary><p>Đo ở giữa miếng thịt: gà 74°C, thịt xay 71°C, bò và heo nguyên miếng 63°C rồi để nghỉ 3 phút, cá 63°C. Đồ thừa hâm lại tới 74°C.</p><p class="mut">Theo foodsafety.gov và USDA (Mỹ).</p></details>
   ${r.cui!=='E'?`<div class="row"><button class="btn g" data-bad>${bad?'Cho gợi ý lại món này':'Đừng gợi ý món này'}</button></div>`:''}</section></div>`}
 
@@ -89,7 +90,7 @@ const buyKey=()=>keyOf(dateAt(sel))+'x'+buyDays;
 function buy(){const L=buyList(),dn=(get('buy',{})[buyKey()])||[],dt=dateAt(sel),left=7-sel;
   return`<h1>Đi chợ</h1><p class="mut">Từ ${TH[dt.getDay()].toLowerCase()} ${dt.getDate()}/${dt.getMonth()+1}, theo thực đơn gợi ý.</p>
   <div class="chips">${[1,2,3,7].filter(n=>n<=left||n===1).map(n=>`<button data-buy="${n}" aria-pressed="${n===buyDays}">${n} ngày</button>`).join('')}</div>
-  <div class="step"><button data-on="-1" aria-label="Bớt một phần">−</button><output>${opt().n} phần</output><button data-on="1" aria-label="Thêm một phần">+</button></div>
+  <div class="step"><button data-on="-1" aria-label="Bớt một người">−</button><output>${opt().n} người</output><button data-on="1" aria-label="Thêm một người">+</button></div>
   ${Object.entries(CAT).map(([c,t])=>L[c].length?`<h2>${t}</h2><ul class="buy">${L[c].map(x=>`<li><label><input type="checkbox" data-got="${x.text.replace(/"/g,'')}"${dn.includes(x.text)?' checked':''}><span><b>${x.text}</b>${x.cz?`<span class="cz" lang="cs">${x.cz}</span>`:''}</span></label></li>`).join('')}</ul>`:'').join('')}
   <div class="row"><button class="btn" data-share="buy">Gửi danh sách</button></div>`}
 
@@ -123,8 +124,8 @@ function need(){const b=get('body',{});if(!b.w)return'';const r=K.need(b);
   return`<p style="margin-top:14px">Cơ thể tiêu hao khoảng <b>${kc(r.tdee)} kcal/ngày</b>. ${r.low&&b.cut>0?`Cân nặng của bạn đang ở phần thấp của mức bình thường (BMI ${String(r.bmi).replace('.',',')}), trang không tính mức giảm cân. Nên hỏi bác sĩ hoặc chuyên gia dinh dưỡng.`:`Nên ăn khoảng <b>${kc(r.kcal)} kcal/ngày</b>.`}</p><button class="btn v" data-use="${r.kcal}">Dùng ${kc(r.kcal)} kcal</button><p class="mut" style="margin-top:8px">Theo công thức Mifflin-St Jeor. Số đo chỉ lưu trên điện thoại này.</p>`}
 
 async function share(kind){let t;
-  if(kind==='menu'){const{days,i0}=menus(),d=days[i0+sel],x=dateAt(sel);t=`${TH[x.getDay()]} ${x.getDate()}/${x.getMonth()+1}\nTrưa: ${d.trua.name}\nTối: ${d.man.name}, ${d.canh.name}, ${d.rau.name}`}
-  else{const L=buyList();t='Đi chợ ('+opt().n+' phần)\n'+Object.entries(CAT).filter(([c])=>L[c].length).map(([c,n])=>'\n'+n+'\n'+L[c].map(x=>'- '+x.text+(x.cz?' ('+x.cz+')':'')).join('\n')).join('\n')}
+  if(kind==='menu'){const{days,i0}=menus(),d=days[i0+sel],x=dateAt(sel);t=`${TH[x.getDay()]} ${x.getDate()}/${x.getMonth()+1} · ${opt().n} người\nTrưa: ${d.trua.name}\nTối: ${d.man.name}, ${d.canh.name}, ${d.rau.name}`}
+  else{const L=buyList();t='Đi chợ ('+opt().n+' người)\n'+Object.entries(CAT).filter(([c])=>L[c].length).map(([c,n])=>'\n'+n+'\n'+L[c].map(x=>'- '+x.text+(x.cz?' ('+x.cz+')':'')).join('\n')).join('\n')}
   if(navigator.share)try{await navigator.share({text:t});return}catch(e){if(e.name==='AbortError')return}
   try{await navigator.clipboard.writeText(t);toast('Đã chép, dán vào tin nhắn là gửi được')}catch(e){toast('Máy không cho chép tự động')}}
 
@@ -147,7 +148,7 @@ $.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;c
   if('back'in d)return moved?history.back():location.hash='#/kho';
   if('more'in d){shown+=48;document.getElementById('res').innerHTML=results();return}
   if(d.f){shown=48;if(d.f==='fav')filt.fav=!filt.fav;else filt[d.f]=filt[d.f]===d.v?'':d.v;return render(true)}
-  if(d.n){ser=Math.min(24,Math.max(1,(ser||(r.y!==4||r.yu!=='phần'?r.y:opt().n))+ +d.n));const done=[...$.querySelectorAll('.steps input')].map(x=>x.checked);render(true);$.querySelectorAll('.steps input').forEach((x,i)=>x.checked=done[i]);return}
+  if(d.n){ser=Math.min(24,Math.max(1,(ser||(r.yu!=='phần'?r.y:opt().n))+ +d.n));const done=[...$.querySelectorAll('.steps input')].map(x=>x.checked);render(true);$.querySelectorAll('.steps input').forEach((x,i)=>x.checked=done[i]);return}
   if(d.on){const o=opt();o.n=Math.min(20,Math.max(1,o.n+ +d.on));set('opt',o);return render(true)}
   if(d.buy){buyDays=+d.buy;return render(true)}
   if('clear'in d){set('bad',[]);render(true);return toast('Đã cho gợi ý lại tất cả')}

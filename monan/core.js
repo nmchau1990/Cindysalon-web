@@ -56,8 +56,11 @@ function scale(line,k){
   const c=n.search(/, \d/);return head+(c<0?n+' · '+gr(q*t[1])+' g':n.slice(0,c)+' ('+gr(q*t[1])+' g)'+more(n.slice(c)));
 }
 // thìa nhắc trong các bước → gram (nước thì ml)
-const step=s=>s.replace(/(\d+(?:,\d+)?(?:–\d+)?|nửa|một|½) (?:(?:thìa canh)|(thìa cà phê)) (?=(đầy )?([^,.;:()]+))/g,(m,a,tp,d,n)=>{
-  const g=dens(n)/(tp?3:1);if(!g)return m;
+// k = tỷ lệ số người; "10 g mỗi lít" và lượng nhân cho từng cái thì giữ nguyên
+const amt=(x,k,u)=>k===1?x:u==='ml'&&num(x)*k>=10?String(Math.round(num(x)*k/5)*5):gr(num(x)*k);
+const step=(s,k=1)=>s.replace(/(?<![\d(,–]|mỗi (?:miếng|cái|viên) )(\d+(?:,\d+)?)(?:–(\d+))? (g|ml|lít)(?= (?!(?:muối )?mỗi lít)|[,.;)])/g,(m,a,b,u)=>u==='lít'?k===1?m:nice(num(a)*k,u)+' lít':amt(a,k,u)+(b?'–'+amt(b,k,u):'')+' '+u)
+  .replace(/(\d+(?:,\d+)?(?:–\d+)?|nửa|một|½) (?:thìa canh|(thìa cà phê)) (?=((?:đầy )?[^,.;:()]+))/g,(m,a,tp,n)=>{
+  const g=dens(n)/(tp?3:1)*(/^(đầy )?(nhân|mứt|sốt)/.test(n)?1:k);if(!g)return m;
   const v=(/nửa|½/.test(a)?['0,5']:a==='một'?['1']:a.split('–')).map(x=>gr(num(x)*g)).join('–');
   return v+(/^nước( |$)(?!mắm|cốt|hàng|me|dưa)/.test(n)?' ml ':' g ')}).replace(/ g đầy /g,' g ');
 // ----- thực đơn hằng ngày -----

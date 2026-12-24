@@ -16,3 +16,5 @@ Bản chạy nằm ở `/monan`, không cần build.
 - Dữ liệu vẫn ghi `tc`/`tp`; trang tự hiện gram trước, thìa sau (bảng `DENS`, `UNIT` trong `core.js`; `step()` đổi thìa trong các bước). `test.js` báo lỗi nếu còn gia vị không ra gram hoặc ghi "chút muối", "1 thìa canh…".
 - `gam.py` thêm số lượng cho dòng chưa ghi lượng; `tao.py` tự gọi, món soạn tay đã chạy một lần.
 - Dòng `@ tên nguồn | https://…` = nguồn đã đối chiếu, hiện ở cuối món. Chỉ ghi khi đã mở nguồn thật. Quy tắc chủ tiệm: món nước nào lấy nguồn của nước đó; phở theo kiểu Bắc.
+- Số người ăn chọn ở trang Hôm nay (`opt.n`, nhớ trên máy), dùng chung cho công thức, các bước và đồ cần mua. Bánh, món đếm miếng vẫn tính theo miếng.
+- Mỗi lần sửa: tăng cả `?v=` trong index.html lẫn `V` trong app.js, nếu quên `V` thì máy khách vẫn đọc công thức cũ.
