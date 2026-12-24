@@ -94,6 +94,7 @@ footer{margin-top:28px;border-top:1px solid var(--line);padding-top:14px}
 <header>
 <h1>Kèo hôm nay</h1>
 <p class="mut" id="upd">Đang tải…</p>
+<p class="mut"><b>Đủ kèo mới khoảng 9:00 mỗi sáng</b>, tỷ số cập nhật tới gần nửa đêm</p>
 <p class="mut"><b>Không có kèo chắc thắng, 18+</b></p>
 <div id="ban"></div>
 </header>
@@ -286,7 +287,7 @@ setInterval(()=>{if(document.hidden||!D)return;fetch('data.json?t='+Date.now(),{
 fetch('data.json?t='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
  D=d;const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Prague',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
  $('upd').textContent=`Ngày ${vd(d.date)} · Cập nhật ${d.updated} (giờ Praha)`;
- let b='';const pv=d.status==='ok'&&prg().m<570&&Date.parse(today)-Date.parse(d.date)===864e5;if(pv)b+=`<div class="box">Kèo hôm nay có vào khoảng 9:00. Dưới đây là kèo hôm qua.</div>`;else if(d.status!=='ok'||d.date!==today)b+=`<div class="box"><b>Chưa cập nhật.</b> Đang hiện kèo ngày ${vd(d.date)}. ${esc(d.message||'')}</div>`;
+ let b='';const pv=d.status==='ok'&&prg().m<570&&Date.parse(today)-Date.parse(d.date)===864e5;if(pv)b+=`<div class="box">Kèo hôm nay chưa có, đủ vào khoảng 9:00. Dưới đây là kèo hôm qua.</div>`;else if(d.status!=='ok'||d.date!==today)b+=`<div class="box"><b>Chưa cập nhật.</b> Đang hiện kèo ngày ${vd(d.date)}. ${esc(d.message||'')}</div>`;
  if(d.note)b+=`<div class="box">${esc(d.note)}</div>`;$('ban').innerHTML=b;
  const r={A:0,B:1,C:2,D:3};d.picks.sort((x,y)=>r[x.grade]-r[y.grade]||prob(y)-prob(x));
  $('picks').innerHTML=d.picks.length?d.picks.map(pickHTML).join('')+'<p class="mut">Tick các kèo để tự ghép vé.</p>':'<div class="card pad">Hôm nay không có kèo nào đạt chuẩn.</div>';
