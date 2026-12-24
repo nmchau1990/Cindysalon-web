@@ -1,6 +1,11 @@
 {
+ "date": "2026-12-24",
+ "updated": "15:29 24.12.2026",
+ "status": "ok",
+ "message": "Hôm nay không có trận nào so được giá.",
+ "compared": [],
+ "used": 0,
+ "left": 500,
  "picks": [],
- "history": [],
- "status": "nokey",
- "message": "Đang chờ mã The Odds API để có giá so sánh."
+ "history": []
 }
