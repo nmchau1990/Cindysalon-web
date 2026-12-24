@@ -101,11 +101,10 @@
     "cz": "Každý z týmů dá gól v zápasu → Ano"
    },
    "live": {
-    "score": "1-1",
-    "min": "phút 45+6",
-    "at": "14:54",
-    "state": "live",
-    "now": "good"
+    "score": "3-1",
+    "at": "15:59",
+    "state": "end",
+    "result": "win"
    }
   },
   {
@@ -347,11 +346,10 @@
     "cz": "Výsledek zápasu → Kocaelispor"
    },
    "live": {
-    "score": "1-4",
-    "min": "phút 84",
-    "at": "14:42",
-    "state": "live",
-    "now": "good"
+    "score": "2-4",
+    "at": "15:59",
+    "state": "end",
+    "result": "win"
    }
   }
  ],
