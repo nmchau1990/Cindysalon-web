@@ -207,6 +207,13 @@
    "bet": {
     "u": "https://www.ifortuna.cz/sazeni/fotbal/maroko-1/1-maroko/raja-casablanca-wydad-casablanca?tab=offer",
     "cz": "Počet gólů v zápasu → Méně než 2.5"
+   },
+   "live": {
+    "score": "1-2",
+    "min": "phút 37",
+    "at": "19:46",
+    "state": "live",
+    "now": "bad"
    }
   },
   {
@@ -295,6 +302,13 @@
    "bet": {
     "u": "https://www.ifortuna.cz/sazeni/fotbal/egypt-3/1-egypt-1/ceramica-cleopatra-al-ahly-sc-egy?tab=offer",
     "cz": "Výsledek zápasu → AL Ahly SC (EGY)"
+   },
+   "live": {
+    "score": "2-0",
+    "min": "nghỉ giữa hiệp",
+    "at": "19:50",
+    "state": "live",
+    "now": "bad"
    }
   },
   {
