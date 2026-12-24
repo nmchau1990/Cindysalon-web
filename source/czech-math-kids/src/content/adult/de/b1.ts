@@ -358,26 +358,26 @@ const passiv = adultLesson({
   mistakes: ['„Der Salon ist jeden Tag geputzt“ (trạng thái) ≠ „wird geputzt“ (hành động).', '„ist geliefert geworden“ → đúng: „ist geliefert worden“.', '„Die Rechnung muss werden bezahlt“ → đúng: „muss bezahlt werden“.'],
 }, `
 # words
-werden | được / trở thành
-herstellen | sản xuất | 🏭
-bauen | xây | 🏗️
-gründen (Kloster) | thành lập (tổ chức)
-reparieren | sửa chữa | 🔧
-liefern | giao hàng | 📦
-verschicken | gửi đi
-erlauben | cho phép
-verbieten | cấm | 🚫
-übersetzen | dịch
-anbauen | trồng trọt | 🌱
-stehlen | ăn trộm
-beschädigen | làm hư hại
-informieren | thông báo
-die Bestellung | đơn đặt hàng
-das Gebäude | tòa nhà
-die Vorschrift | quy định
-renovieren | sửa sang
-besichtigen | tham quan
-das Denkmal | di tích | 🏛️
+werden | được / trở thành |  | er wird · ist geworden (bị động: ist … worden)
+herstellen | sản xuất | 🏭 | er stellt her · hat hergestellt · động từ tách
+bauen | xây | 🏗️ | er baut · hat gebaut
+gründen (Kloster) | thành lập (tổ chức) |  | er gründet · hat gegründet
+reparieren | sửa chữa | 🔧 | er repariert · hat repariert
+liefern | giao hàng | 📦 | er liefert · hat geliefert
+verschicken | gửi đi |  | er verschickt · hat verschickt
+erlauben | cho phép |  | er erlaubt · hat erlaubt · jemandem etwas erlauben
+verbieten | cấm | 🚫 | er verbietet · hat verboten
+übersetzen | dịch |  | er übersetzt · hat übersetzt (không tách)
+anbauen | trồng trọt | 🌱 | er baut an · hat angebaut · động từ tách
+stehlen | ăn trộm |  | er stiehlt · hat gestohlen
+beschädigen | làm hư hại |  | er beschädigt · hat beschädigt
+informieren | thông báo |  | er informiert · hat informiert · über + Akkusativ
+die Bestellung | đơn đặt hàng |  | die Bestellungen
+das Gebäude | tòa nhà |  | die Gebäude
+die Vorschrift | quy định |  | die Vorschriften
+renovieren | sửa sang |  | er renoviert · hat renoviert
+besichtigen | tham quan |  | er besichtigt · hat besichtigt
+das Denkmal | di tích | 🏛️ | die Denkmäler
 
 # easy
 Der Salon ___ jeden Tag geputzt. | Tiệm được dọn mỗi ngày. | wird | ist; werden | Präsens Passiv: wird + Partizip.
