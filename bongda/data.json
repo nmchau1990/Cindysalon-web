@@ -485,10 +485,9 @@
    ],
    "live": {
     "score": "5-2",
-    "min": "phút 70",
-    "at": "14:46",
-    "state": "live",
-    "now": "good"
+    "at": "15:54",
+    "state": "end",
+    "result": "win"
    }
   },
   {
