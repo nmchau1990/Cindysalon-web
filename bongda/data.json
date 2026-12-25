@@ -253,6 +253,13 @@
     "side": "away",
     "line": -1.5,
     "ot": true
+   },
+   "live": {
+    "score": "28-35",
+    "min": "hiệp 2",
+    "at": "18:54",
+    "state": "live",
+    "now": "good"
    }
   },
   {
