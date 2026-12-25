@@ -63,6 +63,13 @@
     "t": "over",
     "line": 220.5,
     "ot": true
+   },
+   "live": {
+    "score": "60-41",
+    "min": "nghỉ giữa hiệp",
+    "at": "21:54",
+    "state": "live",
+    "now": "even"
    }
   },
   {
@@ -321,11 +328,11 @@
     "ot": true
    },
    "live": {
-    "score": "7-10",
-    "min": "nghỉ giữa hiệp",
-    "at": "21:01",
+    "score": "21-13",
+    "min": "đang đá",
+    "at": "21:54",
     "state": "live",
-    "now": "bad"
+    "now": "good"
    }
   },
   {
@@ -449,6 +456,13 @@
     "t": "over",
     "line": 224.5,
     "ot": true
+   },
+   "live": {
+    "score": "60-41",
+    "min": "nghỉ giữa hiệp",
+    "at": "21:54",
+    "state": "live",
+    "now": "even"
    }
   },
   {
@@ -564,11 +578,11 @@
     "ot": true
    },
    "live": {
-    "score": "7-10",
-    "min": "nghỉ giữa hiệp",
-    "at": "21:01",
+    "score": "21-13",
+    "min": "đang đá",
+    "at": "21:54",
     "state": "live",
-    "now": "bad"
+    "now": "good"
    }
   }
  ],
