@@ -255,11 +255,10 @@
     "ot": true
    },
    "live": {
-    "score": "28-35",
-    "min": "hiệp 2",
-    "at": "18:54",
-    "state": "live",
-    "now": "good"
+    "score": "91-93",
+    "at": "21:01",
+    "state": "end",
+    "result": "win"
    }
   },
   {
@@ -320,6 +319,13 @@
     "t": "win",
     "side": "home",
     "ot": true
+   },
+   "live": {
+    "score": "7-10",
+    "min": "nghỉ giữa hiệp",
+    "at": "21:01",
+    "state": "live",
+    "now": "bad"
    }
   },
   {
@@ -556,6 +562,13 @@
     "side": "home",
     "line": -3.5,
     "ot": true
+   },
+   "live": {
+    "score": "7-10",
+    "min": "nghỉ giữa hiệp",
+    "at": "21:01",
+    "state": "live",
+    "now": "bad"
    }
   }
  ],
