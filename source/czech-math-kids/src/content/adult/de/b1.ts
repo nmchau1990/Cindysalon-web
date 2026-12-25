@@ -471,26 +471,26 @@ const brief = adultLesson({
   mistakes: ['„Sehr geehrte Herr Huber“ → đúng: „Sehr geehrter Herr Huber“.', '„Mit freundlichen Grüßen,“ – không đặt dấu phẩy sau.', '„Hallo Herr Direktor“ trong thư cơ quan → dùng „Sehr geehrter …“.'],
 }, `
 # words
-sich beschweren | khiếu nại
-die Beschwerde | lời khiếu nại
-die Rückerstattung | sự hoàn tiền | 💶
-die Rechnung (Firma) | hóa đơn (công ty) | 🧾
-der Anhang | file đính kèm | 📎
-bestätigen | xác nhận
-die Anfrage | yêu cầu / câu hỏi
-sich entschuldigen | xin lỗi
-die Unannehmlichkeit | sự phiền toái
+sich beschweren | khiếu nại | | er beschwert sich · hat sich beschwert · sich bei jemandem über + Akkusativ beschweren
+die Beschwerde | lời khiếu nại | | die Beschwerden
+die Rückerstattung | sự hoàn tiền | 💶 | die Rückerstattungen
+die Rechnung (Firma) | hóa đơn (công ty) | 🧾 | die Rechnungen
+der Anhang | file đính kèm | 📎 | die Anhänge · im Anhang = trong file đính kèm
+bestätigen | xác nhận | | er bestätigt · hat bestätigt
+die Anfrage | yêu cầu / câu hỏi | | die Anfragen
+sich entschuldigen | xin lỗi | | er entschuldigt sich · hat sich entschuldigt · sich bei jemandem für + Akkusativ entschuldigen
+die Unannehmlichkeit | sự phiền toái | | die Unannehmlichkeiten
 dankbar | biết ơn
-antworten (Brief) | hồi âm
+antworten (Brief) | hồi âm | | er antwortet · hat geantwortet · jemandem / auf + Akkusativ antworten
 verfügbar | còn trống / có sẵn
 leider (Brief) | rất tiếc (trong thư)
-Grüße | lời chào cuối thư
+Grüße | lời chào cuối thư | | chỉ số nhiều (số ít: der Gruß) · Mit freundlichen Grüßen
 zufrieden | hài lòng | 😊
 enttäuscht | thất vọng | 😞
-der Gutschein | phiếu quà tặng | 🎁
-das Personal | nhân viên
-die Rückmeldung | phản hồi
-das Angebot | đề nghị / báo giá
+der Gutschein | phiếu quà tặng | 🎁 | die Gutscheine
+das Personal | nhân viên | | không có số nhiều
+die Rückmeldung | phản hồi | | die Rückmeldungen
+das Angebot | đề nghị / báo giá | | die Angebote
 
 # easy
 Sehr geehrte ___ und Herren, | Kính gửi quý ông bà, | Damen | Frauen; Dame | Sehr geehrte Damen und Herren.
