@@ -273,22 +273,22 @@ příští rok | năm sau
 za hodinu | sau một tiếng nữa
 v létě | vào mùa hè | ☀️
 v zimě | vào mùa đông | ❄️
-plán | kế hoạch
-zavolat | gọi điện | 📞
-napsat | viết (xong)
-koupit | mua (xong)
-udělat | làm (xong)
-přijít | đến (đi bộ)
-přijet | đến (bằng xe)
-půjdu | tôi sẽ đi (bộ)
-pojedu | tôi sẽ đi (xe)
-poletím | tôi sẽ bay | ✈️
-začít | bắt đầu
-skončit | kết thúc
-odjet | rời đi
-vrátit se | trở về
-objednat se | đặt hẹn
-prodloužit | gia hạn
+plán | kế hoạch |  | m. · cách 2 plánu · plány
+zavolat | gọi điện | 📞 | dok. · zavolám · nedok. volat
+napsat | viết (xong) |  | dok. · napíšu · nedok. psát
+koupit | mua (xong) |  | dok. · koupím · nedok. kupovat
+udělat | làm (xong) |  | dok. · udělám · nedok. dělat
+přijít | đến (đi bộ) |  | dok. · přijdu · quá khứ přišel · nedok. přicházet
+přijet | đến (bằng xe) |  | dok. · přijedu · quá khứ přijel · nedok. přijíždět
+půjdu | tôi sẽ đi (bộ) |  | tương lai của jít · půjdeš, půjde, půjdeme
+pojedu | tôi sẽ đi (xe) |  | tương lai của jet · pojedeš, pojede, pojedeme
+poletím | tôi sẽ bay | ✈️ | tương lai của letět · poletíš, poletí, poletíme
+začít | bắt đầu |  | dok. · začnu · quá khứ začal · nedok. začínat
+skončit | kết thúc |  | dok. · skončím · nedok. končit
+odjet | rời đi |  | dok. · odjedu · quá khứ odjel · nedok. odjíždět
+vrátit se | trở về |  | dok. · vrátím se · nedok. vracet se
+objednat se | đặt hẹn |  | dok. · objednám se · nedok. objednávat se
+prodloužit | gia hạn |  | dok. · prodloužím · nedok. prodlužovat
 # easy
 Zítra ___ doma. (já, být) | Mai tôi ___ ở nhà. | budu | jsem; byl | Tương lai: budu.
 Ty ___ pracovat v sobotu? | Bạn ___ làm thứ Bảy không? | budeš | budu; bude | ty budeš.
