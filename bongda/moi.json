@@ -1,11 +1,176 @@
 {
- "date": "2026-12-24",
- "updated": "15:29 24.12.2026",
+ "date": "2026-12-25",
+ "updated": "05:29 25.12.2026",
  "status": "ok",
- "message": "Hôm nay không có trận nào so được giá.",
- "compared": [],
- "used": 0,
- "left": 500,
- "picks": [],
+ "message": "",
+ "compared": [
+  "NBA 5 trận",
+  "NFL 3 trận",
+  "NBL 1 trận"
+ ],
+ "used": 9,
+ "left": 473,
+ "picks": [
+  {
+   "id": "n-golden-state-warriors-denver-nuggets-h2",
+   "time": "04:30 (mai)",
+   "sport": "Bóng rổ",
+   "league": "NBA",
+   "match": "Golden State Warriors – Denver Nuggets",
+   "selection": "Denver Nuggets thắng (gồm hiệp phụ)",
+   "market": [
+    1.53,
+    2.5
+   ],
+   "fair": 0.6445,
+   "value": -0.0139,
+   "min": 1.56,
+   "ref": 1.52,
+   "src": "Pinnacle",
+   "grade": "K",
+   "bet": {
+    "u": "https://www.ifortuna.cz/sazeni/basketbal/usa-1/nba/golden-state-warriors-denver-nuggets?tab=offer",
+    "cz": "Vítěz zápasu (včetně prodloužení) → Denver Nuggets"
+   },
+   "feed": {
+    "src": "espn",
+    "path": "basketball/nba",
+    "id": "401909101"
+   },
+   "rule": {
+    "t": "win",
+    "side": "away",
+    "ot": true
+   }
+  },
+  {
+   "id": "n-los-lakers-philadelphia-76ers-h2",
+   "time": "23:00",
+   "sport": "Bóng rổ",
+   "league": "NBA",
+   "match": "LA Lakers – Philadelphia 76ers",
+   "selection": "Philadelphia 76ers thắng (gồm hiệp phụ)",
+   "market": [
+    1.9,
+    1.91
+   ],
+   "fair": 0.5174,
+   "value": -0.0169,
+   "min": 1.94,
+   "ref": 1.88,
+   "src": "Pinnacle",
+   "grade": "K",
+   "bet": {
+    "u": "https://www.ifortuna.cz/sazeni/basketbal/usa-1/nba/la-lakers-philadelphia-76ers?tab=offer",
+    "cz": "Vítěz zápasu (včetně prodloužení) → Philadelphia 76ers"
+   },
+   "feed": {
+    "src": "espn",
+    "path": "basketball/nba",
+    "id": "401909099"
+   },
+   "rule": {
+    "t": "win",
+    "side": "away",
+    "ot": true
+   }
+  },
+  {
+   "id": "n-new-york-knicks-san-antonio-spurs-to",
+   "time": "18:00",
+   "sport": "Bóng rổ",
+   "league": "NBA",
+   "match": "New York Knicks – San Antonio Spurs",
+   "selection": "Tài 213.5 điểm (gồm hiệp phụ)",
+   "market": [
+    1.88,
+    1.93
+   ],
+   "fair": 0.5189,
+   "value": -0.0245,
+   "min": 1.93,
+   "ref": 1.87,
+   "src": "Pinnacle",
+   "grade": "K",
+   "bet": {
+    "u": "https://www.ifortuna.cz/sazeni/basketbal/usa-1/nba/new-york-knicks-san-antonio-spurs?tab=offer",
+    "cz": "Počet bodů (včetně prodloužení) → Více než 213.5"
+   },
+   "feed": {
+    "src": "espn",
+    "path": "basketball/nba",
+    "id": "401909097"
+   },
+   "rule": {
+    "t": "over",
+    "line": 213.5,
+    "ot": true
+   }
+  },
+  {
+   "id": "n-minnesota-timberwolves-oklahoma-city-thunder-h2",
+   "time": "02:00 (mai)",
+   "sport": "Bóng rổ",
+   "league": "NBA",
+   "match": "Minnesota Timberwolves – Oklahoma City Thunder",
+   "selection": "Minnesota Timberwolves thắng (gồm hiệp phụ)",
+   "market": [
+    1.5,
+    2.6
+   ],
+   "fair": 0.6488,
+   "value": -0.0268,
+   "min": 1.55,
+   "ref": 1.51,
+   "src": "Pinnacle",
+   "grade": "K",
+   "bet": {
+    "u": "https://www.ifortuna.cz/sazeni/basketbal/usa-1/nba/minnesota-timberwolves-oklahoma-city-thunder?tab=offer",
+    "cz": "Vítěz zápasu (včetně prodloužení) → Minnesota Timberwolves"
+   },
+   "feed": {
+    "src": "espn",
+    "path": "basketball/nba",
+    "id": "401909100"
+   },
+   "rule": {
+    "t": "win",
+    "side": "home",
+    "ot": true
+   }
+  },
+  {
+   "id": "n-chicago-green-bay-h2",
+   "time": "19:00",
+   "sport": "Bóng bầu dục Mỹ",
+   "league": "NFL",
+   "match": "Chicago – Green Bay",
+   "selection": "Chicago thắng (gồm hiệp phụ)",
+   "market": [
+    1.53,
+    2.45
+   ],
+   "fair": 0.6358,
+   "value": -0.0272,
+   "min": 1.58,
+   "ref": 1.54,
+   "src": "Pinnacle",
+   "grade": "K",
+   "bet": {
+    "u": "https://www.ifortuna.cz/sazeni/americky-fotbal/usa-2/nfl/chicago-green-bay?tab=offer",
+    "cz": "Vítěz zápasu včetně prodloužení → Chicago"
+   },
+   "feed": {
+    "src": "espn",
+    "path": "football/nfl",
+    "id": "401873141"
+   },
+   "rule": {
+    "t": "win",
+    "side": "home",
+    "ot": true
+   }
+  }
+ ],
  "history": []
 }
