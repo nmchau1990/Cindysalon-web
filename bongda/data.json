@@ -65,11 +65,10 @@
     "ot": true
    },
    "live": {
-    "score": "113-74",
-    "min": "hiệp 4",
-    "at": "22:48",
-    "state": "live",
-    "now": "even"
+    "score": "131-85",
+    "at": "23:59",
+    "state": "end",
+    "result": "loss"
    }
   },
   {
@@ -457,11 +456,10 @@
     "ot": true
    },
    "live": {
-    "score": "113-74",
-    "min": "hiệp 4",
-    "at": "22:48",
-    "state": "live",
-    "now": "even"
+    "score": "131-85",
+    "at": "23:59",
+    "state": "end",
+    "result": "loss"
    }
   },
   {
