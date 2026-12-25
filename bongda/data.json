@@ -1,391 +1,575 @@
 {
- "date": "2026-12-24",
- "updated": "08:48 24.12.2026",
+ "date": "2026-12-25",
+ "updated": "08:52 25.12.2026",
  "status": "ok",
  "message": "",
  "note": "",
  "picks": [
   {
-   "id": "ittihad-zed-t15",
-   "time": "16:00",
-   "sport": "Bóng đá",
-   "league": "VĐQG Ai Cập",
-   "match": "Al Ittihad Alexandria – ZED FC",
-   "selection": "Tài 1.5 bàn",
-   "grade": "B",
-   "reason": "7 trong 10 trận gần nhất của hai đội có từ 2 bàn; chỉ cần 2 bàn là trúng.",
-   "out": "Al Ittihad: Mahmoud Dunga nghỉ dài hạn, Mohamed Mostafa Mido chưa chắc đá (chấn thương). ZED: Wajdi Nabhan, Mohamed Ashraf, Ahmed Castelo có tên trong danh sách chấn thương.",
-   "checks": {
-    "h2h": "no",
-    "form": "ok",
-    "venue": "na",
-    "goals": "ok",
-    "squad": "na",
-    "motive": "na"
-   },
-   "h2h": "6 lần gặp có tỷ số: 2-1 (14.04.26), 1-1 (06.01.26), 0-1 (22.09.25), 0-0 (06.05.25), 0-1 (11.01.25), 0-0 (20.05.24). Chỉ 2 trong 6 trận có từ 2 bàn (33%).",
-   "form": "Al Ittihad 5 trận gần nhất: 2-0, 2-2, 1-1, 1-1, 1-0 (4 trận có từ 2 bàn). ZED: 5-2, 2-0, 1-1, 0-0, 1-0 (3 trận). Gộp lại 7/10, vừa đủ 70%. Không đủ số trận để tách sân nhà/khách.",
-   "goals": "Sau 11 vòng: Al Ittihad ghi 14, thủng 9 (trung bình 2,1 bàn mỗi trận). ZED ghi 16, thủng 12 (trung bình 2,5 bàn mỗi trận).",
-   "squad": "Nguồn chỉ nêu danh sách chấn thương, không ghi mức độ. Không có tin treo giò. Al Ittihad hạng 5 (19 điểm), ZED hạng 6 (18 điểm).",
-   "risk": "Hai đội gặp nhau thường rất ít bàn: 4 trong 6 lần gần nhất chỉ có 0-1 bàn.",
-   "sources": [
-    {
-     "n": "MightyTips",
-     "u": "https://www.mightytips.com/football-predictions/al-ittihad-alexandria-vs-zed-fc-prediction-24-12-2026/"
-    },
-    {
-     "n": "RatingBet",
-     "u": "https://ratingbet.com/predictions/al-ittihad-vs-zed-prediction-teams-form-analysis-possible-lineups-on-december-24-2026/"
-    },
-    {
-     "n": "Forebet (tỷ số ZED – Petrojet)",
-     "u": "https://www.forebet.com/en/football/matches/petrojet-suez-future-fc-2512816"
-    }
-   ],
-   "market": [
-    1.51,
-    2.4
-   ],
-   "bet": {
-    "u": "https://www.ifortuna.cz/sazeni/fotbal/egypt-3/1-egypt-1/al-ittihad-al-sakandary-zed-fc?tab=offer",
-    "cz": "Počet gólů v zápasu → Více než 1.5"
-   },
-   "live": {
-    "score": "2-0",
-    "at": "19:04",
-    "state": "end",
-    "result": "win"
-   }
-  },
-  {
-   "id": "nasr-khorfakkan-btts",
-   "time": "13:50",
-   "sport": "Bóng đá",
-   "league": "VĐQG UAE, vòng 12",
-   "match": "Al Nasr Dubai – Khorfakkan",
-   "selection": "Cả hai đội ghi bàn",
-   "grade": "B",
-   "reason": "Cả 5 trận gần nhất của Khorfakkan đều có bàn cho hai bên; hàng thủ Khorfakkan thủng nhiều.",
-   "out": "",
-   "checks": {
-    "h2h": "no",
-    "form": "ok",
-    "venue": "na",
-    "goals": "ok",
-    "squad": "na",
-    "motive": "na"
-   },
-   "h2h": "8 lần gặp gần nhất: 2-2, 0-0, 3-3, 3-1, 2-1, 1-0, 3-1, 1-0. Cả hai cùng ghi bàn 5/8 trận (63%, chưa tới 70%).",
-   "form": "Al Nasr 5 trận gần nhất: 0-1, 3-1, 0-1, 0-2, 1-2 (hai bên cùng ghi 2/5). Khorfakkan: 4-5, 2-2, 1-1, 1-3, 2-1 (5/5). Gộp lại 7/10, vừa đủ 70%. Không đủ số trận để tách sân nhà/khách.",
-   "goals": "Trong giải: Al Nasr ghi 13, thủng 12. Khorfakkan ghi 16, thủng 24, tức thủng hơn 2 bàn mỗi trận.",
-   "squad": "Không tìm được tin chấn thương hay treo giò của cả hai đội. Al Nasr 11 điểm, Khorfakkan 9 điểm, đều ở nửa dưới bảng.",
-   "risk": "Al Nasr thua 3 trận liền trong giải và không ghi bàn ở 2 trận giải gần nhất.",
-   "sources": [
-    {
-     "n": "FootballPredictions.ai",
-     "u": "https://footballpredictions.ai/football-predictions/al-nasr-vs-khorfakkan-predictions-tips-24-dec-2026/"
-    },
-    {
-     "n": "Emarat Al Youm",
-     "u": "https://www.emaratalyoum.com/sports/local/CD72TNTC6JKKVAYXTAZSUG2BXA/"
-    },
-    {
-     "n": "Scores24",
-     "u": "https://scores24.live/en/soccer/m-24-12-2026-al-nasr-dubai-csc-khor-fakkan-prediction"
-    },
-    {
-     "n": "RatingBet",
-     "u": "https://ratingbet.com/predictions/al-nasr-dubai-vs-khor-fakkan-prediction-teams-form-analysis-possible-lineups-on-december-24-2026/"
-    }
-   ],
-   "market": [
-    1.59,
-    2.22
-   ],
-   "bet": {
-    "u": "https://www.ifortuna.cz/sazeni/fotbal/sae-3/1-sae/al-nasr-dubai-khorfakkan?tab=offer",
-    "cz": "Každý z týmů dá gól v zápasu → Ano"
-   },
-   "live": {
-    "score": "3-1",
-    "at": "15:59",
-    "state": "end",
-    "result": "win"
-   }
-  },
-  {
-   "id": "eagles-texans-u405",
-   "time": "02:15 (mai)",
-   "sport": "Bóng bầu dục Mỹ",
-   "league": "NFL, tuần 16",
-   "match": "Philadelphia Eagles – Houston Texans",
-   "selection": "Xỉu 40.5 điểm (gồm hiệp phụ)",
-   "grade": "C",
-   "reason": "Số liệu phong độ không ủng hộ (mới 50% trận trúng); chọn vì hai hàng công đang yếu và Eagles mất tiền vệ chính.",
-   "out": "Eagles mất QB Jalen Hurts, LB Zack Baun, EDGE Jonathan Greenard (danh sách chấn thương dài hạn), WR Darius Cooper (gối); QB Joe Milton khó đá (cổ chân), RB Saquon Barkley chưa chắc (cổ). Texans mất TE Marlin Klein (chấn động não).",
-   "checks": {
-    "h2h": "na",
-    "form": "no",
-    "venue": "no",
-    "goals": "ok",
-    "squad": "na",
-    "motive": "na"
-   },
-   "h2h": "Thiếu dữ liệu.",
-   "form": "Texans 10 trận gần nhất có tổng điểm 26, 41, 23, 49, 29, 51, 66, 48, 65, 29: 4 trận dưới 40.5. Eagles 8 trận tìm được tỷ số: 42, 77, 35, 30, 37, 59, 39, 36: 5 trận. Gộp lại 9/18 (50%). Thiếu tỷ số 2 trận tháng 12 của Eagles.",
-   "goals": "Eagles chỉ ghi trung bình 15 điểm trong 3 trận có QB Tanner McKee. Texans 3 trận gần nhất ghi 10, 19, 10 điểm. Dimers dự tính 20-13.",
-   "squad": "Tin 21-23.12. Eagles thiếu cả người công lẫn người thủ nên ảnh hưởng hai chiều. Texans: LB To’oTo’o, DT Togiai, G Ingram chưa chắc. Eagles 4-10, Texans 5-9. Dự báo mưa nhỏ, có gió.",
-   "risk": "Hàng thủ Eagles thiếu nhiều người. Một, hai pha ghi điểm nhanh là vượt mức 40.5.",
-   "sources": [
-    {
-     "n": "Covers",
-     "u": "https://www.covers.com/nfl/texans-vs-eagles-prediction-picks-odds-dec-24-2026"
-    },
-    {
-     "n": "Predictem",
-     "u": "https://www.predictem.com/nfl/houston-texans-at-philadelphia-eagles-thursday-night-preview/"
-    },
-    {
-     "n": "ESPN lịch Texans",
-     "u": "https://www.espn.com/nfl/team/schedule/_/name/hou"
-    },
-    {
-     "n": "ESPN lịch Eagles",
-     "u": "https://africa.espn.com/nfl/team/schedule/_/name/PHI/philadelphia-eagles"
-    },
-    {
-     "n": "Dimers",
-     "u": "https://www.dimers.com/nfl/predictions/2026_16_phi_hou"
-    }
-   ],
+   "id": "celtics-heat-o2205",
+   "time": "20:30",
+   "sport": "Bóng rổ",
+   "league": "NBA",
+   "match": "Boston Celtics – Miami Heat",
+   "selection": "Tài 220.5 điểm (gồm hiệp phụ)",
    "market": [
     1.49,
-    2.44
+    2.65
    ],
    "bet": {
-    "u": "https://www.ifortuna.cz/sazeni/americky-fotbal/usa-2/nfl/philadelphia-houston?tab=offer",
-    "cz": "Počet bodů včetně prodloužení → Méně než 40.5"
+    "u": "https://www.ifortuna.cz/sazeni/basketbal/usa-1/nba/boston-celtics-miami-heat-1?tab=offer",
+    "cz": "Počet bodů (včetně prodloužení) → Více než 220.5"
+   },
+   "grade": "A",
+   "reason": "8 trong 10 trận gần nhất của hai đội có từ 221 điểm, và 4 trong 5 lần gặp nhau cũng vậy.",
+   "out": "Celtics mất Amari Williams (nhổ răng khôn). Heat không có ai vắng, Andrew Wiggins đau lưng nhưng vẫn đá.",
+   "checks": {
+    "h2h": "ok",
+    "form": "ok",
+    "venue": "no",
+    "goals": "ok",
+    "squad": "ok",
+    "motive": "na"
+   },
+   "h2h": "5 lần gặp gần nhất: Celtics thắng 147-129 (01.04.26), 98-96 (06.02.26), 119-114 (15.01.26), 129-116 (19.12.25), thua 103-124 (02.04.25). 4 trong 5 trận có từ 221 điểm (80%).",
+   "form": "Tổng điểm 5 trận gần nhất. Celtics: 211, 233, 273, 233, 237 (4 trận trên 220.5). Heat: 253, 250, 226, 223, 219 (4 trận). Gộp lại 8/10 (80%). Đúng sân: Celtics sân nhà 4/5, Heat sân khách 0/1, gộp 4/6 (67%), chưa tới 70%.",
+   "goals": "5 trận gần nhất: Celtics ghi 124,4, thủng 113 điểm. Heat ghi 116, thủng 118,2 điểm. Cả mùa Heat ghi nhiều nhất giải (118,8), nhưng sân khách ít hơn khoảng 9 điểm.",
+   "squad": "Tin 24.12. Jayson Tatum và Derrick White không có tên trong danh sách chấn thương. Celtics 22-8, Heat 20-10.",
+   "risk": "Heat ghi ít điểm hơn hẳn khi đá sân khách; trận đầu tháng 2 hai đội chỉ có 194 điểm.",
+   "sources": [
+    {
+     "n": "StatChasers",
+     "u": "https://statchasers.com/nba/boston-celtics-vs-miami-heat/2026-12-25/"
+    },
+    {
+     "n": "BangTheBook",
+     "u": "https://bangthebook.com/miami-heat-vs-boston-celtics-prediction-2026-12-25/"
+    },
+    {
+     "n": "TalkBasket (danh sách chấn thương)",
+     "u": "https://www.talkbasket.net/236239-nba-injury-report-curry-doncic-lebron-listed-on-christmas-day"
+    },
+    {
+     "n": "ESPN",
+     "u": "https://www.espn.com/nba/story/_/id/50849172/nba-christmas-day-games-picks-schedules-odds-stats"
+    }
+   ],
+   "feed": {
+    "src": "espn",
+    "path": "basketball/nba",
+    "id": "401909098"
+   },
+   "rule": {
+    "t": "over",
+    "line": 220.5,
+    "ot": true
    }
   },
   {
-   "id": "raja-wydad-u25",
-   "time": "19:00",
-   "sport": "Bóng đá",
-   "league": "VĐQG Maroc, vòng 11",
-   "match": "Raja Casablanca – Wydad Casablanca",
-   "selection": "Xỉu 2.5 bàn",
-   "grade": "C",
-   "reason": "Số liệu phong độ không ủng hộ (55% trận trúng); chọn vì derby này thường ít bàn.",
-   "out": "Raja mất hậu vệ Bouchaib Arrasi (treo giò sau thẻ đỏ) và Chams Eddine Knaidil (chấn thương). Wydad mất Nizar Al-Rashdan và Mouad Enzo (chấn thương).",
+   "id": "wolves-thunder-o2175",
+   "time": "02:00 (mai)",
+   "sport": "Bóng rổ",
+   "league": "NBA",
+   "match": "Minnesota Timberwolves – Oklahoma City Thunder",
+   "selection": "Tài 217.5 điểm (gồm hiệp phụ)",
+   "market": [
+    1.49,
+    2.65
+   ],
+   "bet": {
+    "u": "https://www.ifortuna.cz/sazeni/basketbal/usa-1/nba/minnesota-timberwolves-oklahoma-city-thunder?tab=offer",
+    "cz": "Počet bodů (včetně prodloužení) → Více než 217.5"
+   },
+   "grade": "B",
+   "reason": "Cả 5 lần gặp gần nhất và 7 trong 10 trận gần đây của hai đội đều có từ 218 điểm, nhưng hai bên thiếu nhiều người ghi điểm.",
+   "out": "Timberwolves mất Anthony Edwards (mổ gối), Terrence Shannon Jr. (cổ tay), Bones Hyland (cổ chân); DiVincenzo và Kuminga chưa chắc đá. Thunder mất Chet Holmgren (gối), Jalen Williams (mổ cổ chân), Ajay Mitchell (đứt dây chằng gối), Cason Wallace (mổ vai), Jaylin Williams (ốm).",
    "checks": {
-    "h2h": "na",
-    "form": "no",
-    "venue": "no",
+    "h2h": "ok",
+    "form": "ok",
+    "venue": "ok",
     "goals": "ok",
     "squad": "no",
     "motive": "na"
    },
-   "h2h": "12 lần gặp gần nhất: Raja thắng 3, hòa 5, Wydad thắng 4, tổng bàn 12-12, trung bình 2 bàn mỗi trận. Không tìm được tỷ số từng trận.",
-   "form": "Raja 6 trận tìm được: 1-3, 2-3, 2-0, 2-1, 0-2, 1-1 (3 trận dưới 2.5). Wydad 5 trận: 0-0, 3-1, 1-2, 1-0, 1-0 (3 trận). Gộp lại 6/11 (55%). Raja sân nhà 2/2 trận dưới 2.5, Wydad sân khách 1/3.",
-   "goals": "Raja sân nhà ghi 1,12, thủng 0,62 bàn mỗi trận. Wydad sân khách ghi 1,12, thủng 1,25.",
-   "squad": "Aymen Barkok (Raja) vừa hết hạn treo giò, chưa chắc đá. Raja đá cúp châu Phi ngày 20.12, Wydad nghỉ từ 13.12. Wydad 18 điểm sau 9 trận, Raja 12 điểm sau 8 trận.",
-   "risk": "Raja thủng 6 bàn trong 2 trận gần nhất và mất hậu vệ Arrasi.",
+   "h2h": "5 lần gặp gần nhất: Timberwolves thắng 113-106 (25.11.26), 123-111 (29.01.26), 112-107 (19.12.25); Thunder thắng 116-103 (15.03.26), 113-105 (26.11.25). Cả 5 trận có từ 218 điểm, nhưng 4 trận chỉ có 218-219 điểm.",
+   "form": "Tổng điểm 5 trận gần nhất. Thunder: 206, 244, 230, 230, 215 (3 trận trên 217.5). Timberwolves: 200, 232, 247, 239, 234 (4 trận). Gộp lại 7/10, vừa đủ 70%. Đúng sân: Timberwolves sân nhà 3/3, Thunder sân khách 2/3.",
+   "goals": "10 trận gần nhất: Timberwolves ghi 114,9, thủng 114 điểm. Thunder ghi 113,9, thủng 110,9 điểm.",
+   "squad": "Tin 24.12. Hai đội mất nhiều tay ghi điểm nên không đạt mục lực lượng. Alex Caruso (Thunder) đá lại. Shai Gilgeous-Alexander không có tên trong danh sách chấn thương.",
+   "risk": "Hai đội thiếu người ghi điểm và 4 trong 5 lần gặp trước chỉ vừa qua mức. Trận gần nhất của mỗi đội đều dưới 217.5.",
    "sources": [
     {
-     "n": "MediaPronos",
-     "u": "https://mediapronos.com/pronostic-raja-club-athletic-wydad-casablanca-compo-probable-24-12/"
+     "n": "StatChasers",
+     "u": "https://statchasers.com/nba/minnesota-timberwolves-vs-oklahoma-city-thunder/2026-12-25/"
     },
     {
-     "n": "Morocco World News",
-     "u": "https://www.moroccoworldnews.com/2026/12/352389/botola-pro-raja-lose-arrasi-for-casablanca-derby-against-wydad/"
+     "n": "ESPN trước trận",
+     "u": "https://www.espn.com/nba/preview?gameId=401909100"
+    },
+    {
+     "n": "TalkBasket (danh sách chấn thương)",
+     "u": "https://www.talkbasket.net/236239-nba-injury-report-curry-doncic-lebron-listed-on-christmas-day"
+    },
+    {
+     "n": "HoopsRumors",
+     "u": "https://hoopsrumors.com/2026/12/injury-notes-doncic-curry-nuggets-knicks-caruso-kuminga.html"
     }
    ],
-   "market": [
-    1.49,
-    2.34
-   ],
-   "bet": {
-    "u": "https://www.ifortuna.cz/sazeni/fotbal/maroko-1/1-maroko/raja-casablanca-wydad-casablanca?tab=offer",
-    "cz": "Počet gólů v zápasu → Méně než 2.5"
+   "feed": {
+    "src": "espn",
+    "path": "basketball/nba",
+    "id": "401909100"
    },
-   "live": {
-    "score": "3-2",
-    "at": "21:53",
-    "state": "end",
-    "result": "loss"
+   "rule": {
+    "t": "over",
+    "line": 217.5,
+    "ot": true
    }
   },
   {
-   "id": "zivinice-primorje",
-   "time": "18:00",
+   "id": "lakers-sixers-p55",
+   "time": "23:00",
    "sport": "Bóng rổ",
-   "league": "ABA League 2",
-   "match": "Basket Živinice – Primorje Herceg Novi",
-   "selection": "Primorje thắng (chỉ tính 40 phút, hòa là trượt)",
-   "grade": "C",
-   "reason": "Chưa đủ số liệu để ủng hộ chắc chắn; Primorje đã thắng Živinice 84-61 hồi tháng 11.",
-   "out": "",
-   "checks": {
-    "h2h": "na",
-    "form": "na",
-    "venue": "na",
-    "goals": "ok",
-    "squad": "na",
-    "motive": "na"
-   },
-   "h2h": "Thiếu dữ liệu. Chỉ có 1 trận: Primorje thắng 84-61 trên sân nhà (19.11.26).",
-   "form": "Mỗi đội chỉ tìm được 3 trận ABA 2. Primorje: 91-81, 98-101, 84-61 (thắng 2). Živinice: 80-99, 63-60, 61-84 (thắng 1). Chưa đủ 5 trận để đánh giá.",
-   "goals": "Qua 3 trận: Primorje ghi 91, thủng 81 điểm. Živinice ghi 68, thủng 81 điểm.",
-   "squad": "Không tìm được tin chấn thương hay treo giò của cả hai đội.",
-   "risk": "Ít số liệu, đá trên sân Živinice. Hết 40 phút mà hòa là trượt.",
-   "sources": [
-    {
-     "n": "ABA League 2",
-     "u": "https://druga.aba-liga.com/calendar/"
-    }
-   ],
+   "league": "NBA",
+   "match": "LA Lakers – Philadelphia 76ers",
+   "selection": "LA Lakers được chấp +5.5 (gồm hiệp phụ)",
    "market": [
-    1.55,
-    2.6,
-    13.0
+    1.5,
+    2.6
    ],
    "bet": {
-    "u": "https://www.ifortuna.cz/sazeni/basketbal/mezinarodni/aba-liga-2-x/kk-basket-zivinice-primorje-herceg-novi-1945-x?tab=offer",
-    "cz": "Výsledek zápasu → Primorje Herceg Novi 1945"
+    "u": "https://www.ifortuna.cz/sazeni/basketbal/usa-1/nba/la-lakers-philadelphia-76ers?tab=offer",
+    "cz": "Handicap v zápasu (včetně prodloužení) → LA Lakers (+5.5)"
    },
-   "live": {
-    "score": "71-71",
-    "at": "20:56",
-    "state": "end",
-    "result": "loss"
-   }
-  }
- ],
- "mid": [
-  {
-   "id": "ceramica-ahly",
-   "time": "19:00",
-   "sport": "Bóng đá",
-   "league": "VĐQG Ai Cập",
-   "match": "Ceramica Cleopatra – Al Ahly",
-   "selection": "Al Ahly thắng",
-   "grade": "M",
-   "reason": "Al Ahly thắng 9 trong 10 trận gần nhất và chưa từng thua Ceramica.",
-   "out": "Al Ahly thiếu Amr El Gazar, Youssef Belammari, Ahmed Khaled Kabaka (nguồn không ghi lý do). Ceramica mất Mohamed Reda Bobo (chấn thương mặt), Karim Nedved chưa chắc đá.",
+   "grade": "B",
+   "reason": "Lakers thắng 8 trong 10 trận gần nhất, 76ers thua 6 trong 7 trận; Lakers mất Doncic nhưng được chấp 5.5 điểm.",
+   "out": "Lakers mất Luka Doncic (đùi), người ghi điểm nhiều nhất giải. 76ers mất Joel Embiid (cổ chân), Ariel Hukporti (gân gót). LeBron James (lưng) và Adem Bona (gân kheo) nhiều khả năng vẫn đá.",
    "checks": {
     "h2h": "ok",
     "form": "ok",
     "venue": "na",
     "goals": "ok",
-    "squad": "na",
-    "motive": "ok"
+    "squad": "no",
+    "motive": "na"
    },
-   "h2h": "16 lần gặp: Al Ahly thắng 13, hòa 3. Gần nhất: 1-1 (07.04.26), Al Ahly thắng 1-0 (19.12.25), 2-1 (06.11.25), 1-0 (19.09.25), 1-0 (13.05.25), 5-2 (02.11.24).",
-   "form": "Al Ahly 10 trận gần nhất thắng 9, đang thắng 5 trận liền. Ceramica thắng 6, hòa 2, thua 2, hai trận giải gần nhất đều hòa (0-0, 1-1). Hai trận sân khách gần nhất Al Ahly thắng 2-1 và 2-0.",
-   "goals": "10 trận gần nhất: Al Ahly ghi 2,4, thủng 0,5 bàn mỗi trận. Ceramica ghi 1,7, thủng 1,1.",
-   "squad": "Al Ahly vừa đá cúp châu Phi ngày 20.12 (thắng Raja 3-1). Al Ahly 26 điểm, kém đội đầu bảng Pyramids 8 điểm và đá ít hơn 1 trận nên cần thắng. Ceramica hạng 4. Islam Issa (Ceramica) đã tập lại.",
-   "risk": "Al Ahly hay thắng sát nút Ceramica (3 lần chỉ 1-0), lần gặp gần nhất hòa.",
+   "h2h": "5 lần gặp gần nhất: Lakers thắng 119-115 (05.02.26), 112-108 (07.12.25), 116-106 (08.11.24), 101-94 (22.03.24), thua 104-118 (28.01.25). 4 trong 5 trận trúng cửa +5.5 (80%).",
+   "form": "Lakers 23-7, 5 trận gần nhất thắng 4: 110-132, 109-108, 114-106, 131-116, 121-118. 76ers 19-11, 5 trận gần nhất thắng 1: 97-124, 96-107, 111-108, 101-133, 100-118. Lakers sân nhà 10-4, 76ers sân khách 8-5.",
+   "goals": "5 trận gần nhất: Lakers ghi 117, thủng 116 điểm. 76ers ghi 101, thủng 118 điểm. Số của Lakers phần lớn là khi còn Doncic (trung bình 36 điểm mỗi trận).",
+   "squad": "Tin 24-25.12. Doncic đã bị loại khỏi trận này, tỷ lệ đã đổi theo (hai đội gần ngang nhau). 76ers thiếu Embiid.",
+   "risk": "Không có Doncic, hàng công Lakers yếu đi nhiều. Trận gần nhất Lakers thua đậm 110-132.",
    "sources": [
     {
-     "n": "Scores24",
-     "u": "https://scores24.live/en/soccer/m-24-12-2026-ceramica-cleopatra-ahly--prediction"
+     "n": "StatChasers",
+     "u": "https://statchasers.com/nba/los-angeles-lakers-vs-philadelphia-76ers/2026-12-25/"
     },
     {
-     "n": "MightyTips",
-     "u": "https://www.mightytips.com/football-predictions/ceramica-cleopatra-vs-al-ahly-prediction-24-12-2026/"
+     "n": "BangTheBook",
+     "u": "https://bangthebook.com/philadelphia-76ers-vs-los-angeles-lakers-prediction-2026-12-25/"
     },
     {
-     "n": "Forebet (bảng điểm)",
-     "u": "https://www.forebet.com/en/football/matches/petrojet-suez-future-fc-2512816"
+     "n": "HoopsRumors",
+     "u": "https://hoopsrumors.com/2026/12/injury-notes-doncic-curry-nuggets-knicks-caruso-kuminga.html"
+    },
+    {
+     "n": "TalkBasket (danh sách chấn thương)",
+     "u": "https://www.talkbasket.net/236239-nba-injury-report-curry-doncic-lebron-listed-on-christmas-day"
+    },
+    {
+     "n": "ESPN",
+     "u": "https://www.espn.com/nba/story/_/id/50849172/nba-christmas-day-games-picks-schedules-odds-stats"
     }
    ],
-   "market": [
-    1.74,
-    4.4,
-    3.5
-   ],
-   "bet": {
-    "u": "https://www.ifortuna.cz/sazeni/fotbal/egypt-3/1-egypt-1/ceramica-cleopatra-al-ahly-sc-egy?tab=offer",
-    "cz": "Výsledek zápasu → AL Ahly SC (EGY)"
+   "feed": {
+    "src": "espn",
+    "path": "basketball/nba",
+    "id": "401909099"
    },
-   "live": {
-    "score": "2-2",
-    "at": "21:53",
-    "state": "end",
-    "result": "loss"
+   "rule": {
+    "t": "hcap",
+    "side": "home",
+    "line": 5.5,
+    "ot": true
    }
   },
   {
-   "id": "keciorengucu-kocaelispor",
-   "time": "13:00",
-   "sport": "Bóng đá",
-   "league": "Cúp Thổ Nhĩ Kỳ",
-   "match": "Keçiörengücü – Kocaelispor",
-   "selection": "Kocaelispor thắng (90 phút)",
+   "id": "knicks-spurs-15",
+   "time": "18:00",
+   "sport": "Bóng rổ",
+   "league": "NBA",
+   "match": "New York Knicks – San Antonio Spurs",
+   "selection": "San Antonio Spurs chấp -1.5 (gồm hiệp phụ)",
+   "market": [
+    1.54,
+    2.5
+   ],
+   "bet": {
+    "u": "https://www.ifortuna.cz/sazeni/basketbal/usa-1/nba/new-york-knicks-san-antonio-spurs?tab=offer",
+    "cz": "Handicap v zápasu (včetně prodloužení) → San Antonio Spurs (-1.5)"
+   },
+   "grade": "B",
+   "reason": "Spurs 26 thắng 6 thua gặp Knicks chỉ thắng 3 trong 10 trận gần nhất; chỉ cần thắng cách 2 điểm.",
+   "out": "Spurs mất De’Aaron Fox và Keldon Johnson (gân kheo), Jayden Quaintance (đầu gối). Knicks mất Miles McBride (háng), Landry Shamet và Mohamed Diawara (bắp chân); Jordan Clarkson chưa chắc đá (gan bàn chân).",
+   "checks": {
+    "h2h": "no",
+    "form": "ok",
+    "venue": "ok",
+    "goals": "ok",
+    "squad": "no",
+    "motive": "na"
+   },
+   "h2h": "4 trận chung kết tháng 6.2026 có tỷ số: Knicks thắng 105-104, 107-106, 94-90; Spurs thắng 115-111. Spurs chỉ thắng 1 trong 4 trận (25%).",
+   "form": "Spurs 26 thắng 6 thua, 5 trận gần nhất thắng 4: 94-90, 118-103, 109-96, 107-111, 106-93. Knicks 10 trận gần nhất chỉ thắng 3 và đang thua 3 trận liền. Ba trận sân khách gần nhất của Spurs đều thắng cách từ 4 điểm. Knicks thua 4 trong 5 trận sân nhà gần nhất.",
+   "goals": "5 trận gần nhất: Spurs ghi 106,8, thủng 98,6 điểm. Knicks ghi 109,2, thủng 112,4 điểm. Ước tính Spurs hơn khoảng 5-6 điểm, chưa tính lợi thế sân nhà của Knicks.",
+   "squad": "Tin 24.12. Fox và Keldon Johnson đã vắng từ trận trước nên tỷ lệ đã tính. Wembanyama và Harper không có tên trong danh sách chấn thương. Jalen Brunson (Knicks) có nguồn ghi đau cổ tay, nhưng vẫn đá trận ngày 23.12.",
+   "risk": "Thiếu Fox và Keldon Johnson. Knicks thắng cả loạt chung kết tháng 6 trước chính Spurs.",
+   "sources": [
+    {
+     "n": "ESPN",
+     "u": "https://www.espn.com/nba/story/_/id/50849172/nba-christmas-day-games-picks-schedules-odds-stats"
+    },
+    {
+     "n": "TalkBasket (danh sách chấn thương)",
+     "u": "https://www.talkbasket.net/236239-nba-injury-report-curry-doncic-lebron-listed-on-christmas-day"
+    },
+    {
+     "n": "HoopsRumors",
+     "u": "https://hoopsrumors.com/2026/12/injury-notes-doncic-curry-nuggets-knicks-caruso-kuminga.html"
+    },
+    {
+     "n": "ESPN lịch Knicks",
+     "u": "https://www.espn.com/nba/team/schedule/_/name/ny"
+    },
+    {
+     "n": "Scores24",
+     "u": "https://scores24.live/en/basketball/m-25-12-2026-new-york-knicks-san-antonio-spurs-prediction"
+    }
+   ],
+   "feed": {
+    "src": "espn",
+    "path": "basketball/nba",
+    "id": "401909097"
+   },
+   "rule": {
+    "t": "hcap",
+    "side": "away",
+    "line": -1.5,
+    "ot": true
+   }
+  },
+  {
+   "id": "bears-packers",
+   "time": "19:00",
+   "sport": "Bóng bầu dục Mỹ",
+   "league": "NFL, tuần 16",
+   "match": "Chicago Bears – Green Bay Packers",
+   "selection": "Chicago Bears thắng (gồm hiệp phụ)",
+   "market": [
+    1.53,
+    2.45
+   ],
+   "bet": {
+    "u": "https://www.ifortuna.cz/sazeni/americky-fotbal/usa-2/nfl/chicago-green-bay?tab=offer",
+    "cz": "Vítěz zápasu včetně prodloužení → Chicago"
+   },
+   "grade": "B",
+   "reason": "Bears thắng 8 trong 10 trận gần nhất và thắng 6 trong 7 trận sân nhà mùa này.",
+   "out": "Bears mất CB Kyler Gordon (gân kheo), S Elijah Hicks (ngón chân), CB Clark Phillips III (đầu gối), LB Buddy Johnson (gân kheo); S Dillon Thieneman chưa chắc đá (chấn động não). Packers mất CB Brandon Cisse (cổ chân), CB Kamal Hadden (gân kheo), EDGE Collin Oliver (bắp chân).",
+   "checks": {
+    "h2h": "na",
+    "form": "ok",
+    "venue": "no",
+    "goals": "ok",
+    "squad": "no",
+    "motive": "ok"
+   },
+   "h2h": "Thiếu dữ liệu. Mùa này gặp 1 lần: Bears thua 7-31 trên sân Packers (11.10.26), khi đó thiếu QB Caleb Williams.",
+   "form": "Bears 11-3, 10 trận gần nhất thắng 8, vừa thua Buffalo 28-34. Packers 8-6, 10 trận gần nhất thắng 6, vừa thắng Miami 28-7. Bears sân nhà 6-1, Packers sân khách 4-3. Gộp đúng sân 9/14 (64%), chưa tới 70%.",
+   "goals": "Sau 14 trận: Bears ghi 27,5, thủng 21,3 điểm. Packers ghi 24,1, thủng 22,4 điểm. Ước tính Bears hơn khoảng 2 điểm, chưa tính sân nhà.",
+   "squad": "Tin 24.12. Bears thiếu 4 người hàng thủ. TE Colston Loveland (Bears), RB Josh Jacobs và WR Christian Watson (Packers) đều đá được. Hai đội cùng bảng đấu, trận ảnh hưởng trực tiếp suất đá loại trực tiếp.",
+   "risk": "Hàng thủ Bears thiếu người, và lượt đi Packers thắng đậm 31-7.",
+   "sources": [
+    {
+     "n": "Packers.com (chấn thương)",
+     "u": "https://www.packers.com/news/packers-rule-out-three-list-one-questionable-vs-bears-week-16-injury-report"
+    },
+    {
+     "n": "ESPN lịch Bears",
+     "u": "https://www.espn.in/nfl/team/schedule/_/name/chi"
+    },
+    {
+     "n": "Packers.com lịch đấu",
+     "u": "https://www.packers.com/schedule/2026/"
+    },
+    {
+     "n": "CBS Sports",
+     "u": "https://www.cbssports.com/nfl/news/bears-vs-packers-prediction-how-to-watch-christmas-game/"
+    }
+   ],
+   "feed": {
+    "src": "espn",
+    "path": "football/nfl",
+    "id": "401873141"
+   },
+   "rule": {
+    "t": "win",
+    "side": "home",
+    "ot": true
+   }
+  },
+  {
+   "id": "seahawks-rams-15",
+   "time": "02:15 (mai)",
+   "sport": "Bóng bầu dục Mỹ",
+   "league": "NFL, tuần 16",
+   "match": "Seattle Seahawks – LA Rams",
+   "selection": "Seattle Seahawks chấp -1.5 (gồm hiệp phụ)",
+   "market": [
+    1.52,
+    2.36
+   ],
+   "bet": {
+    "u": "https://www.ifortuna.cz/sazeni/americky-fotbal/usa-2/nfl/seattle-la-rams?tab=offer",
+    "cz": "Handicap včetně prodloužení → Seattle -1.5"
+   },
+   "grade": "B",
+   "reason": "Seahawks thắng 4 trong 5 trận gần nhất, sân nhà 6-2; Rams thiếu hai người bắt bóng chính.",
+   "out": "Seahawks mất RB Zach Charbonnet (chấn động não), CB Josh Jobe (đầu gối), CB Julian Neal (gân kheo). Rams mất WR Davante Adams (gân kheo), WR Puka Nacua (đầu gối, nghỉ dài hạn), LB Omar Speights (đầu gối); Myles Garrett chưa chắc đá (đầu gối).",
+   "checks": {
+    "h2h": "no",
+    "form": "ok",
+    "venue": "na",
+    "goals": "ok",
+    "squad": "ok",
+    "motive": "ok"
+   },
+   "h2h": "9 lần gặp gần nhất (tính tới 25.01.26): Seahawks thắng 31-27, 38-37, 30-25, 19-16, 27-23; thua 19-21, 20-26, 16-17, 13-30. Seahawks thắng cách từ 2 điểm 4 trong 9 trận (44%).",
+   "form": "Seahawks 9-5, 5 trận gần nhất thắng 4: 25-17, 38-10, 36-10, 17-20, 21-13. Rams 8-6, 5 trận gần nhất thắng 3: 30-23, 12-27, 10-17, 26-13, 34-6. Sân nhà Seahawks 6-2, sân khách Rams 4-2.",
+   "goals": "5 trận gần nhất: Seahawks ghi 27,4, thủng 14 điểm. Rams ghi 22,4, thủng 17,2 điểm. Ước tính Seahawks hơn khoảng 4 điểm.",
+   "squad": "Tin 24.12. Rams thiếu hai người bắt bóng chính nên phần thiệt nghiêng về Rams. Rams kém Seahawks 1 trận trong cuộc đua suất đá loại trực tiếp cuối cùng.",
+   "risk": "Hai đội hay thắng thua sát nút: 7 trong 9 lần gặp chỉ cách nhau tối đa 5 điểm.",
+   "sources": [
+    {
+     "n": "Seattle Sports (chấn thương)",
+     "u": "https://sports.mynorthwest.com/nfl/seattle-seahawks/injury-report-seattle-seahawks-los-angeles-rams-3-out"
+    },
+    {
+     "n": "BangTheBook",
+     "u": "https://bangthebook.com/los-angeles-rams-vs-seattle-seahawks-prediction-2026-12-25/"
+    },
+    {
+     "n": "OG",
+     "u": "https://og.com/learn/rams-vs-seahawks-prediction-dec-25-2026"
+    },
+    {
+     "n": "Wikipedia (đối đầu)",
+     "u": "https://en.wikipedia.org/wiki/Rams%E2%80%93Seahawks_rivalry"
+    }
+   ],
+   "feed": {
+    "src": "espn",
+    "path": "football/nfl",
+    "id": "401873143"
+   },
+   "rule": {
+    "t": "hcap",
+    "side": "home",
+    "line": -1.5,
+    "ot": true
+   }
+  }
+ ],
+ "mid": [
+  {
+   "id": "celtics-heat-o2245",
+   "time": "20:30",
+   "sport": "Bóng rổ",
+   "league": "NBA",
+   "match": "Boston Celtics – Miami Heat",
+   "selection": "Tài 224.5 điểm (gồm hiệp phụ)",
+   "market": [
+    1.72,
+    2.13
+   ],
+   "bet": {
+    "u": "https://www.ifortuna.cz/sazeni/basketbal/usa-1/nba/boston-celtics-miami-heat-1?tab=offer",
+    "cz": "Počet bodů (včetně prodloužení) → Více než 224.5"
+   },
    "grade": "M",
-   "reason": "Kocaelispor đá giải cao hơn, bất bại 5 trận và vừa thắng Trabzonspor 1-0 trên sân khách.",
-   "out": "Kocaelispor: Show, Dan Agyei, Massadio Haidara chưa chắc đá (chấn thương, tin 23.12). Keçiörengücü: không tìm được tin.",
+   "reason": "7 trong 10 trận gần nhất của hai đội và 4 trong 5 lần gặp nhau có từ 225 điểm.",
+   "out": "Celtics mất Amari Williams (nhổ răng khôn). Heat không có ai vắng, Andrew Wiggins đau lưng nhưng vẫn đá.",
+   "checks": {
+    "h2h": "ok",
+    "form": "ok",
+    "venue": "no",
+    "goals": "ok",
+    "squad": "ok",
+    "motive": "na"
+   },
+   "h2h": "5 lần gặp gần nhất: Celtics thắng 147-129 (01.04.26), 98-96 (06.02.26), 119-114 (15.01.26), 129-116 (19.12.25), thua 103-124 (02.04.25). 4 trong 5 trận có từ 225 điểm (80%).",
+   "form": "Tổng điểm 5 trận gần nhất. Celtics: 211, 233, 273, 233, 237 (4 trận trên 224.5). Heat: 253, 250, 226, 223, 219 (3 trận). Gộp lại 7/10, vừa đủ 70%. Đúng sân: Celtics sân nhà 4/5, Heat sân khách 0/1, gộp 4/6 (67%), chưa tới 70%.",
+   "goals": "5 trận gần nhất: Celtics ghi 124,4, thủng 113 điểm. Heat ghi 116, thủng 118,2 điểm. Cả mùa Heat ghi nhiều nhất giải (118,8), nhưng sân khách ít hơn khoảng 9 điểm.",
+   "squad": "Tin 24.12. Jayson Tatum và Derrick White không có tên trong danh sách chấn thương. Celtics 22-8, Heat 20-10.",
+   "risk": "Heat ghi ít điểm hơn hẳn khi đá sân khách; trận đầu tháng 2 hai đội chỉ có 194 điểm.",
+   "sources": [
+    {
+     "n": "StatChasers",
+     "u": "https://statchasers.com/nba/boston-celtics-vs-miami-heat/2026-12-25/"
+    },
+    {
+     "n": "BangTheBook",
+     "u": "https://bangthebook.com/miami-heat-vs-boston-celtics-prediction-2026-12-25/"
+    },
+    {
+     "n": "TalkBasket (danh sách chấn thương)",
+     "u": "https://www.talkbasket.net/236239-nba-injury-report-curry-doncic-lebron-listed-on-christmas-day"
+    },
+    {
+     "n": "ESPN",
+     "u": "https://www.espn.com/nba/story/_/id/50849172/nba-christmas-day-games-picks-schedules-odds-stats"
+    }
+   ],
+   "feed": {
+    "src": "espn",
+    "path": "basketball/nba",
+    "id": "401909098"
+   },
+   "rule": {
+    "t": "over",
+    "line": 224.5,
+    "ot": true
+   }
+  },
+  {
+   "id": "cahn-bacninh-15",
+   "time": "13:15",
+   "sport": "Bóng đá",
+   "league": "V.League, đá bù vòng 8",
+   "match": "Công an Hà Nội – Bắc Ninh",
+   "selection": "Công an Hà Nội chấp -1.5 (thắng cách từ 2 bàn)",
+   "market": [
+    1.73,
+    1.84
+   ],
+   "bet": {
+    "u": "https://www.ifortuna.cz/sazeni/fotbal/vietnam-2/1-vietnam/cong-an-bac-ninh?tab=offer",
+    "cz": "Handicap v zápasu → Cong An (-1.5)"
+   },
+   "grade": "M",
+   "reason": "Công an Hà Nội thắng 4 trong 5 trận gần nhất, Bắc Ninh đang thua 3 trận liền và chưa thắng trận sân khách nào.",
+   "out": "Bắc Ninh mất tiền vệ Mai Xuân Quyết (treo giò, đủ 3 thẻ vàng). Công an Hà Nội gần như đủ người, trung vệ Nguyễn Adou Leygley Minh cần theo dõi sau va chạm.",
    "checks": {
     "h2h": "na",
     "form": "ok",
     "venue": "na",
-    "goals": "ok",
-    "squad": "na",
+    "goals": "no",
+    "squad": "ok",
     "motive": "ok"
    },
-   "h2h": "8 lần gặp gần nhất Kocaelispor thắng 5 hoặc 6 trận (các nguồn ghi khác nhau). Không có tỷ số từng trận.",
-   "form": "Kocaelispor 5 trận gần nhất: 1-0, 2-1, 2-2, 5-0, 1-0 (thắng 4, hòa 1). Keçiörengücü 10 trận gần nhất thắng 6, hòa 1, thua 3. Kocaelispor sân khách: thắng 2, hòa 1.",
-   "goals": "5 trận gần nhất Kocaelispor ghi 11, thủng 3. Keçiörengücü 5 trận gần nhất ghi 9, thủng 5, nhưng gặp đối thủ yếu hơn.",
-   "squad": "Báo địa phương nói Kocaelispor có thể xoay tua đội hình. Trận loại trực tiếp. Kocaelispor vừa đá ngày 21.12, Keçiörengücü đá ngày 20.12.",
-   "risk": "Kocaelispor có thể cho đội hình phụ đá cúp. Hòa sau 90 phút là trượt.",
+   "h2h": "Thiếu dữ liệu. Hai đội chưa từng gặp nhau, Bắc Ninh mới lên hạng.",
+   "form": "Công an Hà Nội 5 trận gần nhất thắng 4, gồm 3-2 Đà Nẵng, 3-1 Hải Phòng, 3-1 Hoàng Anh Gia Lai, 5-0 Kashiwa Reysol; trận còn lại các nguồn ghi khác nhau (hòa, hoặc thua Ninh Bình 0-1). Bắc Ninh 5 trận gần nhất thắng 1, hòa 1, thua 3. Không đủ tỷ số để tách sân nhà/khách.",
+   "goals": "Công an Hà Nội ghi 11, thủng 5 bàn trong 5 trận gần nhất. Bắc Ninh sau 12 vòng ghi 9, thủng 12 bàn. Ước tính cách biệt khoảng 1 bàn, thấp hơn mức chấp 1.5.",
+   "squad": "Tin 24.12. Công an Hà Nội 27 điểm, kém Nam Định 3 điểm; thắng là bằng điểm đội đầu bảng. Bắc Ninh 12 điểm, hạng 11.",
+   "risk": "Bắc Ninh thủng ít bàn và hai trận gần nhất chỉ thua cách 1 bàn. Phần lời nhà cái của kèo này cao (12%).",
    "sources": [
     {
-     "n": "Puandurumu",
-     "u": "https://puandurumu.com/kocaelispor"
+     "n": "Bongda24h",
+     "u": "https://bongda24h.vn/nhan-dinh-bong-da-viet-nam/nhan-dinh-cahn-vs-bac-ninh-da-bu-vong-8-v-league-2026-2027-495-467951.html"
     },
     {
-     "n": "Canlı Skorlar",
-     "u": "https://canliskorlar.com.tr/takim/kectas-ankara-keciorengucu/fikstur"
+     "n": "Thể Thao 247",
+     "u": "https://thethao247.vn/395-nhan-dinh-cong-an-ha-noi-vs-bac-ninh-thu-thach-truoc-hang-thu-li-lom-19h15-ngay-25-12-2026-c288-d453026.html"
     },
     {
-     "n": "Kocaeli TV",
-     "u": "https://www.kocaelitv.com.tr/kocaelisporda-uc-futbolcunun-durumu-belirsiz-kupa-macinda-oynayacaklar-mi"
-    },
-    {
-     "n": "DailySports",
-     "u": "https://dailysports.net/predictions/can-keciorengucu-upset-one-of-the-super-ligs-top-sides-prediction-for-the-match-against-kocaelispor-on-december-24/"
-    },
-    {
-     "n": "Scores24",
-     "u": "https://scores24.live/en/soccer/m-23-12-2026-ankara-keciorengucu-kocaelispor-prediction"
+     "n": "Bongda.com.vn",
+     "u": "https://bongda.com.vn/soi-tran-cong-an-ha-noi-vs-bac-ninh-kho-cho-doi-khach-d860027.html"
     }
-   ],
+   ]
+  },
+  {
+   "id": "bears-packers-35",
+   "time": "19:00",
+   "sport": "Bóng bầu dục Mỹ",
+   "league": "NFL, tuần 16",
+   "match": "Chicago Bears – Green Bay Packers",
+   "selection": "Chicago Bears chấp -3.5 (gồm hiệp phụ)",
    "market": [
-    1.77,
-    3.8,
-    3.8
+    1.88,
+    1.83
    ],
    "bet": {
-    "u": "https://www.ifortuna.cz/sazeni/fotbal/turecko-1/turecko-pohar/keciorengucu-kocaelispor?tab=offer",
-    "cz": "Výsledek zápasu → Kocaelispor"
+    "u": "https://www.ifortuna.cz/sazeni/americky-fotbal/usa-2/nfl/chicago-green-bay?tab=offer",
+    "cz": "Handicap včetně prodloužení → Chicago -3.5"
    },
-   "live": {
-    "score": "2-4",
-    "at": "15:59",
-    "state": "end",
-    "result": "win"
+   "grade": "M",
+   "reason": "Bears thắng 8 trong 10 trận gần nhất, 7 trong 8 trận thắng đó cách từ 4 điểm.",
+   "out": "Bears mất CB Kyler Gordon (gân kheo), S Elijah Hicks (ngón chân), CB Clark Phillips III (đầu gối), LB Buddy Johnson (gân kheo); S Dillon Thieneman chưa chắc đá (chấn động não). Packers mất CB Brandon Cisse (cổ chân), CB Kamal Hadden (gân kheo), EDGE Collin Oliver (bắp chân).",
+   "checks": {
+    "h2h": "na",
+    "form": "ok",
+    "venue": "no",
+    "goals": "no",
+    "squad": "no",
+    "motive": "ok"
+   },
+   "h2h": "Thiếu dữ liệu. Mùa này gặp 1 lần: Bears thua 7-31 trên sân Packers (11.10.26), khi đó thiếu QB Caleb Williams.",
+   "form": "Bears 11-3, 10 trận gần nhất thắng 8, vừa thua Buffalo 28-34. Packers 8-6, 10 trận gần nhất thắng 6, vừa thắng Miami 28-7. Bears thắng cách từ 4 điểm 5 trong 7 trận sân nhà; Packers thua cách từ 4 điểm 2 trong 7 trận sân khách. Gộp 7/14 (50%).",
+   "goals": "Sau 14 trận: Bears ghi 27,5, thủng 21,3 điểm. Packers ghi 24,1, thủng 22,4 điểm. Ước tính Bears hơn khoảng 2 điểm (chưa tính sân nhà), thấp hơn mức chấp 3.5.",
+   "squad": "Tin 24.12. Bears thiếu 4 người hàng thủ. TE Colston Loveland (Bears), RB Josh Jacobs và WR Christian Watson (Packers) đều đá được. Hai đội cùng bảng đấu, trận ảnh hưởng trực tiếp suất đá loại trực tiếp.",
+   "risk": "Hàng thủ Bears thiếu người, và lượt đi Packers thắng đậm 31-7.",
+   "sources": [
+    {
+     "n": "Packers.com (chấn thương)",
+     "u": "https://www.packers.com/news/packers-rule-out-three-list-one-questionable-vs-bears-week-16-injury-report"
+    },
+    {
+     "n": "ESPN lịch Bears",
+     "u": "https://www.espn.in/nfl/team/schedule/_/name/chi"
+    },
+    {
+     "n": "Packers.com lịch đấu",
+     "u": "https://www.packers.com/schedule/2026/"
+    },
+    {
+     "n": "CBS Sports",
+     "u": "https://www.cbssports.com/nfl/news/bears-vs-packers-prediction-how-to-watch-christmas-game/"
+    }
+   ],
+   "feed": {
+    "src": "espn",
+    "path": "football/nfl",
+    "id": "401873141"
+   },
+   "rule": {
+    "t": "hcap",
+    "side": "home",
+    "line": -3.5,
+    "ot": true
    }
   }
  ],
  "tickets": [
   {
    "ids": [
-    "ittihad-zed-t15",
-    "nasr-khorfakkan-btts"
+    "celtics-heat-o2205",
+    "wolves-thunder-o2175"
+   ]
+  },
+  {
+   "ids": [
+    "celtics-heat-o2205",
+    "wolves-thunder-o2175",
+    "lakers-sixers-p55"
+   ]
+  },
+  {
+   "ids": [
+    "celtics-heat-o2205",
+    "wolves-thunder-o2175",
+    "lakers-sixers-p55",
+    "knicks-spurs-15"
    ]
   }
  ],
- "ticketNote": "Hôm nay chỉ có 2 kèo hạng A/B nên chỉ ghép được vé 2 kèo.",
+ "ticketNote": "",
  "history": [
   {
    "date": "2026-12-22",
@@ -1111,6 +1295,242 @@
      ],
      "odds": 5.2319,
      "result": "loss"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-24",
+   "picks": [
+    {
+     "id": "ittihad-zed-t15",
+     "time": "16:00",
+     "sport": "Bóng đá",
+     "league": "VĐQG Ai Cập",
+     "match": "Al Ittihad Alexandria – ZED FC",
+     "selection": "Tài 1.5 bàn",
+     "grade": "B",
+     "market": [
+      1.51,
+      2.4
+     ],
+     "reason": "7 trong 10 trận gần nhất của hai đội có từ 2 bàn; chỉ cần 2 bàn là trúng.",
+     "out": "Al Ittihad: Mahmoud Dunga nghỉ dài hạn, Mohamed Mostafa Mido chưa chắc đá (chấn thương). ZED: Wajdi Nabhan, Mohamed Ashraf, Ahmed Castelo có tên trong danh sách chấn thương.",
+     "checks": {
+      "h2h": "no",
+      "form": "ok",
+      "venue": "na",
+      "goals": "ok",
+      "squad": "na",
+      "motive": "na"
+     },
+     "h2h": "6 lần gặp có tỷ số: 2-1 (14.04.26), 1-1 (06.01.26), 0-1 (22.09.25), 0-0 (06.05.25), 0-1 (11.01.25), 0-0 (20.05.24). Chỉ 2 trong 6 trận có từ 2 bàn (33%).",
+     "form": "Al Ittihad 5 trận gần nhất: 2-0, 2-2, 1-1, 1-1, 1-0 (4 trận có từ 2 bàn). ZED: 5-2, 2-0, 1-1, 0-0, 1-0 (3 trận). Gộp lại 7/10, vừa đủ 70%. Không đủ số trận để tách sân nhà/khách.",
+     "goals": "Sau 11 vòng: Al Ittihad ghi 14, thủng 9 (trung bình 2,1 bàn mỗi trận). ZED ghi 16, thủng 12 (trung bình 2,5 bàn mỗi trận).",
+     "squad": "Nguồn chỉ nêu danh sách chấn thương, không ghi mức độ. Không có tin treo giò. Al Ittihad hạng 5 (19 điểm), ZED hạng 6 (18 điểm).",
+     "risk": "Hai đội gặp nhau thường rất ít bàn: 4 trong 6 lần gần nhất chỉ có 0-1 bàn.",
+     "odds": 1.51,
+     "result": "win",
+     "score": "2-0"
+    },
+    {
+     "id": "nasr-khorfakkan-btts",
+     "time": "13:50",
+     "sport": "Bóng đá",
+     "league": "VĐQG UAE, vòng 12",
+     "match": "Al Nasr Dubai – Khorfakkan",
+     "selection": "Cả hai đội ghi bàn",
+     "grade": "B",
+     "market": [
+      1.59,
+      2.22
+     ],
+     "reason": "Cả 5 trận gần nhất của Khorfakkan đều có bàn cho hai bên; hàng thủ Khorfakkan thủng nhiều.",
+     "out": "",
+     "checks": {
+      "h2h": "no",
+      "form": "ok",
+      "venue": "na",
+      "goals": "ok",
+      "squad": "na",
+      "motive": "na"
+     },
+     "h2h": "8 lần gặp gần nhất: 2-2, 0-0, 3-3, 3-1, 2-1, 1-0, 3-1, 1-0. Cả hai cùng ghi bàn 5/8 trận (63%, chưa tới 70%).",
+     "form": "Al Nasr 5 trận gần nhất: 0-1, 3-1, 0-1, 0-2, 1-2 (hai bên cùng ghi 2/5). Khorfakkan: 4-5, 2-2, 1-1, 1-3, 2-1 (5/5). Gộp lại 7/10, vừa đủ 70%. Không đủ số trận để tách sân nhà/khách.",
+     "goals": "Trong giải: Al Nasr ghi 13, thủng 12. Khorfakkan ghi 16, thủng 24, tức thủng hơn 2 bàn mỗi trận.",
+     "squad": "Không tìm được tin chấn thương hay treo giò của cả hai đội. Al Nasr 11 điểm, Khorfakkan 9 điểm, đều ở nửa dưới bảng.",
+     "risk": "Al Nasr thua 3 trận liền trong giải và không ghi bàn ở 2 trận giải gần nhất.",
+     "odds": 1.59,
+     "result": "win",
+     "score": "3-1"
+    },
+    {
+     "id": "eagles-texans-u405",
+     "time": "02:15 (mai)",
+     "sport": "Bóng bầu dục Mỹ",
+     "league": "NFL, tuần 16",
+     "match": "Philadelphia Eagles – Houston Texans",
+     "selection": "Xỉu 40.5 điểm (gồm hiệp phụ)",
+     "grade": "C",
+     "market": [
+      1.49,
+      2.44
+     ],
+     "reason": "Số liệu phong độ không ủng hộ (mới 50% trận trúng); chọn vì hai hàng công đang yếu và Eagles mất tiền vệ chính.",
+     "out": "Eagles mất QB Jalen Hurts, LB Zack Baun, EDGE Jonathan Greenard (danh sách chấn thương dài hạn), WR Darius Cooper (gối); QB Joe Milton khó đá (cổ chân), RB Saquon Barkley chưa chắc (cổ). Texans mất TE Marlin Klein (chấn động não).",
+     "checks": {
+      "h2h": "na",
+      "form": "no",
+      "venue": "no",
+      "goals": "ok",
+      "squad": "na",
+      "motive": "na"
+     },
+     "h2h": "Thiếu dữ liệu.",
+     "form": "Texans 10 trận gần nhất có tổng điểm 26, 41, 23, 49, 29, 51, 66, 48, 65, 29: 4 trận dưới 40.5. Eagles 8 trận tìm được tỷ số: 42, 77, 35, 30, 37, 59, 39, 36: 5 trận. Gộp lại 9/18 (50%). Thiếu tỷ số 2 trận tháng 12 của Eagles.",
+     "goals": "Eagles chỉ ghi trung bình 15 điểm trong 3 trận có QB Tanner McKee. Texans 3 trận gần nhất ghi 10, 19, 10 điểm. Dimers dự tính 20-13.",
+     "squad": "Tin 21-23.12. Eagles thiếu cả người công lẫn người thủ nên ảnh hưởng hai chiều. Texans: LB To’oTo’o, DT Togiai, G Ingram chưa chắc. Eagles 4-10, Texans 5-9. Dự báo mưa nhỏ, có gió.",
+     "risk": "Hàng thủ Eagles thiếu nhiều người. Một, hai pha ghi điểm nhanh là vượt mức 40.5.",
+     "odds": 1.49,
+     "result": "win",
+     "score": "13-17"
+    },
+    {
+     "id": "raja-wydad-u25",
+     "time": "19:00",
+     "sport": "Bóng đá",
+     "league": "VĐQG Maroc, vòng 11",
+     "match": "Raja Casablanca – Wydad Casablanca",
+     "selection": "Xỉu 2.5 bàn",
+     "grade": "C",
+     "market": [
+      1.49,
+      2.34
+     ],
+     "reason": "Số liệu phong độ không ủng hộ (55% trận trúng); chọn vì derby này thường ít bàn.",
+     "out": "Raja mất hậu vệ Bouchaib Arrasi (treo giò sau thẻ đỏ) và Chams Eddine Knaidil (chấn thương). Wydad mất Nizar Al-Rashdan và Mouad Enzo (chấn thương).",
+     "checks": {
+      "h2h": "na",
+      "form": "no",
+      "venue": "no",
+      "goals": "ok",
+      "squad": "no",
+      "motive": "na"
+     },
+     "h2h": "12 lần gặp gần nhất: Raja thắng 3, hòa 5, Wydad thắng 4, tổng bàn 12-12, trung bình 2 bàn mỗi trận. Không tìm được tỷ số từng trận.",
+     "form": "Raja 6 trận tìm được: 1-3, 2-3, 2-0, 2-1, 0-2, 1-1 (3 trận dưới 2.5). Wydad 5 trận: 0-0, 3-1, 1-2, 1-0, 1-0 (3 trận). Gộp lại 6/11 (55%). Raja sân nhà 2/2 trận dưới 2.5, Wydad sân khách 1/3.",
+     "goals": "Raja sân nhà ghi 1,12, thủng 0,62 bàn mỗi trận. Wydad sân khách ghi 1,12, thủng 1,25.",
+     "squad": "Aymen Barkok (Raja) vừa hết hạn treo giò, chưa chắc đá. Raja đá cúp châu Phi ngày 20.12, Wydad nghỉ từ 13.12. Wydad 18 điểm sau 9 trận, Raja 12 điểm sau 8 trận.",
+     "risk": "Raja thủng 6 bàn trong 2 trận gần nhất và mất hậu vệ Arrasi.",
+     "odds": 1.49,
+     "result": "loss",
+     "score": "3-2"
+    },
+    {
+     "id": "zivinice-primorje",
+     "time": "18:00",
+     "sport": "Bóng rổ",
+     "league": "ABA League 2",
+     "match": "Basket Živinice – Primorje Herceg Novi",
+     "selection": "Primorje thắng (chỉ tính 40 phút, hòa là trượt)",
+     "grade": "C",
+     "market": [
+      1.55,
+      2.6,
+      13.0
+     ],
+     "reason": "Chưa đủ số liệu để ủng hộ chắc chắn; Primorje đã thắng Živinice 84-61 hồi tháng 11.",
+     "out": "",
+     "checks": {
+      "h2h": "na",
+      "form": "na",
+      "venue": "na",
+      "goals": "ok",
+      "squad": "na",
+      "motive": "na"
+     },
+     "h2h": "Thiếu dữ liệu. Chỉ có 1 trận: Primorje thắng 84-61 trên sân nhà (19.11.26).",
+     "form": "Mỗi đội chỉ tìm được 3 trận ABA 2. Primorje: 91-81, 98-101, 84-61 (thắng 2). Živinice: 80-99, 63-60, 61-84 (thắng 1). Chưa đủ 5 trận để đánh giá.",
+     "goals": "Qua 3 trận: Primorje ghi 91, thủng 81 điểm. Živinice ghi 68, thủng 81 điểm.",
+     "squad": "Không tìm được tin chấn thương hay treo giò của cả hai đội.",
+     "risk": "Ít số liệu, đá trên sân Živinice. Hết 40 phút mà hòa là trượt.",
+     "odds": 1.55,
+     "result": "loss",
+     "score": "71-71"
+    },
+    {
+     "id": "ceramica-ahly",
+     "time": "19:00",
+     "sport": "Bóng đá",
+     "league": "VĐQG Ai Cập",
+     "match": "Ceramica Cleopatra – Al Ahly",
+     "selection": "Al Ahly thắng",
+     "grade": "M",
+     "market": [
+      1.74,
+      4.4,
+      3.5
+     ],
+     "reason": "Al Ahly thắng 9 trong 10 trận gần nhất và chưa từng thua Ceramica.",
+     "out": "Al Ahly thiếu Amr El Gazar, Youssef Belammari, Ahmed Khaled Kabaka (nguồn không ghi lý do). Ceramica mất Mohamed Reda Bobo (chấn thương mặt), Karim Nedved chưa chắc đá.",
+     "checks": {
+      "h2h": "ok",
+      "form": "ok",
+      "venue": "na",
+      "goals": "ok",
+      "squad": "na",
+      "motive": "ok"
+     },
+     "h2h": "16 lần gặp: Al Ahly thắng 13, hòa 3. Gần nhất: 1-1 (07.04.26), Al Ahly thắng 1-0 (19.12.25), 2-1 (06.11.25), 1-0 (19.09.25), 1-0 (13.05.25), 5-2 (02.11.24).",
+     "form": "Al Ahly 10 trận gần nhất thắng 9, đang thắng 5 trận liền. Ceramica thắng 6, hòa 2, thua 2, hai trận giải gần nhất đều hòa (0-0, 1-1). Hai trận sân khách gần nhất Al Ahly thắng 2-1 và 2-0.",
+     "goals": "10 trận gần nhất: Al Ahly ghi 2,4, thủng 0,5 bàn mỗi trận. Ceramica ghi 1,7, thủng 1,1.",
+     "squad": "Al Ahly vừa đá cúp châu Phi ngày 20.12 (thắng Raja 3-1). Al Ahly 26 điểm, kém đội đầu bảng Pyramids 8 điểm và đá ít hơn 1 trận nên cần thắng. Ceramica hạng 4. Islam Issa (Ceramica) đã tập lại.",
+     "risk": "Al Ahly hay thắng sát nút Ceramica (3 lần chỉ 1-0), lần gặp gần nhất hòa.",
+     "odds": 1.74,
+     "result": "loss",
+     "score": "2-2"
+    },
+    {
+     "id": "keciorengucu-kocaelispor",
+     "time": "13:00",
+     "sport": "Bóng đá",
+     "league": "Cúp Thổ Nhĩ Kỳ",
+     "match": "Keçiörengücü – Kocaelispor",
+     "selection": "Kocaelispor thắng (90 phút)",
+     "grade": "M",
+     "market": [
+      1.77,
+      3.8,
+      3.8
+     ],
+     "reason": "Kocaelispor đá giải cao hơn, bất bại 5 trận và vừa thắng Trabzonspor 1-0 trên sân khách.",
+     "out": "Kocaelispor: Show, Dan Agyei, Massadio Haidara chưa chắc đá (chấn thương, tin 23.12). Keçiörengücü: không tìm được tin.",
+     "checks": {
+      "h2h": "na",
+      "form": "ok",
+      "venue": "na",
+      "goals": "ok",
+      "squad": "na",
+      "motive": "ok"
+     },
+     "h2h": "8 lần gặp gần nhất Kocaelispor thắng 5 hoặc 6 trận (các nguồn ghi khác nhau). Không có tỷ số từng trận.",
+     "form": "Kocaelispor 5 trận gần nhất: 1-0, 2-1, 2-2, 5-0, 1-0 (thắng 4, hòa 1). Keçiörengücü 10 trận gần nhất thắng 6, hòa 1, thua 3. Kocaelispor sân khách: thắng 2, hòa 1.",
+     "goals": "5 trận gần nhất Kocaelispor ghi 11, thủng 3. Keçiörengücü 5 trận gần nhất ghi 9, thủng 5, nhưng gặp đối thủ yếu hơn.",
+     "squad": "Báo địa phương nói Kocaelispor có thể xoay tua đội hình. Trận loại trực tiếp. Kocaelispor vừa đá ngày 21.12, Keçiörengücü đá ngày 20.12.",
+     "risk": "Kocaelispor có thể cho đội hình phụ đá cúp. Hòa sau 90 phút là trượt.",
+     "odds": 1.77,
+     "result": "win",
+     "score": "2-4"
+    }
+   ],
+   "tickets": [
+    {
+     "n": 2,
+     "ids": [
+      "ittihad-zed-t15",
+      "nasr-khorfakkan-btts"
+     ],
+     "odds": 2.4009,
+     "result": "win"
     }
    ]
   }
