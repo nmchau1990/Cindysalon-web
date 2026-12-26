@@ -1,0 +1,13 @@
+// CHỜ BẬT: lý thuyết tiếng Đức 2026-12-26 (B2). Test cũ adult.test.ts chỉ chấp nhận mã bài tiếng Séc trong t-*.ts → khi test dùng ALL_ADULT_LESSONS thì chuyển file này ra daily/t-de-2026-12-26.ts
+export default {
+  'deb2-passiv': [
+    { cs: 'Der Salon ist letzten Monat renoviert worden.', tr: 'Tiệm đã được sửa sang vào tháng trước.', vi: 'Bị động ở thì quá khứ hay dùng khi nói (Perfekt): ist + Partizip II + worden. Trong bị động phải dùng „worden“, KHÔNG dùng „geworden“. „geworden“ chỉ dùng khi werden nghĩa là „trở thành“: Sie ist Friseurin geworden (cô ấy đã trở thành thợ tóc).' },
+    { cs: 'Der Vertrag wurde vom Vermieter gekündigt. · Die Kunden wurden durch eine E-Mail informiert.', tr: 'Hợp đồng đã bị chủ nhà chấm dứt. · Khách hàng đã được thông báo qua một email.', vi: 'Muốn nói AI làm việc đó: von + Dativ (người làm, ở đây von dem → vom). Muốn nói làm BẰNG CÁCH NÀO, qua cái gì: durch + Akkusativ. Người Việt hay dùng „mit“ cho cả hai – sai: không nói „mit dem Vermieter gekündigt“.' },
+    { cs: 'Hier wird nicht geraucht. · Es wird gebeten, die Schuhe auszuziehen.', tr: 'Ở đây không hút thuốc. · Xin vui lòng cởi giày.', vi: 'Bị động không có chủ ngữ, hay gặp trên biển báo và nội quy: nghĩa giống câu với „man“ (Man raucht hier nicht). Nếu đầu câu không có từ nào khác thì thêm „Es“ cho đủ chỗ; có từ khác đứng đầu (Hier …) thì bỏ „Es“. Động từ luôn để ở ngôi „es“: wird.' },
+  ],
+  'deb2-beruf': [
+    { cs: 'Ich würde vorschlagen, den Termin auf Donnerstag zu verschieben. · Wie wäre es mit Donnerstag?', tr: 'Tôi xin đề xuất dời lịch hẹn sang thứ Năm. · Thứ Năm thì sao?', vi: 'Đưa đề xuất ở chỗ làm cho mềm mỏng: „Ich würde vorschlagen, … zu + động từ“ hoặc „Wie wäre es mit + Dativ?“. Nói thẳng „Wir machen Donnerstag“ nghe như ra lệnh, không lịch sự với đối tác.' },
+    { cs: 'Ich rufe wegen Ihres Angebots an. Könnten Sie mich bitte mit Frau Huber verbinden?', tr: 'Tôi gọi về bản báo giá của anh chị. Anh chị có thể nối máy giúp tôi với bà Huber không?', vi: 'Gọi điện công việc: nói ngay lý do bằng „wegen + Genitiv“ (sở hữu cách, nghĩa là „của …“: wegen Ihres Angebots). Ngoài đời, nhất là ở Áo, nhiều người nói „wegen dem Angebot“, nhưng trong thư và bài thi nên dùng Genitiv. „verbinden mit“ = nối máy với ai.' },
+    { cs: 'Wir planen heuer noch eine Fortbildung. · Wien, am 15. Jänner', tr: 'Năm nay chúng tôi còn dự định một khóa bồi dưỡng. · Vienna, ngày 15 tháng Một', vi: 'Tiếng Đức công việc ở Áo: „heuer“ = năm nay (Đức nói „dieses Jahr“), và tháng Một viết „Jänner“ cả trong thư chính thức, hóa đơn (Đức: Januar). Viết thư cho khách ở Áo dùng Jänner là tự nhiên; thi Goethe ở Đức dùng Januar.' },
+  ],
+}

@@ -246,26 +246,26 @@ const bank = adultLesson({
   mistakes: ['„ein Konto öffnen“ → tự nhiên hơn: „ein Konto eröffnen“.', '„Ich kündige“ qua điện thoại thường không đủ → gửi thư / email có chữ ký.'],
 }, `
 # words
-das Konto | tài khoản | 🏦
-das Girokonto | tài khoản thanh toán
-eröffnen (Konto) | mở (tài khoản)
-überweisen | chuyển khoản | 💸
-die Überweisung | lệnh chuyển khoản
-der Dauerauftrag | chuyển khoản định kỳ
-die Bankomatkarte | thẻ ATM (Áo) | 💳
-sperren | khóa (thẻ)
-die Gebühr (Bank) | phí ngân hàng
-der Kontostand | số dư tài khoản
-der Kredit | khoản vay
-die Zinsen | tiền lãi | 📈
-die Rate | khoản trả góp
-die Versicherung | bảo hiểm | 🛡️
-die Haftpflichtversicherung | bảo hiểm trách nhiệm
-der Schaden | thiệt hại
-der Vertrag (Bank) | hợp đồng (dịch vụ)
-kündigen | chấm dứt / hủy hợp đồng
-die Kündigungsfrist | thời hạn báo hủy
-das Kleingedruckte | chữ nhỏ (điều khoản)
+das Konto | tài khoản | 🏦 | die Konten
+das Girokonto | tài khoản thanh toán | | die Girokonten
+eröffnen (Konto) | mở (tài khoản) | | er eröffnet · hat eröffnet (không tách)
+überweisen | chuyển khoản | 💸 | er überweist · hat überwiesen (không tách)
+die Überweisung | lệnh chuyển khoản | | die Überweisungen
+der Dauerauftrag | chuyển khoản định kỳ | | die Daueraufträge
+die Bankomatkarte | thẻ ATM (Áo) | 💳 | die Bankomatkarten · 🇦🇹 Áo: Bankomatkarte · Đức: die Girocard
+sperren | khóa (thẻ) | | er sperrt · hat gesperrt
+die Gebühr (Bank) | phí ngân hàng | | die Gebühren
+der Kontostand | số dư tài khoản | | die Kontostände
+der Kredit | khoản vay | | die Kredite
+die Zinsen | tiền lãi | 📈 | thường dùng số nhiều · số ít: der Zins
+die Rate | khoản trả góp | | die Raten
+die Versicherung | bảo hiểm | 🛡️ | die Versicherungen
+die Haftpflichtversicherung | bảo hiểm trách nhiệm | | die Haftpflichtversicherungen
+der Schaden | thiệt hại | | die Schäden
+der Vertrag (Bank) | hợp đồng (dịch vụ) | | die Verträge
+kündigen | chấm dứt / hủy hợp đồng | | er kündigt · hat gekündigt
+die Kündigungsfrist | thời hạn báo hủy | | die Kündigungsfristen
+das Kleingedruckte | chữ nhỏ (điều khoản) | | không có số nhiều · im Kleingedruckten
 
 # easy
 Ich möchte ein Konto ___ . | Tôi muốn mở tài khoản. | eröffnen | eröffnet; geöffnet | möchte + nguyên mẫu.
