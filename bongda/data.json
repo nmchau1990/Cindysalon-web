@@ -1,607 +1,483 @@
 {
- "date": "2026-12-25",
- "updated": "08:52 25.12.2026",
+ "date": "2026-12-26",
+ "updated": "08:48 26.12.2026",
  "status": "ok",
  "message": "",
  "note": "",
  "picks": [
   {
-   "id": "celtics-heat-o2205",
-   "time": "20:30",
+   "id": "wizards-blazers-u2295",
+   "time": "19:00",
    "sport": "Bóng rổ",
    "league": "NBA",
-   "match": "Boston Celtics – Miami Heat",
-   "selection": "Tài 220.5 điểm (gồm hiệp phụ)",
+   "match": "Washington Wizards – Portland Trail Blazers",
+   "selection": "Xỉu 229.5 điểm (gồm hiệp phụ)",
    "market": [
-    1.49,
-    2.65
+    1.51,
+    2.55
    ],
    "bet": {
-    "u": "https://www.ifortuna.cz/sazeni/basketbal/usa-1/nba/boston-celtics-miami-heat-1?tab=offer",
-    "cz": "Počet bodů (včetně prodloužení) → Více než 220.5"
+    "u": "https://www.ifortuna.cz/sazeni/basketbal/usa-1/nba/washington-wizards-portland-trail-blazers?tab=offer",
+    "cz": "Počet bodů (včetně prodloužení) → Méně než 229.5"
    },
    "grade": "A",
-   "reason": "8 trong 10 trận gần nhất của hai đội có từ 221 điểm, và 4 trong 5 lần gặp nhau cũng vậy.",
-   "out": "Celtics mất Amari Williams (nhổ răng khôn). Heat không có ai vắng, Andrew Wiggins đau lưng nhưng vẫn đá.",
+   "reason": "7 trong 10 trận gần nhất của hai đội và 4 trong 5 lần gặp nhau có dưới 230 điểm.",
+   "out": "Trail Blazers mất Damian Lillard (bắp chân), Shaedon Sharpe (sụn đầu gối), Vít Krejčí (gãy cổ chân). Wizards: Anthony Davis (lưng) và Kyshawn George (háng) chưa chắc đá; mất Justin Champagnie (bàn chân), Tristan Vukcevic (hông).",
    "checks": {
     "h2h": "ok",
     "form": "ok",
-    "venue": "no",
+    "venue": "ok",
     "goals": "ok",
     "squad": "ok",
     "motive": "na"
    },
-   "h2h": "5 lần gặp gần nhất: Celtics thắng 147-129 (01.04.26), 98-96 (06.02.26), 119-114 (15.01.26), 129-116 (19.12.25), thua 103-124 (02.04.25). 4 trong 5 trận có từ 221 điểm (80%).",
-   "form": "Tổng điểm 5 trận gần nhất. Celtics: 211, 233, 273, 233, 237 (4 trận trên 220.5). Heat: 253, 250, 226, 223, 219 (4 trận). Gộp lại 8/10 (80%). Đúng sân: Celtics sân nhà 4/5, Heat sân khách 0/1, gộp 4/6 (67%), chưa tới 70%.",
-   "goals": "5 trận gần nhất: Celtics ghi 124,4, thủng 113 điểm. Heat ghi 116, thủng 118,2 điểm. Cả mùa Heat ghi nhiều nhất giải (118,8), nhưng sân khách ít hơn khoảng 9 điểm.",
-   "squad": "Tin 24.12. Jayson Tatum và Derrick White không có tên trong danh sách chấn thương. Celtics 22-8, Heat 20-10.",
-   "risk": "Heat ghi ít điểm hơn hẳn khi đá sân khách; trận đầu tháng 2 hai đội chỉ có 194 điểm.",
+   "h2h": "5 lần gặp gần nhất: Trail Blazers thắng 123-88 (29.03.26), 112-97 (17.03.25), 129-121 (26.02.25), 108-102 (05.04.24); Wizards thắng 115-111 (27.01.26). 4 trong 5 trận dưới 230 điểm (80%).",
+   "form": "Tổng điểm 5 trận gần nhất. Trail Blazers: 231, 208, 227, 207, 211 (4 trận dưới 229.5). Wizards: 233, 213, 207, 211, 237 (3 trận). Gộp lại 7/10, vừa đủ 70%. Đúng sân: Trail Blazers sân khách 4/4, Wizards sân nhà 2/3, gộp 6/7 (86%).",
+   "goals": "Cả mùa: Trail Blazers ghi 112,9, thủng 110,4 điểm. Wizards ghi 108,9, thủng 115,1 điểm. Trung bình ghi của hai đội cộng lại 221,8 điểm, thấp hơn mức 229.5.",
+   "squad": "Tin 25-26.12. Vắng Lillard, và Davis cùng George chưa chắc đá, nên nghiêng về ít điểm. Ja Morant (Trail Blazers) đá được.",
+   "risk": "Hai trận của Trail Blazers phải đá hiệp phụ, thêm hiệp phụ là dễ vượt mức. Wizards thủng nhiều điểm, trận gần nhất có 237 điểm.",
    "sources": [
     {
      "n": "StatChasers",
-     "u": "https://statchasers.com/nba/boston-celtics-vs-miami-heat/2026-12-25/"
+     "u": "https://statchasers.com/nba/portland-trail-blazers-vs-washington-wizards/2026-12-26/"
     },
     {
-     "n": "BangTheBook",
-     "u": "https://bangthebook.com/miami-heat-vs-boston-celtics-prediction-2026-12-25/"
+     "n": "Dailysports",
+     "u": "https://dailysports.net/predictions/can-portland-trail-blazers-extend-their-dominance-against-washington-wizards-prediction-december-26-2026/"
     },
     {
-     "n": "TalkBasket (danh sách chấn thương)",
-     "u": "https://www.talkbasket.net/236239-nba-injury-report-curry-doncic-lebron-listed-on-christmas-day"
+     "n": "ESPN (chấn thương)",
+     "u": "https://www.espn.com/nba/injuries"
     },
     {
-     "n": "ESPN",
-     "u": "https://www.espn.com/nba/story/_/id/50849172/nba-christmas-day-games-picks-schedules-odds-stats"
+     "n": "DraftKings (chấn thương)",
+     "u": "https://dknetwork.draftkings.com/2026/12/25/caleb-wilson-headlines-todays-nba-injury-report-saturday-12-26-26/"
     }
    ],
    "feed": {
     "src": "espn",
     "path": "basketball/nba",
-    "id": "401909098"
+    "id": "401910187"
    },
    "rule": {
-    "t": "over",
-    "line": 220.5,
+    "t": "under",
+    "line": 229.5,
     "ot": true
-   },
-   "live": {
-    "score": "131-85",
-    "at": "23:59",
-    "state": "end",
-    "result": "loss"
    }
   },
   {
-   "id": "wolves-thunder-o2175",
-   "time": "02:00 (mai)",
+   "id": "clippers-grizzlies-u2265",
+   "time": "04:30 (mai)",
    "sport": "Bóng rổ",
    "league": "NBA",
-   "match": "Minnesota Timberwolves – Oklahoma City Thunder",
-   "selection": "Tài 217.5 điểm (gồm hiệp phụ)",
+   "match": "LA Clippers – Memphis Grizzlies",
+   "selection": "Xỉu 226.5 điểm (gồm hiệp phụ)",
    "market": [
-    1.49,
-    2.65
+    1.53,
+    2.55
    ],
    "bet": {
-    "u": "https://www.ifortuna.cz/sazeni/basketbal/usa-1/nba/minnesota-timberwolves-oklahoma-city-thunder?tab=offer",
-    "cz": "Počet bodů (včetně prodloužení) → Více než 217.5"
+    "u": "https://www.ifortuna.cz/sazeni/basketbal/usa-1/nba/la-clippers-memphis-grizzlies?tab=offer",
+    "cz": "Počet bodů (včetně prodloužení) → Méně než 226.5"
    },
-   "grade": "B",
-   "reason": "Cả 5 lần gặp gần nhất và 7 trong 10 trận gần đây của hai đội đều có từ 218 điểm, nhưng hai bên thiếu nhiều người ghi điểm.",
-   "out": "Timberwolves mất Anthony Edwards (mổ gối), Terrence Shannon Jr. (cổ tay), Bones Hyland (cổ chân); DiVincenzo và Kuminga chưa chắc đá. Thunder mất Chet Holmgren (gối), Jalen Williams (mổ cổ chân), Ajay Mitchell (đứt dây chằng gối), Cason Wallace (mổ vai), Jaylin Williams (ốm).",
+   "grade": "A",
+   "reason": "7 trong 10 trận gần nhất của hai đội và 4 trong 5 lần gặp nhau có dưới 227 điểm.",
+   "out": "Clippers mất Darius Garland (cổ chân), Bradley Beal (đầu gối), Isaiah Jackson (ốm), Jordan Miller (vai). Grizzlies mất Ty Jerome (gân kheo), GG Jackson (bàn chân), Quinten Post (cổ chân), Karim Lopez (gân kheo).",
    "checks": {
     "h2h": "ok",
     "form": "ok",
     "venue": "ok",
     "goals": "ok",
-    "squad": "no",
+    "squad": "ok",
     "motive": "na"
    },
-   "h2h": "5 lần gặp gần nhất: Timberwolves thắng 113-106 (25.11.26), 123-111 (29.01.26), 112-107 (19.12.25); Thunder thắng 116-103 (15.03.26), 113-105 (26.11.25). Cả 5 trận có từ 218 điểm, nhưng 4 trận chỉ có 218-219 điểm.",
-   "form": "Tổng điểm 5 trận gần nhất. Thunder: 206, 244, 230, 230, 215 (3 trận trên 217.5). Timberwolves: 200, 232, 247, 239, 234 (4 trận). Gộp lại 7/10, vừa đủ 70%. Đúng sân: Timberwolves sân nhà 3/3, Thunder sân khách 2/3.",
-   "goals": "10 trận gần nhất: Timberwolves ghi 114,9, thủng 114 điểm. Thunder ghi 113,9, thủng 110,9 điểm.",
-   "squad": "Tin 24.12. Hai đội mất nhiều tay ghi điểm nên không đạt mục lực lượng. Alex Caruso (Thunder) đá lại. Shai Gilgeous-Alexander không có tên trong danh sách chấn thương.",
-   "risk": "Hai đội thiếu người ghi điểm và 4 trong 5 lần gặp trước chỉ vừa qua mức. Trận gần nhất của mỗi đội đều dưới 217.5.",
+   "h2h": "5 lần gặp gần nhất: Grizzlies thắng 115-97 (25.11.26), 121-103 (15.12.25), 107-98 (05.12.25), 112-107 (28.11.25); Clippers thắng 123-120 (07.03.26). 4 trong 5 trận dưới 227 điểm (80%).",
+   "form": "Tổng điểm 5 trận gần nhất. Clippers: 195, 223, 256, 214, 223 (4 trận dưới 226.5). Grizzlies: 219, 235, 201, 192, 245 (3 trận). Gộp lại 7/10, vừa đủ 70%. Đúng sân: Clippers sân nhà 2/3, Grizzlies sân khách 1/1, gộp 3/4 (75%).",
+   "goals": "Tính trên 100 lượt bóng: Grizzlies ghi 114,8, thủng 108,1; Clippers ghi 106,6, thủng 114. Với nhịp trận khoảng 100 lượt, ước tính khoảng 223 điểm, thấp hơn mức 226.5.",
+   "squad": "Tin 26.12. Garland và Jerome là hai tay ghi điểm nhiều nhất của mỗi đội (18,9 và 21,9 điểm mỗi trận), cả hai đều vắng, nghiêng về ít điểm. Keaton Wagler (Clippers) không còn trong danh sách chấn thương.",
+   "risk": "Grizzlies vừa ghi 141 điểm trước Toronto. Ước tính chỉ thấp hơn mức kèo khoảng 3-4 điểm.",
    "sources": [
     {
      "n": "StatChasers",
-     "u": "https://statchasers.com/nba/minnesota-timberwolves-vs-oklahoma-city-thunder/2026-12-25/"
+     "u": "https://statchasers.com/nba/la-clippers-vs-memphis-grizzlies/2026-12-26/"
     },
     {
-     "n": "ESPN trước trận",
-     "u": "https://www.espn.com/nba/preview?gameId=401909100"
+     "n": "Dailysports",
+     "u": "https://dailysports.net/predictions/can-the-hosts-build-on-their-long-awaited-victory-los-angeles-clippers-vs-memphis-grizzlies-prediction-27122026/"
     },
     {
-     "n": "TalkBasket (danh sách chấn thương)",
-     "u": "https://www.talkbasket.net/236239-nba-injury-report-curry-doncic-lebron-listed-on-christmas-day"
+     "n": "ESPN (chấn thương)",
+     "u": "https://www.espn.com/nba/injuries"
     },
     {
-     "n": "HoopsRumors",
-     "u": "https://hoopsrumors.com/2026/12/injury-notes-doncic-curry-nuggets-knicks-caruso-kuminga.html"
+     "n": "DraftKings (chấn thương)",
+     "u": "https://dknetwork.draftkings.com/2026/12/25/caleb-wilson-headlines-todays-nba-injury-report-saturday-12-26-26/"
     }
    ],
    "feed": {
     "src": "espn",
     "path": "basketball/nba",
-    "id": "401909100"
+    "id": "401910194"
    },
    "rule": {
-    "t": "over",
-    "line": 217.5,
+    "t": "under",
+    "line": 226.5,
     "ot": true
    }
   },
   {
-   "id": "lakers-sixers-p55",
-   "time": "23:00",
+   "id": "nets-pelicans-u2315",
+   "time": "00:00 (mai)",
    "sport": "Bóng rổ",
    "league": "NBA",
-   "match": "LA Lakers – Philadelphia 76ers",
-   "selection": "LA Lakers được chấp +5.5 (gồm hiệp phụ)",
+   "match": "Brooklyn Nets – New Orleans Pelicans",
+   "selection": "Xỉu 231.5 điểm (gồm hiệp phụ)",
    "market": [
-    1.5,
-    2.6
+    1.52,
+    2.55
    ],
    "bet": {
-    "u": "https://www.ifortuna.cz/sazeni/basketbal/usa-1/nba/la-lakers-philadelphia-76ers?tab=offer",
-    "cz": "Handicap v zápasu (včetně prodloužení) → LA Lakers (+5.5)"
+    "u": "https://www.ifortuna.cz/sazeni/basketbal/usa-1/nba/brooklyn-nets-new-orleans-pelicans?tab=offer",
+    "cz": "Počet bodů (včetně prodloužení) → Méně než 231.5"
    },
    "grade": "B",
-   "reason": "Lakers thắng 8 trong 10 trận gần nhất, 76ers thua 6 trong 7 trận; Lakers mất Doncic nhưng được chấp 5.5 điểm.",
-   "out": "Lakers mất Luka Doncic (đùi), người ghi điểm nhiều nhất giải. 76ers mất Joel Embiid (cổ chân), Ariel Hukporti (gân gót). LeBron James (lưng) và Adem Bona (gân kheo) nhiều khả năng vẫn đá.",
-   "checks": {
-    "h2h": "ok",
-    "form": "ok",
-    "venue": "na",
-    "goals": "ok",
-    "squad": "no",
-    "motive": "na"
-   },
-   "h2h": "5 lần gặp gần nhất: Lakers thắng 119-115 (05.02.26), 112-108 (07.12.25), 116-106 (08.11.24), 101-94 (22.03.24), thua 104-118 (28.01.25). 4 trong 5 trận trúng cửa +5.5 (80%).",
-   "form": "Lakers 23-7, 5 trận gần nhất thắng 4: 110-132, 109-108, 114-106, 131-116, 121-118. 76ers 19-11, 5 trận gần nhất thắng 1: 97-124, 96-107, 111-108, 101-133, 100-118. Lakers sân nhà 10-4, 76ers sân khách 8-5.",
-   "goals": "5 trận gần nhất: Lakers ghi 117, thủng 116 điểm. 76ers ghi 101, thủng 118 điểm. Số của Lakers phần lớn là khi còn Doncic (trung bình 36 điểm mỗi trận).",
-   "squad": "Tin 24-25.12. Doncic đã bị loại khỏi trận này, tỷ lệ đã đổi theo (hai đội gần ngang nhau). 76ers thiếu Embiid.",
-   "risk": "Không có Doncic, hàng công Lakers yếu đi nhiều. Trận gần nhất Lakers thua đậm 110-132.",
-   "sources": [
-    {
-     "n": "StatChasers",
-     "u": "https://statchasers.com/nba/los-angeles-lakers-vs-philadelphia-76ers/2026-12-25/"
-    },
-    {
-     "n": "BangTheBook",
-     "u": "https://bangthebook.com/philadelphia-76ers-vs-los-angeles-lakers-prediction-2026-12-25/"
-    },
-    {
-     "n": "HoopsRumors",
-     "u": "https://hoopsrumors.com/2026/12/injury-notes-doncic-curry-nuggets-knicks-caruso-kuminga.html"
-    },
-    {
-     "n": "TalkBasket (danh sách chấn thương)",
-     "u": "https://www.talkbasket.net/236239-nba-injury-report-curry-doncic-lebron-listed-on-christmas-day"
-    },
-    {
-     "n": "ESPN",
-     "u": "https://www.espn.com/nba/story/_/id/50849172/nba-christmas-day-games-picks-schedules-odds-stats"
-    }
-   ],
-   "feed": {
-    "src": "espn",
-    "path": "basketball/nba",
-    "id": "401909099"
-   },
-   "rule": {
-    "t": "hcap",
-    "side": "home",
-    "line": 5.5,
-    "ot": true
-   }
-  },
-  {
-   "id": "knicks-spurs-15",
-   "time": "18:00",
-   "sport": "Bóng rổ",
-   "league": "NBA",
-   "match": "New York Knicks – San Antonio Spurs",
-   "selection": "San Antonio Spurs chấp -1.5 (gồm hiệp phụ)",
-   "market": [
-    1.54,
-    2.5
-   ],
-   "bet": {
-    "u": "https://www.ifortuna.cz/sazeni/basketbal/usa-1/nba/new-york-knicks-san-antonio-spurs?tab=offer",
-    "cz": "Handicap v zápasu (včetně prodloužení) → San Antonio Spurs (-1.5)"
-   },
-   "grade": "B",
-   "reason": "Spurs 26 thắng 6 thua gặp Knicks chỉ thắng 3 trong 10 trận gần nhất; chỉ cần thắng cách 2 điểm.",
-   "out": "Spurs mất De’Aaron Fox và Keldon Johnson (gân kheo), Jayden Quaintance (đầu gối). Knicks mất Miles McBride (háng), Landry Shamet và Mohamed Diawara (bắp chân); Jordan Clarkson chưa chắc đá (gan bàn chân).",
+   "reason": "8 trong 10 trận gần nhất của hai đội có dưới 232 điểm, nhưng hai đội gặp nhau thường nhiều điểm hơn.",
+   "out": "Pelicans: Bennedict Mathurin (bàn chân) và Karlo Matković (gân gót) chưa chắc đá; Zion Williamson vắng trận 23.12 vì việc riêng, trận này chưa rõ. Nets mất Nolan Traore (gân kheo).",
    "checks": {
     "h2h": "no",
     "form": "ok",
-    "venue": "ok",
+    "venue": "na",
     "goals": "ok",
-    "squad": "no",
+    "squad": "ok",
     "motive": "na"
    },
-   "h2h": "4 trận chung kết tháng 6.2026 có tỷ số: Knicks thắng 105-104, 107-106, 94-90; Spurs thắng 115-111. Spurs chỉ thắng 1 trong 4 trận (25%).",
-   "form": "Spurs 26 thắng 6 thua, 5 trận gần nhất thắng 4: 94-90, 118-103, 109-96, 107-111, 106-93. Knicks 10 trận gần nhất chỉ thắng 3 và đang thua 3 trận liền. Ba trận sân khách gần nhất của Spurs đều thắng cách từ 4 điểm. Knicks thua 4 trong 5 trận sân nhà gần nhất.",
-   "goals": "5 trận gần nhất: Spurs ghi 106,8, thủng 98,6 điểm. Knicks ghi 109,2, thủng 112,4 điểm. Ước tính Spurs hơn khoảng 5-6 điểm, chưa tính lợi thế sân nhà của Knicks.",
-   "squad": "Tin 24.12. Fox và Keldon Johnson đã vắng từ trận trước nên tỷ lệ đã tính. Wembanyama và Harper không có tên trong danh sách chấn thương. Jalen Brunson (Knicks) có nguồn ghi đau cổ tay, nhưng vẫn đá trận ngày 23.12.",
-   "risk": "Thiếu Fox và Keldon Johnson. Knicks thắng cả loạt chung kết tháng 6 trước chính Spurs.",
+   "h2h": "5 lần gặp gần nhất: Nets thắng 121-116 sau hiệp phụ (10.12.26), 145-111 (11.11.26), 119-101 (06.12.25), 119-114 (08.04.25); Pelicans thắng 116-113 (14.01.26). Chỉ 2 trong 5 trận dưới 232 điểm (40%).",
+   "form": "Tổng điểm 5 trận gần nhất. Pelicans: 227, 235, 205, 192, 206 (4 trận dưới 231.5). Nets: 242, 198, 207, 207, 184 (4 trận). Gộp lại 8/10 (80%). Không đủ dữ liệu để tách sân nhà/khách cho cả hai đội.",
+   "goals": "Tính trên 100 lượt bóng: Nets ghi 109,3, thủng 113,6; Pelicans ghi 108,1, thủng 114,2. Với nhịp trận khoảng 101 lượt, ước tính khoảng 225 điểm, thấp hơn mức 231.5.",
+   "squad": "Tin 23-26.12. Các ca chưa chắc đá đều là người ghi điểm của Pelicans, nghiêng về ít điểm.",
+   "risk": "Hai lần gặp trong mùa này đều vượt 231.5 điểm, gồm một trận 256 điểm.",
    "sources": [
     {
-     "n": "ESPN",
-     "u": "https://www.espn.com/nba/story/_/id/50849172/nba-christmas-day-games-picks-schedules-odds-stats"
+     "n": "StatChasers",
+     "u": "https://statchasers.com/nba/brooklyn-nets-vs-new-orleans-pelicans/2026-12-26/"
     },
     {
-     "n": "TalkBasket (danh sách chấn thương)",
-     "u": "https://www.talkbasket.net/236239-nba-injury-report-curry-doncic-lebron-listed-on-christmas-day"
+     "n": "ESPN (chấn thương)",
+     "u": "https://www.espn.com/nba/injuries"
     },
     {
-     "n": "HoopsRumors",
-     "u": "https://hoopsrumors.com/2026/12/injury-notes-doncic-curry-nuggets-knicks-caruso-kuminga.html"
-    },
-    {
-     "n": "ESPN lịch Knicks",
-     "u": "https://www.espn.com/nba/team/schedule/_/name/ny"
-    },
-    {
-     "n": "Scores24",
-     "u": "https://scores24.live/en/basketball/m-25-12-2026-new-york-knicks-san-antonio-spurs-prediction"
+     "n": "DraftKings (chấn thương)",
+     "u": "https://dknetwork.draftkings.com/2026/12/25/caleb-wilson-headlines-todays-nba-injury-report-saturday-12-26-26/"
     }
    ],
    "feed": {
     "src": "espn",
     "path": "basketball/nba",
-    "id": "401909097"
+    "id": "401910190"
+   },
+   "rule": {
+    "t": "under",
+    "line": 231.5,
+    "ot": true
+   }
+  },
+  {
+   "id": "chesterfield-northampton",
+   "time": "16:00",
+   "sport": "Bóng đá",
+   "league": "League Two (hạng 4 Anh)",
+   "match": "Chesterfield – Northampton",
+   "selection": "Chesterfield thắng (90 phút)",
+   "market": [
+    1.52,
+    4.3,
+    5.6
+   ],
+   "bet": {
+    "u": "https://www.ifortuna.cz/sazeni/fotbal/anglie-4/4-anglie/chesterfield-northampton?tab=offer",
+    "cz": "Výsledek zápasu → Chesterfield"
+   },
+   "grade": "B",
+   "reason": "Chesterfield thắng 4 trong 5 trận gần nhất, Northampton không thắng trận nào trong 5 trận và ghi ít bàn nhất giải.",
+   "out": "Chesterfield mất hậu vệ Lewis Gordon (bắp chân); Dylan Duffy (sưng cổ chân) và Josh Koroma (gân kheo, đã tập lại) chưa chắc đá. Northampton mất Matty Warhurst, Jack Perkins, Liam Shaw (đều đau đầu gối).",
+   "checks": {
+    "h2h": "no",
+    "form": "ok",
+    "venue": "no",
+    "goals": "ok",
+    "squad": "ok",
+    "motive": "ok"
+   },
+   "h2h": "3 lần gặp có tỷ số: Chesterfield thắng 1-0 (05.11.22), 3-1 (17.09.16), thua 1-3 (11.02.17). Thắng 2 trong 3 (67%), chưa tới 70%.",
+   "form": "Chesterfield 5 trận gần nhất: thua 1-3, thắng 1-0, 1-0, 2-0, 4-1. Northampton: hòa 2-2, thua 0-1, 0-1, 0-3, hòa 1-1. Đúng sân: Chesterfield sân nhà thắng 6, hòa 3, thua 1 (60% thắng); Northampton sân khách chỉ thắng 1 trong 10 trận.",
+   "goals": "Sau 20 vòng: Chesterfield ghi 35 bàn, hiệu số +10, riêng sân nhà ghi 22 bàn trong 10 trận. Northampton ghi 16 bàn, sân khách 7 bàn trong 10 trận.",
+   "squad": "Tin 24-25.12. Không thấy tin ai bị treo giò. Chesterfield hạng 3, kém hai đội đầu 3 điểm; Northampton hạng 20.",
+   "risk": "Chesterfield vừa thua Accrington 1-3 và hòa 3 trong 10 trận sân nhà.",
+   "sources": [
+    {
+     "n": "Squawka",
+     "u": "https://www.squawka.com/en/news/previews/chesterfield-vs-northampton-predictions-saturday-26-12-2026/"
+    },
+    {
+     "n": "William Hill",
+     "u": "https://news.williamhill.com/football/league-two/predictions-betting-tips-saturday-26-december/"
+    },
+    {
+     "n": "Beloud (chấn thương)",
+     "u": "https://www.beloud.com/news/153991343"
+    }
+   ]
+  },
+  {
+   "id": "colts-bengals-55",
+   "time": "22:30",
+   "sport": "Bóng bầu dục Mỹ",
+   "league": "NFL, tuần 16",
+   "match": "Indianapolis Colts – Cincinnati Bengals",
+   "selection": "Cincinnati Bengals chấp -5.5 (gồm hiệp phụ)",
+   "market": [
+    1.53,
+    2.35
+   ],
+   "bet": {
+    "u": "https://www.ifortuna.cz/sazeni/americky-fotbal/usa-2/nfl/indianapolis-cincinnati?tab=offer",
+    "cz": "Handicap včetně prodloužení → Cincinnati -5.5"
+   },
+   "grade": "B",
+   "reason": "Bengals thắng 7 trong 10 trận gần nhất, cả 7 trận đều cách từ 7 điểm; Colts thua 8 trong 10 trận.",
+   "out": "Bengals mất S Kyle Dugger (cổ chân), DE Cedric Johnson (vai), LB Swayze Bozeman (cổ); RB Chase Brown (cổ chân) chưa chắc đá. Colts mất CB Sauce Gardner, DT Grover Stewart, LB CJ Allen (nghỉ dài hạn), CB Justin Walley (chấn động não).",
+   "checks": {
+    "h2h": "no",
+    "form": "ok",
+    "venue": "no",
+    "goals": "ok",
+    "squad": "no",
+    "motive": "ok"
+   },
+   "h2h": "5 lần gặp chính thức gần nhất: Bengals thắng 34-14 (10.12.23), 34-23 (09.09.18), 24-23 (29.10.17), thua 27-31 (18.10.20), 10-26 (04.01.15). Thắng cách từ 6 điểm 2 trong 5 trận (40%).",
+   "form": "Bengals 9-5, 5 trận gần nhất thắng thua xen kẽ: 20-22, 19-9, 10-27, 30-20, 20-45. Colts 4-10, 5 trận gần nhất: 14-20, 27-0, 30-34, 3-26, 24-22. Đúng sân: Bengals thắng cách từ 6 điểm 3 trong 7 trận sân khách.",
+   "goals": "Bengals sau 14 trận ghi 26,9, thủng 22,6 điểm. Colts 10 trận gần nhất ghi 18, thủng 24,7 điểm. Ước tính Bengals hơn khoảng 5,5 điểm, vừa bằng mức chấp.",
+   "squad": "Tin 24-25.12. QB Joe Burrow đau xương sườn nhưng vẫn đá. Bengals đang tranh ngôi đầu nhánh AFC North, Colts gần như hết mục tiêu.",
+   "risk": "Bengals vừa thua đậm 20-45 và chỉ thắng 2 trong 5 trận gần nhất. Hàng thủ thiếu người.",
+   "sources": [
+    {
+     "n": "ESPN lịch Bengals",
+     "u": "https://www.espn.com/nfl/team/schedule/_/name/cin"
+    },
+    {
+     "n": "Covers",
+     "u": "https://www.covers.com/sport/football/nfl/matchup/380144"
+    },
+    {
+     "n": "NFL.com (chấn thương)",
+     "u": "https://www.nfl.com/news/nfl-week-16-injury-report-2026-season"
+    },
+    {
+     "n": "News Tribune",
+     "u": "https://www.newstribune.com/news/2026/dec/25/bengals-pursue-bounce-back-win-against-struggling-colts/"
+    },
+    {
+     "n": "ESPN",
+     "u": "https://www.espn.com/nfl/story/_/id/50849746/week-16-picks-predictions-schedule-fantasy-odds-2026"
+    }
+   ],
+   "feed": {
+    "src": "espn",
+    "path": "football/nfl",
+    "id": "401873145"
    },
    "rule": {
     "t": "hcap",
     "side": "away",
-    "line": -1.5,
+    "line": -5.5,
     "ot": true
-   },
-   "live": {
-    "score": "91-93",
-    "at": "21:01",
-    "state": "end",
-    "result": "win"
    }
   },
   {
-   "id": "bears-packers",
-   "time": "19:00",
-   "sport": "Bóng bầu dục Mỹ",
-   "league": "NFL, tuần 16",
-   "match": "Chicago Bears – Green Bay Packers",
-   "selection": "Chicago Bears thắng (gồm hiệp phụ)",
+   "id": "sharks-vegas-p15",
+   "time": "04:07 (mai)",
+   "sport": "Khúc côn cầu",
+   "league": "NHL",
+   "match": "San Jose Sharks – Vegas Golden Knights",
+   "selection": "San Jose Sharks được chấp +1.5 (gồm hiệp phụ và luân lưu)",
    "market": [
-    1.53,
-    2.45
+    1.56,
+    2.38
    ],
    "bet": {
-    "u": "https://www.ifortuna.cz/sazeni/americky-fotbal/usa-2/nfl/chicago-green-bay?tab=offer",
-    "cz": "Vítěz zápasu včetně prodloužení → Chicago"
+    "u": "https://www.ifortuna.cz/sazeni/hokej/usa-3/nhl/san-jose-sharks-vegas-golden-knights-1?tab=offer",
+    "cz": "Handicap do rozhodnutí → 1 (+1.5)"
    },
    "grade": "B",
-   "reason": "Bears thắng 8 trong 10 trận gần nhất và thắng 6 trong 7 trận sân nhà mùa này.",
-   "out": "Bears mất CB Kyler Gordon (gân kheo), S Elijah Hicks (ngón chân), CB Clark Phillips III (đầu gối), LB Buddy Johnson (gân kheo); S Dillon Thieneman chưa chắc đá (chấn động não). Packers mất CB Brandon Cisse (cổ chân), CB Kamal Hadden (gân kheo), EDGE Collin Oliver (bắp chân).",
+   "reason": "Sharks thắng 5 trận liền và 7 trong 10 trận gần nhất, Vegas chỉ thắng 4 trong 10; Sharks thua cách 1 bàn vẫn trúng.",
+   "out": "Sharks mất thủ môn chính Yaroslav Askarov (tay), Igor Chernyshov và Quentin Musty (thân trên); Ivar Stenberg và Michael Misa chưa chắc đá. Vegas mất Brett Howden; Rasmus Andersson và Victor Olofsson chưa chắc đá.",
    "checks": {
-    "h2h": "na",
+    "h2h": "no",
     "form": "ok",
-    "venue": "no",
+    "venue": "ok",
     "goals": "ok",
     "squad": "no",
     "motive": "ok"
    },
-   "h2h": "Thiếu dữ liệu. Mùa này gặp 1 lần: Bears thua 7-31 trên sân Packers (11.10.26), khi đó thiếu QB Caleb Williams.",
-   "form": "Bears 11-3, 10 trận gần nhất thắng 8, vừa thua Buffalo 28-34. Packers 8-6, 10 trận gần nhất thắng 6, vừa thắng Miami 28-7. Bears sân nhà 6-1, Packers sân khách 4-3. Gộp đúng sân 9/14 (64%), chưa tới 70%.",
-   "goals": "Sau 14 trận: Bears ghi 27,5, thủng 21,3 điểm. Packers ghi 24,1, thủng 22,4 điểm. Ước tính Bears hơn khoảng 2 điểm, chưa tính sân nhà.",
-   "squad": "Tin 24.12. Bears thiếu 4 người hàng thủ. TE Colston Loveland (Bears), RB Josh Jacobs và WR Christian Watson (Packers) đều đá được. Hai đội cùng bảng đấu, trận ảnh hưởng trực tiếp suất đá loại trực tiếp.",
-   "risk": "Hàng thủ Bears thiếu người, và lượt đi Packers thắng đậm 31-7.",
+   "h2h": "8 lần gặp gần nhất: Sharks thắng 4-3 (16.12.26), 4-1 (27.11.26); thua 2-7 (11.01.26), 2-7 (23.12.25), 3-4 (29.11.25), 3-4 (09.10.25), 2-4 (07.01.25), 3-6 (27.12.24). Trúng cửa +1.5 4 trong 8 trận (50%), nhưng mùa này thắng cả 2.",
+   "form": "Sharks 5 trận gần nhất: 5-2, 2-1, 4-3, 5-2, 5-2, đều thắng. Vegas 5 trận gần nhất: 1-3, 4-1, 2-3, 3-4, 3-4. Đúng sân trong 10 trận gần nhất: Sharks sân nhà 3/3, Vegas sân khách 4/5 trận trúng cửa này, gộp 7/8 (88%).",
+   "goals": "Cả mùa: Sharks ghi 2,9, thủng 3,7 bàn. Vegas ghi 3,4, thủng 3 bàn. Ước tính Sharks kém khoảng 0,6 bàn, thấp hơn mức được chấp 1.5.",
+   "squad": "Tin 26.12. Alex Nedeljkovic bắt thay Askarov và thắng 4 trận bắt chính gần nhất. Hai đội cùng nhóm Pacific, Sharks vừa lên hạng 3.",
+   "risk": "Vegas được đánh giá cao hơn. Sharks thiếu thủ môn chính và chống bóng khi thiếu người kém gần nhất giải.",
    "sources": [
     {
-     "n": "Packers.com (chấn thương)",
-     "u": "https://www.packers.com/news/packers-rule-out-three-list-one-questionable-vs-bears-week-16-injury-report"
+     "n": "PuckCast",
+     "u": "https://puckcast.ai/matchup/2026020611"
     },
     {
-     "n": "ESPN lịch Bears",
-     "u": "https://www.espn.in/nfl/team/schedule/_/name/chi"
+     "n": "Southern Sports Today",
+     "u": "https://www.southernsportstoday.com/2026/12/26/sharks-eye-first-6-game-win-streak-this-decade-host-vegas/"
     },
     {
-     "n": "Packers.com lịch đấu",
-     "u": "https://www.packers.com/schedule/2026/"
+     "n": "ESPN bảng xếp hạng",
+     "u": "https://www.espn.com/nhl/standings/_/view/wild-card"
     },
     {
-     "n": "CBS Sports",
-     "u": "https://www.cbssports.com/nfl/news/bears-vs-packers-prediction-how-to-watch-christmas-game/"
+     "n": "ESPN (chấn thương)",
+     "u": "https://www.espn.com/nhl/injuries"
     }
    ],
    "feed": {
     "src": "espn",
-    "path": "football/nfl",
-    "id": "401873141"
-   },
-   "rule": {
-    "t": "win",
-    "side": "home",
-    "ot": true
-   },
-   "live": {
-    "score": "21-19",
-    "at": "22:53",
-    "state": "end",
-    "result": "win"
-   }
-  },
-  {
-   "id": "seahawks-rams-15",
-   "time": "02:15 (mai)",
-   "sport": "Bóng bầu dục Mỹ",
-   "league": "NFL, tuần 16",
-   "match": "Seattle Seahawks – LA Rams",
-   "selection": "Seattle Seahawks chấp -1.5 (gồm hiệp phụ)",
-   "market": [
-    1.52,
-    2.36
-   ],
-   "bet": {
-    "u": "https://www.ifortuna.cz/sazeni/americky-fotbal/usa-2/nfl/seattle-la-rams?tab=offer",
-    "cz": "Handicap včetně prodloužení → Seattle -1.5"
-   },
-   "grade": "B",
-   "reason": "Seahawks thắng 4 trong 5 trận gần nhất, sân nhà 6-2; Rams thiếu hai người bắt bóng chính.",
-   "out": "Seahawks mất RB Zach Charbonnet (chấn động não), CB Josh Jobe (đầu gối), CB Julian Neal (gân kheo). Rams mất WR Davante Adams (gân kheo), WR Puka Nacua (đầu gối, nghỉ dài hạn), LB Omar Speights (đầu gối); Myles Garrett chưa chắc đá (đầu gối).",
-   "checks": {
-    "h2h": "no",
-    "form": "ok",
-    "venue": "na",
-    "goals": "ok",
-    "squad": "ok",
-    "motive": "ok"
-   },
-   "h2h": "9 lần gặp gần nhất (tính tới 25.01.26): Seahawks thắng 31-27, 38-37, 30-25, 19-16, 27-23; thua 19-21, 20-26, 16-17, 13-30. Seahawks thắng cách từ 2 điểm 4 trong 9 trận (44%).",
-   "form": "Seahawks 9-5, 5 trận gần nhất thắng 4: 25-17, 38-10, 36-10, 17-20, 21-13. Rams 8-6, 5 trận gần nhất thắng 3: 30-23, 12-27, 10-17, 26-13, 34-6. Sân nhà Seahawks 6-2, sân khách Rams 4-2.",
-   "goals": "5 trận gần nhất: Seahawks ghi 27,4, thủng 14 điểm. Rams ghi 22,4, thủng 17,2 điểm. Ước tính Seahawks hơn khoảng 4 điểm.",
-   "squad": "Tin 24.12. Rams thiếu hai người bắt bóng chính nên phần thiệt nghiêng về Rams. Rams kém Seahawks 1 trận trong cuộc đua suất đá loại trực tiếp cuối cùng.",
-   "risk": "Hai đội hay thắng thua sát nút: 7 trong 9 lần gặp chỉ cách nhau tối đa 5 điểm.",
-   "sources": [
-    {
-     "n": "Seattle Sports (chấn thương)",
-     "u": "https://sports.mynorthwest.com/nfl/seattle-seahawks/injury-report-seattle-seahawks-los-angeles-rams-3-out"
-    },
-    {
-     "n": "BangTheBook",
-     "u": "https://bangthebook.com/los-angeles-rams-vs-seattle-seahawks-prediction-2026-12-25/"
-    },
-    {
-     "n": "OG",
-     "u": "https://og.com/learn/rams-vs-seahawks-prediction-dec-25-2026"
-    },
-    {
-     "n": "Wikipedia (đối đầu)",
-     "u": "https://en.wikipedia.org/wiki/Rams%E2%80%93Seahawks_rivalry"
-    }
-   ],
-   "feed": {
-    "src": "espn",
-    "path": "football/nfl",
-    "id": "401873143"
+    "path": "hockey/nhl",
+    "id": "401893004"
    },
    "rule": {
     "t": "hcap",
     "side": "home",
-    "line": -1.5,
+    "line": 1.5,
     "ot": true
    }
+  },
+  {
+   "id": "boleslav-pardubice",
+   "time": "16:00",
+   "sport": "Khúc côn cầu",
+   "league": "Extraliga Séc",
+   "match": "Mladá Boleslav – Pardubice",
+   "selection": "Pardubice thắng (chỉ tính 60 phút)",
+   "market": [
+    1.6,
+    4.65,
+    4.35
+   ],
+   "bet": {
+    "u": "https://www.ifortuna.cz/sazeni/hokej/cesko-3/1-cesko-1/mlada-boleslav-pardubice-1?tab=offer",
+    "cz": "Výsledek zápasu → Pardubice"
+   },
+   "grade": "B",
+   "reason": "Pardubice đầu bảng, thắng trong 60 phút 8 trong 10 trận gần nhất; Mladá Boleslav thua 5 trận liền.",
+   "out": "Pardubice: đội trưởng Lukáš Sedlák bị thương từ tháng 10, dự kiến nghỉ hết năm, không có tên trận 22.12. Mladá Boleslav: Petr Zámorský (chấn động não) có thể vắng.",
+   "checks": {
+    "h2h": "na",
+    "form": "ok",
+    "venue": "ok",
+    "goals": "ok",
+    "squad": "no",
+    "motive": "na"
+   },
+   "h2h": "Thiếu dữ liệu. Chỉ có 2 trận mùa này có tỷ số, Pardubice thắng cả hai: 4-1 (25.09.26, sân khách), 4-0 (01.11.26, sân nhà).",
+   "form": "Pardubice 10 trận gần nhất: thắng 8 trong 60 phút, 2 trận hòa sau 60 phút rồi thắng (Olomouc 4-3, Litvínov 4-3). Mladá Boleslav thua 5 trận liền, vừa thua Karlovy Vary 1-4 và Sparta 1-4. Đúng sân: Pardubice thắng trong 60 phút 4 trong 5 trận sân khách gần nhất (80%).",
+   "goals": "Sau 29 trận: Pardubice ghi 3,7, thủng 2,3 bàn. Mladá Boleslav ghi 2,1, thủng 3,1 bàn. Ước tính Pardubice hơn khoảng 1,2 bàn.",
+   "squad": "Tin 22-26.12, riêng tin Sedlák từ tháng 10. Roman Červenka đã đá lại. Thủ môn Roman Will bị thay ra ở trận 22.12, Malcolm Subban vào thay; chưa rõ ai bắt hôm nay.",
+   "risk": "Hòa sau 60 phút là trượt, Pardubice đã 2 lần phải đá hiệp phụ trong 10 trận gần nhất.",
+   "sources": [
+    {
+     "n": "HC Dynamo Pardubice",
+     "u": "https://www.hcdynamo.cz/matches/MUZ"
+    },
+    {
+     "n": "Betarena",
+     "u": "https://www.betarena.cz/rubriky/hokej/extraliga/mlada-boleslav-dynamo-pardubice-tipsport-extraliga-online-2026-12-26_13700.html"
+    },
+    {
+     "n": "Hokejzpravy (bảng điểm)",
+     "u": "https://www.hokejzpravy.cz/rubriky/extraliga/trinec/ocelari-trinec-vitkovice-ridera-tipsport-extraliga-zive-prenos-2026-12-26_4510.html"
+    },
+    {
+     "n": "Sport.cz",
+     "u": "https://www.sport.cz/clanek/online-hokej-tipsport-extraliga-pardubice-karlovy-vary-22-12-2026-5554527"
+    }
+   ]
   }
  ],
  "mid": [
   {
-   "id": "celtics-heat-o2245",
-   "time": "20:30",
-   "sport": "Bóng rổ",
-   "league": "NBA",
-   "match": "Boston Celtics – Miami Heat",
-   "selection": "Tài 224.5 điểm (gồm hiệp phụ)",
+   "id": "boleslav-pardubice-15",
+   "time": "16:00",
+   "sport": "Khúc côn cầu",
+   "league": "Extraliga Séc",
+   "match": "Mladá Boleslav – Pardubice",
+   "selection": "Pardubice chấp -1.5 (thắng cách từ 2 bàn, chỉ tính 60 phút)",
    "market": [
-    1.72,
-    2.13
+    2.12,
+    1.7
    ],
    "bet": {
-    "u": "https://www.ifortuna.cz/sazeni/basketbal/usa-1/nba/boston-celtics-miami-heat-1?tab=offer",
-    "cz": "Počet bodů (včetně prodloužení) → Více než 224.5"
+    "u": "https://www.ifortuna.cz/sazeni/hokej/cesko-3/1-cesko-1/mlada-boleslav-pardubice-1?tab=offer",
+    "cz": "Handicap v zápasu → 2 (-1.5)"
    },
    "grade": "M",
-   "reason": "7 trong 10 trận gần nhất của hai đội và 4 trong 5 lần gặp nhau có từ 225 điểm.",
-   "out": "Celtics mất Amari Williams (nhổ răng khôn). Heat không có ai vắng, Andrew Wiggins đau lưng nhưng vẫn đá.",
-   "checks": {
-    "h2h": "ok",
-    "form": "ok",
-    "venue": "no",
-    "goals": "ok",
-    "squad": "ok",
-    "motive": "na"
-   },
-   "h2h": "5 lần gặp gần nhất: Celtics thắng 147-129 (01.04.26), 98-96 (06.02.26), 119-114 (15.01.26), 129-116 (19.12.25), thua 103-124 (02.04.25). 4 trong 5 trận có từ 225 điểm (80%).",
-   "form": "Tổng điểm 5 trận gần nhất. Celtics: 211, 233, 273, 233, 237 (4 trận trên 224.5). Heat: 253, 250, 226, 223, 219 (3 trận). Gộp lại 7/10, vừa đủ 70%. Đúng sân: Celtics sân nhà 4/5, Heat sân khách 0/1, gộp 4/6 (67%), chưa tới 70%.",
-   "goals": "5 trận gần nhất: Celtics ghi 124,4, thủng 113 điểm. Heat ghi 116, thủng 118,2 điểm. Cả mùa Heat ghi nhiều nhất giải (118,8), nhưng sân khách ít hơn khoảng 9 điểm.",
-   "squad": "Tin 24.12. Jayson Tatum và Derrick White không có tên trong danh sách chấn thương. Celtics 22-8, Heat 20-10.",
-   "risk": "Heat ghi ít điểm hơn hẳn khi đá sân khách; trận đầu tháng 2 hai đội chỉ có 194 điểm.",
-   "sources": [
-    {
-     "n": "StatChasers",
-     "u": "https://statchasers.com/nba/boston-celtics-vs-miami-heat/2026-12-25/"
-    },
-    {
-     "n": "BangTheBook",
-     "u": "https://bangthebook.com/miami-heat-vs-boston-celtics-prediction-2026-12-25/"
-    },
-    {
-     "n": "TalkBasket (danh sách chấn thương)",
-     "u": "https://www.talkbasket.net/236239-nba-injury-report-curry-doncic-lebron-listed-on-christmas-day"
-    },
-    {
-     "n": "ESPN",
-     "u": "https://www.espn.com/nba/story/_/id/50849172/nba-christmas-day-games-picks-schedules-odds-stats"
-    }
-   ],
-   "feed": {
-    "src": "espn",
-    "path": "basketball/nba",
-    "id": "401909098"
-   },
-   "rule": {
-    "t": "over",
-    "line": 224.5,
-    "ot": true
-   },
-   "live": {
-    "score": "131-85",
-    "at": "23:59",
-    "state": "end",
-    "result": "loss"
-   }
-  },
-  {
-   "id": "cahn-bacninh-15",
-   "time": "13:15",
-   "sport": "Bóng đá",
-   "league": "V.League, đá bù vòng 8",
-   "match": "Công an Hà Nội – Bắc Ninh",
-   "selection": "Công an Hà Nội chấp -1.5 (thắng cách từ 2 bàn)",
-   "market": [
-    1.73,
-    1.84
-   ],
-   "bet": {
-    "u": "https://www.ifortuna.cz/sazeni/fotbal/vietnam-2/1-vietnam/cong-an-bac-ninh?tab=offer",
-    "cz": "Handicap v zápasu → Cong An (-1.5)"
-   },
-   "grade": "M",
-   "reason": "Công an Hà Nội thắng 4 trong 5 trận gần nhất, Bắc Ninh đang thua 3 trận liền và chưa thắng trận sân khách nào.",
-   "out": "Bắc Ninh mất tiền vệ Mai Xuân Quyết (treo giò, đủ 3 thẻ vàng). Công an Hà Nội gần như đủ người, trung vệ Nguyễn Adou Leygley Minh cần theo dõi sau va chạm.",
-   "checks": {
-    "h2h": "na",
-    "form": "ok",
-    "venue": "na",
-    "goals": "no",
-    "squad": "ok",
-    "motive": "ok"
-   },
-   "h2h": "Thiếu dữ liệu. Hai đội chưa từng gặp nhau, Bắc Ninh mới lên hạng.",
-   "form": "Công an Hà Nội 5 trận gần nhất thắng 4, gồm 3-2 Đà Nẵng, 3-1 Hải Phòng, 3-1 Hoàng Anh Gia Lai, 5-0 Kashiwa Reysol; trận còn lại các nguồn ghi khác nhau (hòa, hoặc thua Ninh Bình 0-1). Bắc Ninh 5 trận gần nhất thắng 1, hòa 1, thua 3. Không đủ tỷ số để tách sân nhà/khách.",
-   "goals": "Công an Hà Nội ghi 11, thủng 5 bàn trong 5 trận gần nhất. Bắc Ninh sau 12 vòng ghi 9, thủng 12 bàn. Ước tính cách biệt khoảng 1 bàn, thấp hơn mức chấp 1.5.",
-   "squad": "Tin 24.12. Công an Hà Nội 27 điểm, kém Nam Định 3 điểm; thắng là bằng điểm đội đầu bảng. Bắc Ninh 12 điểm, hạng 11.",
-   "risk": "Bắc Ninh thủng ít bàn và hai trận gần nhất chỉ thua cách 1 bàn. Phần lời nhà cái của kèo này cao (12%).",
-   "sources": [
-    {
-     "n": "Bongda24h",
-     "u": "https://bongda24h.vn/nhan-dinh-bong-da-viet-nam/nhan-dinh-cahn-vs-bac-ninh-da-bu-vong-8-v-league-2026-2027-495-467951.html"
-    },
-    {
-     "n": "Thể Thao 247",
-     "u": "https://thethao247.vn/395-nhan-dinh-cong-an-ha-noi-vs-bac-ninh-thu-thach-truoc-hang-thu-li-lom-19h15-ngay-25-12-2026-c288-d453026.html"
-    },
-    {
-     "n": "Bongda.com.vn",
-     "u": "https://bongda.com.vn/soi-tran-cong-an-ha-noi-vs-bac-ninh-kho-cho-doi-khach-d860027.html"
-    }
-   ],
-   "live": {
-    "score": "5-2",
-    "at": "15:54",
-    "state": "end",
-    "result": "win"
-   }
-  },
-  {
-   "id": "bears-packers-35",
-   "time": "19:00",
-   "sport": "Bóng bầu dục Mỹ",
-   "league": "NFL, tuần 16",
-   "match": "Chicago Bears – Green Bay Packers",
-   "selection": "Chicago Bears chấp -3.5 (gồm hiệp phụ)",
-   "market": [
-    1.88,
-    1.83
-   ],
-   "bet": {
-    "u": "https://www.ifortuna.cz/sazeni/americky-fotbal/usa-2/nfl/chicago-green-bay?tab=offer",
-    "cz": "Handicap včetně prodloužení → Chicago -3.5"
-   },
-   "grade": "M",
-   "reason": "Bears thắng 8 trong 10 trận gần nhất, 7 trong 8 trận thắng đó cách từ 4 điểm.",
-   "out": "Bears mất CB Kyler Gordon (gân kheo), S Elijah Hicks (ngón chân), CB Clark Phillips III (đầu gối), LB Buddy Johnson (gân kheo); S Dillon Thieneman chưa chắc đá (chấn động não). Packers mất CB Brandon Cisse (cổ chân), CB Kamal Hadden (gân kheo), EDGE Collin Oliver (bắp chân).",
+   "reason": "Pardubice thắng cả hai lần gặp mùa này cách từ 3 bàn, nhưng ước tính cách biệt vẫn thấp hơn mức chấp.",
+   "out": "Pardubice: đội trưởng Lukáš Sedlák bị thương từ tháng 10, dự kiến nghỉ hết năm, không có tên trận 22.12. Mladá Boleslav: Petr Zámorský (chấn động não) có thể vắng.",
    "checks": {
     "h2h": "na",
     "form": "ok",
     "venue": "no",
     "goals": "no",
     "squad": "no",
-    "motive": "ok"
+    "motive": "na"
    },
-   "h2h": "Thiếu dữ liệu. Mùa này gặp 1 lần: Bears thua 7-31 trên sân Packers (11.10.26), khi đó thiếu QB Caleb Williams.",
-   "form": "Bears 11-3, 10 trận gần nhất thắng 8, vừa thua Buffalo 28-34. Packers 8-6, 10 trận gần nhất thắng 6, vừa thắng Miami 28-7. Bears thắng cách từ 4 điểm 5 trong 7 trận sân nhà; Packers thua cách từ 4 điểm 2 trong 7 trận sân khách. Gộp 7/14 (50%).",
-   "goals": "Sau 14 trận: Bears ghi 27,5, thủng 21,3 điểm. Packers ghi 24,1, thủng 22,4 điểm. Ước tính Bears hơn khoảng 2 điểm (chưa tính sân nhà), thấp hơn mức chấp 3.5.",
-   "squad": "Tin 24.12. Bears thiếu 4 người hàng thủ. TE Colston Loveland (Bears), RB Josh Jacobs và WR Christian Watson (Packers) đều đá được. Hai đội cùng bảng đấu, trận ảnh hưởng trực tiếp suất đá loại trực tiếp.",
-   "risk": "Hàng thủ Bears thiếu người, và lượt đi Packers thắng đậm 31-7.",
+   "h2h": "Thiếu dữ liệu. Chỉ có 2 trận mùa này có tỷ số, Pardubice thắng cả hai: 4-1 (25.09.26, sân khách), 4-0 (01.11.26, sân nhà).",
+   "form": "Pardubice 10 trận gần nhất: thắng 8 trong 60 phút, 2 trận hòa sau 60 phút rồi thắng (Olomouc 4-3, Litvínov 4-3). Mladá Boleslav thua 5 trận liền, vừa thua Karlovy Vary 1-4 và Sparta 1-4. Trong 10 trận đó Pardubice thắng cách từ 2 bàn 6 lần. Sân khách 5 trận gần nhất thắng cách từ 2 bàn 3 lần (60%).",
+   "goals": "Sau 29 trận: Pardubice ghi 3,7, thủng 2,3 bàn. Mladá Boleslav ghi 2,1, thủng 3,1 bàn. Ước tính Pardubice hơn khoảng 1,2 bàn, thấp hơn mức chấp 1.5.",
+   "squad": "Tin 22-26.12, riêng tin Sedlák từ tháng 10. Roman Červenka đã đá lại. Thủ môn Roman Will bị thay ra ở trận 22.12, Malcolm Subban vào thay; chưa rõ ai bắt hôm nay.",
+   "risk": "Thắng cách 1 bàn là trượt: 2 trong 10 trận gần nhất Pardubice chỉ thắng 1 bàn, 2 trận nữa phải đá thêm.",
    "sources": [
     {
-     "n": "Packers.com (chấn thương)",
-     "u": "https://www.packers.com/news/packers-rule-out-three-list-one-questionable-vs-bears-week-16-injury-report"
+     "n": "HC Dynamo Pardubice",
+     "u": "https://www.hcdynamo.cz/matches/MUZ"
     },
     {
-     "n": "ESPN lịch Bears",
-     "u": "https://www.espn.in/nfl/team/schedule/_/name/chi"
+     "n": "Betarena",
+     "u": "https://www.betarena.cz/rubriky/hokej/extraliga/mlada-boleslav-dynamo-pardubice-tipsport-extraliga-online-2026-12-26_13700.html"
     },
     {
-     "n": "Packers.com lịch đấu",
-     "u": "https://www.packers.com/schedule/2026/"
+     "n": "Hokejzpravy (bảng điểm)",
+     "u": "https://www.hokejzpravy.cz/rubriky/extraliga/trinec/ocelari-trinec-vitkovice-ridera-tipsport-extraliga-zive-prenos-2026-12-26_4510.html"
     },
     {
-     "n": "CBS Sports",
-     "u": "https://www.cbssports.com/nfl/news/bears-vs-packers-prediction-how-to-watch-christmas-game/"
+     "n": "Sport.cz",
+     "u": "https://www.sport.cz/clanek/online-hokej-tipsport-extraliga-pardubice-karlovy-vary-22-12-2026-5554527"
     }
-   ],
-   "feed": {
-    "src": "espn",
-    "path": "football/nfl",
-    "id": "401873141"
-   },
-   "rule": {
-    "t": "hcap",
-    "side": "home",
-    "line": -3.5,
-    "ot": true
-   },
-   "live": {
-    "score": "21-19",
-    "at": "22:53",
-    "state": "end",
-    "result": "loss"
-   }
+   ]
   }
  ],
  "tickets": [
   {
    "ids": [
-    "celtics-heat-o2205",
-    "wolves-thunder-o2175"
+    "wizards-blazers-u2295",
+    "clippers-grizzlies-u2265"
    ]
   },
   {
    "ids": [
-    "celtics-heat-o2205",
-    "wolves-thunder-o2175",
-    "lakers-sixers-p55"
+    "wizards-blazers-u2295",
+    "clippers-grizzlies-u2265",
+    "nets-pelicans-u2315"
    ]
   },
   {
    "ids": [
-    "celtics-heat-o2205",
-    "wolves-thunder-o2175",
-    "lakers-sixers-p55",
-    "knicks-spurs-15"
+    "wizards-blazers-u2295",
+    "clippers-grizzlies-u2265",
+    "nets-pelicans-u2315",
+    "chesterfield-northampton"
    ]
   }
  ],
@@ -1567,6 +1443,322 @@
      ],
      "odds": 2.4009,
      "result": "win"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-25",
+   "picks": [
+    {
+     "id": "celtics-heat-o2205",
+     "time": "20:30",
+     "sport": "Bóng rổ",
+     "league": "NBA",
+     "match": "Boston Celtics – Miami Heat",
+     "selection": "Tài 220.5 điểm (gồm hiệp phụ)",
+     "grade": "A",
+     "market": [
+      1.49,
+      2.65
+     ],
+     "reason": "8 trong 10 trận gần nhất của hai đội có từ 221 điểm, và 4 trong 5 lần gặp nhau cũng vậy.",
+     "out": "Celtics mất Amari Williams (nhổ răng khôn). Heat không có ai vắng, Andrew Wiggins đau lưng nhưng vẫn đá.",
+     "checks": {
+      "h2h": "ok",
+      "form": "ok",
+      "venue": "no",
+      "goals": "ok",
+      "squad": "ok",
+      "motive": "na"
+     },
+     "h2h": "5 lần gặp gần nhất: Celtics thắng 147-129 (01.04.26), 98-96 (06.02.26), 119-114 (15.01.26), 129-116 (19.12.25), thua 103-124 (02.04.25). 4 trong 5 trận có từ 221 điểm (80%).",
+     "form": "Tổng điểm 5 trận gần nhất. Celtics: 211, 233, 273, 233, 237 (4 trận trên 220.5). Heat: 253, 250, 226, 223, 219 (4 trận). Gộp lại 8/10 (80%). Đúng sân: Celtics sân nhà 4/5, Heat sân khách 0/1, gộp 4/6 (67%), chưa tới 70%.",
+     "goals": "5 trận gần nhất: Celtics ghi 124,4, thủng 113 điểm. Heat ghi 116, thủng 118,2 điểm. Cả mùa Heat ghi nhiều nhất giải (118,8), nhưng sân khách ít hơn khoảng 9 điểm.",
+     "squad": "Tin 24.12. Jayson Tatum và Derrick White không có tên trong danh sách chấn thương. Celtics 22-8, Heat 20-10.",
+     "risk": "Heat ghi ít điểm hơn hẳn khi đá sân khách; trận đầu tháng 2 hai đội chỉ có 194 điểm.",
+     "odds": 1.49,
+     "result": "loss",
+     "score": "131-85"
+    },
+    {
+     "id": "wolves-thunder-o2175",
+     "time": "02:00 (mai)",
+     "sport": "Bóng rổ",
+     "league": "NBA",
+     "match": "Minnesota Timberwolves – Oklahoma City Thunder",
+     "selection": "Tài 217.5 điểm (gồm hiệp phụ)",
+     "grade": "B",
+     "market": [
+      1.49,
+      2.65
+     ],
+     "reason": "Cả 5 lần gặp gần nhất và 7 trong 10 trận gần đây của hai đội đều có từ 218 điểm, nhưng hai bên thiếu nhiều người ghi điểm.",
+     "out": "Timberwolves mất Anthony Edwards (mổ gối), Terrence Shannon Jr. (cổ tay), Bones Hyland (cổ chân); DiVincenzo và Kuminga chưa chắc đá. Thunder mất Chet Holmgren (gối), Jalen Williams (mổ cổ chân), Ajay Mitchell (đứt dây chằng gối), Cason Wallace (mổ vai), Jaylin Williams (ốm).",
+     "checks": {
+      "h2h": "ok",
+      "form": "ok",
+      "venue": "ok",
+      "goals": "ok",
+      "squad": "no",
+      "motive": "na"
+     },
+     "h2h": "5 lần gặp gần nhất: Timberwolves thắng 113-106 (25.11.26), 123-111 (29.01.26), 112-107 (19.12.25); Thunder thắng 116-103 (15.03.26), 113-105 (26.11.25). Cả 5 trận có từ 218 điểm, nhưng 4 trận chỉ có 218-219 điểm.",
+     "form": "Tổng điểm 5 trận gần nhất. Thunder: 206, 244, 230, 230, 215 (3 trận trên 217.5). Timberwolves: 200, 232, 247, 239, 234 (4 trận). Gộp lại 7/10, vừa đủ 70%. Đúng sân: Timberwolves sân nhà 3/3, Thunder sân khách 2/3.",
+     "goals": "10 trận gần nhất: Timberwolves ghi 114,9, thủng 114 điểm. Thunder ghi 113,9, thủng 110,9 điểm.",
+     "squad": "Tin 24.12. Hai đội mất nhiều tay ghi điểm nên không đạt mục lực lượng. Alex Caruso (Thunder) đá lại. Shai Gilgeous-Alexander không có tên trong danh sách chấn thương.",
+     "risk": "Hai đội thiếu người ghi điểm và 4 trong 5 lần gặp trước chỉ vừa qua mức. Trận gần nhất của mỗi đội đều dưới 217.5.",
+     "odds": 1.49,
+     "result": "win",
+     "score": "107-114"
+    },
+    {
+     "id": "lakers-sixers-p55",
+     "time": "23:00",
+     "sport": "Bóng rổ",
+     "league": "NBA",
+     "match": "LA Lakers – Philadelphia 76ers",
+     "selection": "LA Lakers được chấp +5.5 (gồm hiệp phụ)",
+     "grade": "B",
+     "market": [
+      1.5,
+      2.6
+     ],
+     "reason": "Lakers thắng 8 trong 10 trận gần nhất, 76ers thua 6 trong 7 trận; Lakers mất Doncic nhưng được chấp 5.5 điểm.",
+     "out": "Lakers mất Luka Doncic (đùi), người ghi điểm nhiều nhất giải. 76ers mất Joel Embiid (cổ chân), Ariel Hukporti (gân gót). LeBron James (lưng) và Adem Bona (gân kheo) nhiều khả năng vẫn đá.",
+     "checks": {
+      "h2h": "ok",
+      "form": "ok",
+      "venue": "na",
+      "goals": "ok",
+      "squad": "no",
+      "motive": "na"
+     },
+     "h2h": "5 lần gặp gần nhất: Lakers thắng 119-115 (05.02.26), 112-108 (07.12.25), 116-106 (08.11.24), 101-94 (22.03.24), thua 104-118 (28.01.25). 4 trong 5 trận trúng cửa +5.5 (80%).",
+     "form": "Lakers 23-7, 5 trận gần nhất thắng 4: 110-132, 109-108, 114-106, 131-116, 121-118. 76ers 19-11, 5 trận gần nhất thắng 1: 97-124, 96-107, 111-108, 101-133, 100-118. Lakers sân nhà 10-4, 76ers sân khách 8-5.",
+     "goals": "5 trận gần nhất: Lakers ghi 117, thủng 116 điểm. 76ers ghi 101, thủng 118 điểm. Số của Lakers phần lớn là khi còn Doncic (trung bình 36 điểm mỗi trận).",
+     "squad": "Tin 24-25.12. Doncic đã bị loại khỏi trận này, tỷ lệ đã đổi theo (hai đội gần ngang nhau). 76ers thiếu Embiid.",
+     "risk": "Không có Doncic, hàng công Lakers yếu đi nhiều. Trận gần nhất Lakers thua đậm 110-132.",
+     "odds": 1.5,
+     "result": "loss",
+     "score": "104-126"
+    },
+    {
+     "id": "knicks-spurs-15",
+     "time": "18:00",
+     "sport": "Bóng rổ",
+     "league": "NBA",
+     "match": "New York Knicks – San Antonio Spurs",
+     "selection": "San Antonio Spurs chấp -1.5 (gồm hiệp phụ)",
+     "grade": "B",
+     "market": [
+      1.54,
+      2.5
+     ],
+     "reason": "Spurs 26 thắng 6 thua gặp Knicks chỉ thắng 3 trong 10 trận gần nhất; chỉ cần thắng cách 2 điểm.",
+     "out": "Spurs mất De’Aaron Fox và Keldon Johnson (gân kheo), Jayden Quaintance (đầu gối). Knicks mất Miles McBride (háng), Landry Shamet và Mohamed Diawara (bắp chân); Jordan Clarkson chưa chắc đá (gan bàn chân).",
+     "checks": {
+      "h2h": "no",
+      "form": "ok",
+      "venue": "ok",
+      "goals": "ok",
+      "squad": "no",
+      "motive": "na"
+     },
+     "h2h": "4 trận chung kết tháng 6.2026 có tỷ số: Knicks thắng 105-104, 107-106, 94-90; Spurs thắng 115-111. Spurs chỉ thắng 1 trong 4 trận (25%).",
+     "form": "Spurs 26 thắng 6 thua, 5 trận gần nhất thắng 4: 94-90, 118-103, 109-96, 107-111, 106-93. Knicks 10 trận gần nhất chỉ thắng 3 và đang thua 3 trận liền. Ba trận sân khách gần nhất của Spurs đều thắng cách từ 4 điểm. Knicks thua 4 trong 5 trận sân nhà gần nhất.",
+     "goals": "5 trận gần nhất: Spurs ghi 106,8, thủng 98,6 điểm. Knicks ghi 109,2, thủng 112,4 điểm. Ước tính Spurs hơn khoảng 5-6 điểm, chưa tính lợi thế sân nhà của Knicks.",
+     "squad": "Tin 24.12. Fox và Keldon Johnson đã vắng từ trận trước nên tỷ lệ đã tính. Wembanyama và Harper không có tên trong danh sách chấn thương. Jalen Brunson (Knicks) có nguồn ghi đau cổ tay, nhưng vẫn đá trận ngày 23.12.",
+     "risk": "Thiếu Fox và Keldon Johnson. Knicks thắng cả loạt chung kết tháng 6 trước chính Spurs.",
+     "odds": 1.54,
+     "result": "win",
+     "score": "91-93"
+    },
+    {
+     "id": "bears-packers",
+     "time": "19:00",
+     "sport": "Bóng bầu dục Mỹ",
+     "league": "NFL, tuần 16",
+     "match": "Chicago Bears – Green Bay Packers",
+     "selection": "Chicago Bears thắng (gồm hiệp phụ)",
+     "grade": "B",
+     "market": [
+      1.53,
+      2.45
+     ],
+     "reason": "Bears thắng 8 trong 10 trận gần nhất và thắng 6 trong 7 trận sân nhà mùa này.",
+     "out": "Bears mất CB Kyler Gordon (gân kheo), S Elijah Hicks (ngón chân), CB Clark Phillips III (đầu gối), LB Buddy Johnson (gân kheo); S Dillon Thieneman chưa chắc đá (chấn động não). Packers mất CB Brandon Cisse (cổ chân), CB Kamal Hadden (gân kheo), EDGE Collin Oliver (bắp chân).",
+     "checks": {
+      "h2h": "na",
+      "form": "ok",
+      "venue": "no",
+      "goals": "ok",
+      "squad": "no",
+      "motive": "ok"
+     },
+     "h2h": "Thiếu dữ liệu. Mùa này gặp 1 lần: Bears thua 7-31 trên sân Packers (11.10.26), khi đó thiếu QB Caleb Williams.",
+     "form": "Bears 11-3, 10 trận gần nhất thắng 8, vừa thua Buffalo 28-34. Packers 8-6, 10 trận gần nhất thắng 6, vừa thắng Miami 28-7. Bears sân nhà 6-1, Packers sân khách 4-3. Gộp đúng sân 9/14 (64%), chưa tới 70%.",
+     "goals": "Sau 14 trận: Bears ghi 27,5, thủng 21,3 điểm. Packers ghi 24,1, thủng 22,4 điểm. Ước tính Bears hơn khoảng 2 điểm, chưa tính sân nhà.",
+     "squad": "Tin 24.12. Bears thiếu 4 người hàng thủ. TE Colston Loveland (Bears), RB Josh Jacobs và WR Christian Watson (Packers) đều đá được. Hai đội cùng bảng đấu, trận ảnh hưởng trực tiếp suất đá loại trực tiếp.",
+     "risk": "Hàng thủ Bears thiếu người, và lượt đi Packers thắng đậm 31-7.",
+     "odds": 1.53,
+     "result": "win",
+     "score": "21-19"
+    },
+    {
+     "id": "seahawks-rams-15",
+     "time": "02:15 (mai)",
+     "sport": "Bóng bầu dục Mỹ",
+     "league": "NFL, tuần 16",
+     "match": "Seattle Seahawks – LA Rams",
+     "selection": "Seattle Seahawks chấp -1.5 (gồm hiệp phụ)",
+     "grade": "B",
+     "market": [
+      1.52,
+      2.36
+     ],
+     "reason": "Seahawks thắng 4 trong 5 trận gần nhất, sân nhà 6-2; Rams thiếu hai người bắt bóng chính.",
+     "out": "Seahawks mất RB Zach Charbonnet (chấn động não), CB Josh Jobe (đầu gối), CB Julian Neal (gân kheo). Rams mất WR Davante Adams (gân kheo), WR Puka Nacua (đầu gối, nghỉ dài hạn), LB Omar Speights (đầu gối); Myles Garrett chưa chắc đá (đầu gối).",
+     "checks": {
+      "h2h": "no",
+      "form": "ok",
+      "venue": "na",
+      "goals": "ok",
+      "squad": "ok",
+      "motive": "ok"
+     },
+     "h2h": "9 lần gặp gần nhất (tính tới 25.01.26): Seahawks thắng 31-27, 38-37, 30-25, 19-16, 27-23; thua 19-21, 20-26, 16-17, 13-30. Seahawks thắng cách từ 2 điểm 4 trong 9 trận (44%).",
+     "form": "Seahawks 9-5, 5 trận gần nhất thắng 4: 25-17, 38-10, 36-10, 17-20, 21-13. Rams 8-6, 5 trận gần nhất thắng 3: 30-23, 12-27, 10-17, 26-13, 34-6. Sân nhà Seahawks 6-2, sân khách Rams 4-2.",
+     "goals": "5 trận gần nhất: Seahawks ghi 27,4, thủng 14 điểm. Rams ghi 22,4, thủng 17,2 điểm. Ước tính Seahawks hơn khoảng 4 điểm.",
+     "squad": "Tin 24.12. Rams thiếu hai người bắt bóng chính nên phần thiệt nghiêng về Rams. Rams kém Seahawks 1 trận trong cuộc đua suất đá loại trực tiếp cuối cùng.",
+     "risk": "Hai đội hay thắng thua sát nút: 7 trong 9 lần gặp chỉ cách nhau tối đa 5 điểm.",
+     "odds": 1.52,
+     "result": "win",
+     "score": "20-13"
+    },
+    {
+     "id": "celtics-heat-o2245",
+     "time": "20:30",
+     "sport": "Bóng rổ",
+     "league": "NBA",
+     "match": "Boston Celtics – Miami Heat",
+     "selection": "Tài 224.5 điểm (gồm hiệp phụ)",
+     "grade": "M",
+     "market": [
+      1.72,
+      2.13
+     ],
+     "reason": "7 trong 10 trận gần nhất của hai đội và 4 trong 5 lần gặp nhau có từ 225 điểm.",
+     "out": "Celtics mất Amari Williams (nhổ răng khôn). Heat không có ai vắng, Andrew Wiggins đau lưng nhưng vẫn đá.",
+     "checks": {
+      "h2h": "ok",
+      "form": "ok",
+      "venue": "no",
+      "goals": "ok",
+      "squad": "ok",
+      "motive": "na"
+     },
+     "h2h": "5 lần gặp gần nhất: Celtics thắng 147-129 (01.04.26), 98-96 (06.02.26), 119-114 (15.01.26), 129-116 (19.12.25), thua 103-124 (02.04.25). 4 trong 5 trận có từ 225 điểm (80%).",
+     "form": "Tổng điểm 5 trận gần nhất. Celtics: 211, 233, 273, 233, 237 (4 trận trên 224.5). Heat: 253, 250, 226, 223, 219 (3 trận). Gộp lại 7/10, vừa đủ 70%. Đúng sân: Celtics sân nhà 4/5, Heat sân khách 0/1, gộp 4/6 (67%), chưa tới 70%.",
+     "goals": "5 trận gần nhất: Celtics ghi 124,4, thủng 113 điểm. Heat ghi 116, thủng 118,2 điểm. Cả mùa Heat ghi nhiều nhất giải (118,8), nhưng sân khách ít hơn khoảng 9 điểm.",
+     "squad": "Tin 24.12. Jayson Tatum và Derrick White không có tên trong danh sách chấn thương. Celtics 22-8, Heat 20-10.",
+     "risk": "Heat ghi ít điểm hơn hẳn khi đá sân khách; trận đầu tháng 2 hai đội chỉ có 194 điểm.",
+     "odds": 1.72,
+     "result": "loss",
+     "score": "131-85"
+    },
+    {
+     "id": "cahn-bacninh-15",
+     "time": "13:15",
+     "sport": "Bóng đá",
+     "league": "V.League, đá bù vòng 8",
+     "match": "Công an Hà Nội – Bắc Ninh",
+     "selection": "Công an Hà Nội chấp -1.5 (thắng cách từ 2 bàn)",
+     "grade": "M",
+     "market": [
+      1.73,
+      1.84
+     ],
+     "reason": "Công an Hà Nội thắng 4 trong 5 trận gần nhất, Bắc Ninh đang thua 3 trận liền và chưa thắng trận sân khách nào.",
+     "out": "Bắc Ninh mất tiền vệ Mai Xuân Quyết (treo giò, đủ 3 thẻ vàng). Công an Hà Nội gần như đủ người, trung vệ Nguyễn Adou Leygley Minh cần theo dõi sau va chạm.",
+     "checks": {
+      "h2h": "na",
+      "form": "ok",
+      "venue": "na",
+      "goals": "no",
+      "squad": "ok",
+      "motive": "ok"
+     },
+     "h2h": "Thiếu dữ liệu. Hai đội chưa từng gặp nhau, Bắc Ninh mới lên hạng.",
+     "form": "Công an Hà Nội 5 trận gần nhất thắng 4, gồm 3-2 Đà Nẵng, 3-1 Hải Phòng, 3-1 Hoàng Anh Gia Lai, 5-0 Kashiwa Reysol; trận còn lại các nguồn ghi khác nhau (hòa, hoặc thua Ninh Bình 0-1). Bắc Ninh 5 trận gần nhất thắng 1, hòa 1, thua 3. Không đủ tỷ số để tách sân nhà/khách.",
+     "goals": "Công an Hà Nội ghi 11, thủng 5 bàn trong 5 trận gần nhất. Bắc Ninh sau 12 vòng ghi 9, thủng 12 bàn. Ước tính cách biệt khoảng 1 bàn, thấp hơn mức chấp 1.5.",
+     "squad": "Tin 24.12. Công an Hà Nội 27 điểm, kém Nam Định 3 điểm; thắng là bằng điểm đội đầu bảng. Bắc Ninh 12 điểm, hạng 11.",
+     "risk": "Bắc Ninh thủng ít bàn và hai trận gần nhất chỉ thua cách 1 bàn. Phần lời nhà cái của kèo này cao (12%).",
+     "odds": 1.73,
+     "result": "win",
+     "score": "5-2"
+    },
+    {
+     "id": "bears-packers-35",
+     "time": "19:00",
+     "sport": "Bóng bầu dục Mỹ",
+     "league": "NFL, tuần 16",
+     "match": "Chicago Bears – Green Bay Packers",
+     "selection": "Chicago Bears chấp -3.5 (gồm hiệp phụ)",
+     "grade": "M",
+     "market": [
+      1.88,
+      1.83
+     ],
+     "reason": "Bears thắng 8 trong 10 trận gần nhất, 7 trong 8 trận thắng đó cách từ 4 điểm.",
+     "out": "Bears mất CB Kyler Gordon (gân kheo), S Elijah Hicks (ngón chân), CB Clark Phillips III (đầu gối), LB Buddy Johnson (gân kheo); S Dillon Thieneman chưa chắc đá (chấn động não). Packers mất CB Brandon Cisse (cổ chân), CB Kamal Hadden (gân kheo), EDGE Collin Oliver (bắp chân).",
+     "checks": {
+      "h2h": "na",
+      "form": "ok",
+      "venue": "no",
+      "goals": "no",
+      "squad": "no",
+      "motive": "ok"
+     },
+     "h2h": "Thiếu dữ liệu. Mùa này gặp 1 lần: Bears thua 7-31 trên sân Packers (11.10.26), khi đó thiếu QB Caleb Williams.",
+     "form": "Bears 11-3, 10 trận gần nhất thắng 8, vừa thua Buffalo 28-34. Packers 8-6, 10 trận gần nhất thắng 6, vừa thắng Miami 28-7. Bears thắng cách từ 4 điểm 5 trong 7 trận sân nhà; Packers thua cách từ 4 điểm 2 trong 7 trận sân khách. Gộp 7/14 (50%).",
+     "goals": "Sau 14 trận: Bears ghi 27,5, thủng 21,3 điểm. Packers ghi 24,1, thủng 22,4 điểm. Ước tính Bears hơn khoảng 2 điểm (chưa tính sân nhà), thấp hơn mức chấp 3.5.",
+     "squad": "Tin 24.12. Bears thiếu 4 người hàng thủ. TE Colston Loveland (Bears), RB Josh Jacobs và WR Christian Watson (Packers) đều đá được. Hai đội cùng bảng đấu, trận ảnh hưởng trực tiếp suất đá loại trực tiếp.",
+     "risk": "Hàng thủ Bears thiếu người, và lượt đi Packers thắng đậm 31-7.",
+     "odds": 1.88,
+     "result": "loss",
+     "score": "21-19"
+    }
+   ],
+   "tickets": [
+    {
+     "n": 2,
+     "ids": [
+      "celtics-heat-o2205",
+      "wolves-thunder-o2175"
+     ],
+     "odds": 2.2201,
+     "result": "loss"
+    },
+    {
+     "n": 3,
+     "ids": [
+      "celtics-heat-o2205",
+      "wolves-thunder-o2175",
+      "lakers-sixers-p55"
+     ],
+     "odds": 3.3301,
+     "result": "loss"
+    },
+    {
+     "n": 4,
+     "ids": [
+      "celtics-heat-o2205",
+      "wolves-thunder-o2175",
+      "lakers-sixers-p55",
+      "knicks-spurs-15"
+     ],
+     "odds": 5.1284,
+     "result": "loss"
     }
    ]
   }
