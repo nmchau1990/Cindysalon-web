@@ -130,23 +130,23 @@ const genitiv = adultLesson({
   tip: 'Đọc 5 tin cho thuê nhà trên sreality.cz, gạch chân mọi cụm „blízko…, vedle…, bez…“.',
 }, `
 # words
-realitní kancelář | văn phòng bất động sản
-makléř | môi giới
-pronájem | cho thuê
-prodej | bán
-majitel | chủ sở hữu
-nájemník | người thuê
-centrum | trung tâm
-okraj města | ngoại ô
-sídliště | khu chung cư
-panelák | chung cư bê tông
-cihlový dům | nhà gạch
-přízemí | tầng trệt
-podkroví | tầng áp mái
-sklep | tầng hầm, kho
-garáž | ga-ra | 🚗
-zahrada | vườn | 🌳
-výhled | tầm nhìn
+realitní kancelář | văn phòng bất động sản |  | ž. · cách 2 realitní kanceláře · realitní kanceláře
+makléř | môi giới |  | m. · cách 2 makléře · makléři
+pronájem | cho thuê |  | m. · cách 2 pronájmu · pronájmy
+prodej | bán |  | m. · cách 2 prodeje · prodeje
+majitel | chủ sở hữu |  | m. · cách 2 majitele · majitelé
+nájemník | người thuê |  | m. · cách 2 nájemníka · nájemníci
+centrum | trung tâm |  | s. · cách 2 centra · centra
+okraj města | ngoại ô |  | m. · cách 2 okraje města · okraje měst
+sídliště | khu chung cư |  | s. · cách 2 sídliště · sídliště
+panelák | chung cư bê tông |  | m. · cách 2 paneláku · paneláky
+cihlový dům | nhà gạch |  | m. · cách 2 cihlového domu · cihlové domy
+přízemí | tầng trệt |  | s. · cách 2 přízemí · přízemí
+podkroví | tầng áp mái |  | s. · cách 2 podkroví · podkroví
+sklep | tầng hầm, kho |  | m. · cách 2 sklepa/sklepu · sklepy
+garáž | ga-ra | 🚗 | ž. · garáže · cách 2 sn. garáží
+zahrada | vườn | 🌳 | ž. · zahrady · cách 2 sn. zahrad
+výhled | tầm nhìn |  | m. · cách 2 výhledu · výhledy
 blízko | gần
 daleko od | xa
 vedle | bên cạnh
