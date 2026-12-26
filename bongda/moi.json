@@ -1,176 +1,369 @@
 {
- "date": "2026-12-25",
- "updated": "05:29 25.12.2026",
+ "date": "2026-12-26",
+ "updated": "08:09 26.12.2026",
  "status": "ok",
  "message": "",
  "compared": [
-  "NBA 5 trận",
-  "NFL 3 trận",
-  "NBL 1 trận"
+  "NHL 11 trận",
+  "Liiga 7 trận",
+  "Championship 12 trận",
+  "League 1 12 trận",
+  "League 2 12 trận",
+  "SHL 6 trận",
+  "NBA 7 trận",
+  "EPL 7 trận",
+  "PWHL 3 trận",
+  "NCAAF 5 trận",
+  "Belgium First Div 5 trận",
+  "Premiership - Scotland 5 trận",
+  "NFL 2 trận",
+  "NBL 2 trận",
+  "A-League 1 trận",
+  "Serie B - Italy 1 trận"
  ],
- "used": 9,
- "left": 473,
+ "used": 40,
+ "left": 433,
  "picks": [
   {
-   "id": "n-golden-state-warriors-denver-nuggets-h2",
-   "time": "04:30 (mai)",
-   "sport": "Bóng rổ",
-   "league": "NBA",
-   "match": "Golden State Warriors – Denver Nuggets",
-   "selection": "Denver Nuggets thắng (gồm hiệp phụ)",
+   "id": "n-fleetwood-crewe-alexandra-h3",
+   "time": "16:00",
+   "sport": "Bóng đá",
+   "league": "League 2",
+   "match": "Fleetwood – Crewe Alexandra",
+   "selection": "Fleetwood thắng",
    "market": [
-    1.53,
-    2.5
+    1.92,
+    3.6,
+    3.7
    ],
-   "fair": 0.6445,
-   "value": -0.0139,
-   "min": 1.56,
-   "ref": 1.52,
-   "src": "Pinnacle",
-   "grade": "K",
-   "bet": {
-    "u": "https://www.ifortuna.cz/sazeni/basketbal/usa-1/nba/golden-state-warriors-denver-nuggets?tab=offer",
-    "cz": "Vítěz zápasu (včetně prodloužení) → Denver Nuggets"
-   },
-   "feed": {
-    "src": "espn",
-    "path": "basketball/nba",
-    "id": "401909101"
-   },
-   "rule": {
-    "t": "win",
-    "side": "away",
-    "ot": true
-   }
-  },
-  {
-   "id": "n-los-lakers-philadelphia-76ers-h2",
-   "time": "23:00",
-   "sport": "Bóng rổ",
-   "league": "NBA",
-   "match": "LA Lakers – Philadelphia 76ers",
-   "selection": "Philadelphia 76ers thắng (gồm hiệp phụ)",
-   "market": [
-    1.9,
-    1.91
-   ],
-   "fair": 0.5174,
-   "value": -0.0169,
+   "fair": 0.5163,
+   "value": -0.0086,
    "min": 1.94,
    "ref": 1.88,
    "src": "Pinnacle",
-   "grade": "K",
+   "grade": "S",
    "bet": {
-    "u": "https://www.ifortuna.cz/sazeni/basketbal/usa-1/nba/la-lakers-philadelphia-76ers?tab=offer",
-    "cz": "Vítěz zápasu (včetně prodloužení) → Philadelphia 76ers"
+    "u": "https://www.ifortuna.cz/sazeni/fotbal/anglie-4/4-anglie/fleetwood-crewe-alexandra?tab=offer",
+    "cz": "Výsledek zápasu → Fleetwood"
    },
    "feed": {
     "src": "espn",
-    "path": "basketball/nba",
-    "id": "401909099"
+    "path": "soccer/all",
+    "id": "401880694"
    },
    "rule": {
     "t": "win",
-    "side": "away",
-    "ot": true
+    "side": "home"
    }
   },
   {
-   "id": "n-new-york-knicks-san-antonio-spurs-to",
-   "time": "18:00",
-   "sport": "Bóng rổ",
-   "league": "NBA",
-   "match": "New York Knicks – San Antonio Spurs",
-   "selection": "Tài 213.5 điểm (gồm hiệp phụ)",
+   "id": "n-cheltenham-port-vale-h3",
+   "time": "16:00",
+   "sport": "Bóng đá",
+   "league": "League 2",
+   "match": "Cheltenham – Port Vale",
+   "selection": "Port Vale thắng",
    "market": [
-    1.88,
-    1.93
+    1.89,
+    3.9,
+    3.55
    ],
-   "fair": 0.5189,
-   "value": -0.0245,
-   "min": 1.93,
-   "ref": 1.87,
+   "fair": 0.5243,
+   "value": -0.0091,
+   "min": 1.91,
+   "ref": 1.85,
    "src": "Pinnacle",
-   "grade": "K",
+   "grade": "S",
    "bet": {
-    "u": "https://www.ifortuna.cz/sazeni/basketbal/usa-1/nba/new-york-knicks-san-antonio-spurs?tab=offer",
-    "cz": "Počet bodů (včetně prodloužení) → Více než 213.5"
+    "u": "https://www.ifortuna.cz/sazeni/fotbal/anglie-4/4-anglie/cheltenham-port-vale?tab=offer",
+    "cz": "Výsledek zápasu → Port Vale"
    },
    "feed": {
     "src": "espn",
-    "path": "basketball/nba",
-    "id": "401909097"
+    "path": "soccer/all",
+    "id": "401880698"
    },
    "rule": {
-    "t": "over",
-    "line": 213.5,
+    "t": "win",
+    "side": "away"
+   }
+  },
+  {
+   "id": "n-skelleftea-lulea-h3",
+   "time": "15:15",
+   "sport": "Khúc côn cầu",
+   "league": "SHL",
+   "match": "Skelleftea – Lulea",
+   "selection": "Skelleftea thắng (60 phút, hòa là trượt)",
+   "market": [
+    1.61,
+    4.5,
+    4.4
+   ],
+   "fair": 0.6148,
+   "value": -0.0102,
+   "min": 1.63,
+   "ref": 1.56,
+   "src": "trung vị 8 nhà cái",
+   "grade": "K",
+   "bet": {
+    "u": "https://www.ifortuna.cz/sazeni/hokej/svedsko-5/1-svedsko-1/skelleftea-lulea?tab=offer",
+    "cz": "Výsledek zápasu → Skelleftea"
+   },
+   "rule0": {
+    "t": "win",
+    "side": "home"
+   },
+   "ev": [
+    "icehockey_sweden_hockey_league",
+    "cee562302c36e22c0f3797c62e0798c2"
+   ]
+  },
+  {
+   "id": "n-minnesota-wild-winnipeg-jets-h2",
+   "time": "01:07 (mai)",
+   "sport": "Khúc côn cầu",
+   "league": "NHL",
+   "match": "Minnesota Wild – Winnipeg Jets",
+   "selection": "Minnesota Wild thắng (gồm hiệp phụ)",
+   "market": [
+    1.51,
+    2.55
+   ],
+   "fair": 0.6554,
+   "value": -0.0103,
+   "min": 1.53,
+   "ref": 1.5,
+   "src": "Pinnacle",
+   "grade": "K",
+   "bet": {
+    "u": "https://www.ifortuna.cz/sazeni/hokej/usa-3/nhl/minnesota-wild-winnipeg-jets?tab=offer",
+    "cz": "Vítěz zápasu do rozhodnutí → Minnesota Wild"
+   },
+   "feed": {
+    "src": "espn",
+    "path": "hockey/nhl",
+    "id": "401893001"
+   },
+   "rule": {
+    "t": "win",
+    "side": "home",
     "ot": true
    }
   },
   {
-   "id": "n-minnesota-timberwolves-oklahoma-city-thunder-h2",
-   "time": "02:00 (mai)",
-   "sport": "Bóng rổ",
-   "league": "NBA",
-   "match": "Minnesota Timberwolves – Oklahoma City Thunder",
-   "selection": "Minnesota Timberwolves thắng (gồm hiệp phụ)",
+   "id": "n-carolina-hurricanes-pittsburgh-penguins-h3",
+   "time": "01:07 (mai)",
+   "sport": "Khúc côn cầu",
+   "league": "NHL",
+   "match": "Carolina Hurricanes – Pittsburgh Penguins",
+   "selection": "Carolina Hurricanes thắng (60 phút, hòa là trượt)",
    "market": [
     1.5,
-    2.6
+    4.7,
+    5.6
    ],
-   "fair": 0.6488,
-   "value": -0.0268,
-   "min": 1.55,
-   "ref": 1.51,
-   "src": "Pinnacle",
+   "fair": 0.6595,
+   "value": -0.0108,
+   "min": 1.52,
+   "ref": 1.46,
+   "src": "trung vị 12 nhà cái",
    "grade": "K",
    "bet": {
-    "u": "https://www.ifortuna.cz/sazeni/basketbal/usa-1/nba/minnesota-timberwolves-oklahoma-city-thunder?tab=offer",
-    "cz": "Vítěz zápasu (včetně prodloužení) → Minnesota Timberwolves"
+    "u": "https://www.ifortuna.cz/sazeni/hokej/usa-3/nhl/carolina-hurricanes-pittsburgh-penguins?tab=offer",
+    "cz": "Výsledek zápasu → Carolina Hurricanes"
    },
    "feed": {
     "src": "espn",
-    "path": "basketball/nba",
-    "id": "401909100"
+    "path": "hockey/nhl",
+    "id": "401892999"
    },
    "rule": {
     "t": "win",
-    "side": "home",
-    "ot": true
-   }
-  },
-  {
-   "id": "n-chicago-green-bay-h2",
-   "time": "19:00",
-   "sport": "Bóng bầu dục Mỹ",
-   "league": "NFL",
-   "match": "Chicago – Green Bay",
-   "selection": "Chicago thắng (gồm hiệp phụ)",
-   "market": [
-    1.53,
-    2.45
-   ],
-   "fair": 0.6358,
-   "value": -0.0272,
-   "min": 1.58,
-   "ref": 1.54,
-   "src": "Pinnacle",
-   "grade": "K",
-   "bet": {
-    "u": "https://www.ifortuna.cz/sazeni/americky-fotbal/usa-2/nfl/chicago-green-bay?tab=offer",
-    "cz": "Vítěz zápasu včetně prodloužení → Chicago"
-   },
-   "feed": {
-    "src": "espn",
-    "path": "football/nfl",
-    "id": "401873141"
-   },
-   "rule": {
-    "t": "win",
-    "side": "home",
-    "ot": true
+    "side": "home"
    }
   }
  ],
- "history": []
+ "history": [
+  {
+   "date": "2026-12-25",
+   "picks": [
+    {
+     "id": "n-golden-state-warriors-denver-nuggets-h2",
+     "time": "04:30 (mai)",
+     "sport": "Bóng rổ",
+     "league": "NBA",
+     "match": "Golden State Warriors – Denver Nuggets",
+     "selection": "Denver Nuggets thắng (gồm hiệp phụ)",
+     "market": [
+      1.53,
+      2.5
+     ],
+     "fair": 0.6445,
+     "value": -0.0139,
+     "min": 1.56,
+     "ref": 1.52,
+     "src": "Pinnacle",
+     "grade": "K",
+     "bet": {
+      "u": "https://www.ifortuna.cz/sazeni/basketbal/usa-1/nba/golden-state-warriors-denver-nuggets?tab=offer",
+      "cz": "Vítěz zápasu (včetně prodloužení) → Denver Nuggets"
+     },
+     "feed": {
+      "src": "espn",
+      "path": "basketball/nba",
+      "id": "401909101"
+     },
+     "rule": {
+      "t": "win",
+      "side": "away",
+      "ot": true
+     },
+     "odds": 1.53,
+     "result": "win",
+     "score": "108-116"
+    },
+    {
+     "id": "n-los-lakers-philadelphia-76ers-h2",
+     "time": "23:00",
+     "sport": "Bóng rổ",
+     "league": "NBA",
+     "match": "LA Lakers – Philadelphia 76ers",
+     "selection": "Philadelphia 76ers thắng (gồm hiệp phụ)",
+     "market": [
+      1.9,
+      1.91
+     ],
+     "fair": 0.5174,
+     "value": -0.0169,
+     "min": 1.94,
+     "ref": 1.88,
+     "src": "Pinnacle",
+     "grade": "K",
+     "bet": {
+      "u": "https://www.ifortuna.cz/sazeni/basketbal/usa-1/nba/la-lakers-philadelphia-76ers?tab=offer",
+      "cz": "Vítěz zápasu (včetně prodloužení) → Philadelphia 76ers"
+     },
+     "feed": {
+      "src": "espn",
+      "path": "basketball/nba",
+      "id": "401909099"
+     },
+     "rule": {
+      "t": "win",
+      "side": "away",
+      "ot": true
+     },
+     "odds": 1.9,
+     "result": "win",
+     "score": "104-126"
+    },
+    {
+     "id": "n-new-york-knicks-san-antonio-spurs-to",
+     "time": "18:00",
+     "sport": "Bóng rổ",
+     "league": "NBA",
+     "match": "New York Knicks – San Antonio Spurs",
+     "selection": "Tài 213.5 điểm (gồm hiệp phụ)",
+     "market": [
+      1.88,
+      1.93
+     ],
+     "fair": 0.5189,
+     "value": -0.0245,
+     "min": 1.93,
+     "ref": 1.87,
+     "src": "Pinnacle",
+     "grade": "K",
+     "bet": {
+      "u": "https://www.ifortuna.cz/sazeni/basketbal/usa-1/nba/new-york-knicks-san-antonio-spurs?tab=offer",
+      "cz": "Počet bodů (včetně prodloužení) → Více než 213.5"
+     },
+     "feed": {
+      "src": "espn",
+      "path": "basketball/nba",
+      "id": "401909097"
+     },
+     "rule": {
+      "t": "over",
+      "line": 213.5,
+      "ot": true
+     },
+     "odds": 1.88,
+     "result": "loss",
+     "score": "91-93"
+    },
+    {
+     "id": "n-minnesota-timberwolves-oklahoma-city-thunder-h2",
+     "time": "02:00 (mai)",
+     "sport": "Bóng rổ",
+     "league": "NBA",
+     "match": "Minnesota Timberwolves – Oklahoma City Thunder",
+     "selection": "Minnesota Timberwolves thắng (gồm hiệp phụ)",
+     "market": [
+      1.5,
+      2.6
+     ],
+     "fair": 0.6488,
+     "value": -0.0268,
+     "min": 1.55,
+     "ref": 1.51,
+     "src": "Pinnacle",
+     "grade": "K",
+     "bet": {
+      "u": "https://www.ifortuna.cz/sazeni/basketbal/usa-1/nba/minnesota-timberwolves-oklahoma-city-thunder?tab=offer",
+      "cz": "Vítěz zápasu (včetně prodloužení) → Minnesota Timberwolves"
+     },
+     "feed": {
+      "src": "espn",
+      "path": "basketball/nba",
+      "id": "401909100"
+     },
+     "rule": {
+      "t": "win",
+      "side": "home",
+      "ot": true
+     },
+     "odds": 1.5,
+     "result": "loss",
+     "score": "107-114"
+    },
+    {
+     "id": "n-chicago-green-bay-h2",
+     "time": "19:00",
+     "sport": "Bóng bầu dục Mỹ",
+     "league": "NFL",
+     "match": "Chicago – Green Bay",
+     "selection": "Chicago thắng (gồm hiệp phụ)",
+     "market": [
+      1.53,
+      2.45
+     ],
+     "fair": 0.6358,
+     "value": -0.0272,
+     "min": 1.58,
+     "ref": 1.54,
+     "src": "Pinnacle",
+     "grade": "K",
+     "bet": {
+      "u": "https://www.ifortuna.cz/sazeni/americky-fotbal/usa-2/nfl/chicago-green-bay?tab=offer",
+      "cz": "Vítěz zápasu včetně prodloužení → Chicago"
+     },
+     "feed": {
+      "src": "espn",
+      "path": "football/nfl",
+      "id": "401873141"
+     },
+     "rule": {
+      "t": "win",
+      "side": "home",
+      "ot": true
+     },
+     "odds": 1.53,
+     "result": "win",
+     "score": "21-19"
+    }
+   ]
+  }
+ ]
 }
