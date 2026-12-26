@@ -63,6 +63,12 @@
     "t": "under",
     "line": 229.5,
     "ot": true
+   },
+   "live": {
+    "score": "123-113",
+    "at": "23:49",
+    "state": "end",
+    "result": "loss"
    }
   },
   {
@@ -226,7 +232,13 @@
      "n": "Beloud (chấn thương)",
      "u": "https://www.beloud.com/news/153991343"
     }
-   ]
+   ],
+   "live": {
+    "score": "3-0",
+    "at": "23:49",
+    "state": "end",
+    "result": "win"
+   }
   },
   {
    "id": "colts-bengals-55",
@@ -403,7 +415,13 @@
      "n": "Sport.cz",
      "u": "https://www.sport.cz/clanek/online-hokej-tipsport-extraliga-pardubice-karlovy-vary-22-12-2026-5554527"
     }
-   ]
+   ],
+   "live": {
+    "score": "2-2",
+    "at": "23:49",
+    "state": "end",
+    "result": "loss"
+   }
   }
  ],
  "mid": [
@@ -455,7 +473,13 @@
      "n": "Sport.cz",
      "u": "https://www.sport.cz/clanek/online-hokej-tipsport-extraliga-pardubice-karlovy-vary-22-12-2026-5554527"
     }
-   ]
+   ],
+   "live": {
+    "score": "2-2",
+    "at": "23:49",
+    "state": "end",
+    "result": "loss"
+   }
   }
  ],
  "tickets": [
