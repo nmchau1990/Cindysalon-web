@@ -252,6 +252,12 @@
    "rule": {
     "t": "win",
     "side": "home"
+   },
+   "live": {
+    "score": "1-0",
+    "at": "23:53",
+    "state": "end",
+    "result": "win"
    }
   },
   {
@@ -316,6 +322,13 @@
     "t": "win",
     "side": "away",
     "ot": true
+   },
+   "live": {
+    "score": "6-6",
+    "min": "nghỉ giữa hiệp",
+    "at": "23:44",
+    "state": "live",
+    "now": "even"
    }
   }
  ],
