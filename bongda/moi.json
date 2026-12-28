@@ -1,216 +1,179 @@
 {
- "date": "2026-12-27",
- "updated": "07:48 27.12.2026",
+ "date": "2026-12-28",
+ "updated": "06:52 28.12.2026",
  "status": "ok",
  "message": "",
  "compared": [
-  "AHL 11 trận",
   "NHL 7 trận",
-  "HockeyAllsvenskan 7 trận",
-  "NBA 12 trận",
-  "NFL 9 trận",
-  "Serie B - Italy 9 trận",
-  "Belgium First Div 4 trận",
-  "PWHL 2 trận",
-  "EPL 3 trận",
-  "A-League 1 trận",
-  "Primeira Liga - Portugal 1 trận",
-  "Premiership - Scotland 1 trận"
+  "NCAAB 11 trận",
+  "SHL 6 trận",
+  "Liiga 5 trận",
+  "AHL 3 trận",
+  "Primeira Liga - Portugal 3 trận",
+  "NCAAF 2 trận",
+  "NBA 2 trận",
+  "PWHL 1 trận",
+  "NFL 1 trận",
+  "A-League 1 trận"
  ],
- "used": 30,
- "left": 403,
+ "used": 23,
+ "left": 380,
  "picks": [
   {
-   "id": "n-golden-state-warriors-minnesota-timberwolves-hc",
-   "time": "02:30 (mai)",
-   "sport": "Bóng rổ",
-   "league": "NBA",
-   "match": "Golden State Warriors – Minnesota Timberwolves",
-   "selection": "Minnesota Timberwolves chấp -2.5 (gồm hiệp phụ)",
+   "id": "n-virginia-tech-hokies-army-black-knights-hc",
+   "time": "20:00",
+   "sport": "Bóng bầu dục Mỹ",
+   "league": "NCAAF",
+   "match": "Virginia Tech Hokies – Army Black Knights",
+   "selection": "Army Black Knights chấp -3.5 (gồm hiệp phụ)",
    "market": [
-    2.0,
-    1.82
+    2.03,
+    1.7
    ],
-   "fair": 0.5015,
-   "value": 0.0029,
-   "min": 2.0,
-   "ref": 1.87,
-   "src": "trung vị 5 nhà cái",
+   "fair": 0.5068,
+   "value": 0.0288,
+   "min": 1.98,
+   "ref": 1.91,
+   "src": "Pinnacle",
    "grade": "T",
    "bet": {
-    "u": "https://www.ifortuna.cz/sazeni/basketbal/usa-1/nba/golden-state-warriors-minnesota-timberwolves?tab=offer",
-    "cz": "Handicap v zápasu (včetně prodloužení) → Minnesota Timberwolves (-2.5)"
+    "u": "https://www.ifortuna.cz/sazeni/americky-fotbal/usa-2/ncaa-2/virginia-tech-hokies-army-black-knights?tab=offer",
+    "cz": "Handicap včetně prodloužení → Army Black Knights -3.5"
    },
-   "feed": {
-    "src": "espn",
-    "path": "basketball/nba",
-    "id": "401910204"
-   },
-   "rule": {
+   "rule0": {
     "t": "hcap",
     "side": "away",
-    "line": -2.5,
+    "line": -3.5,
     "ot": true
-   }
+   },
+   "ev": [
+    "americanfootball_ncaaf",
+    "a4b7793adf371b39719d8a86e500e038"
+   ]
   },
   {
-   "id": "n-coventry-city-chelsea-h3",
-   "time": "15:00",
-   "sport": "Bóng đá",
-   "league": "EPL",
-   "match": "Coventry City – Chelsea",
-   "selection": "Chelsea thắng",
+   "id": "n-bjorkloven-malmo-h2",
+   "time": "19:00",
+   "sport": "Khúc côn cầu",
+   "league": "SHL",
+   "match": "Bjorkloven – Malmö",
+   "selection": "Malmö thắng (gồm hiệp phụ)",
    "market": [
-    1.68,
-    5.0,
-    4.1
+    1.6,
+    2.36
    ],
-   "fair": 0.5946,
-   "value": -0.001,
-   "min": 1.69,
-   "ref": 1.65,
+   "fair": 0.6226,
+   "value": -0.0039,
+   "min": 1.61,
+   "ref": 1.54,
    "src": "Pinnacle",
    "grade": "S",
    "bet": {
-    "u": "https://www.ifortuna.cz/sazeni/fotbal/anglie-4/1-anglie/coventry-city-chelsea?tab=offer",
-    "cz": "Výsledek zápasu → Chelsea"
+    "u": "https://www.ifortuna.cz/sazeni/hokej/svedsko-5/1-svedsko-1/bjorkloven-malmo?tab=offer",
+    "cz": "Vítěz zápasu do rozhodnutí → Malmö"
+   },
+   "rule0": {
+    "t": "win",
+    "side": "away",
+    "ot": true
+   },
+   "ev": [
+    "icehockey_sweden_hockey_league",
+    "63c0a9e3dd1c36df28587983c412e818"
+   ]
+  },
+  {
+   "id": "n-lukko-kalpa-h3",
+   "time": "17:30",
+   "sport": "Khúc côn cầu",
+   "league": "Liiga",
+   "match": "Lukko – KalPa",
+   "selection": "Lukko thắng (60 phút, hòa là trượt)",
+   "market": [
+    1.66,
+    4.3,
+    4.3
+   ],
+   "fair": 0.596,
+   "value": -0.0107,
+   "min": 1.68,
+   "ref": 1.61,
+   "src": "trung vị 10 nhà cái",
+   "grade": "K",
+   "bet": {
+    "u": "https://www.ifortuna.cz/sazeni/hokej/finsko-3/1-finsko-2/lukko-kalpa?tab=offer",
+    "cz": "Výsledek zápasu → Lukko"
+   },
+   "rule0": {
+    "t": "win",
+    "side": "home"
+   },
+   "ev": [
+    "icehockey_liiga",
+    "7270ae345cc7939aaca80c6d5ade1da5"
+   ]
+  },
+  {
+   "id": "n-djurgarden-hv71-h2",
+   "time": "19:00",
+   "sport": "Khúc côn cầu",
+   "league": "SHL",
+   "match": "Djurgarden – HV71",
+   "selection": "Djurgarden thắng (gồm hiệp phụ)",
+   "market": [
+    1.78,
+    2.04
+   ],
+   "fair": 0.5541,
+   "value": -0.0137,
+   "min": 1.81,
+   "ref": 1.72,
+   "src": "Pinnacle",
+   "grade": "K",
+   "bet": {
+    "u": "https://www.ifortuna.cz/sazeni/hokej/svedsko-5/1-svedsko-1/djurgarden-hv71?tab=offer",
+    "cz": "Vítěz zápasu do rozhodnutí → Djurgarden"
+   },
+   "rule0": {
+    "t": "win",
+    "side": "home",
+    "ot": true
+   },
+   "ev": [
+    "icehockey_sweden_hockey_league",
+    "9e4bcc7aa836c46d72b96e0d192a8aae"
+   ]
+  },
+  {
+   "id": "n-vancouver-canucks-los-angeles-kings-h3",
+   "time": "03:37 (mai)",
+   "sport": "Khúc côn cầu",
+   "league": "NHL",
+   "match": "Vancouver Canucks – Los Angeles Kings",
+   "selection": "Los Angeles Kings thắng (60 phút, hòa là trượt)",
+   "market": [
+    1.7,
+    4.1,
+    4.3
+   ],
+   "fair": 0.5794,
+   "value": -0.0149,
+   "min": 1.73,
+   "ref": 1.65,
+   "src": "trung vị 12 nhà cái",
+   "grade": "K",
+   "bet": {
+    "u": "https://www.ifortuna.cz/sazeni/hokej/usa-3/nhl/vancouver-canucks-los-angeles-kings?tab=offer",
+    "cz": "Výsledek zápasu → Los Angeles Kings"
    },
    "feed": {
     "src": "espn",
-    "path": "soccer/all",
-    "id": "401878736"
+    "path": "hockey/nhl",
+    "id": "401893018"
    },
    "rule": {
     "t": "win",
     "side": "away"
-   }
-  },
-  {
-   "id": "n-gent-antwerp-h3",
-   "time": "18:30",
-   "sport": "Bóng đá",
-   "league": "Belgium First Div",
-   "match": "Gent – Antwerp",
-   "selection": "Gent thắng",
-   "market": [
-    1.64,
-    4.2,
-    5.0
-   ],
-   "fair": 0.6058,
-   "value": -0.0064,
-   "min": 1.66,
-   "ref": 1.62,
-   "src": "Pinnacle",
-   "grade": "S",
-   "bet": {
-    "u": "https://www.ifortuna.cz/sazeni/fotbal/belgie-1/1-belgie/gent-antwerp?tab=offer",
-    "cz": "Výsledek zápasu → Gent"
-   },
-   "feed": {
-    "src": "espn",
-    "path": "soccer/all",
-    "id": "401878904"
-   },
-   "rule": {
-    "t": "win",
-    "side": "home"
-   }
-  },
-  {
-   "id": "n-columbus-blue-jackets-edmonton-oilers-h2",
-   "time": "00:00 (mai)",
-   "sport": "Khúc côn cầu",
-   "league": "NHL",
-   "match": "Columbus Blue Jackets – Edmonton Oilers",
-   "selection": "Edmonton Oilers thắng (gồm hiệp phụ)",
-   "market": [
-    1.63,
-    2.29
-   ],
-   "fair": 0.6086,
-   "value": -0.008,
-   "min": 1.65,
-   "ref": 1.6,
-   "src": "trung vị 10 nhà cái",
-   "grade": "S",
-   "bet": {
-    "u": "https://www.ifortuna.cz/sazeni/hokej/usa-3/nhl/columbus-blue-jackets-edmonton-oilers?tab=offer",
-    "cz": "Vítěz zápasu do rozhodnutí → Edmonton Oilers"
-   },
-   "feed": {
-    "src": "espn",
-    "path": "hockey/nhl",
-    "id": "401893006"
-   },
-   "rule": {
-    "t": "win",
-    "side": "away",
-    "ot": true
-   }
-  },
-  {
-   "id": "n-york-islanders-ottawa-senators-h2",
-   "time": "01:00 (mai)",
-   "sport": "Khúc côn cầu",
-   "league": "NHL",
-   "match": "NY Islanders – Ottawa Senators",
-   "selection": "Ottawa Senators thắng (gồm hiệp phụ)",
-   "market": [
-    1.56,
-    2.46
-   ],
-   "fair": 0.6348,
-   "value": -0.0097,
-   "min": 1.58,
-   "ref": 1.52,
-   "src": "trung vị 10 nhà cái",
-   "grade": "S",
-   "bet": {
-    "u": "https://www.ifortuna.cz/sazeni/hokej/usa-3/nhl/ny-islanders-ottawa-senators?tab=offer",
-    "cz": "Vítěz zápasu do rozhodnutí → Ottawa Senators"
-   },
-   "feed": {
-    "src": "espn",
-    "path": "hockey/nhl",
-    "id": "401893010"
-   },
-   "rule": {
-    "t": "win",
-    "side": "away",
-    "ot": true
-   }
-  },
-  {
-   "id": "n-anderlecht-truidense-h3",
-   "time": "13:30",
-   "sport": "Bóng đá",
-   "league": "Belgium First Div",
-   "match": "Anderlecht – Truidense",
-   "selection": "Anderlecht thắng",
-   "market": [
-    1.88,
-    4.0,
-    3.75
-   ],
-   "fair": 0.5267,
-   "value": -0.0099,
-   "min": 1.9,
-   "ref": 1.86,
-   "src": "Pinnacle",
-   "grade": "S",
-   "bet": {
-    "u": "https://www.ifortuna.cz/sazeni/fotbal/belgie-1/1-belgie/anderlecht-truidense?tab=offer",
-    "cz": "Výsledek zápasu → Anderlecht"
-   },
-   "feed": {
-    "src": "espn",
-    "path": "soccer/all",
-    "id": "401878901"
-   },
-   "rule": {
-    "t": "win",
-    "side": "home"
    }
   }
  ],
@@ -571,6 +534,222 @@
      "odds": 1.5,
      "result": "win",
      "score": "8-2"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-27",
+   "picks": [
+    {
+     "id": "n-golden-state-warriors-minnesota-timberwolves-hc",
+     "time": "02:30 (mai)",
+     "sport": "Bóng rổ",
+     "league": "NBA",
+     "match": "Golden State Warriors – Minnesota Timberwolves",
+     "selection": "Minnesota Timberwolves chấp -2.5 (gồm hiệp phụ)",
+     "market": [
+      2.0,
+      1.82
+     ],
+     "fair": 0.5015,
+     "value": 0.0029,
+     "min": 2.0,
+     "ref": 1.87,
+     "src": "trung vị 5 nhà cái",
+     "grade": "T",
+     "bet": {
+      "u": "https://www.ifortuna.cz/sazeni/basketbal/usa-1/nba/golden-state-warriors-minnesota-timberwolves?tab=offer",
+      "cz": "Handicap v zápasu (včetně prodloužení) → Minnesota Timberwolves (-2.5)"
+     },
+     "feed": {
+      "src": "espn",
+      "path": "basketball/nba",
+      "id": "401910204"
+     },
+     "rule": {
+      "t": "hcap",
+      "side": "away",
+      "line": -2.5,
+      "ot": true
+     },
+     "odds": 2.0,
+     "result": "loss",
+     "score": "105-104"
+    },
+    {
+     "id": "n-coventry-city-chelsea-h3",
+     "time": "15:00",
+     "sport": "Bóng đá",
+     "league": "EPL",
+     "match": "Coventry City – Chelsea",
+     "selection": "Chelsea thắng",
+     "market": [
+      1.68,
+      5.0,
+      4.1
+     ],
+     "fair": 0.5946,
+     "value": -0.001,
+     "min": 1.69,
+     "ref": 1.65,
+     "src": "Pinnacle",
+     "grade": "S",
+     "bet": {
+      "u": "https://www.ifortuna.cz/sazeni/fotbal/anglie-4/1-anglie/coventry-city-chelsea?tab=offer",
+      "cz": "Výsledek zápasu → Chelsea"
+     },
+     "feed": {
+      "src": "espn",
+      "path": "soccer/all",
+      "id": "401878736"
+     },
+     "rule": {
+      "t": "win",
+      "side": "away"
+     },
+     "odds": 1.68,
+     "result": "win",
+     "score": "1-3"
+    },
+    {
+     "id": "n-gent-antwerp-h3",
+     "time": "18:30",
+     "sport": "Bóng đá",
+     "league": "Belgium First Div",
+     "match": "Gent – Antwerp",
+     "selection": "Gent thắng",
+     "market": [
+      1.64,
+      4.2,
+      5.0
+     ],
+     "fair": 0.6058,
+     "value": -0.0064,
+     "min": 1.66,
+     "ref": 1.62,
+     "src": "Pinnacle",
+     "grade": "S",
+     "bet": {
+      "u": "https://www.ifortuna.cz/sazeni/fotbal/belgie-1/1-belgie/gent-antwerp?tab=offer",
+      "cz": "Výsledek zápasu → Gent"
+     },
+     "feed": {
+      "src": "espn",
+      "path": "soccer/all",
+      "id": "401878904"
+     },
+     "rule": {
+      "t": "win",
+      "side": "home"
+     },
+     "odds": 1.64,
+     "result": "win",
+     "score": "3-0"
+    },
+    {
+     "id": "n-columbus-blue-jackets-edmonton-oilers-h2",
+     "time": "00:00 (mai)",
+     "sport": "Khúc côn cầu",
+     "league": "NHL",
+     "match": "Columbus Blue Jackets – Edmonton Oilers",
+     "selection": "Edmonton Oilers thắng (gồm hiệp phụ)",
+     "market": [
+      1.63,
+      2.29
+     ],
+     "fair": 0.6086,
+     "value": -0.008,
+     "min": 1.65,
+     "ref": 1.6,
+     "src": "trung vị 10 nhà cái",
+     "grade": "S",
+     "bet": {
+      "u": "https://www.ifortuna.cz/sazeni/hokej/usa-3/nhl/columbus-blue-jackets-edmonton-oilers?tab=offer",
+      "cz": "Vítěz zápasu do rozhodnutí → Edmonton Oilers"
+     },
+     "feed": {
+      "src": "espn",
+      "path": "hockey/nhl",
+      "id": "401893006"
+     },
+     "rule": {
+      "t": "win",
+      "side": "away",
+      "ot": true
+     },
+     "odds": 1.63,
+     "result": "win",
+     "score": "3-4"
+    },
+    {
+     "id": "n-york-islanders-ottawa-senators-h2",
+     "time": "01:00 (mai)",
+     "sport": "Khúc côn cầu",
+     "league": "NHL",
+     "match": "NY Islanders – Ottawa Senators",
+     "selection": "Ottawa Senators thắng (gồm hiệp phụ)",
+     "market": [
+      1.56,
+      2.46
+     ],
+     "fair": 0.6348,
+     "value": -0.0097,
+     "min": 1.58,
+     "ref": 1.52,
+     "src": "trung vị 10 nhà cái",
+     "grade": "S",
+     "bet": {
+      "u": "https://www.ifortuna.cz/sazeni/hokej/usa-3/nhl/ny-islanders-ottawa-senators?tab=offer",
+      "cz": "Vítěz zápasu do rozhodnutí → Ottawa Senators"
+     },
+     "feed": {
+      "src": "espn",
+      "path": "hockey/nhl",
+      "id": "401893010"
+     },
+     "rule": {
+      "t": "win",
+      "side": "away",
+      "ot": true
+     },
+     "odds": 1.56,
+     "result": "loss",
+     "score": "2-1"
+    },
+    {
+     "id": "n-anderlecht-truidense-h3",
+     "time": "13:30",
+     "sport": "Bóng đá",
+     "league": "Belgium First Div",
+     "match": "Anderlecht – Truidense",
+     "selection": "Anderlecht thắng",
+     "market": [
+      1.88,
+      4.0,
+      3.75
+     ],
+     "fair": 0.5267,
+     "value": -0.0099,
+     "min": 1.9,
+     "ref": 1.86,
+     "src": "Pinnacle",
+     "grade": "S",
+     "bet": {
+      "u": "https://www.ifortuna.cz/sazeni/fotbal/belgie-1/1-belgie/anderlecht-truidense?tab=offer",
+      "cz": "Výsledek zápasu → Anderlecht"
+     },
+     "feed": {
+      "src": "espn",
+      "path": "soccer/all",
+      "id": "401878901"
+     },
+     "rule": {
+      "t": "win",
+      "side": "home"
+     },
+     "odds": 1.88,
+     "result": "loss",
+     "score": "2-2"
     }
    ]
   }
