@@ -1,88 +1,248 @@
 {
- "date": "2026-12-27",
- "updated": "08:53 27.12.2026",
+ "date": "2026-12-28",
+ "updated": "08:47 28.12.2026",
  "status": "ok",
  "message": "",
  "note": "",
  "picks": [
   {
-   "id": "knicks-nets-u2205",
-   "time": "00:00 (mai)",
+   "id": "raptors-pelicans-u2295",
+   "time": "01:30 (mai)",
    "sport": "Bóng rổ",
    "league": "NBA",
-   "match": "New York Knicks – Brooklyn Nets",
-   "selection": "Xỉu 220.5 điểm (gồm hiệp phụ)",
+   "match": "Toronto Raptors – New Orleans Pelicans",
+   "selection": "Xỉu 229.5 điểm (gồm hiệp phụ)",
    "market": [
-    1.49,
-    2.65
+    1.52,
+    2.55
    ],
    "bet": {
-    "u": "https://www.ifortuna.cz/sazeni/basketbal/usa-1/nba/new-york-knicks-brooklyn-nets?tab=offer",
-    "cz": "Počet bodů (včetně prodloužení) → Méně než 220.5"
+    "u": "https://www.ifortuna.cz/sazeni/basketbal/usa-1/nba/toronto-raptors-new-orleans-pelicans?tab=offer",
+    "cz": "Počet bodů (včetně prodloužení) → Méně než 229.5"
    },
    "grade": "A",
-   "reason": "14 trong 20 trận gần nhất của hai đội và 5 trong 6 lần gặp nhau có dưới 221 điểm.",
-   "out": "Knicks mất Miles McBride, Landry Shamet, Mohamed Diawara. Nets mất Nolan Traoré, Drake Powell, Ben Saraf, Chaney Johnson. Không ai là người ghi điểm chính.",
+   "reason": "8 trong 10 trận gần nhất của hai đội có dưới 230 điểm, và Raptors đang thiếu người ghi điểm nhiều nhất.",
+   "out": "Raptors mất Scottie Barnes (đầu gối, ghi điểm nhiều nhất đội, 28 điểm mỗi trận), Kawhi Leonard (mổ đầu gối), Trayce Jackson-Davis (cổ chân); Jamison Battle (cổ chân) chưa chắc đá. Pelicans không có ai trong danh sách vắng.",
    "checks": {
-    "h2h": "ok",
+    "h2h": "no",
     "form": "ok",
-    "venue": "no",
+    "venue": "ok",
     "goals": "ok",
     "squad": "ok",
     "motive": "na"
    },
-   "h2h": "6 lần gặp gần nhất Knicks đều thắng: 103-90 (02.11.26), 93-92 (20.03.26), 120-66 (21.01.26), 113-100 (24.11.25), 134-98 (09.11.25), 113-105 (13.04.25). 5 trong 6 trận dưới 220.5 điểm (83%).",
-   "form": "Tổng điểm 10 trận gần nhất. Knicks: 184, 241, 207, 213, 227, 220, 202, 217, 227, 217 (7 trận dưới 220.5). Nets: 223, 184, 207, 207, 198, 242, 214, 220, 237, 209 (7 trận). Gộp lại 14/20, vừa đủ 70%. Đúng sân: Knicks sân nhà 1/4, Nets sân khách 2/3, gộp 3/7 (43%).",
-   "goals": "Cả mùa: Knicks ghi 108,6, thủng 106,8 điểm. Nets ghi 109,8, thủng 114,2 điểm. Ước tính 219,7 điểm, chỉ thấp hơn mức kèo chưa tới 1 điểm.",
-   "squad": "Tin 26-27.12. Jalen Brunson và Karl-Anthony Towns không có tên trong danh sách vắng. Nets đá trận thứ hai trong hai đêm liền.",
-   "risk": "Số trung bình sát mức kèo. 3 trong 4 trận sân nhà gần nhất của Knicks vượt 220.5 điểm. Đêm qua Nets có 223 điểm.",
+   "h2h": "5 lần gặp gần nhất: Raptors thắng 119-106 (27.03.26), 113-104 (27.01.25), 119-93 (27.11.24); Pelicans thắng 122-111 (11.03.26), 139-98 (05.03.24). 3 trong 5 trận dưới 229.5 điểm (60%), chưa tới 70%.",
+   "form": "Raptors chỉ tính 5 trận không có Barnes (từ 18.12): tổng điểm 227, 214, 211, 245, 178 (4 trận dưới 229.5). Pelicans 5 trận gần nhất: 235, 205, 192, 206, 223 (4 trận). Gộp lại 8/10 (80%). Đúng sân: Raptors sân nhà không có Barnes 2/2, Pelicans 5 trận sân khách gần nhất 3/5, gộp 5/7 (71%).",
+   "goals": "5 trận gần nhất: Raptors ghi 102,6, thủng 112,4 điểm. Pelicans ghi 101,2, thủng 111 điểm. Ước tính khoảng 213,6 điểm, thấp hơn mức 229.5.",
+   "squad": "Tin 27.12: Barnes chắc chắn nghỉ trận này. Leonard nghỉ tới sau All-Star. Vắng mặt nghiêng về ít điểm. Raptors thua 3 trận liền, Pelicans thua 7 trận liền.",
+   "risk": "Nếu tính 10 trận gần nhất, Pelicans chỉ có 6 trận dưới 229.5. Hai đội phòng thủ kém, Raptors vừa thủng 141 điểm ở Memphis ngày 23.12. Thêm hiệp phụ là dễ vượt mức.",
    "sources": [
     {
-     "n": "ESPN lịch Knicks",
-     "u": "https://www.espn.com.sg/nba/team/schedule/_/name/ny"
+     "n": "CBS Sports (Barnes)",
+     "u": "https://www.cbssports.com/fantasy/basketball/news/raptors-scottie-barnes-remains-out-for-monday/"
     },
     {
-     "n": "ESPN lịch Nets",
-     "u": "https://www.espn.ph/nba/team/schedule/_/name/bkn/brooklyn-nets"
+     "n": "ESPN lịch Raptors",
+     "u": "https://www.espn.com/nba/team/schedule/_/name/tor"
     },
     {
-     "n": "Statz",
-     "u": "https://statz.ai/nba/games/new-york-knicks-vs-brooklyn-nets-2026-12-27/preview"
+     "n": "ESPN lịch Pelicans",
+     "u": "https://www.espn.com/nba/team/schedule/_/name/no"
     },
     {
-     "n": "Sports Mole",
-     "u": "https://www.sportsmole.co.uk/basketball/preview-index/nba-picks-today-best-bets-and-predictions-for-every-game--sunday-27-december_611863.html"
+     "n": "StatChasers",
+     "u": "https://statchasers.com/nba/new-orleans-pelicans-vs-toronto-raptors/2026-12-28/"
+    },
+    {
+     "n": "BangTheBook",
+     "u": "https://bangthebook.com/new-orleans-pelicans-vs-toronto-raptors-prediction-2026-12-28"
+    },
+    {
+     "n": "InfoNews (trận 18.12)",
+     "u": "https://infonews.ca/news/8014216/quickley-scores-season-high-30-points-as-raptors-snap-3-game-skid-beat-warriors-115-112/"
     }
    ],
    "feed": {
     "src": "espn",
     "path": "basketball/nba",
-    "id": "401910198"
+    "id": "401910207"
    },
    "rule": {
     "t": "under",
-    "line": 220.5,
+    "line": 229.5,
     "ot": true
    }
   },
   {
-   "id": "heat-hornets-p135",
-   "time": "00:00 (mai)",
+   "id": "celtics-cavaliers-o2175",
+   "time": "02:00 (mai)",
    "sport": "Bóng rổ",
    "league": "NBA",
-   "match": "Miami Heat – Charlotte Hornets",
-   "selection": "Charlotte Hornets được chấp +13.5 (gồm hiệp phụ)",
+   "match": "Boston Celtics – Cleveland Cavaliers",
+   "selection": "Tài 217.5 điểm (gồm hiệp phụ)",
    "market": [
     1.53,
+    2.5
+   ],
+   "bet": {
+    "u": "https://www.ifortuna.cz/sazeni/basketbal/usa-1/nba/boston-celtics-cleveland-cavaliers?tab=offer",
+    "cz": "Počet bodů (včetně prodloužení) → Více než 217.5"
+   },
+   "grade": "A",
+   "reason": "15 trong 20 trận gần nhất của hai đội có từ 218 điểm trở lên, và hai đội đủ các tay ghi điểm chính.",
+   "out": "Cavaliers mất Jaylon Tyson (cổ chân), Nae'Qwan Tomlin (lưng). Celtics: Amari Williams (răng) chưa chắc đá. Không ai là người ghi điểm chính.",
+   "checks": {
+    "h2h": "no",
+    "form": "ok",
+    "venue": "ok",
+    "goals": "ok",
+    "squad": "ok",
+    "motive": "na"
+   },
+   "h2h": "5 lần gặp gần nhất: Celtics thắng 109-98 (08.03.26), 117-115 (30.11.25), 125-105 (29.10.25), 112-105 (04.02.25); Cavaliers thắng 123-116 (28.02.25). 3 trong 5 trận trên 217.5 điểm (60%), chưa tới 70%.",
+   "form": "Tổng điểm 10 trận gần nhất. Celtics: 220, 208, 178, 220, 237, 233, 273, 233, 211, 216 (6 trận trên 217.5). Cavaliers: 220, 223, 228, 222, 230, 242, 227, 234, 207, 237 (9 trận). Gộp lại 15/20 (75%). Đúng sân trong các trận đó: Celtics ở Boston 4/6, Cavaliers sân khách 5/5, gộp 9/11 (82%).",
+   "goals": "10 trận gần nhất: Celtics ghi 119, thủng 103,9 điểm. Cavaliers ghi 111,9, thủng 115,1 điểm. Ước tính khoảng 225 điểm, cao hơn mức 217.5.",
+   "squad": "Tin 25-28.12. Jayson Tatum vừa ghi 30 điểm trận gần nhất. Donovan Mitchell và James Harden không có tên trong danh sách vắng. Evan Mobley đã trở lại.",
+   "risk": "Celtics phòng thủ rất tốt, hai trận gần nhất chỉ có 211 và 216 điểm. Trận 211 điểm còn có cả hiệp phụ. Celtics dẫn xa sớm thì cuối trận có thể ít điểm.",
+   "sources": [
+    {
+     "n": "StatChasers",
+     "u": "https://statchasers.com/nba/boston-celtics-vs-cleveland-cavaliers/2026-12-28/"
+    },
+    {
+     "n": "FanDuel (kết quả Celtics)",
+     "u": "https://fanduel.com/research/2026-27-boston-celtics-schedule-results-tv-channel"
+    },
+    {
+     "n": "ESPN lịch Cavaliers",
+     "u": "https://www.espn.com/nba/team/schedule/_/name/cle/cleveland-cavaliers"
+    },
+    {
+     "n": "Dailysports",
+     "u": "https://dailysports.net/predictions/twelve-wins-in-a-row-boston-celtics-vs-cleveland-cavaliers-prediction-29122026/"
+    }
+   ],
+   "feed": {
+    "src": "espn",
+    "path": "basketball/nba",
+    "id": "401910208"
+   },
+   "rule": {
+    "t": "over",
+    "line": 217.5,
+    "ot": true
+   }
+  },
+  {
+   "id": "vitkovice-boleslav-u55",
+   "time": "17:30",
+   "sport": "Khúc côn cầu",
+   "league": "Extraliga Séc",
+   "match": "Vítkovice – Mladá Boleslav",
+   "selection": "Xỉu 5.5 bàn (chỉ tính 60 phút)",
+   "market": [
+    1.5,
     2.55
    ],
    "bet": {
-    "u": "https://www.ifortuna.cz/sazeni/basketbal/usa-1/nba/miami-heat-charlotte-hornets?tab=offer",
-    "cz": "Handicap v zápasu (včetně prodloužení) → Charlotte Hornets (+13.5)"
+    "u": "https://www.ifortuna.cz/sazeni/hokej/cesko-3/1-cesko-1/vitkovice-mlada-boleslav?tab=offer",
+    "cz": "Počet gólů v zápasu → Méně než 5.5"
    },
    "grade": "B",
-   "reason": "Hornets thắng 7 trong 10 trận gần nhất, đang thắng 3 trận liền; Heat vừa thua hai trận đậm. Hornets thua cách dưới 14 điểm vẫn trúng.",
-   "out": "Hornets mất Kon Knueppel (gân kheo); Coby White (háng), Moussa Diabaté (chấn động não), Grayson Allen (đầu gối) nghỉ hoặc chưa chắc đá. Heat không có ai trong danh sách chấn thương.",
+   "reason": "7 trong 10 trận gần nhất của hai đội và 4 trong 5 lần gặp nhau có dưới 6 bàn, nhưng số bàn trung bình lại sát mức kèo.",
+   "out": "",
+   "checks": {
+    "h2h": "ok",
+    "form": "ok",
+    "venue": "na",
+    "goals": "no",
+    "squad": "na",
+    "motive": "na"
+   },
+   "h2h": "5 lần gặp gần nhất: Mladá Boleslav thắng 3-1 (13.11.26), 2-1 (23.01.26), 2-1 (19.12.25); Vítkovice thắng 6-2 (27.09.26), 2-1 (26.10.25). 4 trong 5 trận dưới 5.5 bàn (80%).",
+   "form": "Số bàn trong 60 phút, 5 trận gần nhất. Vítkovice: 8, 3, 5, 8, 5 (3 trận dưới 5.5). Mladá Boleslav: 4, 5, 5, 4, 9 (4 trận). Gộp lại 7/10, vừa đủ 70%. Đúng sân chỉ có 4 trận (3 trận trúng) nên không chấm.",
+   "goals": "5 trận gần nhất, tính 60 phút: Vítkovice ghi 3,4, thủng 2,4 bàn. Mladá Boleslav ghi 2, thủng 3,4 bàn. Ước tính 5,6 bàn, cao hơn mức kèo một chút nên không Đạt.",
+   "squad": "Không tìm được tin chấn thương hay treo giò mới của cả hai đội, chưa biết thủ môn nào bắt chính.",
+   "risk": "Vítkovice vừa có hai trận 8 bàn (8-0 và 5-3). Mladá Boleslav đang thua nhiều trận liền, thủng lưới đều.",
+   "sources": [
+    {
+     "n": "Scores24",
+     "u": "https://scores24.live/en/ice-hockey/m-28-12-2026-vitkovice-mlada-boleslav-prediction"
+    },
+    {
+     "n": "České noviny, vòng 30",
+     "u": "https://www.ceskenoviny.cz/zpravy/30-kolo-elh-sparta-deklasovala-litvinov-plzen-smetla-kladno/2919618"
+    },
+    {
+     "n": "České noviny, vòng 28",
+     "u": "https://www.ceskenoviny.cz/zpravy/28-kolo-elh-litvinov-prerusil-viteznou-serii-pardubic-trinec-porazil-brno/2917996"
+    },
+    {
+     "n": "České noviny, vòng 27",
+     "u": "https://www.ceskenoviny.cz/zpravy/27-kolo-elh-pardubice-zdolaly-hradec-kralove-plzen-porazila-liberec/2917047"
+    }
+   ]
+  },
+  {
+   "id": "bayern-ludwigsburg-p195",
+   "time": "20:00",
+   "sport": "Bóng rổ",
+   "league": "Bundesliga Đức",
+   "match": "Bayern Munich – Ludwigsburg",
+   "selection": "Ludwigsburg được chấp +19.5 (gồm hiệp phụ)",
+   "market": [
+    1.54,
+    2.33
+   ],
+   "bet": {
+    "u": "https://www.ifortuna.cz/sazeni/basketbal/nemecko-3/1-nemecko-muzi-2/bayern-munchen-ludwigsburg?tab=offer",
+    "cz": "Handicap v zápasu (včetně prodloužení) → Ludwigsburg (+19.5)"
+   },
+   "grade": "B",
+   "reason": "Ludwigsburg thắng 5 trận liền và đứng thứ nhì, Bayern chỉ thắng 2 trong 5 trận gần nhất. Ludwigsburg thua cách dưới 20 điểm vẫn trúng.",
+   "out": "",
+   "checks": {
+    "h2h": "ok",
+    "form": "ok",
+    "venue": "na",
+    "goals": "ok",
+    "squad": "na",
+    "motive": "na"
+   },
+   "h2h": "5 lần gặp gần nhất: Bayern thắng 86-78 (07.05.26), 93-59 (mùa trước, nguồn ghi ngày không thống nhất), 73-72 (11.05.25), 76-69 (24.05.24); Ludwigsburg thắng 78-70 (22.09.24). Trúng cửa +19.5 4 trong 5 trận (80%).",
+   "form": "Ludwigsburg thắng 5/5: 81-78, 87-72, 88-81, 96-87, 93-79. Bayern thắng 2/5 (tính cả EuroLeague): 91-93, 71-94, 97-65, 70-85, 100-99. Đúng sân chỉ có 4 trận nên không chấm.",
+   "goals": "5 trận gần nhất: Ludwigsburg ghi 89, thủng 79,4 điểm. Bayern ghi 85,8, thủng 87,2 điểm. Ước tính Ludwigsburg nhỉnh hơn khoảng 5,5 điểm, trong khi được chấp 19.5.",
+   "squad": "Không tìm được tin chấn thương của hai đội. Andreas Obst được nghỉ trận 26.12, có thể trở lại đội hình Bayern.",
+   "risk": "3 trong 5 trận của Bayern là ở EuroLeague, đối thủ mạnh hơn nhiều. Riêng giải Đức Bayern thắng 11, thua 2 và đang dẫn đầu. Mùa trước có trận Bayern thắng cách 34 điểm.",
+   "sources": [
+    {
+     "n": "Bundesliga (easycredit-bbl)",
+     "u": "https://easycredit-bbl.de/de/n/news/2026/dezember/spitzenspiel-im-sap-garden-riesen-reisen-als-heissestes-team-der-liga-zum-tabellenfuehrer"
+    },
+    {
+     "n": "Scores24",
+     "u": "https://scores24.live/en/basketball/m-28-12-2026-bayern-munich-mhp-riesen-ludwigsburg-prediction"
+    }
+   ]
+  },
+  {
+   "id": "kometa-pardubice",
+   "time": "18:00",
+   "sport": "Khúc côn cầu",
+   "league": "Extraliga Séc",
+   "match": "Kometa Brno – Pardubice",
+   "selection": "Pardubice thắng (gồm hiệp phụ và luân lưu)",
+   "market": [
+    1.58,
+    2.34
+   ],
+   "bet": {
+    "u": "https://www.ifortuna.cz/sazeni/hokej/cesko-3/1-cesko-1/kometa-brno-pardubice?tab=offer",
+    "cz": "Vítěz zápasu do rozhodnutí → Pardubice"
+   },
+   "grade": "B",
+   "reason": "Pardubice đầu bảng, thắng 9 trong 10 trận gần nhất ở giải và thắng cả 5 lần gặp Kometa gần đây.",
+   "out": "Pardubice mất Lukáš Sedlák (chấn thương từ tháng 10, dự kiến giữa tháng 1 mới trở lại). Chưa thấy tin ai vắng bên Kometa.",
    "checks": {
     "h2h": "ok",
     "form": "ok",
@@ -91,330 +251,165 @@
     "squad": "no",
     "motive": "na"
    },
-   "h2h": "5 lần gặp gần nhất: Hornets thắng 115-110 (24.10.26), 127-126 sau hiệp phụ (14.04.26), 136-106 (17.03.26); thua 120-128 (06.03.26), 108-126 (07.11.25). Trúng cửa +13.5 4 trong 5 trận (80%).",
-   "form": "Hornets thắng 7/10, 5 trận gần nhất: 121-109, 108-119, 107-96, 129-114, 111-107. Heat thắng 6/10, 5 trận gần nhất: 117-106, 119-107, 128-122, 110-143, 85-131. Đúng sân trong 5 trận đó: Hornets sân khách 2/2, đối thủ của Heat ở Miami 4/4 trận trúng cửa +13.5, gộp 6/6.",
-   "goals": "5 trận gần nhất: Hornets ghi 115,2, thủng 109 điểm. Heat ghi 111,8, thủng 121,8 điểm. Ước tính Hornets nhỉnh hơn khoảng 8,1 điểm, trong khi được chấp 13.5.",
-   "squad": "Tin 26-27.12. Knueppel mùa này mới đá 1 trận nên phong độ trên là lúc không có anh. Naz Reid (17,7 điểm mỗi trận) và Brandon Miller không có tên trong danh sách vắng.",
-   "risk": "Hornets vừa đá tối qua ở Atlanta, Heat được nghỉ. Cả mùa Hornets chỉ thắng 12, thua 18, còn Heat sân nhà thắng 13, thua 4.",
+   "h2h": "5 lần gặp gần nhất Pardubice đều thắng: 6-2 (13.11.26, sân nhà), 5-3 (27.09.26, sân khách), 1-0 (23.03.26, sân khách), 4-2 (22.03.26, sân khách), 8-4 (19.03.26, sân nhà).",
+   "form": "Pardubice thắng 9/10 trận gần nhất ở giải: 3-1, 8-1, 4-2, 3-1, 4-3 (luân lưu), 3-1, 2-1, 3-4 (hiệp phụ), 3-2, 3-2 (hiệp phụ). Kometa thắng 3/5: 2-1 (luân lưu), 2-4, 2-5, 3-2 (hiệp phụ), 2-1. Sân khách Pardubice thắng 4 trong 5 trận gần nhất (80%).",
+   "goals": "10 trận gần nhất ở giải Pardubice ghi trung bình 3,6, thủng 1,8 bàn. 5 trận gần nhất Kometa ghi 2,2, thủng 2,6 bàn (tính cả bàn hiệp phụ và luân lưu).",
+   "squad": "Tin về Sedlák từ ngày 19.10, đã cũ. Cả 10 trận trên đều đá khi không có anh. Roman Červenka đã trở lại, có đường chuyền bàn trong trận 22.12. Không tìm được tin mới hôm nay cho cả hai đội.",
+   "risk": "Nhiều trận gần đây Pardubice chỉ thắng cách 1 bàn, hai trận phải đá thêm mới thắng. Kometa vừa thắng Olomouc sau luân lưu.",
    "sources": [
     {
-     "n": "StatChasers",
-     "u": "https://statchasers.com/nba/charlotte-hornets-vs-miami-heat/2026-12-27/"
+     "n": "HC Dynamo (lịch và kết quả)",
+     "u": "https://www.hcdynamo.cz/matches/MUZ"
     },
     {
-     "n": "Yahoo Sports",
-     "u": "https://sports.yahoo.com/nba/articles/hornets-face-heat-look-4th-070326924.html"
+     "n": "Scores24",
+     "u": "https://scores24.live/en/ice-hockey/m-28-12-2026-kometa-brno-dinamo-pardubice-prediction"
     },
     {
-     "n": "Statz (Knueppel)",
-     "u": "https://statz.ai/nba/news/when-is-kon-knueppel-coming-back"
+     "n": "České noviny, vòng 30",
+     "u": "https://www.ceskenoviny.cz/zpravy/30-kolo-elh-sparta-deklasovala-litvinov-plzen-smetla-kladno/2919618"
     },
     {
-     "n": "Sports Mole",
-     "u": "https://www.sportsmole.co.uk/basketball/preview-index/nba-picks-today-best-bets-and-predictions-for-every-game--sunday-27-december_611863.html"
+     "n": "České noviny, trận Karlovy Vary",
+     "u": "https://www.ceskenoviny.cz/zpravy/pardubice-zdolaly-po-obratukarlovy-vary-a-vedou-o-ctyri-body/2919055"
+    },
+    {
+     "n": "iSport (chấn thương, 19.10)",
+     "u": "https://isport.blesk.cz/clanek/hokej-tipsport-extraliga/481129/zle-zpravy-z-pardubic-cervenka-se-hned-tak-nevrati-co-se-mu-stalo-sedlak-bude-mesice-mimo.html"
     }
-   ],
-   "feed": {
-    "src": "espn",
-    "path": "basketball/nba",
-    "id": "401910197"
-   },
-   "rule": {
-    "t": "hcap",
-    "side": "away",
-    "line": 13.5,
-    "ot": true
-   }
+   ]
   },
   {
-   "id": "cowboys-jaguars",
-   "time": "02:20 (mai)",
+   "id": "lions-giants-35",
+   "time": "02:15 (mai)",
    "sport": "Bóng bầu dục Mỹ",
    "league": "NFL, tuần 16",
-   "match": "Dallas Cowboys – Jacksonville Jaguars",
-   "selection": "Jacksonville Jaguars thắng (gồm hiệp phụ)",
+   "match": "Detroit Lions – New York Giants",
+   "selection": "Detroit Lions chấp -3.5 (gồm hiệp phụ)",
    "market": [
-    1.52,
-    2.5
+    1.59,
+    2.21
    ],
    "bet": {
-    "u": "https://www.ifortuna.cz/sazeni/americky-fotbal/usa-2/nfl/dallas-jacksonville?tab=offer",
-    "cz": "Vítěz zápasu včetně prodloužení → Jacksonville"
+    "u": "https://www.ifortuna.cz/sazeni/americky-fotbal/usa-2/nfl/detroit-ny-giants?tab=offer",
+    "cz": "Handicap včetně prodloužení → Detroit -3.5"
    },
    "grade": "B",
-   "reason": "Jaguars thắng 7 trong 10 trận gần nhất, Cowboys chỉ thắng 3 trong 10 và đã hết cơ hội vào play-off.",
-   "out": "Jaguars mất OT Cole Van Lanen (gãy mắt cá), RB LeQuint Allen (vai), DE Zach Durfee (cơ bụng); hai OT Walker Little và Anton Harrison nghỉ dài hạn. Cowboys mất WR Camden Brown (xương đòn), CB DaRon Bland (nghỉ dài hạn).",
+   "reason": "Lions thắng 9 trong 10 trận gần nhất, Giants thắng 5 trong 10 và mất ba hậu vệ biên chính.",
+   "out": "Giants mất QB Jaxson Dart (sụn đầu gối, nghỉ dài hạn), ba CB Paulson Adebo (vai), Deonte Banks (chấn động não), Greg Newsome II (nghỉ dài hạn), G Jon Runyan (đầu gối), WR Darnell Mooney (đầu gối). Lions mất Giovanni Manu (đầu gối), Thomas Harper (cổ chân); WR Amon-Ra St. Brown (sườn) và RB Isiah Pacheco (cổ chân) chưa chắc đá.",
    "checks": {
     "h2h": "na",
     "form": "ok",
     "venue": "no",
     "goals": "ok",
-    "squad": "no",
+    "squad": "ok",
     "motive": "ok"
    },
    "h2h": "Thiếu dữ liệu. Không tìm được tỷ số các lần gặp trước.",
-   "form": "Jaguars thắng 7 trong 10 trận gần nhất, vừa đủ 70%; 4 trận cuối: thắng 37-20, thua 9-27, thắng 27-9, thắng 16-10. Cowboys chỉ thắng 3 trong 10 trận, đang thua 3 trận liền. Sân khách Jaguars thắng 4 trong 7 trận (57%).",
-   "goals": "Sau 14 trận: Jaguars ghi 26,9, thủng 16,6 điểm. Cowboys ghi 29,1, thủng 29,8 điểm. Ước tính Jaguars hơn khoảng 5,5 điểm.",
-   "squad": "Tin 26-27.12. QB Trevor Lawrence đã qua kiểm tra chấn động não và đá chính. Hàng công Jaguars thiếu nhiều người chắn bóng nên không tính là Đạt. Jaguars còn tranh thứ hạng vòng play-off, Cowboys đã bị loại.",
-   "risk": "Cowboys ghi nhiều điểm. Lawrence vừa nghỉ một trận vì chấn động não. Jaguars đá sân khách không đều.",
+   "form": "Lions thắng 9/10: 45-21, 20-17, 19-15, 19-9, 35-10, 31-21, 35-39, 20-12, 31-24, 27-24. Giants thắng 5/10, 5 trận cuối: 23-18, 34-30, 23-33, 10-38, 21-13. Lions thắng cách từ 4 điểm 7 trong 10 trận (70%), nhưng ở sân nhà thì chưa tới 70%.",
+   "goals": "10 trận gần nhất: Lions ghi 28,2, thủng 19,2 điểm. Giants ghi 23,2, thủng 24,9 điểm. Ước tính Lions hơn khoảng 5,4 điểm, cao hơn mức chấp 3.5.",
+   "squad": "Tin 27-28.12. St. Brown có thể tới sát giờ mới biết. Lions đã chắc suất play-off nhưng cần thắng để bám Chicago tranh nhất bảng. Lions sân nhà thắng 7, thua 1.",
+   "risk": "Lions thắng cách 1-3 điểm là trượt, trận gần nhất họ chỉ hơn 3 điểm. Tính cả mùa thì ước tính Lions chỉ hơn khoảng 3,4 điểm, sát mức chấp.",
    "sources": [
     {
-     "n": "StatMuse",
-     "u": "https://www.statmuse.com/nfl/game/12-27-2026-jax-at-dal-19291"
+     "n": "BangTheBook",
+     "u": "https://bangthebook.com/new-york-giants-vs-detroit-lions-prediction-2026-12-28/"
     },
     {
-     "n": "Covers",
-     "u": "https://www.covers.com/nfl/jaguars-vs-cowboys-prediction-picks-odds-dec-27-2026"
+     "n": "ESPN lịch Lions",
+     "u": "https://www.espn.com/nfl/team/schedule/_/name/det/detroit-lions"
     },
     {
-     "n": "ESPN lịch Jaguars",
-     "u": "https://africa.espn.com/nfl/team/schedule/_/name/jax/jacksonville-"
+     "n": "ESPN lịch Giants",
+     "u": "https://www.espn.com/nfl/team/schedule/_/name/nyg/new-york-giants"
     },
     {
-     "n": "ESPN lịch Cowboys",
-     "u": "https://africa.espn.com/nfl/team/schedule/_/name/dal/showClubhouse"
-    },
-    {
-     "n": "NFL.com (chấn thương)",
-     "u": "https://www.nfl.com/news/nfl-week-16-injury-report-2026-season"
-    },
-    {
-     "n": "ESPN",
-     "u": "https://www.espn.com/nfl/story/_/id/50849746/week-16-picks-predictions-schedule-fantasy-odds-2026"
+     "n": "Heavy (chấn thương)",
+     "u": "https://heavy.com/sports/nfl/detroit-lions/lions-giants-monday-night-injury-update"
     }
    ],
    "feed": {
     "src": "espn",
     "path": "football/nfl",
-    "id": "401873154"
-   },
-   "rule": {
-    "t": "win",
-    "side": "away",
-    "ot": true
-   }
-  },
-  {
-   "id": "hearts-hibernian",
-   "time": "13:00",
-   "sport": "Bóng đá",
-   "league": "Ngoại hạng Scotland",
-   "match": "Hearts – Hibernian",
-   "selection": "Hearts thắng (90 phút)",
-   "market": [
-    1.54,
-    4.2,
-    5.2
-   ],
-   "bet": {
-    "u": "https://www.ifortuna.cz/sazeni/fotbal/skotsko/1-skotsko/hearts-hibernian?tab=offer",
-    "cz": "Výsledek zápasu → Hearts"
-   },
-   "grade": "B",
-   "reason": "Hearts thắng 7 trong 8 trận gần nhất và rất mạnh ở sân nhà, Hibernian chỉ thắng 2 trong 6 trận.",
-   "out": "Hearts mất trung vệ Craig Halkett (gân gót), Ageu (bắp chân), Calvin Miller và Harry Milne (đầu gối); Stephen Kingsley, Blair Spittal chưa chắc đá. Hibernian mất Rocky Bushiri (gân gót), Kanayo Megwa (đùi), Nathan Lowe; đội trưởng Felix Passlack chưa chắc đá.",
-   "checks": {
-    "h2h": "no",
-    "form": "ok",
-    "venue": "ok",
-    "goals": "ok",
-    "squad": "no",
-    "motive": "na"
-   },
-   "h2h": "6 lần gặp gần nhất: Hearts thắng 3-1 (03.09.26), 2-1 (26.04.26), 1-0 (10.02.26), 1-0 (04.10.25); thua 1-2 (cúp Liên đoàn, 01.11.26), 2-3 (27.12.25). Thắng 4 trong 6 (67%), chưa tới 70%.",
-   "form": "Hearts 8 trận gần nhất mọi giải: thắng 8-0, 3-1, 4-1, 5-0, 1-0, 3-0, 2-0, thua Rangers 1-4. Hibernian 6 trận giải quốc nội: 0-4, 2-1, 0-3, 2-1, 1-2, 2-2. Sân nhà ở giải, Hearts thắng 7 trong 9 trận (78%).",
-   "goals": "Ở giải: Hearts ghi 2,78, thủng 1,56 bàn mỗi trận. Hibernian ghi 1,22, thủng 1,67 bàn. Sân nhà Hearts ghi 27, thủng 11 bàn sau 9 trận.",
-   "squad": "Tin 26.12. Không thấy tin ai bị treo giò. Hearts hạng 3, Hibernian hạng 10.",
-   "risk": "Trận derby Edinburgh. Hearts vừa thua Rangers 1-4. Hibernian đã thắng một trong hai lần gặp mùa này và sân khách đá tốt hơn sân nhà.",
-   "sources": [
-    {
-     "n": "Sports Mole",
-     "u": "https://www.sportsmole.co.uk/football/hearts/edinburgh-derby/preview/hearts-vs-hibernian-prediction-team-news-lineups_611816.html"
-    },
-    {
-     "n": "Squawka",
-     "u": "https://www.squawka.com/en/news/previews/hearts-vs-hibernian-predictions-today-27-12-2026/"
-    },
-    {
-     "n": "RatingBet",
-     "u": "https://ratingbet.com/predictions/hearts-vs-hibernian-prediction-teams-form-analysis-possible-lineups-on-december-27-2026/"
-    },
-    {
-     "n": "AOL (lực lượng)",
-     "u": "https://www.aol.ca/articles/hearts-v-hibernian-team-news-121347000.html"
-    }
-   ],
-   "feed": {
-    "src": "espn",
-    "path": "soccer/all",
-    "id": "401878299"
-   },
-   "rule": {
-    "t": "win",
-    "side": "home"
-   },
-   "live": {
-    "score": "1-0",
-    "at": "23:53",
-    "state": "end",
-    "result": "win"
-   }
-  },
-  {
-   "id": "chiefs-49ers",
-   "time": "22:25",
-   "sport": "Bóng bầu dục Mỹ",
-   "league": "NFL, tuần 16",
-   "match": "Kansas City Chiefs – San Francisco 49ers",
-   "selection": "San Francisco 49ers thắng (gồm hiệp phụ)",
-   "market": [
-    1.61,
-    2.28
-   ],
-   "bet": {
-    "u": "https://www.ifortuna.cz/sazeni/americky-fotbal/usa-2/nfl/kansas-san-francisco?tab=offer",
-    "cz": "Vítěz zápasu včetně prodloužení → San Francisco"
-   },
-   "grade": "B",
-   "reason": "49ers thắng 7 trận liền, Chiefs thua 3 trong 4 trận gần nhất; nhưng lịch sử đối đầu nghiêng hẳn về Chiefs.",
-   "out": "49ers mất WR Mike Evans (gân gót), WR Deebo Samuel (vai), G Dominick Puni (đầu gối), CB Deommodore Lenoir (đầu gối). Chiefs mất DE Felix Anudike-Uzomah (khuỷu tay), DT Omarr Norman-Lott (đầu gối); C Creed Humphrey chưa chắc đá.",
-   "checks": {
-    "h2h": "no",
-    "form": "ok",
-    "venue": "na",
-    "goals": "ok",
-    "squad": "no",
-    "motive": "na"
-   },
-   "h2h": "Đối đầu chống lại kèo này: theo ESPN, Patrick Mahomes thắng cả 5 lần gặp 49ers, gồm trận Super Bowl đầu năm 2024 (25-22 sau hiệp phụ).",
-   "form": "49ers thắng 9 trong 10 trận gần nhất, 5 trận cuối: 35-10, 20-17, 33-23, 27-12, 31-21. Chiefs thắng 5 trong 10, 5 trận cuối: 34-7, 10-13, 17-10, 20-30, 20-23. Không đủ dữ liệu chắc chắn để tách sân khách của 49ers.",
-   "goals": "Sau 14 trận: 49ers ghi 30,5, thủng 19,9 điểm. Chiefs ghi 24,1, thủng 17,1 điểm. Ước tính 49ers hơn khoảng 1,8 điểm, tức là khá sát.",
-   "squad": "Tin 26.12. QB Brock Purdy và RB Christian McCaffrey không có tên trong danh sách vắng. 49ers được nghỉ 10 ngày, Chiefs 6 ngày.",
-   "risk": "Chiefs mùa này mới thua 1 trận sân nhà. 49ers thiếu hai tay bắt bóng.",
-   "sources": [
-    {
-     "n": "FootballDB lịch 49ers",
-     "u": "https://www.footballdb.com/teams/nfl/san-francisco-49ers/results"
-    },
-    {
-     "n": "ESPN lịch Chiefs",
-     "u": "https://africa.espn.com/nfl/team/schedule/_/name/kc/season"
-    },
-    {
-     "n": "Covers",
-     "u": "https://www.covers.com/nfl/49ers-vs-chiefs-prediction-picks-odds-dec-27-2026"
-    },
-    {
-     "n": "NFL.com (chấn thương)",
-     "u": "https://www.nfl.com/news/nfl-week-16-injury-report-2026-season"
-    },
-    {
-     "n": "ESPN",
-     "u": "https://www.espn.com/nfl/story/_/id/50849746/week-16-picks-predictions-schedule-fantasy-odds-2026"
-    }
-   ],
-   "feed": {
-    "src": "espn",
-    "path": "football/nfl",
-    "id": "401873153"
-   },
-   "rule": {
-    "t": "win",
-    "side": "away",
-    "ot": true
-   },
-   "live": {
-    "score": "6-6",
-    "min": "nghỉ giữa hiệp",
-    "at": "23:44",
-    "state": "live",
-    "now": "even"
-   }
-  }
- ],
- "mid": [
-  {
-   "id": "cowboys-jaguars-35",
-   "time": "02:20 (mai)",
-   "sport": "Bóng bầu dục Mỹ",
-   "league": "NFL, tuần 16",
-   "match": "Dallas Cowboys – Jacksonville Jaguars",
-   "selection": "Jacksonville Jaguars chấp -3.5 (gồm hiệp phụ)",
-   "market": [
-    1.84,
-    1.87
-   ],
-   "bet": {
-    "u": "https://www.ifortuna.cz/sazeni/americky-fotbal/usa-2/nfl/dallas-jacksonville?tab=offer",
-    "cz": "Handicap včetně prodloužení → Jacksonville -3.5"
-   },
-   "grade": "M",
-   "reason": "Ước tính Jaguars hơn khoảng 5,5 điểm, cao hơn mức chấp 3.5; họ thắng cách từ 4 điểm 6 trong 10 trận gần nhất.",
-   "out": "Jaguars mất OT Cole Van Lanen (gãy mắt cá), RB LeQuint Allen (vai), DE Zach Durfee (cơ bụng); hai OT Walker Little và Anton Harrison nghỉ dài hạn. Cowboys mất WR Camden Brown (xương đòn), CB DaRon Bland (nghỉ dài hạn).",
-   "checks": {
-    "h2h": "na",
-    "form": "ok",
-    "venue": "no",
-    "goals": "ok",
-    "squad": "no",
-    "motive": "ok"
-   },
-   "h2h": "Thiếu dữ liệu. Không tìm được tỷ số các lần gặp trước.",
-   "form": "Jaguars thắng 7 trong 10 trận gần nhất, vừa đủ 70%; 4 trận cuối: thắng 37-20, thua 9-27, thắng 27-9, thắng 16-10. Cowboys chỉ thắng 3 trong 10 trận, đang thua 3 trận liền. Thắng cách từ 4 điểm 6 trong 10 trận. Sân khách 4 trong 7 trận (57%).",
-   "goals": "Sau 14 trận: Jaguars ghi 26,9, thủng 16,6 điểm. Cowboys ghi 29,1, thủng 29,8 điểm. Ước tính Jaguars hơn khoảng 5,5 điểm, cao hơn mức chấp 3.5.",
-   "squad": "Tin 26-27.12. QB Trevor Lawrence đã qua kiểm tra chấn động não và đá chính. Hàng công Jaguars thiếu nhiều người chắn bóng nên không tính là Đạt. Jaguars còn tranh thứ hạng vòng play-off, Cowboys đã bị loại.",
-   "risk": "Thắng cách 1-3 điểm là trượt. Cowboys ghi nhiều điểm nên dễ bám đuổi tới cuối.",
-   "sources": [
-    {
-     "n": "StatMuse",
-     "u": "https://www.statmuse.com/nfl/game/12-27-2026-jax-at-dal-19291"
-    },
-    {
-     "n": "Covers",
-     "u": "https://www.covers.com/nfl/jaguars-vs-cowboys-prediction-picks-odds-dec-27-2026"
-    },
-    {
-     "n": "ESPN lịch Jaguars",
-     "u": "https://africa.espn.com/nfl/team/schedule/_/name/jax/jacksonville-"
-    },
-    {
-     "n": "ESPN lịch Cowboys",
-     "u": "https://africa.espn.com/nfl/team/schedule/_/name/dal/showClubhouse"
-    },
-    {
-     "n": "NFL.com (chấn thương)",
-     "u": "https://www.nfl.com/news/nfl-week-16-injury-report-2026-season"
-    },
-    {
-     "n": "ESPN",
-     "u": "https://www.espn.com/nfl/story/_/id/50849746/week-16-picks-predictions-schedule-fantasy-odds-2026"
-    }
-   ],
-   "feed": {
-    "src": "espn",
-    "path": "football/nfl",
-    "id": "401873154"
+    "id": "401873155"
    },
    "rule": {
     "t": "hcap",
-    "side": "away",
+    "side": "home",
     "line": -3.5,
     "ot": true
    }
   }
  ],
+ "mid": [
+  {
+   "id": "kometa-pardubice-60",
+   "time": "18:00",
+   "sport": "Khúc côn cầu",
+   "league": "Extraliga Séc",
+   "match": "Kometa Brno – Pardubice",
+   "selection": "Pardubice thắng (chỉ tính 60 phút)",
+   "market": [
+    1.93,
+    3.2,
+    4.25
+   ],
+   "bet": {
+    "u": "https://www.ifortuna.cz/sazeni/hokej/cesko-3/1-cesko-1/kometa-brno-pardubice?tab=offer",
+    "cz": "Výsledek zápasu → Pardubice"
+   },
+   "grade": "M",
+   "reason": "Pardubice thắng gọn trong 60 phút 7 trong 10 trận gần nhất ở giải và thắng cả 5 lần gặp Kometa gần đây.",
+   "out": "Pardubice mất Lukáš Sedlák (chấn thương từ tháng 10, dự kiến giữa tháng 1 mới trở lại). Chưa thấy tin ai vắng bên Kometa.",
+   "checks": {
+    "h2h": "ok",
+    "form": "ok",
+    "venue": "no",
+    "goals": "ok",
+    "squad": "no",
+    "motive": "na"
+   },
+   "h2h": "5 lần gặp gần nhất Pardubice đều thắng: 6-2 (13.11.26, sân nhà), 5-3 (27.09.26, sân khách), 1-0 (23.03.26, sân khách), 4-2 (22.03.26, sân khách), 8-4 (19.03.26, sân nhà).",
+   "form": "10 trận gần nhất ở giải, Pardubice thắng trong 60 phút 7 trận, vừa đủ 70%: 3-1, 8-1, 4-2, 3-1, 3-1, 2-1, 3-2. Ba trận còn lại hòa sau 60 phút. Kometa thắng trong 60 phút 1 trong 5 trận gần nhất. Sân khách Pardubice thắng trong 60 phút 3 trong 5 trận (60%).",
+   "goals": "10 trận gần nhất ở giải Pardubice ghi trung bình 3,6, thủng 1,8 bàn. 5 trận gần nhất Kometa ghi 2,2, thủng 2,6 bàn (tính cả bàn hiệp phụ và luân lưu).",
+   "squad": "Tin về Sedlák từ ngày 19.10, đã cũ. Cả 10 trận trên đều đá khi không có anh. Roman Červenka đã trở lại, có đường chuyền bàn trong trận 22.12. Không tìm được tin mới hôm nay cho cả hai đội.",
+   "risk": "Hòa sau 60 phút là trượt, hai trận sân khách gần nhất của Pardubice đều hòa sau 60 phút.",
+   "sources": [
+    {
+     "n": "HC Dynamo (lịch và kết quả)",
+     "u": "https://www.hcdynamo.cz/matches/MUZ"
+    },
+    {
+     "n": "Scores24",
+     "u": "https://scores24.live/en/ice-hockey/m-28-12-2026-kometa-brno-dinamo-pardubice-prediction"
+    },
+    {
+     "n": "České noviny, vòng 30",
+     "u": "https://www.ceskenoviny.cz/zpravy/30-kolo-elh-sparta-deklasovala-litvinov-plzen-smetla-kladno/2919618"
+    },
+    {
+     "n": "České noviny, trận Karlovy Vary",
+     "u": "https://www.ceskenoviny.cz/zpravy/pardubice-zdolaly-po-obratukarlovy-vary-a-vedou-o-ctyri-body/2919055"
+    },
+    {
+     "n": "iSport (chấn thương, 19.10)",
+     "u": "https://isport.blesk.cz/clanek/hokej-tipsport-extraliga/481129/zle-zpravy-z-pardubic-cervenka-se-hned-tak-nevrati-co-se-mu-stalo-sedlak-bude-mesice-mimo.html"
+    }
+   ]
+  }
+ ],
  "tickets": [
   {
    "ids": [
-    "knicks-nets-u2205",
-    "heat-hornets-p135"
+    "raptors-pelicans-u2295",
+    "celtics-cavaliers-o2175"
    ]
   },
   {
    "ids": [
-    "cowboys-jaguars",
-    "hearts-hibernian",
-    "chiefs-49ers"
+    "vitkovice-boleslav-u55",
+    "bayern-ludwigsburg-p195",
+    "kometa-pardubice"
    ]
   }
  ],
@@ -1982,6 +1977,219 @@
       "chesterfield-northampton"
      ],
      "odds": 5.3377,
+     "result": "loss"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-27",
+   "picks": [
+    {
+     "id": "knicks-nets-u2205",
+     "time": "00:00 (mai)",
+     "sport": "Bóng rổ",
+     "league": "NBA",
+     "match": "New York Knicks – Brooklyn Nets",
+     "selection": "Xỉu 220.5 điểm (gồm hiệp phụ)",
+     "grade": "A",
+     "market": [
+      1.49,
+      2.65
+     ],
+     "reason": "14 trong 20 trận gần nhất của hai đội và 5 trong 6 lần gặp nhau có dưới 221 điểm.",
+     "out": "Knicks mất Miles McBride, Landry Shamet, Mohamed Diawara. Nets mất Nolan Traoré, Drake Powell, Ben Saraf, Chaney Johnson. Không ai là người ghi điểm chính.",
+     "checks": {
+      "h2h": "ok",
+      "form": "ok",
+      "venue": "no",
+      "goals": "ok",
+      "squad": "ok",
+      "motive": "na"
+     },
+     "h2h": "6 lần gặp gần nhất Knicks đều thắng: 103-90 (02.11.26), 93-92 (20.03.26), 120-66 (21.01.26), 113-100 (24.11.25), 134-98 (09.11.25), 113-105 (13.04.25). 5 trong 6 trận dưới 220.5 điểm (83%).",
+     "form": "Tổng điểm 10 trận gần nhất. Knicks: 184, 241, 207, 213, 227, 220, 202, 217, 227, 217 (7 trận dưới 220.5). Nets: 223, 184, 207, 207, 198, 242, 214, 220, 237, 209 (7 trận). Gộp lại 14/20, vừa đủ 70%. Đúng sân: Knicks sân nhà 1/4, Nets sân khách 2/3, gộp 3/7 (43%).",
+     "goals": "Cả mùa: Knicks ghi 108,6, thủng 106,8 điểm. Nets ghi 109,8, thủng 114,2 điểm. Ước tính 219,7 điểm, chỉ thấp hơn mức kèo chưa tới 1 điểm.",
+     "squad": "Tin 26-27.12. Jalen Brunson và Karl-Anthony Towns không có tên trong danh sách vắng. Nets đá trận thứ hai trong hai đêm liền.",
+     "risk": "Số trung bình sát mức kèo. 3 trong 4 trận sân nhà gần nhất của Knicks vượt 220.5 điểm. Đêm qua Nets có 223 điểm.",
+     "odds": 1.49,
+     "result": "loss",
+     "score": "115-106"
+    },
+    {
+     "id": "heat-hornets-p135",
+     "time": "00:00 (mai)",
+     "sport": "Bóng rổ",
+     "league": "NBA",
+     "match": "Miami Heat – Charlotte Hornets",
+     "selection": "Charlotte Hornets được chấp +13.5 (gồm hiệp phụ)",
+     "grade": "B",
+     "market": [
+      1.53,
+      2.55
+     ],
+     "reason": "Hornets thắng 7 trong 10 trận gần nhất, đang thắng 3 trận liền; Heat vừa thua hai trận đậm. Hornets thua cách dưới 14 điểm vẫn trúng.",
+     "out": "Hornets mất Kon Knueppel (gân kheo); Coby White (háng), Moussa Diabaté (chấn động não), Grayson Allen (đầu gối) nghỉ hoặc chưa chắc đá. Heat không có ai trong danh sách chấn thương.",
+     "checks": {
+      "h2h": "ok",
+      "form": "ok",
+      "venue": "ok",
+      "goals": "ok",
+      "squad": "no",
+      "motive": "na"
+     },
+     "h2h": "5 lần gặp gần nhất: Hornets thắng 115-110 (24.10.26), 127-126 sau hiệp phụ (14.04.26), 136-106 (17.03.26); thua 120-128 (06.03.26), 108-126 (07.11.25). Trúng cửa +13.5 4 trong 5 trận (80%).",
+     "form": "Hornets thắng 7/10, 5 trận gần nhất: 121-109, 108-119, 107-96, 129-114, 111-107. Heat thắng 6/10, 5 trận gần nhất: 117-106, 119-107, 128-122, 110-143, 85-131. Đúng sân trong 5 trận đó: Hornets sân khách 2/2, đối thủ của Heat ở Miami 4/4 trận trúng cửa +13.5, gộp 6/6.",
+     "goals": "5 trận gần nhất: Hornets ghi 115,2, thủng 109 điểm. Heat ghi 111,8, thủng 121,8 điểm. Ước tính Hornets nhỉnh hơn khoảng 8,1 điểm, trong khi được chấp 13.5.",
+     "squad": "Tin 26-27.12. Knueppel mùa này mới đá 1 trận nên phong độ trên là lúc không có anh. Naz Reid (17,7 điểm mỗi trận) và Brandon Miller không có tên trong danh sách vắng.",
+     "risk": "Hornets vừa đá tối qua ở Atlanta, Heat được nghỉ. Cả mùa Hornets chỉ thắng 12, thua 18, còn Heat sân nhà thắng 13, thua 4.",
+     "odds": 1.53,
+     "result": "win",
+     "score": "123-129"
+    },
+    {
+     "id": "cowboys-jaguars",
+     "time": "02:20 (mai)",
+     "sport": "Bóng bầu dục Mỹ",
+     "league": "NFL, tuần 16",
+     "match": "Dallas Cowboys – Jacksonville Jaguars",
+     "selection": "Jacksonville Jaguars thắng (gồm hiệp phụ)",
+     "grade": "B",
+     "market": [
+      1.52,
+      2.5
+     ],
+     "reason": "Jaguars thắng 7 trong 10 trận gần nhất, Cowboys chỉ thắng 3 trong 10 và đã hết cơ hội vào play-off.",
+     "out": "Jaguars mất OT Cole Van Lanen (gãy mắt cá), RB LeQuint Allen (vai), DE Zach Durfee (cơ bụng); hai OT Walker Little và Anton Harrison nghỉ dài hạn. Cowboys mất WR Camden Brown (xương đòn), CB DaRon Bland (nghỉ dài hạn).",
+     "checks": {
+      "h2h": "na",
+      "form": "ok",
+      "venue": "no",
+      "goals": "ok",
+      "squad": "no",
+      "motive": "ok"
+     },
+     "h2h": "Thiếu dữ liệu. Không tìm được tỷ số các lần gặp trước.",
+     "form": "Jaguars thắng 7 trong 10 trận gần nhất, vừa đủ 70%; 4 trận cuối: thắng 37-20, thua 9-27, thắng 27-9, thắng 16-10. Cowboys chỉ thắng 3 trong 10 trận, đang thua 3 trận liền. Sân khách Jaguars thắng 4 trong 7 trận (57%).",
+     "goals": "Sau 14 trận: Jaguars ghi 26,9, thủng 16,6 điểm. Cowboys ghi 29,1, thủng 29,8 điểm. Ước tính Jaguars hơn khoảng 5,5 điểm.",
+     "squad": "Tin 26-27.12. QB Trevor Lawrence đã qua kiểm tra chấn động não và đá chính. Hàng công Jaguars thiếu nhiều người chắn bóng nên không tính là Đạt. Jaguars còn tranh thứ hạng vòng play-off, Cowboys đã bị loại.",
+     "risk": "Cowboys ghi nhiều điểm. Lawrence vừa nghỉ một trận vì chấn động não. Jaguars đá sân khách không đều.",
+     "odds": 1.52,
+     "result": "win",
+     "score": "24-30"
+    },
+    {
+     "id": "hearts-hibernian",
+     "time": "13:00",
+     "sport": "Bóng đá",
+     "league": "Ngoại hạng Scotland",
+     "match": "Hearts – Hibernian",
+     "selection": "Hearts thắng (90 phút)",
+     "grade": "B",
+     "market": [
+      1.54,
+      4.2,
+      5.2
+     ],
+     "reason": "Hearts thắng 7 trong 8 trận gần nhất và rất mạnh ở sân nhà, Hibernian chỉ thắng 2 trong 6 trận.",
+     "out": "Hearts mất trung vệ Craig Halkett (gân gót), Ageu (bắp chân), Calvin Miller và Harry Milne (đầu gối); Stephen Kingsley, Blair Spittal chưa chắc đá. Hibernian mất Rocky Bushiri (gân gót), Kanayo Megwa (đùi), Nathan Lowe; đội trưởng Felix Passlack chưa chắc đá.",
+     "checks": {
+      "h2h": "no",
+      "form": "ok",
+      "venue": "ok",
+      "goals": "ok",
+      "squad": "no",
+      "motive": "na"
+     },
+     "h2h": "6 lần gặp gần nhất: Hearts thắng 3-1 (03.09.26), 2-1 (26.04.26), 1-0 (10.02.26), 1-0 (04.10.25); thua 1-2 (cúp Liên đoàn, 01.11.26), 2-3 (27.12.25). Thắng 4 trong 6 (67%), chưa tới 70%.",
+     "form": "Hearts 8 trận gần nhất mọi giải: thắng 8-0, 3-1, 4-1, 5-0, 1-0, 3-0, 2-0, thua Rangers 1-4. Hibernian 6 trận giải quốc nội: 0-4, 2-1, 0-3, 2-1, 1-2, 2-2. Sân nhà ở giải, Hearts thắng 7 trong 9 trận (78%).",
+     "goals": "Ở giải: Hearts ghi 2,78, thủng 1,56 bàn mỗi trận. Hibernian ghi 1,22, thủng 1,67 bàn. Sân nhà Hearts ghi 27, thủng 11 bàn sau 9 trận.",
+     "squad": "Tin 26.12. Không thấy tin ai bị treo giò. Hearts hạng 3, Hibernian hạng 10.",
+     "risk": "Trận derby Edinburgh. Hearts vừa thua Rangers 1-4. Hibernian đã thắng một trong hai lần gặp mùa này và sân khách đá tốt hơn sân nhà.",
+     "odds": 1.54,
+     "result": "win",
+     "score": "1-0"
+    },
+    {
+     "id": "chiefs-49ers",
+     "time": "22:25",
+     "sport": "Bóng bầu dục Mỹ",
+     "league": "NFL, tuần 16",
+     "match": "Kansas City Chiefs – San Francisco 49ers",
+     "selection": "San Francisco 49ers thắng (gồm hiệp phụ)",
+     "grade": "B",
+     "market": [
+      1.61,
+      2.28
+     ],
+     "reason": "49ers thắng 7 trận liền, Chiefs thua 3 trong 4 trận gần nhất; nhưng lịch sử đối đầu nghiêng hẳn về Chiefs.",
+     "out": "49ers mất WR Mike Evans (gân gót), WR Deebo Samuel (vai), G Dominick Puni (đầu gối), CB Deommodore Lenoir (đầu gối). Chiefs mất DE Felix Anudike-Uzomah (khuỷu tay), DT Omarr Norman-Lott (đầu gối); C Creed Humphrey chưa chắc đá.",
+     "checks": {
+      "h2h": "no",
+      "form": "ok",
+      "venue": "na",
+      "goals": "ok",
+      "squad": "no",
+      "motive": "na"
+     },
+     "h2h": "Đối đầu chống lại kèo này: theo ESPN, Patrick Mahomes thắng cả 5 lần gặp 49ers, gồm trận Super Bowl đầu năm 2024 (25-22 sau hiệp phụ).",
+     "form": "49ers thắng 9 trong 10 trận gần nhất, 5 trận cuối: 35-10, 20-17, 33-23, 27-12, 31-21. Chiefs thắng 5 trong 10, 5 trận cuối: 34-7, 10-13, 17-10, 20-30, 20-23. Không đủ dữ liệu chắc chắn để tách sân khách của 49ers.",
+     "goals": "Sau 14 trận: 49ers ghi 30,5, thủng 19,9 điểm. Chiefs ghi 24,1, thủng 17,1 điểm. Ước tính 49ers hơn khoảng 1,8 điểm, tức là khá sát.",
+     "squad": "Tin 26.12. QB Brock Purdy và RB Christian McCaffrey không có tên trong danh sách vắng. 49ers được nghỉ 10 ngày, Chiefs 6 ngày.",
+     "risk": "Chiefs mùa này mới thua 1 trận sân nhà. 49ers thiếu hai tay bắt bóng.",
+     "odds": 1.61,
+     "result": "loss",
+     "score": "20-9"
+    },
+    {
+     "id": "cowboys-jaguars-35",
+     "time": "02:20 (mai)",
+     "sport": "Bóng bầu dục Mỹ",
+     "league": "NFL, tuần 16",
+     "match": "Dallas Cowboys – Jacksonville Jaguars",
+     "selection": "Jacksonville Jaguars chấp -3.5 (gồm hiệp phụ)",
+     "grade": "M",
+     "market": [
+      1.84,
+      1.87
+     ],
+     "reason": "Ước tính Jaguars hơn khoảng 5,5 điểm, cao hơn mức chấp 3.5; họ thắng cách từ 4 điểm 6 trong 10 trận gần nhất.",
+     "out": "Jaguars mất OT Cole Van Lanen (gãy mắt cá), RB LeQuint Allen (vai), DE Zach Durfee (cơ bụng); hai OT Walker Little và Anton Harrison nghỉ dài hạn. Cowboys mất WR Camden Brown (xương đòn), CB DaRon Bland (nghỉ dài hạn).",
+     "checks": {
+      "h2h": "na",
+      "form": "ok",
+      "venue": "no",
+      "goals": "ok",
+      "squad": "no",
+      "motive": "ok"
+     },
+     "h2h": "Thiếu dữ liệu. Không tìm được tỷ số các lần gặp trước.",
+     "form": "Jaguars thắng 7 trong 10 trận gần nhất, vừa đủ 70%; 4 trận cuối: thắng 37-20, thua 9-27, thắng 27-9, thắng 16-10. Cowboys chỉ thắng 3 trong 10 trận, đang thua 3 trận liền. Thắng cách từ 4 điểm 6 trong 10 trận. Sân khách 4 trong 7 trận (57%).",
+     "goals": "Sau 14 trận: Jaguars ghi 26,9, thủng 16,6 điểm. Cowboys ghi 29,1, thủng 29,8 điểm. Ước tính Jaguars hơn khoảng 5,5 điểm, cao hơn mức chấp 3.5.",
+     "squad": "Tin 26-27.12. QB Trevor Lawrence đã qua kiểm tra chấn động não và đá chính. Hàng công Jaguars thiếu nhiều người chắn bóng nên không tính là Đạt. Jaguars còn tranh thứ hạng vòng play-off, Cowboys đã bị loại.",
+     "risk": "Thắng cách 1-3 điểm là trượt. Cowboys ghi nhiều điểm nên dễ bám đuổi tới cuối.",
+     "odds": 1.84,
+     "result": "win",
+     "score": "24-30"
+    }
+   ],
+   "tickets": [
+    {
+     "n": 2,
+     "ids": [
+      "knicks-nets-u2205",
+      "heat-hornets-p135"
+     ],
+     "odds": 2.2797,
+     "result": "loss"
+    },
+    {
+     "n": 3,
+     "ids": [
+      "cowboys-jaguars",
+      "hearts-hibernian",
+      "chiefs-49ers"
+     ],
+     "odds": 3.7687,
      "result": "loss"
     }
    ]
