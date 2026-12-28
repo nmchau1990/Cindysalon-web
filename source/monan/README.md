@@ -18,7 +18,8 @@ Bản chạy nằm ở `/monan`, không cần build.
 - Dòng `@ tên nguồn | https://…` = nguồn đã đối chiếu, hiện ở cuối món. Chỉ ghi khi đã mở nguồn thật. Quy tắc chủ tiệm: món nước nào lấy nguồn của nước đó; phở theo kiểu Bắc.
 - Số người ăn chọn ở trang Hôm nay (`opt.n`, nhớ trên máy), dùng chung cho công thức, các bước và đồ cần mua. Bánh, món đếm miếng vẫn tính theo miếng.
 - Mỗi lần sửa: tăng cả `?v=` trong index.html lẫn `V` trong app.js, nếu quên `V` thì máy khách vẫn đọc công thức cũ.
-- Số món bữa tối (`opt.m`, 1–3) chọn ở trang Hôm nay; chưa chọn thì theo số người. 2 món = mặn + canh/rau luân phiên theo ngày. Đồ cần mua và nút gửi thực đơn chỉ lấy món đang hiện.
+- Số món bữa trưa (`opt.mt`, 1–4; 1 = một tô bún, mì, cơm) và bữa tối (`opt.m`, 1–4). 4 món = 2 mặn + canh + rau, mỗi món mặn nấu 2/3 lượng (`part()`, link món có đuôi `/2`). `core.js`: `BASE` là thực đơn gốc, `MORE` là món thêm xếp sau nên không làm đổi thực đơn gốc.
+- Bản cũ: số món bữa tối (`opt.m`, 1–3) chọn ở trang Hôm nay; chưa chọn thì theo số người. 2 món = mặn + canh/rau luân phiên theo ngày. Đồ cần mua và nút gửi thực đơn chỉ lấy món đang hiện.
 - Tab Gia đình / 1 người (`opt.solo`) ở Hôm nay và Đi chợ. Tab 1 người: mỗi bữa 1 món, tối đa 45 phút, lượng cho 1 người; lần đổi món lưu riêng (`ov1`, `seen1`). Khi lưu cài đặt phải dùng `own()`, không dùng `opt()`.
 
 ## Trang "Có sẵn" (nhà có gì nấu nấy)

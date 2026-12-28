@@ -23,5 +23,9 @@ const ck=C.cook(A,['bachi','trung','cai']);if(!ck.length||ck[0].miss.length||!ck
 // tính calo theo số kg muốn giảm
 const K=require(__dirname+'/../../monan/calo.js'),me={sex:'nam',a:36,h:180,w:92,act:1.2},nr=x=>K.need(Object.assign({},me,x));
 for(const[x,k,w]of[[{kg:.5,per:'tuan'},1690,''],[{kg:2,per:'thang'},1740,''],[{kg:0,per:'tuan'},2240,''],[{kg:1,per:'tuan'},1500,'floor'],[{kg:3,per:'tuan',act:1.725},2210,'fast'],[{kg:1,per:'tuan',w:62},null,'']]){const r=nr(x);if(k&&Math.abs(r.kcal-k)>10||r.why!==w||r.kcal<1500)bad('calo theo kg',JSON.stringify(x),r.kcal,r.why)}
+// món thêm (trưa 2–4 món, tối 4 món): không trùng trong ngày
+for(const o of[{},{max:45},{max:30,mild:1}]){const s=C.schedule(A,400,o);let same=0,pr=0;s.forEach((d,i)=>{const v=C.SLOTS.map(k=>d[k]);if(v.some(r=>!r||r.cui==='E')||new Set(v.map(r=>r.id)).size<v.length)bad('món trong ngày trùng',JSON.stringify(o),i);
+ if(d.man.pro===d.man2.pro)same++;if(d.tman.pro===d.tman2.pro)same++;if(i&&[d.man2,d.tman,d.tman2].some(r=>[s[i-1].man,s[i-1].man2,s[i-1].tman,s[i-1].tman2].includes(r)))pr++;C.SLOTS.forEach(k=>{if(d[k].kind!==C.KOF[k])bad('sai loại',k)})});
+ console.log('món thêm',JSON.stringify(o),'hai món mặn cùng đạm',same,'lặp hôm trước',pr)}
 console.log('lỗi:',e)
 process.exit(e?1:0)

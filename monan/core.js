@@ -64,7 +64,9 @@ const step=(s,k=1)=>s.replace(/(?<![\d(,–]|mỗi (?:miếng|cái|viên) )(\d+(
   const v=(/nửa|½/.test(a)?['0,5']:a==='một'?['1']:a.split('–')).map(x=>gr(num(x)*g)).join('–');
   return v+(/^nước( |$)(?!mắm|cốt|hàng|me|dưa)/.test(n)?' ml ':' g ')}).replace(/ g đầy /g,' g ');
 // ----- thực đơn hằng ngày -----
-const SLOTS=['trua','man','canh','rau'],KOF={trua:'to',man:'man',canh:'canh',rau:'rau'};
+// trua: bữa trưa một món (bún, mì, cơm). tman, tman2, tcanh, trau: bữa trưa ăn với cơm. man2: món mặn thứ hai buổi tối
+const BASE=['trua','man','canh','rau'],MORE=['man2','tman','tcanh','trau','tman2'],SLOTS=[...BASE,...MORE];
+const KOF={trua:'to',man:'man',canh:'canh',rau:'rau',man2:'man',tman:'man',tman2:'man',tcanh:'canh',trau:'rau'};
 const EPOCH=Date.UTC(2026,11,21)/864e5;
 const dayNo=d=>Math.round(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5-EPOCH);
 function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}h^=h>>>15;h=Math.imul(h,2246822507);h^=h>>>13;return(h>>>0)/4294967296}
@@ -73,13 +75,13 @@ function clash(slot,r,day,prev){ // càng cao càng không hợp
   let c=0;
   for(const s of SLOTS){const x=day[s];if(!x||s===slot)continue;
     if(x.id===r.id)c+=50;
-    if(x.pro===r.pro&&r.pro!=='rau')c+=(slot==='rau'||s==='rau')?1:4;
-    if(x.hot&&r.hot&&s!=='trua'&&slot!=='trua')c+=3}
+    if(x.pro===r.pro&&r.pro!=='rau')c+=(KOF[slot]==='rau'||KOF[s]==='rau')?1:4;
+    if(x.hot&&r.hot&&s!=='trua'&&slot!=='trua'&&MORE.indexOf(s)>0===MORE.indexOf(slot)>0)c+=3}
   if(prev&&(slot==='man'||slot==='trua')&&prev[slot]&&prev[slot].pro===r.pro)c+=3;
   return c}
 function schedule(all,upto,o){
   const pool={},last={},out=[];const P=daily(all,o);
-  for(const s of SLOTS){pool[s]=P.filter(r=>r.kind===KOF[s]);for(const r of pool[s])last[r.id]=-20-Math.floor(hash(r.id)*20)}
+  for(const s of BASE){pool[s]=P.filter(r=>r.kind===KOF[s]);for(const r of pool[s])last[r.id]=-20-Math.floor(hash(r.id)*20)}
   for(let i=0;i<=upto;i++){const day={};
     for(const s of ['man','trua','canh','rau']){
       const now=pool[s].filter(r=>r.from<=i),n=now.length;let best=null,bs=-1e9;
@@ -88,9 +90,16 @@ function schedule(all,upto,o){
         if(v>bs){bs=v;best=r}}
       day[s]=best;last[best.id]=i}
     out.push(day)}
+  // các món thêm xếp sau, tránh món đã có trong 3 ngày trước và sau, nên thực đơn gốc không đổi
+  const ex={};
+  for(let i=0;i<=upto;i++)for(const s of MORE){const p=pool[KOF[s]==='man'?'man':KOF[s]],near={};
+    for(let j=Math.max(0,i-3);j<=Math.min(upto,i+3);j++)for(const b of BASE){const id=out[j][b].id;near[id]=Math.min(near[id]==null?9:near[id],Math.abs(i-j))}
+    let best=null,bs=-1e9;for(const r of p){if(r.from>i)continue;const g=Math.min(near[r.id]==null?9:near[r.id],ex[r.id]==null?40:i-ex[r.id]);
+      const v=Math.min(g,40)+(g<4?-20*(4-g):0)+hash(s+i+r.id)*6-clash(s,r,out[i],out[i-1])*3;if(v>bs){bs=v;best=r}}
+    out[i][s]=best;ex[best.id]=i}
   return out}
 function alternatives(all,slot,days,idx,o,bad){
-  const near=new Set();for(let j=Math.max(0,idx-3);j<=idx+3;j++)if(days[j]&&days[j][slot])near.add(days[j][slot].id);
+  const near=new Set();for(let j=Math.max(0,idx-3);j<=idx+3;j++)if(days[j])for(const s of SLOTS)if(KOF[s]===KOF[slot]&&days[j][s])near.add(days[j][s].id);
   const P=daily(all,o).filter(r=>r.kind===KOF[slot]&&!bad.includes(r.id));
   const f=P.filter(r=>!near.has(r.id));
   return (f.length?f:P).sort((a,b)=>clash(slot,a,days[idx],days[idx-1])-clash(slot,b,days[idx],days[idx-1])||hash(idx+slot+a.id)-hash(idx+slot+b.id))}

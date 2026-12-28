@@ -1,5 +1,5 @@
 (async()=>{
-const C=Core,K=Calo,$=document.getElementById('app'),V='16';
+const C=Core,K=Calo,$=document.getElementById('app'),V='17';
 const mem={};const get=(k,d)=>{try{const v=localStorage.getItem('monan.'+k);return v?JSON.parse(v):d}catch(e){return k in mem?mem[k]:d}};
 const set=(k,v)=>{mem[k]=v;try{localStorage.setItem('monan.'+k,JSON.stringify(v))}catch(e){}};
 let ALL;
@@ -9,13 +9,13 @@ for(const r of ALL)Object.assign(r,(d=>({k:d.k,p:d.p,y:d.y,yu:d.yu}))(K.dish(r))
 const BY=Object.fromEntries(ALL.map(r=>[r.id,r]));
 const own=()=>Object.assign({max:100,mild:false,n:4},get('opt',{})); // cài đặt đã lưu (tab Gia đình)
 const solo=()=>!!own().solo; // tab 1 người: mỗi bữa một món nhanh, có thực đơn và lần đổi món riêng
-const opt=()=>{const o=own();return o.solo?Object.assign(o,{n:1,m:1,max:45}):o};
+const opt=()=>{const o=own();return o.solo?Object.assign(o,{n:1,m:1,mt:1,max:45}):o};
 const tab=k=>solo()?k+'1':k;
 const pad=n=>String(n).padStart(2,'0'),keyOf=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const dateAt=i=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+i);return d};
 const TH=['Chủ nhật','Thứ hai','Thứ ba','Thứ tư','Thứ năm','Thứ sáu','Thứ bảy'],TS=['CN','T2','T3','T4','T5','T6','T7'];
 let shown=48,sel=0,filt={q:'',cui:'',kind:'',fav:false},buyDays=1,ser=null,lock=null;
-const NAME={trua:'Bữa trưa',man:'Mặn',canh:'Canh',rau:'Rau'};
+const NAME={trua:'Bữa trưa',man:'Mặn',man2:'Mặn',canh:'Canh',rau:'Rau',tman:'Mặn',tman2:'Mặn',tcanh:'Canh',trau:'Rau'};
 function menus(){ // 7 ngày tới, đã tính món đổi tay và món bỏ qua
   const o=opt(),i0=Math.max(0,C.dayNo(dateAt(0))),days=C.schedule(ALL,i0+10,o),bad=get('bad',[]),ov=get(tab('ov'),{});
   for(let i=i0;i<i0+7;i++){const k=keyOf(dateAt(i-i0));
@@ -25,7 +25,8 @@ function menus(){ // 7 ngày tới, đã tính món đổi tay và món bỏ qua
   return{days,i0}}
 function swap(slot,i){const o=opt(),{days,i0}=menus(),k=keyOf(dateAt(i)),ov=get(tab('ov'),{}),seen=get(tab('seen'),{}),id=k+slot;
   const cur=days[i0+i][slot].id,past=(seen[id]||[]).concat(cur);
-  let a=C.alternatives(ALL,slot,days,i0+i,o,get('bad',[])).filter(r=>r.id!==cur),b=a.filter(r=>!past.includes(r.id));
+  const vis=days.map((d,j)=>Object.fromEntries([...new Set([slot,...noon(j),...night(j)])].map(s=>[s,d[s]]))); // chỉ tránh trùng với món đang hiện
+  let a=C.alternatives(ALL,slot,vis,i0+i,o,get('bad',[])).filter(r=>r.id!==cur),b=a.filter(r=>!past.includes(r.id));
   if(!a.length)return toast('Không còn món nào hợp cài đặt');
   if(!b.length){b=a;seen[id]=[cur]}else seen[id]=past;
   for(const x of Object.keys(ov))if(x<keyOf(dateAt(-1)))delete ov[x];
@@ -44,23 +45,28 @@ const picOf=id=>ANH[id]||(ANHNL[id]||[])[0];
 const kc=k=>k.toLocaleString('de-DE');
 const time=m=>m<60?m+' phút':Math.floor(m/60)+' giờ'+(m%60?' '+m%60:'');
 const hot=r=>r.hot?` · <span class="hot">${r.hot>1?'cay':'cay nhẹ'}</span>`:'';
-const line=(r,lab)=>`${lab?lab+' · ':''}${time(r.min)} · ${kc(r.k)} kcal${hot(r)}`;
-const link=(r,lab)=>`<a href="#/mon/${r.id}"><span class="nm">${r.name}</span><span class="mut">${line(r,lab)}</span></a>`;
-const go=()=>{const h=location.hash.replace(/^#\/?/,'').split('/');return{v:h[0]||'nay',id:h[1]}};
+const kp=(k,f)=>f<1?Math.round(k*f/10)*10:k;
+const line=(r,lab,f)=>`${lab?lab+' · ':''}${time(r.min)} · ${kc(kp(r.k,f))} kcal${hot(r)}`;
+const link=(r,lab,f)=>`<a href="#/mon/${r.id}${f<1?'/2':''}"><span class="nm">${r.name}</span><span class="mut">${line(r,lab,f)}</span></a>`;
+const go=()=>{const h=location.hash.replace(/^#\/?/,'').split('/');return{v:h[0]||'nay',id:h[1],two:h[2]==='2'}};
 let tt;function toast(s){const t=document.getElementById('toast');t.textContent=s;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200)}
 
 const seg=()=>`<div class="seg" role="group" aria-label="Thực đơn cho">${[[0,'Gia đình'],[1,'1 người']].map(([v,t])=>`<button data-solo="${v}" aria-pressed="${+solo()===v}">${t}</button>`).join('')}</div>`;
+const SAY=['Món mặn và canh hoặc rau, ăn với cơm','Món mặn, canh và rau, ăn với cơm','Hai món mặn, canh và rau, ăn với cơm'];
+const pick=(k,t,v,say)=>`<div class="pk"><b>${t}</b><span class="mut">${say[v-1]}</span></div><div class="nm3" role="group" aria-label="${t}">${[1,2,3,4].map(x=>`<button data-${k}="${x}" aria-label="${x} món" aria-pressed="${v===x}">${x}</button>`).join('')}</div>`;
 function home(){
   const{days,i0}=menus(),d=days[i0+sel],dt=dateAt(sel),o=opt();
-  const row=(s,l)=>`<li><a href="#/mon/${d[s].id}" tabindex="-1" aria-hidden="true">${img(d[s],'',330)}</a>${link(d[s],l)}<button class="sw" data-swap="${s}" aria-label="Đổi ${NAME[s].toLowerCase()}, đang là ${d[s].name}">Đổi</button></li>`;
+  const N=noon(i0+sel),T=night(i0+sel);
+  const row=(s,l,set)=>`<li><a href="#/mon/${d[s].id}${part(s,set)<1?'/2':''}" tabindex="-1" aria-hidden="true">${img(d[s],'',330)}</a>${link(d[s],l,part(s,set))}<button class="sw" data-swap="${s}" aria-label="Đổi món ${NAME[s].toLowerCase()} ${set===N?'trưa':'tối'}, đang là ${d[s].name}">Đổi</button></li>`;
   return`<h1>${sel===0?'Hôm nay ăn gì':sel===1?'Ngày mai ăn gì':TH[dt.getDay()]+' ăn gì'}</h1>
   ${seg()}
   <div class="days">${[0,1,2,3,4,5,6].map(i=>{const x=dateAt(i);return`<button data-day="${i}" aria-pressed="${i===sel}" aria-label="${TH[x.getDay()]} ${x.getDate()}/${x.getMonth()+1}">${TS[x.getDay()]}<b>${x.getDate()}</b></button>`}).join('')}</div>
   ${solo()?`<p class="mut" style="margin:12px 0 0">Mỗi bữa một món, nấu tối đa 45 phút, lượng đã chia cho 1 người.</p>`:`<div class="ppl"><div><b>Số người ăn</b><span class="mut">Công thức và đồ cần mua tính theo số này</span></div><div class="step"><button data-on="-1" aria-label="Bớt một người">−</button><output>${o.n} người</output><button data-on="1" aria-label="Thêm một người">+</button></div>
-  <div><b>Số món bữa tối</b><span class="mut">${['Một món mặn, ăn với cơm','Món mặn và canh hoặc rau','Món mặn, canh và rau'][dishes()-1]}</span></div><div class="nm3" role="group" aria-label="Số món bữa tối">${[1,2,3].map(x=>`<button data-om="${x}" aria-label="${x} món" aria-pressed="${dishes()===x}">${x}</button>`).join('')}</div></div>`}
-  <div class="home"><section><div class="bar" style="margin-top:14px"><h2>Trưa</h2><button class="sw" data-swap="trua" aria-label="Đổi bữa trưa, đang là ${d.trua.name}">Đổi món</button></div>
-  <a ${pic(d.trua,'hero',960,{at:` href="#/mon/${d.trua.id}"`,html:`<div><strong>${d.trua.name}</strong>${C.CUI[d.trua.cui]} · ${time(d.trua.min)} · ${kc(d.trua.k)} kcal/phần</div>`})}</a></section>
-  <section><div class="bar" style="margin-top:14px"><h2>Tối, ăn với cơm</h2></div><ul class="meal">${night(i0+sel).map(s=>row(s,NAME[s])).join('')}</ul>
+  ${pick('om','Số món bữa trưa',noonN(),['Một tô bún, mì hoặc cơm',...SAY])}
+  ${pick('od','Số món bữa tối',dishes(),['Một món mặn, ăn với cơm',...SAY])}</div>`}
+  <div class="home">${N[0]==='trua'?`<section><div class="bar" style="margin-top:14px"><h2>Trưa</h2><button class="sw" data-swap="trua" aria-label="Đổi bữa trưa, đang là ${d.trua.name}">Đổi món</button></div>
+  <a ${pic(d.trua,'hero',960,{at:` href="#/mon/${d.trua.id}"`,html:`<div><strong>${d.trua.name}</strong>${C.CUI[d.trua.cui]} · ${time(d.trua.min)} · ${kc(d.trua.k)} kcal/phần</div>`})}</a></section>`:`<section><div class="bar" style="margin-top:14px"><h2>Trưa, ăn với cơm</h2></div><ul class="meal">${N.map(x=>row(x,NAME[x],N)).join('')}</ul></section>`}
+  <section><div class="bar" style="margin-top:14px"><h2>Tối, ăn với cơm</h2></div><ul class="meal">${T.map(x=>row(x,NAME[x],T)).join('')}</ul>
   <div class="row"><a class="btn" href="#/cho">Đồ cần mua</a><button class="btn g" data-share="menu">Gửi thực đơn</button></div></section></div>
   <details><summary>Cài đặt gợi ý</summary><div class="set">
   ${solo()?'':`<label>Nấu tối đa mỗi món<select data-opt="max">${[[30,'30 phút'],[60,'1 giờ'],[100,'Khoảng 1 giờ rưỡi']].map(([v,t])=>`<option value="${v}"${o.max===v?' selected':''}>${t}</option>`).join('')}</select></label>`}
@@ -79,11 +85,11 @@ function store(){const b=(k,v,t)=>`<button data-f="${k}" data-v="${v}" aria-pres
 
 const qty=s=>s.replace(/^(\S+(?: (?:kg|g|ml|lít))?) (.*?)(?: · (.+))?$/,(m,a,b,c)=>`<b>${a}</b> ${b}`+(c?` <span class="alt">${/ g$/.test(c)?"≈ ":""}${c}</span>`:''));
 function dish(r){if(!r)return'<h1>Không thấy món này</h1><p><a href="#/kho">Về kho món</a></p>';
-  const cake=r.yu!=='phần',n=ser||(cake?r.y:opt().n),k=n/r.y,fav=get('fav',[]).includes(r.id),bad=get('bad',[]).includes(r.id);
+  const cake=r.yu!=='phần',f=go().two?2/3:1,n=ser||(cake?r.y:opt().n),k=n*f/r.y,fav=get('fav',[]).includes(r.id),bad=get('bad',[]).includes(r.id);
   return`<button class="back" data-back>‹ Quay lại</button>${img(r,'top',960)}${picOf(r.id)?`<p class="cred" id="cred"><a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(picOf(r.id).slice(5))}">${ANHNL[r.id]?ANHNL[r.id][1]:'Ảnh minh họa'}, Wikimedia Commons</a></p>`:''}<h1>${r.name}</h1><p class="mut" style="margin-top:6px">${r.sub}${hot(r)}</p>
-  <div class="facts"><div><b>${time(r.min)}</b><span>nấu</span></div><div><b>≈ ${kc(r.k)} kcal</b><span>mỗi ${r.yu}${r.kind==='man'?', chưa tính cơm':''}</span></div><div><b>${r.p} g</b><span>đạm</span></div><div><b>${C.CUI[r.cui]}</b><span>ẩm thực</span></div></div>
+  <div class="facts"><div><b>${time(r.min)}</b><span>nấu</span></div><div><b>≈ ${kc(kp(r.k,f))} kcal</b><span>mỗi ${r.yu}${r.kind==='man'?', chưa tính cơm':''}</span></div><div><b>${Math.round(r.p*f)} g</b><span>đạm</span></div><div><b>${C.CUI[r.cui]}</b><span>ẩm thực</span></div></div>
   <div class="row"><button class="btn${fav?'':' g'}" data-fav aria-pressed="${fav}">${fav?'Đã lưu':'Lưu món'}</button><a class="btn g" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent('cách nấu '+r.name)}">Xem video</a><button class="btn g" data-eat="${r.id}">Tôi đã ăn</button></div>
-  <div class="two"><section><h2>Nguyên liệu</h2><div class="step"><button data-n="-1" aria-label="Bớt một phần">−</button><output>${n} ${cake?r.yu:'người'}</output><button data-n="1" aria-label="Thêm một phần">+</button></div>
+  <div class="two"><section><h2>Nguyên liệu</h2>${f<1?'<p class="mut">Bữa này có 2 món mặn nên mỗi món nấu 2/3 lượng thường.</p>':''}<div class="step"><button data-n="-1" aria-label="Bớt một phần">−</button><output>${n} ${cake?r.yu:'người'}</output><button data-n="1" aria-label="Thêm một phần">+</button></div>
   ${r.ing.map(g=>(g.t?`<h3>${g.t}</h3>`:'')+`<ul class="ing">${g.items.map(l=>{const z=C.czech(l);return`<li>${qty(C.scale(l,k))}${z?`<span class="cz" lang="cs">${z}</span>`:''}</li>`}).join('')}</ul>`).join('')}</section>
   <section><h2>Cách làm</h2>${n>r.y?`<p class="mut">Nấu nhiều hơn ${r.y} ${r.yu}: xào chia làm nhiều mẻ, hầm và nướng cần thêm thời gian.</p>`:''}<ol class="steps">${r.steps.map((s,i)=>`<li><label><input type="checkbox" data-n="${i+1}" aria-label="Xong bước ${i+1}"><span>${C.step(s,k)}</span></label></li>`).join('')}</ol>
   <p class="tip"><b>Mẹo:</b> ${C.step(r.tip,k)}</p>${r.src.length?`<p class="src"><b>Đối chiếu với:</b> ${r.src.map(s=>`<a target="_blank" rel="noopener" href="${s[1]}">${s[0]}</a>`).join('; ')}</p>`:''}
@@ -93,8 +99,13 @@ function dish(r){if(!r)return'<h1>Không thấy món này</h1><p><a href="#/kho"
 const CAT={meat:'Thịt, cá, trứng, đậu',veg:'Rau củ',dry:'Bún, gạo, đồ khô, đồ hộp',spice:'Gia vị, xem nhà còn không'};
 // số món bữa tối: chưa chọn thì theo số người (1 người 1 món, 2 người 2 món, từ 3 người 3 món); 2 món thì canh và rau luân phiên theo ngày
 const dishes=()=>{const o=opt();return o.m||Math.min(3,o.n)};
-const night=i=>[['man'],['man',i%2?'rau':'canh'],['man','canh','rau']][dishes()-1];
-function buyList(){const{days,i0}=menus(),n=opt().n,it=[];for(let i=sel;i<Math.min(7,sel+buyDays);i++)for(const s of ['trua',...night(i0+i)])it.push({r:days[i0+i][s],k:n/days[i0+i][s].y});return C.shopping(it)}
+const night=i=>[['man'],['man',i%2?'rau':'canh'],['man','canh','rau'],['man','man2','canh','rau']][dishes()-1];
+// bữa trưa: 1 là một tô bún, mì, cơm; từ 2 món thì ăn với cơm như bữa tối (canh và rau ngược ngày với bữa tối)
+const noonN=()=>opt().mt||1;
+const noon=i=>[['trua'],['tman',i%2?'tcanh':'trau'],['tman','tcanh','trau'],['tman','tman2','tcanh','trau']][noonN()-1];
+// bữa có hai món mặn thì mỗi món mặn nấu 2/3 lượng
+const part=(s,set)=>set.length===4&&C.KOF[s]==='man'?2/3:1;
+function buyList(){const{days,i0}=menus(),n=opt().n,it=[];for(let i=sel;i<Math.min(7,sel+buyDays);i++)for(const set of [noon(i0+i),night(i0+i)])for(const s of set)it.push({r:days[i0+i][s],k:n*part(s,set)/days[i0+i][s].y});return C.shopping(it)}
 const buyKey=()=>keyOf(dateAt(sel))+'x'+buyDays+(solo()?'s':'');
 function buy(){const L=buyList(),dn=(get('buy',{})[buyKey()])||[],dt=dateAt(sel),left=7-sel;
   return`<h1>Đi chợ</h1><p class="mut">Từ ${TH[dt.getDay()].toLowerCase()} ${dt.getDate()}/${dt.getMonth()+1}, theo thực đơn gợi ý.</p>
@@ -156,7 +167,7 @@ function need(){const b=Object.assign({kg:.5,per:'tuan'},get('body',{}));if(!b.w
   <button class="btn v" data-use="${r.kcal}">Dùng ${kc(r.kcal)} kcal</button><p class="mut" style="margin-top:8px">Theo công thức Mifflin-St Jeor, 1 kg mỡ khoảng 7.700 kcal. Cân thực tế lên xuống theo nước, và càng nhẹ cân thì giảm càng chậm, nên cứ 2–4 tuần cân rồi tính lại. Số đo chỉ lưu trên điện thoại này.</p>`}
 
 async function share(kind){let t;
-  if(kind==='menu'){const{days,i0}=menus(),d=days[i0+sel],x=dateAt(sel);t=`${TH[x.getDay()]} ${x.getDate()}/${x.getMonth()+1} · ${opt().n} người\nTrưa: ${d.trua.name}\nTối, ăn với cơm: ${night(i0+sel).map(s=>d[s].name).join(', ')}`}
+  if(kind==='menu'){const{days,i0}=menus(),d=days[i0+sel],x=dateAt(sel);t=`${TH[x.getDay()]} ${x.getDate()}/${x.getMonth()+1} · ${opt().n} người\nTrưa${noonN()>1?', ăn với cơm':''}: ${noon(i0+sel).map(s=>d[s].name).join(', ')}\nTối, ăn với cơm: ${night(i0+sel).map(s=>d[s].name).join(', ')}`}
   else{const L=buyList();t='Đi chợ ('+opt().n+' người)\n'+Object.entries(CAT).filter(([c])=>L[c].length).map(([c,n])=>'\n'+n+'\n'+L[c].map(x=>'- '+x.text+(x.cz?' ('+x.cz+')':'')).join('\n')).join('\n')}
   if(navigator.share)try{await navigator.share({text:t});return}catch(e){if(e.name==='AbortError')return}
   try{await navigator.clipboard.writeText(t);toast('Đã chép, dán vào tin nhắn là gửi được')}catch(e){toast('Máy không cho chép tự động')}}
@@ -186,7 +197,8 @@ $.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;c
   if(d.f){shown=48;if(d.f==='fav')filt.fav=!filt.fav;else filt[d.f]=filt[d.f]===d.v?'':d.v;return render(true)}
   if(d.n){ser=Math.min(24,Math.max(1,(ser||(r.yu!=='phần'?r.y:opt().n))+ +d.n));const done=[...$.querySelectorAll('.steps input')].map(x=>x.checked);render(true);$.querySelectorAll('.steps input').forEach((x,i)=>x.checked=done[i]);return}
   if(d.on){const o=own();o.n=Math.min(20,Math.max(1,o.n+ +d.on));set('opt',o);return render(true)}
-  if(d.om){const o=own();o.m=+d.om;set('opt',o);return render(true)}
+  if(d.om){const o=own();o.mt=+d.om;set('opt',o);return render(true)}
+  if(d.od){const o=own();o.m=+d.od;set('opt',o);return render(true)}
   if(d.solo){const o=own();o.solo=+d.solo;set('opt',o);return render(true)}
   if(d.buy){buyDays=+d.buy;return render(true)}
   if('clear'in d){set('bad',[]);render(true);return toast('Đã cho gợi ý lại tất cả')}
@@ -195,7 +207,7 @@ $.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;c
   if(d.dd){dsel=+d.dd;return render(true)}
   if(d.ds){const s=get('dshift',{}),k=keyOf(dateAt(dsel));for(const x of Object.keys(s))if(x<keyOf(dateAt(-1)))delete s[x];(s[k]=s[k]||{})[d.ds]=(s[k][d.ds]||0)+1;set('dshift',s);return render(true)}
   if(d.ate){const m=dplan().find(x=>x.key===d.ate);addLog(m.label+': '+m.m.name,m.k,m.p);return render(true)}
-  if(d.eat){return addLog(r.name,r.k,r.p)}
+  if(d.eat){const f=go().two?2/3:1;return addLog(r.name,kp(r.k,f),Math.round(r.p*f))}
   if(d.del){const all=get('log',{});all[keyOf(dateAt(0))].splice(+d.del,1);set('log',all);return render(true)}
   if(d.use){set('diet',Object.assign(dk(),{kcal:Math.max(K.MINK,Math.min(4000,+d.use))}));render();return toast('Đã chia lại bữa ăn')}
   if('fav'in d)return toast(flip('fav')?'Đã lưu':'Đã bỏ lưu');
