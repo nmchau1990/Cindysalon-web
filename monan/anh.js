@@ -338,7 +338,6 @@ var ANH={
 "dui-cuu-nuong": "a/a6/Roast_leg_of_lamb.jpg",
 "banh-tao-sec": "0/04/Jablečný_koláč_z_Remosky.jpg",
 "bun-thang-ha-noi": "6/64/Bún_thang.JPG",
-"thit-nau-dong": "b/ba/Thịt_đông_ở_Đài_Loan.jpg",
 "cha-la-lot-thit-heo": "5/53/Nhà_mệ_dịp_Lễ_2_tháng_9_n2023_(món_chả_cuốn_lá_lốt)_(1).jpg",
 "banh-da-cua-hai-phong": "8/81/BANH_DA_CUA_1.jpg",
 "xoi-xeo": "f/f9/Xôi_xéo.jpg",
@@ -365,7 +364,7 @@ var ANH={
 "francouzske-brambory": "f/f1/Francouzské_brambory_jedna_porce.jpg",
 "sunkofleky": "d/d5/Schinkenfleckerl_3.jpg",
 "bo-ham-ireland": "d/d8/Irish_Beef_Stew_(34046928633).jpg",
-"frittata-rau-cu": "7/75/Frittata_01.jpg",
+"frittata-rau-cu": "7/77/Frittata02.jpg",
 "rosti-thuy-si": "6/6f/Rösti_auf_blauem_Teller.jpg",
 "dau-phu-sot-ca-chua": "f/f5/Món_ăn_cúng_Tất_Niên_nhà_mình,_Tết_Nhâm_Dần_2022_(đậu_hũ_sốt_cà)_(1).jpg"
 },ANHNL={
@@ -1111,6 +1110,10 @@ var ANH={
 ],
 "ca-tuyet-bo-chanh": [
 "a/a6/Steckenroth,_salmon_on_baked_vegetables.jpg",
+"Ảnh món tương tự"
+],
+"thit-nau-dong": [
+"a/a8/Giò_thủ.jpg",
 "Ảnh món tương tự"
 ],
 "suon-kho-dua": [
