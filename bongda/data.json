@@ -181,7 +181,13 @@
      "n": "České noviny, vòng 27",
      "u": "https://www.ceskenoviny.cz/zpravy/27-kolo-elh-pardubice-zdolaly-hradec-kralove-plzen-porazila-liberec/2917047"
     }
-   ]
+   ],
+   "live": {
+    "score": "0-3",
+    "at": "23:58",
+    "state": "end",
+    "result": "win"
+   }
   },
   {
    "id": "bayern-ludwigsburg-p195",
@@ -223,7 +229,13 @@
      "n": "Scores24",
      "u": "https://scores24.live/en/basketball/m-28-12-2026-bayern-munich-mhp-riesen-ludwigsburg-prediction"
     }
-   ]
+   ],
+   "live": {
+    "score": "96-90",
+    "at": "23:58",
+    "state": "end",
+    "result": "win"
+   }
   },
   {
    "id": "kometa-pardubice",
@@ -277,7 +289,13 @@
      "n": "iSport (chấn thương, 19.10)",
      "u": "https://isport.blesk.cz/clanek/hokej-tipsport-extraliga/481129/zle-zpravy-z-pardubic-cervenka-se-hned-tak-nevrati-co-se-mu-stalo-sedlak-bude-mesice-mimo.html"
     }
-   ]
+   ],
+   "live": {
+    "score": "5-2",
+    "at": "23:58",
+    "state": "end",
+    "result": "loss"
+   }
   },
   {
    "id": "lions-giants-35",
@@ -395,7 +413,13 @@
      "n": "iSport (chấn thương, 19.10)",
      "u": "https://isport.blesk.cz/clanek/hokej-tipsport-extraliga/481129/zle-zpravy-z-pardubic-cervenka-se-hned-tak-nevrati-co-se-mu-stalo-sedlak-bude-mesice-mimo.html"
     }
-   ]
+   ],
+   "live": {
+    "score": "5-2",
+    "at": "23:58",
+    "state": "end",
+    "result": "loss"
+   }
   }
  ],
  "tickets": [
