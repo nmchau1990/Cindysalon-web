@@ -336,7 +336,38 @@ var ANH={
 "salad-khoai-tay-giang-sinh-sec": "5/55/Bramborový_salát_-_detail.jpg",
 "mang-tay-sot-hollandaise": "1/1a/Spargel_sauce_hollandaise.jpg",
 "dui-cuu-nuong": "a/a6/Roast_leg_of_lamb.jpg",
-"banh-tao-sec": "0/04/Jablečný_koláč_z_Remosky.jpg"
+"banh-tao-sec": "0/04/Jablečný_koláč_z_Remosky.jpg",
+"bun-thang-ha-noi": "6/64/Bún_thang.JPG",
+"thit-nau-dong": "b/ba/Thịt_đông_ở_Đài_Loan.jpg",
+"cha-la-lot-thit-heo": "5/53/Nhà_mệ_dịp_Lễ_2_tháng_9_n2023_(món_chả_cuốn_lá_lốt)_(1).jpg",
+"banh-da-cua-hai-phong": "8/81/BANH_DA_CUA_1.jpg",
+"xoi-xeo": "f/f9/Xôi_xéo.jpg",
+"bun-mang-vit": "0/0f/Bún_măng_thịt_vịt.jpg",
+"banh-mi-bo-ne": "6/6c/Bò_né_(bò_Gia_Lai)_ng12th4n2021_(3).jpg",
+"cha-muc-ha-long": "8/83/Chả_mực_Hạ_Long,_Quảng_Ninh,_Việt_Nam.jpg",
+"canh-ga-nuong-mat-ong": "d/d7/Honey_chicken_wings_(6630284309).jpg",
+"banh-khot": "5/5a/Bánh_khọt_by_Nguyenhai314.jpg",
+"banh-tom-ha-noi": "5/5b/Lễ_hội_ẩm_thực_Cửa_Việt_th4n2023_đặc_sản_bánh_tôm_Hồ_Tây_(7).jpg",
+"suon-nuong-sa": "e/eb/Sườn_nướng.jpg",
+"ga-kho-sa-ot": "9/9b/Nhà_mình_dịp_Lễ_2th9n2023_(gà_kho_sả)_(1).jpg",
+"bo-vien-sot-ca-chua": "e/e7/Meatballs_with_tomato_sauce_(Spain).jpg",
+"canh-ga-khoai-tay-ca-rot": "a/a2/Tavuk_çorbası_(potato_and_carrot).jpg",
+"canh-kim-chi-thit-heo": "d/d6/Korean.cuisine-Kimchi_jjigae-01.jpg",
+"canh-rong-bien-thit-bo": "b/b5/So-gogi-miyeok-guk.jpg",
+"com-ga-nam-hap-noi": "2/2c/Malaysian_Claypot_Chicken_Rice_via_Rice_Cooker.jpg",
+"com-cuon-trung-rau-cu": "0/0e/Gimbap_(pixabay).jpg",
+"com-chan-gio-thai": "b/b2/Khao_kha_moo_thailand.jpg",
+"thit-heo-rim-ngot-thai": "6/63/Mu_wan.jpg",
+"com-rang-ca-ri-xanh-thai": "3/39/Thai_green_curry_fried_rice_(8619313906).jpg",
+"suon-kho-xi-dau-trung-hoa": "c/c9/红烧排骨_Braised_Pork_Ribs_-_Dainty_Sichuan_(2283778476).jpg",
+"canh-ga-coca": "7/72/Chicken_Wings_in_Coca_Cola_Sauce.jpg",
+"mi-trung-ca-chua": "6/62/Tomato_and_egg_noodles.jpg",
+"francouzske-brambory": "f/f1/Francouzské_brambory_jedna_porce.jpg",
+"sunkofleky": "d/d5/Schinkenfleckerl_3.jpg",
+"bo-ham-ireland": "d/d8/Irish_Beef_Stew_(34046928633).jpg",
+"frittata-rau-cu": "7/75/Frittata_01.jpg",
+"rosti-thuy-si": "6/6f/Rösti_auf_blauem_Teller.jpg",
+"dau-phu-sot-ca-chua": "f/f5/Món_ăn_cúng_Tất_Niên_nhà_mình,_Tết_Nhâm_Dần_2022_(đậu_hũ_sốt_cà)_(1).jpg"
 },ANHNL={
 "tom-rim": [
 "5/5b/Tết_2020,_món_tôm_kho_thịt_nhà_mình_(ng5th2n2020)_(3).jpg",
@@ -1080,6 +1111,106 @@ var ANH={
 ],
 "ca-tuyet-bo-chanh": [
 "a/a6/Steckenroth,_salmon_on_baked_vegetables.jpg",
+"Ảnh món tương tự"
+],
+"suon-kho-dua": [
+"c/c9/红烧排骨_Braised_Pork_Ribs_-_Dainty_Sichuan_(2283778476).jpg",
+"Ảnh món tương tự"
+],
+"ca-hap-bia": [
+"9/9b/Nhà_mình_Lễ_30th4n2023_(món_cá_hấp_hành_tây)_(2).jpg",
+"Ảnh món tương tự"
+],
+"vit-om-sau": [
+"8/88/Thịt_vịt_chao_-_panoramio.jpg",
+"Ảnh món tương tự"
+],
+"tom-rang-me": [
+"5/5b/Tết_2020,_món_tôm_kho_thịt_nhà_mình_(ng5th2n2020)_(3).jpg",
+"Ảnh món tương tự"
+],
+"canh-suon-nau-sau": [
+"b/b2/Tô_canh_xương_hầm,_tháng_4_năm_2018_(1).jpg",
+"Ảnh món tương tự"
+],
+"lau-rieu-cua-bap-bo": [
+"3/3b/Bún_riêu_đặc_biệt.jpg",
+"Ảnh món tương tự"
+],
+"ca-bung-thit-dau": [
+"2/20/Yuxiangqiezi.jpg",
+"Ảnh món tương tự"
+],
+"thit-kho-mang": [
+"6/60/Thit-kho-tieu-1.jpg",
+"Ảnh món tương tự"
+],
+"thit-kho-dau-phu": [
+"5/5b/Caramelized_Pork_and_Eggs.jpg",
+"Ảnh món tương tự"
+],
+"ga-hap-hanh": [
+"a/ae/BeiQieJi-WhiteCutChicken.jpg",
+"Ảnh món tương tự"
+],
+"bo-ham-tieu-xanh": [
+"2/2b/Bo_Kho.jpg",
+"Ảnh món tương tự"
+],
+"ca-hoi-sot-cam": [
+"2/24/2022-01-29_20_53_20_Blackened_Cajun_Salmon_(6_oz._blackened_and_grilled_salmon_fillet_with_garlic_mashed_potatoes_and_steamed_broccoli)_at_the_Applebee's_in_Fair_Lakes,_Fairfax_County,_Virginia.jpg",
+"Ảnh món tương tự"
+],
+"tom-sot-trung-muoi": [
+"4/43/Pu_Phat_Phong_Kari.jpg",
+"Ảnh món tương tự"
+],
+"muc-xao-ot-chuong": [
+"e/e9/Món_mực_xào,_tháng_4_năm_2018_(1).jpg",
+"Ảnh món tương tự"
+],
+"trung-hap-tom": [
+"8/8b/ChineseSteamedEgg.jpg",
+"Ảnh món tương tự"
+],
+"canh-dau-phu-ca-chua-nam": [
+"e/e1/Napa_Cabbage_&_Tofu_soup_(白菜豆腐湯).jpg",
+"Ảnh món tương tự"
+],
+"ca-tim-xao-thit-bam": [
+"2/20/Yuxiangqiezi.jpg",
+"Ảnh món tương tự"
+],
+"bap-cai-xao-trung": [
+"6/6f/Stir_Fried_Cabbage_and_Bacon_培根高丽菜.jpg",
+"Ảnh món tương tự"
+],
+"nom-bap-bo-hanh-tay": [
+"b/b9/Yam_nuea_yang.jpg",
+"Ảnh món tương tự"
+],
+"salad-dua-chuot-trung": [
+"8/88/Nizza-Salat_an_der_F_Mittelmeerküste.JPG",
+"Ảnh món tương tự"
+],
+"bun-tron-ga-nuong": [
+"4/47/Bun_thit_nuong.jpg",
+"Ảnh món tương tự"
+],
+"ca-chien-nuoc-mam-thai": [
+"a/a3/Cá_diêu_hồng_chiên_(con_nhỏ)_(1).jpg",
+"Ảnh món tương tự"
+],
+"dau-phu-nhoi-tom-hap": [
+"8/8c/Century_egg_&_tofu.jpg",
+"Ảnh món tương tự"
+],
+"ga-kho-hat-de": [
+"0/07/Soy_Sauce_Chicken.jpg",
+"Ảnh món tương tự"
+],
+"rizoto-ga-kieu-sec": [
+"2/2c/Risotto_ai_funghi_porcini.JPG",
 "Ảnh món tương tự"
 ]
 };

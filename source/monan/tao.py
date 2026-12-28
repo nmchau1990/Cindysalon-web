@@ -5,7 +5,8 @@ D=os.path.dirname(os.path.abspath(__file__));OUT=D+'/../../monan/'
 NGAY='2026-12-24'
 def slug(s):
     s=unicodedata.normalize('NFD',s.lower().replace('đ','d'));s=''.join(c for c in s if not unicodedata.combining(c));return re.sub(r'[^a-z0-9]+','-',s).strip('-')
-rows=[];NL={}
+rows=[];NL={};SRC={};NEW={} # nguồn, ngày bắt đầu gợi ý riêng
+MOI={'moi-1':'2026-12-29'}
 def R(name,sub,c,k,p,m,h,ing,steps,tip,nl=None):
     i=slug(name);rows.append((i,name,sub,c,k,p,m,h,ing,steps,tip))
     if nl:NL[i]=nl
@@ -55,10 +56,13 @@ for f in sorted(glob.glob(D+'/mon/*.txt')):
         L=b.strip().split('\n');h=[x.strip() for x in L[0].split('|')];a=h[2].split();ing=[];st=[];tip=''
         for l in L[1:]:
             if l.startswith('>'):st+= [x.strip() for x in l[1:].split('||')]
+            elif l.startswith('@'):SRC.setdefault(slug(h[0]),[]).append(l.strip())
             elif l.startswith('!'):tip=l[1:].strip()
             elif l.startswith('='):t,r=l[1:].split(':',1);ing+=['='+t.strip()]+P(r)
             elif l.strip():ing+=P(l)
         assert len(a)==5 and st and tip and ing,(f,h)
+        t=os.path.basename(f)[:-4]
+        if t in MOI:NEW[slug(h[0])]=MOI[t]
         R(h[0],h[1],a[0],a[1],a[2],int(a[3]),int(a[4]),ing,st,tip)
 old=set();names=set()
 for f in ['viet','them-1','thai-trung','them-2','au']:
@@ -69,7 +73,7 @@ for r in rows:
     if r[0] in old or r[0] in names or r[0] in seen:bo.append(r[1]);continue
     seen.add(r[0]);r=list(r);r[8],r[9],moi=chuan(r[0],r[8],r[9]);r[10]=buoc(r[10])
     if moi:print('   +',r[0],moi)
-    out.append(f'# {r[0]} | {r[1]} | {r[2]} | {r[3]} | {r[4]} | {r[5]} | {r[6]} | {r[7]} | {NGAY}\n'+'\n'.join(('= '+x[1:]) if x[0]=='=' else '- '+x for x in r[8])+'\n'+'\n'.join(f'{i+1}. {s if s[-1] in ".!)" else s+"."}' for i,s in enumerate(r[9]))+'\n! '+r[10]+'\n')
+    out.append(f'# {r[0]} | {r[1]} | {r[2]} | {r[3]} | {r[4]} | {r[5]} | {r[6]} | {r[7]} | {NEW.get(r[0],NGAY)}\n'+'\n'.join(('= '+x[1:]) if x[0]=='=' else '- '+x for x in r[8])+'\n'+'\n'.join(f'{i+1}. {s if s[-1] in ".!)" else s+"."}' for i,s in enumerate(r[9]))+'\n! '+r[10]+'\n'+''.join(x+'\n' for x in SRC.get(r[0],[])))
 open(OUT+'mon-500.txt','w',encoding='utf8').write('\n'.join(out))
 json.dump({k:v for k,v in NL.items() if k in seen},open(D+'/nguyen-lieu.json','w'),ensure_ascii=False)
 print('món mới',len(out),'· tổng',len(out)+len(old),'· trùng tên bỏ:',bo)

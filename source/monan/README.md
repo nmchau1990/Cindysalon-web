@@ -29,3 +29,6 @@ Bản chạy nằm ở `/monan`, không cần build.
 
 ## Tính calo theo số kg muốn giảm
 - `calo.js` `need({..., kg, per})`: 1 kg ≈ 7.700 kcal; tối đa 1 kg và 1 % cân nặng mỗi tuần; sàn 1.500 kcal (nam), 1.200 kcal (nữ); BMI dưới 20 không tính giảm.
+
+## Thêm món (28/12/2026)
+- Món mới soạn trong `source/monan/mon/moi-1.txt` (dạng gọn, có thể thêm dòng `@ nguồn | link`), ngày bắt đầu gợi ý ghi ở `MOI` trong `tao.py`. Đợt sau tạo `moi-2.txt` và thêm ngày vào `MOI`.
