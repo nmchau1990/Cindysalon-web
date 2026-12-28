@@ -184,6 +184,18 @@ q:[{q:'T♥9♥ trên 8♥7♣2♥ gặp overpair, 8x, sám. Equity khoảng?',a
 <p>Tách hẳn vốn poker khỏi tiền tiệm và tiền nhà.</p>`,
 e:'Đánh giá bản thân sau 5.000 ván, tốt hay xấu đều sai.',
 q:[{q:'Người thắng thật 5bb/100, sau 50.000 ván có thể đang lỗ không?',a:['Không thể','Có, khoảng 12%','Có, khoảng 45%'],c:1,w:'Kỳ vọng +2.500bb, độ lệch chuẩn khoảng 2.124bb: 12% rơi dưới 0.'}],d:'c-rfi'},
+{id:'ca11',n:'2026-12-28',g:'cash',t:'Pot 3 người trở lên',s:'Bớt bluff, cược bài thật, một đôi mất giá nhanh',b:`
+<p>Bạn raise, hai ba người cùng theo. Lúc này đừng chơi như pot hai người. Có hai thứ thay đổi.</p>
+<h4>1. Bluff khó thành công hơn hẳn</h4>
+<p>Muốn ăn pot ngay, <b>tất cả</b> phải bỏ bài. Bảng dưới là tỷ lệ mỗi người phải bỏ để cú bluff tay không vừa đủ hoà:</p>
+${tbl(['Cỡ cược','1 đối thủ','2 đối thủ','3 đối thủ'],[['33% pot','25%','50%','63%'],['50% pot','33%','58%','69%'],['100% pot','50%','71%','79%']])}
+<p>Ví dụ mỗi người bỏ 45% số lần. Gặp một người, bluff nửa pot có lãi. Gặp hai người, cả hai cùng bỏ chỉ còn 45% × 45% = <b>20%</b>, thành lỗ.</p>
+<h4>2. Một đôi mất giá</h4>
+<p>Equity (phần trăm thắng) khi mỗi đối thủ cầm khoảng 17% số bài, loại bài hay call trước flop:</p>
+${tbl(['Bài của bạn','1 đối thủ','2 đối thủ','3 đối thủ'],[['AA trên J♥8♠5♦','81%','66%','54%'],['K♠J♦ trên K♥8♠5♦','79%','63%','50%'],['AA trên J♥T♥8♦','67%','47%','34%']])}
+<h4>Nên làm</h4><ul><li><b>Trượt flop thì check</b> là chính. Muốn cược khi chưa có đôi, hãy có draw mạnh, tốt nhất là chờ thùng lớn nhất.</li><li><b>Có bài thật thì cược</b>, vì nhiều người có thể trả tiền. Board ướt (dễ ra thùng, sảnh) thì cược to hơn.</li><li><b>Có người cược, người khác raise:</b> top pair thường nên bỏ.</li></ul>`,
+e:'Cược flop theo thói quen với AK trượt khi có ba người theo. Khoảng 8–9 trên 10 lần, ít nhất một người đã có đôi hoặc hơn.',
+q:[{q:'Bạn bluff tay không nửa pot vào hai người. Mỗi người phải bỏ khoảng bao nhiêu để hoà?',a:['33%','45%','58%','75%'],c:2,w:'Cần cả hai cùng bỏ 33% số lần. 58% × 58% ≈ 33%.'},{q:'Bạn có AA, flop J♥T♥8♦, ba người theo. Equity khoảng?',a:['34%','54%','67%','81%'],c:0,w:'Board này dễ ra sảnh, thùng, hai đôi. AA chỉ còn thắng khoảng một phần ba số lần.'}],d:'math'},
 ];
 // ================= CA KHÓ =================
 const S=[
@@ -211,11 +223,14 @@ const S=[
 {n:'2026-12-22',g:'mtt',t:'Heads-up: K5o ở BB',h:'Kc 5d',b:'',x:'Chỉ còn hai người, mỗi bên 10bb, có ante. SB đẩy hết.',a:['Bỏ, K5 quá yếu','Theo'],c:1,w:'Cần 42%, K5o có khoảng 49% trước range đẩy 74%. Bỏ ở đây mất khoảng 1,3bb. Heads-up thì K bất kỳ đã là bài khá.'},
 {n:'2026-12-22',g:'mtt',t:'Mystery: K7o, bạn nhiều chip hơn',h:'Kd 7c',b:'',x:'Mystery bounty, đã được rút phong bì. Bounty trung bình đáng 8bb. BTN 12bb đẩy, SB bỏ. Bạn 20bb ở BB.',a:['Theo','Bỏ'],c:0,w:'Có bounty nên chỉ cần khoảng 33% equity thay vì 43%. K7o có khoảng 41% ngay cả khi BTN chỉ đẩy 40% bài mạnh nhất. Giải thường thì đây là bài bỏ.'},
 {n:'2026-12-22',g:'mtt',t:'Mystery: bạn ít chip hơn',h:'8h 6c',b:'',x:'Mystery bounty, bounty trung bình đáng 5bb. Bạn 18bb ở BTN, SB và BB đều 28bb. Mọi người bỏ tới bạn.',a:['Đẩy all-in','Bỏ'],c:1,w:'SB và BB nhiều chip hơn nên họ theo rộng để ăn bounty của bạn, còn bạn không ăn được của họ. Range đẩy co lại còn khoảng 27%, 86o nằm ngoài xa.'},
+{n:'2026-12-28',g:'mtt',t:'Squeeze: AJo ở SB, 20bb',h:'Ah Jc',b:'',x:'Giữa giải, còn xa tiền thưởng, có ante. Cả bàn 20bb. CO raise 2bb và hay mở rộng, BTN chỉ theo. Tới lượt bạn ở SB, sau bạn còn BB.',a:['Bỏ','Đẩy all-in'],c:1,w:'Đây là squeeze: đẩy khi đã có một người raise và một người theo. Pot có sẵn 6,5bb, bằng một phần ba stack của bạn. BTN chỉ theo nên ít khi có bài rất mạnh. Tính thử với đối thủ theo vừa phải và theo rộng, đẩy đều lãi hơn 1,5bb so với bỏ. Nếu CO chỉ raise bài rất mạnh thì bỏ.'},
+{n:'2026-12-28',g:'mtt',t:'Chờ thùng, bị all-in ở flop',h:'Ah 5h',b:'Qh 8h 3c',x:'Giữa giải, còn xa tiền thưởng, có ante. Bạn 16bb ở BTN raise 2bb, BB theo, pot 5,5bb. Bạn cược 1,8bb, BB all-in. Bạn phải bỏ thêm 12,2bb, tức là hết stack.',a:['Theo','Bỏ'],c:0,w:'Bạn bỏ 12,2bb, pot sau khi theo là 33,5bb, nên cần 36% equity. Nếu BB có Q, 8 hoặc draw, bạn có khoảng 47%. Nếu họ chỉ làm vậy với đôi Q trở lên, bạn vẫn có 42%. Theo lãi khoảng 2–3,5bb. Chỉ nên bỏ khi chắc họ có hai đôi hoặc sám, lúc đó bạn còn 32%.'},
+{n:'2026-12-28',g:'cash',t:'Top pair kẹp giữa hai người',h:'Kd Jc',b:'Ks 9s 6h',x:'100bb. CO raise 2,5bb, BTN theo, bạn theo ở BB. Pot 8bb. Flop bạn check, CO cược 5,5bb, BTN raise lên 18bb. Tới lượt bạn, sau bạn CO vẫn còn được theo hoặc raise.',a:['Theo 18bb','All-in','Bỏ'],c:2,w:'Theo cần 36% equity. Gặp cả hai người, KJ chỉ có khoảng 20%. CO có bỏ thì bạn cũng chỉ có khoảng 35–40% trước BTN, mà còn hai vòng cược nữa và bạn phải đi trước. BTN raise khi có hai người còn bài thường là sám, hai đôi hoặc draw mạnh.'},
 ];
 // ================= GIAI ĐOẠN GIẢI =================
 const ST=[
 {id:'early',t:'Level thấp',s:'Đầu giải, 60–150bb',m:'Giữ stack, kiếm chip từ người chơi yếu.',y:['Vào pot có vị trí','Cược to khi bài mạnh','Chơi đôi nhỏ, bài nối cùng chất khi rẻ'],x:['Dồn 100bb với một đôi','Bluff người không biết bỏ'],L:['mt12','mt10'],D:['m-early'],S:[16,17]},
-{id:'mid',t:'Level cao',s:'Có ante, 15–40bb',m:'Mỗi vòng mất khoảng 10% stack, phải chủ động kiếm.',y:['Cướp blind từ CO, BTN','3-bet all-in khi có 15–25bb','Thủ Big Blind rộng'],x:['Ngồi chờ bài đẹp','Để stack tụt dưới 8bb mới đẩy'],L:['mt13','mt2','mt3','mt4','mt9'],D:['m-rfi','m-push','m-reshove','m-bb'],S:[18,1,3,5]},
+{id:'mid',t:'Level cao',s:'Có ante, 15–40bb',m:'Mỗi vòng mất khoảng 10% stack, phải chủ động kiếm.',y:['Cướp blind từ CO, BTN','3-bet all-in khi có 15–25bb','Thủ Big Blind rộng'],x:['Ngồi chờ bài đẹp','Để stack tụt dưới 8bb mới đẩy'],L:['mt13','mt2','mt3','mt4','mt9'],D:['m-rfi','m-push','m-reshove','m-bb'],S:[18,1,3,5,24,25]},
 {id:'bubble',t:'Bubble',s:'Sắp vào tiền',m:'Bị loại lúc này đắt nhất. Đẩy được, call thì phải chặt.',y:['Có nhiều chip: ép người stack vừa','Đẩy trước thay vì call','Để ý ai ngắn chip hơn bạn'],x:['Call mỏng vì bài đẹp','Đụng người nhiều chip hơn'],L:['mt1','mt5','mt7'],D:['m-bub'],S:[19,4]},
 {id:'itm',t:'ITM',s:'Vừa vào tiền',m:'Người ngắn chip đẩy rất rộng, bạn call rộng hơn.',y:['Call rộng hơn trước stack ngắn','Ngắn chip thì đẩy để gấp đôi','Xem bậc thưởng kế tiếp cách bao xa'],x:['Chơi bừa vì đã có tiền','Tiếp tục co như lúc bubble'],L:['mt14'],D:['m-itm'],S:[20]},
 {id:'final',t:'Bàn chung kết',s:'Mỗi bậc nhảy tiền lớn',m:'Stack to tránh nhau, chờ người ngắn chip bị loại trước.',y:['Xem risk premium trước khi call','Ép người đang sợ mất bậc','Đánh pot nhỏ với stack to'],x:['Call all-in vì “bài quá đẹp”','Bỏ quên stack của người khác'],L:['mt6'],D:['m-ft'],S:[0,2,7]},
