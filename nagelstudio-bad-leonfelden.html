@@ -598,6 +598,7 @@ var m="Hallo CindySalon, ich möchte gerne einen Termin anfragen:\n"+
 "Name: "+v("name")+"\nTelefon: "+v("telefon")+
 "\nLeistung: "+v("leistung")+"\nDatum: "+dt+"\nUhrzeit: "+v("uhrzeit")+"\nPersonen: "+v("personen")+
 "\nRückmeldung per: "+v("kontakt")+(CODE?"\nRabattcode: "+CODE:"")+(v("nachricht")?"\nNachricht: "+v("nachricht"):"")+"\nDanke!";
+try{var bk=JSON.stringify({name:v("name"),telefon:v("telefon"),leistung:v("leistung"),datum:v("datum"),uhrzeit:v("uhrzeit"),personen:v("personen"),kontakt:v("kontakt"),code:CODE,nachricht:v("nachricht")});var BU="https://bwzmkotsvojchhcaxzub.supabase.co/functions/v1/book";if(!(navigator.sendBeacon&&navigator.sendBeacon(BU,new Blob([bk],{type:"text/plain"}))))fetch(BU,{method:"POST",body:bk,keepalive:true}).catch(function(){})}catch(x){}
 var t=encodeURIComponent(m);
 location.href=via==="sms"?"sms:+420774181963?&body="+t:"https://wa.me/420774181963?text="+t;});
 })();
@@ -615,7 +616,7 @@ document.getElementById("dot").classList.toggle("off",!isOpen);
 document.getElementById("nowTxt").textContent="Heute "+t2(h[0],h[1])+" – "+t2(h[2],h[3]);
 const order=[1,2,3,4,5,6,0];
 document.getElementById("hours").innerHTML=order.map(d=>{const o=open(d);return `<tr class="${d===now.getDay()?"today":""}"><td>${days[d]}</td><td>${t2(o[0],o[1])} – ${t2(o[2],o[3])}</td></tr>`}).join("");
-const road=[["Bad Leonfelden",20],["Rohrbach",45],["Freistadt",45],["Linz",60]];
+const road=[["Bad Leonfelden",20],["Rohrbach",45],["Freistadt",45],["Linz",40]];
 document.getElementById("road").innerHTML=road.map(([c,m])=>`<div><span>${esc(c)}</span><span>ca. ${m} Min.</span><span class="bar"><i style="width:${m/60*100}%"></i></span></div>`).join("");
 document.getElementById("yr").textContent=now.getFullYear();
 }
@@ -679,7 +680,7 @@ async function ask(q,local){q=q.trim();if(!q||busy)return;add(q,'u');track('chat
 if(local){setTimeout(()=>{const a=answer(q);add(a,'b',1);HIST.push({r:'u',t:q},{r:'b',t:a.replace(/<[^>]+>/g,'')})},250);return}
 busy=1;const w=add('…','b');w.style.opacity=.6;
 try{const r=await fetch(AI,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sess:SID,text:q,history:HIST.slice(-8)})});const d=await r.json();
-if(d.ok&&d.reply){w.innerHTML=fmtAI(d.reply);HIST.push({r:'u',t:q},{r:'b',t:d.reply})}else throw 0}
+if(d.ok&&d.reply){w.innerHTML=fmtAI(d.reply)+(d.wa&&/^https:\/\/wa\.me\//.test(d.wa)?'<br><br><a href="'+esc(d.wa)+'" target="_blank" rel="noopener">✅ Anfrage zusätzlich per WhatsApp senden</a>':'');HIST.push({r:'u',t:q},{r:'b',t:d.reply})}else throw 0}
 catch(e){w.innerHTML=answer(q)}
 w.style.opacity=1;L.scrollTop=L.scrollHeight;busy=0}
 let started=0;
