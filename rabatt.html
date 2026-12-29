@@ -100,5 +100,6 @@ $("f").addEventListener("submit",function(e){e.preventDefault();var m=$("msg");m
       '<p class="small" style="margin-top:18px">Kein Termin nötig – einfach vorbeikommen. <a href="/#besuch">Anfahrt & Öffnungszeiten</a></p>';
   }).catch(function(){g.disabled=false;g.textContent="Rabattcode holen";m.textContent="Keine Verbindung. Bitte später erneut versuchen."})});
 </script>
+<script>try{var u=new URLSearchParams(location.search).get("utm_source")||"";fetch("https://bwzmkotsvojchhcaxzub.supabase.co/functions/v1/pv",{method:"POST",keepalive:true,body:JSON.stringify({p:location.pathname,r:document.referrer,u:u,l:navigator.language})}).catch(function(){})}catch(e){}</script>
 </body>
 </html>

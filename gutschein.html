@@ -124,5 +124,6 @@ function showVoucher(c){
 var code=new URLSearchParams(location.search).get("c");
 if(code)showVoucher(code.toUpperCase());else{orderForm();track("view")}
 </script>
+<script>try{var u=new URLSearchParams(location.search).get("utm_source")||"";fetch("https://bwzmkotsvojchhcaxzub.supabase.co/functions/v1/pv",{method:"POST",keepalive:true,body:JSON.stringify({p:location.pathname,r:document.referrer,u:u,l:navigator.language})}).catch(function(){})}catch(e){}</script>
 </body>
 </html>
