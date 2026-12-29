@@ -8,9 +8,8 @@
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="canonical" href="https://cindysalon.at/gutschein.html">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/marcellus-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link href="/fonts/fonts.css" rel="stylesheet">
 <style>
 :root{color-scheme:light;--bg:#faf5ef;--paper:#fff;--ink:#1d2c44;--soft:#5d6878;--berry:#1d2c44;--berry2:#d9688a;--blush:#f7e7ea;--gold:#e48aa3;--sage:#6fa152;--line:#eadfd6}
 *{box-sizing:border-box}
@@ -83,7 +82,7 @@ function orderForm(){
   '<label>Ihre E-Mail (für Zahlungsdaten und Gutschein)<input id="em" type="email" autocomplete="email" required></label>'+
   '<label>Für wen ist der Gutschein? <span class="small">(optional, steht auf dem Gutschein)</span><input id="rc" maxlength="80" placeholder="z. B. Für Mama"></label>'+
   '<label style="display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:15px;color:var(--soft)"><input type="checkbox" id="mk" style="width:auto;margin-top:4px"> Ja, informieren Sie mich über künftige Aktionen und exklusive Rabatte von CindySalon per E-Mail (freiwillig, jederzeit abbestellbar).</label>'+
-  '<p id="msg" class="err" aria-live="polite"></p><button class="btn" id="go">Gutschein bestellen</button>'+TERMS+'</form>';
+  '<p id="msg" class="err" aria-live="polite"></p><button class="btn" id="go">Gutschein bestellen</button><p class="small">Informationen zu Ihren Daten: <a href="datenschutz.html">Datenschutz</a> · <a href="impressum.html">Impressum</a></p>'+TERMS+'</form>';
   var A=[30,50,80,100,150];$("amts").innerHTML=A.map(function(a){return'<button type="button" data-a="'+a+'">'+a+' €</button>'}).join("");
   function upd(){var a=Math.round(+$("amt").value||0);document.querySelectorAll("#amts button").forEach(function(b){b.classList.toggle("on",+b.dataset.a===a)});
     $("sum").innerHTML=a>=30?'Sie zahlen <b>'+eur(a)+'</b> – Gutschein-Wert <b>'+eur(Math.round(a*115)/100)+'</b> (+'+eur(Math.round(a*15)/100)+' geschenkt)':'<span class="err">Mindestbetrag 30 €</span>'}
