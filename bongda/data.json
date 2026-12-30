@@ -60,6 +60,12 @@
     "side": "away",
     "line": -8.5,
     "ot": true
+   },
+   "live": {
+    "score": "83-109",
+    "at": "23:48",
+    "state": "end",
+    "result": "win"
    }
   },
   {
@@ -124,6 +130,12 @@
    "rule": {
     "t": "win",
     "side": "away"
+   },
+   "live": {
+    "score": "1-2",
+    "at": "23:48",
+    "state": "end",
+    "result": "win"
    }
   },
   {
@@ -174,7 +186,13 @@
      "n": "Betarena",
      "u": "https://www.betarena.cz/rubriky/hokej/extraliga/hokejova-extraliga-dnes-v-tv-32-kolo-kurzy-vysledky-2026-12-30_13726.html"
     }
-   ]
+   ],
+   "live": {
+    "score": "1-2",
+    "at": "23:48",
+    "state": "end",
+    "result": "win"
+   }
   },
   {
    "id": "stjohnstone-hearts",
@@ -234,6 +252,12 @@
    "rule": {
     "t": "win",
     "side": "away"
+   },
+   "live": {
+    "score": "0-0",
+    "at": "23:48",
+    "state": "end",
+    "result": "loss"
    }
   }
  ],
@@ -290,7 +314,13 @@
      "n": "Dave.sport (lực lượng)",
      "u": "https://dave.sport/news/st-johnstone-v-hearts-news/"
     }
-   ]
+   ],
+   "live": {
+    "score": "0-0",
+    "at": "23:48",
+    "state": "end",
+    "result": "loss"
+   }
   }
  ],
  "tickets": [
