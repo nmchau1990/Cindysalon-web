@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#181a20">
+<title>Cổ phiếu Mỹ</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="style.css">
+<style>
+.wrap{max-width:1000px;margin:14px auto;padding:0 18px 30px;display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px}
+.box h2{margin:0 0 6px;font:700 20px var(--mono)}
+.warn{border-left:3px solid var(--amber)}.okb{border-left:3px solid var(--up)}.bad{border-left:3px solid var(--down)}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden;margin-top:12px}
+.grid4 div{background:var(--bg2,#1e2329);padding:8px 10px;font:600 15px var(--mono)}
+.grid4 span{display:block;font:600 10px var(--mono);letter-spacing:.5px;text-transform:uppercase;color:var(--muted)}
+.up{color:var(--up)}.dn{color:var(--down)}.am{color:var(--amber)}
+.note{font-size:13px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{font:600 10px var(--mono);text-transform:uppercase;color:var(--muted)}
+th:first-child,td:first-child{text-align:left}
+tr.tap{cursor:pointer}tr.tap:hover{background:var(--panel2)}
+.sym{font:700 14px var(--mono)}
+.sigc{padding:10px 0;border-top:1px solid var(--line)}
+.sigc:first-of-type{border-top:0}
+.why{margin:4px 0 0 0;padding-left:18px;font-size:13px;color:var(--muted)}
+.srch{display:flex;gap:8px}
+.srch input{flex:1;background:#0b0e11;border:1px solid var(--line);color:var(--text);padding:10px;border-radius:6px;font:15px var(--mono);text-transform:uppercase;min-width:0}
+.srch input::placeholder{text-transform:none}
+.srch select{background:#0b0e11;border:1px solid var(--line);color:var(--text);border-radius:6px;padding:0 8px;max-width:45%}
+#ch{height:340px;margin-top:10px}
+.pill{display:inline-block;padding:2px 8px;border-radius:4px;font:700 12px var(--mono)}
+.pill.buy{background:rgba(14,203,129,.15);color:var(--up)}.pill.hold{background:rgba(59,130,246,.15);color:#93c5fd}.pill.watch{background:rgba(240,185,11,.12);color:var(--amber)}
+@media(max-width:700px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.wrap{padding:0 12px 24px}#ch{height:280px}.hm{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><span class="logo">CS</span><div><span>Cổ phiếu Mỹ</span><small>S&amp;P 500 + Nasdaq-100 · chỉ tham khảo</small></div></div>
+  <div class="mk"><a href="./">Cổ phiếu VN</a><a href="us.html" class="on">Cổ phiếu Mỹ</a><a href="loc.html" data-m="loc">Bộ lọc</a><a href="./?m=coin">Coin Binance</a><a href="ftmo.html">BTC H4 Binance</a><a href="xau.html">Vàng H4</a><a href="report.html">Báo cáo ngày</a></div>
+  <div class="meta"><i></i><span id="meta">đang tải…</span></div>
+</header>
+<div class="wrap">
+  <div class="box warn">
+    <p style="margin:0;font-size:15px"><b>Đọc trước:</b> trang này chỉ ra lệnh <b>MUA sóng dài</b>, là kiểu duy nhất có lợi thế ở cả hai giai đoạn kiểm định trên cổ phiếu Mỹ (2001-2014 và 2015-2026). Các tín hiệu ngắn hạn của trang cổ phiếu VN khi chạy trên Mỹ chỉ <b>ngang mua bừa</b>. <b>Bán khống</b> (kể cả lúc thị trường giảm) thì <b>lỗ</b>. Vì vậy trang không có các lệnh đó.</p>
+  </div>
+
+  <div id="mkt" class="box"><h2>Đang tải…</h2></div>
+
+  <div class="box okb">
+    <h3 class="sec" style="margin-top:0">Tín hiệu MUA sóng dài hôm nay</h3>
+    <div id="buy"></div>
+  </div>
+
+  <div class="box">
+    <h3 class="sec" style="margin-top:0">Lệnh giấy đang giữ (theo quy tắc, 12 tháng qua)</h3>
+    <div id="open"></div>
+  </div>
+
+  <div class="box">
+    <h3 class="sec" style="margin-top:0">Tra mã</h3>
+    <div class="srch"><input id="q" placeholder="Nhập mã, VD: NVDA" autocomplete="off" autocapitalize="characters" enterkeyhint="search"><select id="sector"><option value="">Mọi ngành</option></select></div>
+    <div id="det"></div>
+    <details class="more"><summary>Tất cả mã (xếp theo sức mạnh 6 tháng)</summary>
+      <div class="tscroll"><table><thead><tr><th>Mã</th><th>Giá</th><th>%</th><th>RS</th><th>P/E</th><th class="hm">LN quý</th><th>Trạng thái</th></tr></thead><tbody id="all"></tbody></table></div>
+    </details>
+  </div>
+
+  <div class="box">
+    <h3 class="sec" style="margin-top:0">Vừa vượt đỉnh nhưng chưa đạt lọc (THEO DÕI, không mua)</h3>
+    <div id="watch"></div>
+  </div>
+
+  <details class="box more"><summary>Lệnh giấy đã đóng (12 tháng)</summary>
+    <p class="note" id="st1"></p>
+    <div class="tscroll"><table><thead><tr><th>Mã</th><th>Vào</th><th class="hm">Giá vào</th><th>Ra</th><th class="hm">Giá ra</th><th>Lý do</th><th>%</th></tr></thead><tbody id="closed"></tbody></table></div>
+  </details>
+
+  <details class="box more"><summary>Quy tắc và kiểm định</summary>
+    <div>
+      <h3 class="sec">Quy tắc sóng dài (chỉ MUA)</h3>
+      <ol class="note" style="color:var(--text)">
+        <li><b>Tín hiệu</b>: giá đóng cửa vượt đỉnh cao nhất 55 phiên, khối lượng trên 1,5 lần trung bình 20 phiên.</li>
+        <li><b>Lọc thị trường</b> (cả 3): ≥ 50% mã trong rổ trên MA50; S&amp;P 500 trên MA200; dưới 3% mã thủng đáy 20 phiên.</li>
+        <li><b>Lọc mã</b>: nến vượt đỉnh không dài quá 2,7 ATR; 60 phiên trước tăng ≥ 7%; vùng tích lũy cũ khung tuần trên đầu mỏng (&lt; 10% số tuần 2 năm qua đóng trong khoảng giá tới +20%); không đi ra từ vùng tranh chấp; không có cản cứng ngay trên đầu.</li>
+        <li><b>Vào</b> quanh giá đóng cửa phiên tín hiệu (hoặc phiên kế nếu giá chưa chạy quá +3%). <b>Cắt lỗ 8%</b>. <b>Không chốt lời cố định</b>: bán khi giá <b>đóng cửa dưới MA50</b>. Giữ tối đa 6 tháng.</li>
+        <li>Mỹ không có T+2: bán được ngay phiên sau. Phí + trượt giá tính 0,2% khứ hồi.</li>
+      </ol>
+      <h3 class="sec">Kiểm định 2001-2026 (~600 mã S&amp;P 500)</h3>
+      <div class="tscroll"><table><thead><tr><th>Cách đánh</th><th>2001-2014</th><th>2015-2026</th></tr></thead><tbody>
+        <tr><td>Sóng dài, danh mục 10 mã</td><td>9,9%/năm, sụt 17%</td><td>8,8%/năm, sụt 20%</td></tr>
+        <tr><td>Mua giữ SPY</td><td>5,4%/năm, sụt 55%</td><td>12,6%/năm, sụt 34%</td></tr>
+        <tr><td>Mua ngẫu nhiên, cùng cách thoát</td><td>4,8%/năm, sụt 48%</td><td>1,8%/năm, sụt 34%</td></tr>
+        <tr><td>Mỗi lệnh sóng dài</td><td>thắng 42%, +2,6%</td><td>thắng 39%, +1,5% (giữ TB 39 phiên)</td></tr>
+        <tr><td>Tín hiệu ngắn (chốt 2R, 20 phiên)</td><td>+0,8%/lệnh</td><td>+0,5%/lệnh (mua bừa +0,6%)</td></tr>
+        <tr><td>Bán khống lúc thị trường giảm</td><td>−1,5..−3,8%/lệnh</td><td>−1,6..−3,5%/lệnh</td></tr>
+      </tbody></table></div>
+      <p class="note"><b>Nói thẳng:</b> lợi thế chính là <b>ít sụt vốn</b> (lọc thị trường cho đứng ngoài khi thị trường xấu). Giai đoạn 2015-2026 hệ vẫn <b>lãi thấp hơn mua giữ SPY</b>. Thắng chỉ ~4/10 lệnh, lãi nằm ở vài lệnh chạy dài. Rổ kiểm định thiếu các công ty đã phá sản nên số tuyệt đối có thể đẹp hơn thực tế.</p>
+      <p class="note">Nguồn: giá Yahoo (đã điều chỉnh cổ tức, chia tách), cập nhật sau giờ đóng cửa Mỹ các ngày T2-T6. Số liệu cơ bản lấy từ báo cáo nộp SEC (10-Q/10-K), cập nhật hằng tuần: P/E = giá / EPS 4 quý gần nhất; LN quý, DT quý = so với cùng quý năm trước.</p>
+    </div>
+  </details>
+</div>
+
+<script src="vendor/lightweight-charts.standalone.production.js"></script>
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  const num = (x, d = 2) => x == null ? '–' : x.toLocaleString('vi-VN', { maximumFractionDigits: d, minimumFractionDigits: 0 });
+  const pct = (x, d = 1) => x == null ? '–' : `<span class="${x >= 0 ? 'up' : 'dn'}">${x > 0 ? '+' : ''}${num(x, d)}%</span>`;
+  const dmy = s => s ? s.slice(8, 10) + '/' + s.slice(5, 7) + '/' + s.slice(2, 4) : '–';
+  const pill = a => a === 'MUA' ? '<span class="pill buy">MUA</span>' : a === 'ĐANG GIỮ' ? '<span class="pill hold">ĐANG GIỮ</span>' : a === 'THEO DÕI' ? '<span class="pill watch">THEO DÕI</span>' : '<span class="muted">—</span>';
+  let D, BY = {}, chart;
+
+  fetch('data/us/signals.json?' + Date.now()).then(r => r.json()).then(x => {
+    D = x; D.rows.forEach(r => BY[r.s] = r);
+    const M = D.market;
+    $('#meta').textContent = `Phiên ${dmy(M.date)} · cập nhật ${D.generated}`;
+    const mood = M.tone > 0 ? '<b class="up">TĂNG</b>' : M.tone < 0 ? '<b class="dn">GIẢM</b>' : '<b class="am">LƯỠNG LỰ</b>';
+    $('#mkt').className = 'box ' + (M.ok ? 'okb' : 'bad');
+    $('#mkt').innerHTML = `<h3 class="sec" style="margin-top:0">Thời tiết thị trường Mỹ</h3>
+      <p style="margin:0;font-size:15px">Thị trường đang ${mood}. ${M.ok
+        ? '<b class="up">Lọc thị trường ĐẠT</b>: được phép mua theo tín hiệu sóng dài.'
+        : '<b class="dn">Lọc thị trường CHƯA ĐẠT</b>: <b>không mở lệnh mua mới</b>, đứng ngoài giữ tiền. Lệnh đang giữ vẫn theo quy tắc (cắt lỗ 8% / đóng dưới MA50).'}</p>
+      <div class="grid4"><div><span>S&amp;P 500</span>${num(M.spx, 0)}</div><div><span>So với MA200</span>${pct(M.d200)}</div>
+      <div><span>Mã trên MA50</span><b class="${M.br50 >= 50 ? 'up' : 'dn'}">${M.br50}%</b> <small class="muted">(cần ≥ 50)</small></div>
+      <div><span>Mã thủng đáy 20p</span><b class="${M.low20 < 3 ? 'up' : 'dn'}">${num(M.low20, 1)}%</b> <small class="muted">(cần &lt; 3)</small></div></div>`;
+
+    const buys = D.rows.filter(r => r.act === 'MUA');
+    $('#buy').innerHTML = buys.length ? buys.map(r => `<div class="sigc"><span class="sym">${r.s}</span> <span class="muted">${r.n}</span>
+        <p style="margin:4px 0"><b>Mua quanh ${num(r.entry)}</b> (bỏ qua nếu giá đã cao hơn ${num(r.entry * 1.03)}). <b>Cắt lỗ ${num(r.stop)}</b> (−8%). Bán khi giá đóng cửa dưới MA50 (hiện ${num(r.ma50)}).</p>
+        <p class="note" style="margin:0">${fund(r)} <a href="#" data-s="${r.s}" class="go am">Xem chart</a></p></div>`).join('')
+      : `<p style="margin:0">Hôm nay không có. ${M.ok ? 'Chờ mã vượt đỉnh đạt đủ lọc.' : 'Thị trường chưa đạt lọc nên hệ đứng ngoài.'}</p>`;
+
+    const op = D.open;
+    $('#open').innerHTML = op.length ? `<div class="tscroll"><table><thead><tr><th>Mã</th><th>Vào</th><th class="hm">Giá vào</th><th>Hiện tại</th><th>Lãi/lỗ</th><th>Cắt lỗ</th><th class="hm">MA50</th></tr></thead><tbody>${
+      op.map(t => `<tr class="tap" data-s="${t.s}"><td class="sym">${t.s}</td><td>${dmy(t.d)}</td><td class="hm">${num(t.entry)}</td><td>${num(t.px)}</td><td>${pct(t.pnl)}</td><td>${num(t.stop)}</td><td class="hm">${num(t.ma50)}</td></tr>`).join('')}</tbody></table></div>
+      <p class="note">Lệnh trên giấy dựng lại theo đúng quy tắc. Lệnh vào đã lâu thì <b>đừng mua đuổi</b>; chỉ dùng để biết hệ đang giữ gì và khi nào thoát.</p>`
+      : '<p style="margin:0" class="note">Không có lệnh nào đang giữ.</p>';
+
+    const W = D.rows.filter(r => r.act === 'THEO DÕI');
+    $('#watch').innerHTML = W.length ? W.slice(0, 40).map(r => `<div class="sigc"><a href="#" data-s="${r.s}" class="go sym" style="text-decoration:none">${r.s}</a> <span class="muted">vượt đỉnh ${dmy(r.bo)}, giá ${num(r.p)}</span>
+        <ul class="why">${r.why.map(w => `<li>${w}</li>`).join('')}</ul></div>`).join('')
+      : '<p class="note" style="margin:0">Không có mã nào vượt đỉnh 55 phiên trong 5 phiên qua.</p>';
+
+    const st = D.stats_1y;
+    $('#st1').textContent = st ? `12 tháng qua: ${st.n} lệnh đã đóng, thắng ${st.win}%, trung bình ${num(st.avg, 1)}%/lệnh (đã trừ phí).` : 'Chưa có lệnh nào đóng trong 12 tháng.';
+    $('#closed').innerHTML = D.closed.map(t => `<tr class="tap" data-s="${t.s}"><td class="sym">${t.s}</td><td>${dmy(t.d)}</td><td class="hm">${num(t.entry)}</td><td>${dmy(t.out)}</td><td class="hm">${num(t.exit)}</td><td>${t.why}</td><td>${pct(t.pnl)}</td></tr>`).join('');
+
+    const secs = [...new Set(D.rows.map(r => r.sec).filter(Boolean))].sort();
+    $('#sector').innerHTML += secs.map(s => `<option>${s}</option>`).join('');
+    renderAll();
+    const h = decodeURIComponent(location.hash.slice(1)).toUpperCase();
+    if (BY[h]) show(h);
+  }).catch(e => { $('#mkt').innerHTML = '<h2>Chưa có dữ liệu</h2><p class="note">Máy quét cổ phiếu Mỹ chạy sau giờ đóng cửa Mỹ (T2-T6). ' + e + '</p>'; });
+
+  function fund(r) {
+    const F = r.fu; if (!F) return 'Chưa có số liệu cơ bản.';
+    const p = [];
+    if (F.pe != null) p.push(`P/E ${num(F.pe, 1)}`); else if (F.eps != null && F.eps <= 0) p.push('đang lỗ (EPS âm)');
+    if (F.ni_g != null) p.push(`LN quý ${F.ni_g > 0 ? '+' : ''}${num(F.ni_g, 0)}%`);
+    if (F.rev_g != null) p.push(`DT quý ${F.rev_g > 0 ? '+' : ''}${num(F.rev_g, 0)}%`);
+    if (F.roe != null) p.push(`ROE ${num(F.roe, 0)}%`);
+    return p.join(' · ') || 'Chưa có số liệu cơ bản.';
+  }
+
+  function renderAll() {
+    const q = $('#q').value.trim().toUpperCase(), sec = $('#sector').value;
+    const L = D.rows.filter(r => (!q || r.s.startsWith(q) || r.n.toUpperCase().includes(q)) && (!sec || r.sec === sec))
+      .slice().sort((a, b) => (b.rs || 0) - (a.rs || 0));
+    $('#all').innerHTML = L.slice(0, 200).map(r => `<tr class="tap" data-s="${r.s}"><td class="sym">${r.s}</td><td>${num(r.p)}</td><td>${pct(r.chg)}</td><td>${r.rs == null ? '–' : Math.round(r.rs)}</td><td>${r.fu && r.fu.pe != null ? num(r.fu.pe, 1) : '–'}</td><td class="hm">${r.fu && r.fu.ni_g != null ? pct(r.fu.ni_g, 0) : '–'}</td><td>${pill(r.act)}</td></tr>`).join('');
+    if (q && BY[q]) show(q);
+  }
+  $('#q').addEventListener('input', renderAll);
+  $('#sector').addEventListener('change', renderAll);
+  document.addEventListener('click', e => {
+    const a = e.target.closest('[data-s]'); if (!a) return;
+    e.preventDefault(); show(a.dataset.s); $('#det').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  function show(s) {
+    const r = BY[s]; if (!r) return;
+    history.replaceState(null, '', '#' + s);
+    const F = r.fu || {};
+    const op = D.open.find(t => t.s === s);
+    let status;
+    if (r.act === 'MUA') status = `<b class="up">MUA sóng dài</b>: quanh ${num(r.entry)}, cắt lỗ ${num(r.stop)}, bán khi đóng dưới MA50.`;
+    else if (op) status = `<b style="color:#93c5fd">Hệ đang giữ (giấy)</b> từ ${dmy(op.d)} giá ${num(op.entry)} (${pct(op.pnl)}). Thoát khi chạm ${num(op.stop)} hoặc đóng cửa dưới MA50 (${num(op.ma50)}).`;
+    else if (r.act === 'THEO DÕI') status = `<b class="am">THEO DÕI</b>: vượt đỉnh ${dmy(r.bo)} nhưng chưa đạt lọc:<ul class="why">${r.why.map(w => `<li>${w}</li>`).join('')}</ul>`;
+    else status = `Không có tín hiệu. ${r.p >= r.hh55 ? '' : `Đỉnh 55 phiên: ${num(r.hh55)} (cần vượt).`} Giá ${r.p > r.ma50 ? 'trên' : 'dưới'} MA50, ${r.p > r.ma200 ? 'trên' : 'dưới'} MA200.`;
+    $('#det').innerHTML = `<div style="margin-top:12px"><span class="sym" style="font-size:18px">${s}</span> <span class="muted">${r.n} · ${r.sec || ''}</span>
+      <p style="margin:6px 0">${status}</p>
+      <div class="grid4"><div><span>Giá</span>${num(r.p)} ${pct(r.chg)}</div><div><span>Sức mạnh 6 tháng</span>${r.rs == null ? '–' : Math.round(r.rs) + '/100'}</div>
+        <div><span>P/E (4 quý)</span>${F.pe != null ? num(F.pe, 1) : F.eps != null && F.eps <= 0 ? '<span class="dn">lỗ</span>' : '–'}</div><div><span>Vốn hóa</span>${F.mcap != null ? num(F.mcap, 0) + ' tỷ USD' : '–'}</div>
+        <div><span>LN quý / cùng kỳ</span>${pct(F.ni_g, 0)}</div><div><span>DT quý / cùng kỳ</span>${pct(F.rev_g, 0)}</div>
+        <div><span>ROE (4 quý)</span>${F.roe != null ? num(F.roe, 0) + '%' : '–'}</div><div><span>Nợ / vốn chủ</span>${F.de != null ? num(F.de, 1) : '–'}</div></div>
+      <p class="note" style="margin:6px 0 0">${F.q ? `Báo cáo quý gần nhất kết thúc ${dmy(F.q)} (SEC).` : ''} Vùng tích lũy tuần trên đầu: ${r.sz == null ? '–' : num(r.sz, 0) + '%'} · cản cứng 90 phiên: ${r.oh == null ? '–' : num(r.oh, 0) + '%'}.</p>
+      <div id="ch"></div><p class="note">Nến ngày. Xanh: MA50 (đường thoát lệnh). Tím: MA200. Mũi tên: lệnh giấy theo quy tắc.</p></div>`;
+    fetch('data/us/ohlc/' + s + '.json?' + Date.now()).then(x => x.json()).then(B => {
+      const el = $('#ch');
+      chart = LightweightCharts.createChart(el, { layout: { background: { color: '#181a20' }, textColor: '#848e9c' }, grid: { vertLines: { color: '#22262d' }, horzLines: { color: '#22262d' } }, timeScale: { borderColor: '#2b3139' }, rightPriceScale: { borderColor: '#2b3139' }, width: el.clientWidth, height: el.clientHeight });
+      const cs = chart.addCandlestickSeries({ upColor: '#0ecb81', downColor: '#f6465d', borderVisible: false, wickUpColor: '#0ecb81', wickDownColor: '#f6465d' });
+      cs.setData(B.t.map((t, i) => ({ time: t, open: B.o[i], high: B.h[i], low: B.l[i], close: B.c[i] })));
+      const ln = (v, color) => { const x = chart.addLineSeries({ color, lineWidth: 2, priceLineVisible: false, lastValueVisible: false }); x.setData(B.t.map((t, i) => ({ time: t, value: v[i] })).filter(p => p.value != null)); };
+      ln(B.ma50, '#0ecb81'); ln(B.ma200, '#a78bfa');
+      const mk = [];
+      for (const t of D.open.concat(D.closed).filter(t => t.s === s)) {
+        if (B.t.includes(t.d)) mk.push({ time: t.d, position: 'belowBar', color: '#0ecb81', shape: 'arrowUp', text: 'MUA' });
+        if (t.out && B.t.includes(t.out)) mk.push({ time: t.out, position: 'aboveBar', color: '#f6465d', shape: 'arrowDown', text: 'BÁN' });
+      }
+      cs.setMarkers(mk.sort((a, b) => a.time < b.time ? -1 : 1));
+      if (r.act === 'MUA') cs.createPriceLine({ price: r.stop, color: '#f6465d', lineWidth: 1, lineStyle: 2, title: 'Cắt lỗ' });
+      else if (op) cs.createPriceLine({ price: op.stop, color: '#f6465d', lineWidth: 1, lineStyle: 2, title: 'Cắt lỗ' });
+      chart.timeScale().setVisibleLogicalRange({ from: B.t.length - 160, to: B.t.length + 2 });
+      new ResizeObserver(() => chart.applyOptions({ width: el.clientWidth })).observe(el);
+    }).catch(() => { $('#ch').innerHTML = '<p class="note">Không tải được chart.</p>'; });
+  }
+})();
+</script>
+</body>
+</html>

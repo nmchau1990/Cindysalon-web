@@ -5,6 +5,7 @@ Disallow: /kasse/
 Disallow: /kassa/
 Disallow: /stock/
 Disallow: /stock-scanner/
+Disallow: /cophieu/
 Disallow: /bongda/
 Disallow: /poker/
 Disallow: /monan/
