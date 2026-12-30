@@ -154,7 +154,7 @@ tr.tap{cursor:pointer}tr.tap:hover{background:var(--panel2)}
     $('#sector').innerHTML += cs.map(c => `<option>${c}</option>`).join('');
     renderAll();
     const h = decodeURIComponent(location.hash.slice(1)).toUpperCase();
-    if (BY[h]) show(h);
+    if (BY[h]) { show(h); setTimeout(() => $('#det').scrollIntoView({ block: 'start' }), 300); }
   }).catch(e => { $('#mkt').innerHTML = '<h2>Chưa có dữ liệu</h2><p class="note">Máy quét châu Âu chạy buổi tối T2-T6. ' + e + '</p>'; });
 
   function fund(r) {

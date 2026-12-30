@@ -19,7 +19,7 @@
 .tg{font:600 10px var(--mono);font-style:normal;padding:1px 5px;border-radius:3px;background:#2b3139;color:#b7bdc6;margin:2px 3px 0 0;display:inline-block}
 .tg.e{background:rgba(240,185,11,.15);color:#f0b90b}.tg.w{background:rgba(246,70,93,.15);color:#f6465d}
 .hc{color:#f0b90b;font-family:var(--mono)}
-.chip{max-width:170px}
+#rtitle{scroll-margin-top:120px}
 #go{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));z-index:20;background:#f0b90b;color:#181a20;border:0;border-radius:22px;padding:12px 22px;font:700 15px var(--sans,inherit);box-shadow:0 4px 14px rgba(0,0,0,.5);cursor:pointer}
 .wrap{padding-bottom:70px!important}
 .presets button:disabled{opacity:.35;cursor:not-allowed;text-decoration:line-through}
@@ -33,7 +33,7 @@
 .crit .cnt{font:600 14px var(--mono);text-align:right;white-space:nowrap}
 .crit .ts{grid-column:2/4;font-size:12px;color:var(--muted)}
 .crit.off .nm,.crit.off .cnt{opacity:.45}
-.res{display:flex;flex-wrap:wrap;gap:8px}
+.res{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:8px}
 .chip{display:inline-flex;flex-direction:column;background:#0b0e11;border:1px solid var(--line);border-radius:6px;padding:7px 10px;min-width:88px;text-decoration:none;color:var(--text)}
 .chip b{font:700 15px var(--mono)}.chip small{font-size:11px;color:var(--muted)}
 .chip.app{border-color:#f0b90b}
@@ -244,7 +244,8 @@
     const rk = (k) => { const o = {}; m.slice().sort((a, b) => fs(b[1])[k] - fs(a[1])[k]).forEach(([r], i) => o[r.symbol] = i + 1); return o; };
     const e = rk('ey'), c = rk('roc');
     m.map(([r]) => [r.symbol, e[r.symbol] + c[r.symbol]]).sort((a, b) => a[1] - b[1]).forEach(([s], i) => X.magic[s] = i + 1);
-    const big = fa.filter(([r, F]) => F.mcap > 0).sort((a, b) => b[1].mcap - a[1].mcap).slice(0, 30);
+    const nm = r => VN ? r.symbol : (r.name || r.symbol).replace(/ \(Class .\)$/, ''), seen = new Set();   // một công ty niêm yết hai nơi (Shell, Unilever) chỉ tính một lần
+    const big = fa.filter(([r, F]) => F.mcap > 0).sort((a, b) => b[1].mcap - a[1].mcap).filter(([r]) => !seen.has(nm(r)) && seen.add(nm(r))).slice(0, 30);
     ROWS.forEach(r => { const F = FA[r.symbol]; r._m = MT.filter(m => m.f(r, F)); r._e = r._m.filter(m => m.e).length; r._o = r._m.length - r._e;
       r._fs = !!fs(F).fy;
       const w = [];
