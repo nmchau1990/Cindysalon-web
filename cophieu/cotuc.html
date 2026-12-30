@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#181a20">
+<title>Cổ phiếu ăn cổ tức</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="style.css">
+<style>
+.wrap{max-width:1000px;margin:14px auto;padding:0 18px 30px;display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px}
+.warn{border-left:3px solid var(--amber)}
+.up{color:var(--up)}.dn{color:var(--down)}.am{color:var(--amber)}
+.note{font-size:13px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+table{table-layout:fixed}th:first-child{width:44%}
+th,td{padding:8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{font:600 10px var(--mono);text-transform:uppercase;color:var(--muted)}
+th:first-child,td:first-child{text-align:left}
+tr.tap{cursor:pointer}tr.tap:hover,tr.tap.sel{background:var(--panel2)}
+.sym{font:700 14px var(--mono)}
+.nm{display:block;margin-left:0!important;font:11px Inter,system-ui,sans-serif;color:var(--muted);max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.flag{display:block;color:var(--amber);font-size:11px;white-space:normal}
+.flt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 10px}
+.flt select,.flt input{background:#0b0e11;border:1px solid var(--line);color:var(--text);border-radius:6px;padding:10px 8px;font-size:16px;min-width:0;width:100%}
+.flt input{grid-column:1/-1}
+.btn{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:6px;padding:9px 14px;margin-top:10px;cursor:pointer}
+td.det{white-space:normal;text-align:left;background:var(--bg2);padding:12px;font-family:inherit;font-size:14px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden;margin-top:10px}
+.grid4 div{background:var(--panel2);padding:8px 10px;font:600 15px var(--mono)}
+.grid4 div>span:first-child{display:block;font:600 10px var(--mono);letter-spacing:.5px;text-transform:uppercase;color:var(--muted)}
+.bars{display:flex;gap:8px;align-items:flex-end;height:92px;margin-top:8px;max-width:520px}
+.bars div{flex:1;text-align:center;font:600 11px var(--mono);min-width:0}.bars i{display:block;background:var(--amber);border-radius:3px 3px 0 0;margin:3px auto 4px;width:70%}
+ul.note{padding-left:18px}
+@media(max-width:700px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.wrap{padding:0 12px 24px}.nm{max-width:100%}th:first-child{width:43%}th,td{padding:8px 5px}.flt{grid-template-columns:1fr 1fr}.box{padding:14px 12px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><span class="logo">CS</span><div><span id="ttl">Cổ phiếu ăn cổ tức</span><small>Giữ lâu nhận cổ tức · chỉ tham khảo</small></div></div>
+  <div class="mk"><a href="cotuc.html?m=vn" data-m="vn">Cổ phiếu VN</a><a href="cotuc.html?m=us" data-m="us">Cổ phiếu Mỹ</a><a href="cotuc.html?m=eu" data-m="eu">Cổ phiếu châu Âu</a><a href="loc.html" data-m="loc">Bộ lọc</a><a href="./?m=coin">Coin Binance</a><a href="ftmo.html">BTC H4 Binance</a><a href="xau.html">Vàng H4</a><a href="report.html">Báo cáo ngày</a></div>
+  <div class="meta"><i></i><span id="meta">đang tải…</span></div>
+</header>
+<div class="seg mid"><a id="toTrade" href="./">Trade</a><a class="on" aria-current="page" href="#">Cổ tức</a></div>
+<div class="wrap">
+  <div class="box warn"><p style="margin:0;font-size:15px" id="intro"></p></div>
+  <div class="box" id="upbox" hidden>
+    <h3 class="sec" style="margin-top:0">Sắp chốt quyền (60 ngày tới)</h3>
+    <p class="note" style="margin:0 0 6px">Phải mua <b>trước</b> ngày này (ngày giao dịch không hưởng quyền) mới được nhận, tiền về sau (dòng nhỏ). Đúng ngày đó giá bị trừ phần cổ tức, nên mua sát ngày để ăn cổ tức rồi bán là không có lời.</p>
+    <div class="tscroll"><table><thead><tr><th>Mã</th><th>Mua trước</th><th>Nhận</th><th>% giá</th></tr></thead><tbody id="up"></tbody></table></div>
+    <button class="btn" id="upmore" hidden>Hiện hết</button>
+  </div>
+  <div class="box">
+    <h3 class="sec" style="margin-top:0">Cổ phiếu trả cổ tức</h3>
+    <div class="flt"><input id="q" placeholder="Tìm mã hoặc tên" autocomplete="off" enterkeyhint="search" aria-label="Tìm mã">
+      <select id="fc"></select><select id="fy" aria-label="Lợi suất"></select>
+      <select id="fm" aria-label="Tháng chốt quyền"><option value="">Mọi tháng</option></select>
+      <select id="fw" aria-label="Cảnh báo"><option value="1">Ẩn mã có cảnh báo</option><option value="0">Hiện cả mã cảnh báo</option></select></div>
+    <p class="note" id="dvn" style="margin:0 0 6px"></p>
+    <div class="tscroll"><table><thead><tr><th>Mã</th><th>Lợi suất</th><th>Trả / LN</th><th>P/E</th></tr></thead><tbody id="dv"><tr><td colspan="4">Đang tải…</td></tr></tbody></table></div>
+    <button class="btn" id="more" hidden>Hiện thêm</button>
+  </div>
+  <details class="box more"><summary>Cách đọc bảng, thuế và kiểm định</summary><div>
+    <ul class="note">
+      <li><b>Lợi suất</b> = cổ tức tiền mặt đã trả 12 tháng qua / giá hiện tại, <b>chưa trừ thuế</b>. Khoản đặc biệt một lần không được tính. Quá khứ không đảm bảo năm sau trả tiếp.</li>
+      <li><b>Tháng chốt quyền</b> ghi dưới lợi suất (T5 = tháng 5). Tiền thường về sau đó từ vài ngày tới khoảng 2 tháng.</li>
+      <li><b>Trả / LN</b>: phần lợi nhuận 4 quý đem trả cổ tức. Trên 100% là trả nhiều hơn kiếm được, dễ bị cắt. BĐS = bất động sản, không áp dụng tỷ lệ này.</li>
+      <li id="fl"></li>
+      <li id="tax"></li>
+      <li id="bt"></li>
+      <li id="src"></li>
+    </ul></div></details>
+</div>
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  const num = (x, d = 2) => x == null ? '–' : x.toLocaleString('vi-VN', { maximumFractionDigits: d, minimumFractionDigits: 0 });
+  const pct = (x, d = 1) => x == null ? '–' : `<span class="${x >= 0 ? 'up' : 'dn'}">${x > 0 ? '+' : ''}${num(x, d)}%</span>`;
+  const dmy = s => s ? s.slice(8, 10) + '/' + s.slice(5, 7) + '/' + s.slice(2, 4) : '–';
+  const SEC = { 'Communication Services': 'Viễn thông, truyền thông', 'Consumer Discretionary': 'Tiêu dùng không thiết yếu', 'Consumer Staples': 'Tiêu dùng thiết yếu', Energy: 'Năng lượng', Financials: 'Tài chính', 'Health Care': 'Y tế', Industrials: 'Công nghiệp', 'Information Technology': 'Công nghệ', Materials: 'Vật liệu', 'Real Estate': 'Bất động sản', Utilities: 'Điện nước' };
+  const MK = {
+    vn: { n: 'Cổ phiếu VN', file: 'div_vn.json', trade: './', grp: 'Mọi sàn', g: r => r.c, y: 6, hot: 15, mc: 'tỷ đồng', cur: () => 'đ',
+      tax: '<b>Thuế:</b> Việt Nam trừ sẵn 5% cổ tức tiền mặt trước khi tiền về.',
+      bt: '<b>Kiểm định 2014-2026:</b> mỗi năm mua đều 20% mã cổ tức cao nhất lãi khoảng 8,8%/năm sau phí, so với khoảng 3%/năm khi mua đều mọi mã, nhưng <b>chỉ ngang VN-Index</b> và từng sụt 47%. Danh sách đã lọc cảnh báo ở trang này chưa được kiểm riêng.',
+      src: 'Nguồn: cổ tức, P/E, lợi nhuận từ VNDirect, cập nhật mỗi ngày giao dịch. Cổ tức cũ được quy về số cổ phiếu hiện tại sau các đợt chia thưởng, nên có thể thấp hơn số công ty công bố lúc đó. Lịch sử có từ năm 2022.' },
+    us: { n: 'Cổ phiếu Mỹ', file: 'us/signals.json', trade: 'us.html', grp: 'Mọi ngành', g: r => SEC[r.sec] || r.sec, y: 3, hot: 10, mc: 'tỷ USD', cur: () => 'USD',
+      tax: '<b>Thuế:</b> Mỹ giữ 30% cổ tức của người nước ngoài; còn 15% nếu nước bạn khai thuế có hiệp định với Mỹ (như Séc) và đã nộp mẫu W-8BEN qua công ty chứng khoán.',
+      bt: '<b>Kiểm định 2010-2026:</b> mỗi năm mua đều 20% mã cổ tức cao nhất của S&amp;P 500 lãi khoảng 14,1%/năm, mua đều cả rổ 13,1%, quỹ S&amp;P 500 13,4%; đổi tháng chọn là hết chênh lệch. Từng sụt 42%. Danh sách đã lọc cảnh báo ở đây chưa được kiểm riêng. Rổ mã là S&amp;P 500 và Nasdaq-100.',
+      src: 'Nguồn: giá, cổ tức từ Yahoo mỗi ngày giao dịch; lợi nhuận từ báo cáo nộp SEC, cập nhật hằng tuần.' },
+    eu: { n: 'Cổ phiếu châu Âu', file: 'eu/signals.json', trade: 'eu.html', grp: 'Mọi nước', g: r => r.c, y: 4, hot: 10, mc: 'tỷ EUR', cur: r => r.cur,
+      tax: '<b>Thuế</b> nước sở tại giữ lại trước khi tiền về (mức gốc cho người nước ngoài, bảng Euronext 6/2026): Anh 0% (quỹ bất động sản 20%), Hà Lan 15%, Tây Ban Nha 19%, Pháp, Na Uy, Bồ Đào Nha 25%, Ý 26%, Đức 26,4%, Đan Mạch 27%, Áo 27,5%, Bỉ, Thụy Điển 30%, Thụy Sĩ, Phần Lan 35%. Ngoài bảng này: Séc 15%, Ba Lan 19%. Có thể được giảm hoặc đòi lại một phần theo hiệp định thuế với nước bạn đang ở.',
+      bt: '<b>Kiểm định 2005-2026:</b> mỗi năm mua đều 20% mã cổ tức cao nhất lãi ngang mua đều cả rổ (11,7% so với 11,9%/năm; cả hai số bị thổi lên vì rổ chỉ gồm mã còn trong chỉ số hôm nay). Danh sách đã lọc cảnh báo ở đây chưa được kiểm riêng. Rổ mã là chỉ số chính của 13 nước, cộng các mã giao dịch nhiều nhất ở Séc, Ba Lan, Áo.',
+      src: 'Nguồn: Yahoo (miễn phí, đôi khi sai, nên đối chiếu trước khi mua). Giá, cổ tức cập nhật tối T2-T6, cơ bản hằng tuần. GBp là xu Anh (100 GBp = 1 bảng).' },
+  };
+  const q0 = new URLSearchParams(location.search).get('m'), K = Object.hasOwn(MK, q0 || '') ? q0 : 'vn', M = MK[K];
+  document.title = 'Cổ tức · ' + M.n; $('#ttl').textContent = M.n;
+  document.querySelectorAll('.mk a').forEach(a => a.classList.toggle('on', a.dataset.m === K));
+  document.querySelector('.mk a[data-m="loc"]').href = 'loc.html?m=' + K;
+  $('#toTrade').href = M.trade;
+  $('#intro').innerHTML = `<b>Đọc trước:</b> đây là số liệu để chọn mã <b>giữ lâu nhận cổ tức</b>, không phải lệnh mua. Lợi suất cao nhất thường là mã rủi ro nhất: giá rơi vì thị trường nghi sắp cắt cổ tức. ${K === 'vn' ? 'Mua cả nhóm cổ tức cao chỉ lãi ngang VN-Index trong kiểm định.' : 'Mua cả nhóm cổ tức cao không hơn mua đều cả rổ trong kiểm định.'}`;
+  $('#tax').innerHTML = M.tax; $('#bt').innerHTML = M.bt; $('#src').innerHTML = M.src;
+  $('#fl').innerHTML = `<b>Cảnh báo</b> khi: trả quá 100% lợi nhuận (trừ bất động sản châu Âu, Mỹ vì lợi nhuận kế toán của quỹ nhà đất không phản ánh tiền thu), lợi suất trên ${M.hot}%, 5 năm qua từng giảm cổ tức hơn 10%, cổ tức vừa tăng vọt${K === 'vn' ? ', đang lỗ, lợi nhuận 4 quý giảm hơn 30%, giao dịch dưới 0,3 tỷ đồng/phiên. Riêng mã chỉ giảm cổ tức 1 lần thì ghi chú chứ không ẩn' : K === 'eu' ? ', nguồn dữ liệu có thể thiếu kỳ trả' : ', đang lỗ'}.`;
+  $('#fy').innerHTML = '<option value="0">Mọi lợi suất</option>' + [2, 3, 4, 5, 6, 8, 10].map(y => `<option value="${y}"${y === M.y ? ' selected' : ''}>Từ ${y}%</option>`).join('');
+  $('#fm').innerHTML += [...Array(12)].map((_, i) => `<option value="${i + 1}">Tháng ${i + 1}</option>`).join('');
+  $('#fc').setAttribute('aria-label', M.grp);
+
+  let D, sel = null, cap = 25, upAll = false;
+  const reit = r => K !== 'vn' && /real estate/i.test(r.sec || '');
+  const flags = r => {
+    const v = r.dv, F = r.fu || {}, o = [];
+    if (F.eps != null && F.eps <= 0) o.push('đang lỗ');
+    if (F.pay > 100 && !reit(r)) o.push('trả quá lợi nhuận');
+    if (v.y > M.hot) o.push('lợi suất cao bất thường');
+    if (v.cuts) o.push(`5 năm giảm ${v.cuts} lần`);
+    const y0 = v.by[D.market.date.slice(0, 4) - 1];
+    if (v.jump || (y0 > 0 && v.ttm > 1.6 * y0)) o.push('vừa tăng vọt, có thể gồm khoản một lần');
+    if (v.miss) o.push('nguồn dữ liệu có thể thiếu kỳ trả');
+    if (K === 'vn' && F.eps_g < -30) o.push(`lợi nhuận giảm ${num(-F.eps_g, 0)}%`);
+    if (K === 'vn' && r.v20 != null && r.v20 < 0.3) o.push('ít người giao dịch');
+    return o;
+  };
+  // VN: tổng theo năm dễ lệch vì đợt trả trôi qua năm sau, nên một lần giảm chỉ ghi chú, chưa ẩn
+  const hard = r => flags(r).filter(w => !(K === 'vn' && w === '5 năm giảm 1 lần')).length > 0;
+  fetch('data/' + M.file + '?' + Date.now()).then(r => { if (!r.ok) throw new Error('http ' + r.status); return r.json(); }).then(x => {
+    D = x;
+    if (!D.rows.some(r => 'dv' in r)) throw new Error('chưa có lượt quét cổ tức');
+    $('#meta').textContent = `Phiên ${dmy(D.market.date)} · cập nhật ${D.generated}`;
+    const pay = D.rows.filter(r => r.dv && r.dv.y > 0);
+    $('#fc').innerHTML = `<option value="">${M.grp}</option>` + [...new Set(pay.map(M.g).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'vi')).map(c => `<option>${c}</option>`).join('');
+    const h = decodeURIComponent(location.hash.slice(1)).toUpperCase(), hit = h && D.rows.find(r => r.s === h);
+    if (hit) { $('#q').value = h; sel = h; }
+    renderUp(); render();
+    if (hit) $('#q').scrollIntoView({ block: 'center' });
+  }).catch(e => { $('#dv').innerHTML = ''; $('#meta').textContent = ''; $('#dvn').textContent = 'Chưa có dữ liệu cổ tức: ' + e.message + '.'; });
+
+  const today = new Date().toLocaleDateString('sv');   // yyyy-mm-dd
+  function renderUp() {
+    const L = D.rows.flatMap(r => (r.up || []).map(u => ({ r, u }))).filter(x => x.u.d > today).sort((a, b) => a.u.d < b.u.d ? -1 : a.u.d > b.u.d ? 1 : 0);
+    $('#upbox').hidden = K !== 'vn';
+    $('#up').innerHTML = (upAll ? L : L.slice(0, 5)).map(({ r, u }) => `<tr class="tap" data-u="${r.s}"><td><span class="sym">${r.s}</span><span class="nm">${r.n || r.c}</span></td><td>${dmy(u.d)}${u.pay ? `<span class="nm">về ${dmy(u.pay).slice(0, 5)}</span>` : ''}</td><td>${u.cash ? num(u.v, 0) + ' đ' : num(u.v, 0) + '% CP'}</td><td>${u.cash ? `<b class="up">${num(u.v / r.p * 100, 1)}%</b>` : '–'}</td></tr>`).join('') || '<tr><td colspan="4">Chưa có mã nào công bố.</td></tr>';
+    $('#upmore').hidden = upAll || L.length <= 5; $('#upmore').textContent = `Hiện hết ${L.length} đợt`;
+  }
+  function list() {
+    const q = $('#q').value.trim().toUpperCase();
+    if (q) return { base: null, L: D.rows.filter(r => r.s.startsWith(q) || (r.n || '').toUpperCase().includes(q)).sort((a, b) => (b.s === q) - (a.s === q) || ((b.dv || {}).y || 0) - ((a.dv || {}).y || 0)) };
+    const c = $('#fc').value, y = +$('#fy').value, m = +$('#fm').value, hide = $('#fw').value === '1';
+    const base = D.rows.filter(r => r.dv && r.dv.y > 0 && (!c || M.g(r) === c) && r.dv.y >= y && (!m || r.dv.m.includes(m)));
+    return { base, L: base.filter(r => !hide || !hard(r)).sort((a, b) => b.dv.y - a.dv.y) };
+  }
+  function render() {
+    if (!D) return;
+    const { base, L } = list();
+    $('#dvn').textContent = !base ? `${L.length} mã khớp, bỏ qua các bộ lọc bên trên.` : `${L.length} mã, lợi suất cao xếp trước` + (base.length > L.length ? `. Đang ẩn ${base.length - L.length} mã có cảnh báo${K === 'vn' ? ', đa số vì ít người giao dịch' : ''}.` : '.') + ' Bấm vào mã để xem lịch sử trả.';
+    $('#dv').innerHTML = L.slice(0, cap).map(r => {
+      const F = r.fu || {}, v = r.dv && r.dv.y > 0 ? r.dv : null, w = v ? flags(r) : [];
+      return `<tr class="tap${sel === r.s ? ' sel' : ''}" data-s="${r.s}"><td><span class="sym">${r.s}</span><span class="nm">${(K === 'us' ? r.n : [M.g(r), r.n].filter(Boolean).join(' · '))}</span>${w.length ? `<span class="flag">⚠ ${w.join(', ')}</span>` : ''}</td><td>${v ? `<b class="up">${num(v.y, 1)}%</b><span class="nm">${v.m.length > 6 ? (v.m.length > 10 ? 'T1-12' : v.m.length + ' tháng') : 'T' + v.m.join('·')}</span>` : 'không trả'}</td><td>${v && reit(r) ? '<span class="muted">BĐS</span>' : v && F.pay ? num(F.pay, 0) + '%' : '–'}</td><td>${F.pe != null ? num(F.pe, 1) : '–'}</td></tr>`
+        + (sel === r.s ? `<tr><td class="det" colspan="4">${detail(r)}</td></tr>` : '');
+    }).join('') || '<tr><td colspan="4">Không có mã nào khớp.</td></tr>';
+    $('#more').hidden = L.length <= cap;
+  }
+  function detail(r) {
+    const v = r.dv, F = r.fu || {}, cur = M.cur(r), dg = K === 'vn' ? 0 : 3;
+    let h = '';
+    if (!v || !(v.y > 0)) h = '<p style="margin:0">Không trả cổ tức tiền mặt trong 12 tháng qua.</p>';
+    else {
+      const E = Object.entries(v.by), mx = Math.max(...E.map(e => e[1])) || 1, w = flags(r);
+      h = `<p style="margin:0">12 tháng qua trả <b>${num(v.ttm, dg)} ${cur}</b>/cổ phiếu, lợi suất <b class="up">${num(v.y, 1)}%</b> trước thuế, ${v.n} lần, chốt quyền tháng ${v.m.join(', ')}.${v.sp ? ` Ngoài ra có khoản đặc biệt ${num(v.sp, dg)} ${cur} (không tính vào lợi suất).` : ''}</p>
+        ${w.length ? `<p class="am" style="margin:6px 0 0">⚠ ${w.join(', ')}.</p>` : ''}
+        ${E.length ? `<div class="bars">${E.map(([y, x]) => `<div>${num(x, K === 'vn' ? 0 : x < 10 ? 2 : 0)}<i style="height:${Math.round(x / mx * 50)}px"></i>${y}</div>`).join('')}</div>` : ''}
+        <p class="note" style="margin:6px 0 0">Tổng theo năm chốt quyền, gồm cả khoản đặc biệt (${D.market.date.slice(0, 4)} tính tới ${dmy(D.market.date)}). Các lần gần nhất: ${v.last.slice(-4).reverse().map(x => `${dmy(x[0])}: ${num(x[1], dg)}`).join(' · ')}.</p>`;
+    }
+    const up = (r.up || []).map(u => `${dmy(u.d)} ${u.cash ? num(u.v, 0) + ' đ' : 'cổ phiếu ' + num(u.v, 0) + '%'}`);
+    if (up.length) h += `<p style="margin:6px 0 0"><b>Sắp chốt quyền:</b> ${up.join(' · ')}</p>`;
+    return h + `<div class="grid4"><div><span>Giá (${cur})</span>${num(r.p, K === 'vn' ? 0 : 2)} ${pct(r.chg)}</div><div><span>Trả / lợi nhuận</span>${v && F.pay ? num(F.pay, 0) + '%' : '–'}</div>
+      <div><span>P/E (4 quý)</span>${F.pe != null ? num(F.pe, 1) : '–'}</div><div><span>ROE</span>${F.roe != null ? num(F.roe, 0) + '%' : '–'}</div>
+      <div><span>${K === 'vn' ? 'EPS 4 quý / cùng kỳ' : 'LN quý / cùng kỳ'}</span>${pct(K === 'vn' ? F.eps_g : F.ni_g, 0)}</div><div><span>Vốn hóa</span>${F.mcap != null ? num(F.mcap, F.mcap < 10 ? 1 : 0) + ' ' + M.mc : '–'}</div></div>
+      ${reit(r) && v ? '<p class="note" style="margin:6px 0 0">Bất động sản: đừng nhìn Trả / LN, quỹ nhà đất trừ khấu hao nên lợi nhuận kế toán thấp hơn tiền thu thật.</p>' : ''}
+      <p style="margin:10px 0 0"><a class="am" href="${M.trade}#${encodeURIComponent(r.s)}">Xem chart và tín hiệu trade →</a></p>`;
+  }
+  for (const id of ['#fc', '#fy', '#fm', '#fw']) $(id).addEventListener('change', () => { cap = 25; $('#q').value = ''; render(); });
+  $('#q').addEventListener('input', () => { cap = 25; sel = null; render(); });
+  $('#more').addEventListener('click', () => { cap += 50; render(); });
+  $('#upmore').addEventListener('click', () => { upAll = true; renderUp(); });
+  document.addEventListener('click', e => {
+    const u = e.target.closest('[data-u]'), t = e.target.closest('tr[data-s]');
+    if (u) { $('#q').value = sel = u.dataset.u; render(); $('#q').scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+    else if (t) { sel = sel === t.dataset.s ? null : t.dataset.s; render(); }
+    if (u || t) history.replaceState(null, '', sel ? '#' + encodeURIComponent(sel) : location.pathname + location.search);
+  });
+})();
+</script>
+</body>
+</html>

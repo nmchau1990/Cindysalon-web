@@ -5,7 +5,7 @@
   document.querySelectorAll('.mk a').forEach(a => a.classList.toggle('on', a.dataset.m === (COIN ? 'coin' : 'vn')));
   if (COIN) {
     document.title = 'Tín hiệu coin Binance'; $('#btitle').textContent = 'Tín hiệu coin Binance';
-    document.querySelector('[data-tab="co_tuc"]').hidden = true; $('#exch').hidden = true;
+    $('#seg').hidden = true; $('#exch').hidden = true;
     $('#q').placeholder = 'Tìm coin…';
   }
   const pct = (x, d = 1) => x == null ? '–' : (x > 0 ? '+' : '') + x.toFixed(d).replace('.', ',') + '%';
@@ -54,8 +54,7 @@
     if ($('#q').value.trim()) rows = DATA.rows;
     else if (tab === 'watch') rows = rows.filter(r => r.watch);
     else if (tab !== 'all') rows = rows.filter(r => r.cats.includes(tab));
-    if (tab === 'co_tuc') rows = [...rows].sort((a, b) => a.dividends[0].days - b.dividends[0].days);
-    else if (tab === 'all' || tab === 'watch') rows = [...rows].sort((a, b) => ORDER.indexOf(a.action) - ORDER.indexOf(b.action) || b.score - a.score);
+    if (tab === 'all' || tab === 'watch') rows = [...rows].sort((a, b) => ORDER.indexOf(a.action) - ORDER.indexOf(b.action) || b.score - a.score);
     const q = $('#q').value.trim().toUpperCase(), a = $('#act').value, x = $('#exch').value;
     if (q) return DATA.rows.filter(r => r.symbol.startsWith(q)).sort((a, b) => (b.symbol === q) - (a.symbol === q) || a.symbol.localeCompare(b.symbol));
     return rows.filter(r => (!a || r.action === a) && (!x || r.exchange === x));
@@ -96,7 +95,7 @@
   function renderList() {
     parkDetail();
     const all = rowsFor(), CAP = 200, rows = all.slice(0, CAP);
-    const empty = { tiem_nang: 'Hôm nay không có mã nào đạt điều kiện mua thuận xu hướng. Không có tín hiệu cũng là tín hiệu: đứng ngoài.', dao_chieu: 'Không có mô hình đảo chiều nào trong 5 phiên gần nhất.', co_tuc: 'Không có mã nào GDKHQ cổ tức trong 45 ngày tới.', song_dai: 'Hôm nay không có mã nào đủ điều kiện ăn sóng dài (khung tuần lên, trên đầu thoáng).' };
+    const empty = { tiem_nang: 'Hôm nay không có mã nào đạt điều kiện mua thuận xu hướng. Không có tín hiệu cũng là tín hiệu: đứng ngoài.', dao_chieu: 'Không có mô hình đảo chiều nào trong 5 phiên gần nhất.', song_dai: 'Hôm nay không có mã nào đủ điều kiện ăn sóng dài (khung tuần lên, trên đầu thoáng).' };
     $('#list').innerHTML = rows.length ? rows.map(r => {
       const tr = TREND[r.trend];
       const tags = r.patterns.map(p => `<span class="tag ${p.valid || p.cand ? (p.dir > 0 ? 'b' : 's') : ''}" title="${p.valid ? 'Đã kiểm định có edge' : p.cand ? 'Ứng viên: edge dương ổn định nhưng mỏng' : 'Không có edge thống kê, chỉ tham khảo'}">${p.valid ? '✓ ' : p.cand ? '◐ ' : ''}${p.name.split(' (')[0]}</span>`).join('')
@@ -216,7 +215,7 @@
     const c = /KHÔNG/.test(act) ? 'a-sell' : /CHỜ/.test(act) ? 'a-tp' : /^MUA/.test(act) ? 'a-buy' : 'a-wait';
     const li = [];
     li.push(`P/E ${n1(f.pe)}${f.pe_med ? ` (5 năm: thấp ${n1(f.pe_lo)} · giữa ${n1(f.pe_med)} · cao ${n1(f.pe_hi)})` : ''}, P/B ${n1(f.pb)}, ROE ${pc(f.roe)}.`);
-    li.push(`EPS 4 quý ${f.eps ? Math.round(f.eps).toLocaleString('vi-VN') + 'đ' : '–'}${f.eps_g != null ? ` (${f.eps_g >= 0 ? '+' : ''}${pc(f.eps_g)} so với cùng kỳ)` : ''}. Cổ tức tiền 12 tháng ${f.div12 ? Math.round(f.div12).toLocaleString('vi-VN') + 'đ' : '0'}${f.dy ? ` (~${k1((f.dy * 100).toFixed(1))}%/năm)` : ''}.`);
+    li.push(`EPS 4 quý ${f.eps ? Math.round(f.eps).toLocaleString('vi-VN') + 'đ' : '–'}${f.eps_g != null ? ` (${f.eps_g >= 0 ? '+' : ''}${pc(f.eps_g)} so với cùng kỳ)` : ''}. Cổ tức tiền 12 tháng ${f.div12 ? Math.round(f.div12).toLocaleString('vi-VN') + 'đ' : '0'}${f.dy ? ` (~${k1((f.dy * 100).toFixed(1))}%/năm)` : ''}.${f.div12 ? ` <a href="cotuc.html?m=vn#${sym}" style="color:var(--amber)">Lịch sử cổ tức →</a>` : ''}`);
     li.push(f.fair ? `Giá tham khảo ~${k1(f.fair.toFixed(1))} (vùng ${k1(f.fair_lo.toFixed(1))}-${k1(f.fair_hi.toFixed(1))}) nghìn đồng, giá hiện tại ${fmtPx(px)}.` : 'Không tính giá tham khảo (đang lỗ, lãi rơi mạnh hoặc thiếu lịch sử P/E).');
     if (f.good && f.good.length) li.push('Điểm tốt: ' + f.good.join('; ') + '.');
     if (f.flags && f.flags.length) li.push('Rủi ro: ' + f.flags.join('; ') + '.');
@@ -428,7 +427,7 @@
       <li><b>Bán khống:</b> cổ phiếu cơ sở ở Việt Nam gần như không bán khống được. "Bán" trong app nghĩa là thoát hàng hoặc không mua. Muốn kiếm tiền chiều giảm thì phải dùng phái sinh VN30F (rủi ro đòn bẩy cao).</li>
       <li><b>Cắt lỗ:</b> dưới đáy 10 phiên hoặc 1,5 ATR, không xa quá 3 ATR. Mục tiêu 2R.</li>
       <li><b>T+2:</b> mua hôm nay thì chiều ngày làm việc thứ 2 mới bán được (áp dụng từ 29/8/2022). Kiểm định lệnh thật đã tính điều này: giá thủng cắt lỗ trước T+2 thì chỉ bán được ở T+2, lỗ thực có thể lớn hơn mức cắt lỗ. Phí mua + bán ~0,3%, thuế bán 0,1%.</li>
-      <li><b>Cổ tức:</b> mã có ngày GDKHQ trong 45 ngày tới. Giá bị trừ đúng bằng cổ tức vào ngày GDKHQ và còn mất 5% thuế, nên "mua ăn cổ tức ngắn hạn" không phải chiến lược có lãi tự thân.</li>
+      <li><b>Cổ tức:</b> xem mục Cổ tức ở đầu trang. Giá bị trừ đúng bằng cổ tức vào ngày GDKHQ và còn mất 5% thuế, nên "mua ăn cổ tức ngắn hạn" không phải chiến lược có lãi tự thân.</li>
     </ol>
     <h3>Mức độ tin cậy</h3>
     <ul>

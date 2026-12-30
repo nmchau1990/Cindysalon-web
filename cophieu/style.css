@@ -149,3 +149,11 @@ details.more{margin-top:10px}details.more>summary{cursor:pointer;color:var(--amb
 .sym .wv{margin-left:6px;padding:1px 5px;border-radius:3px;font:600 9px var(--mono);letter-spacing:.3px}.sym .wv.dai{background:rgba(167,139,250,.18);color:#c4b5fd}.sym .wv.ngan{background:rgba(240,185,11,.14);color:#f0b90b}
 
 header .mk{max-width:100%;overflow-x:auto;scrollbar-width:none;flex-wrap:nowrap}header .mk::-webkit-scrollbar{display:none}header .mk a{white-space:nowrap}
+
+/* hai mục của mỗi thị trường cổ phiếu: Trade / Cổ tức; và chọn thị trường ở Bộ lọc, Cổ tức */
+.seg{display:flex;gap:4px;margin:12px 18px 0;padding:4px;background:var(--panel);border:1px solid var(--line);border-radius:8px;max-width:964px}
+.seg a{flex:1;text-align:center;text-decoration:none;color:var(--muted);padding:9px 8px;border-radius:6px;font-weight:600;font-size:14px;white-space:nowrap}
+.seg a.on{background:var(--amber);color:#181a20}
+.seg[hidden]{display:none}
+@media(min-width:1000px){.seg.mid{margin-left:auto;margin-right:auto}}
+@media(max-width:900px){.seg{margin-left:12px;margin-right:12px}}

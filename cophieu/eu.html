@@ -32,27 +32,22 @@ tr.tap{cursor:pointer}tr.tap:hover{background:var(--panel2)}
 .srch select{background:#0b0e11;border:1px solid var(--line);color:var(--text);border-radius:6px;padding:0 8px;max-width:45%}
 #det,.box{scroll-margin-top:120px}
 #ch{height:340px;margin-top:10px}
-.flt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0}
-.flt select{background:#0b0e11;border:1px solid var(--line);color:var(--text);border-radius:6px;padding:9px 6px;font-size:14px;min-width:0}
-.flag{display:block;color:var(--amber);font-size:11px;white-space:normal}
 .nm{display:block;font-size:11px;color:var(--muted);max-width:150px;overflow:hidden;text-overflow:ellipsis}
-.btn{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:6px;padding:9px 14px;margin-top:10px;cursor:pointer}
-.bars{display:flex;gap:8px;align-items:flex-end;height:92px;margin-top:8px}
-.bars div{flex:1;text-align:center;font:600 11px var(--mono);min-width:0}.bars i{display:block;background:var(--amber);border-radius:3px 3px 0 0;margin:3px auto 4px;width:70%}
 .pill{display:inline-block;padding:2px 8px;border-radius:4px;font:700 12px var(--mono)}
 .pill.buy{background:rgba(14,203,129,.15);color:var(--up)}.pill.hold{background:rgba(59,130,246,.15);color:#93c5fd}.pill.watch{background:rgba(240,185,11,.12);color:var(--amber)}
-@media(max-width:700px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.wrap{padding:0 12px 24px}.nm{max-width:118px}th,td{padding:7px 5px}#ch{height:280px}.flt{grid-template-columns:1fr 1fr}.hm{display:none}}
+@media(max-width:700px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.wrap{padding:0 12px 24px}.nm{max-width:118px}th,td{padding:7px 5px}#ch{height:280px}.hm{display:none}}
 </style>
 </head>
 <body>
 <header>
   <div class="brand"><span class="logo">CS</span><div><span>Cổ phiếu châu Âu</span><small>16 nước, có Séc và Ba Lan · chỉ tham khảo</small></div></div>
-  <div class="mk"><a href="./">Cổ phiếu VN</a><a href="us.html">Cổ phiếu Mỹ</a><a href="eu.html" class="on">Cổ phiếu châu Âu</a><a href="loc.html" data-m="loc">Bộ lọc</a><a href="./?m=coin">Coin Binance</a><a href="ftmo.html">BTC H4 Binance</a><a href="xau.html">Vàng H4</a><a href="report.html">Báo cáo ngày</a></div>
+  <div class="mk"><a href="./">Cổ phiếu VN</a><a href="us.html">Cổ phiếu Mỹ</a><a href="eu.html" class="on">Cổ phiếu châu Âu</a><a href="loc.html?m=eu" data-m="loc">Bộ lọc</a><a href="./?m=coin">Coin Binance</a><a href="ftmo.html">BTC H4 Binance</a><a href="xau.html">Vàng H4</a><a href="report.html">Báo cáo ngày</a></div>
   <div class="meta"><i></i><span id="meta">đang tải…</span></div>
 </header>
+<div class="seg mid"><a class="on" aria-current="page" href="#">Trade</a><a href="cotuc.html?m=eu">Cổ tức</a></div>
 <div class="wrap">
   <div class="box warn">
-    <p style="margin:0;font-size:15px"><b>Đọc trước:</b> trang có hai phần tách biệt. <b>Cổ tức</b>: số liệu để chọn mã giữ lâu, không phải lệnh mua. <b>Sóng dài</b>: lệnh mua theo quy tắc đã kiểm định, hơn hẳn mua bừa nhưng sau phí từ 2015 vẫn <b>lãi thấp hơn giữ quỹ STOXX 600</b>, bù lại sụt vốn ít hơn.</p>
+    <p style="margin:0;font-size:15px"><b>Đọc trước:</b> mục Trade chỉ ra lệnh <b>MUA sóng dài</b>: lệnh mua theo quy tắc đã kiểm định, hơn hẳn mua bừa nhưng sau phí từ 2015 vẫn <b>lãi thấp hơn giữ quỹ STOXX 600</b>, bù lại sụt vốn ít hơn.</p>
   </div>
 
   <div id="mkt" class="box"><h2>Đang tải…</h2></div>
@@ -60,26 +55,6 @@ tr.tap{cursor:pointer}tr.tap:hover{background:var(--panel2)}
   <div class="box okb">
     <h3 class="sec" style="margin-top:0">Tín hiệu MUA sóng dài hôm nay</h3>
     <div id="buy"></div>
-  </div>
-
-  <div class="box">
-    <h3 class="sec" style="margin-top:0">Cổ phiếu trả cổ tức</h3>
-    <div class="flt"><select id="fc" aria-label="Nước"><option value="">Mọi nước</option></select>
-      <select id="fy" aria-label="Lợi suất"><option value="0">Mọi lợi suất</option><option value="3">Từ 3%</option><option value="4" selected>Từ 4%</option><option value="5">Từ 5%</option><option value="7">Từ 7%</option></select>
-      <select id="fm" aria-label="Tháng chốt quyền"><option value="">Mọi tháng</option></select>
-      <select id="fw" aria-label="Cảnh báo"><option value="1">Ẩn mã có cảnh báo</option><option value="0">Hiện cả mã cảnh báo</option></select></div>
-    <p class="note" id="dvn" style="margin:0 0 6px"></p>
-    <div class="tscroll"><table><thead><tr><th>Mã</th><th>Lợi suất</th><th>Trả / LN</th><th>P/E</th></tr></thead><tbody id="dv"></tbody></table></div>
-    <button class="btn" id="more" hidden>Hiện thêm</button>
-    <details class="more"><summary>Cách đọc bảng và thuế từng nước</summary><div>
-      <ul class="note" style="padding-left:18px">
-        <li><b>Lợi suất</b> = cổ tức thật đã trả 12 tháng qua / giá hiện tại, <b>chưa trừ thuế</b>. Khoản trả đặc biệt một lần không được tính. Quá khứ không đảm bảo năm sau trả tiếp.</li>
-        <li><b>Tháng chốt quyền</b> (ghi dưới lợi suất, T5 = tháng 5): phải mua <b>trước</b> ngày này mới được nhận. Tiền thường về sau đó từ vài ngày tới khoảng 2 tháng.</li>
-        <li><b>Trả / LN</b>: phần lợi nhuận đem trả cổ tức. Trên 100% là trả nhiều hơn kiếm được, dễ bị cắt.</li>
-        <li><b>Cảnh báo</b> khi: trả quá 100% lợi nhuận, lợi suất trên 10%, 5 năm qua từng giảm cổ tức hơn 10%, cổ tức vừa tăng vọt, hoặc nguồn dữ liệu có thể thiếu kỳ trả.</li>
-      </ul>
-      <p class="note">Thuế nước sở tại giữ lại trước khi tiền về (mức gốc cho người nước ngoài, bảng Euronext 6/2026): Anh 0% (quỹ bất động sản 20%), Hà Lan 15%, Tây Ban Nha 19%, Pháp, Na Uy, Bồ Đào Nha 25%, Ý 26%, Đức 26,4%, Đan Mạch 27%, Áo 27,5%, Bỉ, Thụy Điển 30%, Thụy Sĩ, Phần Lan 35%. Ngoài bảng này: Séc 15%, Ba Lan 19%. Có thể được giảm hoặc đòi lại một phần theo hiệp định thuế với nước bạn đang ở.</p>
-    </div></details>
   </div>
 
   <div class="box">
@@ -124,7 +99,7 @@ tr.tap{cursor:pointer}tr.tap:hover{background:var(--panel2)}
         <tr><td>Mua ngẫu nhiên, cùng cách thoát</td><td>−0,2%/lệnh</td><td>−0,4%/lệnh</td></tr>
         <tr><td>Tín hiệu ngắn (chốt 2R, 20 phiên)</td><td>+0,1%/lệnh</td><td>−0,1%/lệnh</td></tr>
       </tbody></table></div>
-      <p class="note"><b>Nói thẳng:</b> tín hiệu có lợi thế thật so với mua bừa, nhưng phí ăn mất gần nửa phần lãi. Danh mục 10 mã từ 2015 lãi 2,5-6,9%/năm tùy chọn trúng lệnh nào, <b>thua giữ quỹ</b>. Thắng khoảng 4/10 lệnh. Rổ kiểm định là các mã đang có trong chỉ số hôm nay, thiếu công ty đã rớt hạng hoặc phá sản, nên thực tế có thể kém hơn. Phần cổ tức <b>chưa kiểm định</b> như một cách đánh.</p>
+      <p class="note"><b>Nói thẳng:</b> tín hiệu có lợi thế thật so với mua bừa, nhưng phí ăn mất gần nửa phần lãi. Danh mục 10 mã từ 2015 lãi 2,5-6,9%/năm tùy chọn trúng lệnh nào, <b>thua giữ quỹ</b>. Thắng khoảng 4/10 lệnh. Rổ kiểm định là các mã đang có trong chỉ số hôm nay, thiếu công ty đã rớt hạng hoặc phá sản, nên thực tế có thể kém hơn.</p>
       <p class="note">Rổ mã: chỉ số chính của Đức, Pháp, Hà Lan, Bỉ, Thụy Sĩ, Anh, Ý, Tây Ban Nha, Bồ Đào Nha, Thụy Điển, Đan Mạch, Na Uy, Phần Lan; với Séc, Ba Lan, Áo là các mã giao dịch nhiều nhất trên sàn. Giá, cổ tức và số liệu cơ bản lấy tự động từ Yahoo (nguồn miễn phí, đôi khi sai, nên đối chiếu trước khi mua). Giá và cổ tức cập nhật tối T2-T6, cơ bản cập nhật hằng tuần. Tiền theo sàn: GBp là xu Anh (100 GBp = 1 bảng).</p>
     </div>
   </details>
@@ -176,9 +151,7 @@ tr.tap{cursor:pointer}tr.tap:hover{background:var(--panel2)}
     $('#closed').innerHTML = D.closed.map(t => `<tr class="tap" data-s="${t.s}"><td class="sym">${t.s}</td><td>${dmy(t.d)}</td><td class="hm">${num(t.entry)}</td><td>${dmy(t.out)}</td><td class="hm">${num(t.exit)}</td><td>${t.why}</td><td>${pct(t.pnl)}</td></tr>`).join('');
 
     const cs = [...new Set(D.rows.map(r => r.c))].sort((a, b) => a.localeCompare(b, 'vi'));
-    for (const id of ['#sector', '#fc']) $(id).innerHTML += cs.map(c => `<option>${c}</option>`).join('');
-    $('#fm').innerHTML += [...Array(12)].map((_, i) => `<option value="${i + 1}">Tháng ${i + 1}</option>`).join('');
-    renderDiv();
+    $('#sector').innerHTML += cs.map(c => `<option>${c}</option>`).join('');
     renderAll();
     const h = decodeURIComponent(location.hash.slice(1)).toUpperCase();
     if (BY[h]) show(h);
@@ -193,41 +166,6 @@ tr.tap{cursor:pointer}tr.tap:hover{background:var(--panel2)}
     if (F.roe != null) p.push(`ROE ${num(F.roe, 0)}%`);
     if (r.dv && r.dv.y) p.push(`cổ tức ${num(r.dv.y, 1)}%`);
     return p.join(' · ') || 'Chưa có số liệu cơ bản.';
-  }
-
-  // ---------- cổ tức ----------
-  const flags = r => {
-    const v = r.dv, F = r.fu || {}, o = [];
-    if (F.pay > 100) o.push('trả quá lợi nhuận');
-    if (v.y > 10) o.push('lợi suất cao bất thường');
-    if (v.cuts) o.push(`5 năm giảm ${v.cuts} lần`);
-    const y0 = v.by[D.market.date.slice(0, 4) - 1];
-    if (v.jump || (y0 > 0 && v.ttm > 1.6 * y0)) o.push('vừa tăng vọt, có thể gồm khoản một lần');
-    if (v.miss) o.push('nguồn dữ liệu có thể thiếu kỳ trả');
-    return o;
-  };
-  let cap = 25;
-  function renderDiv() {
-    const c = $('#fc').value, y = +$('#fy').value, m = +$('#fm').value, hide = $('#fw').value === '1';
-    const base = D.rows.filter(r => r.dv && r.dv.y > 0 && (!c || r.c === c) && r.dv.y >= y && (!m || r.dv.m.includes(m)));
-    const L = base.filter(r => !hide || !flags(r).length).sort((a, b) => b.dv.y - a.dv.y);
-    $('#dvn').textContent = `${L.length} mã, lợi suất cao xếp trước` + (hide && base.length > L.length ? `. Đang ẩn ${base.length - L.length} mã có cảnh báo.` : '.');
-    $('#dv').innerHTML = L.slice(0, cap).map(r => { const F = r.fu || {}, w = flags(r);
-      return `<tr class="tap" data-s="${r.s}"><td><span class="sym">${r.s}</span><span class="nm">${r.c} · ${r.n}</span>${w.length ? `<span class="flag">⚠ ${w.join(', ')}</span>` : ''}</td><td><b class="up">${num(r.dv.y, 1)}%</b><span class="nm">T${r.dv.m.join(' · ')}</span></td><td>${F.pay ? num(F.pay, 0) + '%' : '–'}</td><td>${F.pe != null ? num(F.pe, 1) : '–'}</td></tr>`; }).join('')
-      || '<tr><td colspan="4">Không có mã nào khớp bộ lọc.</td></tr>';
-    $('#more').hidden = L.length <= cap;
-  }
-  for (const id of ['#fc', '#fy', '#fm', '#fw']) $(id).addEventListener('change', () => { cap = 25; if (D) renderDiv(); });
-  $('#more').addEventListener('click', () => { cap += 50; renderDiv(); });
-
-  function divBox(r) {
-    const v = r.dv;
-    if (!v || !(v.y > 0)) return '<p class="note">Không trả cổ tức trong 12 tháng qua.</p>';
-    const E = Object.entries(v.by), mx = Math.max(...E.map(e => e[1])) || 1, w = flags(r), Y = D.market.date.slice(0, 4);
-    return `<h3 class="sec">Cổ tức</h3><p style="margin:0">12 tháng qua trả <b>${num(v.ttm, 3)} ${r.cur}</b>/cổ phiếu, lợi suất <b class="up">${num(v.y, 1)}%</b> trước thuế, ${v.n} lần, chốt quyền tháng ${v.m.join(', ')}.${v.sp ? ` Ngoài ra có khoản đặc biệt ${num(v.sp, 3)} ${r.cur} (không tính vào lợi suất).` : ''}</p>
-      ${w.length ? `<p class="am" style="margin:4px 0">⚠ ${w.join(', ')}.</p>` : ''}
-      ${E.length ? `<div class="bars">${E.map(([y, x]) => `<div>${num(x, x < 10 ? 2 : 0)}<i style="height:${Math.round(x / mx * 50)}px"></i>${y}</div>`).join('')}</div>` : ''}
-      <p class="note">Tổng cổ tức theo năm chốt quyền, gồm cả khoản đặc biệt (${Y} tính tới ${dmy(D.market.date)}). Các lần gần nhất: ${v.last.slice(-4).reverse().map(x => `${dmy(x[0])}: ${num(x[1], 3)}`).join(' · ')}.</p>`;
   }
 
   function renderAll() {
@@ -262,7 +200,7 @@ tr.tap{cursor:pointer}tr.tap:hover{background:var(--panel2)}
         <div><span>P/E (4 quý)</span>${F.pe != null ? num(F.pe, 1) : '–'}</div><div><span>Vốn hóa</span>${F.mcap != null ? num(F.mcap, F.mcap < 10 ? 1 : 0) + ' tỷ EUR' : '–'}</div>
         <div><span>LN quý / cùng kỳ</span>${pct(F.ni_g, 0)}</div><div><span>DT quý / cùng kỳ</span>${pct(F.rev_g, 0)}</div>
         <div><span>ROE (4 quý)</span>${F.roe != null ? num(F.roe, 0) + '%' : '–'}</div><div><span>Nợ vay / vốn chủ</span>${F.de != null ? num(F.de, 1) : '–'}</div></div>
-      ${divBox(r)}
+      ${r.dv && r.dv.y ? `<p style="margin:8px 0 0">Cổ tức 12 tháng: <b class="up">${num(r.dv.y, 1)}%</b>. <a class="am" href="cotuc.html?m=eu#${encodeURIComponent(s)}">Xem lịch sử cổ tức →</a></p>` : ''}
       <p class="note" style="margin:6px 0 0">${F.q ? `Báo cáo quý gần nhất kết thúc ${dmy(F.q)} (Yahoo).` : ''} Vùng tích lũy tuần trên đầu: ${r.sz == null ? '–' : num(r.sz, 0) + '%'} · cản cứng 90 phiên: ${r.oh == null ? '–' : num(r.oh, 0) + '%'}.</p>
       <div id="ch"></div><p class="note">Nến ngày. Xanh: MA50 (đường thoát lệnh). Tím: MA200. Mũi tên: lệnh giấy theo quy tắc.</p></div>`;
     fetch('data/eu/ohlc/' + encodeURIComponent(s) + '.json?' + Date.now()).then(x => x.json()).then(B => {

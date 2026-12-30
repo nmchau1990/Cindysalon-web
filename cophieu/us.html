@@ -39,9 +39,10 @@ tr.tap{cursor:pointer}tr.tap:hover{background:var(--panel2)}
 <body>
 <header>
   <div class="brand"><span class="logo">CS</span><div><span>Cổ phiếu Mỹ</span><small>S&amp;P 500 + Nasdaq-100 · chỉ tham khảo</small></div></div>
-  <div class="mk"><a href="./">Cổ phiếu VN</a><a href="us.html" class="on">Cổ phiếu Mỹ</a><a href="eu.html">Cổ phiếu châu Âu</a><a href="loc.html" data-m="loc">Bộ lọc</a><a href="./?m=coin">Coin Binance</a><a href="ftmo.html">BTC H4 Binance</a><a href="xau.html">Vàng H4</a><a href="report.html">Báo cáo ngày</a></div>
+  <div class="mk"><a href="./">Cổ phiếu VN</a><a href="us.html" class="on">Cổ phiếu Mỹ</a><a href="eu.html">Cổ phiếu châu Âu</a><a href="loc.html?m=us" data-m="loc">Bộ lọc</a><a href="./?m=coin">Coin Binance</a><a href="ftmo.html">BTC H4 Binance</a><a href="xau.html">Vàng H4</a><a href="report.html">Báo cáo ngày</a></div>
   <div class="meta"><i></i><span id="meta">đang tải…</span></div>
 </header>
+<div class="seg mid"><a class="on" aria-current="page" href="#">Trade</a><a href="cotuc.html?m=us">Cổ tức</a></div>
 <div class="wrap">
   <div class="box warn">
     <p style="margin:0;font-size:15px"><b>Đọc trước:</b> trang này chỉ ra lệnh <b>MUA sóng dài</b>, là kiểu duy nhất có lợi thế ở cả hai giai đoạn kiểm định trên cổ phiếu Mỹ (2001-2014 và 2015-2026). Các tín hiệu ngắn hạn của trang cổ phiếu VN khi chạy trên Mỹ chỉ <b>ngang mua bừa</b>. <b>Bán khống</b> (kể cả lúc thị trường giảm) thì <b>lỗ</b>. Vì vậy trang không có các lệnh đó.</p>
@@ -162,6 +163,7 @@ tr.tap{cursor:pointer}tr.tap:hover{background:var(--panel2)}
     if (F.ni_g != null) p.push(`LN quý ${F.ni_g > 0 ? '+' : ''}${num(F.ni_g, 0)}%`);
     if (F.rev_g != null) p.push(`DT quý ${F.rev_g > 0 ? '+' : ''}${num(F.rev_g, 0)}%`);
     if (F.roe != null) p.push(`ROE ${num(F.roe, 0)}%`);
+    if (r.dv && r.dv.y) p.push(`cổ tức ${num(r.dv.y, 1)}%`);
     return p.join(' · ') || 'Chưa có số liệu cơ bản.';
   }
 
@@ -195,6 +197,7 @@ tr.tap{cursor:pointer}tr.tap:hover{background:var(--panel2)}
         <div><span>P/E (4 quý)</span>${F.pe != null ? num(F.pe, 1) : F.eps != null && F.eps <= 0 ? '<span class="dn">lỗ</span>' : '–'}</div><div><span>Vốn hóa</span>${F.mcap != null ? num(F.mcap, 0) + ' tỷ USD' : '–'}</div>
         <div><span>LN quý / cùng kỳ</span>${pct(F.ni_g, 0)}</div><div><span>DT quý / cùng kỳ</span>${pct(F.rev_g, 0)}</div>
         <div><span>ROE (4 quý)</span>${F.roe != null ? num(F.roe, 0) + '%' : '–'}</div><div><span>Nợ / vốn chủ</span>${F.de != null ? num(F.de, 1) : '–'}</div></div>
+      ${r.dv && r.dv.y ? `<p style="margin:8px 0 0">Cổ tức 12 tháng: <b class="up">${num(r.dv.y, 1)}%</b>. <a class="am" href="cotuc.html?m=us#${encodeURIComponent(s)}">Xem lịch sử cổ tức →</a></p>` : ''}
       <p class="note" style="margin:6px 0 0">${F.q ? `Báo cáo quý gần nhất kết thúc ${dmy(F.q)} (SEC).` : ''} Vùng tích lũy tuần trên đầu: ${r.sz == null ? '–' : num(r.sz, 0) + '%'} · cản cứng 90 phiên: ${r.oh == null ? '–' : num(r.oh, 0) + '%'}.</p>
       <div id="ch"></div><p class="note">Nến ngày. Xanh: MA50 (đường thoát lệnh). Tím: MA200. Mũi tên: lệnh giấy theo quy tắc.</p></div>`;
     fetch('data/us/ohlc/' + s + '.json?' + Date.now()).then(x => x.json()).then(B => {
