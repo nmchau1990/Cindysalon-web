@@ -47,7 +47,7 @@
 "stop": 45.6462,
 "target": 60.8077,
 "logged": "2026-12-14 14:14",
-"now": 6.11
+"now": 2.56
 },
 {
 "symbol": "AAS",
@@ -62,7 +62,7 @@
 "stop": 8.44896,
 "target": 15.2021,
 "logged": "2026-12-14 14:14",
-"now": -3.74
+"now": -2.8
 },
 {
 "symbol": "CMG",
@@ -115,7 +115,7 @@
 "stop": 41.1672,
 "target": 45.6155,
 "logged": "2026-12-14 14:14",
-"now": -1.76
+"now": -1.41
 },
 {
 "symbol": "KSV",
@@ -168,7 +168,7 @@
 "stop": 14.9052,
 "target": 20.8896,
 "logged": "2026-12-14 14:14",
-"now": 5.33
+"now": 12.43
 },
 {
 "symbol": "TCM",
@@ -201,7 +201,7 @@
 "stop": 11.4286,
 "target": 13.4429,
 "logged": "2026-12-14 14:14",
-"now": -2.48
+"now": -1.65
 },
 {
 "symbol": "THD",
@@ -606,7 +606,7 @@
 "stop": 2.82702,
 "target": 4.45596,
 "logged": "2026-12-16 10:02",
-"now": 14.24
+"now": 11.28
 },
 {
 "symbol": "TIN",
@@ -1475,7 +1475,7 @@
 "stop": 127.727,
 "target": 215.546,
 "logged": "2026-12-28 10:11",
-"now": 14.01
+"now": -5.41
 },
 {
 "symbol": "TAL",
@@ -1681,7 +1681,7 @@
 "stop": 19.182,
 "target": 30.036,
 "logged": "2026-12-29 10:02",
-"now": 0.0
+"now": 0.88
 },
 {
 "symbol": "BAB",
@@ -1695,7 +1695,7 @@
 "stop": 11.9555,
 "target": 18.9889,
 "logged": "2026-12-29 10:02",
-"now": 0.0
+"now": -6.99
 },
 {
 "symbol": "QSP",
@@ -1758,7 +1758,10 @@
 ],
 "stop": 5.44626,
 "target": 2.60748,
-"logged": "2026-12-29 10:02"
+"logged": "2026-12-29 10:02",
+"result": 0.0,
+"ok": false,
+"closed": true
 },
 {
 "symbol": "VIM",
@@ -1771,5 +1774,135 @@
 "stop": 8.83462,
 "target": 5.43076,
 "logged": "2026-12-29 10:02"
+},
+{
+"symbol": "DAH",
+"date": "2026-12-30",
+"price": 3.75,
+"action": "MUA",
+"patterns": [
+"shooting_star",
+"rsi_bear_div",
+"gap_up"
+],
+"stop": 3.00955,
+"target": 5.2309,
+"logged": "2026-12-30 10:01",
+"now": 0.0
+},
+{
+"symbol": "NTP",
+"date": "2026-12-30",
+"price": 50.0,
+"action": "MUA",
+"patterns": [
+"gap_up"
+],
+"stop": 46.6982,
+"target": 56.6037,
+"logged": "2026-12-30 10:01",
+"now": 0.0
+},
+{
+"symbol": "VBB",
+"date": "2026-12-30",
+"price": 12.6,
+"action": "MUA",
+"patterns": [
+"double_bottom",
+"rect_up",
+"triple_bottom",
+"gap_up"
+],
+"stop": 11.1295,
+"target": 15.5409,
+"logged": "2026-12-30 10:01",
+"now": 0.0
+},
+{
+"symbol": "VGR",
+"date": "2026-12-30",
+"price": 148.5,
+"action": "MUA",
+"patterns": [
+"rsi_bear_div",
+"gap_up"
+],
+"stop": 109.659,
+"target": 226.183,
+"logged": "2026-12-30 10:01",
+"now": 0.0
+},
+{
+"symbol": "VC3",
+"date": "2026-12-30",
+"price": 22.9,
+"action": "THEO DÕI BÁN",
+"patterns": [
+"tri_dn"
+],
+"stop": 23.3753,
+"target": 21.9494,
+"logged": "2026-12-30 10:01"
+},
+{
+"symbol": "HUT",
+"date": "2026-12-30",
+"price": 11.2,
+"action": "BÁN / TRÁNH MUA",
+"patterns": [
+"triple_top"
+],
+"stop": 11.8596,
+"target": 9.88088,
+"logged": "2026-12-30 10:01"
+},
+{
+"symbol": "HU4",
+"date": "2026-12-30",
+"price": 7.0,
+"action": "BÁN / TRÁNH MUA",
+"patterns": [
+"triple_top"
+],
+"stop": 7.81319,
+"target": 5.37363,
+"logged": "2026-12-30 10:01"
+},
+{
+"symbol": "TOT",
+"date": "2026-12-30",
+"price": 11.55,
+"action": "BÁN / TRÁNH MUA",
+"patterns": [
+"triple_top"
+],
+"stop": 12.6823,
+"target": 9.28541,
+"logged": "2026-12-30 10:01"
+},
+{
+"symbol": "SVD",
+"date": "2026-12-30",
+"price": 3.82,
+"action": "BÁN / TRÁNH MUA",
+"patterns": [
+"triple_top"
+],
+"stop": 4.19445,
+"target": 3.0711,
+"logged": "2026-12-30 10:01"
+},
+{
+"symbol": "PTT",
+"date": "2026-12-30",
+"price": 6.1,
+"action": "BÁN / TRÁNH MUA",
+"patterns": [
+"triple_top"
+],
+"stop": 7.72855,
+"target": 2.84291,
+"logged": "2026-12-30 10:01"
 }
 ]
