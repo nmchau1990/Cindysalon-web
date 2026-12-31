@@ -1,28 +1,144 @@
 {
- "date": "2026-12-30",
- "updated": "08:59 30.12.2026",
+ "date": "2026-12-31",
+ "updated": "09:23 31.12.2026",
  "status": "ok",
  "message": "",
  "note": "",
  "picks": [
   {
-   "id": "asvel-olympiacos-85",
-   "time": "20:00",
+   "id": "hawks-bucks-u2355",
+   "time": "21:00",
    "sport": "Bóng rổ",
-   "league": "EuroLeague",
-   "match": "ASVEL Villeurbanne – Olympiacos",
-   "selection": "Olympiacos chấp -8.5 (gồm hiệp phụ)",
+   "league": "NBA",
+   "match": "Atlanta Hawks – Milwaukee Bucks",
+   "selection": "Xỉu 235.5 điểm (gồm hiệp phụ)",
+   "market": [
+    1.49,
+    2.65
+   ],
+   "bet": {
+    "u": "https://www.ifortuna.cz/sazeni/basketbal/usa-1/nba/atlanta-hawks-milwaukee-bucks?tab=offer",
+    "cz": "Počet bodů (včetně prodloužení) → Méně než 235.5"
+   },
+   "grade": "A",
+   "reason": "15 trong 18 trận gần nhất của hai đội có dưới 236 điểm, và cả hai đều đang thiếu người ghi điểm.",
+   "out": "Hawks mất Jalen Johnson (cổ chân), Aaron Wiggins (gân gót), Mouhamed Gueye (gãy xương bàn chân), Asa Newell (ngón chân), Henri Veesaar (dây chằng gối). Bucks mất Myles Turner (dây chằng gối), Kyle Kuzma (cơ bụng), Ryan Rollins (lưng); Jaime Jaquez Jr. (cổ chân) nhiều khả năng nghỉ.",
+   "checks": {
+    "h2h": "na",
+    "form": "ok",
+    "venue": "ok",
+    "goals": "ok",
+    "squad": "ok",
+    "motive": "na"
+   },
+   "h2h": "5 lần gặp gần nhất: Hawks thắng 113-106 (15.11.26), 122-99 (14.03.26), 131-113 (04.03.26), 145-124 (30.03.25); Bucks thắng 112-110 (19.01.26). 3 trong 5 trận dưới 235.5 điểm (60%). Chưa rõ các trận này Hawks có Johnson hay không, nên ghi là thiếu dữ liệu.",
+   "form": "Hawks chỉ tính 8 trận không có Jalen Johnson (anh đau từ 12.12), tổng điểm: 230, 237, 190, 230, 231, 218, 228, 223 (7 trận dưới 235.5). Bucks 10 trận gần nhất: 249, 239, 223, 233, 232, 217, 221, 200, 205, 220 (8 trận). Gộp lại 15/18 (83%). Đúng sân: Hawks sân nhà 5/5, Bucks sân khách 5/6, gộp 10/11.",
+   "goals": "Hawks 8 trận không có Johnson ghi 110,1, thủng 113,2 điểm. Bucks 10 trận gần nhất ghi 104,6, thủng 119,3 điểm. Ước tính khoảng 223,6 điểm, thấp hơn mức 235.5.",
+   "squad": "Tin 30-31.12. Người vắng phần lớn là tay ghi điểm nên nghiêng về ít điểm. Bucks thiếu trung phong Turner từ cuối tháng 11, cả 10 trận trên đều không có anh. Không thấy tin treo giò.",
+   "risk": "Bucks thua cả 10 trận gần nhất, thủng gần 120 điểm mỗi trận. Nếu Hawks ghi quá dễ thì tổng điểm vẫn có thể vượt mức.",
+   "sources": [
+    {
+     "n": "Basketball-Reference (kết quả tháng 12)",
+     "u": "https://www.basketball-reference.com/leagues/NBA_2027_games-december.html"
+    },
+    {
+     "n": "Yahoo Sports (chấn thương)",
+     "u": "https://sports.yahoo.com/nba/articles/hawks-vs-bucks-jalen-johnson-050448790.html"
+    },
+    {
+     "n": "BangTheBook",
+     "u": "https://bangthebook.com/milwaukee-bucks-vs-atlanta-hawks-prediction-2026-12-31/"
+    },
+    {
+     "n": "StatChasers (đối đầu)",
+     "u": "https://statchasers.com/nba/atlanta-hawks-vs-milwaukee-bucks/2026-12-31/"
+    }
+   ],
+   "feed": {
+    "src": "espn",
+    "path": "basketball/nba",
+    "id": "401910227"
+   },
+   "rule": {
+    "t": "under",
+    "line": 235.5,
+    "ot": true
+   }
+  },
+  {
+   "id": "suns-knicks-o2075",
+   "time": "03:00 (mai)",
+   "sport": "Bóng rổ",
+   "league": "NBA",
+   "match": "Phoenix Suns – New York Knicks",
+   "selection": "Tài 207.5 điểm (gồm hiệp phụ)",
    "market": [
     1.5,
     2.6
    ],
    "bet": {
-    "u": "https://www.ifortuna.cz/sazeni/basketbal/mezinarodni/euroliga-muzi/lyon-villeurbanne-olympiakos-piraeus?tab=offer",
-    "cz": "Handicap v zápasu (včetně prodloužení) → Olympiakos Piraeus (-8.5)"
+    "u": "https://www.ifortuna.cz/sazeni/basketbal/usa-1/nba/phoenix-suns-new-york-knicks?tab=offer",
+    "cz": "Počet bodů (včetně prodloužení) → Více než 207.5"
    },
    "grade": "B",
-   "reason": "Olympiacos thắng cả 5 trận gần nhất, ASVEL thua 4 trong 5. Olympiacos phải thắng cách từ 9 điểm mới trúng.",
-   "out": "Olympiacos mất Kostas Papanikolaou (ốm), Jean Montero (đầu gối), Tyler Dorsey (không đá từ vòng 5, CLB từng treo giò); Jordan Loyd mới về, chưa đi cùng. ASVEL mất Mathis Dossou-Yovo (bắp chân); Yves Pons (cổ chân) chưa chắc đá.",
+   "reason": "15 trong 20 trận gần nhất của hai đội và 4 trong 5 lần gặp nhau có từ 208 điểm. Suns thiếu Dillon Brooks nên chỉ hạng B.",
+   "out": "Suns mất Dillon Brooks (đầu gối), Koa Peat (cổ chân), Mark Williams (vai). Knicks mất Miles McBride (háng), Mohamed Diawara (bắp chân); Landry Shamet (bắp chân), Tyler Nickel (gân kheo) chưa chắc đá.",
+   "checks": {
+    "h2h": "ok",
+    "form": "ok",
+    "venue": "ok",
+    "goals": "ok",
+    "squad": "no",
+    "motive": "na"
+   },
+   "h2h": "5 lần gặp gần nhất: Suns thắng 106-99 (17.01.26), 112-107 (09.01.26); Knicks thắng 112-98 (06.04.25), 138-122 (20.11.24), 139-122 (15.12.23). 4 trong 5 trận trên 207.5 điểm (80%).",
+   "form": "Tổng điểm 10 trận gần nhất. Suns: 250, 230, 228, 232, 201, 232, 193, 226, 217, 240 (8 trận trên 207.5). Knicks: 217, 202, 220, 227, 213, 207, 241, 184, 221, 226 (7 trận). Gộp lại 15/20 (75%). Đúng sân: Suns sân nhà 4/5, Knicks sân khách 5/7, gộp 9/12 (75%).",
+   "goals": "10 trận gần nhất: Suns ghi 113,0, thủng 111,9 điểm. Knicks ghi 107,9, thủng 107,9 điểm. Ước tính khoảng 220,4 điểm, cao hơn mức 207.5.",
+   "squad": "Tin 28-30.12. Hai ngôi sao Devin Booker và Jalen Brunson không có tên trong danh sách nghỉ. Suns thiếu Brooks, một chân ghi điểm, nên không Đạt. Không thấy tin treo giò.",
+   "risk": "Cả hai đội vừa đá đêm 30.12, chân mệt dễ ném kém. Hai lần gặp gần nhất chỉ có 205 và 219 điểm.",
+   "sources": [
+    {
+     "n": "Basketball-Reference (kết quả tháng 12)",
+     "u": "https://www.basketball-reference.com/leagues/NBA_2027_games-december.html"
+    },
+    {
+     "n": "HoopsNightly",
+     "u": "https://hoopsnightly.com/games/2026-12-31-nyk-at-phx"
+    },
+    {
+     "n": "StatChasers (đối đầu)",
+     "u": "https://statchasers.com/nba/new-york-knicks-vs-phoenix-suns/2026-12-31/"
+    }
+   ],
+   "feed": {
+    "src": "espn",
+    "path": "basketball/nba",
+    "id": "401910234"
+   },
+   "rule": {
+    "t": "over",
+    "line": 207.5,
+    "ot": true
+   }
+  },
+  {
+   "id": "kings-nets-u2315",
+   "time": "00:00 (mai)",
+   "sport": "Bóng rổ",
+   "league": "NBA",
+   "match": "Sacramento Kings – Brooklyn Nets",
+   "selection": "Xỉu 231.5 điểm (gồm hiệp phụ)",
+   "market": [
+    1.5,
+    2.6
+   ],
+   "bet": {
+    "u": "https://www.ifortuna.cz/sazeni/basketbal/usa-1/nba/sacramento-kings-brooklyn-nets?tab=offer",
+    "cz": "Počet bodů (včetně prodloužení) → Méně než 231.5"
+   },
+   "grade": "B",
+   "reason": "14 trong 20 trận gần nhất của hai đội có dưới 232 điểm, vừa đủ mức 70%.",
+   "out": "Kings mất Keegan Murray (cổ chân), Leaky Black (bàn chân), Ben Simmons (gân gót); Gabe Vincent chưa chắc đá. Nets mất Nolan Traore (gân kheo).",
    "checks": {
     "h2h": "no",
     "form": "ok",
@@ -31,307 +147,354 @@
     "squad": "ok",
     "motive": "na"
    },
-   "h2h": "5 lần gặp gần nhất: Olympiacos thắng 97-81 (04.12.26), 82-74 (03.04.26, sân ASVEL), 107-84 (19.12.25), 94-92 (12.11.24); ASVEL thắng 81-70 (25.03.25, sân ASVEL). Trúng cửa -8.5 chỉ 2 trong 5 trận (40%).",
-   "form": "5 trận gần nhất, mọi giải. Olympiacos thắng 5/5: 71-64 Paris, 80-71 Partizan, 75-67 AEK, 94-71 Bayern, 82-63 Mykonos. ASVEL thắng 1/5: 85-101 Dubai, 80-74 Nanterre, 85-93 Barcelona, 77-86 Dijon, 80-87 Chalon. Trúng cửa -8.5 đúng sân: Olympiacos sân khách 1/3, ASVEL sân nhà 1/3, chưa tới 70%.",
-   "goals": "5 trận gần nhất: Olympiacos ghi 80,4, thủng 67,2 điểm. ASVEL ghi 81,4, thủng 88,2 điểm. Ước tính Olympiacos hơn khoảng 10,0 điểm, cao hơn mức chấp 8.5.",
-   "squad": "Tin 29.12. Olympiacos đi 13 người, có đủ Vezenkov, Fournier, Milutinov và Bryant Dunston. Montero và Dorsey nghỉ từ lâu, các trận gần đây đều không có họ.",
-   "risk": "Lần gần nhất tới sân ASVEL, Olympiacos chỉ thắng cách 8 điểm, và mùa trước nữa còn thua. Dẫn xa sớm thì cuối trận hay cho dự bị vào. Số liệu mới có 5 trận mỗi đội.",
+   "h2h": "3 lần gặp gần nhất ở NBA: Nets thắng 116-99 (29.03.26); Kings thắng 126-122 (22.03.26), 110-96 (28.01.25). 2 trong 3 trận dưới 231.5 điểm (67%), chưa tới 70%.",
+   "form": "Tổng điểm 10 trận gần nhất. Kings: 217, 215, 232, 215, 235, 226, 239, 228, 239, 213 (6 trận dưới 231.5). Nets: 220, 214, 242, 198, 207, 207, 184, 223, 221, 250 (8 trận). Gộp lại 14/20 (70%). Đúng sân: Kings sân nhà 3/5, Nets sân khách 2/3, gộp 5/8 (62%).",
+   "goals": "10 trận gần nhất: Kings ghi 106,9, thủng 119,0 điểm. Nets ghi 107,2, thủng 109,4 điểm. Ước tính khoảng 221,2 điểm, thấp hơn mức 231.5.",
+   "squad": "Tin 30-31.12. Tay ghi điểm chính của hai đội (Darius Acuff Jr., Julius Randle) không có tên trong danh sách vắng. Kings vừa sa thải HLV trưởng. Không thấy tin treo giò.",
+   "risk": "Kings vừa đổi HLV nên lối chơi khó đoán. Kings phòng thủ rất kém, thủng 128 điểm ở trận gần nhất. Trận gần nhất của Nets có 250 điểm.",
    "sources": [
     {
+     "n": "Basketball-Reference (kết quả tháng 12)",
+     "u": "https://www.basketball-reference.com/leagues/NBA_2027_games-december.html"
+    },
+    {
+     "n": "HoopsNightly",
+     "u": "https://hoopsnightly.com/games/2026-12-31-bkn-at-sac"
+    },
+    {
      "n": "Scores24",
-     "u": "https://scores24.live/fr/basketball/m-30-12-2026-asvel-lyon-villeurbanne-olympiacos-prediction"
+     "u": "https://scores24.live/en/basketball/m-31-12-2026-sacramento-kings-brooklyn-nets-prediction"
     },
     {
-     "n": "Novasports (danh sách đi)",
-     "u": "https://www.novasports.gr/sport/mpasket/event/euroleague/article/15314462/olympiakos-anaxorei-xoris-tous-loint-kai-papanikolaou/"
-    },
-    {
-     "n": "Eurohoops (chấn thương)",
-     "u": "https://www.eurohoops.net/en/euroleague/2056835/injury-report-round-20-larkin-key-gtd-madar-doubtful/"
+     "n": "Covers (Kings đổi HLV)",
+     "u": "https://www.covers.com/nba/moneyline-predictions-picks-dec-31-2026"
     }
    ],
    "feed": {
-    "src": "el",
-    "season": "E2026",
-    "id": 196
+    "src": "espn",
+    "path": "basketball/nba",
+    "id": "401910231"
    },
    "rule": {
-    "t": "hcap",
-    "side": "away",
-    "line": -8.5,
+    "t": "under",
+    "line": 231.5,
     "ot": true
-   },
-   "live": {
-    "score": "83-109",
-    "at": "23:48",
-    "state": "end",
-    "result": "win"
    }
   },
   {
-   "id": "dundeeutd-celtic",
-   "time": "20:45",
-   "sport": "Bóng đá",
-   "league": "Ngoại hạng Scotland",
-   "match": "Dundee United – Celtic",
-   "selection": "Celtic thắng (90 phút)",
+   "id": "thunder-heat-p35",
+   "time": "02:00 (mai)",
+   "sport": "Bóng rổ",
+   "league": "NBA",
+   "match": "Oklahoma City Thunder – Miami Heat",
+   "selection": "Thunder được chấp +3.5 (gồm hiệp phụ)",
    "market": [
     1.51,
-    5.0,
-    4.6
+    2.55
    ],
    "bet": {
-    "u": "https://www.ifortuna.cz/sazeni/fotbal/skotsko/1-skotsko/dundee-utd-celtic?tab=offer",
-    "cz": "Výsledek zápasu → Celtic"
+    "u": "https://www.ifortuna.cz/sazeni/basketbal/usa-1/nba/oklahoma-city-thunder-miami-heat?tab=offer",
+    "cz": "Handicap v zápasu (včetně prodloužení) → Oklahoma City Thunder (+3.5)"
    },
    "grade": "B",
-   "reason": "Celtic thắng 8 trong 10 trận gần nhất và 7 trong 9 trận sân khách ở giải. Nhưng 3 lần gặp gần nhất Celtic chỉ thắng 1.",
-   "out": "Celtic mất Alistair Johnston, Callum Osmand (cùng gân kheo), Mika Baur, Sebastian Tounekti (cùng cổ chân); Callum McGregor (đầu gối), Kasper Høgh (va chạm), Benjamin Nygren chưa chắc đá. Dundee United mất Lyall Cameron (gân kheo), Neil Farrugia (háng), Zidane Iqbal nhiều khả năng nghỉ.",
+   "reason": "Thunder thắng 8 trong 10 trận gần nhất, Heat đang thua 4 trận liền. Thunder thua cách tối đa 3 điểm vẫn trúng.",
+   "out": "Thunder mất Chet Holmgren (đầu gối), Jalen Williams (chân), Cason Wallace (vai), Ajay Mitchell (dây chằng gối), Thomas Sorber (đầu gối), Jaylin Williams (ốm). Heat không có ai trong danh sách chấn thương.",
+   "checks": {
+    "h2h": "ok",
+    "form": "ok",
+    "venue": "ok",
+    "goals": "ok",
+    "squad": "no",
+    "motive": "na"
+   },
+   "h2h": "4 lần gặp gần nhất: Heat thắng 123-113 (22.11.26, Shai Gilgeous-Alexander và Giannis đều nghỉ), 122-120 (17.01.26); Thunder thắng 124-112 (11.01.26), 115-101 (12.02.25). Trúng cửa +3.5 là 3 trong 4 trận (75%).",
+   "form": "Thunder 10 trận gần nhất thắng 8, đang thắng 4 trận liền: 108-98 Pelicans, 114-107 Timberwolves, 119-102 Rockets, 116-104 Bucks. Heat thắng 5/10, đang thua 4 trận liền: 110-143 Bulls, 85-131 Celtics, 123-129 Hornets, 99-115 Mavericks. Trúng cửa +3.5 đúng sân: Thunder sân nhà 3/4, đối thủ của Heat khi Heat đi khách 3/4, gộp 6/8 (75%).",
+   "goals": "10 trận gần nhất: Thunder ghi 115,5, thủng 108,5 điểm. Heat ghi 111,6, thủng 118,4 điểm. Ước tính Thunder hơn khoảng 6,9 điểm, trong khi còn được chấp thêm 3.5.",
+   "squad": "Tin 30-31.12. Thunder thiếu 6 người, trong đó có Holmgren, nên không Đạt. Gilgeous-Alexander (31 điểm mỗi trận) không có tên trong danh sách nghỉ. Không thấy tin treo giò.",
+   "risk": "Thunder dựa gần hết vào Gilgeous-Alexander, nếu sát giờ anh nghỉ thì nên bỏ kèo. Heat đủ người, có Giannis Antetokounmpo.",
+   "sources": [
+    {
+     "n": "Basketball-Reference (kết quả tháng 12)",
+     "u": "https://www.basketball-reference.com/leagues/NBA_2027_games-december.html"
+    },
+    {
+     "n": "HoopsNightly",
+     "u": "https://hoopsnightly.com/games/2026-12-31-mia-at-okc"
+    },
+    {
+     "n": "Sports Mole",
+     "u": "https://www.sportsmole.co.uk/basketball/miami-heat/preview/miami-heat-vs-oklahoma-city-thunder-player-props-injury-report-and-prediction--nba_612084.html"
+    },
+    {
+     "n": "Dallas Sports Journal",
+     "u": "https://dallassportsjournal.com/thunder-injury-report-shai-gilgeous-alexander-heat/"
+    }
+   ],
+   "feed": {
+    "src": "espn",
+    "path": "basketball/nba",
+    "id": "401910233"
+   },
+   "rule": {
+    "t": "hcap",
+    "side": "home",
+    "line": 3.5,
+    "ot": true
+   }
+  },
+  {
+   "id": "bluejackets-capitals-o55",
+   "time": "20:07",
+   "sport": "Khúc côn cầu",
+   "league": "NHL",
+   "match": "Columbus Blue Jackets – Washington Capitals",
+   "selection": "Tài 5.5 bàn (chỉ tính 60 phút)",
+   "market": [
+    1.53,
+    2.5
+   ],
+   "bet": {
+    "u": "https://www.ifortuna.cz/sazeni/hokej/usa-3/nhl/columbus-blue-jackets-washington-capitals?tab=offer",
+    "cz": "Počet gólů v zápasu → Více než 5.5"
+   },
+   "grade": "B",
+   "reason": "9 trong 10 trận gần nhất của Columbus có từ 6 bàn trong 60 phút, và 5 ngày trước hai đội đá 6-4. Đối đầu cũ thì chỉ 5 trong 10 trận trúng.",
+   "out": "Columbus mất Dmitri Voronkov (thân dưới), Mathieu Olivier (thân trên). Washington mất Boone Jenner (ngón tay); Jordan Kyrou (thân trên) chưa chắc đá.",
    "checks": {
     "h2h": "no",
     "form": "ok",
     "venue": "ok",
     "goals": "ok",
     "squad": "no",
-    "motive": "ok"
+    "motive": "na"
    },
-   "h2h": "3 lần gặp gần nhất: hòa 2-2 (28.10.26, sân Celtic), Celtic thắng 4-0 (cúp Liên đoàn, 08.2026), Dundee United thắng 2-0 (03.2026, sân Dundee United). Celtic thắng 1 trong 3 trận (33%).",
-   "form": "Celtic 10 trận gần nhất, mọi giải: thắng 8, hòa 1, thua 1 (thắng Beşiktaş 3-2, Kilmarnock 1-0, St Mirren 4-1, Torreense 2-1, thua Hearts 1-3, thắng Dundee 3-1, St Johnstone 5-1, Omonia 3-2, Aberdeen 3-0, hòa Motherwell 1-1). Dundee United thắng 3 trong 6 trận giải gần nhất. Ở giải: Celtic sân khách thắng 7/9, Dundee United sân nhà thắng 3, hòa 3, thua 3.",
-   "goals": "Celtic 10 trận gần nhất ghi 2,6, thủng 1,2 bàn. Dundee United 6 trận gần nhất ghi 1,0, thủng 2,2 bàn.",
-   "squad": "Tin 29-30.12. Celtic vắng 4 người và 3 trụ cột còn nghi ngờ nên không Đạt. Chân sút chính Camilo Durán (9 bàn ở giải) không có tên trong danh sách vắng.",
-   "risk": "Nếu cả McGregor, Høgh và Nygren cùng nghỉ thì Celtic yếu đi rõ. Dundee United vừa thắng 2 trận liền, đều 1-0. Hòa là trượt.",
+   "h2h": "10 lần gặp gần nhất: Washington thắng 6-4 (26.12.26), 2-1, 2-0, 5-1, 5-1, 2-1 sau hiệp phụ, 7-2, 3-2 sau hiệp phụ; Columbus thắng 4-1 và 7-0 (cùng tháng 4.2025). Có từ 6 bàn trong 60 phút: 5/10 (50%).",
+   "form": "Số bàn trong 60 phút, 10 trận gần nhất. Columbus: 7, 6, 10, 6, 6, 10, 6, 10, 3, 7 (9 trận từ 6 bàn). Washington: 6, 6, 10, 3, 7, 5, 4, 2, 9, 6 (6 trận). Gộp lại 15/20 (75%). Đúng sân: Columbus sân nhà 6/6, Washington sân khách 3/5, gộp 9/11 (82%).",
+   "goals": "Tính trong 60 phút, 10 trận gần nhất: Columbus ghi 3,0, thủng 4,1 bàn. Washington ghi 3,5, thủng 2,3 bàn. Ước tính khoảng 6,5 bàn, cao hơn mức 5.5.",
+   "squad": "Tin 30-31.12. Columbus thiếu tiền đạo Voronkov nên không Đạt. Charlie Lindgren nhiều khả năng bắt chính cho Washington thay Logan Thompson vừa bắt hôm qua. Không thấy tin treo giò.",
+   "risk": "Nhiều trận của Columbus chỉ vừa đúng 6 bàn, lệch 1 bàn là trượt. Bàn trong hiệp phụ không được tính.",
    "sources": [
     {
-     "n": "Born Celtic (kết quả)",
-     "u": "https://bornceltic.com/celtic-results/"
+     "n": "Covers (Columbus)",
+     "u": "https://www.covers.com/sport/hockey/nhl/matchup/382902"
     },
     {
-     "n": "Sports Mole",
-     "u": "https://www.sportsmole.co.uk/football/dundee-united/preview/dundee-utd-vs-celtic-prediction-team-news-lineups_611959.html"
+     "n": "Covers (Washington)",
+     "u": "https://www.covers.com/sport/hockey/nhl/matchup/382861"
     },
     {
-     "n": "Dailysports (đối đầu)",
-     "u": "https://dailysports.net/predictions/can-celtic-bounce-back-after-a-1-1-draw-with-motherwell-scottish-premiership-prediction-dundee-united-vs-celtic/"
+     "n": "NHL.com (lực lượng)",
+     "u": "https://www.nhl.com/news/washington-capitals-columbus-blue-jackets-game-preview-december-31-2026"
     },
     {
-     "n": "Dave.sport (lực lượng)",
-     "u": "https://dave.sport/news/dundee-utd-v-celtic-news/"
+     "n": "BangTheBook",
+     "u": "https://bangthebook.com/washington-capitals-vs-columbus-blue-jackets-prediction-2026-12-31/"
     },
     {
-     "n": "Dave.sport (tin 30.12)",
-     "u": "https://dave.sport/daily-talking-points/celtic-talking-points-30-december-2026/"
+     "n": "Elite Prospects (đối đầu)",
+     "u": "https://www.eliteprospects.com/games/h2h/columbus-blue-jackets-vs-washington-capitals-58-78"
     }
    ],
    "feed": {
     "src": "espn",
-    "path": "soccer/all",
-    "id": "401878295"
+    "path": "hockey/nhl",
+    "id": "401893038"
    },
    "rule": {
-    "t": "win",
-    "side": "away"
-   },
-   "live": {
-    "score": "1-2",
-    "at": "23:48",
-    "state": "end",
-    "result": "win"
+    "t": "over",
+    "line": 5.5
    }
   },
   {
-   "id": "litvinov-liberec",
-   "time": "17:30",
+   "id": "goldenknights-blues-o55",
+   "time": "21:07",
    "sport": "Khúc côn cầu",
-   "league": "Extraliga Séc",
-   "match": "Litvínov – Liberec",
-   "selection": "Liberec thắng (gồm hiệp phụ và luân lưu)",
+   "league": "NHL",
+   "match": "Vegas Golden Knights – St. Louis Blues",
+   "selection": "Tài 5.5 bàn (chỉ tính 60 phút)",
    "market": [
     1.59,
-    2.33
+    2.38
    ],
    "bet": {
-    "u": "https://www.ifortuna.cz/sazeni/hokej/cesko-3/1-cesko-1/litvinov-liberec?tab=offer",
-    "cz": "Vítěz zápasu do rozhodnutí → Liberec"
+    "u": "https://www.ifortuna.cz/sazeni/hokej/usa-3/nhl/vegas-golden-knights-st-louis-blues?tab=offer",
+    "cz": "Počet gólů v zápasu → Více než 5.5"
    },
    "grade": "B",
-   "reason": "Liberec thắng 6 trong 7 trận gần nhất, Litvínov thua 4 trong 5 trận. Nhưng đối đầu lại nghiêng về Litvínov.",
-   "out": "",
-   "checks": {
-    "h2h": "no",
-    "form": "ok",
-    "venue": "no",
-    "goals": "ok",
-    "squad": "na",
-    "motive": "na"
-   },
-   "h2h": "5 lần gặp gần nhất: Liberec thắng 5-1 (15.11.26), 4-1 (18.01.26); Litvínov thắng 5-4 sau luân lưu (29.09.26), 3-2 (07.12.25), 4-3 (24.10.25). Liberec thắng 2 trong 5 trận (40%).",
-   "form": "Liberec thắng 6/7 trận gần nhất, đang thắng 4 trận liền: Vítkovice 4-1, Kladno 3-1, Hradec Králové 3-1, Třinec 4-2; trước đó thua Plzeň 1-4. Litvínov thắng 1/5: thua Kometa 2-3, thắng Pardubice 4-3, thua Vítkovice 1-2, Sparta 0-7, České Budějovice 2-5. Đúng sân trong các trận tìm được: Liberec sân khách thắng 2/3, Litvínov sân nhà thua 1/2, gộp 3/5 (60%).",
-   "goals": "5 trận gần nhất: Liberec ghi 3,0, thủng 1,8 bàn. Litvínov ghi 1,8, thủng 4,0 bàn.",
-   "squad": "Không tìm được tin chấn thương mới của hai đội. Liberec: Hanousek bị phạt đuổi khỏi trận gặp Třinec ngày 28.12, chưa thấy tin treo giò.",
-   "risk": "Litvínov thắng 3 trong 5 lần gặp gần nhất, và thắng cả Pardubice đầu bảng ngày 20.12. Chưa rõ thủ môn nào bắt chính.",
-   "sources": [
-    {
-     "n": "Scores24",
-     "u": "https://scores24.live/en/ice-hockey/m-30-12-2026-litvinov-bili-tygri-liberec-prediction"
-    },
-    {
-     "n": "ČTK (Liberec thắng 4 trận liền)",
-     "u": "https://www.ceskenoviny.cz/zpravy/liberec-porazil-trinec-a-vyhral-poctvrte-za-sebou/2920424"
-    },
-    {
-     "n": "iSport",
-     "u": "https://isport.blesk.cz/hokej/zakladni-cast-2026-2027/litvinov-liberec/online-prenos?match=383933"
-    },
-    {
-     "n": "Betarena",
-     "u": "https://www.betarena.cz/rubriky/hokej/extraliga/hokejova-extraliga-dnes-v-tv-32-kolo-kurzy-vysledky-2026-12-30_13726.html"
-    }
-   ],
-   "live": {
-    "score": "1-2",
-    "at": "23:48",
-    "state": "end",
-    "result": "win"
-   }
-  },
-  {
-   "id": "stjohnstone-hearts",
-   "time": "20:45",
-   "sport": "Bóng đá",
-   "league": "Ngoại hạng Scotland",
-   "match": "St Johnstone – Hearts",
-   "selection": "Hearts thắng (90 phút)",
-   "market": [
-    1.57,
-    4.8,
-    4.3
-   ],
-   "bet": {
-    "u": "https://www.ifortuna.cz/sazeni/fotbal/skotsko/1-skotsko/st-johnstone-hearts?tab=offer",
-    "cz": "Výsledek zápasu → Hearts"
-   },
-   "grade": "B",
-   "reason": "Hearts thắng 8 trong 10 trận gần nhất, St Johnstone 4 trận liền không thắng. Hearts đá sân khách ở giải thì không đều.",
-   "out": "Hearts mất Craig Halkett (gân gót), Calvin Miller (mổ đầu gối), Harry Milne (dây chằng). St Johnstone mất Morgan Boyes, Unax Álvarez (cùng bắp chân), Zach Mitchell (đầu gối); Sam Stanton chưa chắc đá.",
+   "reason": "14 trong 20 trận gần nhất của hai đội và 5 trong 6 lần gặp nhau có từ 6 bàn trong 60 phút.",
+   "out": "St. Louis mất Dillon Dube (cổ), Torey Krug (cổ chân). Vegas mất Brett Howden (tay); Rasmus Andersson (thân dưới), Victor Olofsson chưa chắc đá.",
    "checks": {
     "h2h": "ok",
     "form": "ok",
     "venue": "no",
     "goals": "ok",
-    "squad": "no",
+    "squad": "ok",
     "motive": "na"
    },
-   "h2h": "Theo Scores24, Hearts thắng cả 5 lần gặp gần nhất, đều với tỷ số 2-1: 29.08.26, 14.05.25, 23.02.25, 21.12.24, 02.11.24. Trúng cửa này 5/5.",
-   "form": "Hearts 10 trận gần nhất, mọi giải: thắng 8, thua 2 (thắng Dundee 8-0, thua Monaco 2-3, thắng Celtic 3-1, Aberdeen 4-1, St Mirren 5-0, Borac 1-0, Motherwell 3-0, Pafos 2-0, thua Rangers 1-4, thắng Hibernian 1-0). St Johnstone thắng 1/5: 7-2 Dundee United, 1-4 St Mirren, 1-5 Celtic, 2-2 Hibernian, 2-3 Aberdeen. Ở giải, Hearts sân khách chỉ thắng 4/9 (44%).",
-   "goals": "Hearts 10 trận gần nhất ghi 3,0, thủng 0,9 bàn. St Johnstone 5 trận gần nhất ghi 2,6, thủng 3,2 bàn.",
-   "squad": "Tin 29.12. Hearts thiếu 3 người, trong đó có trung vệ Halkett, nên không Đạt. Không thấy tin treo giò của hai đội.",
-   "risk": "Hearts đã thua 4 trong 9 trận sân khách ở giải. St Johnstone ghi bàn khá đều. Hòa là trượt.",
+   "h2h": "6 lần gặp gần nhất: St. Louis thắng 6-2 (22.10.26), 4-3 (02.01.26), 5-4 sau luân lưu (20.01.25); Vegas thắng 4-2 (10.01.26), 4-1 (15.11.25), 4-2 (23.01.25). Có từ 6 bàn trong 60 phút: 5/6 (83%).",
+   "form": "Số bàn trong 60 phút, 10 trận gần nhất. Vegas: 7, 6, 6, 4, 5, 4, 6, 6, 7, 8 (7 trận từ 6 bàn). St. Louis: 8, 6, 2, 12, 7, 8, 2, 9, 12, 4 (7 trận). Gộp lại 14/20 (70%). Đúng sân: Vegas sân nhà 1/3, St. Louis sân khách 5/7, gộp 6/10 (60%).",
+   "goals": "Tính trong 60 phút, 10 trận gần nhất: Vegas ghi 3,1, thủng 2,8 bàn. St. Louis ghi 3,1, thủng 3,9 bàn. Ước tính khoảng 6,5 bàn, cao hơn mức 5.5.",
+   "squad": "Tin 30.12. Không thấy chân ghi bàn chính nào vắng; Jimmy Snuggerud (21 bàn, nhiều nhất St. Louis) không có tên trong danh sách nghỉ. NHL.com ghi Carter Hart có thể bắt cho Vegas. Không thấy tin treo giò.",
+   "risk": "3 trận sân nhà gần nhất của Vegas chỉ 1 trận có từ 6 bàn. Bàn trong hiệp phụ không được tính.",
    "sources": [
     {
-     "n": "ESPN (kết quả Hearts)",
-     "u": "https://www.espn.com/soccer/team/results/_/id/262/heart-of-midlothian"
+     "n": "Covers",
+     "u": "https://www.covers.com/sport/hockey/nhl/matchup/382922"
     },
     {
-     "n": "Squawka",
-     "u": "https://www.squawka.com/en/news/previews/st-johnstone-vs-hearts-predictions-betting-tips-30-12-26/"
+     "n": "BangTheBook",
+     "u": "https://bangthebook.com/st-louis-blues-vs-vegas-golden-knights-prediction-2026-12-31/"
     },
     {
-     "n": "Scores24 (đối đầu)",
-     "u": "https://scores24.live/en/soccer/m-30-12-2026-st-johnstone-heart-of-midlothian-prediction"
-    },
-    {
-     "n": "Dave.sport (lực lượng)",
-     "u": "https://dave.sport/news/st-johnstone-v-hearts-news/"
+     "n": "NHL.com (thủ môn)",
+     "u": "https://www.nhl.com/news/montreal-canadiens-tampa-bay-lightning-game-preview-december-31-2026"
     }
    ],
    "feed": {
     "src": "espn",
-    "path": "soccer/all",
-    "id": "401878291"
+    "path": "hockey/nhl",
+    "id": "401893039"
    },
    "rule": {
-    "t": "win",
-    "side": "away"
-   },
-   "live": {
-    "score": "0-0",
-    "at": "23:48",
-    "state": "end",
-    "result": "loss"
+    "t": "over",
+    "line": 5.5
    }
   }
  ],
  "mid": [
   {
-   "id": "stjohnstone-hearts-o25",
-   "time": "20:45",
-   "sport": "Bóng đá",
-   "league": "Ngoại hạng Scotland",
-   "match": "St Johnstone – Hearts",
-   "selection": "Hearts thắng và trận có từ 3 bàn (90 phút)",
+   "id": "hawks-bucks-u2315",
+   "time": "21:00",
+   "sport": "Bóng rổ",
+   "league": "NBA",
+   "match": "Atlanta Hawks – Milwaukee Bucks",
+   "selection": "Xỉu 231.5 điểm (gồm hiệp phụ)",
    "market": [
-    1.91,
-    11.0,
-    5.4,
-    4.4,
-    6.0,
-    9.6
+    1.71,
+    2.16
    ],
    "bet": {
-    "u": "https://www.ifortuna.cz/sazeni/fotbal/skotsko/1-skotsko/st-johnstone-hearts?tab=offer",
-    "cz": "Výsledek zápasu/počet gólů v zápasu → Hearts/+ 2.5"
+    "u": "https://www.ifortuna.cz/sazeni/basketbal/usa-1/nba/atlanta-hawks-milwaukee-bucks?tab=offer",
+    "cz": "Počet bodů (včetně prodloužení) → Méně než 231.5"
    },
    "grade": "M",
-   "reason": "Cả 5 lần gặp gần nhất Hearts đều thắng 2-1, tức trúng cửa này. Xác suất chỉ khoảng 40% nên dễ trượt hơn hẳn kèo chính.",
-   "out": "Hearts mất Craig Halkett (gân gót), Calvin Miller (mổ đầu gối), Harry Milne (dây chằng). St Johnstone mất Morgan Boyes, Unax Álvarez (cùng bắp chân), Zach Mitchell (đầu gối); Sam Stanton chưa chắc đá.",
+   "reason": "13 trong 18 trận gần nhất của hai đội có dưới 232 điểm. Mức thấp hơn kèo chính nên dễ trượt hơn.",
+   "out": "Hawks mất Jalen Johnson (cổ chân), Aaron Wiggins (gân gót), Mouhamed Gueye (gãy xương bàn chân), Asa Newell (ngón chân), Henri Veesaar (dây chằng gối). Bucks mất Myles Turner (dây chằng gối), Kyle Kuzma (cơ bụng), Ryan Rollins (lưng); Jaime Jaquez Jr. (cổ chân) nhiều khả năng nghỉ.",
    "checks": {
-    "h2h": "ok",
+    "h2h": "na",
     "form": "ok",
-    "venue": "no",
+    "venue": "ok",
+    "goals": "ok",
+    "squad": "ok",
+    "motive": "na"
+   },
+   "h2h": "5 lần gặp gần nhất: Hawks thắng 113-106 (15.11.26), 122-99 (14.03.26), 131-113 (04.03.26), 145-124 (30.03.25); Bucks thắng 112-110 (19.01.26). 3 trong 5 trận dưới 231.5 điểm (60%). Chưa rõ các trận này Hawks có Johnson hay không, nên ghi là thiếu dữ liệu.",
+   "form": "Hawks chỉ tính 8 trận không có Jalen Johnson (anh đau từ 12.12), tổng điểm: 230, 237, 190, 230, 231, 218, 228, 223 (7 trận dưới 231.5). Bucks 10 trận gần nhất: 249, 239, 223, 233, 232, 217, 221, 200, 205, 220 (6 trận). Gộp lại 13/18 (72%). Đúng sân: Hawks sân nhà 5/5, Bucks sân khách 4/6, gộp 9/11.",
+   "goals": "Hawks 8 trận không có Johnson ghi 110,1, thủng 113,2 điểm. Bucks 10 trận gần nhất ghi 104,6, thủng 119,3 điểm. Ước tính khoảng 223,6 điểm, thấp hơn mức 231.5.",
+   "squad": "Tin 30-31.12. Người vắng phần lớn là tay ghi điểm nên nghiêng về ít điểm. Bucks thiếu trung phong Turner từ cuối tháng 11, cả 10 trận trên đều không có anh. Không thấy tin treo giò.",
+   "risk": "4 trong 8 trận trên của Hawks có 230, 231 hoặc 237 điểm, tức sát hoặc vượt mức này. Cùng trận với kèo chính: tổng điểm cao thì trượt cả hai.",
+   "sources": [
+    {
+     "n": "Basketball-Reference (kết quả tháng 12)",
+     "u": "https://www.basketball-reference.com/leagues/NBA_2027_games-december.html"
+    },
+    {
+     "n": "Yahoo Sports (chấn thương)",
+     "u": "https://sports.yahoo.com/nba/articles/hawks-vs-bucks-jalen-johnson-050448790.html"
+    },
+    {
+     "n": "BangTheBook",
+     "u": "https://bangthebook.com/milwaukee-bucks-vs-atlanta-hawks-prediction-2026-12-31/"
+    },
+    {
+     "n": "StatChasers (đối đầu)",
+     "u": "https://statchasers.com/nba/atlanta-hawks-vs-milwaukee-bucks/2026-12-31/"
+    }
+   ],
+   "feed": {
+    "src": "espn",
+    "path": "basketball/nba",
+    "id": "401910227"
+   },
+   "rule": {
+    "t": "under",
+    "line": 231.5,
+    "ot": true
+   }
+  },
+  {
+   "id": "suns-knicks-o2115",
+   "time": "03:00 (mai)",
+   "sport": "Bóng rổ",
+   "league": "NBA",
+   "match": "Phoenix Suns – New York Knicks",
+   "selection": "Tài 211.5 điểm (gồm hiệp phụ)",
+   "market": [
+    1.74,
+    2.1
+   ],
+   "bet": {
+    "u": "https://www.ifortuna.cz/sazeni/basketbal/usa-1/nba/phoenix-suns-new-york-knicks?tab=offer",
+    "cz": "Počet bodů (včetně prodloužení) → Více než 211.5"
+   },
+   "grade": "M",
+   "reason": "15 trong 20 trận gần nhất của hai đội có từ 212 điểm. Xác suất chỉ khoảng 55%.",
+   "out": "Suns mất Dillon Brooks (đầu gối), Koa Peat (cổ chân), Mark Williams (vai). Knicks mất Miles McBride (háng), Mohamed Diawara (bắp chân); Landry Shamet (bắp chân), Tyler Nickel (gân kheo) chưa chắc đá.",
+   "checks": {
+    "h2h": "no",
+    "form": "ok",
+    "venue": "ok",
     "goals": "ok",
     "squad": "no",
     "motive": "na"
    },
-   "h2h": "Theo Scores24, Hearts thắng cả 5 lần gặp gần nhất, đều với tỷ số 2-1: 29.08.26, 14.05.25, 23.02.25, 21.12.24, 02.11.24. Trúng cửa này 5/5.",
-   "form": "Hearts 10 trận gần nhất, mọi giải: thắng 8, thua 2 (thắng Dundee 8-0, thua Monaco 2-3, thắng Celtic 3-1, Aberdeen 4-1, St Mirren 5-0, Borac 1-0, Motherwell 3-0, Pafos 2-0, thua Rangers 1-4, thắng Hibernian 1-0). St Johnstone thắng 1/5: 7-2 Dundee United, 1-4 St Mirren, 1-5 Celtic, 2-2 Hibernian, 2-3 Aberdeen. Trận có từ 3 bàn: Hearts 7/10, St Johnstone 5/5. Ở giải, Hearts sân khách chỉ thắng 4/9 (44%).",
-   "goals": "Hearts 10 trận gần nhất ghi 3,0, thủng 0,9 bàn. St Johnstone 5 trận gần nhất ghi 2,6, thủng 3,2 bàn.",
-   "squad": "Tin 29.12. Hearts thiếu 3 người, trong đó có trung vệ Halkett, nên không Đạt. Không thấy tin treo giò của hai đội.",
-   "risk": "Nhà cái giữ lại khoảng 30% ở loại kèo này, cao hơn kèo thường nhiều. Trong 10 trận gần nhất Hearts chỉ 5 lần vừa thắng vừa có từ 3 bàn. Thắng 1-0 hoặc 2-0 vẫn trượt.",
+   "h2h": "5 lần gặp gần nhất: Suns thắng 106-99 (17.01.26), 112-107 (09.01.26); Knicks thắng 112-98 (06.04.25), 138-122 (20.11.24), 139-122 (15.12.23). 3 trong 5 trận trên 211.5 điểm (60%): nghiêng về cửa này nhưng chưa tới 70%.",
+   "form": "Tổng điểm 10 trận gần nhất. Suns: 250, 230, 228, 232, 201, 232, 193, 226, 217, 240 (8 trận trên 211.5). Knicks: 217, 202, 220, 227, 213, 207, 241, 184, 221, 226 (7 trận). Gộp lại 15/20 (75%). Đúng sân: Suns sân nhà 4/5, Knicks sân khách 5/7, gộp 9/12 (75%).",
+   "goals": "10 trận gần nhất: Suns ghi 113,0, thủng 111,9 điểm. Knicks ghi 107,9, thủng 107,9 điểm. Ước tính khoảng 220,4 điểm, cao hơn mức 211.5.",
+   "squad": "Tin 28-30.12. Hai ngôi sao Devin Booker và Jalen Brunson không có tên trong danh sách nghỉ. Suns thiếu Brooks, một chân ghi điểm, nên không Đạt. Không thấy tin treo giò.",
+   "risk": "Cả hai đội vừa đá đêm 30.12, chân mệt dễ ném kém. Cùng trận với kèo chính: ít điểm quá thì trượt cả hai.",
    "sources": [
     {
-     "n": "ESPN (kết quả Hearts)",
-     "u": "https://www.espn.com/soccer/team/results/_/id/262/heart-of-midlothian"
+     "n": "Basketball-Reference (kết quả tháng 12)",
+     "u": "https://www.basketball-reference.com/leagues/NBA_2027_games-december.html"
     },
     {
-     "n": "Squawka",
-     "u": "https://www.squawka.com/en/news/previews/st-johnstone-vs-hearts-predictions-betting-tips-30-12-26/"
+     "n": "HoopsNightly",
+     "u": "https://hoopsnightly.com/games/2026-12-31-nyk-at-phx"
     },
     {
-     "n": "Scores24 (đối đầu)",
-     "u": "https://scores24.live/en/soccer/m-30-12-2026-st-johnstone-heart-of-midlothian-prediction"
-    },
-    {
-     "n": "Dave.sport (lực lượng)",
-     "u": "https://dave.sport/news/st-johnstone-v-hearts-news/"
+     "n": "StatChasers (đối đầu)",
+     "u": "https://statchasers.com/nba/new-york-knicks-vs-phoenix-suns/2026-12-31/"
     }
    ],
-   "live": {
-    "score": "0-0",
-    "at": "23:48",
-    "state": "end",
-    "result": "loss"
+   "feed": {
+    "src": "espn",
+    "path": "basketball/nba",
+    "id": "401910234"
+   },
+   "rule": {
+    "t": "over",
+    "line": 211.5,
+    "ot": true
    }
   }
  ],
  "tickets": [
   {
    "ids": [
-    "asvel-olympiacos-85",
-    "dundeeutd-celtic"
+    "hawks-bucks-u2355",
+    "suns-knicks-o2075"
+   ]
+  },
+  {
+   "ids": [
+    "kings-nets-u2315",
+    "thunder-heat-p35",
+    "bluejackets-capitals-o55"
    ]
   }
  ],
- "ticketNote": "Hôm nay có 4 kèo hạng B nên chỉ ghép được 1 vé không trùng kèo.",
+ "ticketNote": "",
  "history": [
   {
    "date": "2026-12-22",
@@ -2534,6 +2697,183 @@
      ],
      "odds": 3.4878,
      "result": "loss"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-30",
+   "picks": [
+    {
+     "id": "asvel-olympiacos-85",
+     "time": "20:00",
+     "sport": "Bóng rổ",
+     "league": "EuroLeague",
+     "match": "ASVEL Villeurbanne – Olympiacos",
+     "selection": "Olympiacos chấp -8.5 (gồm hiệp phụ)",
+     "grade": "B",
+     "market": [
+      1.5,
+      2.6
+     ],
+     "reason": "Olympiacos thắng cả 5 trận gần nhất, ASVEL thua 4 trong 5. Olympiacos phải thắng cách từ 9 điểm mới trúng.",
+     "out": "Olympiacos mất Kostas Papanikolaou (ốm), Jean Montero (đầu gối), Tyler Dorsey (không đá từ vòng 5, CLB từng treo giò); Jordan Loyd mới về, chưa đi cùng. ASVEL mất Mathis Dossou-Yovo (bắp chân); Yves Pons (cổ chân) chưa chắc đá.",
+     "checks": {
+      "h2h": "no",
+      "form": "ok",
+      "venue": "no",
+      "goals": "ok",
+      "squad": "ok",
+      "motive": "na"
+     },
+     "h2h": "5 lần gặp gần nhất: Olympiacos thắng 97-81 (04.12.26), 82-74 (03.04.26, sân ASVEL), 107-84 (19.12.25), 94-92 (12.11.24); ASVEL thắng 81-70 (25.03.25, sân ASVEL). Trúng cửa -8.5 chỉ 2 trong 5 trận (40%).",
+     "form": "5 trận gần nhất, mọi giải. Olympiacos thắng 5/5: 71-64 Paris, 80-71 Partizan, 75-67 AEK, 94-71 Bayern, 82-63 Mykonos. ASVEL thắng 1/5: 85-101 Dubai, 80-74 Nanterre, 85-93 Barcelona, 77-86 Dijon, 80-87 Chalon. Trúng cửa -8.5 đúng sân: Olympiacos sân khách 1/3, ASVEL sân nhà 1/3, chưa tới 70%.",
+     "goals": "5 trận gần nhất: Olympiacos ghi 80,4, thủng 67,2 điểm. ASVEL ghi 81,4, thủng 88,2 điểm. Ước tính Olympiacos hơn khoảng 10,0 điểm, cao hơn mức chấp 8.5.",
+     "squad": "Tin 29.12. Olympiacos đi 13 người, có đủ Vezenkov, Fournier, Milutinov và Bryant Dunston. Montero và Dorsey nghỉ từ lâu, các trận gần đây đều không có họ.",
+     "risk": "Lần gần nhất tới sân ASVEL, Olympiacos chỉ thắng cách 8 điểm, và mùa trước nữa còn thua. Dẫn xa sớm thì cuối trận hay cho dự bị vào. Số liệu mới có 5 trận mỗi đội.",
+     "odds": 1.5,
+     "score": "83-109",
+     "result": "win"
+    },
+    {
+     "id": "dundeeutd-celtic",
+     "time": "20:45",
+     "sport": "Bóng đá",
+     "league": "Ngoại hạng Scotland",
+     "match": "Dundee United – Celtic",
+     "selection": "Celtic thắng (90 phút)",
+     "grade": "B",
+     "market": [
+      1.51,
+      5.0,
+      4.6
+     ],
+     "reason": "Celtic thắng 8 trong 10 trận gần nhất và 7 trong 9 trận sân khách ở giải. Nhưng 3 lần gặp gần nhất Celtic chỉ thắng 1.",
+     "out": "Celtic mất Alistair Johnston, Callum Osmand (cùng gân kheo), Mika Baur, Sebastian Tounekti (cùng cổ chân); Callum McGregor (đầu gối), Kasper Høgh (va chạm), Benjamin Nygren chưa chắc đá. Dundee United mất Lyall Cameron (gân kheo), Neil Farrugia (háng), Zidane Iqbal nhiều khả năng nghỉ.",
+     "checks": {
+      "h2h": "no",
+      "form": "ok",
+      "venue": "ok",
+      "goals": "ok",
+      "squad": "no",
+      "motive": "ok"
+     },
+     "h2h": "3 lần gặp gần nhất: hòa 2-2 (28.10.26, sân Celtic), Celtic thắng 4-0 (cúp Liên đoàn, 08.2026), Dundee United thắng 2-0 (03.2026, sân Dundee United). Celtic thắng 1 trong 3 trận (33%).",
+     "form": "Celtic 10 trận gần nhất, mọi giải: thắng 8, hòa 1, thua 1 (thắng Beşiktaş 3-2, Kilmarnock 1-0, St Mirren 4-1, Torreense 2-1, thua Hearts 1-3, thắng Dundee 3-1, St Johnstone 5-1, Omonia 3-2, Aberdeen 3-0, hòa Motherwell 1-1). Dundee United thắng 3 trong 6 trận giải gần nhất. Ở giải: Celtic sân khách thắng 7/9, Dundee United sân nhà thắng 3, hòa 3, thua 3.",
+     "goals": "Celtic 10 trận gần nhất ghi 2,6, thủng 1,2 bàn. Dundee United 6 trận gần nhất ghi 1,0, thủng 2,2 bàn.",
+     "squad": "Tin 29-30.12. Celtic vắng 4 người và 3 trụ cột còn nghi ngờ nên không Đạt. Chân sút chính Camilo Durán (9 bàn ở giải) không có tên trong danh sách vắng.",
+     "risk": "Nếu cả McGregor, Høgh và Nygren cùng nghỉ thì Celtic yếu đi rõ. Dundee United vừa thắng 2 trận liền, đều 1-0. Hòa là trượt.",
+     "odds": 1.51,
+     "score": "1-2",
+     "result": "win"
+    },
+    {
+     "id": "litvinov-liberec",
+     "time": "17:30",
+     "sport": "Khúc côn cầu",
+     "league": "Extraliga Séc",
+     "match": "Litvínov – Liberec",
+     "selection": "Liberec thắng (gồm hiệp phụ và luân lưu)",
+     "grade": "B",
+     "market": [
+      1.59,
+      2.33
+     ],
+     "reason": "Liberec thắng 6 trong 7 trận gần nhất, Litvínov thua 4 trong 5 trận. Nhưng đối đầu lại nghiêng về Litvínov.",
+     "out": "",
+     "checks": {
+      "h2h": "no",
+      "form": "ok",
+      "venue": "no",
+      "goals": "ok",
+      "squad": "na",
+      "motive": "na"
+     },
+     "h2h": "5 lần gặp gần nhất: Liberec thắng 5-1 (15.11.26), 4-1 (18.01.26); Litvínov thắng 5-4 sau luân lưu (29.09.26), 3-2 (07.12.25), 4-3 (24.10.25). Liberec thắng 2 trong 5 trận (40%).",
+     "form": "Liberec thắng 6/7 trận gần nhất, đang thắng 4 trận liền: Vítkovice 4-1, Kladno 3-1, Hradec Králové 3-1, Třinec 4-2; trước đó thua Plzeň 1-4. Litvínov thắng 1/5: thua Kometa 2-3, thắng Pardubice 4-3, thua Vítkovice 1-2, Sparta 0-7, České Budějovice 2-5. Đúng sân trong các trận tìm được: Liberec sân khách thắng 2/3, Litvínov sân nhà thua 1/2, gộp 3/5 (60%).",
+     "goals": "5 trận gần nhất: Liberec ghi 3,0, thủng 1,8 bàn. Litvínov ghi 1,8, thủng 4,0 bàn.",
+     "squad": "Không tìm được tin chấn thương mới của hai đội. Liberec: Hanousek bị phạt đuổi khỏi trận gặp Třinec ngày 28.12, chưa thấy tin treo giò.",
+     "risk": "Litvínov thắng 3 trong 5 lần gặp gần nhất, và thắng cả Pardubice đầu bảng ngày 20.12. Chưa rõ thủ môn nào bắt chính.",
+     "odds": 1.59,
+     "score": "1-2",
+     "result": "win"
+    },
+    {
+     "id": "stjohnstone-hearts",
+     "time": "20:45",
+     "sport": "Bóng đá",
+     "league": "Ngoại hạng Scotland",
+     "match": "St Johnstone – Hearts",
+     "selection": "Hearts thắng (90 phút)",
+     "grade": "B",
+     "market": [
+      1.57,
+      4.8,
+      4.3
+     ],
+     "reason": "Hearts thắng 8 trong 10 trận gần nhất, St Johnstone 4 trận liền không thắng. Hearts đá sân khách ở giải thì không đều.",
+     "out": "Hearts mất Craig Halkett (gân gót), Calvin Miller (mổ đầu gối), Harry Milne (dây chằng). St Johnstone mất Morgan Boyes, Unax Álvarez (cùng bắp chân), Zach Mitchell (đầu gối); Sam Stanton chưa chắc đá.",
+     "checks": {
+      "h2h": "ok",
+      "form": "ok",
+      "venue": "no",
+      "goals": "ok",
+      "squad": "no",
+      "motive": "na"
+     },
+     "h2h": "Theo Scores24, Hearts thắng cả 5 lần gặp gần nhất, đều với tỷ số 2-1: 29.08.26, 14.05.25, 23.02.25, 21.12.24, 02.11.24. Trúng cửa này 5/5.",
+     "form": "Hearts 10 trận gần nhất, mọi giải: thắng 8, thua 2 (thắng Dundee 8-0, thua Monaco 2-3, thắng Celtic 3-1, Aberdeen 4-1, St Mirren 5-0, Borac 1-0, Motherwell 3-0, Pafos 2-0, thua Rangers 1-4, thắng Hibernian 1-0). St Johnstone thắng 1/5: 7-2 Dundee United, 1-4 St Mirren, 1-5 Celtic, 2-2 Hibernian, 2-3 Aberdeen. Ở giải, Hearts sân khách chỉ thắng 4/9 (44%).",
+     "goals": "Hearts 10 trận gần nhất ghi 3,0, thủng 0,9 bàn. St Johnstone 5 trận gần nhất ghi 2,6, thủng 3,2 bàn.",
+     "squad": "Tin 29.12. Hearts thiếu 3 người, trong đó có trung vệ Halkett, nên không Đạt. Không thấy tin treo giò của hai đội.",
+     "risk": "Hearts đã thua 4 trong 9 trận sân khách ở giải. St Johnstone ghi bàn khá đều. Hòa là trượt.",
+     "odds": 1.57,
+     "score": "0-0",
+     "result": "loss"
+    },
+    {
+     "id": "stjohnstone-hearts-o25",
+     "time": "20:45",
+     "sport": "Bóng đá",
+     "league": "Ngoại hạng Scotland",
+     "match": "St Johnstone – Hearts",
+     "selection": "Hearts thắng và trận có từ 3 bàn (90 phút)",
+     "grade": "M",
+     "market": [
+      1.91,
+      11.0,
+      5.4,
+      4.4,
+      6.0,
+      9.6
+     ],
+     "reason": "Cả 5 lần gặp gần nhất Hearts đều thắng 2-1, tức trúng cửa này. Xác suất chỉ khoảng 40% nên dễ trượt hơn hẳn kèo chính.",
+     "out": "Hearts mất Craig Halkett (gân gót), Calvin Miller (mổ đầu gối), Harry Milne (dây chằng). St Johnstone mất Morgan Boyes, Unax Álvarez (cùng bắp chân), Zach Mitchell (đầu gối); Sam Stanton chưa chắc đá.",
+     "checks": {
+      "h2h": "ok",
+      "form": "ok",
+      "venue": "no",
+      "goals": "ok",
+      "squad": "no",
+      "motive": "na"
+     },
+     "h2h": "Theo Scores24, Hearts thắng cả 5 lần gặp gần nhất, đều với tỷ số 2-1: 29.08.26, 14.05.25, 23.02.25, 21.12.24, 02.11.24. Trúng cửa này 5/5.",
+     "form": "Hearts 10 trận gần nhất, mọi giải: thắng 8, thua 2 (thắng Dundee 8-0, thua Monaco 2-3, thắng Celtic 3-1, Aberdeen 4-1, St Mirren 5-0, Borac 1-0, Motherwell 3-0, Pafos 2-0, thua Rangers 1-4, thắng Hibernian 1-0). St Johnstone thắng 1/5: 7-2 Dundee United, 1-4 St Mirren, 1-5 Celtic, 2-2 Hibernian, 2-3 Aberdeen. Trận có từ 3 bàn: Hearts 7/10, St Johnstone 5/5. Ở giải, Hearts sân khách chỉ thắng 4/9 (44%).",
+     "goals": "Hearts 10 trận gần nhất ghi 3,0, thủng 0,9 bàn. St Johnstone 5 trận gần nhất ghi 2,6, thủng 3,2 bàn.",
+     "squad": "Tin 29.12. Hearts thiếu 3 người, trong đó có trung vệ Halkett, nên không Đạt. Không thấy tin treo giò của hai đội.",
+     "risk": "Nhà cái giữ lại khoảng 30% ở loại kèo này, cao hơn kèo thường nhiều. Trong 10 trận gần nhất Hearts chỉ 5 lần vừa thắng vừa có từ 3 bàn. Thắng 1-0 hoặc 2-0 vẫn trượt.",
+     "odds": 1.91,
+     "score": "0-0",
+     "result": "loss"
+    }
+   ],
+   "tickets": [
+    {
+     "n": 2,
+     "ids": [
+      "asvel-olympiacos-85",
+      "dundeeutd-celtic"
+     ],
+     "odds": 2.265,
+     "result": "win"
     }
    ]
   }
