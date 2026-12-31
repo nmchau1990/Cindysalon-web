@@ -446,6 +446,7 @@ if(el&&p[0]!=="img/hero.webp"){el.src=p[0];el.alt=p[1];}
 <label class="full"><span>Nachricht <span class="opt">(optional)</span></span><textarea name="nachricht" placeholder="z. B. Wunschdesign, Länge der Haare, Volumen 3D …"></textarea></label>
 <p class="small">Termine Mo–Fr ab 8:30, Sa–So ab 8:00 Uhr. Ihre Anfrage wird als fertige Nachricht in WhatsApp oder SMS geöffnet – Sie müssen sie nur noch absenden. Wir antworten so schnell wie möglich. An Feiertagen sowie am 24.12. und 31.12. nehmen wir keine Terminanfragen an – kommen Sie an diesen Tagen einfach ohne Termin vorbei.</p>
 <label class="full priv"><input type="checkbox" name="datenschutz" required><span>Ich habe die <a href="datenschutz.html" target="_blank" rel="noopener">Datenschutzhinweise</a> gelesen und verstanden.</span></label>
+<label class="full priv"><input type="checkbox" name="aktionen"><span>Ja, schicken Sie mir künftige Aktionen und Rabatte von CindySalon per WhatsApp (freiwillig, jederzeit abbestellbar).</span></label>
 <button class="btn gold" type="submit" data-via="wa">Per WhatsApp senden</button>
 <button class="btn ghost" type="submit" data-via="sms" style="grid-column:1/-1">Per SMS senden</button>
 </form>
@@ -604,7 +605,7 @@ var m="Hallo CindySalon, ich möchte gerne einen Termin anfragen:\n"+
 "Name: "+v("name")+"\nTelefon: "+v("telefon")+
 "\nLeistung: "+v("leistung")+"\nDatum: "+dt+"\nUhrzeit: "+v("uhrzeit")+"\nPersonen: "+v("personen")+
 "\nRückmeldung per: "+v("kontakt")+(CODE?"\nRabattcode: "+CODE:"")+(v("nachricht")?"\nNachricht: "+v("nachricht"):"")+"\nDanke!";
-try{var bk=JSON.stringify({name:v("name"),telefon:v("telefon"),leistung:v("leistung"),datum:v("datum"),uhrzeit:v("uhrzeit"),personen:v("personen"),kontakt:v("kontakt"),code:CODE,nachricht:v("nachricht")});var BU="https://bwzmkotsvojchhcaxzub.supabase.co/functions/v1/book";if(!(navigator.sendBeacon&&navigator.sendBeacon(BU,new Blob([bk],{type:"text/plain"}))))fetch(BU,{method:"POST",body:bk,keepalive:true}).catch(function(){})}catch(x){}
+try{var bk=JSON.stringify({name:v("name"),telefon:v("telefon"),leistung:v("leistung"),datum:v("datum"),uhrzeit:v("uhrzeit"),personen:v("personen"),kontakt:v("kontakt"),code:CODE,nachricht:v("nachricht"),aktionen:!!(f.elements.aktionen&&f.elements.aktionen.checked)});var BU="https://bwzmkotsvojchhcaxzub.supabase.co/functions/v1/book";if(!(navigator.sendBeacon&&navigator.sendBeacon(BU,new Blob([bk],{type:"text/plain"}))))fetch(BU,{method:"POST",body:bk,keepalive:true}).catch(function(){})}catch(x){}
 var t=encodeURIComponent(m);
 location.href=via==="sms"?"sms:+420774181963?&body="+t:"https://wa.me/420774181963?text="+t;});
 })();
