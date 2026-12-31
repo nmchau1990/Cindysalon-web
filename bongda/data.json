@@ -63,6 +63,12 @@
     "t": "under",
     "line": 235.5,
     "ot": true
+   },
+   "live": {
+    "score": "128-111",
+    "at": "23:53",
+    "state": "end",
+    "result": "loss"
    }
   },
   {
@@ -303,6 +309,12 @@
    "rule": {
     "t": "over",
     "line": 5.5
+   },
+   "live": {
+    "score": "3-8",
+    "at": "23:53",
+    "state": "end",
+    "result": "win"
    }
   },
   {
@@ -358,6 +370,13 @@
    "rule": {
     "t": "over",
     "line": 5.5
+   },
+   "live": {
+    "score": "2-3",
+    "min": "hiệp 3",
+    "at": "23:53",
+    "state": "live",
+    "now": "even"
    }
   }
  ],
@@ -420,6 +439,12 @@
     "t": "under",
     "line": 231.5,
     "ot": true
+   },
+   "live": {
+    "score": "128-111",
+    "at": "23:53",
+    "state": "end",
+    "result": "loss"
    }
   },
   {
