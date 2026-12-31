@@ -10,15 +10,15 @@
 "entry": 22.8,
 "stop": 20.976
 },
-"BAB": {
-"date": "2026-12-29",
-"entry": 14.3,
-"stop": 13.156
-},
 "DAH": {
 "date": "2026-12-30",
 "entry": 3.75,
 "stop": 3.45
+},
+"MSB": {
+"date": "2026-12-31",
+"entry": 16.2,
+"stop": 14.904
 }
 },
 "closed": [
@@ -39,6 +39,16 @@
 "symbol": "BFC",
 "exit_date": "2026-12-24",
 "exit": 65.78,
+"why": "chạm cắt lỗ 8%",
+"ret": -8.4
+},
+{
+"date": "2026-12-29",
+"entry": 14.3,
+"stop": 13.156,
+"symbol": "BAB",
+"exit_date": "2026-12-31",
+"exit": 13.156,
 "why": "chạm cắt lỗ 8%",
 "ret": -8.4
 }
