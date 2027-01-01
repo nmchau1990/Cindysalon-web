@@ -256,6 +256,12 @@
    "rule": {
     "t": "under",
     "line": 6.5
+   },
+   "live": {
+    "score": "3-3",
+    "at": "23:49",
+    "state": "end",
+    "result": "win"
    }
   },
   {
@@ -307,7 +313,13 @@
      "n": "Sportin Wales",
      "u": "https://sportin.wales/cardiff-devils-guildford-flames-7-3-comeback/"
     }
-   ]
+   ],
+   "live": {
+    "score": "4-1",
+    "at": "23:49",
+    "state": "end",
+    "result": "win"
+   }
   }
  ],
  "mid": [
@@ -438,6 +450,12 @@
     "t": "win",
     "side": "away",
     "ot": true
+   },
+   "live": {
+    "score": "3-3",
+    "at": "23:49",
+    "state": "end",
+    "result": "loss"
    }
   }
  ],
