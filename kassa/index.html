@@ -159,6 +159,7 @@ details summary{cursor:pointer;min-height:32px}
 
 /* Tài khoản riêng từng IČO: không cần mục chọn thợ */
 body.worker #chips,body.worker .wcol>.h2row,body.worker .padw h2{display:none}body.worker #wkLim{margin-top:0!important}
+@media(max-width:700px){body.worker .wcol{order:2}}
 /* Màn hình ngang (máy tính bảng, máy tính, điện thoại xoay ngang): mọi nút vừa 1 màn hình, không phải kéo */
 @media(orientation:landscape) and (min-width:701px){
  body.posv main{padding-top:10px;padding-bottom:10px}
@@ -452,7 +453,7 @@ $('#signup').addEventListener('click',async()=>{const email=$('#lUser').value.tr
 $('#logout').addEventListener('click',async()=>{if(QUEUE.length&&!(await ask(`Còn ${QUEUE.length} bill chưa lên server. Thoát thì các bill này vẫn nằm trên máy và sẽ tự gửi khi đăng nhập lại. Vẫn thoát?`)))return;await sb.auth.signOut();location.reload()});
 
 function show(v){{const b=document.querySelector(`#nav button[data-v="${v}"]`);if(b)$('#vName').textContent=b.textContent}document.body.classList.toggle('posv',v==='pos');$('#mini').hidden=v!=='pos';document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id===v));document.querySelectorAll('#nav button[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
-  if(v==='pos'&&isCo())loadCT().then(loadDT).then(()=>renderSlip());if(v==='his')renderHis();if(v==='rep')renderRep();if(v==='set')renderSet();if(v==='km'){renderGs();renderPc();renderW10();renderMk()}if(v==='acc')renderAcc()}
+  if(v==='pos'&&MYW)loadCT().then(loadDT).then(()=>renderSlip());if(v==='his')renderHis();if(v==='rep')renderRep();if(v==='set')renderSet();if(v==='km'){renderGs();renderPc();renderW10();renderMk()}if(v==='acc')renderAcc()}
 document.querySelectorAll('#nav button[data-v]').forEach(b=>b.addEventListener('click',()=>{show(b.dataset.v);$('#nav').classList.remove('open')}));
 $('#menuBtn').addEventListener('click',e=>{e.stopPropagation();$('#nav').classList.toggle('open')});
 document.addEventListener('click',e=>{if(!e.target.closest('#nav')&&!e.target.closest('#menuBtn'))$('#nav').classList.remove('open')});
@@ -485,7 +486,7 @@ $('#fFirst').addEventListener('submit',async e=>{e.preventDefault();const pw=$('
 sb.auth.onAuthStateChange((ev)=>{if(ev==='SIGNED_OUT'){ROLE=null}});
 
 /* ---------- config ---------- */
-async function loadDT(){if(!isCo())return;try{const {data,error}=await sb.from('transactions').select('id,total').eq('day',dayKey(Date.now())).eq('worker_id',MYW).eq('storno',false);if(!error){const q=QUEUE.filter(t=>t.day===dayKey(Date.now())&&!(data||[]).some(x=>x.id===t.id));DT=[...(data||[]),...q].reduce((a,t)=>a+ +t.total,0)}}catch(e){}}
+async function loadDT(){if(!MYW)return;try{const {data,error}=await sb.from('transactions').select('id,total').eq('day',dayKey(Date.now())).eq('worker_id',MYW).eq('storno',false);if(!error){const q=QUEUE.filter(t=>t.day===dayKey(Date.now())&&!(data||[]).some(x=>x.id===t.id));DT=[...(data||[]),...q].reduce((a,t)=>a+ +t.total,0)}}catch(e){}}
 async function loadCT(){try{const {data,error}=await sb.rpc('worker_totals');if(error)return;CT={};MT={};(data||[]).forEach(r=>{CT[r.worker_id]=+r.month_card;MT[r.worker_id]={cash:+r.month_cash,card:+r.month_card,year:+r.year_total}})}catch(e){}}
 async function loadCfg(){
   const cache=ls.get('kasse-cfg',null);
@@ -564,12 +565,12 @@ function renderSlip(){if(MYW&&!cur.w)cur.w=MYW;const w=Wid(cur.w);
   miniUpd(true);
   const L=$('#lim');if(w){const m=MT[w.id]||{cash:0,card:CT[w.id]||0,year:0};const u=CT[w.id]||0,pc=limC(w)>0?Math.min(100,u/limC(w)*100):0;
     const yp=limD(w)>0?Math.min(100,m.year/limD(w)*100):0,showY=w.type!=='co'&&limD(w)>0;
-    L.className='limw';L.innerHTML=w.type==='co'?`<div class="lrow"><span>Hôm nay: <b style="font-size:20px;color:#2e7d32">${fmt(DT)}</b></span></div><div class="lrow"><span>Tháng này: <b>${fmt(m.cash+m.card)}</b> · Năm ${new Date().getFullYear()}: <b>${fmt(m.year)}</b></span></div>`:`<div class="lrow"><span>Tháng này: tiền mặt <b>${fmt(m.cash)}</b> · thẻ <b>${fmt(m.card)}</b> · tổng <b>${fmt(m.cash+m.card)}</b></span></div>`+
+    L.className='limw';L.innerHTML=w.type==='co'?`<div class="lrow"><span>Hôm nay: <b style="font-size:20px;color:#2e7d32">${fmt(DT)}</b></span></div><div class="lrow"><span>Tháng này: <b>${fmt(m.cash+m.card)}</b> · Năm ${new Date().getFullYear()}: <b>${fmt(m.year)}</b></span></div>`:`${MYW?`<div class="lrow"><span>Hôm nay: <b style="font-size:20px;color:#2e7d32">${fmt(DT)}</b></span></div>`:''}<div class="lrow"><span>Tháng này: tiền mặt <b>${fmt(m.cash)}</b> · thẻ <b>${fmt(m.card)}</b> · tổng <b>${fmt(m.cash+m.card)}</b></span></div>`+
      (limC(w)>0?`<div class="lim${u>=limC(w)?' over':pc>=90?' near':''}"><span>Thẻ tháng: <b>${fmt(u)}</b> / ${fmt(limC(w))}</span><i style="width:${pc}%"></i></div>`:'')+
      (limM(w)>0?(()=>{const t=m.cash+m.card,mp=Math.min(100,t/limM(w)*100);return `<div class="lim${t>=limM(w)?' over':mp>=90?' near':''}"><span>Tổng tháng (mặt + thẻ): <b>${fmt(t)}</b> / ${fmt(limM(w))}</span><i style="width:${mp}%"></i></div>`})():'')+
      (showY?`<div class="lim${yp>=100?' over':yp>=80?' near':''}"><span>Năm ${new Date().getFullYear()} (giới hạn DPH): <b>${fmt(m.year)}</b> / ${fmt(limD(w))}</span><i style="width:${yp}%"></i></div>`:'')}else L.innerHTML='';
   if(ROLE==='worker'&&w){const m=MT[w.id]||{cash:0,card:CT[w.id]||0,year:0},u=CT[w.id]||0,t=m.cash+m.card,left=(a,b)=>b>0?` · còn <b>${fmt(Math.max(0,b-a))}</b>`:'',bar=(a,b)=>b>0?`<i style="width:${Math.min(100,a/b*100)}%"></i>`:'',cl=(a,b,n)=>b>0&&a>=b?' over':b>0&&a>=b*n?' near':'';
-    $('#wkLim').innerHTML=w.type==='co'?`<h3>Doanh thu – ${esc(w.name)}</h3><div class="lim"><span>Hôm nay: <b>${fmt(DT)}</b></span></div><div class="lim"><span>Tháng này: <b>${fmt(t)}</b> · Năm: <b>${fmt(m.year)}</b></span></div>`:`<h3>Hạn mức tháng này – ${esc(w.name)}</h3>`+
+    $('#wkLim').innerHTML=w.type==='co'?`<h3>Doanh thu – ${esc(w.name)}</h3><div class="lim"><span>Hôm nay: <b>${fmt(DT)}</b></span></div><div class="lim"><span>Tháng này: <b>${fmt(t)}</b> · Năm: <b>${fmt(m.year)}</b></span></div>`:`<h3>Doanh thu – ${esc(w.name)}</h3><div class="lim"><span>Hôm nay: <b style="color:#2e7d32">${fmt(DT)}</b></span></div>`+
       `<div class="lim${cl(u,limC(w),.9)}"><span>Thẻ: <b>${fmt(u)}</b>${limC(w)>0?` / ${fmt(limC(w))}`:''}${left(u,limC(w))}</span>${bar(u,limC(w))}</div>`+
       `<div class="lim"><span>Tiền mặt: <b>${fmt(m.cash)}</b></span></div>`+
       `<div class="lim${cl(t,limM(w),.9)}"><span>Tổng (mặt + thẻ): <b>${fmt(t)}</b>${limM(w)>0?` / ${fmt(limM(w))}`:''}${left(t,limM(w))}</span>${bar(t,limM(w))}</div>`+
@@ -577,7 +578,7 @@ function renderSlip(){if(MYW&&!cur.w)cur.w=MYW;const w=Wid(cur.w);
 function pendCzk(){const a=val();return a>0?Math.round((ccy==='€'?a*RATE:a)*100)/100:0}
 function miniUpd(flash){const w=Wid(cur.w),p=pendCzk(),tot=(g=>{const x=g-discOf(g);return x-gsCzk(x)})(cur.lines.reduce((a,l)=>a+l.czk,0))+p,last=cur.lines.at(-1);
   $('#mWho').textContent=w?w.name:'Chưa chọn thợ';$('#mTot').textContent=fmt(tot);
-  {const L=$('#mLim');if(w){const m=MT[w.id]||{cash:0,card:CT[w.id]||0};const c=CT[w.id]||0,t=m.cash+m.card;L.textContent=w.type==='co'?`Hôm nay ${Math.round(DT).toLocaleString('cs-CZ')} · Tháng ${Math.round(t).toLocaleString('cs-CZ')} Kč`:`Thẻ ${Math.round(c).toLocaleString('cs-CZ')}/${Math.round(limC(w)/1000)}k · Tháng ${Math.round(t).toLocaleString('cs-CZ')}/${Math.round(limM(w)/1000)}k`;L.className=(limC(w)>0&&c>=limC(w)*.9)||(limM(w)>0&&t>=limM(w)*.9)?'warn':''}else L.textContent=''}
+  {const L=$('#mLim');if(w){const m=MT[w.id]||{cash:0,card:CT[w.id]||0};const c=CT[w.id]||0,t=m.cash+m.card;L.textContent=w.type==='co'?`Hôm nay ${Math.round(DT).toLocaleString('cs-CZ')} · Tháng ${Math.round(t).toLocaleString('cs-CZ')} Kč`:`${MYW?`Hôm nay ${Math.round(DT).toLocaleString('cs-CZ')} · `:''}Thẻ ${Math.round(c).toLocaleString('cs-CZ')}/${Math.round(limC(w)/1000)}k · Tháng ${Math.round(t).toLocaleString('cs-CZ')}/${Math.round(limM(w)/1000)}k`;L.className=(limC(w)>0&&c>=limC(w)*.9)||(limM(w)>0&&t>=limM(w)*.9)?'warn':''}else L.textContent=''}
   $('#mLast').textContent=p?`Đang nhập: ${(inp||'').replace(/-/g,'−')}${ccy==='€'?' €':' Kč'}${ccy==='€'?' = '+fmt(p):''}${cur.lines.length?` · +${cur.lines.length} dịch vụ`:''}`:last?`${cur.lines.length} dịch vụ · ${last.name} ${fmt(last.czk)}`:'Chưa có dịch vụ';
   $('#tot').textContent=fmt(tot);
   if(flash){const m=$('#mini');m.classList.remove('hit');void m.offsetWidth;if(cur.lines.length)m.classList.add('hit')}}
@@ -646,7 +647,7 @@ async function pay(method){if(MYW&&!cur.w)cur.w=MYW;if(ROLE==='worker'&&method!=
   if(method==='card')afterCard(w,t.total);afterPay(w,t.total,method);
   delete t._override;QUEUE.push(t);saveQ();LOCAL.push(t);saveL();flush();
   toast(`${isCo()?'Đã lưu, đang gửi EET…':'✓ Đã thanh toán '+(method==='cash'?'TIỀN MẶT':'THẺ')}\n${fmt(t.total)} · ${w.name}`+(t.promo_code?`\n🎟 ${t.promo_code}: tiệm bù ${fmt(t.discount)}`:''),true);PROMO=null;GS=null;cur={w:MYW||null,lines:[]};renderChips();renderSlip()}
-async function afterPay(w,amt,method){const m=MT[w.id]||(MT[w.id]={cash:0,card:0,year:0});const before=m.year,mb=m.cash+m.card;if(isCo())DT+=amt;m[method]+=amt;m.year+=amt;
+async function afterPay(w,amt,method){const m=MT[w.id]||(MT[w.id]={cash:0,card:0,year:0});const before=m.year,mb=m.cash+m.card;if(MYW)DT+=amt;m[method]+=amt;m.year+=amt;
   const ma=m.cash+m.card;if(limM(w)>0){for(const th of [1,0.9]){if(mb<limM(w)*th&&ma>=limM(w)*th){renderSlip();await ask(th>=1?`⚠ ${w.name} đã VƯỢT giới hạn tổng tháng: ${fmt(ma)} / ${fmt(limM(w))} (tiền mặt + thẻ).`:`⚠ ${w.name} sắp đủ giới hạn tổng tháng: ${fmt(ma)} / ${fmt(limM(w))}. Còn ${fmt(limM(w)-ma)}.`);break}}}
   if(w.type!=='co'&&limD(w)>0){for(const th of [1,0.9,0.8]){if(before<limD(w)*th&&m.year>=limD(w)*th){renderSlip();await ask(th>=1?`⚠ ${w.name} đã vượt ${fmt(limD(w))} doanh thu năm nay (${fmt(m.year)}). Theo luật phải đăng ký DPH, sếp báo kế toán ngay.`:`⚠ ${w.name} đã đạt ${Math.round(th*100)}% giới hạn DPH năm nay: ${fmt(m.year)} / ${fmt(limD(w))}. Còn ${fmt(limD(w)-m.year)}.`);break}}}
   renderSlip()}
