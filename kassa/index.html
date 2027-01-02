@@ -156,6 +156,35 @@ header h1{cursor:pointer;-webkit-tap-highlight-color:transparent;display:flex;al
 .modal[hidden]{display:none}.modal .card{max-width:420px;width:100%}
 details summary{cursor:pointer;min-height:32px}
 #sW input[data-f$=_limit]{min-width:130px;font-size:17px}
+
+/* Màn hình ngang (máy tính bảng, máy tính, điện thoại xoay ngang): mọi nút vừa 1 màn hình, không phải kéo */
+@media(orientation:landscape) and (min-width:701px){
+ body.posv main{padding-top:10px;padding-bottom:10px}
+ body.posv .minibar{display:none}
+ #pos .pos{grid-template-columns:minmax(0,.95fr) minmax(0,1.15fr) minmax(0,.95fr);gap:12px;height:calc(100vh - 84px);height:calc(100dvh - 84px);max-height:760px;align-items:stretch}
+ #pos .rcol{display:contents}
+ #pos .wcol{position:static;max-height:none;min-height:0;overflow:auto}
+ body.worker #pos .wcol{display:none}
+ body.worker #pos .pos{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+ #pos .padw{display:flex;min-height:0;min-width:0}
+ #pos .padw>div:not([hidden]){flex:1;min-width:0;min-height:0;display:flex;flex-direction:column}
+ #pos .padw h2{display:none}
+ #pos .disp output{min-height:0;padding-block:8px}
+ #pos .pad{flex:1;min-height:0;grid-auto-rows:minmax(0,1fr);gap:8px}
+ #pos .pad button{min-height:0}
+ #pos .slip{min-height:0;margin:0;overflow:auto}
+ #pos .lines{min-height:28px}
+ #pos .pay{grid-template-columns:2.4fr 1fr}#pos .pay button{min-height:60px}#pos .clr{grid-column:auto;min-height:60px!important}
+ #pos .slip .btn.g{padding-inline:6px;font-size:15px}
+}
+@media(orientation:landscape) and (min-width:701px) and (max-height:520px){
+ body.posv header{padding-block:2px}.hlogo{height:28px}
+ body.posv main{padding-block:6px}
+ #pos .pos{height:calc(100vh - 62px);height:calc(100dvh - 62px);gap:8px}
+ #pos .pad{gap:5px}#pos .disp{margin-bottom:5px}#pos .disp output{font-size:22px;padding-block:3px}
+ #pos .slip{padding:8px 12px}#pos #lim,#pos .lines .empty,#pos .who small{display:none}#pos .who br{display:none}
+ #pos .lines{margin:2px 0;min-height:0}#pos .pay button{min-height:48px}#pos .clr{min-height:48px!important}
+}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
