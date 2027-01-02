@@ -555,7 +555,7 @@ function renderSvc(){$('#svc').innerHTML=SV.filter(s=>s.active).map(s=>`<button 
 $('#pad').innerHTML=['7','8','9','+','4','5','6','−','1','2','3','=',',','0','⌫','C'].map(k=>`<button data-k="${k}"${'+−'.includes(k)?' class="op"':k==='='?' class="eq"':k==='C'?' class="cl"':''}>${k}</button>`).join('');
 const val=()=>{const t=(inp||'').match(/[+-]?[^+-]+/g)||[];return Math.round(t.reduce((a,x)=>a+(parseFloat(x.replace(',','.'))||0),0)*100)/100};
 const hasOp=()=>/.[+-]/.test(inp||'');
-function renderSlip(){const w=Wid(cur.w);
+function renderSlip(){if(MYW&&!cur.w)cur.w=MYW;const w=Wid(cur.w);
   $('#wName').textContent=w?w.name:'Chưa chọn thợ';$('#wIco').textContent=w?(w.ico?'IČO '+w.ico:'Chưa có IČO'):'';
   $('#lines').innerHTML=cur.lines.length?cur.lines.map((l,i)=>`<div class="ln"><span>${esc(l.name)}${l.ccy==='€'?` <small>(${esc(l.orig)} €)</small>`:''}</span><span class="p">${fmt(l.czk)}</span><button data-del="${i}" aria-label="Xóa dòng">✕</button></div>`).join(''):'<div class="empty">Chưa có dịch vụ nào</div>';
   {const g=cur.lines.reduce((a,l)=>a+l.czk,0),d=discOf(g);$('#promoLn').innerHTML=PROMO?`<div class="ln" style="color:#2e7d32"><span>🎟 Mã ${esc(PROMO.code)} (${PROMO.kind==='pct'?PROMO.value+'%':PROMO.value+' €'} · tiệm chịu)</span><span class="p">−${fmt(d)}</span><button data-pdel aria-label="Bỏ mã">✕</button></div>`:'';const gz=gsCzk(g-d);$('#gsLn').innerHTML=GS?`<div class="ln" style="color:#6a1b9a"><span>🎁 Gutschein ${esc(GS.code)} (${String(GS.eur).replace('.',',')} € · tiệm trả)</span><span class="p">−${fmt(gz)}</span><button data-gdel aria-label="Bỏ Gutschein">✕</button></div>`:'';$('#tot').textContent=fmt(g-d-gz)}
@@ -622,7 +622,7 @@ $('#pPromo').addEventListener('click',async()=>{const c=await ask('Nhập mã gi
   if(data.no_vip&&await askVip()){toast('✗ Khách có thẻ VIP: không áp dụng mã '+data.code);return}
   PROMO={code:data.code,kind:data.kind,value:+data.value};renderSlip();toast(`✓ Mã ${data.code}: giảm ${data.kind==='pct'?data.value+'%':data.value+' €'} (tiệm chịu)`)});
 $('#pClr').addEventListener('click',()=>{cur.lines=[];inp='';PROMO=null;GS=null;showInp();renderSlip()});
-async function pay(method){if(ROLE==='worker'&&method!=='cash'){toast('Tài khoản thợ chỉ nhập tiền mặt');return}const w=Wid(cur.w);
+async function pay(method){if(MYW&&!cur.w)cur.w=MYW;if(ROLE==='worker'&&method!=='cash'){toast('Tài khoản thợ chỉ nhập tiền mặt');return}const w=Wid(cur.w);
   {const amt=val();if(amt>0){const c=ccy;cur.lines.push({name:'Dịch vụ',orig:amt,ccy:c,czk:Math.round((c==='€'?amt*RATE:amt)*100)/100});inp='';showInp();renderSlip()}}
   if(!w){toast('Chưa chọn thợ / IČO');return} if(!cur.lines.length){toast('Chưa nhập số tiền');return}
   const now=new Date();
@@ -643,7 +643,7 @@ async function pay(method){if(ROLE==='worker'&&method!=='cash'){toast('Tài kho�
   if(method==='card'&&SA[w.id]){await ask(`${w.name} đã nối SumUp: tiền thẻ tự lấy từ SumUp vào app (mỗi 30 phút). Không bấm Thẻ ở đây để tránh tính trùng.`);return}
   if(method==='card')afterCard(w,t.total);afterPay(w,t.total,method);
   delete t._override;QUEUE.push(t);saveQ();LOCAL.push(t);saveL();flush();
-  toast(`${isCo()?'Đã lưu, đang gửi EET…':'✓ Đã thanh toán '+(method==='cash'?'TIỀN MẶT':'THẺ')}\n${fmt(t.total)} · ${w.name}`+(t.promo_code?`\n🎟 ${t.promo_code}: tiệm bù ${fmt(t.discount)}`:''),true);PROMO=null;GS=null;cur={w:null,lines:[]};renderChips();renderSlip()}
+  toast(`${isCo()?'Đã lưu, đang gửi EET…':'✓ Đã thanh toán '+(method==='cash'?'TIỀN MẶT':'THẺ')}\n${fmt(t.total)} · ${w.name}`+(t.promo_code?`\n🎟 ${t.promo_code}: tiệm bù ${fmt(t.discount)}`:''),true);PROMO=null;GS=null;cur={w:MYW||null,lines:[]};renderChips();renderSlip()}
 async function afterPay(w,amt,method){const m=MT[w.id]||(MT[w.id]={cash:0,card:0,year:0});const before=m.year,mb=m.cash+m.card;if(isCo())DT+=amt;m[method]+=amt;m.year+=amt;
   const ma=m.cash+m.card;if(limM(w)>0){for(const th of [1,0.9]){if(mb<limM(w)*th&&ma>=limM(w)*th){renderSlip();await ask(th>=1?`⚠ ${w.name} đã VƯỢT giới hạn tổng tháng: ${fmt(ma)} / ${fmt(limM(w))} (tiền mặt + thẻ).`:`⚠ ${w.name} sắp đủ giới hạn tổng tháng: ${fmt(ma)} / ${fmt(limM(w))}. Còn ${fmt(limM(w)-ma)}.`);break}}}
   if(w.type!=='co'&&limD(w)>0){for(const th of [1,0.9,0.8]){if(before<limD(w)*th&&m.year>=limD(w)*th){renderSlip();await ask(th>=1?`⚠ ${w.name} đã vượt ${fmt(limD(w))} doanh thu năm nay (${fmt(m.year)}). Theo luật phải đăng ký DPH, sếp báo kế toán ngay.`:`⚠ ${w.name} đã đạt ${Math.round(th*100)}% giới hạn DPH năm nay: ${fmt(m.year)} / ${fmt(limD(w))}. Còn ${fmt(limD(w)-m.year)}.`);break}}}
