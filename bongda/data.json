@@ -1,128 +1,128 @@
 {
- "date": "2027-01-01",
- "updated": "09:22 01.01.2027",
+ "date": "2027-01-02",
+ "updated": "09:31 02.01.2027",
  "status": "ok",
  "message": "",
  "note": "",
  "picks": [
   {
-   "id": "jazz-celtics-45",
-   "time": "03:30 (mai)",
+   "id": "blazers-celtics-p45",
+   "time": "04:00 (mai)",
    "sport": "Bóng rổ",
    "league": "NBA",
-   "match": "Utah Jazz – Boston Celtics",
-   "selection": "Celtics chấp -4.5 (gồm hiệp phụ)",
+   "match": "Portland Trail Blazers – Boston Celtics",
+   "selection": "Celtics được chấp +4.5 (gồm hiệp phụ)",
    "market": [
-    1.51,
-    2.6
+    1.49,
+    2.65
    ],
    "bet": {
-    "u": "https://www.ifortuna.cz/sazeni/basketbal/usa-1/nba/utah-jazz-boston-celtics?tab=offer",
-    "cz": "Handicap v zápasu (včetně prodloužení) → Boston Celtics (-4.5)"
+    "u": "https://www.ifortuna.cz/sazeni/basketbal/usa-1/nba/portland-trail-blazers-boston-celtics?tab=offer",
+    "cz": "Handicap v zápasu (včetně prodloužení) → Boston Celtics (+4.5)"
    },
-   "grade": "B",
-   "reason": "Celtics thắng cả 10 trận gần nhất, Jazz chỉ thắng 3/10. Điểm lo là Jayson Tatum chưa chắc đá.",
-   "out": "Jazz mất Ace Bailey (hông), Jusuf Nurkic (bàn chân), Jaxson Hayes (đầu gối), Josh Green (cổ chân), Darryn Peterson (háng). Celtics: Jayson Tatum và Mitchell Robinson chưa chắc đá (nghỉ dưỡng sức), Devin Carter (cổ tay) nhiều khả năng nghỉ.",
+   "grade": "A",
+   "reason": "Celtics thắng cả 10 trận gần nhất, Blazers chỉ thắng 3/10. Celtics thua tối đa 4 điểm vẫn trúng. Điểm lo là chưa chắc ai nghỉ dưỡng sức.",
+   "out": "Blazers mất Shaedon Sharpe (đầu gối), Vit Krejci (cổ chân); Ja Morant (ốm) chưa chắc đá. Celtics: Jayson Tatum và Mitchell Robinson nghỉ dưỡng sức trận trước, dự kiến trở lại; Paul George (đau tay) và Devin Carter (cổ tay) chưa chắc đá.",
    "checks": {
-    "h2h": "no",
+    "h2h": "ok",
     "form": "ok",
-    "venue": "no",
+    "venue": "ok",
     "goals": "ok",
     "squad": "na",
     "motive": "na"
    },
-   "h2h": "3 lần gặp gần nhất: Celtics thắng 144-129 (18.12.26), 129-119 (30.12.25, sân Jazz); Jazz thắng 105-103 (03.11.25). Trúng cửa -4.5 là 2 trong 3 trận (67%), chưa tới 70%.",
-   "form": "Celtics thắng cả 10 trận gần nhất, gồm 134-120 Cavaliers, 131-85 Heat và 115-100 Bulls (sân khách). Jazz thắng 3/10. Celtics thắng cách từ 5 điểm trong 8/10 trận. Đúng sân: Celtics sân khách 2/2, đối thủ của Jazz trên sân Jazz 1/4, gộp 3/6 (50%).",
-   "goals": "10 trận gần nhất: Celtics ghi 121,1, thủng 105,9 điểm. Jazz ghi 117,2, thủng 123,3 điểm. Ước tính Celtics hơn khoảng 10,7 điểm, cao hơn mức chấp 4.5.",
-   "squad": "Tin 31.12-1.1. Tatum (27 điểm mỗi trận, nhiều nhất đội) bị ghi chưa chắc đá vì nghỉ dưỡng sức, chưa phải là vắng, nên mục này chưa chấm được. Jazz thiếu nhiều người, trong đó có Bailey (14,8 điểm mỗi trận). Không thấy tin treo giò.",
-   "risk": "Nếu Tatum nghỉ thì nên bỏ kèo. 3 trong 4 trận sân nhà gần nhất Jazz chỉ thua đúng 4 điểm.",
+   "h2h": "6 lần gặp gần nhất, Celtics thắng 5: 107-104 sau hiệp phụ (23.12.26), 102-94 (26.01.26), 129-116 (23.03.25), 128-118 (05.03.25), 124-107 (07.04.24). Thua 108-114 (28.12.25). Trúng cửa +4.5 là 5/6 trận (83%).",
+   "form": "Celtics thắng cả 10 trận gần nhất, mới nhất 121-107 Jazz (1.1, không có Tatum), 115-100 Bulls, 134-120 Cavaliers. Blazers thắng 3/10. Đúng sân: Celtics sân khách trúng 3/3, đối thủ của Blazers trên sân Blazers trúng 2/3, gộp 5/6 (83%).",
+   "goals": "10 trận gần nhất: Celtics ghi 123,8, thủng 108,2 điểm. Blazers ghi 108,8, thủng 114,2 điểm. Ước tính Celtics hơn khoảng 10,5 điểm, đạt mức cần là -4.5.",
+   "squad": "Tin 1-2.1. Tatum (27,4 điểm mỗi trận, nhiều nhất đội) nghỉ trận gặp Jazz hôm qua, báo viết anh dự kiến đá trận này nhưng đội chưa xác nhận. George ghi 33 điểm hôm qua rồi rời sân cuối trận vì va tay. Chưa chắc nên mục này chưa chấm được. Không thấy tin treo giò.",
+   "risk": "Celtics đá trận thứ hai trong hai đêm liền nên có thể cho ngôi sao nghỉ. Nhà cái chỉ coi hai đội gần ngang nhau. Nếu cả Tatum và George nghỉ thì nên bỏ kèo.",
    "sources": [
     {
      "n": "Basketball-Reference (kết quả tháng 12)",
      "u": "https://www.basketball-reference.com/leagues/NBA_2027_games-december.html"
     },
     {
-     "n": "Bang The Book",
-     "u": "https://bangthebook.com/boston-celtics-vs-utah-jazz-prediction-2027-01-01/"
+     "n": "ESPN (lịch đấu Celtics)",
+     "u": "https://africa.espn.com/nba/team/schedule/_/name/bos/3"
     },
     {
-     "n": "HoopsNightly (đối đầu)",
-     "u": "https://hoopsnightly.com/games/2027-01-01-bos-at-uta"
+     "n": "Statz (đối đầu)",
+     "u": "https://statz.ai/nba/news/boston-celtics-vs-portland-trail-blazers-prediction-picks-odds-january-2-2027"
     },
     {
-     "n": "DraftKings Network (chấn thương 1.1)",
-     "u": "https://dknetwork.draftkings.com/2027/01/01/jayson-tatum-headlines-todays-nba-injury-report-friday-1-1-27-2/"
+     "n": "ESPN (chấn thương)",
+     "u": "https://www.espn.com.au/nba/injuries"
     },
     {
-     "n": "Roundtable (Tatum)",
-     "u": "https://roundtable.io/sports/nba/celtics/news/boston-celtics-two-key-players-listed-as-questionable-for-friday-game-vs-jazz"
+     "n": "Mcgoo (Tatum)",
+     "u": "https://www.mcgoo.com.au/is-jayson-tatum-playing-tonight-expected-back-at-portland-after-rest/"
     }
    ],
    "feed": {
     "src": "espn",
     "path": "basketball/nba",
-    "id": "401910240"
+    "id": "401910250"
    },
    "rule": {
     "t": "hcap",
     "side": "away",
-    "line": -4.5,
+    "line": 4.5,
     "ot": true
    }
   },
   {
-   "id": "bucks-76ers-u2325",
-   "time": "02:00 (mai)",
+   "id": "nuggets-knicks-u2325",
+   "time": "23:00",
    "sport": "Bóng rổ",
    "league": "NBA",
-   "match": "Milwaukee Bucks – Philadelphia 76ers",
+   "match": "Denver Nuggets – New York Knicks",
    "selection": "Xỉu 232.5 điểm (gồm hiệp phụ)",
    "market": [
-    1.51,
-    2.55
+    1.5,
+    2.6
    ],
    "bet": {
-    "u": "https://www.ifortuna.cz/sazeni/basketbal/usa-1/nba/milwaukee-bucks-philadelphia-76ers?tab=offer",
+    "u": "https://www.ifortuna.cz/sazeni/basketbal/usa-1/nba/denver-nuggets-new-york-knicks?tab=offer",
     "cz": "Počet bodů (včetně prodloužení) → Méně než 232.5"
    },
-   "grade": "B",
-   "reason": "14 trong 20 trận gần nhất của hai đội có dưới 233 điểm, vừa đủ mức 70%. Đối đầu thì ngược lại, hay nhiều điểm.",
-   "out": "Bucks mất Jaime Jaquez Jr. (cổ chân), Myles Turner (đầu gối), Kyle Kuzma (cơ bụng); Ryan Rollins (lưng) chưa chắc đá. 76ers mất Ariel Hukporti (gân gót); VJ Edgecombe (lưng), Kentavious Caldwell-Pope (ngón chân) chưa chắc đá.",
+   "grade": "A",
+   "reason": "15 trong 20 trận gần nhất của hai đội có dưới 233 điểm. Cả 7 trận sân khách gần nhất của Knicks đều dưới mức này.",
+   "out": "Nuggets mất Derrick Jones Jr. (háng), Rui Hachimura (ốm), Spencer Jones (ngón tay). Knicks mất Miles McBride (háng), Jordan Clarkson (bàn chân), Mohamed Diawara (bắp chân); OG Anunoby (ngón chân) và Landry Shamet chưa chắc đá.",
    "checks": {
-    "h2h": "no",
+    "h2h": "na",
     "form": "ok",
-    "venue": "no",
+    "venue": "ok",
     "goals": "ok",
     "squad": "ok",
     "motive": "na"
    },
-   "h2h": "5 lần gặp gần nhất, 76ers thắng cả 5: 132-129 (21.11.26), 127-116 (24.10.26), 126-106 (12.04.26), 139-122 (27.01.26), 116-101 (05.12.25). Chỉ 2 trong 5 trận dưới 232.5 điểm (40%).",
-   "form": "Tổng điểm 10 trận gần nhất. 76ers: 203, 218, 234, 219, 203, 221, 230, 236, 213, 240 (7 trận dưới 232.5). Bucks: 249, 223, 233, 232, 217, 221, 200, 205, 220, 239 (7 trận). Gộp lại 14/20 (70%). Đúng sân: Bucks sân nhà 3/4, 76ers sân khách 3/6, gộp 6/10 (60%).",
-   "goals": "10 trận gần nhất: 76ers ghi 108,8, thủng 112,9 điểm. Bucks ghi 105,4, thủng 118,5 điểm. Ước tính khoảng 222,8 điểm, thấp hơn mức 232.5.",
-   "squad": "Tin 31.12-1.1. Tay ghi điểm chính của hai đội (Tyrese Maxey, Tyler Herro) không có tên trong danh sách nghỉ. Người vắng của Bucks phần lớn là tay ghi điểm nên nghiêng về ít điểm. Không thấy tin treo giò.",
-   "risk": "Cả 2 lần gặp mùa này đều trên 240 điểm. Bucks vừa đá đêm 31.12 và thủng 128 điểm.",
+   "h2h": "Chỉ tìm được 2 lần gặp có tỷ số: Knicks thắng 142-103 (06.03.26, sân Nuggets) và 134-127 (04.02.26). Dưới 3 trận nên ghi là thiếu dữ liệu. Cả 2 trận đó đều nhiều điểm (245 và 261).",
+   "form": "Tổng điểm 10 trận gần nhất. Knicks: 202, 220, 227, 213, 207, 241, 184, 221, 226, 223 (9 trận dưới 232.5). Nuggets: 260, 231, 237, 220, 214, 242, 224, 227, 214, 237 (6 trận). Gộp lại 15/20 (75%). Đúng sân: Knicks sân khách 7/7, Nuggets sân nhà 3/4, gộp 10/11 (91%).",
+   "goals": "10 trận gần nhất: Nuggets ghi 120,1, thủng 110,5 điểm. Knicks ghi 106,7, thủng 109,7 điểm. Ước tính khoảng 223,5 điểm.",
+   "squad": "Tin 1-2.1. Tay ghi điểm chính của hai đội (Jamal Murray, Nikola Jokic, Jalen Brunson, Karl-Anthony Towns) không có tên trong danh sách nghỉ. Người vắng phần lớn là dự bị, nghiêng về ít điểm. Không thấy tin treo giò.",
+   "risk": "Hai lần gặp nhau năm ngoái đều vượt 240 điểm. Nuggets ghi tới 120 điểm mỗi trận.",
    "sources": [
     {
      "n": "Basketball-Reference (kết quả tháng 12)",
      "u": "https://www.basketball-reference.com/leagues/NBA_2027_games-december.html"
     },
     {
-     "n": "StatChasers (đối đầu)",
-     "u": "https://statchasers.com/nba/milwaukee-bucks-vs-philadelphia-76ers/2027-01-01/"
+     "n": "ABC News (10 trận, chấn thương)",
+     "u": "https://abcnews.com/Sports/wireStory/jokic-denver-knicks-conference-play-139295909"
     },
     {
-     "n": "HoopsNightly",
-     "u": "https://hoopsnightly.com/games/2027-01-01-phi-at-mil"
+     "n": "HoopsNightly (đối đầu)",
+     "u": "https://hoopsnightly.com/games/2027-01-02-nyk-at-den"
     },
     {
-     "n": "DraftKings Network (chấn thương 1.1)",
-     "u": "https://dknetwork.draftkings.com/2027/01/01/jayson-tatum-headlines-todays-nba-injury-report-friday-1-1-27-2/"
+     "n": "ESPN (chấn thương)",
+     "u": "https://www.espn.com.au/nba/injuries"
     }
    ],
    "feed": {
     "src": "espn",
     "path": "basketball/nba",
-    "id": "401910238"
+    "id": "401910242"
    },
    "rule": {
     "t": "under",
@@ -131,281 +131,320 @@
    }
   },
   {
-   "id": "wizards-spurs-95",
-   "time": "23:00",
+   "id": "pelicans-heat-u2375",
+   "time": "01:00 (mai)",
    "sport": "Bóng rổ",
    "league": "NBA",
-   "match": "Washington Wizards – San Antonio Spurs",
-   "selection": "Spurs chấp -9.5 (gồm hiệp phụ)",
+   "match": "New Orleans Pelicans – Miami Heat",
+   "selection": "Xỉu 237.5 điểm (gồm hiệp phụ)",
    "market": [
-    1.56,
-    2.43
+    1.5,
+    2.6
    ],
    "bet": {
-    "u": "https://www.ifortuna.cz/sazeni/basketbal/usa-1/nba/washington-wizards-san-antonio-spurs?tab=offer",
-    "cz": "Handicap v zápasu (včetně prodloužení) → San Antonio Spurs (-9.5)"
+    "u": "https://www.ifortuna.cz/sazeni/basketbal/usa-1/nba/new-orleans-pelicans-miami-heat?tab=offer",
+    "cz": "Počet bodů (včetně prodloužení) → Méně než 237.5"
    },
-   "grade": "B",
-   "reason": "Spurs thắng 9 trong 10 trận gần nhất, Wizards chỉ thắng 3/10. Cách biệt ước tính chỉ nhỉnh hơn mức chấp một chút.",
-   "out": "Spurs mất De'Aaron Fox, Keldon Johnson (cùng đau gân kheo), Jayden Quaintance (đầu gối). Wizards mất Kristaps Porzingis (ốm), Moses Moody (đầu gối), Justin Champagnie (bàn chân), Jamir Watkins (đầu gối), Anthony Davis (đang được trao đổi sang đội khác); Alex Sarr (ngón tay), Kyshawn George (háng), Will Riley (đau đầu) chưa chắc đá.",
+   "grade": "A",
+   "reason": "16 trong 20 trận gần nhất của hai đội có dưới 238 điểm. Pelicans thua cả 10 trận và chỉ ghi khoảng 102 điểm mỗi trận.",
+   "out": "Pelicans: Herbert Jones (cổ chân) và Michael Porter Jr. (ốm) chưa chắc đá; Zion Williamson (lưng) nhiều khả năng đá. Heat: Tim Hardaway Jr. (ốm) chưa chắc đá.",
+   "checks": {
+    "h2h": "ok",
+    "form": "ok",
+    "venue": "ok",
+    "goals": "ok",
+    "squad": "ok",
+    "motive": "na"
+   },
+   "h2h": "5 lần gặp gần nhất, Heat thắng 123-111 (11.02.26), 125-106 (04.01.26), 153-104 (11.04.25), 119-108 (01.01.25); Pelicans thắng 111-88 (22.03.24). 4 trong 5 trận dưới 237.5 điểm (80%).",
+   "form": "Tổng điểm 10 trận gần nhất. Heat: 245, 219, 223, 226, 250, 253, 216, 252, 214, 223 (6 trận dưới 237.5). Pelicans: 214, 227, 235, 205, 192, 206, 223, 203, 212, 227 (10 trận). Gộp lại 16/20 (80%). Đúng sân: Heat sân khách 4/5, Pelicans sân nhà 6/6, gộp 10/11 (91%).",
+   "goals": "10 trận gần nhất: Heat ghi 112,1, thủng 120,0 điểm. Pelicans ghi 102,5, thủng 111,9 điểm. Ước tính khoảng 223,2 điểm.",
+   "squad": "Tin 1.1. Tay ghi điểm chính của hai đội (Giannis Antetokounmpo 26,7 điểm, Zion Williamson 22,2 điểm mỗi trận) không bị báo nghỉ. Người chưa chắc đá phần lớn là tay ghi điểm nên nghiêng về ít điểm. Không thấy tin treo giò.",
+   "risk": "Heat thủng tới 120 điểm mỗi trận, 4 trong 10 trận gần nhất của họ vượt 244 điểm.",
+   "sources": [
+    {
+     "n": "Basketball-Reference (kết quả tháng 12)",
+     "u": "https://www.basketball-reference.com/leagues/NBA_2027_games-december.html"
+    },
+    {
+     "n": "StatChasers (đối đầu, chấn thương)",
+     "u": "https://statchasers.com/nba/miami-heat-vs-new-orleans-pelicans/2027-01-02/"
+    },
+    {
+     "n": "ESPN (chấn thương)",
+     "u": "https://www.espn.com.au/nba/injuries"
+    }
+   ],
+   "feed": {
+    "src": "espn",
+    "path": "basketball/nba",
+    "id": "401910244"
+   },
+   "rule": {
+    "t": "under",
+    "line": 237.5,
+    "ot": true
+   }
+  },
+  {
+   "id": "troyes-rennes-o25",
+   "time": "21:00",
+   "sport": "Bóng đá",
+   "league": "Pháp (Ligue 1)",
+   "match": "Troyes – Rennes",
+   "selection": "Tài 2.5 bàn (90 phút)",
+   "market": [
+    1.53,
+    2.55
+   ],
+   "bet": {
+    "u": "https://www.ifortuna.cz/sazeni/fotbal/francie-1/1-francie-1/troyes-rennes?tab=offer",
+    "cz": "Počet gólů v zápasu → Více než 2.5"
+   },
+   "grade": "A",
+   "reason": "10 trong 12 trận gần nhất của hai đội có từ 3 bàn. Rennes ghi nhiều nhất giải (32 bàn) và cũng thủng nhiều nhất (30 bàn).",
+   "out": "Rennes mất thủ môn chính Brice Samba (hông), Quentin Merlin (cơ), Ayanda Sishuba (treo giò). Troyes mất Renaud Ripart (đùi), Jérémy Le Douaron, Ismaël Boura (đùi), Yvann Titi (bắp chân); Paolo Gozzi chưa chắc đá.",
    "checks": {
     "h2h": "no",
+    "form": "ok",
+    "venue": "ok",
+    "goals": "ok",
+    "squad": "ok",
+    "motive": "na"
+   },
+   "h2h": "6 lần gặp gần nhất: Troyes thắng 1-0 (15.01.25), Rennes thắng 4-0 (14.05.23), hòa 1-1 (04.09.22), Rennes thắng 4-1 (20.02.22), hòa 2-2 (31.10.21), Rennes thắng 2-0 (24.02.18). 3 trong 6 trận có từ 3 bàn (50%).",
+   "form": "6 trận gần nhất mỗi đội, mọi giải. Troyes: 7-0 Saint-Paul (cúp), 1-0 Brest, 1-2 Lyon, 1-4 Nice, 3-1 Le Havre, 0-1 PSG (4 trận từ 3 bàn). Rennes: 6-0 Sablé (cúp), 4-2 Monaco, 2-1 Dinamo Zagreb, 4-3 Brest, 2-3 Toulouse, 1-3 Nijmegen (6 trận). Gộp lại 10/12 (83%). Đúng sân: Troyes sân nhà 2/2, Rennes sân khách 3/3.",
+   "goals": "Ở giải quốc nội sau 14 trận: Troyes ghi 13, thủng 24 bàn; Rennes ghi 32, thủng 30 bàn. Ước tính khoảng 3,5 bàn, cao hơn mức 2.5.",
+   "squad": "Tin 31.12-2.1. Hai tay ghi bàn nhiều nhất (Esteban Lepaul của Rennes, 12 bàn mọi giải; Antoine Mille của Troyes, 3 bàn) không có tên trong danh sách nghỉ. Rennes thiếu thủ môn chính nên nghiêng về nhiều bàn. Troyes thiếu hai tiền đạo Ripart và Le Douaron.",
+   "risk": "Troyes ghi ít (13 bàn sau 14 trận) và thiếu hai tiền đạo. Hai trận cúp thắng 7-0 và 6-0 là gặp đội hạng dưới. Hai đội vừa nghỉ đông khoảng 2 tuần.",
+   "sources": [
+    {
+     "n": "Sports Mole",
+     "u": "https://www.sportsmole.co.uk/football/troyes/preview/troyes-vs-rennes-prediction-team-news-lineups_612133.html"
+    },
+    {
+     "n": "Sports Mole (kết quả, đối đầu)",
+     "u": "https://www.sportsmole.co.uk/football/ligue-1/troyes-vs-rennes_game_264972.html"
+    },
+    {
+     "n": "SportyTrader (kết quả, ghi bàn)",
+     "u": "https://www.sportytrader.com/resultat-direct/estac-troyes-rennes-8532535/"
+    },
+    {
+     "n": "The Football Faithful (lực lượng)",
+     "u": "https://thefootballfaithful.com/troyes-vs-rennes-prediction-odds-02-01-2027/"
+    }
+   ],
+   "feed": {
+    "src": "espn",
+    "path": "soccer/all",
+    "id": "401876360"
+   },
+   "rule": {
+    "t": "over",
+    "line": 2.5
+   }
+  },
+  {
+   "id": "suns-kings-85",
+   "time": "03:00 (mai)",
+   "sport": "Bóng rổ",
+   "league": "NBA",
+   "match": "Phoenix Suns – Sacramento Kings",
+   "selection": "Suns chấp -8.5 (gồm hiệp phụ)",
+   "market": [
+    1.49,
+    2.65
+   ],
+   "bet": {
+    "u": "https://www.ifortuna.cz/sazeni/basketbal/usa-1/nba/phoenix-suns-sacramento-kings?tab=offer",
+    "cz": "Handicap v zápasu (včetně prodloužení) → Phoenix Suns (-8.5)"
+   },
+   "grade": "B",
+   "reason": "Suns thắng 8/10 trận gần nhất, Kings chỉ thắng 2/10 và 4 trận từ đầu mùa. Nhưng mức chấp 8.5 khá cao so với số liệu.",
+   "out": "Suns mất Dillon Brooks (đầu gối), Mark Williams (vai), Koa Peat (cổ chân); Dejounte Murray (ốm) chưa chắc đá. Kings mất Gabe Vincent (đầu gối), Ben Simmons (gân gót), Leaky Black (bàn chân); De'Andre Hunter (hông) chưa chắc đá.",
+   "checks": {
+    "h2h": "ok",
     "form": "ok",
     "venue": "no",
     "goals": "ok",
     "squad": "no",
     "motive": "na"
    },
-   "h2h": "10 lần gặp gần nhất Spurs thắng 7, gồm 124-113 (21.12.25), 119-94 (18.12.25), 131-121 (10.02.25). Trúng cửa -9.5 là 4 trong 10 trận (40%), trong đó có cả 3 trận gần nhất.",
-   "form": "Spurs thắng 9/10, đang thắng 7 trận liền, gần nhất 115-93 Hornets (31.12), 123-104 Grizzlies, 132-96 Hawks. Wizards thắng 3/10. Spurs thắng cách từ 10 điểm trong 6/10 trận. Đúng sân: Spurs sân khách 4/7, đối thủ của Wizards trên sân Wizards 1/5, gộp 5/12 (42%).",
-   "goals": "10 trận gần nhất: Spurs ghi 111,4, thủng 99,0 điểm. Wizards ghi 106,5, thủng 113,5 điểm. Ước tính Spurs hơn khoảng 9,7 điểm, vừa đủ cho mức chấp 9.5.",
-   "squad": "Tin 31.12-1.1. Spurs thiếu Fox và Keldon Johnson (đã vắng từ trận trước) nên không Đạt. Victor Wembanyama vừa ghi 31 điểm đêm 31.12 và không có tên trong danh sách nghỉ. Không thấy tin treo giò.",
-   "risk": "Spurs đá hai ngày liền, Wembanyama vừa đau cổ chân tuần trước nên có thể được cho nghỉ sát giờ; nếu vậy nên bỏ kèo. Dẫn xa thì đội mạnh hay cất trụ cột.",
+   "h2h": "4 lần gặp gần nhất Suns đều thắng cách từ 11 điểm: 116-101 (02.12.26), 128-107 (18.11.26), 114-103 (03.03.26), 129-102 (02.01.26). Trúng cửa -8.5 cả 4 trận.",
+   "form": "Suns thắng 8/10 trận gần nhất, mới nhất 121-102 Knicks, 123-117 76ers, 110-107 Warriors. Kings thắng 2/10, vừa thua 105-129 Nets và 85-128 76ers. Nhưng Suns chỉ thắng cách từ 9 điểm trong 4/10 trận. Đúng sân: Suns sân nhà 2/5, đối thủ của Kings khi Kings đi khách 3/4, gộp 5/9 (56%).",
+   "goals": "10 trận gần nhất: Suns ghi 113,2, thủng 109,0 điểm. Kings ghi 107,2, thủng 120,4 điểm. Ước tính Suns hơn khoảng 8,7 điểm, vừa đủ qua mức chấp 8.5.",
+   "squad": "Tin 1-2.1. Devin Booker (27,4 điểm mỗi trận, nhiều nhất đội) không có tên trong danh sách nghỉ. Suns thiếu Brooks và trung phong Williams nên mục này không Đạt. Không thấy tin treo giò.",
+   "risk": "Suns hay thắng sát: 6 trong 10 trận gần nhất thắng dưới 9 điểm hoặc thua. Dẫn xa sớm thì cuối trận có thể cho dự bị vào.",
    "sources": [
     {
      "n": "Basketball-Reference (kết quả tháng 12)",
      "u": "https://www.basketball-reference.com/leagues/NBA_2027_games-december.html"
     },
     {
-     "n": "ESPN (Spurs – Hornets 31.12)",
-     "u": "https://www.espn.com/nba/game/_/gameId/401910226/spurs-hornets"
+     "n": "HoopsNightly (đối đầu)",
+     "u": "https://hoopsnightly.com/games/2027-01-02-sac-at-phx"
     },
     {
-     "n": "Ticket 760 (chấn thương)",
-     "u": "https://ticket760.iheart.com/content/2027-01-01-spurs-vs-wizards-injury-report-jan-1/"
+     "n": "Fox Sports Radio (chấn thương)",
+     "u": "https://foxsports1450.iheart.com/content/2027-01-02-kings-vs-suns-injury-report-jan-2/"
     },
     {
-     "n": "IBTimes",
-     "u": "https://www.ibtimes.com.au/wembanyama-spurs-wizards-new-years-day-preview-1882625"
-    },
-    {
-     "n": "Champs or Chumps (đối đầu)",
-     "u": "https://champsorchumps.us/team/nba/washington-wizards/head-to-head/san-antonio-spurs"
+     "n": "ESPN (chấn thương)",
+     "u": "https://www.espn.com.au/nba/injuries"
     }
    ],
    "feed": {
     "src": "espn",
     "path": "basketball/nba",
-    "id": "401910235"
+    "id": "401910249"
    },
    "rule": {
     "t": "hcap",
-    "side": "away",
-    "line": -9.5,
+    "side": "home",
+    "line": -8.5,
     "ot": true
    }
   },
   {
-   "id": "predators-panthers-u65",
-   "time": "20:07",
-   "sport": "Khúc côn cầu",
-   "league": "NHL",
-   "match": "Nashville Predators – Florida Panthers",
-   "selection": "Xỉu 6.5 bàn (chỉ tính 60 phút)",
+   "id": "hornets-cavaliers-p75",
+   "time": "19:00",
+   "sport": "Bóng rổ",
+   "league": "NBA",
+   "match": "Charlotte Hornets – Cleveland Cavaliers",
+   "selection": "Hornets được chấp +7.5 (gồm hiệp phụ)",
    "market": [
-    1.57,
-    2.43
+    1.49,
+    2.65
    ],
    "bet": {
-    "u": "https://www.ifortuna.cz/sazeni/hokej/usa-3/nhl/nashville-predators-florida-panthers?tab=offer",
-    "cz": "Počet gólů v zápasu → Méně než 6.5"
+    "u": "https://www.ifortuna.cz/sazeni/basketbal/usa-1/nba/charlotte-hornets-cleveland-cavaliers?tab=offer",
+    "cz": "Handicap v zápasu (včetně prodloužení) → Charlotte Hornets (+7.5)"
    },
    "grade": "B",
-   "reason": "14 trong 20 trận gần nhất của hai đội và 7 trong 10 lần gặp nhau có tối đa 6 bàn trong 60 phút. Bốn ngày trước hai đội chỉ có 4 bàn.",
-   "out": "Nashville mất Mavrik Bourque (thân trên); Ross Colton (thân trên) chưa chắc đá. Florida mất Jonah Gadjovich (cổ).",
+   "reason": "Hornets thắng 8/10 trận gần nhất, Cavaliers thắng 6/10. Hornets thua tối đa 7 điểm vẫn trúng.",
+   "out": "Hornets mất Kon Knueppel (đùi) và Coby White (háng). Cavaliers mất Nae'Qwan Tomlin (lưng); Jarrett Allen (đầu gối) và Jaylon Tyson (cổ chân) chưa chắc đá.",
    "checks": {
     "h2h": "ok",
     "form": "ok",
     "venue": "no",
     "goals": "ok",
-    "squad": "ok",
+    "squad": "no",
     "motive": "na"
    },
-   "h2h": "10 lần gặp gần nhất: Florida thắng 3-2 sau hiệp phụ (28.12.26), 8-3, 4-1, 6-2, 4-1, 4-1; Nashville thắng 2-1 sau hiệp phụ, 3-0, 2-1, 7-3. Có tối đa 6 bàn trong 60 phút: 7/10 (70%).",
-   "form": "Số bàn trong 60 phút, 10 trận gần nhất. Florida: 10, 2, 8, 6, 6, 5, 12, 5, 4, 6 (7 trận tối đa 6 bàn). Nashville: 11, 6, 4, 10, 6, 5, 4, 4, 4, 8 (7 trận). Gộp lại 14/20 (70%). Đúng sân: Nashville sân nhà 2/3, Florida sân khách 2/3, gộp 4/6 (67%).",
-   "goals": "Tính trong 60 phút, 10 trận gần nhất: Florida ghi 3,7, thủng 2,7 bàn. Nashville ghi 3,3, thủng 2,9 bàn. Ước tính khoảng 6,3 bàn, chỉ thấp hơn mức 6.5 một chút.",
-   "squad": "Tin 31.12. Bourque là tiền đạo nên anh vắng nghiêng về ít bàn. Juuse Saros (Nashville) và Jacob Markstrom (Florida) đều có tên trong đội hình dự kiến, chưa rõ ai bắt chính. Không thấy tin treo giò.",
-   "risk": "Biên rất mỏng. Nếu thủ môn dự bị bắt chính thì dễ nhiều bàn hơn. Cả hai đội đều có vài trận từ 10 bàn trong tháng 12.",
-   "sources": [
-    {
-     "n": "Hockey-Reference (Florida)",
-     "u": "https://www.hockey-reference.com/teams/FLA/2027_games.html"
-    },
-    {
-     "n": "Hockey-Reference (Nashville)",
-     "u": "https://www.hockey-reference.com/teams/NSH/2027_games.html"
-    },
-    {
-     "n": "Elite Prospects (đối đầu)",
-     "u": "https://www.eliteprospects.com/games/h2h/florida-panthers-vs-nashville-predators-62-65"
-    },
-    {
-     "n": "NHL.com (lực lượng)",
-     "u": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season"
-    },
-    {
-     "n": "Bang The Book",
-     "u": "https://bangthebook.com/florida-panthers-vs-nashville-predators-prediction-2027-01-01/"
-    }
-   ],
-   "feed": {
-    "src": "espn",
-    "path": "hockey/nhl",
-    "id": "401893042"
-   },
-   "rule": {
-    "t": "under",
-    "line": 6.5
-   },
-   "live": {
-    "score": "3-3",
-    "at": "23:49",
-    "state": "end",
-    "result": "win"
-   }
-  },
-  {
-   "id": "cardiff-guildford",
-   "time": "17:00",
-   "sport": "Khúc côn cầu",
-   "league": "Anh (Elite League)",
-   "match": "Cardiff Devils – Guildford Flames",
-   "selection": "Cardiff thắng (chỉ tính 60 phút)",
-   "market": [
-    1.5,
-    4.7,
-    4.3
-   ],
-   "bet": {
-    "u": "https://www.ifortuna.cz/sazeni/hokej/anglie-6/1-britanie/cardiff-guildford?tab=offer",
-    "cz": "Výsledek zápasu → Cardiff"
-   },
-   "grade": "B",
-   "reason": "Cardiff thắng 4 trong 5 trận gần nhất và vừa thắng chính Guildford 7-3 hôm 30.12.",
-   "out": "",
-   "checks": {
-    "h2h": "no",
-    "form": "ok",
-    "venue": "no",
-    "goals": "ok",
-    "squad": "na",
-    "motive": "na"
-   },
-   "h2h": "10 lần gặp gần nhất, Cardiff thắng trong 60 phút 6 trận (60%): 7-3 (30.12.26), 6-1 (31.10.26), 3-1 (12.09.26), 4-1, 4-3, 7-1. Trượt 4 trận: thua 1-5 (19.09.26), 3-5, 0-1, và trận 15.02.26 hòa sau 60 phút rồi mới thắng 3-2.",
-   "form": "Chỉ có số liệu 5 trận gần nhất mỗi đội. Cardiff thắng 4/5: 7-3 Guildford, 3-1 và 4-2 Coventry, 8-2 Dundee, thua 4-5 Dundee. Guildford thắng 2/5: thua 3-7 Cardiff, 4-5 Manchester, 3-4 Nottingham, thắng 3-0 Manchester, 5-1 Fife. Đúng sân: Cardiff sân nhà 2/2, đối thủ thắng Guildford khi Guildford đi khách 0/2, gộp 2/4 (50%).",
-   "goals": "5 trận gần nhất: Cardiff ghi 5,2, thủng 2,6 bàn. Guildford ghi 3,6, thủng 3,4 bàn. Ước tính Cardiff hơn khoảng 1,2 bàn.",
-   "squad": "Không tìm được tin chấn thương hay treo giò của cả hai đội. Trận 30.12 Christian Stoever bắt cho Cardiff, Justin Fazio bắt cho Guildford.",
-   "risk": "Hòa sau 60 phút là trượt dù Cardiff thắng hiệp phụ. Số liệu ít (5 trận) và không có tin lực lượng. Guildford thắng cả 2 trận sân khách gần nhất.",
-   "sources": [
-    {
-     "n": "Scores24",
-     "u": "https://scores24.live/en/ice-hockey/m-01-01-2027-cardiff-devils-guildford-flames-prediction"
-    },
-    {
-     "n": "Elite Prospects (đối đầu)",
-     "u": "https://www.eliteprospects.com/games/h2h/cardiff-devils-vs-guildford-flames-205-1106"
-    },
-    {
-     "n": "Elite League",
-     "u": "https://www.eliteleague.co.uk/article/5876-devils-win-big-on-road"
-    },
-    {
-     "n": "Sportin Wales",
-     "u": "https://sportin.wales/cardiff-devils-guildford-flames-7-3-comeback/"
-    }
-   ],
-   "live": {
-    "score": "4-1",
-    "at": "23:49",
-    "state": "end",
-    "result": "win"
-   }
-  }
- ],
- "mid": [
-  {
-   "id": "jazz-celtics-65",
-   "time": "03:30 (mai)",
-   "sport": "Bóng rổ",
-   "league": "NBA",
-   "match": "Utah Jazz – Boston Celtics",
-   "selection": "Celtics chấp -6.5 (gồm hiệp phụ)",
-   "market": [
-    1.7,
-    2.17
-   ],
-   "bet": {
-    "u": "https://www.ifortuna.cz/sazeni/basketbal/usa-1/nba/utah-jazz-boston-celtics?tab=offer",
-    "cz": "Handicap v zápasu (včetně prodloužení) → Boston Celtics (-6.5)"
-   },
-   "grade": "M",
-   "reason": "Cùng lý do với kèo chính nhưng Celtics phải thắng cách từ 7 điểm.",
-   "out": "Jazz mất Ace Bailey (hông), Jusuf Nurkic (bàn chân), Jaxson Hayes (đầu gối), Josh Green (cổ chân), Darryn Peterson (háng). Celtics: Jayson Tatum và Mitchell Robinson chưa chắc đá (nghỉ dưỡng sức), Devin Carter (cổ tay) nhiều khả năng nghỉ.",
-   "checks": {
-    "h2h": "no",
-    "form": "ok",
-    "venue": "no",
-    "goals": "ok",
-    "squad": "na",
-    "motive": "na"
-   },
-   "h2h": "3 lần gặp gần nhất: Celtics thắng 144-129 (18.12.26), 129-119 (30.12.25, sân Jazz); Jazz thắng 105-103 (03.11.25). Trúng cửa -6.5 là 2 trong 3 trận (67%): nghiêng về cửa này nhưng chưa tới 70%.",
-   "form": "Celtics thắng cả 10 trận gần nhất, gồm 134-120 Cavaliers, 131-85 Heat và 115-100 Bulls (sân khách). Jazz thắng 3/10. Celtics thắng cách từ 7 điểm trong 7/10 trận. Đúng sân: Celtics sân khách 2/2, đối thủ của Jazz trên sân Jazz 1/4, gộp 3/6 (50%).",
-   "goals": "10 trận gần nhất: Celtics ghi 121,1, thủng 105,9 điểm. Jazz ghi 117,2, thủng 123,3 điểm. Ước tính Celtics hơn khoảng 10,7 điểm, cao hơn mức chấp 6.5.",
-   "squad": "Tin 31.12-1.1. Tatum (27 điểm mỗi trận, nhiều nhất đội) bị ghi chưa chắc đá vì nghỉ dưỡng sức, chưa phải là vắng, nên mục này chưa chấm được. Jazz thiếu nhiều người, trong đó có Bailey (14,8 điểm mỗi trận). Không thấy tin treo giò.",
-   "risk": "Cùng trận với kèo chính: Tatum nghỉ hoặc Jazz bám sát thì dễ trượt cả hai. 3 trong 4 trận sân nhà gần nhất Jazz chỉ thua đúng 4 điểm.",
+   "h2h": "4 lần gặp gần nhất có tỷ số: Hornets thắng 124-112 (09.11.26); Cavaliers thắng 118-113 (20.02.26), 94-87 (21.01.26), 139-132 (22.12.25). Hornets không thua quá 7 điểm trận nào, trúng cửa +7.5 cả 4.",
+   "form": "Hornets thắng 8/10 trận gần nhất, gồm 102-79 Magic, 129-123 Heat, 111-107 Hawks; vừa thua 93-115 Spurs. Cavaliers thắng 6/10. Đúng sân: Hornets sân nhà trúng 5/7, đối thủ của Cavaliers khi Cavaliers đi khách trúng 2/4, gộp 7/11 (64%).",
+   "goals": "10 trận gần nhất: Hornets ghi 111,9, thủng 104,7 điểm. Cavaliers ghi 118,7, thủng 115,1 điểm. Ước tính Hornets hơn khoảng 1,8 điểm, đạt mức cần là -7.5.",
+   "squad": "Tin 1-2.1. Brandon Miller (19,7 điểm mỗi trận, nhiều nhất Hornets) không có tên trong danh sách nghỉ. Hornets thiếu hai tay ném Knueppel và White nên mục này không Đạt. Không thấy tin treo giò.",
+   "risk": "Hornets vừa thua đậm Spurs 22 điểm. Cavaliers ghi gần 119 điểm mỗi trận, có Donovan Mitchell.",
    "sources": [
     {
      "n": "Basketball-Reference (kết quả tháng 12)",
      "u": "https://www.basketball-reference.com/leagues/NBA_2027_games-december.html"
     },
     {
-     "n": "Bang The Book",
-     "u": "https://bangthebook.com/boston-celtics-vs-utah-jazz-prediction-2027-01-01/"
-    },
-    {
      "n": "HoopsNightly (đối đầu)",
-     "u": "https://hoopsnightly.com/games/2027-01-01-bos-at-uta"
+     "u": "https://hoopsnightly.com/games/2027-01-02-cle-at-cha"
     },
     {
-     "n": "DraftKings Network (chấn thương 1.1)",
-     "u": "https://dknetwork.draftkings.com/2027/01/01/jayson-tatum-headlines-todays-nba-injury-report-friday-1-1-27-2/"
+     "n": "Cavaliers Nation (chấn thương)",
+     "u": "https://cavaliersnation.com/2027/01/01/cavs-vs-hornets-injury-report-jarrett-allen-jaylon-tyson-questionable"
     },
     {
-     "n": "Roundtable (Tatum)",
-     "u": "https://roundtable.io/sports/nba/celtics/news/boston-celtics-two-key-players-listed-as-questionable-for-friday-game-vs-jazz"
+     "n": "ESPN (chấn thương)",
+     "u": "https://www.espn.com.au/nba/injuries"
     }
    ],
    "feed": {
     "src": "espn",
     "path": "basketball/nba",
-    "id": "401910240"
+    "id": "401910241"
    },
    "rule": {
     "t": "hcap",
-    "side": "away",
-    "line": -6.5,
+    "side": "home",
+    "line": 7.5,
     "ot": true
    }
   },
   {
-   "id": "predators-panthers-fla",
-   "time": "20:07",
-   "sport": "Khúc côn cầu",
-   "league": "NHL",
-   "match": "Nashville Predators – Florida Panthers",
-   "selection": "Florida thắng (gồm hiệp phụ và luân lưu)",
+   "id": "bulls-lakers-u2395",
+   "time": "02:00 (mai)",
+   "sport": "Bóng rổ",
+   "league": "NBA",
+   "match": "Chicago Bulls – Los Angeles Lakers",
+   "selection": "Xỉu 239.5 điểm (gồm hiệp phụ)",
    "market": [
-    1.78,
-    2.05
+    1.49,
+    2.65
    ],
    "bet": {
-    "u": "https://www.ifortuna.cz/sazeni/hokej/usa-3/nhl/nashville-predators-florida-panthers?tab=offer",
-    "cz": "Vítěz zápasu do rozhodnutí → Florida Panthers"
+    "u": "https://www.ifortuna.cz/sazeni/basketbal/usa-1/nba/chicago-bulls-la-lakers?tab=offer",
+    "cz": "Počet bodů (včetně prodloužení) → Méně než 239.5"
    },
-   "grade": "M",
-   "reason": "Florida thắng 7 trong 10 trận gần nhất và 6 trong 10 lần gặp nhau. Hai đội khá ngang nhau nên xác suất chỉ khoảng 53%.",
-   "out": "Nashville mất Mavrik Bourque (thân trên); Ross Colton (thân trên) chưa chắc đá. Florida mất Jonah Gadjovich (cổ).",
+   "grade": "B",
+   "reason": "14 trong 20 trận gần nhất của hai đội có dưới 240 điểm. Nhưng các lần gặp nhau thường rất nhiều điểm.",
+   "out": "Lakers: trung phong Walker Kessler (ốm) nghỉ trận trước, hôm nay chưa chắc đá. Bulls mất Jalen Smith (bắp chân); Josh Giddey (lưng) chưa chắc đá.",
+   "checks": {
+    "h2h": "no",
+    "form": "ok",
+    "venue": "ok",
+    "goals": "ok",
+    "squad": "no",
+    "motive": "na"
+   },
+   "h2h": "5 lần gặp gần nhất: Lakers thắng 142-130 (12.03.26), 129-118 (26.01.26), 141-132 (25.01.24); Bulls thắng 119-117 (27.03.25), 146-115 (22.03.25). Chỉ 1 trong 5 trận dưới 239.5 điểm (20%), không ủng hộ kèo này.",
+   "form": "Tổng điểm 10 trận gần nhất. Lakers: 214, 239, 247, 220, 217, 242, 230, 208, 244, 227 (7 trận dưới 239.5). Bulls: 222, 245, 227, 218, 235, 250, 253, 221, 223, 215 (7 trận). Gộp lại 14/20 (70%). Đúng sân: Lakers sân khách 3/4, Bulls sân nhà 4/5, gộp 7/9 (78%).",
+   "goals": "10 trận gần nhất: Lakers ghi 115,7, thủng 113,1 điểm. Bulls ghi 116,6, thủng 114,3 điểm. Ước tính khoảng 229,8 điểm, thấp hơn mức 239.5.",
+   "squad": "Tin 31.12-1.1. Luka Doncic (36,1 điểm mỗi trận) không có tên trong danh sách nghỉ. Hai đội có thể thiếu người cao (Kessler, Smith) nên phòng thủ dưới rổ yếu hơn, mục này không Đạt. Không thấy tin treo giò.",
+   "risk": "Lịch sử đối đầu toàn trận nhiều điểm. Kết quả vừa đúng ngưỡng 70%, dư địa ít.",
+   "sources": [
+    {
+     "n": "Basketball-Reference (kết quả tháng 12)",
+     "u": "https://www.basketball-reference.com/leagues/NBA_2027_games-december.html"
+    },
+    {
+     "n": "StatChasers (đối đầu, chấn thương)",
+     "u": "https://statchasers.com/nba/chicago-bulls-vs-los-angeles-lakers/2027-01-02/"
+    },
+    {
+     "n": "HoopsNightly",
+     "u": "https://hoopsnightly.com/games/2027-01-02-lal-at-chi"
+    },
+    {
+     "n": "ESPN (chấn thương)",
+     "u": "https://www.espn.com.au/nba/injuries"
+    }
+   ],
+   "feed": {
+    "src": "espn",
+    "path": "basketball/nba",
+    "id": "401910246"
+   },
+   "rule": {
+    "t": "under",
+    "line": 239.5,
+    "ot": true
+   }
+  },
+  {
+   "id": "warriors-nets-u2325",
+   "time": "02:30 (mai)",
+   "sport": "Bóng rổ",
+   "league": "NBA",
+   "match": "Golden State Warriors – Brooklyn Nets",
+   "selection": "Xỉu 232.5 điểm (gồm hiệp phụ)",
+   "market": [
+    1.5,
+    2.6
+   ],
+   "bet": {
+    "u": "https://www.ifortuna.cz/sazeni/basketbal/usa-1/nba/golden-state-warriors-brooklyn-nets?tab=offer",
+    "cz": "Počet bodů (včetně prodloužení) → Méně než 232.5"
+   },
+   "grade": "B",
+   "reason": "14 trong 20 trận gần nhất của hai đội có dưới 233 điểm, Warriors đang thiếu nhiều người ghi điểm.",
+   "out": "Warriors mất Jimmy Butler (đầu gối), Brandin Podziemski (cơ bụng), De'Anthony Melton (đầu gối); Gary Payton II (đầu gối) nhiều khả năng nghỉ; Stephen Curry (đầu gối) chưa chắc nhưng HLV nói có thể đá. Nets mất Nolan Traore (đùi).",
    "checks": {
     "h2h": "no",
     "form": "ok",
@@ -414,63 +453,235 @@
     "squad": "ok",
     "motive": "na"
    },
-   "h2h": "10 lần gặp gần nhất: Florida thắng 6, gồm 3-2 sau hiệp phụ (28.12.26), 8-3, 4-1, 6-2, 4-1, 4-1; Nashville thắng 4: 2-1 sau hiệp phụ, 3-0, 2-1, 7-3. Nghiêng về Florida (60%) nhưng chưa tới 70%.",
-   "form": "Florida thắng 7/10 trận gần nhất, đang thắng 3 trận liền: 4-3 Buffalo (luân lưu), 3-2 Nashville (hiệp phụ), 4-1 Tampa Bay. Nashville thắng 6/10. Đúng sân: Florida sân khách 1/3, đối thủ thắng trên sân Nashville 2/3, gộp 3/6 (50%).",
-   "goals": "Tính trong 60 phút, 10 trận gần nhất: Florida ghi 3,7, thủng 2,7 bàn. Nashville ghi 3,3, thủng 2,9 bàn. Ước tính Florida hơn khoảng 0,3 bàn.",
-   "squad": "Tin 31.12. Florida gần như đủ người, có Aleksander Barkov, Sam Reinhart và Matthew Tkachuk. Chưa rõ Jacob Markstrom hay Akira Schmid bắt chính. Không thấy tin treo giò.",
-   "risk": "Hai trận thắng gần nhất của Florida đều phải qua hiệp phụ hoặc luân lưu. 2 trong 3 trận sân khách gần nhất Florida thua.",
+   "h2h": "5 lần gặp gần nhất: Warriors thắng 109-106 (25.03.26), 120-107 (29.12.25), 121-119 (06.03.25), 109-98 (05.02.24); Nets thắng 128-120 (25.11.24). 3 trong 5 trận dưới 232.5 điểm (60%), chưa tới 70%.",
+   "form": "Tổng điểm 10 trận gần nhất. Warriors: 264, 235, 227, 217, 246, 223, 224, 209, 217, 211 (7 trận dưới 232.5). Nets: 214, 242, 198, 207, 207, 184, 223, 221, 250, 234 (7 trận). Gộp lại 14/20 (70%). Đúng sân: Warriors sân nhà 3/4, Nets sân khách 2/4, gộp 5/8 (63%).",
+   "goals": "10 trận gần nhất: Warriors ghi 111,6, thủng 115,7 điểm. Nets ghi 109,6, thủng 108,4 điểm. Ước tính khoảng 222,7 điểm, thấp hơn mức 232.5.",
+   "squad": "Tin 1-2.1. Người vắng của Warriors phần lớn là tay ghi điểm nên nghiêng về ít điểm. Curry (28,4 điểm) và Julius Randle của Nets (22,5 điểm) hiện chưa bị báo nghỉ. Không thấy tin treo giò.",
+   "risk": "Hai trận gần nhất của Nets đều vượt 232.5 điểm (250 và 234). Nếu Curry nghỉ thì số liệu phong độ này không còn đúng.",
    "sources": [
     {
-     "n": "Hockey-Reference (Florida)",
-     "u": "https://www.hockey-reference.com/teams/FLA/2027_games.html"
+     "n": "Basketball-Reference (kết quả tháng 12)",
+     "u": "https://www.basketball-reference.com/leagues/NBA_2027_games-december.html"
     },
     {
-     "n": "Hockey-Reference (Nashville)",
-     "u": "https://www.hockey-reference.com/teams/NSH/2027_games.html"
+     "n": "StatChasers (đối đầu, chấn thương)",
+     "u": "https://statchasers.com/nba/brooklyn-nets-vs-golden-state-warriors/2027-01-02/"
     },
     {
-     "n": "Elite Prospects (đối đầu)",
-     "u": "https://www.eliteprospects.com/games/h2h/florida-panthers-vs-nashville-predators-62-65"
+     "n": "iHeart Sports (chấn thương)",
+     "u": "https://iheartsportsbayarea.iheart.com/content/2027-01-02-nets-vs-warriors-predictions-odds-stats-jan-2/"
     },
     {
-     "n": "NHL.com (lực lượng)",
-     "u": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season"
-    },
-    {
-     "n": "Bang The Book",
-     "u": "https://bangthebook.com/florida-panthers-vs-nashville-predators-prediction-2027-01-01/"
+     "n": "ESPN (chấn thương)",
+     "u": "https://www.espn.com.au/nba/injuries"
     }
    ],
    "feed": {
     "src": "espn",
-    "path": "hockey/nhl",
-    "id": "401893042"
+    "path": "basketball/nba",
+    "id": "401910248"
+   },
+   "rule": {
+    "t": "under",
+    "line": 232.5,
+    "ot": true
+   }
+  }
+ ],
+ "mid": [
+  {
+   "id": "nuggets-knicks-u2285",
+   "time": "23:00",
+   "sport": "Bóng rổ",
+   "league": "NBA",
+   "match": "Denver Nuggets – New York Knicks",
+   "selection": "Xỉu 228.5 điểm (gồm hiệp phụ)",
+   "market": [
+    1.73,
+    2.12
+   ],
+   "bet": {
+    "u": "https://www.ifortuna.cz/sazeni/basketbal/usa-1/nba/denver-nuggets-new-york-knicks?tab=offer",
+    "cz": "Počet bodů (včetně prodloužení) → Méně než 228.5"
+   },
+   "grade": "M",
+   "reason": "14 trong 20 trận gần nhất của hai đội có dưới 229 điểm. Xác suất chỉ khoảng 55%.",
+   "out": "Nuggets mất Derrick Jones Jr. (háng), Rui Hachimura (ốm), Spencer Jones (ngón tay). Knicks mất Miles McBride (háng), Jordan Clarkson (bàn chân), Mohamed Diawara (bắp chân); OG Anunoby (ngón chân) và Landry Shamet chưa chắc đá.",
+   "checks": {
+    "h2h": "na",
+    "form": "ok",
+    "venue": "ok",
+    "goals": "ok",
+    "squad": "ok",
+    "motive": "na"
+   },
+   "h2h": "Chỉ tìm được 2 lần gặp có tỷ số: Knicks thắng 142-103 (06.03.26, sân Nuggets) và 134-127 (04.02.26). Dưới 3 trận nên ghi là thiếu dữ liệu. Cả 2 trận đó đều nhiều điểm (245 và 261).",
+   "form": "Tổng điểm 10 trận gần nhất. Knicks: 202, 220, 227, 213, 207, 241, 184, 221, 226, 223 (9 trận dưới 228.5). Nuggets: 260, 231, 237, 220, 214, 242, 224, 227, 214, 237 (5 trận). Gộp lại 14/20 (70%). Đúng sân: Knicks sân khách 7/7, Nuggets sân nhà 3/4, gộp 10/11 (91%).",
+   "goals": "10 trận gần nhất: Nuggets ghi 120,1, thủng 110,5 điểm. Knicks ghi 106,7, thủng 109,7 điểm. Ước tính khoảng 223,5 điểm.",
+   "squad": "Tin 1-2.1. Tay ghi điểm chính của hai đội (Jamal Murray, Nikola Jokic, Jalen Brunson, Karl-Anthony Towns) không có tên trong danh sách nghỉ. Người vắng phần lớn là dự bị, nghiêng về ít điểm. Không thấy tin treo giò.",
+   "risk": "Nuggets có 5 trong 10 trận gần nhất vượt mức này. Hai lần gặp nhau năm ngoái đều vượt 240 điểm.",
+   "sources": [
+    {
+     "n": "Basketball-Reference (kết quả tháng 12)",
+     "u": "https://www.basketball-reference.com/leagues/NBA_2027_games-december.html"
+    },
+    {
+     "n": "ABC News (10 trận, chấn thương)",
+     "u": "https://abcnews.com/Sports/wireStory/jokic-denver-knicks-conference-play-139295909"
+    },
+    {
+     "n": "HoopsNightly (đối đầu)",
+     "u": "https://hoopsnightly.com/games/2027-01-02-nyk-at-den"
+    },
+    {
+     "n": "ESPN (chấn thương)",
+     "u": "https://www.espn.com.au/nba/injuries"
+    }
+   ],
+   "feed": {
+    "src": "espn",
+    "path": "basketball/nba",
+    "id": "401910242"
+   },
+   "rule": {
+    "t": "under",
+    "line": 228.5,
+    "ot": true
+   }
+  },
+  {
+   "id": "pelicans-heat-u2335",
+   "time": "01:00 (mai)",
+   "sport": "Bóng rổ",
+   "league": "NBA",
+   "match": "New Orleans Pelicans – Miami Heat",
+   "selection": "Xỉu 233.5 điểm (gồm hiệp phụ)",
+   "market": [
+    1.73,
+    2.12
+   ],
+   "bet": {
+    "u": "https://www.ifortuna.cz/sazeni/basketbal/usa-1/nba/new-orleans-pelicans-miami-heat?tab=offer",
+    "cz": "Počet bodů (včetně prodloužení) → Méně než 233.5"
+   },
+   "grade": "M",
+   "reason": "15 trong 20 trận gần nhất của hai đội có dưới 234 điểm, Pelicans ghi rất ít. Xác suất chỉ khoảng 55%.",
+   "out": "Pelicans: Herbert Jones (cổ chân) và Michael Porter Jr. (ốm) chưa chắc đá; Zion Williamson (lưng) nhiều khả năng đá. Heat: Tim Hardaway Jr. (ốm) chưa chắc đá.",
+   "checks": {
+    "h2h": "no",
+    "form": "ok",
+    "venue": "ok",
+    "goals": "ok",
+    "squad": "ok",
+    "motive": "na"
+   },
+   "h2h": "5 lần gặp gần nhất, Heat thắng 123-111 (11.02.26), 125-106 (04.01.26), 153-104 (11.04.25), 119-108 (01.01.25); Pelicans thắng 111-88 (22.03.24). 3 trong 5 trận dưới 233.5 điểm (60%), nghiêng về xỉu nhưng chưa tới 70%.",
+   "form": "Tổng điểm 10 trận gần nhất. Heat: 245, 219, 223, 226, 250, 253, 216, 252, 214, 223 (6 trận dưới 233.5). Pelicans: 214, 227, 235, 205, 192, 206, 223, 203, 212, 227 (9 trận). Gộp lại 15/20 (75%). Đúng sân: Heat sân khách 4/5, Pelicans sân nhà 5/6, gộp 9/11 (82%).",
+   "goals": "10 trận gần nhất: Heat ghi 112,1, thủng 120,0 điểm. Pelicans ghi 102,5, thủng 111,9 điểm. Ước tính khoảng 223,2 điểm.",
+   "squad": "Tin 1.1. Tay ghi điểm chính của hai đội (Giannis Antetokounmpo 26,7 điểm, Zion Williamson 22,2 điểm mỗi trận) không bị báo nghỉ. Người chưa chắc đá phần lớn là tay ghi điểm nên nghiêng về ít điểm. Không thấy tin treo giò.",
+   "risk": "Heat thủng tới 120 điểm mỗi trận. 2 trong 5 lần gặp gần nhất vượt mức này.",
+   "sources": [
+    {
+     "n": "Basketball-Reference (kết quả tháng 12)",
+     "u": "https://www.basketball-reference.com/leagues/NBA_2027_games-december.html"
+    },
+    {
+     "n": "StatChasers (đối đầu, chấn thương)",
+     "u": "https://statchasers.com/nba/miami-heat-vs-new-orleans-pelicans/2027-01-02/"
+    },
+    {
+     "n": "ESPN (chấn thương)",
+     "u": "https://www.espn.com.au/nba/injuries"
+    }
+   ],
+   "feed": {
+    "src": "espn",
+    "path": "basketball/nba",
+    "id": "401910244"
+   },
+   "rule": {
+    "t": "under",
+    "line": 233.5,
+    "ot": true
+   }
+  },
+  {
+   "id": "blazers-celtics-bos",
+   "time": "04:00 (mai)",
+   "sport": "Bóng rổ",
+   "league": "NBA",
+   "match": "Portland Trail Blazers – Boston Celtics",
+   "selection": "Celtics thắng (gồm hiệp phụ)",
+   "market": [
+    1.8,
+    2.02
+   ],
+   "bet": {
+    "u": "https://www.ifortuna.cz/sazeni/basketbal/usa-1/nba/portland-trail-blazers-boston-celtics?tab=offer",
+    "cz": "Vítěz zápasu (včetně prodloužení) → Boston Celtics"
+   },
+   "grade": "M",
+   "reason": "Celtics thắng cả 10 trận gần nhất và 5 trong 6 lần gặp Blazers. Nhà cái chỉ cho khoảng 53% vì Celtics có thể cho ngôi sao nghỉ.",
+   "out": "Blazers mất Shaedon Sharpe (đầu gối), Vit Krejci (cổ chân); Ja Morant (ốm) chưa chắc đá. Celtics: Jayson Tatum và Mitchell Robinson nghỉ dưỡng sức trận trước, dự kiến trở lại; Paul George (đau tay) và Devin Carter (cổ tay) chưa chắc đá.",
+   "checks": {
+    "h2h": "ok",
+    "form": "ok",
+    "venue": "ok",
+    "goals": "ok",
+    "squad": "na",
+    "motive": "na"
+   },
+   "h2h": "6 lần gặp gần nhất, Celtics thắng 5 (83%): 107-104 sau hiệp phụ (23.12.26), 102-94 (26.01.26), 129-116 (23.03.25), 128-118 (05.03.25), 124-107 (07.04.24). Thua 108-114 (28.12.25).",
+   "form": "Celtics thắng cả 10 trận gần nhất, mới nhất 121-107 Jazz (1.1, không có Tatum), 115-100 Bulls, 134-120 Cavaliers. Blazers thắng 3/10. Đúng sân: Celtics sân khách thắng 3/3, đối thủ của Blazers trên sân Blazers thắng 2/3, gộp 5/6 (83%).",
+   "goals": "10 trận gần nhất: Celtics ghi 123,8, thủng 108,2 điểm. Blazers ghi 108,8, thủng 114,2 điểm. Ước tính Celtics hơn khoảng 10,5 điểm.",
+   "squad": "Tin 1-2.1. Tatum (27,4 điểm mỗi trận, nhiều nhất đội) nghỉ trận gặp Jazz hôm qua, báo viết anh dự kiến đá trận này nhưng đội chưa xác nhận. George ghi 33 điểm hôm qua rồi rời sân cuối trận vì va tay. Chưa chắc nên mục này chưa chấm được. Không thấy tin treo giò.",
+   "risk": "Celtics đá trận thứ hai trong hai đêm liền nên có thể cho ngôi sao nghỉ. Nhà cái chỉ coi hai đội gần ngang nhau. Nếu cả Tatum và George nghỉ thì nên bỏ kèo.",
+   "sources": [
+    {
+     "n": "Basketball-Reference (kết quả tháng 12)",
+     "u": "https://www.basketball-reference.com/leagues/NBA_2027_games-december.html"
+    },
+    {
+     "n": "ESPN (lịch đấu Celtics)",
+     "u": "https://africa.espn.com/nba/team/schedule/_/name/bos/3"
+    },
+    {
+     "n": "Statz (đối đầu)",
+     "u": "https://statz.ai/nba/news/boston-celtics-vs-portland-trail-blazers-prediction-picks-odds-january-2-2027"
+    },
+    {
+     "n": "ESPN (chấn thương)",
+     "u": "https://www.espn.com.au/nba/injuries"
+    },
+    {
+     "n": "Mcgoo (Tatum)",
+     "u": "https://www.mcgoo.com.au/is-jayson-tatum-playing-tonight-expected-back-at-portland-after-rest/"
+    }
+   ],
+   "feed": {
+    "src": "espn",
+    "path": "basketball/nba",
+    "id": "401910250"
    },
    "rule": {
     "t": "win",
     "side": "away",
     "ot": true
-   },
-   "live": {
-    "score": "3-3",
-    "at": "23:49",
-    "state": "end",
-    "result": "loss"
    }
   }
  ],
  "tickets": [
   {
    "ids": [
-    "jazz-celtics-45",
-    "bucks-76ers-u2325"
+    "blazers-celtics-p45",
+    "nuggets-knicks-u2325"
    ]
   },
   {
    "ids": [
-    "wizards-spurs-95",
-    "predators-panthers-u65",
-    "cardiff-guildford"
+    "pelicans-heat-u2375",
+    "troyes-rennes-o25",
+    "suns-kings-85"
    ]
   }
  ],
@@ -3128,6 +3339,250 @@
      ],
      "odds": 3.4655,
      "result": "loss"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-01",
+   "picks": [
+    {
+     "id": "jazz-celtics-45",
+     "time": "03:30 (mai)",
+     "sport": "Bóng rổ",
+     "league": "NBA",
+     "match": "Utah Jazz – Boston Celtics",
+     "selection": "Celtics chấp -4.5 (gồm hiệp phụ)",
+     "grade": "B",
+     "market": [
+      1.51,
+      2.6
+     ],
+     "reason": "Celtics thắng cả 10 trận gần nhất, Jazz chỉ thắng 3/10. Điểm lo là Jayson Tatum chưa chắc đá.",
+     "out": "Jazz mất Ace Bailey (hông), Jusuf Nurkic (bàn chân), Jaxson Hayes (đầu gối), Josh Green (cổ chân), Darryn Peterson (háng). Celtics: Jayson Tatum và Mitchell Robinson chưa chắc đá (nghỉ dưỡng sức), Devin Carter (cổ tay) nhiều khả năng nghỉ.",
+     "checks": {
+      "h2h": "no",
+      "form": "ok",
+      "venue": "no",
+      "goals": "ok",
+      "squad": "na",
+      "motive": "na"
+     },
+     "h2h": "3 lần gặp gần nhất: Celtics thắng 144-129 (18.12.26), 129-119 (30.12.25, sân Jazz); Jazz thắng 105-103 (03.11.25). Trúng cửa -4.5 là 2 trong 3 trận (67%), chưa tới 70%.",
+     "form": "Celtics thắng cả 10 trận gần nhất, gồm 134-120 Cavaliers, 131-85 Heat và 115-100 Bulls (sân khách). Jazz thắng 3/10. Celtics thắng cách từ 5 điểm trong 8/10 trận. Đúng sân: Celtics sân khách 2/2, đối thủ của Jazz trên sân Jazz 1/4, gộp 3/6 (50%).",
+     "goals": "10 trận gần nhất: Celtics ghi 121,1, thủng 105,9 điểm. Jazz ghi 117,2, thủng 123,3 điểm. Ước tính Celtics hơn khoảng 10,7 điểm, cao hơn mức chấp 4.5.",
+     "squad": "Tin 31.12-1.1. Tatum (27 điểm mỗi trận, nhiều nhất đội) bị ghi chưa chắc đá vì nghỉ dưỡng sức, chưa phải là vắng, nên mục này chưa chấm được. Jazz thiếu nhiều người, trong đó có Bailey (14,8 điểm mỗi trận). Không thấy tin treo giò.",
+     "risk": "Nếu Tatum nghỉ thì nên bỏ kèo. 3 trong 4 trận sân nhà gần nhất Jazz chỉ thua đúng 4 điểm.",
+     "odds": 1.51,
+     "result": "win",
+     "score": "107-121"
+    },
+    {
+     "id": "bucks-76ers-u2325",
+     "time": "02:00 (mai)",
+     "sport": "Bóng rổ",
+     "league": "NBA",
+     "match": "Milwaukee Bucks – Philadelphia 76ers",
+     "selection": "Xỉu 232.5 điểm (gồm hiệp phụ)",
+     "grade": "B",
+     "market": [
+      1.51,
+      2.55
+     ],
+     "reason": "14 trong 20 trận gần nhất của hai đội có dưới 233 điểm, vừa đủ mức 70%. Đối đầu thì ngược lại, hay nhiều điểm.",
+     "out": "Bucks mất Jaime Jaquez Jr. (cổ chân), Myles Turner (đầu gối), Kyle Kuzma (cơ bụng); Ryan Rollins (lưng) chưa chắc đá. 76ers mất Ariel Hukporti (gân gót); VJ Edgecombe (lưng), Kentavious Caldwell-Pope (ngón chân) chưa chắc đá.",
+     "checks": {
+      "h2h": "no",
+      "form": "ok",
+      "venue": "no",
+      "goals": "ok",
+      "squad": "ok",
+      "motive": "na"
+     },
+     "h2h": "5 lần gặp gần nhất, 76ers thắng cả 5: 132-129 (21.11.26), 127-116 (24.10.26), 126-106 (12.04.26), 139-122 (27.01.26), 116-101 (05.12.25). Chỉ 2 trong 5 trận dưới 232.5 điểm (40%).",
+     "form": "Tổng điểm 10 trận gần nhất. 76ers: 203, 218, 234, 219, 203, 221, 230, 236, 213, 240 (7 trận dưới 232.5). Bucks: 249, 223, 233, 232, 217, 221, 200, 205, 220, 239 (7 trận). Gộp lại 14/20 (70%). Đúng sân: Bucks sân nhà 3/4, 76ers sân khách 3/6, gộp 6/10 (60%).",
+     "goals": "10 trận gần nhất: 76ers ghi 108,8, thủng 112,9 điểm. Bucks ghi 105,4, thủng 118,5 điểm. Ước tính khoảng 222,8 điểm, thấp hơn mức 232.5.",
+     "squad": "Tin 31.12-1.1. Tay ghi điểm chính của hai đội (Tyrese Maxey, Tyler Herro) không có tên trong danh sách nghỉ. Người vắng của Bucks phần lớn là tay ghi điểm nên nghiêng về ít điểm. Không thấy tin treo giò.",
+     "risk": "Cả 2 lần gặp mùa này đều trên 240 điểm. Bucks vừa đá đêm 31.12 và thủng 128 điểm.",
+     "odds": 1.51,
+     "result": "win",
+     "score": "101-113"
+    },
+    {
+     "id": "wizards-spurs-95",
+     "time": "23:00",
+     "sport": "Bóng rổ",
+     "league": "NBA",
+     "match": "Washington Wizards – San Antonio Spurs",
+     "selection": "Spurs chấp -9.5 (gồm hiệp phụ)",
+     "grade": "B",
+     "market": [
+      1.56,
+      2.43
+     ],
+     "reason": "Spurs thắng 9 trong 10 trận gần nhất, Wizards chỉ thắng 3/10. Cách biệt ước tính chỉ nhỉnh hơn mức chấp một chút.",
+     "out": "Spurs mất De'Aaron Fox, Keldon Johnson (cùng đau gân kheo), Jayden Quaintance (đầu gối). Wizards mất Kristaps Porzingis (ốm), Moses Moody (đầu gối), Justin Champagnie (bàn chân), Jamir Watkins (đầu gối), Anthony Davis (đang được trao đổi sang đội khác); Alex Sarr (ngón tay), Kyshawn George (háng), Will Riley (đau đầu) chưa chắc đá.",
+     "checks": {
+      "h2h": "no",
+      "form": "ok",
+      "venue": "no",
+      "goals": "ok",
+      "squad": "no",
+      "motive": "na"
+     },
+     "h2h": "10 lần gặp gần nhất Spurs thắng 7, gồm 124-113 (21.12.25), 119-94 (18.12.25), 131-121 (10.02.25). Trúng cửa -9.5 là 4 trong 10 trận (40%), trong đó có cả 3 trận gần nhất.",
+     "form": "Spurs thắng 9/10, đang thắng 7 trận liền, gần nhất 115-93 Hornets (31.12), 123-104 Grizzlies, 132-96 Hawks. Wizards thắng 3/10. Spurs thắng cách từ 10 điểm trong 6/10 trận. Đúng sân: Spurs sân khách 4/7, đối thủ của Wizards trên sân Wizards 1/5, gộp 5/12 (42%).",
+     "goals": "10 trận gần nhất: Spurs ghi 111,4, thủng 99,0 điểm. Wizards ghi 106,5, thủng 113,5 điểm. Ước tính Spurs hơn khoảng 9,7 điểm, vừa đủ cho mức chấp 9.5.",
+     "squad": "Tin 31.12-1.1. Spurs thiếu Fox và Keldon Johnson (đã vắng từ trận trước) nên không Đạt. Victor Wembanyama vừa ghi 31 điểm đêm 31.12 và không có tên trong danh sách nghỉ. Không thấy tin treo giò.",
+     "risk": "Spurs đá hai ngày liền, Wembanyama vừa đau cổ chân tuần trước nên có thể được cho nghỉ sát giờ; nếu vậy nên bỏ kèo. Dẫn xa thì đội mạnh hay cất trụ cột.",
+     "odds": 1.56,
+     "result": "win",
+     "score": "101-120"
+    },
+    {
+     "id": "predators-panthers-u65",
+     "time": "20:07",
+     "sport": "Khúc côn cầu",
+     "league": "NHL",
+     "match": "Nashville Predators – Florida Panthers",
+     "selection": "Xỉu 6.5 bàn (chỉ tính 60 phút)",
+     "grade": "B",
+     "market": [
+      1.57,
+      2.43
+     ],
+     "reason": "14 trong 20 trận gần nhất của hai đội và 7 trong 10 lần gặp nhau có tối đa 6 bàn trong 60 phút. Bốn ngày trước hai đội chỉ có 4 bàn.",
+     "out": "Nashville mất Mavrik Bourque (thân trên); Ross Colton (thân trên) chưa chắc đá. Florida mất Jonah Gadjovich (cổ).",
+     "checks": {
+      "h2h": "ok",
+      "form": "ok",
+      "venue": "no",
+      "goals": "ok",
+      "squad": "ok",
+      "motive": "na"
+     },
+     "h2h": "10 lần gặp gần nhất: Florida thắng 3-2 sau hiệp phụ (28.12.26), 8-3, 4-1, 6-2, 4-1, 4-1; Nashville thắng 2-1 sau hiệp phụ, 3-0, 2-1, 7-3. Có tối đa 6 bàn trong 60 phút: 7/10 (70%).",
+     "form": "Số bàn trong 60 phút, 10 trận gần nhất. Florida: 10, 2, 8, 6, 6, 5, 12, 5, 4, 6 (7 trận tối đa 6 bàn). Nashville: 11, 6, 4, 10, 6, 5, 4, 4, 4, 8 (7 trận). Gộp lại 14/20 (70%). Đúng sân: Nashville sân nhà 2/3, Florida sân khách 2/3, gộp 4/6 (67%).",
+     "goals": "Tính trong 60 phút, 10 trận gần nhất: Florida ghi 3,7, thủng 2,7 bàn. Nashville ghi 3,3, thủng 2,9 bàn. Ước tính khoảng 6,3 bàn, chỉ thấp hơn mức 6.5 một chút.",
+     "squad": "Tin 31.12. Bourque là tiền đạo nên anh vắng nghiêng về ít bàn. Juuse Saros (Nashville) và Jacob Markstrom (Florida) đều có tên trong đội hình dự kiến, chưa rõ ai bắt chính. Không thấy tin treo giò.",
+     "risk": "Biên rất mỏng. Nếu thủ môn dự bị bắt chính thì dễ nhiều bàn hơn. Cả hai đội đều có vài trận từ 10 bàn trong tháng 12.",
+     "odds": 1.57,
+     "result": "win",
+     "score": "3-3"
+    },
+    {
+     "id": "cardiff-guildford",
+     "time": "17:00",
+     "sport": "Khúc côn cầu",
+     "league": "Anh (Elite League)",
+     "match": "Cardiff Devils – Guildford Flames",
+     "selection": "Cardiff thắng (chỉ tính 60 phút)",
+     "grade": "B",
+     "market": [
+      1.5,
+      4.7,
+      4.3
+     ],
+     "reason": "Cardiff thắng 4 trong 5 trận gần nhất và vừa thắng chính Guildford 7-3 hôm 30.12.",
+     "out": "",
+     "checks": {
+      "h2h": "no",
+      "form": "ok",
+      "venue": "no",
+      "goals": "ok",
+      "squad": "na",
+      "motive": "na"
+     },
+     "h2h": "10 lần gặp gần nhất, Cardiff thắng trong 60 phút 6 trận (60%): 7-3 (30.12.26), 6-1 (31.10.26), 3-1 (12.09.26), 4-1, 4-3, 7-1. Trượt 4 trận: thua 1-5 (19.09.26), 3-5, 0-1, và trận 15.02.26 hòa sau 60 phút rồi mới thắng 3-2.",
+     "form": "Chỉ có số liệu 5 trận gần nhất mỗi đội. Cardiff thắng 4/5: 7-3 Guildford, 3-1 và 4-2 Coventry, 8-2 Dundee, thua 4-5 Dundee. Guildford thắng 2/5: thua 3-7 Cardiff, 4-5 Manchester, 3-4 Nottingham, thắng 3-0 Manchester, 5-1 Fife. Đúng sân: Cardiff sân nhà 2/2, đối thủ thắng Guildford khi Guildford đi khách 0/2, gộp 2/4 (50%).",
+     "goals": "5 trận gần nhất: Cardiff ghi 5,2, thủng 2,6 bàn. Guildford ghi 3,6, thủng 3,4 bàn. Ước tính Cardiff hơn khoảng 1,2 bàn.",
+     "squad": "Không tìm được tin chấn thương hay treo giò của cả hai đội. Trận 30.12 Christian Stoever bắt cho Cardiff, Justin Fazio bắt cho Guildford.",
+     "risk": "Hòa sau 60 phút là trượt dù Cardiff thắng hiệp phụ. Số liệu ít (5 trận) và không có tin lực lượng. Guildford thắng cả 2 trận sân khách gần nhất.",
+     "odds": 1.5,
+     "result": "win",
+     "score": "4-1"
+    },
+    {
+     "id": "jazz-celtics-65",
+     "time": "03:30 (mai)",
+     "sport": "Bóng rổ",
+     "league": "NBA",
+     "match": "Utah Jazz – Boston Celtics",
+     "selection": "Celtics chấp -6.5 (gồm hiệp phụ)",
+     "grade": "M",
+     "market": [
+      1.7,
+      2.17
+     ],
+     "reason": "Cùng lý do với kèo chính nhưng Celtics phải thắng cách từ 7 điểm.",
+     "out": "Jazz mất Ace Bailey (hông), Jusuf Nurkic (bàn chân), Jaxson Hayes (đầu gối), Josh Green (cổ chân), Darryn Peterson (háng). Celtics: Jayson Tatum và Mitchell Robinson chưa chắc đá (nghỉ dưỡng sức), Devin Carter (cổ tay) nhiều khả năng nghỉ.",
+     "checks": {
+      "h2h": "no",
+      "form": "ok",
+      "venue": "no",
+      "goals": "ok",
+      "squad": "na",
+      "motive": "na"
+     },
+     "h2h": "3 lần gặp gần nhất: Celtics thắng 144-129 (18.12.26), 129-119 (30.12.25, sân Jazz); Jazz thắng 105-103 (03.11.25). Trúng cửa -6.5 là 2 trong 3 trận (67%): nghiêng về cửa này nhưng chưa tới 70%.",
+     "form": "Celtics thắng cả 10 trận gần nhất, gồm 134-120 Cavaliers, 131-85 Heat và 115-100 Bulls (sân khách). Jazz thắng 3/10. Celtics thắng cách từ 7 điểm trong 7/10 trận. Đúng sân: Celtics sân khách 2/2, đối thủ của Jazz trên sân Jazz 1/4, gộp 3/6 (50%).",
+     "goals": "10 trận gần nhất: Celtics ghi 121,1, thủng 105,9 điểm. Jazz ghi 117,2, thủng 123,3 điểm. Ước tính Celtics hơn khoảng 10,7 điểm, cao hơn mức chấp 6.5.",
+     "squad": "Tin 31.12-1.1. Tatum (27 điểm mỗi trận, nhiều nhất đội) bị ghi chưa chắc đá vì nghỉ dưỡng sức, chưa phải là vắng, nên mục này chưa chấm được. Jazz thiếu nhiều người, trong đó có Bailey (14,8 điểm mỗi trận). Không thấy tin treo giò.",
+     "risk": "Cùng trận với kèo chính: Tatum nghỉ hoặc Jazz bám sát thì dễ trượt cả hai. 3 trong 4 trận sân nhà gần nhất Jazz chỉ thua đúng 4 điểm.",
+     "odds": 1.7,
+     "result": "win",
+     "score": "107-121"
+    },
+    {
+     "id": "predators-panthers-fla",
+     "time": "20:07",
+     "sport": "Khúc côn cầu",
+     "league": "NHL",
+     "match": "Nashville Predators – Florida Panthers",
+     "selection": "Florida thắng (gồm hiệp phụ và luân lưu)",
+     "grade": "M",
+     "market": [
+      1.78,
+      2.05
+     ],
+     "reason": "Florida thắng 7 trong 10 trận gần nhất và 6 trong 10 lần gặp nhau. Hai đội khá ngang nhau nên xác suất chỉ khoảng 53%.",
+     "out": "Nashville mất Mavrik Bourque (thân trên); Ross Colton (thân trên) chưa chắc đá. Florida mất Jonah Gadjovich (cổ).",
+     "checks": {
+      "h2h": "no",
+      "form": "ok",
+      "venue": "no",
+      "goals": "ok",
+      "squad": "ok",
+      "motive": "na"
+     },
+     "h2h": "10 lần gặp gần nhất: Florida thắng 6, gồm 3-2 sau hiệp phụ (28.12.26), 8-3, 4-1, 6-2, 4-1, 4-1; Nashville thắng 4: 2-1 sau hiệp phụ, 3-0, 2-1, 7-3. Nghiêng về Florida (60%) nhưng chưa tới 70%.",
+     "form": "Florida thắng 7/10 trận gần nhất, đang thắng 3 trận liền: 4-3 Buffalo (luân lưu), 3-2 Nashville (hiệp phụ), 4-1 Tampa Bay. Nashville thắng 6/10. Đúng sân: Florida sân khách 1/3, đối thủ thắng trên sân Nashville 2/3, gộp 3/6 (50%).",
+     "goals": "Tính trong 60 phút, 10 trận gần nhất: Florida ghi 3,7, thủng 2,7 bàn. Nashville ghi 3,3, thủng 2,9 bàn. Ước tính Florida hơn khoảng 0,3 bàn.",
+     "squad": "Tin 31.12. Florida gần như đủ người, có Aleksander Barkov, Sam Reinhart và Matthew Tkachuk. Chưa rõ Jacob Markstrom hay Akira Schmid bắt chính. Không thấy tin treo giò.",
+     "risk": "Hai trận thắng gần nhất của Florida đều phải qua hiệp phụ hoặc luân lưu. 2 trong 3 trận sân khách gần nhất Florida thua.",
+     "odds": 1.78,
+     "result": "loss",
+     "score": "4-3"
+    }
+   ],
+   "tickets": [
+    {
+     "n": 2,
+     "ids": [
+      "jazz-celtics-45",
+      "bucks-76ers-u2325"
+     ],
+     "odds": 2.2801,
+     "result": "win"
+    },
+    {
+     "n": 3,
+     "ids": [
+      "wizards-spurs-95",
+      "predators-panthers-u65",
+      "cardiff-guildford"
+     ],
+     "odds": 3.6738,
+     "result": "win"
     }
    ]
   }
