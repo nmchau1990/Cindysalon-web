@@ -56,7 +56,7 @@ def build(t):
     e = html.escape
     url = f'https://cindysalon.at/{t["slug"]}.html'
     title = t.get('title') or f'Nagelstudio nahe {t["town"]} – CindySalon Vyšší Brod, ohne Termin'
-    s = SRC
+    s = re.sub(r'<link rel="alternate" hreflang[^>]*>\n', '', SRC)
     s = sub1(r'<title>.*?</title>', f'<title>{e(title)}</title>', s)
     s = sub1(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{e(t["lead"])}">', s)
     s = sub1(r'<link rel="canonical" href="[^"]*">', f'<link rel="canonical" href="{url}">', s)
@@ -95,6 +95,7 @@ def build(t):
 
 
 if __name__ == '__main__':
+    import cs_pages; cs_pages.main()  # tiếng Séc
     for t in TOWNS:
         open(os.path.join(ROOT, t['slug'] + '.html'), 'w', encoding='utf-8').write(build(t))
         print('ok', t['slug'])

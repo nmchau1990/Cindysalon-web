@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<!-- Tự tạo bằng tools/cs_pages.py – đừng sửa tay -->
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slevový kód 10 % – CindySalon BeautyCare</title>
+<meta name="description" content="Leden až březen v CindySalonu ve Vyšším Brodě: od pondělí do čtvrtka sleva 10 % na všechny služby (kromě svátků). Získejte zdarma osobní slevový kód.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="canonical" href="https://cindysalon.at/sleva.html">
+<link rel="alternate" hreflang="de" href="https://cindysalon.at/rabatt.html">
+<link rel="alternate" hreflang="cs" href="https://cindysalon.at/sleva.html">
+<link rel="alternate" hreflang="x-default" href="https://cindysalon.at/rabatt.html">
+<link rel="preload" href="/fonts/marcellus-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link href="/fonts/fonts.css" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#faf5ef;--paper:#fff;--ink:#1d2c44;--soft:#5d6878;--berry:#1d2c44;--berry2:#d9688a;--blush:#f7e7ea;--gold:#e48aa3;--sage:#6fa152;--line:#eadfd6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Jost",system-ui,sans-serif}
+a{color:var(--berry2)}
+header{background:var(--berry);color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+header a{color:#fff;text-decoration:none;font:400 22px "Marcellus",serif;letter-spacing:.06em}
+header small{opacity:.8}
+main{max-width:760px;margin:0 auto;padding:28px 18px 60px}
+h1{font:400 clamp(28px,6vw,42px)/1.15 "Marcellus",serif;margin:0 0 8px}
+h2{font:400 24px "Marcellus",serif;margin:0 0 10px}
+.lead{color:var(--soft);margin:0 0 22px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:22px;margin:0 0 18px;box-shadow:0 18px 40px -30px rgba(29,44,68,.5)}
+.deal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 20px}
+.deal div{background:var(--blush);border-radius:14px;padding:12px;text-align:center}
+.deal b{display:block;font:400 24px "Marcellus",serif;color:var(--berry2)}
+.deal span{font-size:14px;color:var(--soft)}
+label{display:block;font-weight:500;margin:0 0 14px}
+input,select{display:block;width:100%;margin-top:6px;font:inherit;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+.amts{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px}
+.amts button{border:1px solid var(--berry2);background:#fff;color:var(--berry2);border-radius:999px;padding:8px 16px;font:600 16px "Jost",sans-serif;cursor:pointer}
+.amts button.on{background:var(--berry2);color:#fff}
+.sum{background:var(--blush);border-radius:14px;padding:14px 16px;margin:6px 0 16px;font-size:18px}
+.sum b{color:var(--berry2)}
+.btn{display:inline-block;border:0;border-radius:999px;background:var(--berry2);color:#fff;font:600 17px "Jost",sans-serif;padding:14px 26px;cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.small{font-size:14px;color:var(--soft)}
+.err{color:#c62828;font-weight:500}
+.terms{font-size:14px;color:var(--soft);margin:14px 0 0;padding-left:18px}
+.bank{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:16px;margin:10px 0}
+.bank dt{color:var(--soft)}.bank dd{margin:0;font-weight:600;word-break:break-all}
+.pay{display:grid;grid-template-columns:200px minmax(0,1fr);gap:20px;align-items:center}
+#qr{width:200px;height:200px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px}
+#qr img,#qr canvas{width:100%;height:100%}
+.voucher{background:linear-gradient(135deg,#1d2c44,#3a4b6b);color:#fff;border-radius:22px;padding:28px;position:relative;overflow:hidden}
+.voucher:after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:rgba(217,104,138,.35)}
+.voucher h2{font-size:30px;margin:0 0 6px;color:#fff}
+.voucher .val{font:400 52px/1 "Marcellus",serif;color:#f6c6d3;margin:14px 0}
+.voucher .code{display:inline-block;background:#fff;color:var(--ink);font:600 22px monospace;letter-spacing:.12em;border-radius:10px;padding:8px 14px}
+.voucher p{margin:8px 0 0;opacity:.9}
+.badge{display:inline-block;border-radius:999px;padding:4px 12px;font-size:14px;font-weight:600}
+.b-pend{background:#fff3cd;color:#7a5b00}.b-ok{background:#e3f4dc;color:#2e7d32}.b-off{background:#eee;color:#666}
+@media(max-width:600px){.pay{grid-template-columns:1fr}#qr{margin:0 auto}.deal{grid-template-columns:1fr 1fr 1fr}.deal b{font-size:20px}}
+@media print{header,.noprint{display:none!important}body{background:#fff}.voucher{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+.codebox{font:700 34px monospace;letter-spacing:.08em;white-space:nowrap;background:#fff;color:var(--ink);border-radius:14px;padding:14px 20px;display:inline-block;margin:10px 0}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:15px;color:var(--soft)}.chk input{width:auto;margin-top:4px}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.btn.wa{background:#25d366}
+</style>
+</head>
+<body>
+<header><a href="cesky.html">CINDYSALON</a><small>Vyšší Brod · +420 732 578 888 · <a href="rabatt.html" lang="de" hreflang="de" style="font:inherit;letter-spacing:0;text-decoration:underline">Deutsch</a> | <b>CZ</b></small></header>
+<main id="app">
+<h1>Sleva 10 % od pondělí do čtvrtka</h1>
+<p class="lead">Od <b>ledna do března 2027</b> máte v CindySalonu od pondělí do čtvrtka <b>slevu 10 % na všechny služby</b> (kromě svátků). Získejte zdarma svůj osobní kód.</p>
+<div class="deal"><div><b>−10 %</b><span>všechny služby</span></div><div><b>Po–Čt</b><span>bez objednání</span></div><div><b>1.1.–31.3.</b><span>2027</span></div></div>
+<form class="card" id="f" novalidate>
+<h2>Získat kód</h2>
+<label>Vaše jméno<input id="nm" autocomplete="name" required></label>
+<label>E-Mail <span class="small">(kód přijde i e-mailem, v němčině)</span><input id="em" type="email" autocomplete="email"></label>
+<label>Mobil / WhatsApp <span class="small">(nepovinné – pro akce přes WhatsApp, nebo když neuvedete e-mail)</span><input id="ph" type="tel" autocomplete="tel" placeholder="+420 …"></label>
+<label class="chk"><input type="checkbox" id="mk"> Ano, posílejte mi akce a slevy CindySalonu e-mailem nebo přes WhatsApp (dobrovolné, kdykoli lze zrušit).</label>
+<p id="msg" class="err" aria-live="polite"></p>
+<button class="btn" id="go">Získat slevový kód</button>
+<ul class="terms"><li>Platí 1. 1. – 31. 3. 2027, od pondělí do čtvrtka (kromě svátků), na všechny služby. Kód ukažte při placení na pokladně.</li><li>Nelze kombinovat s VIP kartou. Jeden kód na osobu.</li><li>Vaše údaje použijeme jen pro tento slevový kód (a pro akce, pokud jste to zaškrtli). Podrobnosti: <a href="ochrana-udaju.html">Ochrana osobních údajů</a>.</li></ul>
+</form>
+</main>
+<script>
+var API="https://oormotgmpuzmmgggsyxk.supabase.co/rest/v1/rpc/",KEY="sb_publishable_Uv11r318m9CG8JLqkH0B1A_ttldqwAe";
+var $=function(id){return document.getElementById(id)};
+function esc(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function track(e){try{navigator.sendBeacon("https://oormotgmpuzmmgggsyxk.supabase.co/functions/v1/track",new Blob([JSON.stringify({e:e,p:"/rabatt.html",r:document.referrer,l:navigator.language,tz:(function(){try{return Intl.DateTimeFormat().resolvedOptions().timeZone}catch(x){return""}})()})],{type:"text/plain"}))}catch(x){}}
+track("view");
+$("f").addEventListener("submit",function(e){e.preventDefault();var m=$("msg");m.textContent="";
+  var nm=$("nm").value.trim(),em=$("em").value.trim(),ph=$("ph").value.trim();
+  if(nm.length<2){m.textContent="Zadejte prosím své jméno.";return}
+  if(!em&&!ph){m.textContent="Zadejte prosím e-mail nebo mobil.";return}
+  if(em&&!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(em)){m.textContent="Zadejte prosím platný e-mail.";return}
+  var g=$("go");g.disabled=true;g.textContent="Vytvářím …";
+  fetch(API+"winter_signup",{method:"POST",headers:{"Content-Type":"application/json",apikey:KEY},body:JSON.stringify({p_name:nm,p_email:em||null,p_phone:ph||null,p_marketing:$("mk").checked})}).then(function(r){return r.json()}).then(function(d){
+    if(!d||!d.ok){g.disabled=false;g.textContent="Získat slevový kód";m.textContent={closed:"Akce už skončila.",name:"Zadejte prosím své jméno.",contact:"Zadejte prosím e-mail nebo mobil.",email:"Zadejte prosím platný e-mail.",phone:"Zadejte prosím platné číslo mobilu.",busy:"Právě je hodně požadavků – zkuste to prosím za pár minut."}[d&&d.reason]||"To se bohužel nepovedlo. Zavolejte nám prosím: +420 732 578 888.";return}
+    track("winter_signup");
+    var t=encodeURIComponent("Dobrý den, můj osobní slevový kód CindySalon (Rabattcode) na 10 % (Po–Čt kromě svátků, 1. 1. – 31. 3. 2027): "+d.code+" – jméno: "+nm);
+    $("app").innerHTML='<h1>'+(d.existing?"Váš kód":"Hotovo!")+'</h1><p class="lead">'+(d.existing?"Už jste přihlášeni – tady je váš osobní kód:":"Váš osobní slevový kód:")+'</p>'+
+      '<div class="voucher"><h2>−10 % Po–Čt</h2><p>CindySalon BeautyCare · Vyšší Brod</p><div class="codebox">'+esc(d.code)+'</div><p>Platí 1. 1. – 31. 3. 2027 · od pondělí do čtvrtka · kromě svátků · všechny služby · nelze kombinovat s VIP kartou</p></div>'+
+      '<p class="lead" style="margin-top:18px">'+(em?"Kód jsme vám poslali i e-mailem. ":"")+'Nejlépe si ho uložte do WhatsAppu, ať ho máte při placení po ruce. Na pokladně ho stačí ukázat.</p>'+
+      '<div class="btns noprint"><a class="btn wa" href="https://wa.me/420774181963?text='+t+'">Uložit přes WhatsApp</a><a class="btn ghost" href="sms:+420774181963?&body='+t+'">Přes SMS</a><button class="btn ghost" onclick="print()">Vytisknout</button></div>'+
+      '<p class="small" style="margin-top:18px">Objednávat se nemusíte – stačí přijít. <a href="cesky.html#besuch">Kontakt a otevírací doba</a></p>';
+  }).catch(function(){g.disabled=false;g.textContent="Získat slevový kód";m.textContent="Žádné připojení. Zkuste to prosím později."})});
+</script>
+<script>try{var u=new URLSearchParams(location.search).get("utm_source")||"";fetch("https://bwzmkotsvojchhcaxzub.supabase.co/functions/v1/pv",{method:"POST",keepalive:true,body:JSON.stringify({p:location.pathname,r:document.referrer,u:u,l:navigator.language})}).catch(function(){})}catch(e){}</script>
+</body>
+</html>
