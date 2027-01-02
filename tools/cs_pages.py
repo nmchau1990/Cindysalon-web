@@ -4,7 +4,20 @@ import os, re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WE = '+420 732 578 888'
 
-def tr(src, dst, pairs, regex=()):
+KURS = 25  # Kč za 1 € (stejně jako v knihách salonu)
+def kc_num(x):
+    v = float(x.replace(',', '.')) * KURS
+    return (f'{v:,.0f}' if v == int(v) else f'{v:,.2f}').replace(',', '\u00a0').replace('.', ',')
+
+def add_kc(s):
+    # každá cena v textu: "27 €" → "675 Kč (27 €)"; poukaz (platí se v €) a kurz zůstávají
+    def r(m):
+        before = s[max(0, m.start() - 12):m.start()]
+        if 'online od ' in before or m.group(1) == '1' or '.html (od ' in before: return m.group(0)
+        return f'{kc_num(m.group(1))} Kč ({m.group(1)} €)'
+    return re.sub(r'(?<![\d,])(\d+(?:,\d+)?) €', r, s)
+
+def tr(src, dst, pairs, regex=(), kc=False):
     s = open(os.path.join(ROOT, src), encoding='utf-8').read()
     for pat, rep in regex:
         s, n = re.subn(pat, lambda m: rep, s, count=1, flags=re.S)
@@ -17,6 +30,7 @@ def tr(src, dst, pairs, regex=()):
         s = s.replace(a, f'\x00{len(out)}\x00'); out.append(b)
     assert not missing, (src, 'deutscher Text geändert, neu übersetzen:', missing)
     s = re.sub(r'\x00(\d+)\x00', lambda m: out[int(m.group(1))], s)
+    if kc: s = add_kc(s).replace('</style>', '.grp li .p small{display:block;text-align:right;font-weight:400;color:var(--soft);font-size:13px}.hvp b{font-size:28px}</style>', 1)
     s = s.replace('<html', '<!-- Tự tạo bằng tools/cs_pages.py – đừng sửa tay -->\n<html', 1)
     open(os.path.join(ROOT, dst), 'w', encoding='utf-8').write(s)
     print('ok', dst)
@@ -55,7 +69,7 @@ INDEX = [
  ('Seit 2008 in Vyšší Brod – als erster Salon der Stadt. Heute ein Familienbetrieb mit großem Team, direkt hinter der österreichischen Grenze.', 'Ve Vyšším Brodě od roku 2008 – jako první salon ve městě. Dnes jsme rodinný podnik s velkým týmem.'),
  ('Bei uns kümmert sich die ganze Familie gemeinsam mit erfahrenen Nageldesignerinnen, Wimpernstylistinnen, Friseuren und Masseurinnen aus Vietnam und den Philippinen um Sie. Viele unserer Kundinnen und Kunden kommen aus Oberösterreich – aus Rohrbach, Freistadt, Bad Leonfelden und Linz – und schätzen, dass sie bei uns alles an einem Ort bekommen.', 'Stará se o vás celá rodina spolu se zkušenými nehtovými designérkami, lash stylistkami, kadeřníky a masérkami z Vietnamu a Filipín. Zákaznice a zákazníci k nám jezdí i z Horního Rakouska a oceňují, že u nás najdou všechno na jednom místě.'),
  ('Sie brauchen keinen Termin: Einfach vorbeikommen, kurz warten, und schon geht es los. Wir sind jeden Tag für Sie da, auch am Sonntag und an Feiertagen.', 'Nemusíte se objednávat: stačí přijít, chvilku počkat a jdeme na to. Jsme tu každý den, i v neděli a o svátcích.'),
- ('Nägel, Wimpern, Haare, Massage und HeadSpa unter einem Dach', 'Nehty, řasy, vlasy, masáže a HeadSpa pod jednou střechou'), ('Ihr Wunschdesign nach Foto – wir setzen es genau um', 'Design podle vaší fotky – uděláme ho přesně podle předlohy'), ('Faire Preise und Zahlung bar oder mit Karte', 'Férové ceny, platba hotově i kartou'), ('Wir sprechen Deutsch und Englisch', 'V salonu mluvíme německy a anglicky, na webu a v chatu i česky'),
+ ('Nägel, Wimpern, Haare, Massage und HeadSpa unter einem Dach', 'Nehty, řasy, vlasy, masáže a HeadSpa pod jednou střechou'), ('Ihr Wunschdesign nach Foto – wir setzen es genau um', 'Design podle vaší fotky – uděláme ho přesně podle předlohy'), ('Faire Preise und Zahlung bar oder mit Karte', 'Férové ceny, platba hotově i kartou'), ('Wir sprechen Deutsch, Englisch und Tschechisch', 'Mluvíme česky, německy a anglicky'),
  ('Blick in unseren Salon in Vyšší Brod', 'Pohled do našeho salonu ve Vyšším Brodě'),
  # Warum
  ('Warum so viele aus Österreich zu uns kommen', 'Proč k nám zákaznice rády chodí'), T('Ohne Termin', 'Bez objednání'), ('Einfach vorbeikommen. Unser großes Team ist jeden Tag für Sie da.', 'Stačí přijít. Náš velký tým je tu pro vás každý den.'),
@@ -77,7 +91,7 @@ INDEX = [
  ('Stiletto-Nägel mit French in Rot, Blau und Silber', 'Stiletto nehty s francií v červené, modré a stříbrné'), ('Wimpernverlängerung vorher und nachher', 'Prodloužení řas před a po'), ('Balayage in Kupfer – vorher und nachher', 'Měděná balayage – před a po'), ('Bob-Haarschnitt in kräftigem Rot', 'Bob v syté červené'), ('Rosen-Design rot-schwarz', 'Červenočerný design s růžemi'), ('alt="Wimpern vorher und nachher"', 'alt="Řasy před a po"'),
  ('Lila Marmor-Nägel', 'Fialové mramorované nehty'), ('alt="Mohnblumen-Nägel"', 'alt="Nehty s vlčími máky"'), ('Musterbrett mit Nagelfarben', 'Vzorník barev na nehty'), ('Alle Fotos zeigen echte Arbeiten unseres Teams. Mehr auf Facebook und Instagram: CindySalon Vyssi Brod.', 'Na všech fotkách je skutečná práce našeho týmu. Více na Facebooku a Instagramu: CindySalon Vyssi Brod.'),
  # Preise
- T('Preisliste', 'Ceník'), ('Faire Preise – oft deutlich günstiger als in Österreich. Alle Preise in Euro, „ab“-Preise richten sich nach Länge und Aufwand.', 'Všechny ceny jsou v eurech. Ceny „od“ záleží na délce a náročnosti.'), ('5 von 5 Sternen', '5 z 5 hvězdiček'), ('Dauert halb so lang wie in Österreich und kostet ca. ein Drittel.', 'Trvá to polovinu času co v Rakousku a stojí asi třetinu.'), ('– Marion P., Google-Bewertung', '– Marion P., hodnocení na Googlu, přeloženo z němčiny'),
+ T('Preisliste', 'Ceník'), ('Faire Preise – oft deutlich günstiger als in Österreich. Alle Preise in Euro, „ab“-Preise richten sich nach Länge und Aufwand.', 'Ceny v korunách i v eurech (1 € = 25 Kč). Ceny „od“ záleží na délce a náročnosti.'), ('5 von 5 Sternen', '5 z 5 hvězdiček'), ('Dauert halb so lang wie in Österreich und kostet ca. ein Drittel.', 'Trvá to polovinu času co v Rakousku a stojí asi třetinu.'), ('– Marion P., Google-Bewertung', '– Marion P., hodnocení na Googlu, přeloženo z němčiny'),
  ('Zahlung bar oder mit Karte. Gutscheine erhältlich – ein schönes Geschenk.', 'Platba hotově nebo kartou. Nabízíme i dárkové poukazy.'),
  # Gutschein
  T('Geschenkidee', 'Tip na dárek'), T('Gutschein verschenken', 'Darujte poukaz'), ('Ein Gutschein von CindySalon ist das perfekte Geschenk – zum Geburtstag, zum Valentinstag oder einfach so. Die Beschenkte sucht sich selbst aus, worauf sie Lust hat.', 'Poukaz do CindySalonu je skvělý dárek – k narozeninám, na Valentýna nebo jen tak. Obdarovaná si sama vybere, na co má chuť.'),
@@ -100,7 +114,7 @@ INDEX = [
  ('Brauche ich einen Termin?', 'Musím se objednat?'), ('Nein. Bei uns können Sie ohne Termin vorbeikommen – täglich, auch am Wochenende. Wer von Montag bis Freitag lieber zu einer festen Uhrzeit kommen möchte, schickt uns über das Terminformular eine Anfrage per WhatsApp oder SMS. Mo–Fr ab 19:00 Uhr empfehlen wir einen Termin. Am Wochenende und an Feiertagen einfach ohne Termin kommen.', 'Ne. Můžete přijít bez objednání – každý den, i o víkendu. Kdo chce přijít od pondělí do pátku na určitou hodinu, pošle nám poptávku přes formulář (WhatsApp nebo SMS). Po–Pá po 19:00 doporučujeme se objednat. O víkendu a o svátcích prostě přijďte.'),
  ('Wann haben Sie geöffnet?', 'Kdy máte otevřeno?'), ('Montag bis Freitag 8:30 – 20:00 Uhr, Samstag und Sonntag 8:00 – 20:00 Uhr – auch an Feiertagen. 24.12. und 31.12.: 8:30 – 16:00 Uhr. 25.12. und 1.1.: 11:00 – 18:00 Uhr.', 'Pondělí až pátek 8:30 – 20:00, sobota a neděle 8:00 – 20:00 – i o svátcích. 24. 12. a 31. 12.: 8:30 – 16:00. 25. 12. a 1. 1.: 11:00 – 18:00.'),
  ('Was kostet eine Maniküre oder Gel-Nägel?', 'Kolik stojí manikúra nebo gelové nehty?'), ('Basic Maniküre 8 €, Maniküre mit Lackieren 13 €. Gel- oder Acrylnägel (Pulver) Neumodellage 27 €, Auffüllen 25 €. Alle Preise finden Sie in unserer Preisliste.', 'Základní manikúra 8 €, manikúra s lakováním 13 €. Gelové nebo akrylové nehty: nová modeláž 27 €, doplnění 25 €. Všechny ceny najdete v ceníku.'),
- ('Kann ich in Euro und mit Karte bezahlen?', 'Můžu platit kartou?'), ('Ja. Alle Preise sind in Euro angegeben. Sie können bar oder mit Karte bezahlen (Visa, Mastercard und weitere Karten, auch kontaktlos mit dem Handy).', 'Ano. Platit můžete hotově nebo kartou (Visa, Mastercard a další, i bezkontaktně mobilem). Ceny jsou uvedené v eurech.'),
+ ('Kann ich in Euro und mit Karte bezahlen?', 'Můžu platit kartou?'), ('Ja. Alle Preise sind in Euro angegeben. Sie können bar oder mit Karte bezahlen (Visa, Mastercard und weitere Karten, auch kontaktlos mit dem Handy).', 'Ano. Platit můžete hotově nebo kartou (Visa, Mastercard a další, i bezkontaktně mobilem). Ceny najdete v korunách i v eurech (1 € = 25 Kč).'),
  ('Wo finde ich den Salon und gibt es Parkplätze?', 'Kde salon najdu a dá se tam zaparkovat?'), ('Studánecká 438, 382 73 Vyšší Brod – nur wenige Minuten hinter der Grenze. Mit dem Auto ca. 20 Min. von Bad Leonfelden, 30 Min. von Rohrbach und Freistadt, 40 Min. von Linz. Kostenlose Parkplätze direkt vor dem Eingang – achten Sie auf die großen grünen Schilder „Cindy Salon“.', 'Studánecká 438, 382 73 Vyšší Brod. Parkování zdarma přímo před vchodem – hledejte velké zelené cedule „Cindy Salon“.'),
  ('Am Wochenende oder an Feiertagen einen Termin buchen?', 'Dá se objednat na víkend nebo svátek?'), ('Am Wochenende, an österreichischen Feiertagen sowie am 24.12. und 31.12. nehmen wir keine Terminanfragen an. Kommen Sie an diesen Tagen einfach ohne Termin vorbei.', 'O víkendu, o rakouských svátcích a 24. 12. a 31. 12. termíny nepřijímáme. V tyto dny prostě přijďte bez objednání.'),
  ('Kann ich einen Gutschein kaufen?', 'Můžu koupit dárkový poukaz?'), ('Ja – im Salon (bar oder mit Karte) oder online auf cindysalon.at/gutschein.html (ab 30 €, Überweisung). Der Betrag ist frei wählbar und für alle Leistungen gültig.', 'Ano – v salonu (hotově nebo kartou) nebo online na cindysalon.at/gutschein.html (od 30 €, převodem, stránka je v němčině). Částku si zvolíte a poukaz platí na všechny služby.'),
@@ -119,7 +133,7 @@ INDEX = [
  ('["Massage & HeadSpa",', '["Masáže a HeadSpa",'), Q('Aromaölmassage', 'Aromaterapeutická olejová masáž'), Q('Kräutermassage', 'Bylinková masáž'), Q('Hot Stone Massage', 'Masáž horkými kameny'), Q('60 / 90 Min · Ganzkörper', '60 / 90 min · celé tělo'), Q('Rücken- oder Fußmassage', 'Masáž zad nebo nohou'), Q('30 Min', '30 min'), Q('60 Min', '60 min'), Q('HeadSpa & Haarpflege', 'HeadSpa a péče o vlasy'), Q('HeadSpa mit Nacken & Schultern', 'HeadSpa s masáží šíje a ramen'),
  ('["Gesicht & Kosmetik",', '["Pleť a kosmetika",'), Q('Gesichtsbehandlung', 'Ošetření pleti'), ('["Permanent Make-up",', '["Permanentní make-up",'), Q('Augenbrauen', 'Obočí'), Q('Lidstrich', 'Oční linky'), Q('Lippen', 'Rty'), Q('Auffüllen', 'Doplnění'),
  ('["Laser Haarentfernung",', '["Laserová epilace",'), Q('Achseln', 'Podpaží'), Q('Arme komplett', 'Celé paže'), Q('Unterschenkel', 'Lýtka'), Q('Oberschenkel', 'Stehna'), Q('Beine komplett', 'Celé nohy'), Q('Bikinizone', 'Třísla (bikiny)'), Q('Rücken komplett', 'Celá záda'), Q('Body komplett', 'Celé tělo'),
- ('${ab?"ab ":""}', '${ab?"od ":""}'), (' von 5 Sternen</span>', ' z 5 hvězdiček</span>'), ('return [x.text_de,x.author,x.note,x.stars]', 'return [x.text_de,x.author,"",x.stars]'), ('="aus "+m.google_count+" Google-Bewertungen"', '=m.google_count+" hodnocení na Googlu"'),
+ ('${ab?"ab ":""}${esc(fmt(p))}', '${ab?"od ":""}${esc(fmt(p)).replace(" ("," <small>(").replace(" €)"," €)</small>")}'), (' von 5 Sternen</span>', ' z 5 hvězdiček</span>'), ('return [x.text_de,x.author,x.note,x.stars]', 'return [x.text_de,x.author,"",x.stars]'), ('="aus "+m.google_count+" Google-Bewertungen"', '=m.google_count+" hodnocení na Googlu"'),
  Q('Nägel, Wimpern, Friseur', ''), Q('Nägel & Pediküre', ''), Q('Nägel · aus dem Niederländischen übersetzt', ''),
  # Formular-Meldungen
  ('An Feiertagen nehmen wir keine Termine an – kommen Sie einfach ohne Termin vorbei. Bitte wählen Sie einen anderen Tag.', 'O rakouských svátcích termíny nepřijímáme – prostě přijďte bez objednání. Pro termín vyberte jiný den.'), ('Am Wochenende brauchen Sie keinen Termin – kommen Sie einfach vorbei (8:00 – 20:00 Uhr). Für einen Termin wählen Sie bitte Montag bis Freitag.', 'O víkendu se objednávat nemusíte – prostě přijďte (8:00 – 20:00). Pro termín vyberte pondělí až pátek.'),
@@ -136,6 +150,9 @@ INDEX = [
  ('Hallo! 👋 Ich bin der KI-Assistent von CindySalon. Fragen Sie mich alles zu Preisen, Leistungen, Öffnungszeiten oder Anfahrt – ganz einfach in Ihren eigenen Worten.', 'Dobrý den! 👋 Jsem AI asistent CindySalonu. Ptejte se na ceny, služby, otevírací dobu nebo cestu k nám – klidně vlastními slovy.'),
 ]
 INDEX_RE = [
+ (r'const fmt=v=>.*?;\n', '''const kc=x=>{const n=parseFloat(String(x).replace(",","."))*25;return (n%1?n.toFixed(2).replace(".",","):String(n)).replace(/\\B(?=(\\d{3})+(?!\\d))/g,"\\u00a0")};
+const fmt=v=>{const a=typeof v==="number"?[v%1?v.toFixed(2).replace(".",","):String(v)]:v.split(" / ");return a.map(kc).join(" / ")+" Kč ("+a.join(" / ")+" €)"};
+'''),
  (r'<p style="margin-top:14px;font-size:15px">Nur wenige Minuten über die Grenze.*?</p>\n', ''),
  (r'const topics=\[.*?\n\];', r'''const topics=[
 [/prodlouzeni vlas|prodluz|pramen|gumick|pravy.* vlas|prave vlas/,[8]],
@@ -203,7 +220,7 @@ PRIV_BODY = '''<h1>Ochrana osobních údajů</h1>
 </main></body></html>'''
 
 def main():
-    tr('index.html', 'cesky.html', INDEX, INDEX_RE)
+    tr('index.html', 'cesky.html', INDEX, INDEX_RE, kc=True)
     tr('rabatt.html', 'sleva.html', RABATT)
     import hashlib
     de = open(os.path.join(ROOT, 'datenschutz.html'), encoding='utf-8').read()
