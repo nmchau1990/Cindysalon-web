@@ -157,6 +157,8 @@ header h1{cursor:pointer;-webkit-tap-highlight-color:transparent;display:flex;al
 details summary{cursor:pointer;min-height:32px}
 #sW input[data-f$=_limit]{min-width:130px;font-size:17px}
 
+/* Tài khoản riêng từng IČO: không cần mục chọn thợ */
+body.worker #chips,body.worker .wcol>.h2row,body.worker .padw h2{display:none}body.worker #wkLim{margin-top:0!important}
 /* Màn hình ngang (máy tính bảng, máy tính, điện thoại xoay ngang): mọi nút vừa 1 màn hình, không phải kéo */
 @media(orientation:landscape) and (min-width:701px){
  body.posv main{padding-top:10px;padding-bottom:10px}
